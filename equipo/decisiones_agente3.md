@@ -1,7 +1,9 @@
 # Decisiones de diseño – Agente 3 (C0 partes 1 y 2)
 
+**Actualización C0.1.8 / C0.2.12 (2026-12-05)**: por decisión de coordinación, mientras la alumna decide (A: 18,5 m vía 4.3.3; B: 21 m Río de la Plata, Agregado 2; C: 18,5 m Quequén/Mar del Plata) el equipo avanza con la **Opción B: LOA 21,0 m** (secciones A3-11 a A3-15 y "Para el Agente 4" abajo). Las decisiones A3-05 a A3-09 conservan los valores de la Opción A como alternativa paramétrica (también reproducida en `c0_cierre_opcionB.py`).
+
 Estado de todas las decisiones: **propuesta** (pendiente de debate C0.1.8 / C0.2.12 con el Agente 4 y de revisión de la alumna donde se indica).
-Cálculos reproducibles: `calculos/agente3/c0_muestra.py` (muestra), `c0_regresiones.py` (+ `c0_regresiones.json`, gráficos `reg_*.png`), `c0_dimensiones.py` (régimen, dimensiones, coeficientes, verificaciones). Ejecutar con `cd calculos/agente3 && python3 c0_regresiones.py && python3 c0_dimensiones.py`.
+Cálculos reproducibles: `calculos/agente3/c0_muestra.py` (muestra), `c0_regresiones.py` (+ `c0_regresiones.json`, gráficos `reg_*.png`), `c0_dimensiones.py` (régimen, dimensiones, coeficientes, verificaciones). Ejecutar con `cd calculos/agente3 && python3 c0_regresiones.py && python3 c0_dimensiones.py && python3 c0_cierre_opcionB.py` (este último importa, sin editarlos, los módulos de `calculos/agente4`; salida en `salida_cierre.txt`).
 
 ## Decisiones
 
@@ -101,30 +103,93 @@ Cálculos reproducibles: `calculos/agente3/c0_muestra.py` (muestra), `c0_regresi
 ### A3-10 | Sensibilidad (opción B, LOA 21 m) — referencia
 LOA 21 / Lw 19,5 / B 6,00 / b 5,45 / T 1,62 / D 2,45 / Δ 36,5 t; Fn 0,78; Fn∇ 1,89; Lw/∇^1/3 = 5,88; Lw/b 3,58; v/√Lw 4,76; fb proa 1693 mm; CB 0,34. (Fuente: regresiones evaluadas en LOA = 21 m, `c0_dimensiones.py`.)
 
-## Para el Agente 4 (valores a usar, Opción A; estado: propuesta)
+### A3-11 | C0.2.5 / C0.2.12 | Dimensiones principales cerradas — **Opción B, LOA 21,0 m** (propuesta; recomendada mientras responde la alumna)
+| Variable | Valor | Origen / criterio |
+|---|---|---|
+| LOA | **21,00 m** | Agregado 2 Ord. 4-17 (Río de la Plata/Bahía Blanca) |
+| Lw (plena carga) | **19,50 m** | Lw/LOA = 0,929 (regresión Lw–LOA: 19,8; M1: 0,938) |
+| B (trazado) / BOA con defensas | **6,00 m / 6,55 m** | B/LOA = 0,286 (media 0,30±0,02); regresión B–LOA da 6,04 m |
+| b (flotación/pantoque, Savitsky) | **5,45 m** | b ≈ B − 0,55 (flare/pantoque), igual criterio que A3-07 |
+| T casco (quilla–flotación) | **0,94 m** (agua dulce, ρ 1,000) | cierre de volumen con CP 0,68 y deadrise 20° en sección maestra |
+| T con hélices/skeg (calado máximo) | **1,55 m** (calculado 1,54) | T casco + 0,60 (hélices Ø≈0,85 m con ejes inclinados + skeg); regresión T–LOA: 1,61 ± 0,20 |
+| D (puntal de trazado, sección media) | **2,45 m** | regresión D–LOA 2,44; M1 escalado |
+| Δ cerrado (rosca + porte bruto) | **31,8 t** (rosca 27,3 + DW 4,5) | `cierre.cerrar` de Agente 4 con estas dimensiones (A3-10 daba 36,5 t por regresión: **−13 %** → regresión sobreestima; la tabla de A4 pesa por grupos) |
+| Volumen de carena ∇ | **31,8 m³** (ρ 1,000) / 31,0 m³ (ρ 1,025) | Δ/ρ |
+| CB (casco, T casco) / CB (T total) | **0,32 / 0,195** | ∇/(Lw·b·T) |
+| CP / CM / CWP | **0,68 / 0,47 / 0,78** | CP, CWP adoptados (semiplaneo, A3-08); CM calculado |
+| LCB | **0,42 Lw desde el espejo = 8,19 m = −1,56 m (−8 % Lw) desde sección media** | pedido de A4 (A4-05): LCG calculado 0,420 Lw (8,18 m) ⇒ LCG = LCB |
+| Deadrise | **16° espejo / 20° media nave / 19° en el CG** | sin cambios respecto de A3-08; entrada hasta 40–45° |
+- **Cierre de Δ (iteración)**: se parte de las dimensiones, `cierre.cerrar(d)` itera Δ ↔ potencia ↔ porte bruto (10 iteraciones, tolerancia 0,001 t) y luego se despeja T casco tal que ∇ = Δ/ρ. Como Savitsky de A4 no usa T (solo b, β, Δ, LCG, KG), no hay lazo adicional: T es consecuencia de Δ y de CP. Si la alumna fija T por canal/calado (≤ ~1,5 m, A3-03) se sube CP o b; ver sensibilidad en `c0_cierre_opcionB.py`. **T obtenido 1,54 m vs T de diseño 1,55 m: cierra (±1 %).**
+- **Verificaciones (todas OK)**: Lw/∇^(1/3) = 6,16 (> 4,2; 6,21 en agua de mar); Lw/b = 3,58 (3–5); v/√Lw = 4,76 (> 4); Lw = 19,5 ≥ 16; LOA 21 ≥ 21 (Agregado 2); V a 90 % MCR = 22,4 kn ≥ 21 kn (4.11); Fn 0,78, Fn∇ 1,94, Cv 1,48 ⇒ semiplaneo (Radojčić, F03). Lw/∇^(1/3) tan holgado indica que el criterio no condiciona; condiciona Lw/b ≥ 3 (b no debería superar 6,5 m) y v/√Lw.
+- **Francobordo en proa (4.3.1.2)**: fb = 75·19,5 + 230 = **1 692 mm** a media carga (T media carga 1,517 m por consumibles al 50 %) ⇒ cubierta en PP ≥ 3,21 m sobre línea base ⇒ con D = 2,45 m, sheer + asiento de proa ≈ **0,76 m** (A: 0,67 m): razonable para casco con quilla recta y cubierta de proa con sheer pronunciado (a verificar en C0.3 con el modelo).
+- GM indicativo (KMt de A4 − KG 1,69 m) ≈ 3,3–3,5 m: **muy alto**; indica rolido rápido/incómodo (período corto) y requerirá chequeo de 4.3.3.3 si se pasa a A; en B el cuadernillo C1 definirá si se aumenta KG (superestructura) o se reduce el b. [Estimación de A4, no calculada con carena real.]
+
+### A3-12 | C0.1.8 | Especificación técnica ampliada (propuesta, Opción B)
+**Requisitos de la cátedra / armador (C0 y Ord. 4-17)**
+- Servicio de practicaje: transporte de 8 prácticos + 3 tripulantes (11 personas), embarco/desembarco en mar; velocidad de servicio **21 kn** (4.11: con carga completa, calma, 90 % MCR) y autonomía **300 MN** a esa velocidad (con reserva); hélices de **paso fijo**; **2 motores** diésel (≥ 2 vectores de propulsión, 4.7.1).
+- Eslora total **≥ 21 m** y velocidad ≥ 14 kn (Agregado 2, Río de la Plata); Lw ≥ 16 m (4.3.3.4); Lw/∇^(1/3) > 4,2 (4.3.1.1); 3 < Lw/b < 5 (4.3.1.3); fb proa = 75·Lw + 230 mm a media carga (4.3.1.2); v/√Lw > 4 (4.3.3.1).
+- Cubierta de embarco continua y completa de proa a popa, sin escalones ni obstáculos, **sin borda** (regala ≤ 150 mm), pasillos ≥ 700 mm, pasamanos ≥ 900 mm (4.4); cintón perimetral y defensas fijas (botazos/medias cañas) más defensas flexibles/neumáticas (4.1.3); material no madera (4.1.2).
+- **Pintado** (4.2.1): casco amarillo internacional RAL 1003; superestructura blanco RAL 9010; cubierta de señales sobre cabina naranja RAL 2005; cubierta gris grafito RAL 7024; letra "P" negra en amuras (4.2.2) y "PRACTICAJE" en mamparos laterales de cabina (4.2.3); señales IRAM 10005 (4.2.4).
+- Timonera con visibilidad de la zona de embarco (4.6.1); butacas de ancho ≥ 400 mm (4.6.2.1); ≥ 2 puertas/salidas de emergencia (4.6.2.5); altura de cabina ≥ 1,98 m (4.6.2.8); **inodoro y lavabo** (4.6.3, viaje redondo > 1 h); 2 timones telecomandados (4.10); 2 baterías por motor y alternador por motor (4.9); equipamiento del Agregado 3.
+**Requisitos adicionales adoptados del análisis operacional (A3-01..A3-04)**
+- Zona: **Río de la Plata** (incl. Zona de Espera y Alijo), puerto de asiento Buenos Aires (Dársena Norte/Puerto Madero N); navegación costera/marítima; estado de mar de diseño **Beaufort 6 / Hs 4 m** (4.3.2), servicio en canal exterior hasta la Recalada (≈ 120 MN a 21 kn, autonomía 2 × 120 + 20 % = 300 MN).
+- **Material: aluminio naval** (casco y superestructura; 5083-H116/H321 para chapa de casco y cubierta, 6082-T6 para perfiles y extrusiones; soldadura MIG, procedimientos calificados) [aleaciones propuestas por práctica de astilleros; verificar con Agente 2 cuando haya fuente]; ventaja ~10 t de rosca frente al acero (A4-02).
+- **Tipo de casco: monocasco semiplaneante de pantoques duros (hard chine) en V**, deadrise 16° espejo / 20° media nave, quilla recta con skeg/protección de hélices, un pantoque con spray rails a definir en C0.3; calado máximo ≈ 1,55 m con hélices.
+- **Propulsión**: 2 motores diésel (≈ 2 × 415 kW MCR, ver A4) + 2 reductores/inversores (ZF 665 o equivalente) + 2 líneas de ejes inclinados (≈ 6°) + 2 hélices de paso fijo de 5 palas; **2 timones** detrás de las hélices con mando hidráulico independiente; sala de máquinas central.
+- Cubierta de proa libre de obstáculos para el embarco y de popa con escotillas al ras para motores (M3); acceso a cubierta de popa desde cabina; escalera/guías de práctico según costado del buque.
+- Capacidad: 11 personas (8+3) con butacas; víveres para 1 jornada; agua dulce 150 L; aguas residuales 100 L; combustible ≈ 3 430 L de tanque.
+- Condiciones de carga de proyecto: (1) salida plena carga; (2) llegada (10 % consumibles); (3) media carga (50 %) para fb; (4) rosca.
+- Clasificación/normas: Ord. 4-17 y OM 3-79 (embarcaciones de alta velocidad, a confirmar aplicabilidad); BV/ABS "HSC" como referencia (M1).
+
+### A3-13 | C0.2.12 | Condiciones para que la Opción B cierre (resumen)
+Δ = 31,8 t ⇒ T casco 0,94 m ⇒ T total 1,54 m (≤ 1,6 m) ✔; LCG 0,420 Lw = LCB objetivo ✔; MCR 826 kW (2 × 413); combustible 3 429 L; KG 1,69 m. Sin incumplimientos normativos. Pendiente: GM alto, validez de Savitsky (Lk/Lw), hipótesis de ηD.
+
+### A3-14 | Opción A (alternativa, 18,5 m vía 4.3.3) con Δ cerrado por Agente 4
+LOA 18,5 / Lw 17,2 / B 5,45 / b 4,95 / D 2,30; **Δ cerrado = 27,0 t** (no 29,0 t por regresión: −7 %) ⇒ T casco 0,92 m / T total 1,47 m; CB 0,35; CM 0,51; LCB 0,42 Lw; fb 1 520 mm; MCR 737 kW. **Corrijo** A3-07/08: los valores a usar si la alumna elige A son estos (se adopta el cierre del Agente 4 por ser ascendente, por grupos, en vez de la regresión Δ–LOA con R² = 0,38). Incumple Agregado 2 por eslora (depende de 4.3.3.2–.3 con software de olas).
+
+### A3-15 | Pedidos al Agente 2 / fuentes
+No aparecieron fuentes nuevas en `fuentes/` durante este trabajo (INDICE.md sin cambios; F01–F04, N01). Siguen pendientes (ver abajo) las normas de aleaciones 5083/6082 y la cifra de Hs/estado de mar del Río de la Plata.
+
+## Para el Agente 4 (valores finales propuestos, Opción B – LOA 21 m; estado: propuesta)
 | Variable | Valor |
 |---|---|
-| L (LOA) | 18,50 m |
-| Lw | 17,20 m |
-| B (trazado) / BOA | 5,45 m / 6,00 m |
-| b (flotación) | 4,95 m |
-| T (calado total, hélices incluidas) / T casco | 1,50 m / 0,95 m |
-| D | 2,30 m |
-| Δ (preliminar, regresión) | 29,0 t (∇ = 29,0 m³ a ρ = 1,000; 28,3 m³ a 1,025) |
-| CB / CP / CM / CWP | 0,36 / 0,68 / 0,53 / 0,78 (con T casco) |
-| LCB | −1,03 m desde sección media (a popa) = 44 % Lw desde el espejo |
-| Deadrise en el espejo / en media nave | 16° / 20° |
-| Régimen a 21 kn | Fn 0,83; Fn∇ 1,97; Cv 1,55; semiplaneo (usar Savitsky + contraste Compton) |
+| LOA / Lw | 21,00 m / 19,50 m |
+| B (trazado) / BOA / b (flotación, Savitsky) | 6,00 m / 6,55 m / 5,45 m |
+| D | 2,45 m |
+| T casco / T total con hélices | 0,94 m / 1,55 m |
+| Δ (cerrado por `cierre.cerrar`, ρ 1,000 / 1,025) | 31,8 t ⇒ ∇ = 31,8 m³ / 31,0 m³ |
+| CB (casco) / CP / CM / CWP | 0,32 / 0,68 / 0,47 / 0,78 |
+| LCB | 0,42 Lw desde el espejo (8,19 m; −1,56 m desde sección media) |
+| Deadrise | 16° espejo / 20° media nave / 19° en CG |
+| Régimen | Fn 0,78; Fn∇ 1,94; Cv 1,48; v/√Lw 4,76; Lw/∇^(1/3) 6,16; Lw/b 3,58; fb proa 1 692 mm |
 | Personas | 11 (8 prácticos + 3 tripulantes) |
-- Referencias del sondeo (muestra, no calculado por el Agente 3): P instalada típica a LOA 18,5 m ≈ 1100 kW (M1: 2 × 535 kW = 1070 kW); consumo medio de la muestra ≈ 11 L/MN.
-- Pedido: el Agente 4 debe calcular C0.2.8–C0.2.10 como funciones de L, B, T, Δ, de modo que se pueda iterar rápido; el cierre se hace en C0.2.12. Si el cierre de Δ cambia más de ±5 %, se recalculan T casco y CB (la lógica está en `caso()` de `c0_dimensiones.py`).
+- Con estos valores `Diseno(LOA=21, Lw=19.5, B=6.0, b=5.45, T=1.62→1.55, D=2.45)` reproduce el cierre de A4 (T no entra en Savitsky); conviene actualizar `OPCION_B_21M.T` a 1,55 m en `params.py`.
+- Opción A (alternativa): LOA 18,5 / Lw 17,2 / B 5,45 / b 4,95 / T casco 0,92 / T total 1,47 / D 2,30 / Δ 27,0 t / CB 0,35 / CM 0,51 / LCB 0,42 Lw.
+- Pedidos a A4: (1) confirmar con Compton/Series 62 el valor de R/Δ (Savitsky acotado Lk = Lw); (2) reportar MCR con ηo 0,58 y margen 15 % (895–945 kW, ver Debate) para elegir motor; (3) definir arreglo de pesos para que LCG = LCB 0,42 Lw ± 0,5 % (hoy 0,420: ya coincide).
 
 ## Pedidos al Agente 2
 1. Distancias reales (SHN/Derrotero Argentino) entre Buenos Aires/Dársena Norte y la estación de embarque de Recalada/Zona de Espera, y a Bahía Blanca (para el ciclo de A3-03 y la autonomía).
-2. Dato de **deadrise/astillamiento en popa** y de **CB/Cp/LCB** de lanchas de prácticos de 16–19 m (planos de líneas, Hart ORC, Camarc, Damen). Y desplazamiento a **plena carga** (no rosca) de las filas con "n/d".
-3. Confirmación del criterio Lw/∇^(1/3) > 4,2 y de 4.3.3 con la Prefectura (procedimiento de autorización de eslora < 21 m) o antecedentes: lanchas de prácticos habilitadas en el Río de la Plata con LOA < 21 m (casos locales).
-4. Fuente verificable para LCB/fineza de semiplaneantes (Larsson-Eliasson u otra) y para el valor de CP de la serie NPL/Compton.
+2. Dato de **deadrise/astillamiento en popa** y de **CB/Cp/LCB** de lanchas de prácticos de 16–22 m (planos de líneas, Hart ORC, Camarc, Damen). Y desplazamiento a **plena carga** (no rosca) de las filas con "n/d".
+3. Confirmación del criterio Lw/∇^(1/3) > 4,2 y de 4.3.3 con la Prefectura (procedimiento de autorización de eslora < 21 m) o antecedentes de lanchas de prácticos < 21 m en el Río de la Plata (opción A).
+4. Fuente verificable para LCB/fineza de semiplaneantes (Larsson-Eliasson u otra) y para CP de la serie NPL/Compton.
+5. Especificación de aleaciones navales de aluminio (5083-H116/H321, 6082-T6: propiedades, soldabilidad) y reglas de clasificación aplicables (BV/ABS/DNV HSC) para C3; y datos de oleaje (Hs, Beaufort) del Río de la Plata exterior.
 
 ## Debate con Agente 4
-- (sin respuesta aún) Al comenzar (2026-12-05) `equipo/decisiones_agente4.md` estaba vacío: no hay solapamiento. División: Agente 3 = L, Lw, B, T, D, coeficientes, régimen, francobordo; Agente 4 = pesos, potencia, porte bruto, KG/LCG.
-- Puntos a debatir en C0.2.12: (a) Δ = rosca + porte bruto vs. 29,0 t; (b) LCG vs. LCB −1,03 m; (c) T obtenido vs. 1,50 m; (d) material (aluminio propuesto) y su efecto sobre rosca; (e) comprobar v ≥ 16,6 kn al 90 % de potencia (4.3.3.1) y 21 kn con 90 % MCR (4.11).
+**Estado**: leídos `decisiones_agente4.md` y `calculos/agente4/` (importados, no editados). División: A3 = geometría, régimen, coeficientes, normativa de formas, especificación; A4 = pesos, potencia, porte bruto, KG/LCG.
+
+**Acuerdos**
+- (a) Δ por cierre ascendente (rosca + porte bruto) en lugar de regresión Δ–LOA: **acordado**; aplicado a A (27,0 t) y B (31,8 t). La regresión A3-10 (36,5 t) era 13 % alta.
+- (b) LCB objetivo 0,42 Lw desde espejo: **acordado**; el cierre da LCG = 0,420 Lw en B (0,416 en A).
+- (c) Material aluminio: **acordado** (A4-02); acero +10 t (+43 % en rosca).
+- (d) Reserva de combustible 20 %, sfoc 0,215 kg/kWh, motores ≈ 2 × 400 kW: **acordado** como base; B ⇒ 3 429 L.
+- (e) Perfil de carga A4-01 (95 kg por práctico con equipo, 85 kg por tripulante): **acordado**; 75 kg/persona es el valor IMO/SOLAS usual para pasajeros; para prácticos con equipo de embarco 95 kg es prudente. No verificado en fuentes (A4 ya lo pide al Agente 2).
+
+**Objeciones / reservas**
+1. **ηD = 0,62 (ηo 0,62, ηH = ηR = 1,00)**: es el valor más optimista razonable. A 21 kn con ejes inclinados 6°, hélices de 5 palas con Ae/A0 ≈ 0,6 (cavitación, Keller) y carga alta, ηo típico es 0,55–0,60; ηH = 1,0 supone w ≈ t, plausible, pero la corrección por inclinación (cos ε ≈ 0,995) y los soportes/timones ya van en apéndices. Sensibilidad (B): ηo 0,58 ⇒ MCR 895 kW (+8 %); 0,55 ⇒ 955 kW (+16 %). **Propongo dimensionar el motor con ηo 0,58** y mantener 0,62 como valor objetivo de proyecto de hélice (C2).
+2. **Margen de servicio 10 %**: bajo para Hs 4 m / Beaufort 6 con proa al mar (resistencia añadida en olas típica 15–25 % a esta velocidad, más ensuciamiento en agua dulce/salobre). **Propongo 15 %** (871 kW; con ηo 0,58: 945 kW). Efecto en Δ: +0,7 t (+2 %).
+3. **Consumo/autonomía**: la combinación P_B,serv + reserva 20 % + sfoc 0,215 es conservadora y coherente con 10–11 L/MN de la muestra (B: 3 429 L = 11,4 L/MN); sólo observo que al calcular todo el recorrido a 21 kn ignora que ≈ 20–25 % del ciclo se hace a 8–12 kn y en maniobra (A3-03): el 20 % de reserva cubre ese ralentí. Sin objeción; reportar también L/MN en cada caso.
+4. **75 kg/persona**: sin objeción para pesos; **sí** conviene que en C1 (estabilidad) se use la condición con todos los prácticos en una banda o en cubierta (embarco) y que el criterio de pesos se contraste con la normativa de estabilidad que se elija; hoy sin fuente en `fuentes/`.
+5. **KG/D = 0,72 (A) / 0,69 (B)** y GM indicativo 3,3–3,5 m: el KG está dentro del rango típico, pero el GM resultante es muy alto (KMt = KB + BM estimado con Cit 0,040): un casco de pantoques duros de manga 5,45 m y calado 0,94 m tiene BM elevado; con ese GM el período de rolido es corto y se compromete el confort/4.3.3.3 si se pasara a la opción A. **Objeción**: no usar este GM como resultado; calcular con las hidrostáticas del casco real en C0.3.3/C1.
+6. **Savitsky al borde de validez (Lk/Lw = 1,0)**: se adopta Lk = Lw (conservador, +4 % de R). Acuerdo, pero pido contraste con Compton/Series 62 (Fn∇ ≈ 2); si el contraste da menos de −10 % de R, el motor se puede bajar.
+7. **Rosca de B**: el casco aluminio K = 0,050 t/m³·Lw·B·D es proporcional al volumen de caja; B tiene 27,3 t (+4,5 t sobre A); la relación rosca/(LOA·B) = 0,217 t/m² está en línea con el Naiad 17,3 m (0,217) pero al borde inferior del rango GRP (0,27–0,29): riesgo de rosca subestimada ≈ +5–10 % (+1,4–2,7 t). Pido a A4 un análisis de Δ con rosca +10 %: MCR resultante (≈ 900 kW) debe quedar cubierto por 2 × 450 kW.
+**Resultado del debate**: B se cierra con Δ = 31,8 t (sin objeciones al valor, pero con reservas 1, 2 y 7 que podrían subirlo a ≈ 33 t y MCR ≈ 950 kW). Estado: **propuesta, pendiente de respuesta de A4**.

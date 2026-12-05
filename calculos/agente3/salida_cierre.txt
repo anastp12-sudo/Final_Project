@@ -1,0 +1,33 @@
+
+=== OPCION B  LOA 21,0 m (Rio de la Plata, Agregado 2) ===
+LOA 21.0 Lw 19.5 B 6.0 b 5.45 D 2.45 | Delta cerrado = 31.77 t = rosca 27.26 + DW 4.51  (10 iter.)
+MCR 826 kW (2 x 413); V a 90 % MCR = 22.4 kn; combustible tanque 3429 L; KG 1.69 m (KG/D 0.69); LCG 0.420 Lw (obj. LCB 0.42)
+Volumen carena rho=1,000: 31.77 m3 ; rho=1,025: 31.00 m3
+T casco (CP 0.68, deadrise 20.0 gr) = 0.936 m ; T con helices/skeg (+0.6) = 1.536 m ; (agua de mar: T casco 0.925)
+CB(casco) 0.320  CP 0.68  CM 0.470  CWP 0.78 ; CB(T total) 0.195
+LCB objetivo 0.42 Lw desde espejo = -8.0 % Lw desde seccion media = -1.56 m ; LCG calculado 8.18 m desde espejo
+Fn 0.781  FnV 1.94  Cv 1.48  v/sqrt(Lw) 4.76  Lw/V^1/3 6.16 (agua mar 6.21)  Lw/b 3.58
+fb proa = 75*Lw+230 = 1692 mm ; T media carga 1.517 m ; cubierta en PP sobre LB >= 3.21 m ; D = 2.45 -> sheer/trimado proa 0.76 m
+verificaciones: Lw/V^1/3>4,2: OK, 3<Lw/b<5: OK, v/sqrtLw>4: OK, Lw>=16: OK, Agregado 2 LOA>=21: OK, V(90 % MCR)>=21: OK
+KMt indicativo 4.96-5.16 m -> GM 3.28-3.47 m (indicativo)
+
+--- Sensibilidad Opcion B a hipotesis de Agente 4 (MCR y Delta) ---
+base A4 (eta_o 0,62; margen 10 %)    Delta 31.77 t  MCR 826 kW  comb 3429 L  KG 1.69  LCG 0.420
+eta_o 0,58                           Delta 32.20 t  MCR 895 kW  comb 3711 L  KG 1.68  LCG 0.418
+eta_o 0,55                           Delta 32.57 t  MCR 955 kW  comb 3956 L  KG 1.67  LCG 0.417
+margen servicio 15 %                 Delta 32.05 t  MCR 871 kW  comb 3614 L  KG 1.68  LCG 0.419
+eta_o 0,58 + margen 15 %             Delta 32.50 t  MCR 945 kW  comb 3915 L  KG 1.67  LCG 0.417
+sfoc 0,225                           Delta 31.92 t  MCR 830 kW  comb 3604 L  KG 1.68  LCG 0.419
+reserva comb. 10 %                   Delta 31.50 t  MCR 820 kW  comb 3117 L  KG 1.70  LCG 0.420
+
+=== OPCION A  LOA 18,5 m (via art. 4.3.3) - alternativa ===
+LOA 18.5 Lw 17.2 B 5.45 b 4.95 D 2.3 | Delta cerrado = 26.99 t = rosca 22.80 + DW 4.19  (16 iter.)
+MCR 737 kW (2 x 368); V a 90 % MCR = 22.5 kn; combustible tanque 3060 L; KG 1.65 m (KG/D 0.72); LCG 0.416 Lw (obj. LCB 0.42)
+Volumen carena rho=1,000: 26.99 m3 ; rho=1,025: 26.33 m3
+T casco (CP 0.68, deadrise 20.0 gr) = 0.917 m ; T con helices/skeg (+0.55) = 1.467 m ; (agua de mar: T casco 0.905)
+CB(casco) 0.346  CP 0.68  CM 0.509  CWP 0.78 ; CB(T total) 0.216
+LCB objetivo 0.42 Lw desde espejo = -8.0 % Lw desde seccion media = -1.38 m ; LCG calculado 7.16 m desde espejo
+Fn 0.832  FnV 1.99  Cv 1.55  v/sqrt(Lw) 5.06  Lw/V^1/3 5.73 (agua mar 5.78)  Lw/b 3.47
+fb proa = 75*Lw+230 = 1520 mm ; T media carga 1.445 m ; cubierta en PP sobre LB >= 2.97 m ; D = 2.3 -> sheer/trimado proa 0.67 m
+verificaciones: Lw/V^1/3>4,2: OK, 3<Lw/b<5: OK, v/sqrtLw>4: OK, Lw>=16: OK, Agregado 2 LOA>=21: NO, V(90 % MCR)>=21: OK
+KMt indicativo 3.99-4.17 m -> GM 2.35-2.53 m (indicativo)
