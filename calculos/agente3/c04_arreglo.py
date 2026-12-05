@@ -80,6 +80,8 @@ DXC = -0.5             # desplazamiento de la cabina a popa respecto de C0.4.1 (
 XC0, XC1 = 8.0 + DXC, 13.5 + DXC   # cabina (mamparo de popa / base del parabrisas): 7,5 - 13,0
 YC = 1.60              # semimanga exterior de cabina
 YI = 1.50              # semimanga interior
+PB_INCL = 15.0                                   # A3-63: parabrisas inclinado 15 deg de la vertical, tope hacia proa
+PB_VISERA = (Z_ROOF - 0.10 - (2.95 + 0.85)) * math.tan(math.radians(PB_INCL))   # 0,31 m: avance del tope sobre la base (hace de visera)
 H_VIGA = 0.09          # A3-41: UNICO valor de viga/refuerzo bajo cubierta y bajo techo [EST] (antes se citaba 0,075 y 0,09)
 H_REV = 0.01           # revestimiento/cielorraso terminado [EST]
 assert abs((Z_ROOF - H_VIGA - H_REV) - Z_TECHO_INT) < 1e-9     # cielorraso terminado = techo - viga - revestimiento = 4,95 m (neto cabina 2,00 m)
@@ -318,7 +320,7 @@ DAIS = 0.30   # estrado elevado del puesto de gobierno (patron) sobre el piso de
 eye = (XC_SEAT + 0.25, Z_CAB + DAIS + 1.25)   # ojos del patron sentado (x,z)
 vis = {}
 # hacia proa: borde inferior del parabrisas = tope de consola
-occ_f = [(XC1 - 0.4, Z_CAB + 0.85)]
+occ_f = [(XC1 - 0.1, Z_CAB + 0.85)]   # A3-63: borde de proa de la consola (antes x 12,6 = centro: optimista)
 def hmin_fwd(x):
     s = min((eye[1] - zo) / (xo - eye[0]) for xo, zo in occ_f)        # pendiente maxima de descenso del rayo
     return eye[1] - s * (x - eye[0]) - zd(x)
@@ -359,7 +361,7 @@ CINTON = dict(nombre='Cinton perimetral (defensa D de goma/aluminio) + medias ca
 RAIL = dict(altura=0.90, y_off_trancanil=0.10, tramos=[(0.30, 1.0), (2.2, 17.0)], nota='A3-41 (N-23): pasamanos continuo a ambas bandas desde x 0,30 (arranque en el extremo de popa) hasta x 17,0, con aberturas de embarco de 1,2 m en x 1,0-2,2 y a proa de x 17; <= 1,5 m del trancanil y >= 0,90 m (4.4.3); los tramos coinciden con la nota')
 REGALA = 0.10
 MAST = dict(x=XC0 + 1.2, y=0.0, z_base=Z_ROOF, altura=3.0, z_tope=Z_ROOF + 3.0, altura_sobre_flotacion=r2(Z_ROOF + 3.0 - 0.98), abatible_a_deg=90, nota='mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = %.2f' % (Z_ROOF + 3.0))
-ROOF = dict(x0=XC0 + 0.3, x1=XC1 - 0.2, ymax=1.60, z=Z_ROOF, nota='cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)')
+ROOF = dict(x0=XC0 + 0.3, x1=XC1 + PB_VISERA - 0.05, ymax=1.60, z=Z_ROOF, nota='cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)')
 
 # ---------------------------------------------------------------- 7. PAÑOLES / BATERIAS / CADENAS
 EQUIPOS = [
@@ -397,6 +399,8 @@ ver('Barandas / pasamanos de cubierta', 'altura %.2f m a %.2f m del trancanil; t
 ver('Regala/borda', '%.0f mm' % (REGALA * 1000), '<= 150 mm, sin borda (4.4.4)', REGALA <= 0.15)
 ver('Puesto de reunion', '%.2f m2' % REUNION['area'], '>= 3,85 m2 (0,35 x 11) junto a la balsa (4.6.2.10)', REUNION['area'] >= 3.85)
 ver('Visibilidad de embarco (4.6.1)', 'proa: h_min %.2f m en x=14; popa: %.2f m en x=7' % (hmin_fwd(14.0), hmin_aft(7.0)), 'ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron', hmin_fwd(14.0) <= 1.2 and hmin_aft(7.0) <= 1.4)
+ver('Parabrisas A3-63: inclinacion y visera', '%.0f deg de la vertical, tope hacia proa (top out); tope x %.2f z %.2f = %.2f m sobre la base; avance de visera %.2f m < 13,5 (limite del area de embarco de proa)' % (PB_INCL, XC1 + PB_VISERA, Z_ROOF - 0.10, Z_ROOF - 0.10 - Z_CAB - 0.85, PB_VISERA), 'IMO A.708(17) 4.2: 10-25 deg de la vertical, tope hacia afuera (anti-reflejos); NO invade el area de embarco', 10 <= PB_INCL <= 25 and XC1 + PB_VISERA < 13.5)
+ver('Parabrisas A3-63: ojos del patron al borde superior', '%.1f deg sobre la horizontal (borde x %.2f z 4,95)' % (math.degrees(math.atan2(Z_ROOF - 0.10 - eye[1], XC1 + PB_VISERA - eye[0])), XC1 + PB_VISERA), '>= 10 deg para ver balizas/proa de buques y señales', math.degrees(math.atan2(Z_ROOF - 0.10 - eye[1], XC1 + PB_VISERA - eye[0])) >= 10)
 ver('Inodoro y lavabo', 'si (cabina)', '4.6.3', True)
 ver('Baterias fuera del local del motor', 'E2 (auxiliares)', '4.9.7', True)
 ver('2 baterias por motor', '4 baterias', '4.9.1', True)
@@ -678,7 +682,7 @@ cubierta_pts = [dict(x=r2(x), z_cub=r2(zd(x)), z_quilla=r2(zk(x)), semimanga_cub
 cabina = dict(
     x0=XC0, x1=XC1, y_ext=YC, y_int=YI, z_piso=Z_CAB, z_cielorraso=Z_TECHO_INT, z_techo=Z_ROOF, h_libre=H_LIBRE,
     planta_exterior=[(XC0, -YC), (XC1 - 0.9, -YC), (XC1, -1.0), (XC1, 1.0), (XC1 - 0.9, YC), (XC0, YC)],
-    parabrisas=dict(base=(XC1, Z_CAB + 0.85), tope=(XC1 - 1.1, Z_ROOF - 0.15), inclinacion_deg=r2(math.degrees(math.atan2(Z_ROOF - 0.15 - Z_CAB - 0.85, 1.1)))),
+    parabrisas=dict(base=(XC1, Z_CAB + 0.85), tope=(r2(XC1 + PB_VISERA), Z_ROOF - 0.10), inclinacion_deg_de_vertical=PB_INCL, sentido='tope hacia proa (top out, A.708(17) 4.2: 10-25)', vidrio='laminado 8+8 mm PVB (templado), tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m [EST]', visera_m=r2(PB_VISERA), limpiaparabrisas='3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]', carga_olas_kPa=25, nota='A3-63'),
     consola=dict(x0=XC1 - 0.8, x1=XC1 - 0.1, y0=-1.4, y1=1.4, z0=Z_CAB, z1=Z_CAB + 0.85),
     butacas=butacas, bano=bano, cocina=cocina, escaleras=ESCALERAS, salidas=SALIDAS, anchos_pasillos=anchos, pitch_butacas=PITCH,
     ojos_patron=dict(x=eye[0], y=0.95, z=eye[1]), visibilidad=vis,
@@ -733,7 +737,7 @@ for m in MAMP[1:]:
 for e in ESP:
     ax.plot([e[2], e[3]], [e[4]] * 2, 'g-', lw=1.5); ax.text((e[2] + e[3]) / 2, e[4] - 0.35, e[0], ha='center', fontsize=8, color='g')
 ax.add_patch(Rectangle((XC0, Z_CAB), XC1 - XC0, Z_ROOF - Z_CAB, fc='#f4a261', ec='k', alpha=.6)); ax.text((XC0 + XC1) / 2, 3.5, 'CABINA / TIMONERA\n(8 practicos + 3 tripulantes)', ha='center', fontsize=8)
-ax.plot([XC1, XC1 - 1.1], [Z_CAB + .95, Z_ROOF - .15], 'k-')
+ax.plot([XC1, XC1 + PB_VISERA], [Z_CAB + .85, Z_ROOF - .10], 'k-', lw=2)
 ax.plot([MAST['x']] * 2, [Z_ROOF, Z_ROOF + 3], 'k-', lw=2); ax.text(MAST['x'] + .1, Z_ROOF + 3, 'mastil', fontsize=7)
 for mt in MOTORES[:1]:
     ax.add_patch(Rectangle((mt['x0'], mt['z0']), mt['x1'] - mt['x0'], MOT['H'], fc=col['eng'], alpha=.6, ec='k')); ax.text((mt['x0'] + mt['x1']) / 2, mt['z0'] + .5, 'motor+red.', ha='center', fontsize=7)

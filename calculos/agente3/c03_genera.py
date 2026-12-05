@@ -154,7 +154,7 @@ plt.tight_layout(); plt.savefig(os.path.join(OUT, "curvas_hidrostaticas_c03.png"
 # ------------------------------------------------------------ 6. DXF
 doc = ezdxf.new("R2010", setup=True); doc.units = ezdxf.units.M; m = doc.modelspace()
 for nm, col in [("SECCIONES", 1), ("CUBIERTA", 5), ("LINEAS_AGUA", 4), ("LONGITUDINALES", 3), ("QUILLA_RODA", 7), ("PANTOQUE", 1), ("TRANCANIL", 5),
-                ("ESPEJO", 6), ("PERPENDICULARES", 2), ("FLOTACION_DISENO", 3)]: doc.layers.add(nm, color=col)
+                ("ESPEJO", 6), ("PERPENDICULARES", 2), ("FLOTACION_DISENO", 3), ("SPRAY_RAIL", 6)]: doc.layers.add(nm, color=col)
 def pl(pts, layer, close=False):
     pts = [tuple(map(float, q)) for q in pts]
     if len(pts) >= 2: m.add_polyline3d(pts, close=close, dxfattribs={"layer": layer})
@@ -187,6 +187,13 @@ for s_ in (1, -1):
     pl([(x, s_ * float(c.hc(x)), float(c.zc(x))) for x in xs_], "PANTOQUE")
     xs_ = np.linspace(0, c.x_top, 300)
     pl([(x, s_ * float(c.hd(x)), float(c.zd(x))) for x in xs_], "TRANCANIL")
+# A3-64: spray rail (chine flat/strip) horizontal, apéndice (NO modifica casco ni hidrostáticas: V ~ 0,03 m3 = 0,09 %% de V)
+RAIL_X0, RAIL_X1, RAIL_W, RAIL_T = 10.0, 19.0, 0.08, 0.02      # x desde Ppp [m]; ancho horizontal hacia afuera del pantoque; espesor
+for s_ in (1, -1):
+    xs_ = np.linspace(RAIL_X0, RAIL_X1, 120)
+    pl([(x, s_ * float(c.hc(x)), float(c.zc(x))) for x in xs_], "SPRAY_RAIL")
+    pl([(x, s_ * (float(c.hc(x)) + RAIL_W), float(c.zc(x))) for x in xs_], "SPRAY_RAIL")
+P("Spray rails A3-64 (apendice, capa SPRAY_RAIL del DXF): x %.1f-%.1f m, ancho %.2f m, horizontales al nivel del pantoque; volumen 2 rails = %.3f m3 (%.3f %% de V): Delta/LCB sin cambio" % (RAIL_X0, RAIL_X1, RAIL_W, 2 * (RAIL_X1 - RAIL_X0) * RAIL_W * RAIL_T, 100 * 2 * (RAIL_X1 - RAIL_X0) * RAIL_W * RAIL_T / 34.03))
 for xx_ in (0, p.Lw): pl([(xx_, 0, 0), (xx_, 0, 3.8)], "PERPENDICULARES")
 pl([(-0.5, 0, 0), (c.x_top + 0.5, 0, 0)], "PERPENDICULARES")
 doc.saveas(os.path.join(OUT, "casco_3d.dxf"))

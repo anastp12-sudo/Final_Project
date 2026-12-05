@@ -794,7 +794,7 @@ Reproducir: `cd calculos/agente4/tanques && python3 -I run_tanques.py && python3
 | 15,0 | 38,1 | 613 | 59 | 10,85 | 382 | 319 | 9 % |
 - **A 15,5 kn: 398 MN (332 MN con reserva 20 %)** (A3 escalado: ≈ 396 / 325). El escalón a 15,0 kn es artefacto de la penalidad de sfoc 5 % bajo 60 % MCR [EST]. Savitsky con Cv < 1,2 (V < 16,5 kn) está en el borde de validez y no capta la "joroba" de resistencia: **esta fila es orientativa (±20–30 %)**. Un tramo de 350 MN en un solo tramo queda con 3–14 % de reserva: requiere escala de reabastecimiento (nota de A3 vigente).
 
-## Valores canónicos C0 **v7 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v6**; en conflicto con cualquier valor previo prima esta)
+## [SUPERADA por v8 FINAL] Valores canónicos C0 **v7**
 | ID | Variable | Valor | Origen |
 |---|---|---|---|
 | C0-01 | Δ plena carga / salida / llegada (10 %) | **36,08 / 35,65 / 32,53 t** | A4-38 |
@@ -883,3 +883,54 @@ A4 → A3: A3-48 concluyó "ψ no se puede bajar con el arreglo" moviendo motore
 
 ## Pedidos al Agente 2 (A4-40…43)
 (1) Verificar en texto el **límite de 15° de Gerr** y si es sobre ε estático; página/ISBN de la figura F19 y si el 0,3 D es axial o a quilla. (2) Descenso y ángulo máximo de reductores angulares (ZF 665/similares) y ángulo máximo de instalación del motor. (3) Cuerda/compensación típicas de timón para lancha de 21 m.
+
+---
+# A4-44…A4-46 – Tanque de combustible (hueco), cierre v8 y Valores canónicos C0 v8 (FINAL) (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/cierre_v8 && python3 -I cierre_v8.py` (salida `salida/cierre_v8.txt`) y `python3 -I eje_v8.py`. Entrada: `calculos/agente3/salida_c04/arreglo_general.json` (A3-59/61: brida x 6,5; hub z 0,152; GEN fuera; centros nuevos). Tanque: `tanques/layout_A4.py` (`TF_X1, TF_X2, TF_Y_INT` editables).
+
+## A4-44 | C0.4.3 | Tanque de combustible más bajo: hueco sobre tanque ≥ 0,50 m (estado: **propuesta**, pendiente de A3)
+- Cambio: y_interior 1,95 → **1,87 m** (+0,08 m hacia crujía; corredor a BAT 0,80 → 0,72 m, A3-60), x 2,50–5,05 sin cambio, **z2 1,949 → 1,857 m**; V geométrico 2 216,8 L c/u, **útil 2 075,0 L c/u = 4 150,0 L** (98 % de llenado, f_estr 0,97, inútil 1,5 %), 1,791 t c/u. Hueco tapa–viga = zd mín (2,469) − viga 0,09 − 1,857 = **0,522 m ≥ 0,50 m (cumple; antes 0,43)**. Alternativa descartada: alargar a x 2,4 (0,40 m a BH1, falta dato de cofferdam). Centroide x/z del tanque sin cambio relevante (efecto en LCG < 0,001 m, incluido en v8).
+- Reserva: 4 150 L vs 300 MN × 11,52 L/MN = 3 455 L ⇒ **20,1 %** (≥ 20 %, holgura de 0,1 pt: cualquier aumento de consumo —p. ej. A3-63— obliga a ampliar; con x 2,4/5,4 hay zona de A3 disponible).
+- Pendiente A3: regenerar `tanques_c04_A3.csv`/verificación MANT con z 1,857 y y_int 1,87 (corredor BAT 0,72 ≥ 0,60).
+
+## A4-45 | C0.4 | Cierre v8 con el arreglo A3-59/61 (estado: **propuesta**; Δ/KG/LCG recalculados con tabla A4 de pesos, modo SUMA)
+- Δ plena carga/salida/llegada **36,11 / 35,69 / 32,57 t** (v7 36,08/35,65/32,53; +0,035 t: línea de ejes +0,03 t). Rosca 30,46 t (margen 15 % = 3,97 t). GEN: no hay masa de grupo electrógeno en la tabla A4 (C0-15; la habilitación eléctrica es ELEC_HOTEL 0,100 t); el grupo `sistemas_electricos` 0,71 t es de A3: A3 debe confirmar que no incluye GEN.
+- T(Lw/2) **0,990 m** (Tpp 1,021 / Tpr 0,959), asiento **6,2 cm por popa** (salida 6,6; llegada 8,7 cm por proa). LCG 8,226 / 8,219 / 8,660 m; **LCG−LCB −0,76 / −0,83 / +1,31 % Lw** (llegada supera ±1 %: era +1,05; sin consecuencia en plena carga/salida; tolerable por consumo del combustible a popa de LCB, a vigilar). KG **1,818 / 1,832 / 1,862 m**; GMt sólido con asiento 2,97 / 2,96 / 2,62 m (sin asiento 2,87 / 2,84 / 2,77).
+- **Eje/hélice** (`eje_v8.py`, `arreglo_general.json`): ε(3D) **7,79°** (x-z 7,85°), planta 7,13°, ψ **13,83°**; huelgo punta–casco 3D **0,181 m = 0,201 D** (F19 0,15–0,20 D: **cumple**); cobertura estática 0,42 D (0,378 m) y calado navegacional 1,278 m < 1,4 m BWB (A3). Savitsky: eps_eje = 7,85 + 1,4 (rocker) = **9,25°** (v7 9,9°); η_o 0,58 sin crédito por ψ menor (+0,4 % [EST], A3-62: no incluido, conservador).
+- **Potencia 21 kn**: R 42,4 kN; P_E 458 kW; P_B 832 kW calma / 956 kW (+15 %); MCR req. 1 062 kW (+2,4 % vs 1 038; con η_o 0,62: 994 kW, −4,2 %) ⇒ **se mantiene 2 × 519 kW**; V al 90 % MCR 22,8 kn calma / 20,7 kn con +15 %. Consumo **11,52 L/MN = 242 L/h** diseño; **8,93 L/MN = 188 L/h** esperado.
+- **Autonomía 21 kn**: 4 150 L ⇒ **360 MN; 300 MN con reserva 20 %** (300,3: sin holgura); a 15,5 kn 397 MN (331 con reserva; orientativa). Esperado: 465 MN.
+- Nota de método: el 361/301 MN de v7 baja a 360/300 por Δ +0,035 t y eps 9,25° (consumo 11,49 → 11,52 L/MN).
+
+## A4-46 | C0.4 | Ganchos para A3-63 (parabrisas y deflectores de spray) (estado: **propuesta**)
+`cierre_v8.py`, bloque "PARÁMETROS EDITABLES": `EXTRAS_MASA` (lista de dict id/masa_t/x/y/z, sumada a la rosca antes del margen 15 %), `DELTA_R_KN` (resistencia extra a 21 kn, sumada a R_tot y P_E en todos los casos, también autonomía vs V), `EPS_EJE_KEEL`, `ETA_O_*`. Sensibilidad de referencia: +1 kN de R ⇒ +10,8 kW de P_E ⇒ ≈ +25 kW de MCR (+2,4 %) y ≈ −2,4 % de autonomía; **la reserva del 20 % no admite más de ≈ +0,03 kN o +0,01 L/MN sin ampliar tanque**. Al leer A3-63 (ver abajo) se carga y se re-ejecuta.
+
+## Valores canónicos C0 **v8 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v7**; en conflicto con cualquier valor previo prima esta)
+| ID | Variable | Valor | Origen |
+|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada (10 %) | **36,11 / 35,69 / 32,57 t** | A4-45 |
+| C0-02 | Rosca (margen 15 % = 3,97 t) / porte bruto | 30,46 t / 5,65 t | A4-45 |
+| C0-03 | T de diseño (Lw/2 con asiento, plena carga) | **0,990 m** (Tpp 1,021 / Tpr 0,959); hidrostático sin asiento 0,98 m; calado navegacional 1,278 m | A4-45, A3-59 |
+| C0-04 | LCG (plena / salida / llegada) | 8,226 / 8,219 / 8,660 m = 0,422 / 0,421 / 0,444 Lw | A4-45 |
+| C0-05 | LCG − LCB | −0,149 / −0,161 / +0,255 m (−0,76 / −0,83 / +1,31 % Lw) | A4-45 |
+| C0-06 | Asiento | 6,2 / 6,6 cm por popa / 8,7 cm por proa | A4-45 |
+| C0-07 | KG | 1,818 / 1,832 / 1,862 m | A4-45 |
+| C0-08 | KMt (casco P1, T 0,98 m) | 4,668 m | A3-35 |
+| C0-09 | GMt sólido sin / con asiento (plena / salida / llegada) | 2,87 / 2,97 · 2,84 / 2,96 · 2,77 / 2,62 m | A4-45 |
+| C0-10 | Resistencia y potencia a 21 kn | R 42,4 kN; P_E 458 kW; P_B 832 kW (calma) / 956 kW (+15 %); MCR req. 1 062 kW | A4-45 |
+| C0-11 | Potencia instalada | **2 × 519 kW = 1 038 kW** (req. +2,4 %; con η_o 0,62 −4,2 %); V 90 % MCR 22,8 kn calma / 20,7 kn con +15 % | A4-45 |
+| C0-12 | Consumo de diseño / esperado | 11,52 L/MN = 242 L/h / 8,93 L/MN = 188 L/h | A4-45 |
+| C0-13 | Combustible útil / autonomía 21 kn | **4 150 L** (2 × 2 075; z2 1,857 m, y 1,87–3,20, x 2,50–5,05) / **360 MN (300 MN con reserva 20 %; reserva real 20,1 %)** | A4-44/45 |
+| C0-13b | Autonomía a 15,5 kn | 397 MN (331 con reserva 20 %), 10,44 L/MN; orientativa | A4-45 |
+| C0-14 | Habilitación nueva + electricidad | 0,581 t + 0,100 t, sumadas a rosca | A4-36 |
+| C0-15 | Eléctrico | sin grupo electrógeno (GEN eliminado, A3-61); 2 alternadores 24 V 100 A; inversor 3 kVA; banco 24 V 200 Ah | A4-29 |
+| C0-16 | Tanques de agua | dulce 200 L / negras 120 L / grises 100 L | A3-37 |
+| C0-17 | Hélice / eje | sin túnel; D 0,90 m, 5 palas; hub (1,30; ±1,75; **0,152**); motores y 1,10, brida x **6,5**; descenso reductor 0,30 m [EST, sin fuente]; **ε 7,8°; ψ 13,8°**; huelgo punta–casco 0,20 D; cobertura 0,42 D | A4-42, A3-59, A4-45 |
+| C0-18 | Hueco sobre tanque de combustible | 0,52 m (≥ 0,50) | A4-44 |
+
+## Puntos NO cerrados (v8)
+1. Masas [EST] de habilitación (cubiertas por margen 15 %). 2. Descenso 0,30 m y ángulo máximo del reductor, límite 15° de Gerr, pérdida 0,25 %/° de ψ: sin fuente. 3. sfoc a carga parcial ×1,05 [EST]. 4. Reserva 20,1 % sin holgura: A3-63 (parabrisas/deflectores) puede obligar a ampliar tanque. 5. LCG−LCB llegada +1,31 % Lw. 6. Mantenimiento (A3-60): ESC_SM 0,25 m, extracción monobloc, TAD hueco 0,05 m: de A3.
+
+## Debate con Agente 3 (A4-44…46)
+A4 → A3: acepto P6,5 (motores +0,5 m; BH3 a 1,00 m es razonable: no recomiendo mover BH3). Tanque: apliqué tu propuesta (tope 1,857 m, y_int 1,87); regenerá `tanques_c04_A3.csv` y MANT. Estado: **propuesta A4, pendiente de A3**.
+## Pedidos al Agente 2 (v8)
+Sin nuevos; siguen vigentes los de v7/A4-40…43 (reductor angular, Gerr 15°, ABS/ISO hueco sobre tanque 0,5 m).

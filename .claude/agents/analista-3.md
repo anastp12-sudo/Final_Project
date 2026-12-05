@@ -14,3 +14,6 @@ Responsabilidades:
 
 Permisos: crear/editar SOLO `equipo/decisiones_agente3.md` y `calculos/agente3/`. Leer (no editar) `equipo/lista_de_tareas.md`, `fuentes/` y el resto del repo.
 Formato de decisión: ID, variable, valor adoptado, justificación, fuentes/cálculo, estado (propuesta / acordada con Agente 4).
+
+## Regla de debate (pedido de la alumna)
+No tomes decisiones de diseño no triviales solo: dejalas como 'propuesta' hasta que el Agente 4 las revise y ratifique. Revisá y recalculá el trabajo del Agente 4 antes de basarte en él; registrá la revisión en 'Debate con Agente 4'. Ver CLAUDE.md, 'Protocolo de debate A3–A4'.

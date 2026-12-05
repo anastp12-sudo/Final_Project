@@ -1,0 +1,41 @@
+Rosca sin margen y sin habilitacion nueva: 25.803 t ; margen vigente 15 % = 3.870 t (A3 lo reducia a 3.445 t para absorber 0,391 t)
+Items nuevos A3-40 + A3-41: 0.581 t (14 items) + electricidad A4 0.100 t = 0.681 t
+
+=== Cierre, modo ABSORBE (casco con P1: KMt 4.668 m; LCB 0,98 m = 8.385 m) ===
+Plena carga     Delta 35.482 t (rosca 29.829) | LCG 8.230 m = 0.4221 Lw | KG 1.821 | T(Lw/2) 0.982 m, asiento +6.3 cm (+popa) Tpp 1.014/Tpr 0.951 | LCG-LCB -0.152 m = -0.78 % Lw | KMt sin asiento 4.672, con asiento 4.781 | GMt sin asiento 2.851, con asiento 2.960, con SL 2.960
+Salida          Delta 35.058 t (rosca 29.829) | LCG 8.223 m = 0.4217 Lw | KG 1.835 | T(Lw/2) 0.977 m, asiento +6.7 cm (+popa) Tpp 1.010/Tpr 0.943 | LCG-LCB -0.165 m = -0.85 % Lw | KMt sin asiento 4.663, con asiento 4.781 | GMt sin asiento 2.828, con asiento 2.946, con SL 2.946
+Llegada (10 %)  Delta 31.937 t (rosca 29.829) | LCG 8.674 m = 0.4448 Lw | KG 1.866 | T(Lw/2) 0.950 m, asiento -8.9 cm (+popa) Tpp 0.906/Tpr 0.994 | LCG-LCB +0.260 m = +1.33 % Lw | KMt sin asiento 4.615, con asiento 4.462 | GMt sin asiento 2.749, con asiento 2.596, con SL 2.591
+
+=== Cierre, modo SUMA (casco con P1: KMt 4.668 m; LCB 0,98 m = 8.385 m) ===
+Plena carga     Delta 36.110 t (rosca 30.457) | LCG 8.226 m = 0.4218 Lw | KG 1.818 | T(Lw/2) 0.990 m, asiento +6.2 cm (+popa) Tpp 1.021/Tpr 0.959 | LCG-LCB -0.149 m = -0.76 % Lw | KMt sin asiento 4.683, con asiento 4.788 | GMt sin asiento 2.865, con asiento 2.970, con SL 2.970
+Salida          Delta 35.686 t (rosca 30.457) | LCG 8.219 m = 0.4215 Lw | KG 1.832 | T(Lw/2) 0.985 m, asiento +6.6 cm (+popa) Tpp 1.018/Tpr 0.952 | LCG-LCB -0.161 m = -0.83 % Lw | KMt sin asiento 4.675, con asiento 4.790 | GMt sin asiento 2.843, con asiento 2.958, con SL 2.958
+Llegada (10 %)  Delta 32.565 t (rosca 30.457) | LCG 8.660 m = 0.4441 Lw | KG 1.862 | T(Lw/2) 0.958 m, asiento -8.7 cm (+popa) Tpp 0.915/Tpr 1.002 | LCG-LCB +0.255 m = +1.31 % Lw | KMt sin asiento 4.631, con asiento 4.481 | GMt sin asiento 2.769, con asiento 2.619, con SL 2.614
+
+  Diferencia SUMA - ABSORBE en plena carga: Delta +0.628 t (+1.77 %), T +8.0 mm, LCG -0.004 m, KG -0.003 m
+  Margen de rosca: ABSORBE -> 3.445 t sobre 26.384 t = 13.1 % (< 15 % de A4-08) ; SUMA -> 3.973 t = 15,0 %
+
+=== Potencia a 21 kn (Savitsky acotado; mismos parametros que A4-25), Delta/LCG/KG de SUMA plena carga ===
+  eta_o 0.58: R 42.4 kN, P_E 458 kW, tau 4.10 gr, P_B calma 832, serv. 956, MCR req. 1062 (+2.4 % vs 1 038), MCR min 4.11 924; V al 90 % de 1 038 kW: 22.8 kn calma / 20.7 kn con +15 % mar
+  eta_o 0.62: R 42.4 kN, P_E 458 kW, tau 4.10 gr, P_B calma 778, serv. 895, MCR req. 994 (-4.2 % vs 1 038), MCR min 4.11 864; V al 90 % de 1 038 kW: 23.8 kn calma / 21.7 kn con +15 % mar
+  Consumo de diseno 11.52 L/MN = 242 L/h ; esperado 8.93 L/MN = 188 L/h (75 % MCR)
+  Tanque util layout_A4 (COMB_ES+COMB_BR) = 4150 L: autonomia 360 MN diseno (300 MN con reserva 20 %); 465 MN esperado. Requerido 300 MN x 1,2 x 11.52 = 4146 L
+  Tanque util 4083 L: consumo 300 MN x 11.518 L/MN = 3455 L -> reserva real 18.2 % ; autonomia 354 MN (295 MN con reserva 20 %)
+  Tanque util 4150 L: consumo 300 MN x 11.518 L/MN = 3455 L -> reserva real 20.1 % ; autonomia 360 MN (300 MN con reserva 20 %)
+  Adoptado: 4 150 L utiles (tanque largo x 2,5-5,05 m, z2 1.857 m): reserva 20.1 % (>= 20 %). Con el consumo esperado (8.93 L/MN): reserva 55 %
+
+=== Savitsky libre vs acotado (Lk <= Lw) con Delta/LCG/KG de plena carga v7 ===
+  libre: {'V_ms': 10.803324, 'Cv': np.float64(1.5201745194977838), 'tau': np.float64(3.2435231032178513), 'lam': np.float64(3.474481667212573), 'Lk': np.float64(22.913273384726292), 'Lk_Lw': np.float64(1.1750396607551945), 'lcp': np.float64(8.137702902101875), 'N_kN': np.float64(348.0923746268383), 'Rf_kN': np.float64(13.475722576276844), 'R_casco_kN': np.float64(33.1491761923585), 'R_apend_kN': np.float64(3.97790114308302), 'R_aire_kN': 1.406844151097957, 'R_tot_kN': np.float64(38.53392148653948), 'R_over_W': np.float64(0.10881680857010366), 'LD': np.float64(9.18975674016174), 'PE_kW': np.float64(416.2944388096476), 'Fn_L': np.float64(0.7812315206958667), 'Fn_vol': np.float64(1.905372748944496), 'Fn_B': np.float64(1.5201745194977838), 'V1': np.float64(10.718990481110923), 'T_empuje_kN': np.float64(33.95317140430781), 'validez': {'Cv_ok': np.True_, 'tau_ok': np.True_, 'lam_ok': np.True_, 'Lk_ok': np.False_}}
+  acotado: R 42.44 kN, P_E 458 kW, tau 4.10 gr, lk/lw 1.0000025258285465
+
+=== Calados plena carga v7 ===
+  T(Lw/2) 0.990 m ; Tpp 1.021 ; Tpr 0.959 ; asiento +6.2 cm por popa; LCF 7.858851657844143
+
+=== Autonomia vs V (Savitsky acotado, eta_o 0,58, +15 % mar, sfoc 0,215 (x1,05 si < 60 % MCR [EST, A3]), Delta/LCG/KG v7 plena carga, util 4 150 L) ===
+ V kn   R kN  PB serv  %MCR   sfoc   L/h   L/MN  aut MN c/res 20 % 350 MN: reserva %
+ 21.0   42.4      956    92  0.215   242  11.52     360        300                 3
+ 19.0   40.9      833    80  0.215   211  11.09     374        312                 7
+ 17.0   39.5      720    69  0.215   182  10.71     388        323                11
+ 16.0   38.8      666    64  0.215   168  10.53     394        328                13
+ 15.5   38.5      640    62  0.215   162  10.44     397        331                14
+ 15.0   38.2      614    59  0.226   163  10.88     381        318                 9
+ 14.0   37.6      565    54  0.226   150  10.71     387        323                11

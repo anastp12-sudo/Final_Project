@@ -544,7 +544,7 @@
   },
   "techo": {
    "x0": 7.8,
-   "x1": 12.8,
+   "x1": 13.25814157129579,
    "ymax": 1.6,
    "z": 5.05,
    "nota": "cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)"
@@ -993,10 +993,16 @@
     3.8000000000000003
    ],
    "tope": [
-    11.9,
-    4.8999999999999995
+    13.308,
+    4.95
    ],
-   "inclinacion_deg": 45.0
+   "inclinacion_deg_de_vertical": 15.0,
+   "sentido": "tope hacia proa (top out, A.708(17) 4.2: 10-25)",
+   "vidrio": "laminado 8+8 mm PVB (templado), tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m [EST]",
+   "visera_m": 0.308,
+   "limpiaparabrisas": "3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]",
+   "carga_olas_kPa": 25,
+   "nota": "A3-63"
   },
   "consola": {
    "x0": 12.2,
@@ -1640,12 +1646,12 @@
   },
   "visibilidad": {
    "proa": {
-    "14.0": 0.547,
-    "15.0": 0.029,
-    "16.0": -0.498,
-    "17.0": -1.037,
-    "18.0": -1.593,
-    "19.5": -2.47
+    "14.0": 0.772,
+    "15.0": 0.332,
+    "16.0": -0.116,
+    "17.0": -0.578,
+    "18.0": -1.057,
+    "19.5": -1.817
    },
    "popa": {
     "0.5": -0.078,
@@ -2725,8 +2731,20 @@
   },
   {
    "item": "Visibilidad de embarco (4.6.1)",
-   "valor": "proa: h_min 0.55 m en x=14; popa: 1.25 m en x=7",
+   "valor": "proa: h_min 0.77 m en x=14; popa: 1.25 m en x=7",
    "requisito": "ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",
+   "cumple": true
+  },
+  {
+   "item": "Parabrisas A3-63: inclinacion y visera",
+   "valor": "15 deg de la vertical, tope hacia proa (top out); tope x 13.31 z 4.95 = 1.15 m sobre la base; avance de visera 0.31 m < 13,5 (limite del area de embarco de proa)",
+   "requisito": "IMO A.708(17) 4.2: 10-25 deg de la vertical, tope hacia afuera (anti-reflejos); NO invade el area de embarco",
+   "cumple": true
+  },
+  {
+   "item": "Parabrisas A3-63: ojos del patron al borde superior",
+   "valor": "11.5 deg sobre la horizontal (borde x 13.31 z 4,95)",
+   "requisito": ">= 10 deg para ver balizas/proa de buques y señales",
    "cumple": true
   },
   {
