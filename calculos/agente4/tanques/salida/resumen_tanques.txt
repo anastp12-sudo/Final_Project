@@ -2,28 +2,28 @@ Fuente de geometria: zonas de tanques y espacios de calculos/agente3/salida_c04/
 
 === C0.4.3  Resumen de tanques (volumenes en litros; centros a llenado 98 % [LCG x desde espejo, TCG y + estribor, VCG z desde linea base]) ===
 tanque           fluido                           x1-x2   V geom V neto98   V util  masa t    LCG    TCG   VCG  IT m4
-COMB_ES          gasoil                      2.50- 5.00   2181.0   2073.2   2041.5   1.762   3.76   2.36  1.42  0.128
-COMB_BR          gasoil                      2.50- 5.00   2181.0   2073.2   2041.5   1.762   3.76  -2.36  1.42  0.128
+COMB_ES          gasoil                      2.50- 5.00   2181.0   2073.2   2041.5   1.762   3.76   2.36  1.44  0.128
+COMB_BR          gasoil                      2.50- 5.00   2181.0   2073.2   2041.5   1.762   3.76  -2.36  1.44  0.128
 ACEITE_LIMPIO    aceite lubricante limpio    3.55- 4.15    126.2    120.0    118.2   0.107   3.85  -0.80  1.03  0.026
 ACEITE_SUCIO     aceite sucio                3.55- 4.15    126.2    120.0    118.2   0.108   3.85   0.80  1.03  0.026
-SENTINAS_LODOS   sentinas y lodos            8.80- 9.40    105.2    100.0     98.5   0.095   9.10   0.00  0.21  0.026
-AGUA_DULCE       agua dulce                 11.20-12.00    210.4    200.0    196.9   0.200  11.59   1.26  0.69  0.036
-AGUAS_NEGRAS     aguas negras               10.30-11.10    126.3    120.0    118.2   0.121  10.69  -1.20  0.60  0.018
-AGUAS_GRISES     aguas grises               11.40-12.20    105.2    100.0     98.5   0.100  11.78  -1.17  0.61  0.012
+SENTINAS_LODOS   sentinas y lodos            8.80- 9.40    105.2    100.0     98.5   0.095   9.10   0.00  0.22  0.026
+AGUA_DULCE       agua dulce                 11.20-12.00    210.4    200.0    196.9   0.200  11.59   1.26  0.68  0.036
+AGUAS_NEGRAS     aguas negras               10.30-11.10    126.2    120.0    118.1   0.121  10.69  -1.20  0.59  0.018
+AGUAS_GRISES     aguas grises               11.40-12.20    105.2    100.0     98.5   0.100  11.79  -1.17  0.60  0.012
 
 === Espacios (compartimentos propuestos; limites a conciliar con los mamparos de A3) ===
 espacio                        x1-x2    V m3    LCG   VCG  nota
-E1_Local de servomotor y timone   0.00-  2.00   20.77   1.01  1.61  A3 E1; permeabilidad [EST] 0.95
-E2_Local de auxiliares y tanque   2.00-  5.50   38.01   3.76  1.56  A3 E2; permeabilidad [EST] 0.85
-E3_Sala de maquinas      5.50- 10.00   48.93   7.74  1.51  A3 E3; permeabilidad [EST] 0.85
-E4_Local de servicios (bajo cab  10.00- 14.00   39.94  11.95  1.56  A3 E4; permeabilidad [EST] 0.95
-E5_Panol de proa        14.00- 18.00   29.02  15.80  1.80  A3 E5; permeabilidad [EST] 0.6
-E6_Pique de proa y caja de cade  18.00- 20.89    6.67  18.89  2.21  A3 E6; permeabilidad [EST] 0.95
+E1_Local de servomotor y timone   0.00-  2.00   20.41   1.01  1.62  A3 E1; permeabilidad [EST] 0.95
+E2_Local de auxiliares y tanque   2.00-  5.50   37.60   3.76  1.57  A3 E2; permeabilidad [EST] 0.85
+E3_Sala de maquinas      5.50- 10.00   48.74   7.74  1.51  A3 E3; permeabilidad [EST] 0.85
+E4_Local de servicios (bajo cab  10.00- 14.00   40.25  11.96  1.56  A3 E4; permeabilidad [EST] 0.95
+E5_Panol de proa        14.00- 18.00   29.83  15.81  1.78  A3 E5; permeabilidad [EST] 0.6
+E6_Pique de proa y caja de cade  18.00- 20.89    6.77  18.88  2.19  A3 E6; permeabilidad [EST] 0.95
 
 === Validacion del modulo ===
-  volumen bajo z=0,98 sumando espacios: 34.050 m3 vs casco.hidrostaticas 34.049 m3 (dif +0.00 %); el rango x 0-20,9 cubierto
-  COMB_ES 50 % V=1090 L, escora  0 gr: nivel en el centro 1.444 m; V 1090.5 L; TCG +2.323 m; VCG 1.173 m; I_T 0.128 m4
-  COMB_ES 50 % V=1090 L, escora  5 gr: nivel en el centro 1.236 m; V 1090.5 L; TCG +2.334 m; VCG 1.173 m; I_T 0.131 m4
-  COMB_ES 50 % V=1090 L, escora 10 gr: nivel en el centro 1.025 m; V 1090.5 L; TCG +2.344 m; VCG 1.174 m; I_T 0.134 m4
-  COMB_ES 50 % V=1090 L, escora 20 gr: nivel en el centro 0.577 m; V 1090.5 L; TCG +2.368 m; VCG 1.181 m; I_T 0.000 m4
+  volumen bajo z=0,98 sumando espacios: 34.034 m3 vs casco.hidrostaticas 34.033 m3 (dif +0.00 %); el rango x 0-20,9 cubierto
+  COMB_ES 50 % V=1090 L, escora  0 gr: nivel en el centro 1.464 m; V 1090.5 L; TCG +2.324 m; VCG 1.193 m; I_T 0.128 m4
+  COMB_ES 50 % V=1090 L, escora  5 gr: nivel en el centro 1.257 m; V 1090.5 L; TCG +2.334 m; VCG 1.193 m; I_T 0.132 m4
+  COMB_ES 50 % V=1090 L, escora 10 gr: nivel en el centro 1.045 m; V 1090.5 L; TCG +2.345 m; VCG 1.195 m; I_T 0.135 m4
+  COMB_ES 50 % V=1090 L, escora 20 gr: nivel en el centro 0.597 m; V 1090.5 L; TCG +2.369 m; VCG 1.201 m; I_T 0.000 m4
   caja de prueba 1,0 x 1,0 x 1,0 m dentro del casco: V = 1.0000 m3 (analitico 1,0000); I_T al 50 % = 0.0833 (analitico 0.0833)

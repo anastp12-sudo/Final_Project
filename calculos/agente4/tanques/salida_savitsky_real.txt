@@ -1,15 +1,15 @@
-Geometria real (casco.py): b medio 0-0,6Lw = 5.153 m; b medio 0,25-0,6Lw = 5.025 m; beta(CG x=8,06) = 19.14 gr; beta medio 0-0,6Lw = 18.44 gr; rocker: cuerda 1.23 gr
+Geometria real (casco.py): b medio 0-0,6Lw = 5.153 m; b medio 0,25-0,6Lw = 5.025 m; beta(CG x=8,06) = 19.14 gr; beta medio 0-0,6Lw = 18.44 gr; rocker: cuerda 1.38 gr
 caso                                                           Delta t  R_T kN  PE kW PB_serv  MCR kW  dMCR %   tau Lk/Lw V90 kn LCG/Lw
 A4-08 acordado (b 5,45; beta 19; eps 6)                          34.88    41.5    448     934    1038    +0.0  4.00  1.00   23.1  0.414
 geom. real: b 5,45; beta 19,1                                    34.90    41.6    449     937    1041    +0.3  4.01  1.00   23.1  0.413
 b 5,25; beta 19,1                                                34.85    41.3    446     930    1033    -0.5  4.03  1.00   23.2  0.414
 b 5,15 (medio 0-0,6Lw); beta 19,1                                34.82    41.1    444     926    1029    -0.8  4.03  1.00   23.2  0.414
 b 5,05 (5,25-0,2); beta 19,1                                     34.80    41.0    442     923    1025    -1.2  4.04  1.00   23.3  0.414
-b 5,45; beta 19,1; rocker (eps 7,2)                              34.88    41.4    448     934    1038    -0.0  4.00  1.00   23.1  0.414
-b 5,25; beta 19,1; rocker (eps 7,2)                              34.83    41.1    444     927    1030    -0.8  4.02  1.00   23.2  0.414
-b 5,15; beta 19,1; rocker (eps 7,2)  [ADOPTADO como real]        34.80    41.0    443     923    1026    -1.1  4.03  1.00   23.3  0.414
-b 5,15; beta 18,4 (medio 0-0,6Lw); rocker                        34.70    40.4    437     910    1012    -2.5  3.95  1.00   23.5  0.414
-b 5,05; beta 16 (espejo); rocker [cota inferior de P]            34.38    38.5    416     867     964    -7.1  3.71  1.00   24.2  0.415
-b 5,45; beta 20 (media nave); rocker [cota superior de P]        35.00    42.1    455     950    1055    +1.7  4.10  1.00   22.9  0.413
+b 5,45; beta 19,1; rocker (eps 7,2)                              34.88    41.4    448     933    1037    -0.1  4.00  1.00   23.1  0.414
+b 5,25; beta 19,1; rocker (eps 7,2)                              34.83    41.1    444     927    1029    -0.8  4.02  1.00   23.2  0.414
+b 5,15; beta 19,1; rocker (eps 7,2)  [ADOPTADO como real]        34.80    41.0    443     923    1026    -1.2  4.03  1.00   23.3  0.414
+b 5,15; beta 18,4 (medio 0-0,6Lw); rocker                        34.70    40.4    436     910    1011    -2.6  3.95  1.00   23.5  0.414
+b 5,05; beta 16 (espejo); rocker [cota inferior de P]            34.37    38.5    416     867     963    -7.2  3.70  1.00   24.2  0.415
+b 5,45; beta 20 (media nave); rocker [cota superior de P]        35.00    42.1    455     949    1055    +1.6  4.10  1.00   22.9  0.413
 Nota: V90 = velocidad a 90 % de 1 038 kW (MCR adoptada A4-10) con la geometria del caso; criterio 4.11 >= 21 kn.
-Rango de MCR sobre la banda de geometria: 964-1055 kW (-7.1 % / +1.7 %) respecto de 1 038 kW (cierre completo de pesos incluido).
+Rango de MCR sobre la banda de geometria: 963-1055 kW (-7.2 % / +1.6 %) respecto de 1 038 kW (cierre completo de pesos incluido).

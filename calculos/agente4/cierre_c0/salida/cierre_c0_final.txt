@@ -1,0 +1,35 @@
+=== (1) Solapes de tanques de A4 (cajas rectas, sin recorte del casco = conservador) ===
+pares verificados: 132; solapes: ninguno
+tanques que cruzan un mamparo estanco: ninguno
+
+=== (2) Potencia con el arreglo final (Savitsky acotado, geometria real b 5,15 / beta 19,14, rocker 1,4 gr) ===
+eje eps gr  eta_G  MCR kW  dMCR % PB_serv V90(1038) kn V21 %MCR
+      7.23   0.97    1039    +0.1     935         23.1     78.4
+      7.23   0.96    1050    +1.2     945         22.9     79.2
+      7.23   0.95    1061    +2.2     955         22.8     80.0
+      9.90   0.97    1034    -0.4     930         23.2     77.9
+      9.90   0.96    1045    +0.6     940         23.0     78.8
+      9.90   0.95    1056    +1.7     950         22.9     79.6
+     12.50   0.97    1028    -0.9     926         23.3     77.5
+     12.50   0.96    1039    +0.1     935         23.1     78.3
+     12.50   0.95    1050    +1.2     945         22.9     79.2
+Eje angular (9,9 gr con rocker): MCR 1034 kW con eta_G 0,97 y 1045 kW con 0,96 (+0.6 %); V a 90 % de 1 038 kW: 23.2 / 23.0 kn (>= 21: 4.11 cumple).
+Peso: el reductor angular suma ~+0,05-0,10 t por linea [EST, no verificado]; el margen de diseno de rosca (3,87 t) lo absorbe; efecto en LCG < 0,01 Lw (0,2 t a x ~ 6,5 m, 35 t).
+Peor caso eta_G 0,95: MCR 1056 kW (+1.7 %). Con 2 x 519 kW = 1 038 kW el 4.11 se cumple igual; el margen de servicio absorbe hasta eta_G ~0,96.
+
+=== (3) Comparacion A3 vs A4 ===
+Delta Salida t             A3    34.810 | A4    34.810 | dif +0.000 t -> coincide
+LCG Salida m               A3     8.171 | A4     8.171 | dif +0.000 m -> coincide
+KG Salida m                A3     1.853 | A4     1.853 | dif +0.000 m -> coincide
+T Salida m                 A3     0.972 | A4     0.972 | dif +0.000 m -> coincide
+LCG-LCB Salida m           A3    -0.219 | A4    -0.219 | dif +0.000 m -> coincide
+GMt solido Salida m        A3     2.982 | A4     2.982 | dif +0.000 m -> coincide
+Delta Llegada t            A3    31.741 | A4    31.741 | dif +0.000 t -> coincide
+LCG Llegada m              A3     8.615 | A4     8.615 | dif +0.000 m -> coincide
+KG Llegada m               A3     1.878 | A4     1.878 | dif +0.000 m -> coincide
+T Llegada m                A3     0.946 | A4     0.946 | dif +0.000 m -> coincide
+LCG-LCB Llegada m          A3     0.205 | A4     0.205 | dif +0.000 m -> coincide
+GMt solido Llegada m       A3     2.638 | A4     2.638 | dif +0.000 m -> coincide
+
+=== (4) Checklist final (50 filas): {'cumple': 25, 'a verificar en etapa posterior': 25} ===
+Cobertura de helice 0,30 m = 0,36 D (< 0,5 D deseable, A3-30): no es requisito de 4.4-4.9; riesgo de ventilacion abierto para C2.

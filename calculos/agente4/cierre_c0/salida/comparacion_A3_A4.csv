@@ -1,0 +1,13 @@
+variable,A3,A4,dif,unidad,estado
+Delta Salida t,34.81,34.81,0.0,t,coincide
+LCG Salida m,8.171,8.171,0.0,m,coincide
+KG Salida m,1.853,1.853,0.0,m,coincide
+T Salida m,0.972,0.972,0.0,m,coincide
+LCG-LCB Salida m,-0.219,-0.219,0.0,m,coincide
+GMt solido Salida m,2.982,2.982,0.0,m,coincide
+Delta Llegada t,31.741,31.741,0.0,t,coincide
+LCG Llegada m,8.615,8.615,0.0,m,coincide
+KG Llegada m,1.878,1.878,0.0,m,coincide
+T Llegada m,0.946,0.946,0.0,m,coincide
+LCG-LCB Llegada m,0.205,0.205,0.0,m,coincide
+GMt solido Llegada m,2.638,2.638,0.0,m,coincide

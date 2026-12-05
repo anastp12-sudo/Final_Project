@@ -376,3 +376,54 @@ Decisión de la alumna: **no usar los datos de combustible/autonomía de su Exce
 3. Ordenanzas de Prefectura sobre aguas residuales y sentinas para embarcaciones < 400 GT y < 15 personas (MARPOL Anexo I/IV, u otra norma aplicable, no verificada) y requisitos de tanque de aguas negras/grises.
 4. Confirmación con la Prefectura de la interpretación de 4.4.2.1 vs 4.5 (brazolas de 450 mm en cubierta de embarco) y de la aplicación por analogía de 4.8.3 al gasoil.
 5. Peso y volumen real de aceite de cárter de los motores elegidos (Scania DI13 / Volvo D16MH) y de los filtros/separadores Racor.
+
+
+---
+# C0.3.6 / C0.4.6 – Ratificación final de A4 sobre el arreglo y casco actualizados (A3-30)
+Reproducir: `cd calculos/agente4/tanques && python3 run_tanques.py && python3 cierre_tanques.py && python3 checklist_c044.py`, luego `cd ../cierre_c0 && python3 cierre_c0_final.py` (salidas en `tanques/salida/` y `cierre_c0/salida/`). Los módulos leen `casco_params.json` y `arreglo_general.json` de A3 directamente; no hizo falta modificarlos. Casco: LCB 0,430 Lw, cabina 0,5 m a popa (x 7,5–13,0), motores x 6,0–8,5 con reductor angular, ejes 8,5°.
+
+## A4-20 | Ratificación del cierre (estado: **acordada con Agente 3**)
+- **Δ, T, LCG−LCB, KG** (salida/llegada): idénticos a `condiciones_carga_c04_A3.csv` (12 magnitudes comparadas, dif. 0,000; `cierre_c0/salida/comparacion_A3_A4.csv`). Salida: Δ 34,810 t, T 0,972 m (Tpp 1,014 / Tpr 0,930), LCG 8,171 m = 0,419 Lw, LCG−LCB −0,219 m = −1,13 % Lw (8,4 cm por popa), KG 1,853 m. Llegada (10 %): Δ 31,741 t, T 0,946 m, LCG 8,615 m = 0,442 Lw, LCG−LCB +0,205 m = +1,05 % Lw (7,1 cm por proa), KG 1,878 m. Plena carga: Δ 35,234 t, −1,06 % Lw; media carga +0,03 %; llegada operativa +0,67 %. **Todas las condiciones dentro de ±1,13 % Lw** (criterio ±1 % de A4-05/A4-18: la salida lo excede en 0,13 % Lw = 2,5 cm de asiento; se acepta como trimado por popa moderado, ver nota). El objetivo estricto ±0,5 % no se cumple en salida ni llegada (rango de LCG por consumo de combustible 0,44 m = 2,2 % Lw con combustible a popa).
+- **Nota sobre GMt**: A3 informa KMt 4,693 m (casco sin asiento, T 0,98 m) y GMt 2,98 m; el GMt sale de KMt = 4,834 m del equilibrio **con el asiento real por popa** (el volumen de cuña de popa aumenta BMt). Con quilla paralela GMt sólido de salida sería ≈ 2,84 m. Ambos son preliminares (C1 evalúa estabilidad); el valor alto (rolido rápido) persiste.
+- **Tanques sin solapes**: 132 pares (tanques entre sí, vs equipos, vs motores de `arreglo_general.json`, cajas rectas sin recorte del casco): **ninguno**; ningún tanque cruza un mamparo estanco. Volúmenes: combustible 2 × 2 181 L geom. (4 146 L netos al 98 %, **4 083 L útiles** = 3,47 t); agua dulce 200 L; negras 120; grises 100; aceite limpio/sucio 120/120; sentinas 100.
+- **Potencia** (Savitsky acotado, b 5,15, β 19,14°, Δ 35,23 t): eje 8,5° + rocker 1,4° = 9,9° ⇒ **MCR 1 034 kW con ηG 0,97 (−0,4 %)**; con ηG 0,96: 1 045 kW (+0,6 %); con 0,95: 1 056 kW (+1,7 %); eje directo 11,1°: 1 028 kW. 4.11: velocidad a 90 % de 1 038 kW = 23,2 kn (ηG 0,97) / 23,0 kn (0,96): **cumple**. **Se mantiene 2 × 519 kW**; el reductor angular tiene ηG ≈ 0,96–0,97 [EST, a confirmar con la ficha del fabricante]; la diferencia queda dentro del margen de servicio (15 %). Peso extra del reductor angular ≈ 0,05–0,10 t por línea [EST], absorbido por el margen de diseño de rosca (3,87 t); LCG sin cambio apreciable (< 0,01 Lw).
+- **Checklist normativo (50 filas)** sobre el arreglo final: **25 cumple, 0 no cumple, 25 a verificar en etapa posterior** (`cierre_c0/salida/checklist_C044_final.csv`: columnas `estado_final` y `evidencia_arreglo_final`). Los 25 pendientes son de C3/C4/C5 (estructura, especificación, alarmas, detección, MOB, equipos) o de interpretación de la Prefectura: brazolas de 450 mm vs 4.4.2.1 (filas 4.4.2.1 y 4.5 pasahombres). La fila 4.8.3 pasa a "cumple" (tanques a x ≤ 5,0 m, a popa de la cabina; gasoil). Fuera del checklist: cobertura de hélice 0,36 D (< 0,5 D) = riesgo de ventilación, para C2.
+- **Pedido de A3 (reductor angular)**: no hay en `fuentes/` la ficha del ZF 665 angular ni la altura cigüeñal–cárter de DI13/D16MH: siguen [EST] (descenso 0,22 m, 0,55 m) ⇒ nuevo pedido al Agente 2.
+- **Pedido de A3 (contraste Series 62/Mercier a 12–16 kn)**: **NO cerrado**. Mercier–Savitsky solo vale para Fn∇ 1–2 (10,8–21,6 kn) y es una cota alta (A4-09, +40 a +81 %), sin coeficientes de Series 62 en `fuentes/`; la autonomía a 15–16 kn es una cota basada en Savitsky acotado.
+
+## Debate con Agente 3 (C0.4.6) – ratificación
+- Ratifico A3-30: LCB 0,430 Lw + cabina 0,5 m a popa cierra el trimado; mis números re-ejecutados coinciden con `condiciones_carga_c04_A3.csv` y `valores_finales_C0.md`. Los scripts de A3 importan mis módulos y mis scripts leen sus JSON: coincidencia **no independiente en cuanto a datos de entrada**, pero sí en la verificación de equilibrio (mi `fsolve` con `casco.py`).
+- Reservas: (a) trimado de salida 0,13 % Lw sobre el ±1 %; (b) escotillas de motor 1,9 m para un conjunto de 2,5 m (extracción inclinada) a confirmar con el fabricante; (c) brazolas vs 4.4.2.1 a la Prefectura; (d) cobertura de hélice y ventilación en C2.
+
+## Valores finales C0 – ratificados por A4
+| Variable | Valor A4 | Valor A3 (`valores_finales_C0.md`) | Dif. |
+|---|---|---|---|
+| LOA / Lw / B / b máx / D | 21,00 / 19,50 / 6,00 / 5,45 / 2,45 m | ídem | 0 |
+| T casco (mar 1,025) / T total con hélices | 0,98 / 1,15 m | ídem | 0 |
+| Δ de diseño (cierre ascendente rosca + DW) | 34,88 t (∇ 34,03 m³) | 34,88 t | 0 |
+| Rosca / LCG / KG | 29,64 t / 8,57 m (0,439 Lw) / 1,831 m | 29,64 t / 8,57 m / 1,83 m | 0 |
+| Δ salida (consumibles 100 %, residuos 0) / plena carga (residuos 100 %) / llegada 10 % | 34,81 / 35,23 / 31,74 t | 34,81 / 35,23 / (31,74) | 0 |
+| LCG salida / llegada | 8,171 m (0,419 Lw) / 8,615 m (0,442 Lw) | 8,17 / 8,62 m | 0 |
+| LCB (T 0,98) / LCG−LCB salida / llegada | 8,385 m (0,430 Lw) / −1,13 % / +1,05 % Lw | ídem | 0 |
+| KG salida / llegada | 1,853 / 1,878 m | ídem | 0 |
+| KMt / GMt sólido salida / llegada | 4,834 / 2,98 y 4,517 / 2,64 m (KMt de equilibrio con asiento; sin asiento 4,693 m) | KMt 4,693 (tabla) y GMt 2,98 / 2,64 | **mismo GMt; A3 tabula KMt sin asiento. Vale GMt con asiento, ambos preliminares** |
+| PE / R a 21 kn | 446 kW / 41,3 kN | 446 kW / 41,3 kN | 0 |
+| P_B calma / con margen 15 % | 809 / 930 kW | ídem | 0 |
+| MCR instalada | 2 × 519 = 1 038 kW (requerida 1 034–1 045 kW, ηG 0,97–0,96) | 1 038 kW (1 034) | 0 |
+| V al 90 % MCR (4.11) | 23,1 kn | 23,1 kn | 0 |
+| Combustible útil / tanque geom. | 4 083 L (3,47 t) / 4 362 L | ídem | 0 |
+| Consumo a 21 kn | 11,1 L/MN (232 L/h) | ídem | 0 |
+| Tanques de servicio | agua 200, negras 120, grises 100, aceite 120+120, sentinas 100 L | ídem | 0 |
+| Checklist 50 filas | 25 cumple / 0 no cumple / 25 a verificar | (A3: `verificaciones_c04.csv`, 21 filas, 20 cumple, 1 riesgo C2) | complementarios |
+Valores no cerrados: Series 62/Mercier a 12–16 kn; fichas reales de reductor angular, motor y ηG; cobertura de hélice (C2); GMt/estabilidad (C1).
+
+## Para el Agente 5 (C0.4.6) – archivos exactos (rutas desde `calculos/agente4/`)
+- **Pesos y centros**: `tanques/salida/tabla_pesos_centros_c04.csv` (todos los ítems por condición: plena carga, salida, media, llegada operativa, llegada), `tanques/salida/condiciones_carga_c04.csv` (Δ, LCG, KG, T, asiento, KMt, GM por condición), `tanques/salida/cierre_kg_lcg_trim_c04.txt`, `salida/tabla_pesos_centros_final.csv` (A4-08, rosca/DW de referencia sin arreglo).
+- **Tanques**: `tanques/salida/tanques_A4.json`, `resumen_tanques.csv/.txt`, `tabla_<TANQUE>.csv` (8 tablas de sondaje/volumen/centros/superficie libre), `espacios_A4.csv`, `tanques_planta_perfil.png`, `tanques_curvas.png`, `validacion.json`.
+- **Curva R–V y potencia**: `salida/curva_R_PE_V_opcionB.png`, `salida/resultados_cierre_final_opcionB.txt` (tabla R, P_E, P_B por velocidad), `tanques/salida_savitsky_real.txt`, `cierre_c0/salida/cierre_c0_final.txt` (sensibilidad ηG y ángulo de eje; 4.11).
+- **Checklist normativo (50 filas, final)**: `cierre_c0/salida/checklist_C044_final.csv` (el inicial está en `tanques/salida/checklist_C044.csv`).
+- **Comparación A3–A4**: `cierre_c0/salida/comparacion_A3_A4.csv`. Tabla única de valores: la sección "Valores finales C0 – ratificados por A4" de este archivo (coincide con `calculos/agente3/salida_c04/valores_finales_C0.md`).
+- Texto: A4-13 a A4-20. Para el informe: GMt alto (≈ 3 m) es preliminar; la autonomía a 15–16 kn es cota; los 25 puntos del checklist pendientes son de C3–C5.
+
+## Pedidos al Agente 2 (nuevos, C0.4.6)
+- Ficha del reductor angular ZF 665 (o equivalente): peso, descenso del eje de salida, rendimiento ηG; altura cigüeñal–cárter y peso de Scania DI13 / Volvo D16MH; coeficientes de Series 62/Compton para 12–16 kn.
