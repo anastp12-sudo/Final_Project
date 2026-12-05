@@ -1,0 +1,56 @@
+=== 1. R2 (espacio log-log) de las regresiones de la muestra ===
+  Delta = k (LOA*B)^a : n=17, a=1.188, sigma_ln=0.18, R2=0.55
+  P_inst = k (Delta*V)^a : n=45, a=0.507, sigma_ln=0.26, R2=0.29  (Delta imputado con la regresion anterior en parte de los puntos)
+
+=== 2. Casco aluminio 5083-H116 (rho 2700): escantillonado preliminar (area x espesor x densidad) ===
+  Areas de chapeado (casco.py A3): fondo 86.5 m2, costados 71.8 m2, cubierta 107.8 m2; areas de mamparos BH0-BH5: 9.9, 10.5, 10.9, 10.6, 9.4, 4.6 m2
+  Espesores: fondo/costado/cubierta [mm] por criterio de panel t = s*sqrt(0,5*p/sigma) con s 0,35-0,40 m, sigma adm 100 MPa [EST], p fondo ~50-65 kPa, costado ~25-35 kPa, cubierta ~12-18 kPa [EST]; ISO 12215-5 NO disponible (pedido a A2)
+  [bajo   ] chapa  3.77 + rigid.  1.32 + mamparos 1.02 + quilla/roda/pantoque 0.69 + camas 0.35 + pisos interiores 0.95 + tanques estruct. 0.47 =  8.56 x1,06 =  9.08 t
+  [central] chapa  4.49 + rigid.  2.02 + mamparos 1.02 + quilla/roda/pantoque 0.69 + camas 0.35 + pisos interiores 1.12 + tanques estruct. 0.55 = 10.23 x1,06 = 10.85 t
+  [alto   ] chapa  5.01 + rigid.  2.76 + mamparos 1.02 + quilla/roda/pantoque 0.69 + camas 0.35 + pisos interiores 1.35 + tanques estruct. 0.66 = 11.83 x1,06 = 12.54 t
+  Casco vigente (K = 0,050 t/m3 x Lw*B*D, 'calibrado' con muestra, R2=0.55): 14.33 t  -> bottom-up central 10.85 t (banda 9.1-12.5); vigente / central = 1.32
+
+=== 3. Cadena de potencia (reproduce v9) ===
+  W 36.597 t: R 43.0 kN, P_E 465 kW, P_B calma 844, serv. +15 % 970, MCR req. = P_Bserv/0,90 = 1078 kW (instalada 1 038: +3.8 %)
+
+  3a. MCR requerida [kW] vs eta_o y margen de servicio (W 36,6 t; R Savitsky acotado)
+   eta_o  | ms 10 %  | ms 15 %  | ms 20 %
+   0.55   |    1087   |    1137   |    1186  
+   0.58   |    1031   |    1078   |    1125  
+   0.60   |     997   |    1042   |    1087  
+   0.62   |     964   |    1008   |    1052  
+   0.65   |     920   |     962   |    1004  
+   0.68   |     879   |     919   |     959  
+
+  3b. Efecto de la masa de casco (rosca +15 % de margen SUMA): MCR req. [kW], consumo [L/MN] y reserva con 4 315 L
+   caso                     W [t]   R [kN]  MCR(eta 0,58)  MCR(eta 0,62)  L/MN   reserva 4 315 L
+   bajo                      30.55    35.8         896           838    9.71    48.1 %
+   central                   32.59    38.1         955           893   10.35    38.9 %
+   alto                      34.53    40.5        1014           948   10.99    30.9 %
+   vigente (K=0,05)          36.60    43.0        1078          1008   11.68    23.1 %
+   vigente +10 % rosca       39.68    47.0        1178          1102   12.76    12.7 %
+
+  3c. Combinaciones desfavorables / favorables
+   base v9                                      MCR req.   1078 kW ( +3.8 % vs 1 038;  -2.2 % vs 1 102)
+   eta_o 0,55                                   MCR req.   1137 kW ( +9.5 % vs 1 038;  +3.1 % vs 1 102)
+   eta_o 0,62                                   MCR req.   1008 kW ( -2.9 % vs 1 038;  -8.5 % vs 1 102)
+   eta_G 0,95 (reductor angular)                MCR req.   1101 kW ( +6.0 % vs 1 038;  -0.1 % vs 1 102)
+   R libre (-9,5 %)                             MCR req.    975 kW ( -6.0 % vs 1 038; -11.5 % vs 1 102)
+   R +20 % (cota NTUA/M-S, orden de magnitud)   MCR req.   1293 kW (+24.6 % vs 1 038; +17.4 % vs 1 102)
+   R +30 %                                      MCR req.   1401 kW (+35.0 % vs 1 038; +27.1 % vs 1 102)
+   casco bottom-up alto + eta 0,58              MCR req.   1014 kW ( -2.3 % vs 1 038;  -8.0 % vs 1 102)
+   casco vigente +10 % rosca                    MCR req.   1178 kW (+13.4 % vs 1 038;  +6.9 % vs 1 102)
+   eta_o 0,62 + casco central                   MCR req.    893 kW (-13.9 % vs 1 038; -18.9 % vs 1 102)
+   eta_o 0,55 + R libre                         MCR req.   1029 kW ( -0.9 % vs 1 038;  -6.7 % vs 1 102)
+
+=== 4. eta_o: cota fisica (teoria de cantidad de movimiento) y rango practico ===
+   w=t=0.00: Va 10.80 m/s, T/helice  21.5 kN, C_Th 0.566, eta_ideal 0.888; con eta_o/eta_i = 0,75 -> 0.666; 0,80 -> 0.711; 0,85 -> 0.755
+   w=t=0.05: Va 10.26 m/s, T/helice  22.7 kN, C_Th 0.660, eta_ideal 0.874; con eta_o/eta_i = 0,75 -> 0.656; 0,80 -> 0.699; 0,85 -> 0.743
+   w=t=0.10: Va  9.72 m/s, T/helice  23.9 kN, C_Th 0.776, eta_ideal 0.857; con eta_o/eta_i = 0,75 -> 0.643; 0,80 -> 0.686; 0,85 -> 0.729
+   -> 0,58 NO sale de ninguna fuente de fuentes/: queda como supuesto de diseno conservador (cota fisica ideal ~0,87; practica 0,58-0,68 por cavitacion Z=5/Ae/A0~0,6 e inclinacion psi 13,8 grados). Se verifica en C2 con diagrama de helice (B-series) y ficha del fabricante.
+
+=== 5. Motores y reductores (ficha vs modelo) ===
+   Motores Scania DI13 (ficha F04 'motores_preliminar.md': 1 285-1 295 kg seco, el mismo bloque para 331-772 kW): 2 x 1,295 = 2.590 t (independiente del rating)
+   + 2 reductores angulares de 0.25 t c/u [NV, sin ficha] = 3.09 t (modelo vigente 2,958 t = 2,85 kg/kW)
+   + 2 reductores angulares de 0.35 t c/u [NV, sin ficha] = 3.29 t (modelo vigente 2,958 t = 2,85 kg/kW)
+   + 2 reductores angulares de 0.45 t c/u [NV, sin ficha] = 3.49 t (modelo vigente 2,958 t = 2,85 kg/kW)

@@ -1063,3 +1063,81 @@ Ratifico A3-78 (A3: 0,34–0,37 t brutas con área real 4,96 m²; A4: 0,32+0,03 
 
 ### A4-62 | Tabla canónica
 **Confirmo la tabla "Valores canónicos C0 v9 (FINAL)" como ÚNICA vigente** (sin cambios de valores en esta ronda; v1–v8 superadas). Estado: A4-53, 54, 56, 57, 59 y el cierre v9 = **acordada con A3**; A4-60 = acordada con A3 con las condiciones indicadas (pendiente de su confirmación escrita). Cambios concretos pedidos a A3: ver A4-60 (2: conexiones en cara de pasillo + paneles de cucheta; 3: parche de cubierta ≥ 2,2 × 1,3 m + cáncamos SWL ≥ 2 t; 1: lado de servicio hacia crujía) y regenerar condiciones de carga. Pedido a A2: manual de instalación/servicio del Volvo D16 y Scania DI13 (envolvente, lado de servicio, espacio de extracción).
+
+
+---
+# Auditoría regla R² ≥ 0,8 (CLAUDE.md "Regla de regresiones") – Agente 4, 2026-12-05
+Reproducir: `cd calculos/agente4/auditoria_r2 && python3 -I auditoria_r2.py` (salida `salida/auditoria_r2.txt`; usa `casco_areas.py`, geometría de A3). Estado de todo lo nuevo: **propuesta** (a debatir con A3; A4 no decide solo). Las tablas "Valores canónicos C0 v9" NO se modificaron: la reclasificación se agrega encima.
+
+## A4-63 | Auditoría: regresiones propias con R² medido
+- Δ = k·(LOA·B)^a: n = 17, a 1,19, σ_ln 0,18, **R² = 0,55** (log-log). P_inst = k·(Δ·V)^a: n = 45, σ_ln 0,26, **R² = 0,29** (el "0,42" citado era de otra versión de la muestra; con la muestra actual da 0,29; ambos < 0,8). Rango: 15–22 m, mezcla de materiales y velocidades de 22–30 kn.
+- **Veredicto**: ninguna de las dos sirve como dato. Δ = 36,6 t del cierre **no** se contrasta con la regresión de Δ y la potencia de 1 038 kW **no** se respalda con la regresión de potencia (se usaba como "consistente con 1 070 kW", A4-09/A4-10): esas frases quedan retiradas. Se conservan solo como orden de magnitud ("la muestra instala 2 × 380–600 kW para 22–28 kn").
+- El coeficiente K_casco = 0,050 t/m³ ("calibrado con la muestra", Watson/Parsons no verificado, F03) hereda R² = 0,55 ⇒ **no es dato**.
+
+## A4-64 | Casco de aluminio: escantillonado preliminar (reemplaza K·Lw·B·D)
+Método (física, no regresión): masa = Σ área × espesor × ρ (5083-H116, 2 700 kg/m³) + rigidizadores + mamparos + elementos locales. Áreas de `casco.py` de A3: fondo 86,5 m², costados 71,8 m², cubierta 107,8 m²; mamparos BH0–BH5 (A3) 9,9/10,5/10,9/10,6/9,4/4,6 m². Espesores por panel t = s·√(0,5·p/σ), s 0,35–0,40 m, σ adm 100 MPa, p fondo 50–65 kPa, costado 25–35 kPa, cubierta 12–18 kPa: **p y σ son [EST] (ISO 12215-5 no está en `fuentes/`, pedido a A2)**.
+| Caso | Espesores fondo/costado/cubierta | Chapa | Rigid. | Mamparos | Quilla/roda/pantoque | Camas | Pisos int. | Tanques estruct. | Total (×1,06 soldaduras) |
+|---|---|---|---|---|---|---|---|---|---|
+| bajo | 7/5/4 mm | 3,77 | 1,32 | 1,02 | 0,69 | 0,35 | 0,95 | 0,47 | **9,1 t** |
+| **central** | 8/6/5 mm | 4,49 | 2,02 | 1,02 | 0,69 | 0,35 | 1,12 | 0,55 | **10,9 t** |
+| alto | 9/6/6 mm | 5,01 | 2,76 | 1,02 | 0,69 | 0,35 | 1,35 | 0,66 | **12,5 t** |
+- Vigente (K·Lw·B·D) 14,33 t = **1,32 × central y 1,14 × alto**: queda fuera de la banda. La banda bottom-up es de ±15–20 % (rigidización por factor, espesores [EST]; Grubišić–Begović dan σ ≈ 10,3 % para rosca de aluminio con coeficientes de casco por sección maestra, `metodos_ampliacion.md`): es **dato de base física con incertidumbre declarada**, no ≈ 30 %.
+- **Propuesta (para debate con A3)**: pasar el casco de **14,33 t a 12,5 t (extremo alto de la banda: los cálculos bottom-up subestiman por elementos omitidos)**, central 10,9 t como valor esperado. Efecto (ver A4-65): Δ −2,1 t (−5,7 %), MCR req. −6 % (1 014 kW), consumo −6 %. **No se adopta aún**: cambia pesos, centros (x 8,97/z 1,35 del casco), potencia y tanques ⇒ requiere A3. Mientras no se ratifique, v9 queda como **cota superior conservadora** (14,33 t) y se rotula "supuesto de diseño, +14 % sobre el extremo alto de la escantillonada".
+- Motores y reductores: **Scania DI13 1 285–1 295 kg secos por motor, mismo bloque 331–772 kW (ficha, F04)** ⇒ 2 × 1,295 = 2,59 t (dato de ficha). Reductor angular: sin ficha [NV]; 0,25–0,45 t c/u ⇒ conjunto 3,09–3,49 t. El valor vigente 2,958 t (2,85 kg/kW) cae dentro de la banda; el criterio "kg/kW" es una regresión implícita: **se reemplaza por 2,59 t (ficha) + reductores [NV, 0,25–0,45 t c/u]**. Cambio ≤ ±0,3 t (±1 % de Δ): no cambia conclusiones.
+
+## A4-65 | Sensibilidades (Savitsky acotado, `potencia.py`; MCR_req = P_B,serv/0,90)
+MCR requerida [kW], W 36,6 t (v9):
+| η_o | margen serv. 10 % | **15 %** | 20 % |
+|---|---|---|---|
+| 0,55 | 1 087 | 1 137 | 1 186 |
+| **0,58** | 1 031 | **1 078** | 1 125 |
+| 0,62 | 964 | 1 008 | 1 052 |
+| 0,65 | 920 | 962 | 1 004 |
+Efecto del casco (rosca ×1,15 por margen SUMA):
+| Casco | Δ plena t | R kN | MCR req. η 0,58 / 0,62 kW | L/MN | Reserva con 4 315 L |
+|---|---|---|---|---|---|
+| bottom-up bajo | 30,6 | 35,8 | 896 / 838 | 9,71 | 48 % |
+| central | 32,6 | 38,1 | 955 / 893 | 10,35 | 39 % |
+| alto (12,5 t) | 34,5 | 40,5 | 1 014 / 948 | 10,99 | 31 % |
+| **vigente 14,33 t** | 36,6 | 43,0 | **1 078 / 1 008** | 11,68 | 23 % |
+| vigente + 10 % rosca | 39,7 | 47,0 | 1 178 / 1 102 | 12,76 | 12,7 % (< 20 %) |
+Otras: η_G 0,95: 1 101 kW; Savitsky libre (R −9,5 %): 975 kW; R +20 % (cota de rango M-S/NTUA, **orden de magnitud**): 1 293 kW; sfoc 0,225/0,205: L/MN ±4,7 % (reserva 18 %/29 %); margen servicio 10/20 %: L/MN 11,2/12,2 (reserva 29 %/18 %). Peor caso razonable (η_o 0,55 + vigente): 1 137 kW; mejor (η_o 0,62 + casco central): 893 kW. **La banda total de MCR req. es 0,9–1,15 MW: la potencia no se "demuestra" con un punto**.
+
+## A4-66 | η_o 0,58 y MCR requerida 1 078 kW > 1 038 kW instalados: resolución (propuesta)
+- **Base de η_o**: 0,58 **no sale de ninguna fuente** de `fuentes/` (ni de regresión: fue una elección de A4 ante la objeción A3, A4-07 punto 1). Cota física (teoría de cantidad de movimiento, T = R/2/(1−t), Va = V(1−w), w = t 0–0,10): η_ideal 0,86–0,89; con η_o/η_i 0,75–0,85 de hélice real ⇒ 0,64–0,76; reducido por Z = 5, Ae/A0 ≈ 0,6 (cavitación) y ψ 13,8° ([EST] 0,25 %/°) ⇒ 0,58–0,68. **Clasificación (b): supuesto de diseño conservador, banda 0,55–0,65**; se verifica en C2 con diagrama B-series y curva del reductor/motor.
+- El desajuste (1 078 vs 1 038 kW, +3,8 %) está dentro de la incertidumbre de cada ingrediente (η_o ±0,03 ⇒ ±5 %; margen 15 % ±5 pts ⇒ ±4 %; R ±8–15 %, NTUA ±8 % F06/F07), pero **la regla no permite "fijar" 519 kW por "dentro del error"**: 519 kW **no es un rating de catálogo** (es MCR_req/2 redondeada).
+- **Propuesta de potencia instalada: 2 × 551 kW = 1 102 kW** (rating existente en motores marinos de la muestra: D16MH 551 kW según fichas BWB y Scania DI13 331–772 kW, `motores_preliminar.md`; rating **a confirmar con el fabricante**). Fundamento: (i) cubre el caso base η_o 0,58, margen 15 % y casco vigente (1 078 kW, holgura +2,2 %) y también η_G 0,95 (1 101 kW); (ii) con η_o 0,55 faltan 3 % (1 137 kW): se acepta el riesgo, porque a η_o 0,55 la V al 90 % de MCR con mar es 20,4 kn (< 21) pero la Ord. 4.11 se cumple en calma (V 90 % MCR 23,0 kn); (iii) no cambia peso (mismo bloque DI13, 1,295 t) ni tanque (el consumo lo fija la potencia demandada, no la nominal; el tanque ya sale de P_B,serv). Alternativa: mantener 2 × 519 (solo defendible si A3 ratifica casco ≤ 12,5 t y/o C2 confirma η_o ≥ 0,587 ⇒ MCR req. 1 014–1 038 kW). Las dos alternativas se dejan a debate A3; la decisión final queda en C2 con diagrama de hélice y curva del fabricante. **Estado: propuesta (pendiente de A3).**
+
+## A4-67 | Tabla de auditoría
+Clasificación: **(a)** dato sustentado (base física / ficha / fuente verificada / cálculo); **(b)** referencia / orden de magnitud o supuesto de diseño con banda (no es valor "medido": se rotula así en el informe).
+| Valor | Antes (base) | Clasificación | Nueva base | ¿Cambia? |
+|---|---|---|---|---|
+| Casco aluminio 14,33 t (K = 0,050 t/m³·Lw·B·D) | Watson/Parsons "calibrado a la muestra", R² 0,55 | **(b)** supuesto, +14 % sobre extremo alto de escantillonada | Escantillonado área × espesor × ρ: 9,1–10,9–12,5 t (±15–20 %); propuesta 12,5 t | **Propuesta** 14,33 → 12,5 t (Δ −2,1 t); v9 vigente como cota superior hasta que A3 ratifique |
+| Superestructura 25 kg/m² ×1,35 + 0,25 t; habilitación, sistemas, HVAC, electrónica, cubierta (grupos [EST]) | estimaciones sin fuente | **(b)** supuesto, banda ±10,3 % de rosca total (Grubišić–Begović, aluminio, resumen) | cubiertos por el margen de 15 % (4,0 t); sensibilidad +10 % rosca: Δ 39,7 t, MCR 1 178 kW, reserva 12,7 % | No (rotular [EST]) |
+| Motores 1,95 kg/kW + reductor 0,45 kg/kW (2,958 t) | regresión implícita kg/kW | **(a)** motor: ficha DI13 1,295 t c/u; **(b)** reductor angular [NV] 0,25–0,45 t | 2,59 t + 0,5–0,9 t = 3,09–3,49 t | Sí, ≤ ±0,3 t (±1 % de Δ) |
+| Línea de ejes, hélices, timones (0,90 t) | [EST] | **(b)** | sin ficha; ±0,2 t | No |
+| Regresión Δ (R² 0,55) y P_inst (R² 0,29) | contraste "consistente" | **no usable** | solo orden de magnitud | Se retira como respaldo |
+| KG/D 0,60–0,80 | [EST] de práctica | **(b)**, solo control (no se usa para diseñar: KG sale de la suma de pesos) | KG 1,837 m por suma de pesos [(a) con las incertidumbres de masas]; KG/D 0,75 | No |
+| Resistencia R 43,0 kN (Savitsky acotado) | método físico; cota inferior libre −9,5 %; M-S cota alta | **(a)** cálculo físico validado con NTUA ±8 % (F06/F07); incertidumbre declarada ±15 %; **M-S y R +20–30 % = orden de magnitud / cota** | sin cambio; rangos en A4-65 | No |
+| η_o 0,58 (η_D 0,58; η_total 0,551) | elección de A4 sin fuente | **(b)** supuesto conservador; cota física 0,86–0,89 | banda 0,55–0,65; verificación C2 | No (se rotula; consumo esperado usa 0,62 también como supuesto) |
+| η_H = η_R = 1; η_S 0,98; η_G 0,97 | [EST] | **(b)**, ±2 %; η_G 0,95: MCR 1 101 kW | confirmar con ficha ZF / reductor angular | No |
+| Margen de servicio 15 % | decisión (mar, ensuciamiento, envejecimiento) | **(b)** supuesto de diseño; banda 10–20 %: MCR 1 031–1 125 kW | | No |
+| Margen de rosca 15 % (4,0 t) | decisión de A4-08 (σ aluminio 10,3 %) | **(b)** supuesto con respaldo parcial (σ 10,3 %) | | No |
+| sfoc 0,215 kg/kWh; ×1,05 bajo 60 % MCR | F04: 192–225 g/kWh a plena carga; ×1,05 [EST] | **(a)** 0,215 dentro de ficha a plena carga; **(b)** carga parcial ×1,05; esperado 0,205 (b) | banda ±4,7 %; curva del DI13/D16MH pedida a A2 | No |
+| Consumo 11,68 L/MN (diseño) / 9,06 (esperado) | cálculo con (b) apilados | **(b)** diseño = cota superior; reserva 23 % (banda 18–29 % por sfoc y margen) | | No (rotular "de diseño") |
+| Tanque 4 315 L | consumo de diseño + 20 % | **(a)** cálculo; reserva 12,7 % con rosca +10 %: no robusto | | No |
+| Masa por persona 75 kg + 20/10 kg de equipaje | F05 §1 (MGN 347/MCA) verificado; equipaje 20 kg A4 | **(a)** 75 kg fuente; **(b)** equipaje | | No |
+| Savitsky acotado vs libre | acotado = diseño, libre = cota inferior (−9,5 %) | **(a)** físico; ambos informan rango | | No |
+| Mercier–Savitsky | +20–27 % sobre Savitsky; "cota superior" | **(b)** solo límite de rango (sin rangos de validez verificados, F22) | | No |
+| Masas [EST] (habilitación 0,581 t, electricidad 0,10 t, vidrio 0,30 t, seguridad 0,275 t, víveres/agua, etc.) | estimaciones | **(b)** supuesto; total ≈ 1,5 t, ±30 % ⇒ ±0,5 t (±1,4 % de Δ) | cubiertas por margen 15 % | No |
+| Potencia instalada 2 × 519 kW | MCR_req/2 redondeado | **(b)** (no es rating de catálogo); MCR_req 0,9–1,15 MW | **2 × 551 kW (1 102 kW)** rating existente | **Propuesta** (A3) |
+| Δ 36,60 t; T 0,998 m; LCG; GMt | consecuencia de lo anterior | **(b)** con banda: Δ 30,6–39,7 t según casco y rosca | cadena de A4-65 | v9 vigente, banda declarada |
+
+## Debate con Agente 3 (auditoría R² ≥ 0,8)
+A4 → A3 (propuestas, ninguna adoptada sola): (1) casco 14,33 → 12,5 t (extremo alto de escantillonada) con efecto en Δ −2,1 t, LCG/KG del casco (x 8,97, z 1,35 [A3]), tanques de combustible (consumo −6 %, reserva 31 %): **requiere tu revisión** de espesores/áreas (`casco_areas.py` usa tu `casco.py`), de los pisos interiores 80 m² y de tanques estructurales 0,55 t; (2) potencia instalada 2 × 551 kW (rating a confirmar); si no ratificás (1), la mantengo en 1 078 kW req. ⇒ 2 × 551; (3) revisá mis supuestos de p y σ. Si A3 mantiene K·Lw·B·D, se rotula "supuesto de diseño, cota superior". Estado: **propuesta A4, pendiente de A3**.
+
+## Texto listo para el Agente 5 (informe)
+"Regla de regresiones: ninguna regresión con R² < 0,8 se usa como dato. Las regresiones de la muestra (Δ vs LOA·B, R² 0,55; potencia instalada vs Δ·V, R² 0,29; n = 17 y 45, 15–22 m) se muestran solo como orden de magnitud. El peso del casco de aluminio se estima por escantillonado preliminar (área × espesor × densidad más rigidizadores y elementos locales: 9,1–12,5 t, central 10,9 t; la versión por coeficiente de volumen daba 14,3 t y queda como cota superior conservadora). Motores: 1,295 t cada Scania DI13 (ficha). El rendimiento propulsivo η_o = 0,58 y los márgenes de 15 % (servicio y rosca) son supuestos de diseño con banda (η_o 0,55–0,65; margen 10–20 %), no datos medidos. La resistencia a 21 kn se calcula por Savitsky (validado con ensayos NTUA, ±8 %; incertidumbre declarada ±15 %); Mercier–Savitsky y +20–30 % se citan solo como cota de rango. Con estos supuestos la potencia de freno requerida resulta 0,9–1,15 MW según η_o, margen y masa del casco; se propone instalar 2 × 551 kW (1 102 kW; rating a confirmar con el fabricante), que cubre el caso base (1 078 kW) y se verifica en C2 con el diagrama de la hélice. Consumo 11,7 L/MN es de diseño (cota superior); el esperado, 9,1 L/MN (banda 8,4–9,9)."
+
+## Pedidos al Agente 2 (auditoría)
+(1) ISO 12215-5 (presiones y espesores de paneles de aluminio) y propiedades de 5083-H116 soldada; (2) ficha de peso del reductor angular ZF y del Volvo D16MH (551 kW); (3) Grubišić–Begović con coeficientes; (4) curva de η_o de hélice B-series (Oosterveld) para Z = 5, Ae/A0 0,6; (5) curva de sfoc a carga parcial.
