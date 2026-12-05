@@ -20,6 +20,15 @@
 | F16 | `F16_Gerr_tuneles_huelgos.md`: Gerr (Boat Mechanical Systems Handbook 2009; Propeller Handbook 2001 Cap. 7 / Tabla 7-1 "Minimum Tip Clearance"); **texto no accesible, valores no verificados**; solo rules of thumb de foros marcados | Ficha (pendiente de página de la alumna) | túnel/huelgos |
 | F17 | `F17_Blount_Propeller_Tunnels.md`: Blount, Design of Propeller Tunnels for High-Speed Craft (techo <= 15° a Fn_V <= 2,5; X/D 0,5–0,6; d/D 0,5–3 %; túnel <= 40 %; Figs. 3-8) | Ficha de paper (de la alumna) | túnel/huelgos |
 | F18 | `F18_huelgos_otras_fuentes.md`: huelgos Wärtsilä (15–30 % D), ABS/DNV/Barnaby/Blount-Bartee no verificados | Ficha comparativa | huelgos |
+| F19 | `F19_Gerr_huelgos_captura.md`: Gerr (captura): huelgos punta-casco 0,15-0,20 D, punta-timón 0,15 D, entre hélices 0,5 D, a skeg/soporte 0,3 D (leídos); 15° máx. de eje (dicho por la alumna, no verificado); fuente primaria desconocida | Ficha (captura de la alumna) | A4 huelgos/túnel |
+| F20 | `F20_NPL_Round_Bilge_Bailey_1976.md`: serie NPL (L/B 3,33-7,5; CB 0,397; LCB 43,6 % LWL desde espejo; Fn hasta 1,19); LCB óptimo ~6 % a popa, t, ηH·ηR, ejes 5-12,5°; escaneo sin OCR, curvas no digitalizadas | Ficha de paper | A3 formas, A4 propulsión |
+| F21 | `F21_Art4808_Motor_Yacht_Hull_Form_2009.md`: van Oossanen et al. FAST 2009; casco duro para Fn_L > 0,75, interceptor -7 %, A_T/A_X, Fn_T; cualitativo | Ficha de paper | A3 |
+| F22 | `F22_vanOossanen_Resistencia_Pequenas_Rapidas_1979.md` + `F22_Tabla4_Mercier_Savitsky.csv`: rangos de series, Eq. 18 y Tabla 4 Mercier-Savitsky (Fn∇ 1,0-2,0) transcriptos de imagen; cálculo indicativo R_T/Δ ≈ 0,10 a Fn∇ 1,9 | Ficha de paper | A3 resistencia |
+| F23 | `F23_Fung_High_Speed_Parametric_1986.md`: Tabla 2.0-1 (patrulleras CB 0,33-0,51), CP/LCB/A_T/A_X vs Fn_L (a 0,78: CP 0,646, LCB 4,1 % aft, A_T/A_X 0,29) | Ficha de paper | A3 formas |
+| F24 | `F24_Borda_1982_Tunel_40pct_posicion_helice.md`: túnel 40 % D, ángulo techo 12°, posición de hélice, sideplates (+13-24 % potencia) | Ficha de informe DTNSRDC | A4 túnel |
+| F25 | `F25_Ellis_Alder_1977_Tunel_profundo.md`: túneles 40/65/100 % D; 100 % = +43 % potencia, +50 % resistencia | Ficha de informe DTNSRDC | A4 túnel |
+| F26 | `F26_Mercier_Savitsky_1973_preplaneo.md`: método R_T/Δ pre-planeo (Fn∇ 1,0-2,0; coeficientes ilegibles en OCR, ver F22) | Ficha de informe | A3 resistencia |
+| F27 | `F27_Damen_Stan_Pilot_1905.md` (F-1905): 19,3 x 4,8 x 2,1 m, T 1,1 m, 30 kn, 210 MN, 2 x Hamilton HJ 364 **WATERJET (no FPP)**, 1 324 kW, fuel 3,6 m³; sin GA ni desplazamiento | Ficha de buque modelo | A3, A4, C0 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F18 agregadas).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F27 agregadas).
