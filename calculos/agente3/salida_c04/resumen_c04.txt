@@ -9,9 +9,9 @@ pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libr
 --- Tanques ---
   TF_E: V bruto 2.23 m3, centroide (3.84, 2.30, 1.40)
   TF_B: V bruto 2.23 m3, centroide (3.84, -2.30, 1.40)
-  TAD: V bruto 0.59 m3, centroide (11.70, 1.09, 0.70)
+  TAD: V bruto 0.49 m3, centroide (10.70, 1.10, 0.70)
   TAN: V bruto 0.59 m3, centroide (11.70, -1.09, 0.70)
-  TAG: V bruto 0.55 m3, centroide (10.75, -1.10, 0.70)
+  TAG: V bruto 0.59 m3, centroide (11.70, 1.09, 0.70)
   TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
   TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
   TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
@@ -37,4 +37,4 @@ evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
 evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 32.78 t  LCG 8.19 m (0.420 Lw)  KG 1.87 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.20 m (-1.0 % Lw)
+con este arreglo       : Delta 32.78 t  LCG 8.23 m (0.422 Lw)  KG 1.85 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.16 m (-0.8 % Lw)

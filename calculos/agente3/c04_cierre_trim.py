@@ -30,6 +30,13 @@ VIV = "viveres"
 def cargar(path=LA.RUTA_A3):
     D = json.load(open(path, encoding="utf-8"))
     T, S = LA.construir_A3(D)
+    # A3-104: layout_A4.construir_A3 fija TAG a BABOR (signo -1 en su codigo, que A3 no edita). Con la cocina a estribor (A3-104) el TAG va a ESTRIBOR, x 11,2-12,0 (zona TAG de A3), junto a la pileta:
+    # se reemplaza aqui (solo en el calculo de A3) con la misma convencion de A4 (largo 0,8 m, y 0,9-1,8, volumen 100 L utiles). A4 debe actualizar layout_A4.py (ver 'Para el Agente 4', A3-104).
+    zg = {z["id"]: z for z in D["tanques"]}["TAG"]
+    if zg["signo_banda"] > 0:
+        old = [q for q in T if q.nombre == "AGUAS_GRISES"][0]
+        z2 = LA._dimensionar("AGUAS_GRISES", "z2", (0.60, 1.30), 0.100 / (LA.F_ESTR * LA.LLEN), x1=zg["x0"], x2=zg["x0"] + 0.8, y1=0.90, y2=1.80, z1=0.0, fluido=old.fluido, rho=old.rho, material=old.material)
+        T[T.index(old)] = LA.Espacio("AGUAS_GRISES", zg["x0"], zg["x0"] + 0.8, 0.90, 1.80, 0.0, z2, fluido=old.fluido, rho=old.rho, material=old.material, nota="A3-104: TAG a estribor junto a la pileta de la cocina (zona TAG x 11,2-12,2)")
     return D, {t.nombre: t for t in T}, S
 
 def condicion(D, TK, nombre, fc, fr):

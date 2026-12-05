@@ -1,5 +1,8 @@
 """C0.4.1 / C0.4.5 / C0.4.6  Arreglo general preliminar (Agente 3).  Opcion B, LOA 21 m.  Unidades: m, t, L, grados.
 REVISION A3-35 (decision de Ana): + 2 cuchetas bajo cubierta (E4), toilette y cocina (vestibulo de cabina), escalera y escotilla de escape; piso de cabina z=2,95 m (R-06); casco con astilla de proa P1 (52/62 grados).
+REVISION A3-104 (decision de la alumna, 2026-12-05): camas, cocina y toilette van TODOS BAJO CUBIERTA (como en las embarcaciones existentes). La cocina (anafe electrico, pileta, heladera) y el toilette
+(inodoro marino + lavamanos) pasan del vestibulo de cabina a E4 (x 12,50-13,90, a proa del pie de ESC_ALOJ), junto a las cuchetas; la cabina queda con butacas, puesto de mando y pasillos. TAD/TAG/TAN reordenados
+(TAG a estribor junto a la cocina, TAD al bolsillo de popa de estribor, TAN a babor junto al toilette), panoles laterales de E4 eliminados (pasan a E5), ventilacion/extraccion y descargas. Estado: PROPUESTA (A4 ratifica).
 REVISION C0.4.6 (debate con A4): cabina 0,5 m a popa (x 7,5-13,0), casco con LCB 0,430 Lw (c03_ajuste.py), pasillos = puertas = 0,70 m,
 tanques de aceite de A4 incorporados (sin solape con GEN; GEN eliminado en A3-60), asiento del motor/carter compatible con el fondo del casco y reductor angular.
 
@@ -67,7 +70,7 @@ ESP = [  # id, nombre, x0, x1, z_piso (plan), uso
     ('E1', 'Local de servomotor y timones', 0.0, 2.0, 1.00, 'servo hidraulico x2 (circuitos independientes), vastagos de timon, bomba de emergencia, luz y salida por escotilla de cubierta de popa'),
     ('E2', 'Local de auxiliares y tanques de combustible', 2.0, 5.5, 0.90, 'tanques laterales de combustible (zona), grupo electrogeno, 4 baterias (2 por motor, Ord. 4.9), tableros, tanque de aceite, CO2/extincion fija'),
     ('E3', 'Sala de maquinas', 5.5, 10.0, 0.70, '2 motores clase DI13/D16 + reductores, ventilacion, filtros Racor; pasillo central 1,1 m entre motores'),
-    ('E4', 'Alojamiento (2 cuchetas) y local de servicios (bajo cabina)', 10.0, 14.0, 0.36, '2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique'),
+    ('E4', 'Alojamiento (2 cuchetas), cocina y toilette (bajo cabina/cubierta)', 10.0, 14.0, 0.36, 'A3-104: 2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m); a proa del pie de la escala (x 12,50-13,90): COCINA a estribor (heladera, pileta, anafe de induccion, campana con extraccion) y TOILETTE a babor (inodoro marino + lavamanos, local con puerta plegable); tanques TAD/TAG (estribor) y TAN (babor) bajo las cuchetas; escala inclinada a cabina (abertura de piso x 10,55-12,20) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique'),
     ('E5', 'Panol de proa', 14.0, 18.0, 1.00, 'panol (estachas, defensas, repuestos), acceso por escotilla de cubierta'),
     ('E6', 'Pique de proa y caja de cadenas', 18.0, 20.89, 1.40, 'caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio'),
 ]
@@ -147,9 +150,9 @@ def zona_tanque(id_, nombre, x0, x1, ylo, yhi, zlo, zhi, nota, signo=+1):
 TF_X0, TF_X1, TF_YI, TF_Z1 = 2.50, 5.15, 1.87, 1.857     # A3-77/A4-53 (ronda 2): tanque FINAL v9 (antes x 2,5-5,05: 4 150 L; ahora 4 315 L utiles por A4); cofferdam a BH2 = 5,50 - 5,15 = 0,35 m [EST]
 Vf = zona_tanque('TF_E', 'Tanque combustible estribor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'A3-77: tanque lateral integral; tapa z 1,857 deja >= 0,50 m a la viga de cubierta; 4 315 L utiles (ambos) segun A4-53; corredor a BAT 0,72 m', +1)
 Vf2 = zona_tanque('TF_B', 'Tanque combustible babor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'idem', -1)
-zona_tanque('TAD', 'Tanque agua dulce (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)', +1)
-zona_tanque('TAN', 'Tanque aguas negras (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (A3-96: INTERCAMBIADO con TAG: ahora en x 11,2-12,2, con la boca de inspeccion en el extremo de proa de la cara de pasillo, alcanzable desde x >= 12,2); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
-zona_tanque('TAG', 'Tanque aguas grises (zona)', 10.3, 11.2, Y_PAS, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor (A3-96: intercambiado con TAN: x 10,3-11,2, bolsillo de popa de E4: sin valvulas ni equipos, vaciado por bomba; ver A3-96 sobre su inspeccion)', -1)
+zona_tanque('TAD', 'Tanque agua dulce (zona)', 10.3, 11.1, Y_PAS, 1.9, 0.0, 0.95, 'A3-104: 200 L; bajo la cucheta de estribor, BOLSILLO DE POPA (x 10,3-11,1; 0,10 m de huelgo a TAG; antes 11,2-12,2: ese lugar pasa a TAG, junto a la pileta); provision a presion, no necesita estar junto a la cocina; boca en la cara de pasillo (franja de 0,35 m junto a la escala)', +1)
+zona_tanque('TAN', 'Tanque aguas negras (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor, x 11,2-12,2 (sin cambio), pegado al toilette (x 12,5-13,9, babor): descarga del inodoro y del lavamanos por gravedad (salida del inodoro z ~0,95 > tope del tanque 0,72-0,95); boca de inspeccion en el extremo de proa de la cara de pasillo; cerrado y venteado a cubierta; descarga por cubierta (pump-out) y bypass a mar fuera de 12 MN con valvula antirretorno', -1)
+zona_tanque('TAG', 'Tanque aguas grises (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A3-104: pileta de cocina: 100 L (A4); MOVIDO de babor x 10,3-11,2 a ESTRIBOR x 11,2-12,2, pegado a la cocina (x 12,55-13,90): desague de la pileta por gravedad; boca en el extremo de proa de la cara de pasillo (x 11,8-12,2: libre); descarga por bomba sobre la flotacion con valvula antirretorno', +1)
 # C0.4.6: aceite limpio (babor) y sucio (estribor) en cajas de A4-16 (x 3,55-4.15), SIN solape con el grupo electrogeno (x 2,3-3,3); pozo de sentinas en E3
 tanques.append(dict(id='TAC_L', nombre='Aceite lubricante limpio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=-1, V_bruto_m3=0.126, cx=3.85, cy=-0.80, cz=1.03, nota='120 L utiles (A4-14); caja sobre el piso de E2'))
 tanques.append(dict(id='TAC_S', nombre='Aceite sucio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=+1, V_bruto_m3=0.126, cx=3.85, cy=0.80, cz=1.03, nota='recoleccion de cambios; descarga a tierra'))
@@ -229,21 +232,35 @@ ESCALERAS = [
     escala_vert('ESC_PP', 'Escotilla al panol de proa y pique (E5/E6)', 15.6, -0.70, 1.00, zd(15.6), 0.50, 0.30, dict(x0=15.3, x1=15.9, y0=-1.00, y1=-0.40, area_m2=0.36),
                 'y -0,70 (A3-41: fuera de la cuna de la balsa, y >= -0,35). Pañol sin presencia permanente. ' + HATCH_NOTA),
 ]
-# cuarto de bano
-# ---- A3-35: toilette, cocina y alojamiento (decision de Ana) ------------------------------------------------------------
-# TOILETTE (vestibulo de cabina, babor): inodoro marino electrico con trituradora + lavamanos; puerta plegable 0,60 m hacia el pasillo
-bano = dict(x0=XC0 + 0.05, x1=XC0 + 0.90, y0=-1.45, y1=-0.40, puerta_m=0.60, tipo_puerta='plegable/corrediza (no invade el pasillo central de 0,70 m)',
-            inodoro=dict(x=XC0 + 0.45, y=-1.22, ancho=0.37, prof=0.46, desc='inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)'),
-            lavamanos=dict(x=XC0 + 0.70, y=-0.80, ancho=0.30, prof=0.25, desc='lavamanos con grifo de agua dulce a presion, desague a TAG'),
-            nota='toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)')
-# COCINA (vestibulo de cabina, estribor; reemplaza el panol): mesada 0,60 m de fondo contra el mamparo de popa + costado
-cocina = dict(x0=XC0 + 0.05, x1=XC0 + 0.90, y0=0.45, y1=1.45, h_mesada=0.90, fondo=0.50,
-              anafe=dict(x=7.85, y=0.725, ancho=0.55, prof=0.50, desc='anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)'),
-              pileta=dict(x=7.80, y=1.225, ancho=0.40, prof=0.45, desc='pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)'),
-              heladera=dict(x=8.20, y=1.225, ancho=0.40, prof=0.45, alto=0.85, desc='heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)'),
-              bloques=dict(anafe=(7.60, 8.10, 0.45, 1.00), pileta=(7.60, 8.00, 1.00, 1.45), heladera=(8.00, 8.40, 1.00, 1.45)),
-              extractor=dict(desc='campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)'),
-              nota='A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas')
+# cuarto de bano / cocina
+# ---- A3-104 (decision de la alumna 2026-12-05): TOILETTE y COCINA BAJO CUBIERTA (E4), junto a las cuchetas; la cabina queda para butacas, puesto de mando y pasillos.
+Z_PISO_E4 = 0.36          # (se repite mas abajo) piso central rebajado del alojamiento
+H_VIGA = 0.09
+X_SERV0, X_SERV1 = 12.50, 13.90      # zona de servicios de E4: a proa del pie de ESC_ALOJ (12,09) y a popa de BH4 (14,0; 0,10 m de aislacion)
+def z_base_min(xa, xb, y_ext, z0=Z_PISO_E4, hol=0.03):
+    """cota minima z de la cara inferior de un cuerpo que llega a y=y_ext en x in [xa,xb], para que quede dentro del casco con holgura hol."""
+    zz = z0
+    while min(hy(x, zz) for x in np.linspace(xa, xb, 15)) < y_ext + hol: zz += 0.005
+    return round(zz, 3)
+# --- COCINA (estribor): mesada contra el casillado, trabajador de pie en el pasillo (piso z 0,36), mesada a 0,90 m del piso
+Z_MESADA = Z_PISO_E4 + 0.90
+ZB_COC = z_base_min(X_SERV0 + 0.05, X_SERV1, Y_PAS + 0.50)           # base de los muebles (el casco corta el zocalo)
+cocina = dict(x0=X_SERV0 + 0.05, x1=X_SERV1, y0=Y_PAS, y1=Y_PAS + 0.50, h_mesada=Z_MESADA - Z_PISO_E4, fondo=0.50, z_base=ZB_COC, z_mesada=Z_MESADA, nivel='E4 bajo cubierta (A3-104)',
+              heladera=dict(x=12.75, y=Y_PAS + 0.225, ancho=0.40, prof=0.45, alto=round(Z_MESADA - 0.03 - ZB_COC, 3), desc='heladera/congelador de cajon 12/24 V ~45 L bajo mesada (0,40 x 0,45 m, alto %.2f m [EST]), a popa del conjunto (lejos del anafe)' % (Z_MESADA - 0.03 - ZB_COC)),
+              pileta=dict(x=13.15, y=Y_PAS + 0.225, ancho=0.40, prof=0.45, desc='pileta de acero inox con grifo de agua dulce (presion desde TAD), desague por gravedad a TAG (estribor, x 11,2-12,2, a 1 m)'),
+              anafe=dict(x=13.625, y=Y_PAS + 0.25, ancho=0.55, prof=0.50, desc='anafe electrico de induccion 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco; en el extremo de proa de la mesada, contra BH4 (incombustible)'),
+              bloques=dict(heladera=(12.55, 12.95, Y_PAS, Y_PAS + 0.45), pileta=(12.95, 13.35, Y_PAS, Y_PAS + 0.45), anafe=(13.35, 13.90, Y_PAS, Y_PAS + 0.50)),
+              extractor=dict(desc='campana con filtro de grasa sobre el anafe (z %.2f-%.2f), ventilador de extraccion 24 V y ducto de 150 mm hasta el hongo HONGO_COC del techo de cabina (sin abertura en la cubierta de trabajo); detector de humo/calor en el cielo (C4); manta ignifuga y matafuego a la salida' % (Z_MESADA + 0.65, Z_MESADA + 0.85)),
+              distancias=dict(anafe_a_heladera=round(13.35 - 12.95, 3), anafe_a_cucheta_proa=round(13.35 - 12.20, 3), anafe_a_cielo=round(zd(13.6) - H_VIGA - Z_MESADA, 3), anafe_a_borde_escotilla_escape=round(Y_PAS - 0.35, 3)),
+              nota='A3-104: cocina en la banda de estribor de E4 (x 12,55-13,90, y 0,55-1,05), bajo cubierta junto a las cuchetas; se cocina de pie en el pasillo (1,10 m): trabajador y paso libre 0,80 m; anafe a 0,40 m de la heladera (con la pileta de inox entre ambas) y a 1,15 m de la cucheta; paredes/revestimiento del anafe incombustibles (Al/inox/placa mineral) en 0,30 m a su alrededor; sin gas')
+# --- TOILETTE (babor): local con puerta plegable de 0,60 m sobre el pasillo; solado z 0,43 (peldano 0,07 m) para altura libre >= 1,99 m; inodoro sobre pedestal contra el casco
+Z_SOLE_WC = 0.52          # con 0,43 (para 1,99 m libres) el casco deja solo 0,25 m de ancho de piso (V del fondo): se sube el solado a 0,52 m (peldano 0,16 m): libre 1,92-1,99 m, local de uso eventual (A3-104)
+H_LIBRE_WC = min(zd(x) for x in np.linspace(X_SERV0, X_SERV1, 15)) - H_VIGA - Z_SOLE_WC
+bano = dict(x0=X_SERV0, x1=X_SERV1, y0=-1.45, y1=-Y_PAS, puerta_m=0.60, x_puerta=(12.65, 13.25), tipo_puerta='plegable/corrediza (no invade el pasillo de 1,10 m)', z_solado=Z_SOLE_WC, nivel='E4 bajo cubierta (A3-104)',
+            inodoro=dict(x=13.67, y=-1.185, dx=0.46, dy=0.37, z_base=0.80, desc='inodoro marino electrico con trituradora sobre pedestal (z 0,80, contra el casco), descarga por gravedad a TAN (babor, x 11,2-12,2, a 1,5 m) por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN, MARPOL Anexo IV [NV])'),
+            lavamanos=dict(x=12.675, y=-1.15, dx=0.25, dy=0.30, z_borde=1.25, desc='lavamanos colgado de la pared de popa del local (borde z 1,25), grifo de agua dulce a presion, desague a TAN (misma banda; evita cruzar el pasillo por debajo del piso)'),
+            interior_libre=(12.65, 13.44, -1.00, -0.60), altura_libre_min=round(H_LIBRE_WC, 3),
+            nota='A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z %.2f (peldano %.2f m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre %.2f-1,99 m (< 1,98 m en x < 13,3: local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m); interior libre 0,79 x 0,40 m + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN' % (Z_SOLE_WC, Z_SOLE_WC - Z_PISO_E4, H_LIBRE_WC))
 panol_cab = None
 # ALOJAMIENTO: 2 cuchetas bajo cubierta en E4 (x 10,2-12,2), una por banda; acceso por escalera desde la cabina; escotilla de escape a cubierta
 H_VIGA = 0.09             # alto de la viga de cubierta [EST] (aluminio, bulárcama/long.)
@@ -264,9 +281,18 @@ ALOJ['tope_tanques_bajo_cuchetas'] = None
 V_ALOJ = 2 * vol_zona(10.0, 14.0, 0.0, 3.2, Z_PISO_E4, 2.35, nx=41, nz=60)[0]
 ALOJ['volumen_bruto_m3'] = r2(V_ALOJ); ALOJ['volumen_neto_m3'] = r2(0.80 * V_ALOJ)       # 20 % de estructura, tanques, muebles [EST]
 ACH = 8.0                                                                                 # renovaciones/h [EST, practica naval para locales de descanso sin ventana]
-ALOJ['ventilacion'] = dict(ACH=ACH, caudal_extractor_m3h=r2(ACH * 0.80 * V_ALOJ), caudal_minimo_2_durmientes_m3h=2 * 30.0,
-                           desc='extractor de 12/24 V en la escotilla de escape + toma de aire por conducto del HVAC de cabina con rejillas a nivel de cucheta; 2 hongos de ventilacion en el TECHO de cabina (cubierta de senales z 5,05; x 12,4, y +-1,30; brazola 0,30 m [EST]) con ductos verticales de 125 mm por los montantes laterales de la consola (x 12,3-12,6, |y| 1,30-1,45) desde el cielo de E4: NINGUNA abertura de ventilacion en la cubierta de trabajo (R-12, 4.4.1) [EST]',
-                           hongos=[dict(id='HONGO_E', x=12.4, y=+1.30, z_base=Z_ROOF, brazola_m=0.30), dict(id='HONGO_B', x=12.4, y=-1.30, z_base=Z_ROOF, brazola_m=0.30)])
+# A3-104: cocina y toilette bajo cubierta: extraccion propia (aire de reposicion por el trunk de ESC_ALOJ, libre desde la cabina con HVAC)
+V_COC_ZONA = vol_zona(X_SERV0, 14.0, 0.0, 3.2, Z_PISO_E4, 2.40, nx=41, nz=60)[0]      # estribor: pasillo (medio) + mesada, hasta el cielo
+V_WC_ZONA = vol_zona(X_SERV0, 14.0, Y_PAS, 3.2, Z_SOLE_WC, 2.40, nx=41, nz=60)[0]      # local del toilette (babor, y 0,55 hasta el casco)
+ACH_COC, ACH_WC = 20.0, 12.0                                                              # [EST] cocinas/locales sanitarios marinos con extraccion mecanica (practica 15-30 y 10-15 ren./h; sin norma PNA)
+Q_COC = max(250.0, ACH_COC * (V_COC_ZONA))                                               # campana de 0,55 x 0,50 m: caudal minimo 250 m3/h (induccion, sin gas)
+Q_WC = max(60.0, ACH_WC * V_WC_ZONA)
+ALOJ['ventilacion'] = dict(ACH=ACH, caudal_extractor_m3h=r2(ACH * 0.80 * V_ALOJ), caudal_minimo_personas_m3h=4 * 30.0, caudal_minimo_2_durmientes_m3h=2 * 30.0,
+                           cocina=dict(V_zona_m3=r2(V_COC_ZONA), ACH=ACH_COC, caudal_m3h=r2(Q_COC), ducto_mm=150, hongo='HONGO_COC'),
+                           toilette=dict(V_zona_m3=r2(V_WC_ZONA), ACH=ACH_WC, caudal_m3h=r2(Q_WC), ducto_mm=100, hongo='HONGO_WC'),
+                           desc='A3-104: (1) alojamiento: extractor 12/24 V + rejillas a nivel de cucheta, descarga por HONGO_E/B del techo (x 12,4, y +-1,30); (2) COCINA: campana con filtro de grasa + ventilador 24 V, ducto 150 mm por el montante del parabrisas a HONGO_COC (x 12,45, y +0,95); (3) TOILETTE: extractor 24 V, ducto 100 mm a HONGO_WC (x 12,45, y -0,95); todos los ductos suben por dentro de los pilares/consola de cabina hasta el techo (z 5,05; brazola 0,30 m): NINGUNA abertura de ventilacion en la cubierta de trabajo (R-12, 4.4.1) [EST]; aire de reposicion por el hueco de ESC_ALOJ desde la cabina (HVAC) y rejillas en los tabiques; sin ojos de buey en el casco (francobordo, 4.4.1; la luz natural no es requisito: iluminacion LED 12/24 V)',
+                           hongos=[dict(id='HONGO_E', x=12.4, y=+1.30, z_base=Z_ROOF, brazola_m=0.30), dict(id='HONGO_B', x=12.4, y=-1.30, z_base=Z_ROOF, brazola_m=0.30),
+                                   dict(id='HONGO_COC', x=12.45, y=+0.95, z_base=Z_ROOF, brazola_m=0.30), dict(id='HONGO_WC', x=12.45, y=-0.95, z_base=Z_ROOF, brazola_m=0.30)])
 # escaleras y escapes (A3-41)
 AP_SM = dict(piso=(7.95, 9.95), cub=(7.70, 9.95))        # abertura del piso de cabina / trunk-abertura de cubierta de la sala de maquinas
 AP_AL = dict(piso=(10.55, 12.20), cub=(10.55, 12.45))     # A3-100 (CI09 de A7): borde de proa del piso 12,15 -> 12,20 (a ras de la consola, x 12,2): margen de cabeza 0,142 -> 0,19 m;     # A3-96: 0,15 m a proa (v10: 10,40-12,00): rellano compartido con ESC_SM = 10,55 - 9,95 = 0,60 m    # idem alojamiento
@@ -296,8 +322,7 @@ ESC_TECHO_INT = escala_vert('ESC_TECHO_INT', 'Acceso interior a S_TECHO: escala 
     'escala rebatible articulada en la tapa (7 peldanos, separacion <= 0,30 m), estibada contra el cielorraso; 4.6.2.5: medios fijos o rebatibles de uso rapido; sale a la cubierta de senales sobre brazola de 0,45 m con peldano/agarradera exterior (S_TECHO).', tipo='escala vertical rebatible')
 ESCALERAS += [ESC_TECHO_INT, ESC_TECHO_EXT]
 # panoles laterales de repuestos (reemplazan al PANOL_E4 central)
-PAN_E4 = [dict(id='PANOL_E4_E', nombre='Panol de repuestos estribor (bajo cabina, proa de la cucheta)', x0=12.35, x1=13.85, y0=0.60, y1=1.40, z0=0.80, z1=1.60, esp='E4'),
-          dict(id='PANOL_E4_B', nombre='Panol de repuestos babor', x0=12.35, x1=13.85, y0=-1.40, y1=-0.60, z0=0.80, z1=1.60, esp='E4')]
+PAN_E4 = []        # A3-104: los panoles laterales de repuestos de E4 (x 12,35-13,85) desaparecen (ocupa ese lugar la cocina/toilette); su contenido pasa a los modulos del panol E5 (x 14,2-17,8, ya previstos); el bolsillo de babor x 10,3-11,2 queda libre (bombas de achique y tuberias)
 # salidas
 ACC = 'accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel "SALIDA DE EMERGENCIA" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables'
 def umbral(x0, x1): return round(min(Z_CAB - zd(x) for x in np.linspace(x0, x1, 15)), 3)
@@ -393,9 +418,9 @@ EQUIPOS += PAN_E4
 ESC_CAD = dict(id='ESC_CAD', nombre='Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)', x0=18.35, x1=18.95, y0=-0.30, y1=0.30, area_m2=0.36, z=zd(18.65),
                nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]')
 # A3-96: paneles de inspeccion de tanques de E4 en el extremo de proa de la cara de pasillo (A4-62: boca 0,40 x 0,55 en la cara de pasillo, ninguna en la tapa)
-PANELES_E4 = [dict(id='BOCA_TAD', tanque='TAD', x0=11.80, x1=12.20, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(12.40, +0.40)),
+PANELES_E4 = [dict(id='BOCA_TAD', tanque='TAD', x0=10.30, x1=10.70, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(10.50, +0.40)),      # A3-104: TAD al bolsillo de popa de estribor (franja 0,35 m junto a la escala)
               dict(id='BOCA_TAN', tanque='TAN', x0=11.80, x1=12.20, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(12.40, -0.40)),
-              dict(id='BOCA_TAG', tanque='TAG', x0=10.30, x1=10.70, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(10.50, -0.40))]
+              dict(id='BOCA_TAG', tanque='TAG', x0=11.80, x1=12.20, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(12.40, +0.40))]   # A3-104: TAG en x 11,2-12,2 de estribor (junto a la cocina)
 PELDANO_CUCHETA = dict(descripcion='peldano abatible de 0,30 m en el faldon de cada cucheta (alto 0,30; ancho 0,40), en la cabecera x 12,00-12,20; salto piso (z 0,36)-colchon (z 1,10) = 0,74 m queda en 0,44 + 0,30', x0=12.00, x1=12.20, masa_t=0.006)
 MOTORES = []
 for s_, nm in ((+1, 'E'), (-1, 'B')):
@@ -425,7 +450,7 @@ ver('Puesto de reunion', '%.2f m2' % REUNION['area'], '>= 3,85 m2 (0,35 x 11) ju
 ver('Visibilidad de embarco (4.6.1)', 'proa: h_min %.2f m en x=14; popa: %.2f m en x=7' % (hmin_fwd(14.0), hmin_aft(7.0)), 'ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron', hmin_fwd(14.0) <= 1.2 and hmin_aft(7.0) <= 1.4)
 ver('Parabrisas A3-63: inclinacion y visera', '%.0f deg de la vertical, tope hacia proa (top out); tope x %.2f z %.2f = %.2f m sobre la base; avance de visera %.2f m < 13,5 (limite del area de embarco de proa)' % (PB_INCL, XC1 + PB_VISERA, Z_ROOF - 0.10, Z_ROOF - 0.10 - Z_CAB - 0.85, PB_VISERA), 'IMO A.708(17) 4.2: 10-25 deg de la vertical, tope hacia afuera (anti-reflejos); NO invade el area de embarco', 10 <= PB_INCL <= 25 and XC1 + PB_VISERA < 13.5)
 ver('Parabrisas A3-63: ojos del patron al borde superior', '%.1f deg sobre la horizontal (borde x %.2f z 4,95)' % (math.degrees(math.atan2(Z_ROOF - 0.10 - eye[1], XC1 + PB_VISERA - eye[0])), XC1 + PB_VISERA), '>= 10 deg para ver balizas/proa de buques y señales', math.degrees(math.atan2(Z_ROOF - 0.10 - eye[1], XC1 + PB_VISERA - eye[0])) >= 10)
-ver('Inodoro y lavabo', 'si (cabina)', '4.6.3', True)
+ver('Inodoro y lavabo', 'si (toilette en E4, bajo cubierta, x 12,50-13,90 babor; A3-104)', '4.6.3', True)
 ver('Baterias fuera del local del motor', 'E2 (auxiliares)', '4.9.7', True)
 ver('2 baterias por motor', '4 baterias', '4.9.1', True)
 ver('Mamparo de colision', 'x=18,0 m = %.1f %% Lw desde Ppr: 1,5 m' % (100 * 1.5 / LW), '0,05-0,08 Lw (0,98-1,56 m) [analogia SOLAS II-1/12, EST; sin norma PNA en esta fuente]', 0.05 * LW <= 1.5 <= 0.08 * LW)
@@ -440,10 +465,31 @@ ver('Alojamiento: ancho del pasillo central', '%.2f m' % ALOJ['ancho_pasillo'], 
 ver('Alojamiento: 2 vias de salida', 'escala inclinada ESC_ALOJ (pie x %.2f) + escotilla de escape 0,70 x 0,70 (0,49 m2) en x 13,25-13,95, escala vertical x 13,80 (separacion %.2f m)' % (ESC_AL['x_pie'], ESC_EM['x_tope'] - ESC_AL['x_pie']), '>= 2 salidas independientes (analogia 4.6.2.5-6: >= 500 x 700 y >= 0,25 m2; SOLAS II-2/13 y HSC 4.7.12 (F11-F12, V-extracto))', ESC_EM['abertura']['area_m2'] >= 0.25 and min(ESC_EM['abertura']['x1'] - ESC_EM['abertura']['x0'], ESC_EM['abertura']['y1'] - ESC_EM['abertura']['y0']) >= 0.70 - 1e-9)
 ver('Alojamiento: sin motores ni tanques de combustible debajo (Ord. 4.8.3)', 'motores x %.1f-%.1f, combustible x 2,5-5,05 (v7, A4-38); cuchetas x %.1f-%.1f; BH3 (x=10,0) entre ellos' % (eng_x[0], eng_x[1], X_C0, X_C1), '4.8.3: no instalar motores/tanques de combustible debajo de espacios de alojamiento', eng_x[1] < 10.0 and X_C0 >= 10.0)
 ver('Alojamiento: distancia a la sala de maquinas', 'cabecera de popa de las cuchetas a %.1f m del motor' % (X_C0 - eng_x[1]), 'aislacion acustica/termica/ignifuga del BH3 (A-0, [EST]); ruido < 70 dB(A) en cucheta a verificar en C4/C5', True)
-ver('Alojamiento: ventilacion', '%.0f m3/h (%.0f ren./h sobre %.1f m3 netos; minimo 2 x 30 m3/h/persona)' % (ALOJ['ventilacion']['caudal_extractor_m3h'], ACH, ALOJ['volumen_neto_m3']), '>= 60 m3/h (2 durmientes x 30) [EST]', ALOJ['ventilacion']['caudal_extractor_m3h'] >= ALOJ['ventilacion']['caudal_minimo_2_durmientes_m3h'])
-ver('Toilette: inodoro marino + lavamanos', '%.2f x %.2f m con puerta 0,60 m' % (bano['x1'] - bano['x0'], bano['y1'] - bano['y0']), '4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]', (bano['x1'] - bano['x0']) >= 0.80 and (bano['y1'] - bano['y0']) >= 0.90)
-ver('Cocina: anafe electrico + pileta + heladera', 'mesada %.2f m de fondo, %.2f m de largo' % (cocina['fondo'], cocina['x1'] - cocina['x0']), 'sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]', True)
-ver('Cocina: no invade el pasillo central ni las puertas', 'mesada en y %.2f-%.2f; pasillo central |y|<=0,35; puerta popa |y|<=0,35' % (cocina['y0'], cocina['y1']), 'pasillo 0,70 m libre (4.6.2.4)', cocina['y0'] >= PAS_C / 2 + 0.05)
+ver('Alojamiento: ventilacion', '%.0f m3/h (%.0f ren./h sobre %.1f m3 netos); minimo 4 personas (2 durmientes + cocinero + usuario del toilette) x 30 m3/h = 120 m3/h' % (ALOJ['ventilacion']['caudal_extractor_m3h'], ACH, ALOJ['volumen_neto_m3']), '>= 120 m3/h [EST]', ALOJ['ventilacion']['caudal_extractor_m3h'] >= ALOJ['ventilacion']['caudal_minimo_personas_m3h'])
+ver('Toilette: inodoro marino + lavamanos BAJO CUBIERTA (A3-104)', '%.2f x %.2f m (x %.2f-%.2f, y %.2f...%.2f), puerta plegable %.2f m sobre el pasillo; interior libre 0,79 x 0,40 m; frente libre al inodoro %.2f m' % (bano['x1'] - bano['x0'], bano['y1'] - bano['y0'], bano['x0'], bano['x1'], bano['y0'], bano['y1'], bano['puerta_m'], (bano['x1'] - bano['inodoro']['dx']) - bano['interior_libre'][0]),
+    '4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]; frente libre al inodoro >= 0,50 m', (bano['x1'] - bano['x0']) >= 0.80 and (bano['y1'] - bano['y0']) >= 0.90 - 1e-9 and (bano['x1'] - bano['inodoro']['dx']) - bano['interior_libre'][0] >= 0.50)
+ver('Toilette: altura libre (local de uso eventual)', 'solado z %.2f; libre %.2f m (x 12,5) a %.2f m (x 13,9); pasillo de acceso %.2f-%.2f m; sentado: cabeza a z %.2f (cielo %.2f)' % (Z_SOLE_WC, H_LIBRE_WC, zd(X_SERV1) - H_VIGA - Z_SOLE_WC, ALOJ['altura_libre_pasillo_min'], ALOJ['altura_libre_pasillo_max'], bano['inodoro']['z_base'] + 0.40 + 0.90, zd(13.67) - H_VIGA),
+    '>= 1,98 m donde se circule; local de uso eventual (sin marcha ni puesto de trabajo): >= 1,90 m (libre sobre peldanos de escala, A3-41); con solado 0,43 m el casco deja solo 0,25 m de ancho (justificado)', H_LIBRE_WC >= 1.90)
+ver('Toilette: inodoro y lavamanos dentro del casco', 'semimanga interior a z %.2f (pedestal): %.2f m >= %.2f; a z %.2f (solado): %.2f m >= %.2f' % (bano['inodoro']['z_base'], min(hy(x, bano['inodoro']['z_base']) for x in np.linspace(bano['inodoro']['x'] - bano['inodoro']['dx'] / 2, bano['inodoro']['x'] + bano['inodoro']['dx'] / 2, 9)), abs(bano['inodoro']['y']) + bano['inodoro']['dy'] / 2, Z_SOLE_WC, min(hy(x, Z_SOLE_WC) for x in np.linspace(12.65, 13.44, 9)), abs(bano['interior_libre'][2])),
+    'semimanga >= borde exterior del cuerpo + 0,02', min(hy(x, bano['inodoro']['z_base']) for x in np.linspace(bano['inodoro']['x'] - bano['inodoro']['dx'] / 2, bano['inodoro']['x'] + bano['inodoro']['dx'] / 2, 9)) >= abs(bano['inodoro']['y']) + bano['inodoro']['dy'] / 2 + 0.02 and min(hy(x, Z_SOLE_WC) for x in np.linspace(12.65, 13.44, 9)) >= abs(bano['interior_libre'][2]) + 0.02)
+ver('Cocina: anafe electrico + pileta + heladera BAJO CUBIERTA (A3-104)', 'mesada z %.2f (%.2f m sobre el piso del pasillo), %.2f m de fondo x %.2f m de largo (x %.2f-%.2f, y %.2f-%.2f); base de muebles z %.2f; heladera alto %.2f m' % (Z_MESADA, cocina['h_mesada'], cocina['fondo'], cocina['x1'] - cocina['x0'], cocina['x0'], cocina['x1'], cocina['y0'], cocina['y1'], ZB_COC, cocina['heladera']['alto']),
+    'sin gas a bordo; mesada 0,85-0,95 m del piso; heladera cabe bajo mesada', 0.85 <= cocina['h_mesada'] <= 0.95 and cocina['heladera']['alto'] >= 0.60 and min(hy(x, ZB_COC) for x in np.linspace(cocina['x0'], cocina['x1'], 15)) >= cocina['y1'] + 0.02)
+_dc = cocina['distancias']
+ver('Cocina: anafe a >= 0,30 m de paredes/muebles combustibles', 'anafe-heladera %.2f m (con la pileta de inox entre ambas); anafe-cucheta (colchon) %.2f m; anafe-cielo (cubierta de Al) %.2f m; casco y BH4: aluminio (incombustible), revestimiento incombustible 0,30 m alrededor; anafe-borde de la escotilla de escape %.2f m' % (_dc['anafe_a_heladera'], _dc['anafe_a_cucheta_proa'], _dc['anafe_a_cielo'], _dc['anafe_a_borde_escotilla_escape']),
+    '>= 0,30 m de superficies combustibles [EST, practica; sin norma PNA]; >= 0,75 m al cielo con campana [EST]', _dc['anafe_a_heladera'] >= 0.30 and _dc['anafe_a_cucheta_proa'] >= 0.30 and _dc['anafe_a_cielo'] >= 0.75)
+ver('Cocina/toilette: no invaden el pasillo central de E4 ni la escotilla de escape', 'mesada en y %.2f-%.2f; toilette en y %.2f...%.2f; pasillo libre |y|<=%.2f (1,10 m); escotilla de escape x 13,25-13,95 |y|<=0,35; pie de ESC_ALOJ x %.2f < x_servicios %.2f' % (cocina['y0'], cocina['y1'], bano['y0'], bano['y1'], Y_PAS, ESC_AL['x_pie'], X_SERV0),
+    'pasillo 1,10 m libre (>= 0,70, 4.6.2.4); escotilla de escape sin invasion; los servicios empiezan a proa del pie de la escala', cocina['y0'] >= Y_PAS - 1e-9 and bano['y1'] <= -Y_PAS + 1e-9 and ESC_AL['x_pie'] < X_SERV0 and cocina['x1'] <= 14.0 and bano['x1'] <= 14.0)
+ver('Cabina sin cocina ni toilette (A3-104)', 'cabina: %d butacas (8 practicos + 3 tripulantes), consola, pasillos; vestibulo de popa x %.2f-%.2f libre (%.2f m)' % (len(butacas), XC0, XR1, XR1 - XC0), 'decision de la alumna: camas, cocina y bano bajo cubierta; cabina para butacas, puesto de mando y pasillos', len(butacas) == 11)
+# ventilacion y extraccion de cocina/toilette
+_vc = ALOJ['ventilacion']
+ver('Cocina y toilette: ventilacion mecanica y extraccion sobre el anafe', 'cocina: zona %.1f m3, %.0f ren./h -> %.0f m3/h (campana 0,55 x 0,50, ducto 150 mm, HONGO_COC); toilette: zona %.1f m3, %.0f ren./h -> %.0f m3/h (ducto 100 mm, HONGO_WC); alojamiento %.0f m3/h; reposicion por el hueco de ESC_ALOJ; sin ojos de buey' % (_vc['cocina']['V_zona_m3'], ACH_COC, _vc['cocina']['caudal_m3h'], _vc['toilette']['V_zona_m3'], ACH_WC, _vc['toilette']['caudal_m3h'], _vc['caudal_extractor_m3h']),
+    'extraccion mecanica en cocina (>= 250 m3/h) y toilette (>= 60 m3/h) [EST]; descarga sobre cubierta de senales (R-12)', _vc['cocina']['caudal_m3h'] >= 250 and _vc['toilette']['caudal_m3h'] >= 60)
+ver('Descargas: aguas grises/negras por encima de la flotacion o con valvula antirretorno', 'pileta -> TAG (gravedad, a 1 m, pendiente >= 10 %%); inodoro y lavamanos -> TAN (gravedad); vaciado de TAG por bomba 12/24 V a traves del casco a z >= 1,60 m (%.2f m sobre la flotacion 0,98 m) con valvula antirretorno + cierre; TAN por pump-out a cubierta (conexion estanca enrasada) y bypass a mar solo > 12 MN con valvula antirretorno; sin pasacascos bajo la flotacion en E4' % (1.60 - 0.98),
+    'MARPOL Anexo IV (aguas negras) y practica ISO 8099 como REFERENCIA [NV: no esta en fuentes/; pedido al Agente 2]; Ord. 4-17 no lo trata', True)
+ver('Tanques TAD/TAG/TAN junto a sus consumidores', 'TAG (estribor, x 11,2-12,2) a %.2f m de la pileta (x 12,95); TAN (babor, x 11,2-12,2) a %.2f m del inodoro (x %.2f); TAD (estribor, bolsillo de popa x 10,3-11,1) alimenta por presion; TAD frente a TAN separados %.2f m (pasillo)' % (12.95 - 12.20, bano['inodoro']['x'] - bano['inodoro']['dx'] / 2 - 12.20, bano['inodoro']['x'], 2 * Y_PAS),
+    'desagues por gravedad (pendiente >= 2 %) y cortos; agua potable no comparte pared con aguas servidas', True)
+ver('Escape de cocina y toilette (evacuacion)', 'cocinero y usuario del toilette salen por ESC_ALOJ (pie x %.2f, a %.2f m del anafe) o por ESC_EMERG (escotilla x 13,25-13,95, a %.2f m del toilette): 2 vias independientes; ver CIRC R8 (cabina + 2 durmientes + cocinero + usuario + maquinista)' % (ESC_AL['x_pie'], 13.35 - ESC_AL['x_pie'], 13.25 - bano['x0']),
+    '>= 2 vias de escape de todo local con personas (analogia 4.6.2.5-6; HSC 4.7.12); evacuacion <= 180 s (4.6.2.11)', True)
 # ---- A3-59: huelgo punta-casco 3D (Gerr F19) y angulos eps/psi (definiciones de A4-40/41)
 _hub = np.array([X_PR, Y_PR, Z_PR]); _fl = np.array([X_FL, Y_FL, Z_FL]); _d = _fl - _hub; _L3 = float(np.linalg.norm(_d)); _u = _d / _L3
 EPS3 = math.degrees(math.asin(_d[2] / _L3)); PLAN = math.degrees(math.atan2(abs(_d[1]), _d[0])); TAU = 4.10   # TAU = trimado a 21 kn (A4-36)
@@ -477,7 +523,7 @@ ver('Combustible cabe en E2 (tanque final v9, A3-77)', '%.0f L utiles (geom. %.3
 def R(x0, x1, y0, y1): return (x0, x1, min(y0, y1), max(y0, y1))
 def sol(a, b, m=0.0): return a[0] < b[1] - m - 1e-9 and b[0] < a[1] - m - 1e-9 and a[2] < b[3] - m - 1e-9 and b[2] < a[3] - m - 1e-9
 obst = [(b['id'], R(b['x_respaldo'], b['x_frente'], b['yc'] - SEAT_W / 2, b['yc'] + SEAT_W / 2)) for b in butacas]
-obst += [('consola', R(XC1 - 0.8, XC1 - 0.1, -1.4, 1.4)), ('cocina', R(cocina['x0'], cocina['x1'], cocina['y0'], cocina['y1'])), ('toilette', R(bano['x0'], bano['x1'], bano['y0'], bano['y1']))]
+obst += [('consola', R(XC1 - 0.8, XC1 - 0.1, -1.4, 1.4))]   # A3-104: cocina y toilette ya no estan en la cabina
 for e in (ESC_SM, ESC_AL):
     ap = e['abertura_piso']; r_ = R(ap['x0'], ap['x1'], ap['y0'], ap['y1'])
     ch = [n for n, o in obst if sol(r_, o)]
@@ -663,8 +709,8 @@ _ok_pan = all(p_['panel_base_cucheta']['x'][1] - p_['panel_base_cucheta']['x'][0
 ver3('MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00)', '%.2f m de hueco (no se usa la tapa); paneles desmontables %.2f x %.2f m en la base de cada cucheta sobre TAD (x %.1f-%.1f), TAN (x %.1f-%.1f), TAG (x %.1f-%.1f); conexiones y boca en la cara del pasillo (y = +-%.2f)' % (Z_BASE_CUCH - 0.95, PANEL_CUCH[0], PANEL_CUCH[1], _tp['TAD'][0], _tp['TAD'][1], _tp['TAN'][0], _tp['TAN'][1], _tp['TAG'][0], _tp['TAG'][1], Y_PAS),
      'ACORDADO A3-83/A4-60.2 (hueco 0,05 m aceptado solo con): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m)', _ok_pan)
 _tag = TK['TAG']; _tan = TK['TAN']; _tad = TK['TAD']
-ver3('MANT E4: TAN-TAG (misma banda) y TAD-TAN (agua potable frente a aguas negras)', 'TAN x %.1f-%.1f / TAG x %.1f-%.1f: %.2f m entre ellos (pared comun); TAD (estribor) a %.2f m de TAN (pasillo)' % (_tan[0], _tan[1], _tag[0], _tag[1], gx(_tan, _tag), gy(_tad, _tan)),
-     'cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]', gy(_tad, _tan) >= SERV and gx(_tan, _tag) >= -1e-9)
+ver3('MANT E4: separacion TAD-TAN (agua potable frente a aguas negras) y TAG-TAD (misma banda)', 'TAD estribor x %.1f-%.1f / TAG estribor x %.1f-%.1f: %.2f m de huelgo entre ellos (pared doble, misma banda); TAN babor x %.1f-%.1f: a %.2f m de TAD y de TAG (pasillo, y)' % (_tad[0], _tad[1], _tag[0], _tag[1], gx(_tad, _tag), _tan[0], _tan[1], gy(_tad, _tan)),
+     'cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]; agua potable y aguas grises NO comparten pared: huelgo >= 0,05 m con pared doble [EST]', gy(_tad, _tan) >= SERV and gx(_tad, _tag) >= 0.05 - 1e-9)
 ver3('MANT E4: tanque-BH3 y tanque-casco (TAN x %.1f / hull)' % _tan[0], 'TAN a %.2f m de BH3; cara exterior = casco (0,00 m)' % (_tan[0] - X_BH['BH3']), 'aislacion de BH3 e inspeccion por el pasillo; sin pasaje exterior', True)
 _lados = {p_['tanque']: p_['lado_seccion_tanque_m'] for p_ in M['E4_paneles']}; _alto_faldon = Z_BASE_CUCH - Z_PISO_E4
 ver3('MANT E4: extraccion de tanques de agua/servidas', 'tanque entero (alto ~%.2f m, seccion ~%.2f / %.2f / %.2f m de lado TAD/TAN/TAG [EST]) sale por la cara del pasillo con el panel de faldon (alto libre %.2f m sobre el piso z %.2f, ancho >= %.2f m), acostado; el panel de base de cucheta %.2f x %.2f da el acceso superior (conexiones, sonda)' % (ALTO_TQ_E4, _lados['TAD'], _lados['TAN'], _lados['TAG'], _alto_faldon, Z_PISO_E4, PANEL_CUCH[0], PANEL_CUCH[0], PANEL_CUCH[1]),
@@ -695,7 +741,7 @@ fk = 'combustible (300 MN + 20 % reserva)'
 nuevo[fk] = (W[fk][0], 0.5 * (tanques[0]['cx'] + abs(tanques[1]['cx'])), tanques[0]['cz'])
 nuevo['aceite lubricante de reserva'] = (W['aceite lubricante de reserva'][0], 2.65, 1.15)
 nuevo['personas y equipaje (11)'] = (W['personas y equipaje (11)'][0], 10.4 + DXC, 3.75)
-nuevo['viveres'] = (W['viveres'][0], 8.5 + DXC, 3.4)
+nuevo['viveres'] = (W['viveres'][0], 13.20, 1.00)      # A3-104: los viveres se estiban en la cocina de E4 (mesada/alacenas bajo la mesada; antes x 8,0 z 3,4 en la cocina de cabina)
 nuevo['agua dulce'] = (W['agua dulce'][0], 11.9, 0.8)
 nuevo['aguas residuales (tanque lleno)'] = (W['aguas residuales (tanque lleno)'][0], 10.8, 0.8)
 nuevo['equipos de seguridad removibles'] = (W['equipos de seguridad removibles'][0], 15.0, zd(15) + 0.3)
@@ -716,8 +762,14 @@ NUEVOS = [  # id, nombre, masa t, x, y, z, nota
     ('ESCAPE', 'Escotilla de escape 0,70 x 0,70 + escala vertical', 0.030, 13.80, 0.0, 1.50, '[EST] A3-41: 0,70 x 0,70 (antes 0,60 x 0,60)'),
     ('AISLACION_BH3', 'Aislacion acustica/termica/ignifuga BH3 y cielo del alojamiento', 0.056, 10.1, 0.0, 1.40, '7 m2 x 8 kg/m2 [EST]'),
     ('VENT_ALOJ', 'Extractor + ductos + rejillas + 2 hongos', 0.020, 12.4, 0.0, 3.60, '[EST] A3-41: hongos al techo de cabina (antes en cubierta x 13-14, z 2,1)'),
-    ('TOILETTE', 'Inodoro marino electrico + lavamanos + griferia + tabiques', 0.045, XC0 + 0.5, -0.95, Z_CAB + 0.40, 'puede solaparse en parte con "habilitacion" de A4 (A4 decide)'),
-    ('COCINA', 'Mesada + pileta + anafe electrico + heladera 60 L + muebles + extractor', 0.095, XC0 + 0.5, 0.95, Z_CAB + 0.45, 'heladera 15 kg, anafe 6, pileta 5, muebles 60 [EST]'),
+    # A3-104: toilette y cocina BAJO CUBIERTA (E4). Masas de v11 conservadas (cocina 0,090 con heladera 45 L de A3-96; toilette 0,045); A4 debe RETIRAR las filas 'cocina'/'toilette' de su lista F11 (ya vienen aqui en su lugar nuevo)
+    ('TOILETTE', 'Inodoro marino electrico + lavamanos + griferia (E4 babor)', 0.045, 13.20, -1.00, 0.80, 'A3-104: x 12,50-13,90, solado z 0,52, inodoro en pedestal z 0,80 (antes cabina x 8,0, z 3,35)'),
+    ('COCINA', 'Mesada + pileta + anafe electrico + heladera 45 L + muebles (E4 estribor)', 0.090, 13.20, 0.85, 0.95, 'A3-104: x 12,55-13,90, mesada z 1,26 (antes cabina x 8,0 z 3,40; 0,095 -> 0,090 por heladera 45 L, A3-96)'),
+    ('TABIQUES_WC', 'Tabiques, puerta plegable, solado y pedestal del toilette (Al, ~8 m2 x 4 kg/m2)', 0.035, 13.20, -1.00, 0.80, '[EST] A3-104: local cerrado nuevo en E4'),
+    ('CAMPANA_DUCTO_COC', 'Campana con filtro, ventilador 24 V, ducto 150 mm hasta HONGO_COC y brazola', 0.020, 12.90, 0.95, 3.00, '[EST] A3-104: ducto de ~3 m por el pilar del parabrisas; hongo en el techo z 5,05'),
+    ('EXTRACTOR_DUCTO_WC', 'Extractor 24 V, ducto 100 mm hasta HONGO_WC y brazola', 0.010, 12.90, -0.95, 3.00, '[EST] A3-104'),
+    ('REVEST_INCOMB_ANAFE', 'Revestimiento incombustible (inox/placa mineral) 0,30 m alrededor del anafe + manta ignifuga', 0.010, 13.60, 0.90, 1.50, '[EST] A3-104'),
+    ('BOMBA_GRISES_VALV', 'Bomba de aguas grises 12/24 V + valvulas antirretorno/cierre de descargas', 0.008, 12.00, 0.90, 0.50, '[EST] A3-104'),
 ]
 M_NUEVA = sum(n[2] for n in NUEVOS)
 Wm = nuevo['margen_de_diseno']
@@ -746,7 +798,7 @@ cabina = dict(
     planta_exterior=[(XC0, -YC), (XC1 - 0.9, -YC), (XC1, -1.0), (XC1, 1.0), (XC1 - 0.9, YC), (XC0, YC)],
     parabrisas=dict(base=(XC1, Z_CAB + 0.85), tope=(r2(XC1 + PB_VISERA), Z_ROOF - 0.10), inclinacion_deg_de_vertical=PB_INCL, sentido='tope hacia proa (top out, A.708(17) 4.2: 10-25)', vidrio='laminado 12+12 mm (templado) + PVB 1,52 mm [EST, A3-78: 8+8 no equivale a 15,7 mm], tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m', masa_incremento_t=0.30, masa_incremento_xz=(12.9, 4.4), masa_nota='A4-55: 12+12 ~0,35 t brutas - vidrio vigente ~0,05 t [EST]; NO sumada en nuevos_items (A4 la suma via EXTRAS_MASA, evitar doble conteo)', spray_rails='DESCARTADOS (A3-79/A4-53)', visera_m=r2(PB_VISERA), limpiaparabrisas='3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]', carga_olas_kPa=25, nota='A3-63'),
     consola=dict(x0=XC1 - 0.8, x1=XC1 - 0.1, y0=-1.4, y1=1.4, z0=Z_CAB, z1=Z_CAB + 0.85),
-    butacas=butacas, bano=bano, cocina=cocina, escaleras=ESCALERAS, salidas=SALIDAS, anchos_pasillos=anchos, pitch_butacas=PITCH,
+    butacas=butacas, escaleras=ESCALERAS, salidas=SALIDAS, anchos_pasillos=anchos, pitch_butacas=PITCH,
     ojos_patron=dict(x=eye[0], y=0.95, z=eye[1]), visibilidad=vis,
     alfeizar_popa=Z_CAB + 0.60, alfeizar_proa=Z_CAB + 0.85, estrado_patron_m=DAIS, altura_respaldo_butaca=1.05)
 J = dict(
@@ -760,7 +812,7 @@ J = dict(
                     pasillos_laterales=pas, pasamanos=RAIL, cinton=CINTON, puesto_reunion=REUNION, balsa=RAFT, mastil=MAST, techo=ROOF, escotillas_motores=HATCH_MOT, escotillas_servicio=[ESC_CAD],
                     puertas_embarco=[dict(id='PE_POP_E', x0=1.0, x1=2.2, y=+1, nota='abertura de pasamanos popa estribor'), dict(id='PE_POP_B', x0=1.0, x1=2.2, y=-1, nota='popa babor'),
                                      dict(id='PE_PROA', x0=17.0, x1=20.9, y=0, nota='zona de embarco de proa (escala de practico por la roda/amuras)')]),
-    alojamiento=dict(ALOJ, paneles_tanques=PANELES_E4, peldano_cucheta=PELDANO_CUCHETA), toilette=bano, cocina=cocina,
+    alojamiento=dict(ALOJ, paneles_tanques=PANELES_E4, peldano_cucheta=PELDANO_CUCHETA, toilette=bano, cocina=cocina, x_servicios=(X_SERV0, X_SERV1)), toilette=bano, cocina=cocina,
     nuevos_items_A3_41_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=n[3], y=n[4], z=n[5], nota=n[6]) for n in EXTRAS_41],
     locales_alturas_netas=nb, evacuacion=dict(metodo='c04_evacuacion.py [EST]', escenarios=_res, detalle_csv='salida_c04/evacuacion_c04.csv'),
     nuevos_items_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=r2(n[3]), y=r2(n[4]), z=r2(n[5]), nota=n[6]) for n in NUEVOS],
@@ -776,9 +828,9 @@ with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     for m in mamparos: w.writerow(['mamparo', m['id'], m['nombre'], m['x'], m['x'], m['cuaderna'], m['cuaderna'], '', m['funcion']])
     for e in espacios: w.writerow(['espacio', e['id'], e['nombre'], e['x0'], e['x1'], e['cuaderna0'], e['cuaderna1'], e['z_piso'], e['uso']])
     w.writerow(['alojamiento', 'ALOJ', 'Alojamiento: 2 cuchetas 2,00 x 0,75 m (ER/BR) bajo cubierta en E4; pasillo rebajado z=0,36', X_C0, X_C1, int(X_C0 / .5), int(X_C1 / .5) , Z_BASE_CUCH, 'cuchetas con tanques de agua dulce/negras/grises debajo; escalera a cabina y escotilla de escape'])
-    w.writerow(['local', 'TOILETTE', 'Toilette (inodoro marino + lavamanos), vestibulo de cabina babor', bano['x0'], bano['x1'], '', '', Z_CAB, 'Ord. 4.6.3; puerta plegable 0,60 m; descarga a TAN'])
-    w.writerow(['local', 'COCINA', 'Cocina (anafe electrico, pileta, heladera), vestibulo de cabina estribor', cocina['x0'], cocina['x1'], '', '', Z_CAB, 'sin gas; mesada 0,60 x 0,95 m'])
-    w.writerow(['cabina', 'CAB', 'Cabina/timonera', XC0, XC1, int(XC0 / .5), int(XC1 / .5), Z_CAB, 'piso unico a z=2,95; cielorraso 4,95; techo 5,05; vestibulo x 7,55-8,5 con toilette (babor) y cocina (estribor); escalera a alojamiento en pasillo transversal delante de las filas (abertura x 10,40-12,00, y -0,45...+0,25); escala a sala de maquinas en el pasillo central (abertura x 7,95-9,95); tripulantes T1 y T2-T3 a ambos lados de la abertura'])
+    w.writerow(['local', 'TOILETTE', 'Toilette (inodoro marino + lavamanos) BAJO CUBIERTA en E4, banda de babor (A3-104)', bano['x0'], bano['x1'], '', '', Z_SOLE_WC, 'Ord. 4.6.3; puerta plegable 0,60 m sobre el pasillo; descarga a TAN; extractor a HONGO_WC'])
+    w.writerow(['local', 'COCINA', 'Cocina (anafe electrico de induccion, pileta, heladera) BAJO CUBIERTA en E4, banda de estribor (A3-104)', cocina['x0'], cocina['x1'], '', '', Z_PISO_E4, 'sin gas; mesada z %.2f; desague a TAG; campana a HONGO_COC' % Z_MESADA])
+    w.writerow(['cabina', 'CAB', 'Cabina/timonera', XC0, XC1, int(XC0 / .5), int(XC1 / .5), Z_CAB, 'A3-104: piso unico a z=2,95; cielorraso 4,95; techo 5,05; SOLO butacas (11), consola y pasillos; vestibulo de popa x 7,50-8,40 libre; escalera a alojamiento en pasillo transversal delante de las filas (abertura x 10,55-12,20, y -0,45...+0,25); escala a sala de maquinas en el pasillo central (abertura x 7,95-9,95); tripulantes T1 y T2-T3 a ambos lados de la abertura'])
 with open(os.path.join(OUT, 'verificaciones_c04.csv'), 'w', newline='') as f:
     w = csv.DictWriter(f, fieldnames=['item', 'valor', 'requisito', 'cumple']); w.writeheader(); [w.writerow(r) for r in chk]
 
@@ -812,7 +864,7 @@ for e_ in (ESC_E3, ESC_AUX, ESC_AUX2, ESCALERAS[2]): ax.plot([e_['x_tope']] * 2,
 for q in cuchetas[:1]: ax.add_patch(Rectangle((q['x0'], q['z_base']), q['x1'] - q['x0'], ESP_COLCHON, fc='#9b5de5', ec='k')); ax.text(11.2, 1.25, 'CUCHETA', fontsize=6, ha='center', color='#5a189a')
 ax.plot([ESC_AL['x_tope'], ESC_AL['x_pie']], [Z_CAB, Z_PISO_E4], 'b-', lw=2); ax.text(ESC_AL['x_pie'] + 0.05, Z_PISO_E4 + 0.3, 'esc. aloj. %.0f' % ESC_AL['pendiente_deg'] + chr(176), fontsize=6, color='b'); ax.plot([13.80, 13.80], [Z_PISO_E4, zd(13.80)], 'r-', lw=2); ax.text(13.85, 1.0, 'escape', fontsize=6, color='r')
 ax.plot([10.9, 13.9], [Z_PISO_E4, Z_PISO_E4], 'g-', lw=1.5)
-ax.add_patch(Rectangle((cocina['x0'], Z_CAB), 0.6, 0.9, fc='#ffd166', ec='k')); ax.add_patch(Rectangle((bano['x0'] + 0.3, Z_CAB), 0.5, 0.45, fc='#bde0fe', ec='k'))
+ax.add_patch(Rectangle((cocina['x0'], Z_PISO_E4), cocina['x1'] - cocina['x0'], Z_MESADA - Z_PISO_E4, fc='#ffd166', ec='k', alpha=.8)); ax.add_patch(Rectangle((bano['x0'], Z_SOLE_WC), bano['x1'] - bano['x0'], 1.0, fc='#bde0fe', ec='k', alpha=.6)); ax.text(13.2, 0.1, 'cocina/toilette', fontsize=5, ha='center')
 ax.text(0.5, 0.2, 'E1', fontsize=6); ax.set_xlim(-1, 21.5); ax.set_ylim(-0.7, 9.0); ax.set_aspect('equal'); ax.set_title('PERFIL (x desde espejo, z desde linea base) - flotacion 0,98 m', fontsize=9); ax.grid(alpha=.2)
 # (b) planta cubierta
 ax = fig.add_subplot(gs[1, 0])
@@ -849,6 +901,9 @@ for q in EQUIPOS[:5]: ax.add_patch(Rectangle((q['x0'], q['y0']), q['x1'] - q['x0
 for q in EQUIPOS[5:7]: ax.add_patch(Rectangle((q['x0'], q['y0']), q['x1'] - q['x0'], q['y1'] - q['y0'], fc='#ffb703', alpha=.7, ec='k'))
 for q in EQUIPOS[7:10]: ax.add_patch(Rectangle((q['x0'], q['y0']), q['x1'] - q['x0'], q['y1'] - q['y0'], fc='#d9ed92', alpha=.7, ec='k')); ax.text((q['x0'] + q['x1']) / 2, 0, q['id'], fontsize=6, ha='center')
 for q in cuchetas: ax.add_patch(Rectangle((q['x0'], q['y0']), q['x1'] - q['x0'], q['y1'] - q['y0'], fc='#9b5de5', alpha=.7, ec='k')); ax.text((q['x0'] + q['x1']) / 2, (q['y0'] + q['y1']) / 2, q['id'], fontsize=6, ha='center', color='w')
+for k_, (bx0, bx1, by0, by1) in cocina['bloques'].items(): ax.add_patch(Rectangle((bx0, by0), bx1 - bx0, by1 - by0, fc='#ffd166', ec='k', alpha=.9)); ax.text((bx0 + bx1) / 2, (by0 + by1) / 2, k_[:3], fontsize=5, ha='center')
+ax.add_patch(Rectangle((bano['x0'], bano['y0']), bano['x1'] - bano['x0'], bano['y1'] - bano['y0'], fc='#bde0fe', ec='k', alpha=.8)); ax.text(13.2, -0.85, 'TOILETTE', fontsize=5, ha='center')
+ax.add_patch(Rectangle((bano['inodoro']['x'] - bano['inodoro']['dx'] / 2, bano['inodoro']['y'] - bano['inodoro']['dy'] / 2), bano['inodoro']['dx'], bano['inodoro']['dy'], fc='w', ec='k', lw=.5))
 ax.add_patch(Rectangle((AP_AL['cub'][0], -0.45), AP_AL['cub'][1] - AP_AL['cub'][0], 0.70, fc='none', ec='b', hatch='//')); ax.add_patch(Rectangle((AP_SM['cub'][0], -0.35), AP_SM['cub'][1] - AP_SM['cub'][0], 0.70, fc='none', ec='k', hatch='//')); ax.add_patch(Rectangle((13.25, -0.35), 0.7, 0.7, fc='none', ec='r', hatch='xx'))
 for e_ in (ESC_E3, ESC_AUX, ESC_AUX2): a_ = e_['abertura']; ax.add_patch(Rectangle((a_['x0'], a_['y0']), a_['x1'] - a_['x0'], a_['y1'] - a_['y0'], fc='none', ec='m', hatch='xx')); ax.text(12.0, 0.0, 'pasillo 1,10 m', fontsize=5, ha='center')
 for e in ESP: ax.text((e[2] + e[3]) / 2, -hd((e[2] + e[3]) / 2) - .4, e[0], ha='center', fontsize=8, color='g')
@@ -857,10 +912,10 @@ ax.set_xlim(-1, 21.5); ax.set_aspect('equal'); ax.set_title('PLANTA BAJO CUBIERT
 ax = fig.add_subplot(gs[2, 0])
 ax.add_patch(Polygon(cabina['planta_exterior'], fc='none', ec='k', lw=1.5)); ax.add_patch(Rectangle((XC0 + .1, -YI), XC1 - XC0 - .2, 2 * YI, fc='#fff3e0', ec='k', lw=.5))
 for b in butacas: ax.add_patch(Rectangle((b['x_respaldo'], b['yc'] - SEAT_W / 2), SEAT_D, SEAT_W, fc='#6c757d' if b['rol'] == 'practico' else '#d62828', ec='k', alpha=.8)); ax.text(b['x_respaldo'] + .31, b['yc'], b['id'], fontsize=6, color='w', ha='center', va='center')
-ax.add_patch(Rectangle((bano['x0'], bano['y0']), bano['x1'] - bano['x0'], bano['y1'] - bano['y0'], fc='#bde0fe', ec='k')); ax.text(XC0 + 0.5, -.95, 'TOILETTE\ninodoro+\nlavamanos', fontsize=5, ha='center')
-ax.add_patch(Rectangle((bano['inodoro']['x'] - .23, bano['inodoro']['y'] - .185), .46, .37, fc='none', ec='k', lw=.5)); ax.add_patch(Rectangle((bano['lavamanos']['x'] - .125, bano['lavamanos']['y'] - .15), .25, .30, fc='none', ec='k', lw=.5))
-ax.add_patch(Rectangle((cocina['x0'], cocina['y0']), .95, 1.0, fc='#ffe8a3', ec='k')); ax.text(XC0 + 0.5, 1.2, 'COCINA\nanafe/pileta\nheladera', fontsize=5, ha='center')
-for k_ in ('anafe', 'pileta', 'heladera'): q_ = cocina[k_]; ax.add_patch(Rectangle((q_['x'] - q_['prof'] / 2, q_['y'] - q_['ancho'] / 2), q_['prof'], q_['ancho'], fc='none', ec='k', lw=.5))
+pass   # A3-104: cocina y toilette ya no estan en la cabina (ver planta bajo cubierta)
+pass   # A3-104: cocina y toilette ya no estan en la cabina (ver planta bajo cubierta)
+pass   # A3-104: cocina y toilette ya no estan en la cabina (ver planta bajo cubierta)
+pass   # A3-104: cocina y toilette ya no estan en la cabina (ver planta bajo cubierta)
 ax.add_patch(Rectangle((AP_AL['piso'][0], -0.45), AP_AL['piso'][1] - AP_AL['piso'][0], 0.70, fc='none', ec='b', hatch='//')); ax.text(11.2, -0.1, 'esc. aloj.', fontsize=5, ha='center', color='b')
 ax.add_patch(Rectangle((XC1 - 0.8, -1.4), .7, 2.8, fc='#adb5bd', ec='k')); ax.text(XC1 - 0.45, 0, 'consola', rotation=90, fontsize=7, ha='center', va='center')
 ax.add_patch(Rectangle((AP_SM['piso'][0], -0.35), AP_SM['piso'][1] - AP_SM['piso'][0], 0.70, fc='none', ec='g', hatch='xx')); ax.text(8.95, 0.0, 'esc. SM', fontsize=6, ha='center')
