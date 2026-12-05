@@ -7,15 +7,15 @@ helice: punta inferior z=-0.298 (calado total 1.28 m vs 1,58 supuesto en A3-16);
 carter motor z=0.62 vs forro bajo el borde exterior del carter z=0.57: luz 0.05 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.07 vs cubierta 2.46
 pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libre a proa del motor: 1.00 m (BH3 x=10,0)
 --- Tanques ---
-  TF_E: V bruto 2.55 m3, centroide (3.92, 2.35, 1.46)
-  TF_B: V bruto 2.55 m3, centroide (3.92, -2.35, 1.46)
-  TAD: V bruto 0.60 m3, centroide (11.70, 1.09, 0.71)
-  TAN: V bruto 0.56 m3, centroide (10.75, -1.10, 0.70)
-  TAG: V bruto 0.60 m3, centroide (11.70, -1.09, 0.71)
+  TF_E: V bruto 2.23 m3, centroide (3.84, 2.30, 1.40)
+  TF_B: V bruto 2.23 m3, centroide (3.84, -2.30, 1.40)
+  TAD: V bruto 0.59 m3, centroide (11.70, 1.09, 0.70)
+  TAN: V bruto 0.55 m3, centroide (10.75, -1.10, 0.70)
+  TAG: V bruto 0.59 m3, centroide (11.70, -1.09, 0.70)
   TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
   TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
   TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
-combustible: zonas laterales E2 = 5.10 m3 brutos (2 x 2.55) -> con 5 % de estructura/expansion 4.85 m3 vs 4,30 m3 (4 298 L) de A4-11: cabe
+combustible: zonas laterales E2 = 4.45 m3 brutos (2 x 2.23) -> con 5 % de estructura/expansion 4.23 m3 vs 4,30 m3 (4 298 L) de A4-11: NO cabe
 --- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
 paso entre filas 1.020 m = 620 (ocupacion) + 400 mm (entre personas) >= 120 mm al respaldo siguiente: OK
 pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.71, entre tripulantes 0.70 (escotilla abierta) / 1.43 (cerrada), frente a consola 0.73 (todos >= 0,70): OK
@@ -37,4 +37,4 @@ evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
 evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 34.88 t  LCG 8.24 m (0.423 Lw)  KG 1.84 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.14 m (-0.7 % Lw)
+con este arreglo       : Delta 34.88 t  LCG 8.23 m (0.422 Lw)  KG 1.83 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.15 m (-0.8 % Lw)

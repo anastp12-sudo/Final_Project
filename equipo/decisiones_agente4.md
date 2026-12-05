@@ -904,7 +904,7 @@ Reproducir: `cd calculos/agente4/cierre_v8 && python3 -I cierre_v8.py` (salida `
 ## A4-46 | C0.4 | Ganchos para A3-63 (parabrisas y deflectores de spray) (estado: **propuesta**)
 `cierre_v8.py`, bloque "PARÁMETROS EDITABLES": `EXTRAS_MASA` (lista de dict id/masa_t/x/y/z, sumada a la rosca antes del margen 15 %), `DELTA_R_KN` (resistencia extra a 21 kn, sumada a R_tot y P_E en todos los casos, también autonomía vs V), `EPS_EJE_KEEL`, `ETA_O_*`. Sensibilidad de referencia: +1 kN de R ⇒ +10,8 kW de P_E ⇒ ≈ +25 kW de MCR (+2,4 %) y ≈ −2,4 % de autonomía; **la reserva del 20 % no admite más de ≈ +0,03 kN o +0,01 L/MN sin ampliar tanque**. Al leer A3-63 (ver abajo) se carga y se re-ejecuta.
 
-## Valores canónicos C0 **v8 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v7**; en conflicto con cualquier valor previo prima esta)
+## [SUPERADA por v9 FINAL C0, A4-58] Valores canónicos C0 **v8**
 | ID | Variable | Valor | Origen |
 |---|---|---|---|
 | C0-01 | Δ plena carga / salida / llegada (10 %) | **36,11 / 35,69 / 32,57 t** | A4-45 |
@@ -978,3 +978,68 @@ Recalculado con `eje_v8.py` (A4-45, desde su JSON): ε 7,79° (x-z 7,85°), ψ 1
 
 ### A4-52 | Estado de ratificación Ronda 1
 A3-54…58: **acordada con A4 con condiciones** (corregir "b flotación 3,69"; agua 200/300 L a ronda 2). A3-59…62: **acordada con A4 con condiciones** (composición 0,71 t; pendientes de mantenimiento). A3-63: **geometría/reflejos acordada**; **espesor y masa: objetados con cifras** (10+10/12+12, +0,24–0,30 t). A3-64: **propuesta; reserva 20 % no se cumple con rails (16,4–17,7 %)**: ampliar tanque ≈ +130 L o descartar los rails: decisión conjunta en ronda 2.
+
+---
+# A4-53…A4-58 – Debate con Agente 3, RONDA 2 (respuesta a A3-65…A3-76) y cierre v9 (FINAL C0) (Agente 4, 2026-12-05)
+Cálculos: `calculos/agente4/ronda2/tanque_v9.py` (opciones de tanque) y `cierre_v9.py` (copia de `cierre_v8.py` con tanque x 2,5–5,15, parabrisas 12+12 y sin rails; `cierre_v8.py` no se tocó). Reproducir: `cd calculos/agente4/ronda2 && python3 -I cierre_v9.py` (salida `salida_v9/cierre_v9.txt`). Nota: la línea "Adoptado: ... x 2,5-5,05" de esa salida es texto fijo heredado; el tanque calculado es 4 315 L.
+
+## Debate con Agente 3 (Ronda 2: A3-65…76)
+
+### A4-53 | A3-71/72 | Reserva de combustible y tanque — **acordada con A3 (opción A de A3-71)**
+- **Reconciliación 20,1 % vs 19,2 %**: los tanques coinciden (V geom. 2 216,8 vs 2 227,8 L c/u; útil 4 150 vs 4 171 L; ambos: llenado 98 %, f_estr 0,97, inútil 1,5 %, ρ 0,85, sfoc 0,215 con +15 % de mar, η_o 0,58, 300 MN a 21 kn). La diferencia es **solo el consumo**: R 42,4 (A4) vs 42,8 kN (A3, +0,9 % por área frontal de aire) ⇒ 11,52 vs 11,61 L/MN (+0,8 %). 4 150/(300·11,52) = 20,1 %; 4 150/(300·11,61) = **19,2 %**. Acepto que 0,1 pt está dentro del ruido: la frase "≥ 20 %" no era robusta.
+- **Opción A adoptada**: tanque x 2,50–**5,15**, y_int 1,87, z2 **1,857** (hueco 0,52 m se mantiene): V geom. 2 305,1 L c/u, **útil 4 315 L** (A3: 4 310). Cofferdam a BH2 **0,35 m** (BH1 0,50; corredor BAT 0,72 sin cambio). Masa llena +0,14 t. **Alternativa B** si A2 exige ≥ 0,45 m de cofferdam: x 2,5–5,05 con y_int **1,84** ⇒ 4 304 L, corredor a BAT 0,69 m (≥ 0,60), cofferdam 0,45 m. Mismo volumen: es una decisión de arreglo de A3, no cambia valores C0.
+- **Reserva con cierre v9** (con parabrisas 12+12, sin rails; consumo de diseño 11,68 L/MN): 4 315/(300·11,68) = **23,1 %**; con la cadena de A3 (+0,8 %): **22,2 %**; autonomía 369 MN (308 MN con reserva 20 %). Robusto ≥ 20 % **con parabrisas incluido**. Esperado (9,06 L/MN): reserva 59 %, 476 MN.
+- **Con rails (0,85 kN) y parabrisas**: ≈ 11,95 L/MN ⇒ 20,4 % (19,4 % con la cadena de A3): **ni siquiera 4 315 L es robusto con rails** ⇒ ver A4-54.
+- Pedido A2 vigente: ancho mínimo de cofferdam y hueco sobre tanque (ABS/ISO).
+
+### A4-54 | A3-64/71 | Spray rails — **DESCARTAR** (propuesta A4; A3 los declara "opcionales" en A3-64, no objetó el descarte: acordada salvo objeción de A3)
+Evidencia de beneficio de A3 (A3-64, leída): (i) "el beneficio de trim es despreciable (λ 3,3)"; (ii) beneficio de spray lateral/cubierta seca: **cualitativo**, sin fuente en `fuentes/` (Savitsky-Brown 1976 / Blount NV, pedido a A2); (iii) cortina calculada 0,7–1,3 m < trancanil a 1,7–2,1 m en mar calmo (A3 mismo: "no pasa el trancanil"); con Hs 4 m el agua verde supera cualquier rail. Costo: R +0,66–0,85 kN [EST] (+1,6–2,0 % de MCR), +0,10 t, reserva 20,4 %→19,4 % con 4 315 L. Relación costo/beneficio desfavorable y no cuantificable ⇒ **no se incluyen en C0**; casco sin cambio; queda como opción de C2 si ensayos/NTUA muestran mojado de cubierta, con `DELTA_R_KN` ya disponible. Si la alumna los pide: tanque ≥ 4 430 L (y_int 1,82) + revisar motor (A3-70 cond. 3).
+
+### A4-55 | A3-63 | Vidrio del parabrisas — **propuesta A4, pendiente de A3** (A3 no respondió a A4-49 en A3-65…76)
+Postura A3: laminado 8+8, +0,04 t. Postura A4: límite sin acople (2·t³)^(1/3) = 10,1 mm (8+8) < 15,6 mm monolítico equivalente a 25 kPa [EST]; 10+10 ⇒ 12,6 mm; **12+12 ⇒ 15,1 mm** ≈ requerido (el acople parcial del PVB da margen). Adopto **12+12 mm** (≈ 60 kg/m² × 5,4 m² = 0,32 t + montantes 0,03 t − vidrio vigente ≈ 0,05 t [EST]) = **+0,30 t en (12,9; 0; 4,4)** en `EXTRAS_MASA` (efecto: Δ +0,05 t por margen 15 %, KG +0,003). Verificación definitiva en C3 con ISO 12215-5/12216 (A2); 25 kPa sigue [EST]. Si A3 prueba 10+10 con C3, el efecto es −0,05 t (despreciable en Δ, no cambia ninguna conclusión).
+
+### A4-56 | A3-69 | Savitsky acotado vs libre — **acordada con A3**
+Acepto la objeción: el acotado fija Lk = Lw ⇒ τ 4,14° y R **no depende del LCG** (no sirve para sensibilidades de trimado). Elección fundamentada: **valor de diseño = acotado** (R 43,05 kN v9; Lk > Lw no es físico en el modelo prismático; cota conservadora para potencia y consumo); **cota inferior = libre** (R 38,95 kN, τ 3,25°, Lk/Lw 1,18; **−9,5 %** en v9, −8,6 % en v8; P_E 421 kW ⇒ MCR req. ≈ 976 kW con la misma cadena). Para efectos de LCG/trimado usar el libre como indicador (≈ −2 % de R por +1 % Lw de LCG−LCB hacia proa, A3-69). La BWB (R/Δ 0,10–0,11) queda entre ambos (libre 0,108; acotado 0,119). Se mantiene la leyenda "±20–30 %" y que 11,7 L/MN es consumo de diseño (3 conservadurismos apilados) y 9,06 el esperado.
+
+### A4-57 | A3-67 | Criterio de trimado — **acordada con A3 (ratifico)**
+Reemplazo "LCG−LCB ±1 % Lw" por **|asiento estático| ≤ 0,5°** (≈ 17 cm con Lw 19,5 m). Fuente: NTUA 1 (F06): "trim inicial ±0,5° sin efecto notable"; NTUA 2 (F07): trim por popa 0,5° aumenta R, por proa 0,8° lo reduce (el valor es de modelos de semiplaneo Fn 0,5–0,9: orientativo para nuestro Fn_V 1,9). Condición propia: el sentido penalizante es **por popa**; v9: +4,9 / +5,4 cm por popa (0,14–0,16°) y 10,4 cm por proa en llegada (0,31°): **cumple todos**. LCG−LCB v9: −0,59 / −0,65 / **+1,53 %** Lw (llegada, +1,31 % en v8): rotular "aceptable, sin acción" (A3-67). El ±1 % Lw queda como indicador, no como requisito.
+
+### A4-58 | Pendientes míos y cierre — resueltos
+- **`sistemas_electricos` 0,71 t** (`pesos.py` l. 40): 0,30 t cables y tableros + 4 baterías × 0,065 t (Ord. 4.9.1) = 0,26 t + alternadores 0,15 t. **Sin grupo electrógeno** (confirmado; el GEN de A3-61 no tenía masa en mi tabla). Un GEN real (0,25–0,30 t) quedaría dentro del margen de 4,0 t.
+- **Holgura de motores**: motores+reductores 2,958 t = 2,85 kg/kW (vs 2,4 kg/kW = 2,49 t): **+0,47 t de conservadurismo explícito** (reductor angular sin ficha); el margen 15 % se aplica sobre ella (+0,07 t): declarado, sin cambio.
+- **Agua dulce**: se mantiene **200 L** [EST] (18 L/persona, 11 personas; Damen Stan Pilot F27: 300 L = referencia). 300 L cuesta +0,1 t y 0,1 m³ bajo cuchetas (E4) sin verificar espacio: reabrir solo si A2 trae mínimo normativo > 200 L.
+- **Corrección**: "b flotación 3,69" de A3-56 es **Lw/b = 3,69** (b = 5,3 m; ya anotado en A4-47).
+- **GMt para C1**: el menor con/sin asiento por condición: 2,85 / 2,83 / **2,58** m (v9).
+- **Resultado v9**: Δ 36,60 t, R 43,0 kN, MCR req. 1 078 kW (+3,8 % vs 1 038; con η_o 0,62 −2,9 %), V al 90 % MCR +15 % mar 20,4 kn (η_o 0,58) / 21,4 kn (0,62). **Se mantiene 2 × 519 kW** con la advertencia de A3-70 (η_o ≥ 0,57; confirmar rating en C2). Eje/hélice/huelgos sin cambio (ε 7,8°, ψ 13,8°, 0,181 m).
+
+## Cierre v9 (FINAL C0) y estado
+Reemplaza a v8. Cambios vs v8: tanque 4 150 → 4 315 L (x 2,5–5,15), parabrisas 12+12 (+0,30 t), rails descartados. Todo lo anterior: **acordada con A3** (A4-53, 56, 57, 58 y descarte de rails salvo objeción) salvo **A4-55 (espesor/masa del vidrio): propuesta A4 pendiente de A3**; si A3 mantiene 8+8/+0,04 t, el efecto en v9 es Δ −0,28 t, R −0,1 kN y reserva +0,1 pt (no cambia conclusiones); se eleva a la alumna solo si persiste el desacuerdo. Tareas A3 (ya propuestas en A3-76): regenerar JSON/CSV (tanque x 5,15, centros v9), alinear `valores_finales_C0.md`, avisar al A5 de la copia desactualizada.
+
+## Valores canónicos C0 **v9 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v8**; en conflicto con cualquier valor previo prima esta)
+| ID | Variable | Valor | Origen |
+|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada (10 %) | **36,60 / 36,17 / 32,92 t** | A4-58, cierre_v9 |
+| C0-02 | Rosca (margen 15 % = 4,02 t) / porte bruto | 30,80 t / 5,80 t | cierre_v9 |
+| C0-03 | T de diseño (Lw/2 con asiento, plena carga) | **0,998 m** (Tpp 1,022 / Tpr 0,973); calado navegacional 1,278 m | cierre_v9, A3-59 |
+| C0-04 | LCG (plena / salida / llegada) | 8,253 / 8,246 / 8,698 m = 0,423 / 0,423 / 0,446 Lw | cierre_v9 |
+| C0-05 | LCG − LCB | −0,115 / −0,127 / +0,298 m (−0,59 / −0,65 / +1,53 % Lw) | cierre_v9 |
+| C0-06 | Asiento (criterio ≤ 0,5°, A4-57) | 4,9 / 5,4 cm por popa; 10,4 cm por proa (llegada) | A4-57 |
+| C0-07 | KG | 1,837 / 1,852 / 1,885 m | cierre_v9 |
+| C0-08 | KMt (casco P1, T 0,98 m) | 4,668 m | A3-35 |
+| C0-09 | GMt sólido sin / con asiento; para C1 el menor | 2,85 / 2,94 · 2,83 / 2,92 · 2,76 / 2,58 m; C1: 2,85 / 2,83 / 2,58 | A3-68, cierre_v9 |
+| C0-10 | R y potencia a 21 kn (Savitsky acotado; libre = cota inferior) | R 43,0 kN (libre 38,9; −9,5 %); P_E 465 kW (421); P_B 844 kW calma / 970 kW (+15 %); MCR req. 1 078 kW | A4-56 |
+| C0-11 | Potencia instalada | **2 × 519 kW = 1 038 kW** (req. +3,8 %; con η_o 0,62 −2,9 %); V 90 % MCR 22,6 kn calma / 20,4 kn con +15 % | A4-58 |
+| C0-12 | Consumo de diseño / esperado | 11,68 L/MN = 245 L/h / 9,06 L/MN = 190 L/h | cierre_v9 |
+| C0-13 | Combustible útil / autonomía 21 kn | **4 315 L** (2 × 2 157,5; x 2,50–5,15, y 1,87–3,20, z2 1,857) / **369 MN (308 MN con reserva 20 %; reserva real 23,1 %, 22,2 % con la cadena de A3)** | A4-53 |
+| C0-13b | Autonomía a 15,5 kn | 406 MN (339 con reserva 20 %), 10,62 L/MN; orientativa | cierre_v9 |
+| C0-14 | Habilitación nueva + electricidad + parabrisas 12+12 | 0,581 t + 0,100 t + 0,30 t, sumadas a rosca | A4-36, A4-55 |
+| C0-15 | Eléctrico | sin GEN; `sistemas_electricos` 0,71 t = cables/tableros 0,30 + baterías 0,26 + alternadores 0,15; inversor 3 kVA; banco 24 V 200 Ah | A4-58 |
+| C0-16 | Tanques de agua | dulce 200 L [EST] / negras 120 L / grises 100 L | A3-37, A4-58 |
+| C0-17 | Hélice / eje | sin túnel; D 0,90 m, 5 palas; hub (1,30; ±1,75; 0,152); brida x 6,5; ε 7,8°; ψ 13,8°; huelgo 0,20 D; cobertura 0,42 D; descenso reductor 0,30 m [EST] | A4-42, A3-59 |
+| C0-18 | Hueco sobre tanque de combustible / cofferdam a BH2 | 0,52 m (≥ 0,50) / 0,35 m (sin dato normativo; alternativa B 0,45 m) | A4-53 |
+| C0-19 | Spray rails | **no incluidos** | A4-54 |
+
+## Puntos NO cerrados (v9)
+1. Masas [EST] de habilitación y vidrio (A4-55 pendiente de A3). 2. Descenso 0,30 m, límite 15° de Gerr, pérdida 0,25 %/° de ψ, η_o 0,58: sin fuente. 3. Cofferdam 0,35 m y hueco 0,50 m: sin dato normativo (A2). 4. 25 kPa y ISO 12215-5/12216 (A2). 5. MCR req. +3,8 % con η_o 0,58 (cubierto por η_o real ≥ 0,57; confirmar en C2). 6. ESC_SM/extracción monobloc/hueco TAD (A3). 7. sfoc carga parcial ×1,05 [EST].
+## Pedidos al Agente 2 (ronda 2)
+Sin nuevos; vigentes: cofferdam y hueco sobre tanque (ABS/ISO), ISO 12215-5/12216/11591, Savitsky-Brown 1976/Blount (rails), Gerr 15°, reductor angular, mínimo de agua dulce.

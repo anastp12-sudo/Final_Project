@@ -39,12 +39,12 @@ def hy(x, z, t=0.03):
     y = h1 * (z - k) / (z1 - k) if z <= z1 else (h1 + (h2 - h1) * (z - z1) / (z2 - z1) if z <= z2 else h2)
     return max(0.0, y - t)
 
-def vol_zona(x0, x1, ylo, yhi, zlo, zhi, nx=41, nz=70):
+def vol_zona(x0, x1, ylo, yhi, zlo, zhi, nx=41, nz=70, t=0.03):
     """Volumen bruto [m3] y centroide (x,y,z) de la caja [x0,x1]x[ylo,yhi]x[zlo,zhi] recortada por el casco (una banda, y>=0)."""
     xs = np.linspace(x0, x1, nx); zs = np.linspace(zlo, zhi, nz); dz = zs[1] - zs[0]
     A = []; Mz = []; My = []
     for x in xs:
-        w = np.array([max(0.0, min(yhi, hy(x, z)) - ylo) for z in zs])
+        w = np.array([max(0.0, min(yhi, hy(x, z, t)) - ylo) for z in zs])
         A.append(w.sum() * dz); Mz.append((w * zs).sum() * dz); My.append((w * (ylo + w / 2)).sum() * dz)
     A = np.array(A); V = np.trapezoid(A, xs)
     if V <= 0: return 0.0, (0, 0, 0)
@@ -139,12 +139,13 @@ p('pasillo central de sala de maquinas entre motores: %.2f m (>= 0,8); espacio l
 # ---------------------------------------------------------------- 3. TANQUES: zonas reservadas (A4 define volumenes finos)
 tanques = []
 def zona_tanque(id_, nombre, x0, x1, ylo, yhi, zlo, zhi, nota, signo=+1):
-    V, (cx, cy, cz) = vol_zona(x0, x1, ylo, yhi, zlo, zhi)
+    V, (cx, cy, cz) = vol_zona(x0, x1, ylo, yhi, zlo, zhi, nx=81, nz=400)   # malla fina (A3-77)
     tanques.append(dict(id=id_, nombre=nombre, x0=x0, x1=x1, y_interior=ylo, y_exterior_max=yhi, z0=zlo, z1=zhi, signo_banda=signo,
                         V_bruto_m3=r2(V), cx=r2(cx), cy=r2(signo * cy), cz=r2(cz), nota=nota))
     return V
-Vf = zona_tanque('TF_E', 'Tanque combustible estribor (zona)', 2.4, 5.4, 1.95, 3.2, 0.0, 1.95, 'tanque lateral, hasta la altura z=1,95; deja 0,5 m a cubierta para ventilas/tuberias', +1)
-Vf2 = zona_tanque('TF_B', 'Tanque combustible babor (zona)', 2.4, 5.4, 1.95, 3.2, 0.0, 1.95, 'idem', -1)
+TF_X0, TF_X1, TF_YI, TF_Z1 = 2.50, 5.15, 1.87, 1.857     # A3-77/A4-53 (ronda 2): tanque FINAL v9 (antes x 2,5-5,05: 4 150 L; ahora 4 315 L utiles por A4); cofferdam a BH2 = 5,50 - 5,15 = 0,35 m [EST]
+Vf = zona_tanque('TF_E', 'Tanque combustible estribor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'A3-77: tanque lateral integral; tapa z 1,857 deja >= 0,50 m a la viga de cubierta; 4 315 L utiles (ambos) segun A4-53; corredor a BAT 0,72 m', +1)
+Vf2 = zona_tanque('TF_B', 'Tanque combustible babor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'idem', -1)
 zona_tanque('TAD', 'Tanque agua dulce (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)', +1)
 zona_tanque('TAN', 'Tanque aguas negras (zona)', 10.3, 11.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
 zona_tanque('TAG', 'Tanque aguas grises (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor', -1)
@@ -368,7 +369,7 @@ EQUIPOS = [
     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
     dict(id='TAB', nombre='Tableros electricos', x0=2.3, x1=3.2, y0=0.55, y1=1.15, z0=0.90, z1=1.80, esp='E2'),
-    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.6, x1=3.4, y0=-1.35, y1=-0.65, z0=0.90, z1=1.90, esp='E2'),
+    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.6, x1=3.4, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),
     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=1.5, y1=2.3, z0=1.00, z1=1.60, esp='E1'),
     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-2.3, y1=-1.5, z0=1.00, z1=1.60, esp='E1'),
     dict(id='PANOL_E5', nombre='Panol de proa (estachas, defensas)', x0=14.2, x1=17.8, y0=-1.0, y1=1.0, z0=1.00, z1=1.80, esp='E5'),
@@ -444,7 +445,9 @@ ver('Sin solapes entre equipos de E2/E3/E4', 'solapes: %s' % (_ov2 or 'ninguno')
 ver('Carter del motor dentro del casco', 'carter z=%.2f; forro en el borde exterior del carter z=%.2f (luz %.2f m)' % (Z_CARTER, zh_eng, Z_CARTER - zh_eng), 'fondo del carter >= forro + 0,05 m', Z_CARTER - zh_eng >= 0.049)
 ver('Inclinacion del eje', '%.1f grados (reductor %s; directo %.1f)' % (EPS, REDUCTOR, EPS_DIRECTO), '<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]', EPS <= 10.0)
 ver('Cobertura de helice (flotacion - punta superior)', '%.2f m = %.2f D' % (cover, cover / DPROP), '>= 0,5 D deseable (C2); riesgo de ventilacion', cover / DPROP >= 0.5)
-ver('Combustible cabe en E2', '%.2f m3 neto vs 4,30' % (0.95 * Vfuel), '4 298 L (A4-11)', 0.95 * Vfuel >= 4.298)
+V_GEOM_TF = 2 * vol_zona(TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, nx=81, nz=400, t=0.0)[0]     # volumen geometrico (forro = limite exterior), como Espacio de A4
+V_UTIL_TF = V_GEOM_TF * 0.97 * (0.98 - 0.015)     # misma convencion de A4 (layout_A4: F_ESTR 0,97, llenado 0,98, inutil 0,015)
+ver('Combustible cabe en E2 (tanque final v9, A3-77)', '%.0f L utiles (geom. %.3f m3 x 0,97 x 0,965; x 2,5-5,15, y 1,87-3,20, z2 1,857)' % (1000 * V_UTIL_TF, V_GEOM_TF), '>= 4 315 L utiles (A4-53: 300 MN x 1,2 x 11,68 L/MN = 4 206 L + margen)', V_UTIL_TF * 1000 >= 4315 - 1)
 
 
 # =============== A3-41: verificaciones de auditoria A5 (N-01...N-47) ===============
@@ -517,7 +520,7 @@ def gx(a, b): return max(a[0] - b[1], b[0] - a[1])        # separacion en x (<0 
 def gy(a, b): return max(a[2] - b[3], b[2] - a[3])        # separacion en y
 EQ = {q['id']: _bx(q) for q in EQUIPOS}
 TK = {t['id']: _tb(t) for t in tanques}
-TK['TF_E'] = (2.50, 5.05, 1.95, 3.20, 0.0, 1.949); TK['TF_B'] = (2.50, 5.05, -3.20, -1.95, 0.0, 1.949)   # tanque FINAL de A4-38 (la zona de A3 es x 2,4-5,4, z 1,95)
+TK['TF_E'] = (TF_X0, TF_X1, TF_YI, 3.20, 0.0, TF_Z1); TK['TF_B'] = (TF_X0, TF_X1, -3.20, -TF_YI, 0.0, TF_Z1)   # tanque FINAL v9 (A3-77, A4-53): coincide con la zona de TF_E/TF_B
 ME_E, ME_B = _bx(MOTORES[0]), _bx(MOTORES[1])
 X_BH = {m[0]: m[2] for m in MAMP}
 viga = H_VIGA
@@ -574,7 +577,7 @@ ver3('MANT E3: tuberias, valvulas y equipos fuera del pasillo central', 'sin pla
 M['TF_TF'] = r2(gy(TK['TF_E'], TK['TF_B']))
 ver3('MANT E2: tanque-tanque (TF_E / TF_B)', '%.2f m (crujia libre)' % M['TF_TF'], '>= 0,6 m entre tanques', M['TF_TF'] >= SERV)
 M['TF_BH1'] = r2(TK['TF_E'][0] - X_BH['BH1']); M['TF_BH2'] = r2(X_BH['BH2'] - TK['TF_E'][1])
-ver3('MANT E2: tanque de combustible-mamparos (BH1 / BH2: cofferdam)', '%.2f m a BH1 / %.2f m a BH2 (A4-38: cofferdam 0,45 m)' % (M['TF_BH1'], M['TF_BH2']),
+ver3('MANT E2: tanque de combustible-mamparos (BH1 / BH2: cofferdam)', '%.2f m a BH1 / %.2f m a BH2 (A3-77: tanque final x 2,5-5,15, cofferdam 0,35 m [EST])' % (M['TF_BH1'], M['TF_BH2']),
      'vacio (cofferdam) sin pasaje: inspeccion visual por registro; criterio de ancho minimo de cofferdam no esta en fuentes/ (SOLAS II-2 pide 0,6 m en buques grandes)', 'falta dato')
 M['TF_casco'] = 0.0
 ver3('MANT E2: tanque-casco (TF integral de aluminio, A4-13)', 'integral: cara exterior = forro del casco (0,00 m por diseno)', 'no requiere pasaje si es integral; inspeccion del forro desde el interior del tanque por boca de hombre (ABS) y del exterior en varada', True)
@@ -682,7 +685,7 @@ cubierta_pts = [dict(x=r2(x), z_cub=r2(zd(x)), z_quilla=r2(zk(x)), semimanga_cub
 cabina = dict(
     x0=XC0, x1=XC1, y_ext=YC, y_int=YI, z_piso=Z_CAB, z_cielorraso=Z_TECHO_INT, z_techo=Z_ROOF, h_libre=H_LIBRE,
     planta_exterior=[(XC0, -YC), (XC1 - 0.9, -YC), (XC1, -1.0), (XC1, 1.0), (XC1 - 0.9, YC), (XC0, YC)],
-    parabrisas=dict(base=(XC1, Z_CAB + 0.85), tope=(r2(XC1 + PB_VISERA), Z_ROOF - 0.10), inclinacion_deg_de_vertical=PB_INCL, sentido='tope hacia proa (top out, A.708(17) 4.2: 10-25)', vidrio='laminado 8+8 mm PVB (templado), tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m [EST]', visera_m=r2(PB_VISERA), limpiaparabrisas='3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]', carga_olas_kPa=25, nota='A3-63'),
+    parabrisas=dict(base=(XC1, Z_CAB + 0.85), tope=(r2(XC1 + PB_VISERA), Z_ROOF - 0.10), inclinacion_deg_de_vertical=PB_INCL, sentido='tope hacia proa (top out, A.708(17) 4.2: 10-25)', vidrio='laminado 12+12 mm (templado) + PVB 1,52 mm [EST, A3-78: 8+8 no equivale a 15,7 mm], tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m', masa_incremento_t=0.30, masa_incremento_xz=(12.9, 4.4), masa_nota='A4-55: 12+12 ~0,35 t brutas - vidrio vigente ~0,05 t [EST]; NO sumada en nuevos_items (A4 la suma via EXTRAS_MASA, evitar doble conteo)', spray_rails='DESCARTADOS (A3-79/A4-53)', visera_m=r2(PB_VISERA), limpiaparabrisas='3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]', carga_olas_kPa=25, nota='A3-63'),
     consola=dict(x0=XC1 - 0.8, x1=XC1 - 0.1, y0=-1.4, y1=1.4, z0=Z_CAB, z1=Z_CAB + 0.85),
     butacas=butacas, bano=bano, cocina=cocina, escaleras=ESCALERAS, salidas=SALIDAS, anchos_pasillos=anchos, pitch_butacas=PITCH,
     ojos_patron=dict(x=eye[0], y=0.95, z=eye[1]), visibilidad=vis,

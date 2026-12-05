@@ -5,7 +5,7 @@
   Semimanga del casco a z 1,857: x2,5 2.850 / x3,8 2.880 / x5,05 2.883 m (>= 3,20 ? el tanque llega al costado)
   Interferencias 3D del tanque (caja recta) con equipos/espacios de arreglo_general.json:
     -> 0 solapes. Corredores (y): BAT_E y1 1,15 -> 0.72 m ; TAB y1 1,15 -> 0.72 m ; TAC y 1,20 -> 0.67 m. BH1 x 2,0: 0.50 m ; BH2 x 5,5: 0.45 m
-  Zona TF de arreglo_general.json (A3) VIGENTE: x 2.4-5.4, y_int 1.95, z1 1.95 -> el JSON NO refleja aun el tanque de A4-44 (y_int 1,87 / z2 1,857 / x 2,5-5,05): A3 debe regenerarlo (A3-65).
+  Zona TF de arreglo_general.json (A3) VIGENTE: x 2.5-5.15, y_int 1.87, z1 1.857 -> el JSON NO refleja aun el tanque de A4-44 (y_int 1,87 / z2 1,857 / x 2,5-5,05): A3 debe regenerarlo (A3-65).
 
 === 2. Cierre de pesos, T, asiento, KG, GMt (propio; casco de A3) ===
   Grupos sin margen 25.803 t ; items nuevos A3-40/41 0.581 t ; ELEC 0,100 t ; margen 15 % = 3.973 t (A4: 3,973 t) -> rosca 30.457 t (A4: 30,457)

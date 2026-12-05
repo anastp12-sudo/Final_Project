@@ -998,7 +998,14 @@
    ],
    "inclinacion_deg_de_vertical": 15.0,
    "sentido": "tope hacia proa (top out, A.708(17) 4.2: 10-25)",
-   "vidrio": "laminado 8+8 mm PVB (templado), tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m [EST]",
+   "vidrio": "laminado 12+12 mm (templado) + PVB 1,52 mm [EST, A3-78: 8+8 no equivale a 15,7 mm], tinte neutro no polarizado, antirreflejo; 3 paños + montantes <= 0,10 m",
+   "masa_incremento_t": 0.3,
+   "masa_incremento_xz": [
+    12.9,
+    4.4
+   ],
+   "masa_nota": "A4-55: 12+12 ~0,35 t brutas - vidrio vigente ~0,05 t [EST]; NO sumada en nuevos_items (A4 la suma via EXTRAS_MASA, evitar doble conteo)",
+   "spray_rails": "DESCARTADOS (A3-79/A4-53)",
    "visera_m": 0.308,
    "limpiaparabrisas": "3 de brazo con rociador, parking a babor; desempañador por aire caliente/ventilador de 24 V [EST]",
    "carga_olas_kPa": 25,
@@ -1738,34 +1745,34 @@
  "tanques": [
   {
    "id": "TF_E",
-   "nombre": "Tanque combustible estribor (zona)",
-   "x0": 2.4,
-   "x1": 5.4,
-   "y_interior": 1.95,
+   "nombre": "Tanque combustible estribor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)",
+   "x0": 2.5,
+   "x1": 5.15,
+   "y_interior": 1.87,
    "y_exterior_max": 3.2,
    "z0": 0.0,
-   "z1": 1.95,
+   "z1": 1.857,
    "signo_banda": 1,
-   "V_bruto_m3": 2.55,
-   "cx": 3.919,
-   "cy": 2.348,
-   "cz": 1.463,
-   "nota": "tanque lateral, hasta la altura z=1,95; deja 0,5 m a cubierta para ventilas/tuberias"
+   "V_bruto_m3": 2.225,
+   "cx": 3.841,
+   "cy": 2.298,
+   "cz": 1.399,
+   "nota": "A3-77: tanque lateral integral; tapa z 1,857 deja >= 0,50 m a la viga de cubierta; 4 315 L utiles (ambos) segun A4-53; corredor a BAT 0,72 m"
   },
   {
    "id": "TF_B",
-   "nombre": "Tanque combustible babor (zona)",
-   "x0": 2.4,
-   "x1": 5.4,
-   "y_interior": 1.95,
+   "nombre": "Tanque combustible babor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)",
+   "x0": 2.5,
+   "x1": 5.15,
+   "y_interior": 1.87,
    "y_exterior_max": 3.2,
    "z0": 0.0,
-   "z1": 1.95,
+   "z1": 1.857,
    "signo_banda": -1,
-   "V_bruto_m3": 2.55,
-   "cx": 3.919,
-   "cy": -2.348,
-   "cz": 1.463,
+   "V_bruto_m3": 2.225,
+   "cx": 3.841,
+   "cy": -2.298,
+   "cz": 1.399,
    "nota": "idem"
   },
   {
@@ -1778,10 +1785,10 @@
    "z0": 0.0,
    "z1": 0.95,
    "signo_banda": 1,
-   "V_bruto_m3": 0.597,
+   "V_bruto_m3": 0.59,
    "cx": 11.695,
-   "cy": 1.088,
-   "cz": 0.708,
+   "cy": 1.086,
+   "cz": 0.705,
    "nota": "A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)"
   },
   {
@@ -1794,10 +1801,10 @@
    "z0": 0.0,
    "z1": 0.95,
    "signo_banda": -1,
-   "V_bruto_m3": 0.561,
+   "V_bruto_m3": 0.554,
    "cx": 10.748,
-   "cy": -1.1,
-   "cz": 0.702,
+   "cy": -1.098,
+   "cz": 0.699,
    "nota": "A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta"
   },
   {
@@ -1810,10 +1817,10 @@
    "z0": 0.0,
    "z1": 0.95,
    "signo_banda": -1,
-   "V_bruto_m3": 0.597,
+   "V_bruto_m3": 0.59,
    "cx": 11.695,
-   "cy": -1.088,
-   "cz": 0.708,
+   "cy": -1.086,
+   "cz": 0.705,
    "nota": "lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor"
   },
   {
@@ -1904,8 +1911,8 @@
    "nombre": "Botellas de extincion fija (sala de maquinas)",
    "x0": 2.6,
    "x1": 3.4,
-   "y0": -1.35,
-   "y1": -0.65,
+   "y0": -1.25,
+   "y1": -0.55,
    "z0": 0.9,
    "z1": 1.9,
    "esp": "E2"
@@ -2455,9 +2462,9 @@
   },
   "arreglo": {
    "Delta": 34.885,
-   "LCG": 8.24,
-   "LCG_Lw": 0.423,
-   "KG": 1.838
+   "LCG": 8.232,
+   "LCG_Lw": 0.422,
+   "KG": 1.832
   },
   "LCB_hidro": 8.38501016084284
  },
@@ -2524,8 +2531,8 @@
   },
   "combustible (300 MN + 20 % reserva)": {
    "peso_t": 3.471,
-   "x": 3.919,
-   "z": 1.463
+   "x": 3.841,
+   "z": 1.399
   },
   "aceite lubricante de reserva": {
    "peso_t": 0.187,
@@ -2593,7 +2600,7 @@
    "sobre_piso_E3": 0.031,
    "bajo_piso_E2": 0.169
   },
-  "presaestopa_BH2_lateral_E2": 0.725,
+  "presaestopa_BH2_lateral_E2": 0.645,
   "sentina_E3_prof_min": 0.574,
   "sentina_E3_prof_max": 0.672,
   "TSL": {
@@ -2603,9 +2610,9 @@
    "pasillo_libre": 1.1,
    "dist_motor_y": 0.15
   },
-  "TF_TF": 3.9,
+  "TF_TF": 3.74,
   "TF_BH1": 0.5,
-  "TF_BH2": 0.45,
+  "TF_BH2": 0.35,
   "TF_casco": 0.0,
   "bocas_hombre": [
    {
@@ -2618,7 +2625,7 @@
     "z1": 1.7,
     "ancho": 0.4,
     "alto": 0.55,
-    "pasaje_frente": 0.75
+    "pasaje_frente": 0.67
    },
    {
     "id": "BH_TF_B",
@@ -2630,17 +2637,17 @@
     "z1": 1.7,
     "ancho": 0.4,
     "alto": 0.55,
-    "pasaje_frente": 0.6
+    "pasaje_frente": 0.62
    }
   ],
-  "TF_hueco_cubierta": 0.431,
+  "TF_hueco_cubierta": 0.522,
   "corredor_exterior_E2": {
-   "BAT_E": 0.8,
-   "BAT_B": 0.8,
-   "TAC_S": 0.75,
-   "TAC_L": 0.75,
-   "TAB": 0.8,
-   "CO2": 0.6
+   "BAT_E": 0.72,
+   "BAT_B": 0.72,
+   "TAC_S": 0.67,
+   "TAC_L": 0.67,
+   "TAB": 0.72,
+   "CO2": 0.62
   },
   "E4_tanques": {
    "TAD": {
@@ -2910,9 +2917,9 @@
    "cumple": false
   },
   {
-   "item": "Combustible cabe en E2",
-   "valor": "4.85 m3 neto vs 4,30",
-   "requisito": "4 298 L (A4-11)",
+   "item": "Combustible cabe en E2 (tanque final v9, A3-77)",
+   "valor": "4327 L utiles (geom. 4.623 m3 x 0,97 x 0,965; x 2,5-5,15, y 1,87-3,20, z2 1,857)",
+   "requisito": ">= 4 315 L utiles (A4-53: 300 MN x 1,2 x 11,68 L/MN = 4 206 L + margen)",
    "cumple": true
   },
   {
@@ -3151,7 +3158,7 @@
   },
   {
    "item": "MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x 4.50)",
-   "valor": "en E2 el eje va 0.17 m BAJO el piso (z 0.73 vs 0,90); corredor exterior libre y 1.15..1.95 = 0.80 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]",
+   "valor": "en E2 el eje va 0.17 m BAJO el piso (z 0.73 vs 0,90); corredor exterior libre y 1.15..1.87 = 0.72 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]",
    "requisito": "acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica",
    "cumple": true
   },
@@ -3175,13 +3182,13 @@
   },
   {
    "item": "MANT E2: tanque-tanque (TF_E / TF_B)",
-   "valor": "3.90 m (crujia libre)",
+   "valor": "3.74 m (crujia libre)",
    "requisito": ">= 0,6 m entre tanques",
    "cumple": true
   },
   {
    "item": "MANT E2: tanque de combustible-mamparos (BH1 / BH2: cofferdam)",
-   "valor": "0.50 m a BH1 / 0.45 m a BH2 (A4-38: cofferdam 0,45 m)",
+   "valor": "0.50 m a BH1 / 0.35 m a BH2 (A3-77: tanque final x 2,5-5,15, cofferdam 0,35 m [EST])",
    "requisito": "vacio (cofferdam) sin pasaje: inspeccion visual por registro; criterio de ancho minimo de cofferdam no esta en fuentes/ (SOLAS II-2 pide 0,6 m en buques grandes)",
    "cumple": "falta dato"
   },
@@ -3193,43 +3200,43 @@
   },
   {
    "item": "MANT E2: boca de hombre BH_TF_E en la cara de pasillo del TF_E",
-   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.75 m",
-   "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.43 m de la viga de cubierta",
+   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.67 m",
+   "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.52 m de la viga de cubierta",
    "cumple": true
   },
   {
    "item": "MANT E2: boca de hombre BH_TF_B en la cara de pasillo del TF_B",
-   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.60 m",
-   "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.43 m de la viga de cubierta",
+   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.62 m",
+   "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.52 m de la viga de cubierta",
    "cumple": true
   },
   {
-   "item": "MANT E2: hueco sobre el tanque de combustible (tapa z 1.949 - viga de cubierta)",
-   "valor": "0.43 m (cubierta 2.47-2.50, viga 0.09)",
+   "item": "MANT E2: hueco sobre el tanque de combustible (tapa z 1.857 - viga de cubierta)",
+   "valor": "0.52 m (cubierta 2.47-2.50, viga 0.09)",
    "requisito": ">= 0,5 m para tuberias de venteo/sonda/retorno (pedido de la alumna; la nota de A3 \"0,5 m a cubierta\" no descontaba la viga de 0,09 m)",
-   "cumple": false
+   "cumple": true
   },
   {
    "item": "MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2",
-   "valor": "BAT_E 0.80 ; BAT_B 0.80 ; TAC_S 0.75 ; TAC_L 0.75 ; TAB 0.80 ; CO2 0.60 m",
+   "valor": "BAT_E 0.72 ; BAT_B 0.72 ; TAC_S 0.67 ; TAC_L 0.67 ; TAB 0.72 ; CO2 0.62 m",
    "requisito": ">= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno",
    "cumple": true
   },
   {
    "item": "MANT E2: cajas de aceite TAC_L/TAC_S: cara libre y hueco",
-   "valor": "corredor exterior 0.75 / 0.75 m; hueco sobre la caja a viga 1.22 m; entre ellas 0.80 m",
+   "valor": "corredor exterior 0.67 / 0.67 m; hueco sobre la caja a viga 1.22 m; entre ellas 0.80 m",
    "requisito": "cara de servicio >= 0,6 m; acceso para vaciar/limpiar por arriba",
    "cumple": true
   },
   {
    "item": "MANT E2: baterias (BAT_E/BAT_B): entre ellas, al mamparo y hueco",
    "valor": "entre bancos 0.90 m; a BH2 0.30 m; hueco sobre la bateria 0.98 m",
-   "requisito": "cara de servicio (corredor exterior 0.80 m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST]",
+   "requisito": "cara de servicio (corredor exterior 0.72 m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST]",
    "cumple": true
   },
   {
    "item": "MANT E2: botellas de CO2 (reubicadas a x 2.6-3.4, babor): cara libre y mamparo",
-   "valor": "a BH1 0.60 m; al tanque 0.60 m; cara interior libre 1.20 m (hasta TAB), ESC_AUX2 a 0.30 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX",
+   "valor": "a BH1 0.60 m; al tanque 0.62 m; cara interior libre 1.10 m (hasta TAB), ESC_AUX2 a 0.20 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX",
    "requisito": ">= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)",
    "cumple": true
   },
