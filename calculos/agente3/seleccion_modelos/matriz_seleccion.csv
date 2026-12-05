@@ -1,0 +1,23 @@
+rank,nombre,LOA,personas,v_kn,C1 eslora 19-23 m,C2 personas (8+3),C3 v servicio 21-25 kn,C4 2 helices FPP,C5 aluminio,C6 mar abierto,C7 datos tecnicos,C8 arreglo general,C9 compat. Ord.4-17 (cub. corrida),total,excluido,nota
+1,BWB Pilot 20 WP,20.3,10,22,5,4,5,5,5,4,5,3,3,88.0,0,"Al, 2xD16MH, 2+8, >400 MN a 22 kn, 150 L/h; datasheet completo"
+2,BWB Pilot 22 WP,22.0,11,25,5,5,5,5,5,4,4,3,3,87.0,0,"Al, 2xD16MH 478 kW FPP, 3+8, ~300 MN/3000 L; datasheet (GA a pedir)"
+3,Hart ORC 181 Pilot,18.55,11,25,4,5,5,5,2,4,3,5,4,82.0,0,GRP; 3+8; plano GA completo (2M71003-PL01); BV HSC; cubierta proa sin borda
+4,Niche Berkeley,19.2,14,25,4,5,5,5,5,3,3,1,3,74.8,0,Al; 2+12; 1800 kW; solo planilla Ana
+5,Southerly Genesis 18.5,19.2,11,25,4,5,5,5,5,3,3,1,3,74.8,0,Al; 2+9; 25/29 kn; solo planilla Ana
+6,Camarc/Holyhead 16 m,16.6,8,25,2,2,5,5,2,4,4,5,4,74.2,0,GRP; PDF con GA (en material_ana); LOA corta
+7,Vigor/Camarc 56,16.9,10,24,3,4,5,5,3,5,4,1,3,73.4,0,2xC18 FPP; LOA corta
+8,Safehaven Interceptor 60,19.0,12,24,4,5,5,4,2,4,4,2,3,73.2,0,GRP; 2xCAT C18 + Twin Disc; hasta 12 practicos; despl. rosca 26 t
+9,Damen Stan Pilot 2205,22.7,8,25,4,2,5,5,2,5,4,2,3,72.2,0,"FRP (Damen) vs Al (planilla Ana): conflicto; 2xMTU 10V2000 FPP, BV Sea Area 3; sin GA"
+10,Aresa Pilot 1900,19.0,11,25,4,5,5,5,2,4,3,1,3,70.8,0,GRP; FPP segun planilla Ana; sin GA
+11,PDL Pilot Cutter 16 m,16.45,11,18,2,5,4,5,3,4,2,4,3,70.6,0,"LOA corta, 18 kn"
+12,Hart ORC 156,16.0,9,25,2,3,5,5,2,3,3,4,4,68.8,0,GRP; 2+7; LOA corta
+13,Aresa Pilot 2200,22.0,11,25,5,5,5,3,2,4,3,1,3,67.2,0,GRP; waterjet o FPP segun fuente; sin GA
+14,Hike Metal 18 m,18.0,10,25,3,4,5,4,5,3,2,1,3,64.4,0,Al; 2x12V2000
+15,Metal Shark Defiant 64,19.5,9,,4,3,2,3,5,4,1,3,5,64.0,0,"Al 5086; cubierta 360 grados enrasada, plataforma de embarco; sin dimensiones en el PDF"
+16,HD 230 C,23.4,12,,4,5,2,5,2,3,3,1,3,64.0,0,GRP; 2+10; solo planilla Ana
+17,"ZEYA LP (Unidelta, AR)",21.0,20,25,5,5,5,2,3,5,1,1,4,63.8,0,"Local Rio de la Plata; B=8,2 m dudosa (cat.?); 20 personas; sin GA ni propulsion/material"
+18,Docksta AP 20 m,19.4,,22,4,2,5,2,5,4,2,1,3,58.8,0,"Al, hielo GL; propulsion y personas n/d"
+19,Cheoy Lee 15 m,15.0,10,,1,4,2,3,5,3,2,4,2,57.4,0,Al; borda alta; LOA 15 m
+20,BWB Pilot 180,19.5,8,22,4,2,5,0,5,4,4,1,3,58.8,1,EXCLUIDO: 1 motor/1 helice (Ord. 4.7.1)
+21,Damen Stan Pilot 1905,19.3,10,25,4,4,5,0,3,4,3,2,3,58.2,1,EXCLUIDO: 2 waterjets
+22,Couach 2200 FPB,22.35,,12,4,2,1,0,2,2,2,1,1,33.2,1,"EXCLUIDO: waterjets, no es lancha de practicos"

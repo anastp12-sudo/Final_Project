@@ -1,0 +1,7 @@
+Contraste con decisiones vigentes (LOA 21 m)
+Interpolacion lineal BWB 20 WP - 22 WP a LOA 21 m (f=0.41): B=6.16 m, T=1.48 m, P_inst=956 kW
+Adoptado: B=6,00 m (regresion 6,11), T=1,15 m con helices (0,98 casco), P_inst=2x519=1038 kW
+ORC 181 escalado x1.132 en eslora: B=6.95 m (isometrico), T=1.75 m
+L/B BWB20=3.38, BWB22=3.44, ORC181=3.02, adoptado=3.50 (LOA/BOA 6,00)
+Consumo BWB 20 WP a 22 kn: 150 L/h -> 6.8 L/MN (dato fabricante via buques_modelo.csv); adoptado 11,2 L/MN a 21 kn (x1.64): conservador o BWB optimista; pedir desplazamiento/curvas al A2
+P_inst BWB 22 WP = 956 kW para 25 kn (dato fuente) vs 1038 kW adoptados para 21 kn con 15 % margen: coherente (adoptado >= modelo)

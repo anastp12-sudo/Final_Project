@@ -1,0 +1,1513 @@
+See discussions, stats, and author profiles for this publication at: https://www.researchgate.net/publication/308475417
+
+
+
+Dynamic Performance of the NTUA Double-Chine Series Hullforms in Regular
+Waves
+
+Conference Paper · March 2010
+DOI: 10.5957/CPBS-2010-019
+
+
+
+
+CITATIONS                                                                                                 READS
+13                                                                                                        3,502
+
+
+3 authors:
+
+            Gregory Grigoropoulos                                                                                    Dimitra P. Damala
+            National Technical University of Athens                                                                  16 PUBLICATIONS 127 CITATIONS
+            107 PUBLICATIONS 574 CITATIONS
+                                                                                                                          SEE PROFILE
+               SEE PROFILE
+
+
+
+            Theodore A. Loukakis
+            National Technical University of Athens
+            35 PUBLICATIONS 294 CITATIONS
+
+               SEE PROFILE
+
+
+
+
+ All content following this page was uploaded by Gregory Grigoropoulos on 23 September 2016.
+
+ The user has requested enhancement of the downloaded file.
+                          THE SECOND CHESAPEAKE POWER BOAT SYMPOSIUM
+                                                  ANNAPOLIS, MARYLAND, MARCH 2010
+
+
+
+
+Dynamic Performance of the NTUA Double-Chine Series Hull Forms in Regular
+Waves
+
+Gregory J. Grigoropoulos, National Technical Univ. of Athens, Greece
+Dimitra P. Damala, National Technical Univ. of Athens, Greece
+Theodore A. Loukakis, National Technical Univ. of Athens, Greece
+
+
+
+
+ABSTRACT                                                        CDL         Displacement-length ratio at rest
+                                                                            CDL    0.1LWL 
+                                                                                               3
+
+      A systematic series of double-chine, wide-transom
+hull forms with warped planing surface has been developed       Fn          Froude number
+at the Laboratory for Ship & Marine Hydrodynamics               Fnv         Volumetric Froude Number
+(LSMH) of the National Technical University of Athens           FP          Fore perpendicular
+(NTUA) during the last 15 years. The series, inspired by a      g           Acceleration of gravity
+proposal of Savitsky et al (1972), provides a handy and         k           Wave number, k=2π/λ
+suitable base for the design of medium and large modern         LCG         Longitudinal centre of gravity
+monohull ships and pleasure craft, which operate at high        L, LOA      Length overall
+but pre-planing speeds. The series consists of five hull        LWL         Length at waterline at rest
+                                                                            Length-displacement ratio, M  1.0083L 
+                                                                                                                    13
+forms with L/B ratios equal to 4.00, 4.75, 5.50, 6.25 &         M
+7.00. Two scaled models for each hull form have been            RAW         Mean added resistance
+constructed and tested at six displacements, including very                Volume of displacement at rest
+light ones. The resistance characteristics of the series were   Δ           Displacement at rest
+presented by Grigoropoulos and Loukakis (2002). On the          λ           Wave length
+way to investigate systematically the dynamic performance       ξ3          Heave response
+of the series in waves, model tests have been carried out in    ξ5          Pitch response
+regular waves and the results are presented in this paper.      ρ           Density of water
+The tests encompass three level-keel displacements and
+two speeds corresponding to Fn = 0.34 and 0.68. The RAO         INTRODUCTION
+curves for heave, pitch, acceleration at two points along the
+hull as well as added resistance are presented. Furthermore,          A systematic series of double-chine, wide-transom
+the ambitious and time-consuming experimental                   hull forms with warped planing surface has been developed
+investigation which is underway to test the hull forms of       at the Laboratory for Ship & Marine Hydrodynamics
+the series in sea states is described.                          (LSMH) of the National Technical University of Athens
+                                                                (NTUA) during the last 15 years. The series, inspired by a
+                                                                proposal of Savitsky, Roper and Benen (1972) provide a
+NOTATION                                                        handy and suitable base for the design of medium and large
+                                                                modern monohull ships and pleasure craft, which operate at
+a           Vertical acceleration                               high but pre-planing speeds.
+A           Wave amplitude
+B           Breadth molded                                            The original hull form had a wide transom, warped
+BWL         Max breadth at waterline                            planing surface, double-chine and very fine bow lines. A
+BPX         Maximum breadth over chines                         few years later, two high-speed craft were tested in rough
+CB          Block coefficient                                   seas, one with the novel hull form and the other with a
+                                                                traditional hard chine. The results of the full-scale trials
+were published by Blount and Hankley (1976). Their              1971). They tested three prismatic models with deadrise
+findings were favorable for the novel hull form. The            angles of 10o, 20o and 30o and L/B =5.0. For the
+authors, in their response to Mr Richard Hopkins                intermediate deadrise angle two additional L/B ratios of 3.0
+comments, attribute the virtues of the double-chine hull        and 4.0 were tested. Finally, for the same deadrise angle a
+form “in providing a smooth vertical entry in the waves due     warped bow was fitted. In the first of his reports he
+to high beam loading”.                                          presented results for the performance in calm water and in
+                                                                regular head waves, while in the second one he reported on
+      The series consists of five hull forms with L/B ratios    their dynamic behavior in fully developed head sea states.
+equal to 4.00, 4.75, 5.50, 6.25 & 7.00. The non-
+dimensional displacement-length coefficient CDL is used to            Savitsky and Brown (1976) used the experimental
+represent the loading condition. Two scaled models for          results of Fridsma (1971) to devise prediction formulae for
+each hull form has been constructed and tested at six           the acceleration at the bow and at the LCG and the added
+displacements, including very light ones. The resistance        resistance. Since the prismatic hull forms are not very
+characteristics of the series were presented by                 realistic, they propose to use the maximum breadth over
+Grigoropoulos and Loukakis (2002). Furthermore, their           chines BPX to represent the breadth, the deadrise at
+seakeeping behavior was found to be attractive on the basis     amidships and waterline length LWL for the length.
+of comparative model tests of the parent hull of the series
+and four other competitive hull forms (Grigoropoulos and               Blount and Hankley (1976) also comment on the
+Loukakis, 1995). The experimental results were in               proper application of results derived on the basis of
+agreement with the full-scale observations of Blount and        prismatic hull forms in actual warped vessels. In their
+Hankley (1976) many years ago.                                  evaluation of a double-chine hull tested they conclude that
+                                                                the L/B ratio varies significantly (from 6.8 to 7.8) if B PX is
+      Under these circumstances, the authors decided to         replaced by the mean breadth over the 80% of the length
+carry out a systematic investigation of the dynamic             from the stern BP0.8. The authors compare the formula
+performance of the series in waves. Model tests have been       proposed by Savitsky and Brown (1976) with model and
+carried out in regular waves while an ambitious and time-       full scale results for a double-chine and a single-chine hull
+consuming experimental investigation is underway to test        form. However, they provide only limited information
+the hull forms of the series in random waves. In this paper     about the testing parameters for the model and full-scale
+the dynamic performance of the hull forms in regular            tests.
+waves is presented in a systematic way. Tests have been
+carried out for three level keel displacements and at two             Van den Bosch (1970, 1974) presented detailed
+speeds corresponding to Fn = 0.34 and 0.68. The authors         experimental results for two and four planing hull forms,
+focused their interest in the lower speeds since the series     respectively. In the former paper two boat models, similar
+were originally developed for modern pleasure and               to Series 62 with deadrise angles 12o and 24o are compared
+passenger ships, 20 m to 150 m in length. These vessels         for their performance in calm water and in regular head
+operate at top Fn in the 0.5-0.6 speed range. For the same      waves. In the latter, on the basis of the experimental results
+reason models with relatively large L/B ratios starting from    for four motor boat models in calm water and in irregular
+4.0 have been selected. However, our research team intends      head waves, he concluded that wide transom is beneficial.
+to extend the L/B range to lower L/B ratios. In this respect
+a model with L/B = 3.25 has been designed, while another             Finally, Serter (1993) presented results of various
+model with L/B = 2.5 will complete the range of the series.     Deep-Vee hull forms in random sea ways (chapters 1, 2
+                                                                and 6). The hull forms are non-standard. Limited
+     The RAO curves for heave, pitch, acceleration as well      information about their geometry is provided.
+as added resistance are presented. Furthermore, the
+ongoing program of the model tests in sea states is                   More systematic results are available in the case of
+described.                                                      round bottom vessels. In this respect, Lindgren and Aeke
+                                                                (1968) presented transfer functions for heave, pitch and
+                                                                vertical accelerations at FP including their phases. Three
+REVIEW OF PAST EXPERIMENTAL WORKS                               models tested with CB = 0.40 (similar to NPL series) and
+                                                                B/T = 3.0, 3.5 and 4.0. Two speeds with Fn = 0.660 and
+      There is only limited data published on the               0.925.
+seakeeping performance of high-speed hull forms,
+especially for hard chine ones. In this chapter the available         Bailey (1976) provided faired experimental results for
+experimental results referring to planing hulls and round       heave, pitch and vertical acceleration of the NPL series hull
+bilge semi-displacement hulls are reviewed.                     forms in random head waves modeled using the Darbyshire
+                                                                spectrum. The investigation ranges were: L/B = 4.54 - 6.35,
+     The only systematic experimental research for hard-        Fn = 0.4 - 1.2 (step 0.2) and M = 5.76 - 7.10
+chine hull forms was the one published by Fridsma (1969,        (corresponding to CDL = 5.23 - 2.79) are presented. The
+author concluded that the heave and pitch responses              used to represent the loading condition. CDL is another form
+decrease, while the bow acceleration increases with the rise     of the traditional parameter M used in other high-speed
+of speed.                                                        series. While the calm water characteristics of the series
+                                                                 were evaluated at six values of CDL = 1.00, 1.61, 2.23, 3.00,
+      Blok and Beukelman (1984) presented the transfer           3.62 and 4.23, their seakeeping performance is evaluated at
+functions for the heave, the pitch, the vertical acceleration    only half of them, i.e. at CDL = 1.61, 3.00 and 4.23. The
+at a position 5% aft of FP and added resistance on the basis     lower values of CDL correspond to the operating conditions
+of model tests in regular waves. They tested six models, all     of large ships, whereas the higher values to smaller
+with L/B = 8 and CB = 0.396 (as in NPL series), at Fn =          passenger ships and pleasure craft. This fact, coupled with
+0.570 and 1.14.                                                  higher values of L/B for larger ships and lower values for
+                                                                 smaller vessels, defines in rough terms the more valuable
+      Finally, the experimental results in regular waves, for    portion at the grid of the experimental results.
+the destroyer FRIESLAND without bulb at Fn Nos. 0.15,
+0.25, 0.35, 0.45 and 0.55, encompassing the heave and                                    60
+
+pitch RAOs and their phases should be mentioned. Frank
+and Salvesen used these results to validate their seakeeping                             50
+
+
+
+
+                                                                 DEADRISE ANGLE (DEG.)
+code.
+                                                                                         40
+
+
+                                                                                         30
+
+THE MODELS OF THE NTUA SERIES
+                                                                                         20
+
+
+       The hull forms of the NTUA series have two                                        10
+successive chines running forward of the transom up to
+70% of the hull length. Fine highly flared lines form the                                     0       0.25          0.5           0.75   1
+bow region. Among the five hull forms of the series with                                                STERN      X/L OA
+L/B ratios equal to 4.00, 4.75, 5.50, 6.25 & 7.00 the one
+with ratio L/B = 5.50 was the parent hull form of the series.                                     Figure 2 - Deadrise angle vs x/LOA.
+Its lines plan is shown in Figure 1. The hull lines end at the
+stern on a wide transom, while the deadrise angle varies
+from 10o at the stern to about 70o at the bow, Figure 2, as            The model lengths were determined using the 21st
+suggested by Savitsky et al (1972). The angle of entrance is     I.T.T.C. High Speed Marine Vehicles Committee
+very small for all waterlines tested.                            suggestion (1996), that at least two-meter models should be
+                                                                 used for such craft. However, the smaller values of CDL,
+                                                                 corresponding to the lighter displacements, could not be
+                                                                 achieved with these model lengths, since they correspond
+                                                                 to model displacements less than the sum of the weights of
+                                                                 the bare model and the dynamometer pod. Thus, for each
+                                                                 member of series a larger model was also built. The scale
+                                                                 of the smaller models was 60% that of the larger.
+                                                                 Depending on the displacement to be tested either the small
+                                                                 or the large model was used. The relative position of the
+                                                                 chines with respect to the waterline at rest ranges from both
+                                                                 of them submerged at the larger L/B ratios and the heavier
+                                                                 displacements to both emerged at the other end.
+
+                                                                       The characteristics of the tested models are presented
+                                                                 in the shaded cells of Table 1.
+
+
+Figure 1 - Lines plan of the parent hull form of the NTUA        EXPERIMENTAL SETUP
+ systematic series (the body plan has been scaled up by a
+                      factor of three).                                Three strap-down accelerometers with a 0 - 10 g
+                                                                 range recommended for use the 0.1 to 100 Hz band were
+                                                                 fitted along the tested models at the FP, the LCG and the
+      The series members with different values of L/B were       AP, to record the vertical accelerations. Due to the
+derived from the parent by keeping the same midship              relatively limited importance, it was decided to suppress
+section and altering appropriately the station spacing. The      the latter from the results presented in this paper. The
+non-dimensional displacement-length coefficient CDL is           wooden models were attached to the carriage via a heave –
+rod, pitch – bearing, resistance measuring assembly and           captains of passenger ships, when they encounter excessive
+were tested in head waves. They were thus free to heave           sea waves, either slow down their engines or change their
+and pitch, and these responses were recorded. Furthermore,        route to circumvent them.
+the total resistance was measured, and the added resistance
+in waves was derived. No turbulence stimulators were                   The derived experimental results for the heave, the
+used.                                                             pitch and the accelerations are plotted in terms of the
+                                                                  respective non-dimensional Response Amplitude Operators
+      The sampling rate was selected to 20 Hz. In order to        (RAO). The following ratios, recommended by the
+investigate the form of the acceleration time histories           Seakeeping Committee of the 16th ITTC (1981), are used to
+sampling at 100 Hz rate was performed for both tested             provide scale-insensitive quantities:
+speeds. However, the data did not reveal any indication of
+sharp bow-down impact accelerations, necessitating the use                        3
+of special data acquisition and analysis techniques. Such a             RAO3 
+                                                                                       A
+technique proposed by Zseleczky and McKee (1987)
+encompasses the use of buffers instead of filters in the                          R 5
+peak-trough identification technique (PKT), to throw away               RAOAR 
+                                                                                           kA
+local minima and the application of a probabilistic
+approach using the P% probability level, i.e. the observed                       aL WL
+value that is exceeded by no more than P% of the observed               RAOa 
+                                                                                           gA
+data. The absence of impact accelerations may be attributed
+to the relatively low speeds of the tests along with the very           On the other hand, added resistance is the difference
+high deadrise angles in the bow region of the models.             between the mean total resistance of the model in a sea
+                                                                  condition and the calm water resistance, at the same speed.
+      Regarding the linearity of the responses, Van den           Contrary to the other responses, the added resistance is
+Bosch (1970) state that it is important to know if tests in       proportional to the square of the wave amplitude. On the
+irregular waves will give results which will predict the true     basis of this remark, following the recommendation of 17th
+order of quality of two models; that is to say, when model        ITTC (1984), the RAO of added resistance is expressed by
+A appears to be better than model B in regular waves, the         the following non-dimensional quantity:
+same should follow from tests in irregular waves with a
+sufficiently wide frequency range. This follows
+                                                                                  R AW LWL
+automatically when the motions can be described by a set                RAOAR 
+of linear differential equations. It seems even probable that
+                                                                                                gBWL 2 A 2
+quite a lot of non-linearity can be introduced before this
+will invalidate the comparison.
+
+      The first impression of the linearity can be obtained       EXPERIMENTAL RESULTS AND DISCUSSION
+from optical observation of the recorded accelerations.
+Only scarce, steep rises when the bow hits the water                    The experimental results encompass five responses
+surface were counted. Thus, it is seen that this evidence of      (heave pitch, vertical acceleration at the bow at the LCG
+non-linearity appears to have a relatively small influence        and added resistance) for the five models (L/B = 4.00, 4.75,
+on the sine-character of the pitch motion.                        5.50, 6.25 and 7.00), tested at three even keel
+                                                                  displacements with CDL = 1.61, 3.00 and 4.23 and at two
+      Furthermore, the motion amplitudes for different            speeds with Fn = 0.34 and 0.68, i.e. a total of 150 curves.
+wave amplitudes were recorded (linearity tests). The non-         The results for heave and pitch responses at both speeds are
+linearity noticed was not significant. This result is in          plotted on a common graph. The same holds true also for
+agreement with the findings of Van den Bosch (1970) who           the vertical accelerations at the two locations. Finally,
+noticed non-linearities of some importance only at the            separate diagrams have been drawn for the added
+highest speed of his tests i.e. at FnV ~ 3 corresponding to       resistance. These arrangements result in three graphs per
+Fn ~1.3.                                                          L/B and CDL ratio, or 45 graphs in total. These graphs form
+                                                                  Figures 3 to 47.
+      Additional tests were carried out, when a strange
+result was noticed, e.g. in discrepancy with the neighboring            To facilitate the investigation of the effect of the
+points or altering the trend of the curve derived by a best fit   various parameters on the dynamic responses of the hull
+on the experimental results. Only if the repeatability test       forms, the same axis scales have been used for similar
+was successful, that point was included in the plotted            graphs. The authors claim that this is the first time a
+results.                                                          complete grid of experimental seakeeping results is
+      On the other hand, the operation at high speeds in          published.
+severe sea conditions is of no practical interest, since the
+                                                         Table 1: The characteristics of the tested models of the NTUA Series
+
+ L/B        4.00-big       4.00-small        4.75-big         4.75-small        5.50-big        5.50-small         6.25-big         6.25-small        7.00-big        7.00-small
+            (163/01)        (113/95)        (150/99A)          (154/99)         (118/96)         (097/94)          (164/01)          (146/98)         (166/01)         (116/96)
+ LOA        3.820 m         2.292 m          3.820 m           2.292 m          3.820 m          2.292 m            4.3417           2.605 m           4.8617          2.917 m
+
+ CDL
+
+          3.392 1.323                      3.415 1.348                        3.430 1.365                        3.968 1.718                        4.457 2.083
+ 1.00    0.548 39.057                     0.571   39.781                     0.561   41.443                    0.580     63.100                    0.390   88.140
+         -0.389 0.080                      -0.436 0.077                       -0.480 0.077                       -0.515 0.088                       -0.651 0.097
+          3.445 1.738                      3.468 1.696                        3.497 1.635                        4.029 2.022       2.418 0.728      4.530 2.453      2.718 0.883
+ 1.61    0.762 66.097                     0.663   67.118                     0.590   69.103                    0.593    105.405   0.356   22.767   0.600 150.095    0.360   32.421
+         -0.461 0.099                      -0.495 0.096                       -0.511 0.097                       -0.519 0.113      -0.311 0.068     -0.640 0.128     -0.384 0.077
+          3.480 2.004                      3.505 1.915        2.103 0.689     3.539 1.832      2.123 0.660       4.070 2.265       2.442 0.815                       2.731 0.988
+ 2.23    0.788 93.890                     0.683   96.021    0.410   20.741   0.597   99.564   0.358   21.506   0.603    150.151   0.362   32.433                    0.366   45.436
+         -0.494 0.115                     -0.511 0.114       -0.307 0.068     -0.490 0.117     -0.294 0.070      -0.500 0.137      -0.300 0.082                      -0.369 0.093
+          3.514 2.244     2.109 0.808      3.539 2.117        2.124 0.763                      2.145 0.728       4.113 2.547       2.468 0.917                      2.7830 1.1304
+ 3.00    0.813 130.436   0.488   28.174      133.078        0.416   28.745                    0.362   29.615   0.613    208.642   0.368   45.067                    0.370   64.618
+         -0.509 0.134    -0.305 0.080     -0.508 0.135       -0.301 0.081                      -0.297 0.083      -0.472 0.165      -0.283 0.099                      -0.345 0.116
+                          2.110 0.857                         2.137 0.812                      2.160 0.782                         2.482 0.996                       2.809 1.245
+ 3.62                    0.492   33.993                     0.420   35.357                    0.366   36.513                      0.370   55.489                    0.385   80.344
+                         -0.307 0.087                        -0.300 0.086                      -0.288 0.095                        -0.311 0.114                      -0.327 0.135
+                          2.123 0.903                        2.150 0.859                       2.175 0.834                         2.509 1.074                       2.834 1.355
+ 4.23                    0.494   40.462                     0.422   42.039                    0.368   43.530                      0.383   66.752                    0.394   96.134
+                         -0.305 0.096                        -0.294 0.100                      -0.280 0.106                       -0.297 0.129                       -0.309 0.152
+
+
+Notes:
+1.       Each cell of the table contains the following characteristics of the model:
+                                                                                LWL [m] WS [m2]
+                                                                                BWL [m] Δ [Kgr]
+                                                                                LCG [m] T [m]
+2.       LCG from amidships, positive forwards.
+                         1.8                                                                                                                               1.8
+                                         L/B=4.00, CDL=1.61                                                                                                              L/B=4.00, CDL=3.00
+                         1.6                                                                                                                               1.6
+
+                         1.4                                                                                                                               1.4
+
+                         1.2                                                                                                                               1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                                ξ3/Α, ξ5/kΑ
+                         1.0                                                                                                                               1.0
+
+                         0.8                                                                                                                               0.8
+
+                         0.6                                                                                                                               0.6
+
+                                                                                                     Heave, Fn=0.34                                                                                                                    Heave, Fn=0.34
+                         0.4                                                                                                                               0.4
+                                                                                                     Pitch, Fn=0.34                                                                                                                    Pitch, Fn=0.34
+                                                                                                     Heave, Fn=0.68                                                                                                                    Heave, Fn=0.68
+                         0.2                                                                                                                               0.2
+                                                                                                     Pitch, Fn=0.68                                                                                                                    Pitch, Fn=0.68
+
+                         0.0                                                                                                                               0.0
+                                 0.00          0.50           1.00   1.50    2.00    2.50       3.00         3.50       4.00                                     0.00          0.50           1.00    1.50     2.00    2.50       3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                              λ/L
+
+
+
+
+                                Figure 3 – Heave and Pitch RAOs for model with                                                                                  Figure 6 – Heave and Pitch RAOs for model with
+                                             L/B=4.00 at CDL=1.61                                                                                                            L/B=4.00 at CDL=3.00
+
+
+
+                                70                                                                                                                        70
+                                          L/B=4.00, CDL=1.61                                                                                                             L/B=4.00, CDL=3.00
+                                                                                            Accel. @ Bow, Fn=0.34                                                                                                             Accel. @ Bow, Fn=0.34
+                                60                                                                                                                        60
+                                                                                            Accel. @ LCG, Fn=0.34                                                                                                             Accel. @ LCG, Fn=0.34
+                                                                                            Accel. @ Bow, Fn=0.68                                                                                                             Accel. @ Bow, Fn=0.68
+                                50                                                                                                                        50
+                                                                                            Accel. @ LCG, Fn=0.68                                                                                                             Accel. @ LCG, Fn=0.68
+        aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                               aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                40                                                                                                                        40
+
+
+                                30                                                                                                                        30
+
+
+
+                                20                                                                                                                        20
+
+
+
+                                10                                                                                                                        10
+
+
+
+                                0                                                                                                                               0
+                                 0.00          0.50        1.00      1.50   2.00    2.50      3.00         3.50       4.00                                       0.00         0.50        1.00       1.50    2.00     2.50      3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+    Figure 4 – Vertical Acceleration RAOs for model with                                                                            Figure 7 – Vertical Acceleration RAOs for model with
+                    L/B=4.00 at CDL=1.61                                                                                                            L/B=4.00 at CDL=3.00
+
+
+
+                                18                                                                                                                              18
+
+                                         L/B=4.00, CDL=1.61                                  Added Res., Fn=0.34                                                         L/B=4.00, CDL=3.00                                    Added Res., Fn=0.34
+                                16                                                                                                                              16
+
+
+                                14                                                           Added Res., Fn=0.68                                                14                                                             Added Res., Fn=0.68
+      Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                                                                                                                       Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                12                                                                                                                              12
+
+
+                                10                                                                                                                              10
+
+
+                                 8                                                                                                                               8
+
+
+                                 6                                                                                                                               6
+
+
+                                 4                                                                                                                               4
+
+
+                                 2                                                                                                                               2
+
+
+                                 0                                                                                                                               0
+                                  0.00          0.50          1.00   1.50   2.00    2.50      3.00         3.50       4.00                                        0.00         0.50           1.00   1.50     2.00    2.50      3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                                Figure 5 – Added Resistance RAOs for model with                                                                                 Figure 8 – Added Resistance RAOs for model with
+                                             L/B=4.00 at CDL=1.61                                                                                                            L/B=4.00 at CDL=3.00
+                      1.8                                                                                                                               1.8
+                                             L/B=4.00, CDL=4.23                                                                                                               L/B=4.75, CDL=1.61
+                      1.6                                                                                                                               1.6
+
+
+                      1.4                                                                                                                               1.4
+
+
+                      1.2                                                                                                                               1.2
+
+
+
+
+                                                                                                                                  ξ3/Α, ξ5/kΑ
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                      1.0                                                                                                                               1.0
+
+
+                      0.8                                                                                                                               0.8
+
+
+                      0.6                                                                                                                               0.6
+
+                                                                                                         Heave, Fn=0.34                                                                                                                    Heave, Fn=0.34
+                      0.4                                                                                                                               0.4
+                                                                                                         Pitch, Fn=0.34                                                                                                                    Pitch, Fn=0.34
+                                                                                                         Heave, Fn=0.68                                                                                                                    Heave, Fn=0.68
+                      0.2                                                                                                                               0.2
+                                                                                                         Pitch, Fn=0.68                                                                                                                    Pitch, Fn=0.68
+                      0.0                                                                                                                               0.0
+                                     0.00          0.50        1.00       1.50   2.00    2.50     3.00          3.50       4.00                                      0.00          0.50        1.00       1.50    2.00     2.50      3.00          3.50       4.00
+                                                                                 λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                                     Figure 9 – Heave and Pitch RAOs for model with                                                                                  Figure 12 – Heave and Pitch RAOs for model with
+                                                  L/B=4.00 at CDL=4.23                                                                                                            L/B=4.75 at CDL=1.61
+
+
+
+                                     70                                                                                                                         70
+                                              L/B=4.00, CDL=4.23                                                                                                              L/B=4.75, CDL=1.61
+
+                                                                                                Accel. @ Bow, Fn=0.34                                                                                                             Accel. @ Bow, Fn=0.34
+                                     60                                                                                                                         60
+                                                                                                Accel. @ LCG, Fn=0.34                                                                                                             Accel. @ LCG, Fn=0.34
+                                                                                                Accel. @ Bow, Fn=0.68                                                                                                             Accel. @ Bow, Fn=0.68
+                                     50                                                                                                                         50
+                                                                                                Accel. @ LCG, Fn=0.68                                                                                                             Accel. @ LCG, Fn=0.68
+        aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                      aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                     40                                                                                                                         40
+
+
+
+                                     30                                                                                                                         30
+
+
+
+                                     20                                                                                                                         20
+
+
+
+                                     10                                                                                                                         10
+
+
+
+                                     0                                                                                                                               0
+                                      0.00         0.50           1.00    1.50   2.00    2.50     3.00         3.50       4.00                                        0.00         0.50        1.00       1.50   2.00     2.50      3.00         3.50       4.00
+                                                                                 λ/LWL                                                                                                                           λ/LWL
+
+
+
+
+Figure 10 – Vertical Acceleration RAOs for model with                                                                              Figure 13 – Vertical Acceleration RAOs for model with
+                L/B=4.00 at CDL=4.23                                                                                                               L/B=4.75 at CDL=1.61
+
+
+
+                                     18                                                                                                                              18
+                                              L/B=4.00, CDL=4.23                                                                                                              L/B=4.75, CDL=1.61
+
+                                     16                                                                                                                              16                                                            Added Res., Fn=0.34
+                                                                                                Added Res., Fn=0.34
+
+                                     14                                                                                                                              14                                                            Added Res., Fn=0.68
+                                                                                                Added Res., Fn=0.68
+                                                                                                                                            Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                                                                                                                                                     12
+            Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                     12
+
+
+                                     10                                                                                                                              10
+
+
+                                      8                                                                                                                               8
+
+
+                                      6                                                                                                                               6
+
+
+                                      4                                                                                                                               4
+
+
+                                      2                                                                                                                               2
+
+
+                                      0                                                                                                                               0
+                                       0.00         0.50           1.00   1.50    2.00   2.50     3.00         3.50       4.00                                         0.00         0.50           1.00   1.50    2.00    2.50      3.00         3.50       4.00
+                                                                                 λ/LWL                                                                                                                           λ/LWL
+
+
+
+
+                      Figure 11 – Added Resistance RAOs for model with                                                                                        Figure 14 – Added Resistance RAOs for model with
+                                    L/B=4.00 at CDL=4.23                                                                                                                    L/B=4.75 at CDL=1.61
+                      1.8                                                                                                                          1.8
+                                         L/B=4.75, CDL=3.00                                                                                                           L/B=4.75, CDL=4.23
+                      1.6                                                                                                                          1.6
+
+
+                      1.4                                                                                                                          1.4
+
+
+                      1.2                                                                                                                          1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                             ξ3/Α, ξ5/kΑ
+                      1.0                                                                                                                          1.0
+
+
+                      0.8                                                                                                                          0.8
+
+
+                      0.6                                                                                                                          0.6
+
+                                                                                                    Heave, Fn=0.34                                                                                                               Heave, Fn=0.34
+                      0.4                                                                                                                          0.4
+                                                                                                    Pitch, Fn=0.34                                                                                                               Pitch, Fn=0.34
+                                                                                                    Heave, Fn=0.68                                                                                                               Heave, Fn=0.68
+                      0.2                                                                                                                          0.2
+                                                                                                    Pitch, Fn=0.68                                                                                                               Pitch, Fn=0.68
+
+                      0.0                                                                                                                          0.0
+                                0.00           0.50       1.00       1.50   2.00    2.50     3.00          3.50       4.00                                   0.00           0.50       1.00       1.50   2.00    2.50     3.00          3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+                                Figure 15 – Heave and Pitch RAOs for model with                                                                              Figure 18 – Heave and Pitch RAOs for model with
+                                             L/B=4.75 at CDL=3.00                                                                                                         L/B=4.75 at CDL=4.23
+
+
+
+                                70                                                                                                                           70
+                                         L/B=4.75, CDL=3.00                                                                                                           L/B=4.75, CDL=4.23
+
+                                60                                                         Accel. @ Bow, Fn=0.34                                             60                                                         Accel. @ Bow, Fn=0.34
+                                                                                           Accel. @ LCG, Fn=0.34                                                                                                        Accel. @ LCG, Fn=0.34
+                                                                                           Accel. @ Bow, Fn=0.68                                                                                                        Accel. @ Bow, Fn=0.68
+                                50                                                                                                                           50
+                                                                                           Accel. @ LCG, Fn=0.68                                                                                                        Accel. @ LCG, Fn=0.68
+        aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                     aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                40                                                                                                                           40
+
+
+
+                                30                                                                                                                           30
+
+
+
+                                20                                                                                                                           20
+
+
+
+                                10                                                                                                                           10
+
+
+
+                                0                                                                                                                            0
+                                 0.00          0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                     0.00          0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+Figure 16 – Vertical Acceleration RAOs for model with                                                                        Figure 19 – Vertical Acceleration RAOs for model with
+                L/B=4.75 at CDL=3.00                                                                                                         L/B=4.75 at CDL=4.23
+
+
+
+                                18                                                                                                                           18
+                                         L/B=4.75, CDL=3.00                                                                                                           L/B=4.75, CDL=4.23
+                                16                                                          Added Res., Fn=0.34                                              16                                                          Added Res., Fn=0.34
+
+
+                                14                                                                                                                           14
+                                                                                            Added Res., Fn=0.68                                                                                                          Added Res., Fn=0.68
+      Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                                                                                                                   Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                12                                                                                                                           12
+
+
+                                10                                                                                                                           10
+
+
+                                 8                                                                                                                            8
+
+
+                                 6                                                                                                                            6
+
+
+                                 4                                                                                                                            4
+
+
+                                 2                                                                                                                            2
+
+
+                                 0                                                                                                                            0
+                                  0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                      0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+                      Figure 17 – Added Resistance RAOs for model with                                                                              Figure 20 – Added Resistance RAOs for model with
+                                    L/B=4.75 at CDL=3.00                                                                                                          L/B=4.75 at CDL=4.23
+                      1.8                                                                                                                          1.8
+                                         L/B=5.50, CDL=1.61                                                                                                           L/B=5.50, CDL=3.00
+                      1.6                                                                                                                          1.6
+
+
+                      1.4                                                                                                                          1.4
+
+
+                      1.2                                                                                                                          1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                             ξ3/Α, ξ5/kΑ
+                      1.0                                                                                                                          1.0
+
+
+                      0.8                                                                                                                          0.8
+
+
+                      0.6                                                                                                                          0.6
+
+                                                                                                    Heave, Fn=0.34                                                                                                               Heave, Fn=0.34
+                      0.4                                                                                                                          0.4
+                                                                                                    Pitch, Fn=0.34                                                                                                               Pitch, Fn=0.34
+                                                                                                    Heave, Fn=0.68                                                                                                               Heave, Fn=0.68
+                      0.2                                                                                                                          0.2
+                                                                                                    Pitch, Fn=0.68                                                                                                               Pitch, Fn=0.68
+
+                      0.0                                                                                                                          0.0
+                                0.00           0.50       1.00       1.50   2.00    2.50     3.00          3.50       4.00                                   0.00           0.50       1.00       1.50   2.00    2.50     3.00          3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+                                Figure 21 – Heave and Pitch RAOs for model with                                                                              Figure 24 – Heave and Pitch RAOs for model with
+                                             L/B=5.50 at CDL=1.61                                                                                                         L/B=5.50 at CDL=3.00
+
+
+
+                                70                                                                                                                           70
+                                         L/B=5.50, CDL=1.61                                                                                                           L/B=5.50, CDL=3.00
+
+                                60                                                         Accel. @ Bow, Fn=0.34                                             60                                                         Accel. @ Bow, Fn=0.34
+                                                                                           Accel. @ LCG, Fn=0.34                                                                                                        Accel. @ LCG, Fn=0.34
+                                                                                           Accel. @ Bow, Fn=0.68                                                                                                        Accel. @ Bow, Fn=0.68
+                                50                                                                                                                           50
+                                                                                           Accel. @ LCG, Fn=0.68                                                                                                        Accel. @ LCG, Fn=0.68
+        aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                     aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                40                                                                                                                           40
+
+
+
+                                30                                                                                                                           30
+
+
+
+                                20                                                                                                                           20
+
+
+
+                                10                                                                                                                           10
+
+
+
+                                0                                                                                                                            0
+                                 0.00          0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                     0.00          0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+Figure 22 – Vertical Acceleration RAOs for model with                                                                        Figure 25 – Vertical Acceleration RAOs for model with
+                L/B=5.50 at CDL=1.61                                                                                                         L/B=5.50 at CDL=3.00
+
+
+
+                                18                                                                                                                           18
+                                         L/B=5.50, CDL=1.61                                                                                                           L/B=5.50, CDL=3.00
+
+                                16                                                         Added Res., Fn=0.34                                               16                                                          Added Res., Fn=0.34
+
+
+                                14                                                         Added Res., Fn=0.68                                               14                                                          Added Res., Fn=0.68
+      Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                                                                                                                   Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                12                                                                                                                           12
+
+
+                                10                                                                                                                           10
+
+
+                                 8                                                                                                                            8
+
+
+                                 6                                                                                                                            6
+
+
+                                 4                                                                                                                            4
+
+
+                                 2                                                                                                                            2
+
+
+                                 0                                                                                                                            0
+                                  0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                      0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                        λ/LWL
+
+
+
+
+                      Figure 23 – Added Resistance RAOs for model with                                                                              Figure 26 – Added Resistance RAOs for model with
+                                    L/B=5.50 at CDL=1.61                                                                                                          L/B=5.50 at CDL=3.00
+                      1.8                                                                                                                               1.8
+                                         L/B=5.50, CDL=4.23                                                                                                               L/B=6.25, CDL=1.61
+                      1.6                                                                                                                               1.6
+
+
+                      1.4                                                                                                                               1.4
+
+
+                      1.2                                                                                                                               1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                             ξ3/Α, ξ5/kΑ
+                      1.0                                                                                                                               1.0
+
+
+                      0.8                                                                                                                               0.8
+
+
+                      0.6                                                                                                                               0.6
+
+                                                                                                    Heave, Fn=0.34                                                                                                                   Heave, Fn=0.34
+                      0.4                                                                                                                               0.4
+                                                                                                    Pitch, Fn=0.34                                                                                                                   Pitch, Fn=0.34
+                                                                                                    Heave, Fn=0.68                                                                                                                   Heave, Fn=0.68
+                      0.2                                                                                                                               0.2
+                                                                                                    Pitch, Fn=0.68                                                                                                                   Pitch, Fn=0.68
+
+                      0.0                                                                                                                               0.0
+                                0.00           0.50       1.00       1.50   2.00    2.50     3.00          3.50       4.00                                        0.00          0.50       1.00       1.50    2.00   2.50     3.00          3.50       4.00
+                                                                            λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                                Figure 27 – Heave and Pitch RAOs for model with                                                                                  Figure 30 – Heave and Pitch RAOs for model with
+                                             L/B=5.50 at CDL=4.23                                                                                                             L/B=6.25 at CDL=1.61
+
+
+
+                                70                                                                                                                               70
+                                         L/B=5.50, CDL=4.23                                                                                                               L/B=6.25, CDL=1.61
+
+                                60                                                         Accel. @ Bow, Fn=0.34                                                 60                                                         Accel. @ Bow, Fn=0.34
+                                                                                           Accel. @ LCG, Fn=0.34                                                                                                            Accel. @ LCG, Fn=0.34
+                                                                                           Accel. @ Bow, Fn=0.68                                                                                                            Accel. @ Bow, Fn=0.68
+                                50                                                                                                                               50
+                                                                                           Accel. @ LCG, Fn=0.68                                                                                                            Accel. @ LCG, Fn=0.68
+        aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                         aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                40                                                                                                                               40
+
+
+
+                                30                                                                                                                               30
+
+
+
+                                20                                                                                                                               20
+
+
+
+                                10                                                                                                                               10
+
+
+
+                                0                                                                                                                                 0
+                                 0.00          0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                          0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+Figure 28 – Vertical Acceleration RAOs for model with                                                                        Figure 31 – Vertical Acceleration RAOs for model with
+                L/B=5.50 at CDL=4.23                                                                                                         L/B=6.25 at CDL=1.61
+
+
+
+                                18                                                                                                                               18
+
+                                                                                                                                                                          L/B=6.25, CDL=1.61
+                                         L/B=5.50, CDL=4.23                                 Added Res., Fn=0.34                                                  16                                                          Added Res., Fn=0.34
+                                16
+
+
+                                14                                                                                                                               14
+                                                                                            Added Res., Fn=0.68                                                                                                              Added Res., Fn=0.68
+                                                                                                                               Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                                                                                                                                                 12
+      Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                12
+
+
+                                10                                                                                                                               10
+
+
+                                 8                                                                                                                               8
+
+
+                                 6                                                                                                                               6
+
+
+                                 4                                                                                                                               4
+
+
+                                 2                                                                                                                               2
+
+
+                                 0                                                                                                                               0
+                                  0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                         0.00          0.50       1.00       1.50   2.00    2.50     3.00         3.50       4.00
+                                                                            λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                      Figure 29 – Added Resistance RAOs for model with                                                                                  Figure 32 – Added Resistance RAOs for model with
+                                    L/B=5.50 at CDL=4.23                                                                                                              L/B=6.25 at CDL=1.61
+                            1.8                                                                                                                             1.8
+                                             L/B=6.25, CDL=3.00                                                                                                               L/B=6.25, CDL=4.23
+                            1.6                                                                                                                             1.6
+
+
+                            1.4                                                                                                                             1.4
+
+
+                            1.2                                                                                                                             1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                                 ξ3/Α, ξ5/kΑ
+                            1.0                                                                                                                             1.0
+
+
+                            0.8                                                                                                                             0.8
+
+
+                            0.6                                                                                                                             0.6
+
+                                                                                                        Heave, Fn=0.34                                                                                                                   Heave, Fn=0.34
+                            0.4                                                                                                                             0.4
+                                                                                                        Pitch, Fn=0.34                                                                                                                   Pitch, Fn=0.34
+                                                                                                        Heave, Fn=0.68                                                                                                                   Heave, Fn=0.68
+                            0.2                                                                                                                             0.2
+                                                                                                        Pitch, Fn=0.68                                                                                                                   Pitch, Fn=0.68
+
+                            0.0                                                                                                                             0.0
+                                     0.00          0.50       1.00       1.50    2.00   2.50     3.00          3.50       4.00                                        0.00          0.50       1.00       1.50    2.00   2.50     3.00          3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                                    Figure 33 – Heave and Pitch RAOs for model with                                                                                  Figure 36 – Heave and Pitch RAOs for model with
+                                                 L/B=6.25 at CDL=3.00                                                                                                             L/B=6.25 at CDL=4.23
+
+
+
+                                    70                                                                                                                               70
+                                             L/B=6.25, CDL=3.00                                                                                                               L/B=6.25, CDL=4.23
+
+                                    60                                                         Accel. @ Bow, Fn=0.34                                                 60                                                         Accel. @ Bow, Fn=0.34
+                                                                                               Accel. @ LCG, Fn=0.34                                                                                                            Accel. @ LCG, Fn=0.34
+                                                                                               Accel. @ Bow, Fn=0.68                                                                                                            Accel. @ Bow, Fn=0.68
+                                    50                                                                                                                               50
+                                                                                               Accel. @ LCG, Fn=0.68                                                                                                            Accel. @ LCG, Fn=0.68
+            aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                             aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                    40                                                                                                                               40
+
+
+
+                                    30                                                                                                                               30
+
+
+
+                                    20                                                                                                                               20
+
+
+
+                                    10                                                                                                                               10
+
+
+
+                                     0                                                                                                                                0
+                                      0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                          0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+Figure 34 – Vertical Acceleration RAOs for model with                                                                            Figure 37 – Vertical Acceleration RAOs for model with
+                L/B=6.25 at CDL=3.00                                                                                                             L/B=6.25 at CDL=4.23
+
+
+
+                                    18                                                                                                                               18
+
+
+                                    16       L/B=6.25, CDL=3.00                                                                                                      16       L/B=6.25, CDL=4.23
+                                                                                                Added Res., Fn=0.34
+                                                                                                                                                                                                                                Added Res., Fn=0.34
+                                    14                                                                                                                               14
+                                                                                                Added Res., Fn=0.68
+                                                                                                                                                                                                                                Added Res., Fn=0.68
+   Raw*LWL/(ρ *g*BWL *A )
+
+
+
+
+                                                                                                                                   Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                    12                                                                                                                               12
+  2
+  2
+
+
+
+
+                                    10                                                                                                                               10
+
+
+                                    8                                                                                                                                8
+
+
+                                    6                                                                                                                                6
+
+
+                                    4                                                                                                                                4
+
+
+                                    2                                                                                                                                2
+
+
+                                    0                                                                                                                                0
+                                     0.00          0.50       1.00       1.50   2.00    2.50     3.00         3.50       4.00                                         0.00          0.50       1.00       1.50   2.00    2.50     3.00         3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                            Figure 35 – Added Resistance RAOs for model with                                                                                Figure 38 – Added Resistance RAOs for model with
+                                          L/B=6.25 at CDL=3.00                                                                                                            L/B=6.25 at CDL=4.23
+                            1.8                                                                                                                             1.8
+                                             L/B=7.00, CDL=1.61                                                                                                               L/B=7.00, CDL=3.00
+                            1.6                                                                                                                             1.6
+
+
+                            1.4                                                                                                                             1.4
+
+
+                            1.2                                                                                                                             1.2
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                                                 ξ3/Α, ξ5/kΑ
+                            1.0                                                                                                                             1.0
+
+
+                            0.8                                                                                                                             0.8
+
+
+                            0.6                                                                                                                             0.6
+
+                                                                                                        Heave, Fn=0.34                                                                                                                   Heave, Fn=0.34
+                            0.4                                                                                                                             0.4
+                                                                                                        Pitch, Fn=0.34                                                                                                                   Pitch, Fn=0.34
+                                                                                                        Heave, Fn=0.68                                                                                                                   Heave, Fn=0.68
+                            0.2                                                                                                                             0.2
+                                                                                                        Pitch, Fn=0.68                                                                                                                   Pitch, Fn=0.68
+
+                            0.0                                                                                                                             0.0
+                                     0.00          0.50       1.00       1.50    2.00   2.50     3.00          3.50       4.00                                        0.00          0.50       1.00       1.50    2.00   2.50     3.00          3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                                    Figure 39 – Heave and Pitch RAOs for model with                                                                                  Figure 42 – Heave and Pitch RAOs for model with
+                                                 L/B=7.00 at CDL=1.61                                                                                                             L/B=7.00 at CDL=3.00
+
+
+                                    70                                                                                                                               70
+                                             L/B=7.00, CDL=1.61                                                                                                               L/B=7.00, CDL=3.00
+
+                                    60                                                         Accel. @ Bow, Fn=0.34                                                 60                                                         Accel. @ Bow, Fn=0.34
+                                                                                               Accel. @ LCG, Fn=0.34                                                                                                            Accel. @ LCG, Fn=0.34
+                                                                                               Accel. @ Bow, Fn=0.68                                                                                                            Accel. @ Bow, Fn=0.68
+                                    50                                                                                                                               50
+                                                                                               Accel. @ LCG, Fn=0.68                                                                                                            Accel. @ LCG, Fn=0.68
+            aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                                                                                                                             aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                    40                                                                                                                               40
+
+
+
+                                    30                                                                                                                               30
+
+
+
+                                    20                                                                                                                               20
+
+
+
+                                    10                                                                                                                               10
+
+
+
+                                     0                                                                                                                                0
+                                      0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00                                          0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+Figure 40 – Vertical Acceleration RAOs for model with                                                                            Figure 43 – Vertical Acceleration RAOs for model with
+                L/B=7.00 at CDL=1.61                                                                                                             L/B=7.00 at CDL=3.00
+
+
+
+                                    18                                                                                                                               18
+
+
+                                    16       L/B=7.00, CDL=1.61                                Added Res., Fn=0.34                                                   16       L/B=7.00, CDL=3.00                                 Added Res., Fn=0.34
+
+
+                                    14                                                         Added Res., Fn=0.68                                                   14
+                                                                                                                                                                                                                                 Added Res., Fn=0.68
+   Raw*LWL/(ρ *g*BWL *A )
+
+
+
+
+                                                                                                                                   Raw*LWL/(ρ *g*BWL2*A2)
+
+
+
+
+                                    12                                                                                                                               12
+  2
+  2
+
+
+
+
+                                    10                                                                                                                               10
+
+
+                                    8                                                                                                                                8
+
+
+                                    6                                                                                                                                6
+
+
+                                    4                                                                                                                                4
+
+
+                                    2                                                                                                                                2
+
+
+                                    0                                                                                                                                0
+                                     0.00          0.50       1.00       1.50   2.00    2.50     3.00         3.50       4.00                                         0.00          0.50       1.00       1.50   2.00    2.50     3.00         3.50       4.00
+                                                                                λ/LWL                                                                                                                            λ/LWL
+
+
+
+
+                            Figure 41 – Added Resistance RAOs for model with                                                                                Figure 44 – Added Resistance RAOs for model with
+                                          L/B=7.00 at CDL=1.61                                                                                                            L/B=7.00 at CDL=3.00
+                                                                                                                                        In order to compare the seakeeping performance of
+                            1.8                                                                                                  NTUA series with that of other series available in the
+                                             L/B=7.00, CDL=4.23
+                            1.6
+                                                                                                                                 literature, the following series were candidates:
+
+                                                                                                                                 
+                            1.4
+                                                                                                                                     Fridsma results for prismatic hulls (1969)
+                            1.2
+                                                                                                                                    SSPA round bottom series (Lindgren and Aege, 1968)
+                                                                                                                                 
+ξ3/Α, ξ5/kΑ
+
+
+
+
+                            1.0                                                                                                      MARIN series (Blok and Beukelman, 1984)
+                            0.8                                                                                                     VTT round bottom series (Lahtiharju et al, 1991).
+                            0.6
+
+                                                                                                        Heave, Fn=0.34
+                                                                                                                                 However, the results of Fridsma couldn’t be interpolated in
+                            0.4
+                                                                                                        Pitch, Fn=0.34           our results, since there is only one curve for a specific
+                                                                                                        Heave, Fn=0.68
+                            0.2
+                                                                                                        Pitch, Fn=0.68           displacement at its lower speed, corresponding to the
+                            0.0                                                                                                  higher of our speeds. That displacement is outside our
+                                     0.00          0.50          1.00    1.50    2.00   2.50     3.00          3.50       4.00
+                                                                                λ/LWL
+                                                                                                                                 range of displacements. On the other hand, our interpolated
+                                                                                                                                 results do not agree well with those of Fridsma for the 20 o
+                                    Figure 45 – Heave and Pitch RAOs for model with                                              deadrise prismatic model, especially with respect to the
+                                                 L/B=7.00 at CDL=4.23                                                            acceleration. However, it should be taken into account that
+                                                                                                                                 Fridsma used rather small (of the order of 1 m) models and
+                                                                                                                                 that the acceleration values measured were quite low.
+
+                                                                                                                                       Lindgren and Aege (1968) presented experimental
+                                    70
+                                             L/B=7.00, CDL=4.23                                                                  results for their series developed in SSPA at a speed
+                                    60                                                         Accel. @ Bow, Fn=0.34             corresponding to Fn = 0.66, which is quite similar to our
+                                                                                               Accel. @ LCG, Fn=0.34
+                                                                                               Accel. @ Bow, Fn=0.68
+                                                                                                                                 higher speed. The L/B ratio of their model, denoted as
+                                    50
+                                                                                               Accel. @ LCG, Fn=0.68             1213-A, is 6.23 and the tested displacement is CDL = 3.00.
+            aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                                    40                                                                                           Thus, it can be directly compared to our model with L/B =
+                                                                                                                                 6.25 which has also been tested at CDL = 3.00. The
+                                    30
+                                                                                                                                 comparison is presented in Figure 48 for heave and pitch
+                                    20
+                                                                                                                                 RAOs and in Figure 49 for the bow acceleration RAO.
+
+                                    10                                                                                                 Blok and Beukelman (1984) provide results for a hull
+                                                                                                                                 (heave, relative motion, vertical acceleration and added
+                                     0
+                                      0.00         0.50           1.00   1.50   2.00    2.50     3.00         3.50       4.00    resistance) for a hull form with L/B = 8 which is outside
+                                                                                λ/LWL
+                                                                                                                                 the range of our series.
+
+Figure 46 – Vertical Acceleration RAOs for model with                                                                                  Lahtiharju et al (1991) presented experimental
+                L/B=7.00 at CDL=4.23                                                                                             seakeeping results for two of their NOVA hull forms, a
+                                                                                                                                 series similar to those of NPL series (Bailey, 1976) with
+                                                                                                                                 shallower drafts. They provided plots for heave, pitch and
+                                                                                                                                 vertical accelerations at the bow for the NOVA II and IV.
+                                    18                                                                                           Since their results could not be interpolated to ours, it was
+                                    16      L/B=7.00, CDL=4.23
+                                                                                               Added Res., Fn=0.34
+                                                                                                                                 decided to work in the opposite direction, interpolating our
+                                                                                                                                 results to the particulars of the NOVA II model, i.e. for L/B
+                                    14
+                                                                                               Added Res., Fn=0.68               ratio equal to 4.55 and displacement with CDL = 3.56. The
+                                                                                                                                 interpolation uses models with L/B = 4.00 and 4.75 tested
+   Raw*LWL/(ρ *g*BWL *A )
+
+
+
+
+                                    12
+  2
+  2
+
+
+
+
+                                    10                                                                                           for CDL = 3.00 and 4.23. The speed of their tests (Fn =
+                                    8                                                                                            0.635) is quite similar to our higher speed. The results are
+                                    6
+                                                                                                                                 presented in Figure 50 for heave and pitch RAOs.
+                                    4
+                                                                                                                                       Following these Figures we can comment that our
+                                    2                                                                                            results are comparable with those recorded for round
+                                    0                                                                                            bottom hull forms suitable for speeds in excess of Fn =
+                                     0.00          0.50          1.00    1.50   2.00    2.50     3.00         3.50       4.00
+                                                                                λ/LWL
+                                                                                                                                 1.00, especially in the case of vertical accelerations.
+
+
+                            Figure 47 – Added Resistance RAOs for model with
+                                          L/B=7.00 at CDL=4.23
+                             1.8                                                                                            1.6
+
+                             1.6                                                                                            1.4
+
+                             1.4
+                                                                                                                            1.2
+
+                             1.2
+                                                                                                                            1.0
+ ξ3/Α, ξ5/kΑ
+
+
+
+
+                                                                                                              ξ3/Α, ξ5/kΑ
+                             1.0
+                                                                                                                            0.8
+                             0.8
+                                                                                                                            0.6
+                             0.6
+                                                                               Heave, NTUA series                                                                        Heave, NTUA series
+                                                                                                                            0.4
+                             0.4                                               Pitch, NTUA series                                                                        Pitch, NTUA series
+                                                                               Heave, SSPA                                                                               Heave, NOVA II
+                             0.2                                               Pitch, SSPA                                  0.2                                          Pitch, NOVA II
+
+
+                             0.0                                                                                            0.0
+                               0.00   0.50   1.00   1.50    2.00   2.50        3.00       3.50        4.00                    0.00   0.50   1.00   1.50   2.00    2.50   3.00       3.50      4.00
+                                                           λ/LWL                                                                                          λ/LWL
+
+
+
+
+ Figure 48 – Experimental curves for the heave and pitch                                                      Figure 50 – Experimental curves for the heave and pitch
+RAOs of SSPA series 1213-A model with L/B = 6.23, and                                                        RAOs of NOVA II hull form (L/B = 4.55, CDL = 3.56) with
+  the NTUA series L/B = 6.25 model. The models were                                                                     interpolated results of NTUA series.
+        tested at CDL = 3.00 and quite similar Fn.
+
+                                                                                                             ACKNOWLEDGEMENTS
+                             70
+
+                                                                                                                   This extensive and time-consuming work was
+                             60                                           Accel. @ Bow, NTUA series          supported by the contribution of many students during their
+                             50                                           Accel. @ Bow, SSPA
+                                                                                                             diploma theses. Furthermore, the technical personnel of the
+                                                                                                             Towing Tank, Messrs Dionisis Synetos, Fotis Kasapis &
+     aCG*LWL/A, aBOW*LWL/A
+
+
+
+
+                             40                                                                              Giannis Trachanas are responsible for the good quality of
+                                                                                                             the measurements. The authors are heavily indebted to
+                             30
+                                                                                                             them.
+                             20
+                                                                                                                 The project was partially supported by the Greek
+                             10                                                                              Navy. The authors are thankful for this support.
+                              0
+                               0.00   0.50   1.00   1.50   2.00    2.50       3.00       3.50         4.00
+                                                           λ/LWL
+                                                                                                             REFERENCES
+
+      Figure 49 – Experimental curves for the vertical                                                       Bailey, D., “The NPL High Speed Round Bilge
+   acceleration RAOs of SSPA series 1213-A model with                                                        Displacement Hull Series: Resistance, Propulsion,
+  L/B = 6.23, and the NTUA series L/B = 6.25 model. The                                                      Maneuvering and Seakeeping Data”, National Maritime
+   models were tested at CDL = 3.00 and quite similar Fn.                                                    Institute, Monograph 4, 1976.
+
+                                                                                                             Blok, J.J. and Beukelman, W., “The high-speed
+CONCLUSIONS                                                                                                  displacement ship systematic series hull forms -
+                                                                                                             Seakeeping characteristics”, Trans. SNAME, Vol. 92, p.
+     A full grid of graphs describing the experimental                                                       125, 1984.
+seakeeping responses in regular waves for the double-
+chine, wide-transom hull forms of NTUA series are                                                            Blount, D.L. and Hankley, D.W., “Full-Scale Trials and
+presented in graphical format.                                                                               Analysis of High-Performance Planing Craft Data”,
+                                                                                                             SNAME, Vol. 84, pp. 251-277, 1976.
+      Following a comparison with other transom-stern
+round-bottom systematic series of hull forms, the                                                            Frank, W. and Salvesen, N., “The Frank close-fit ship-
+seakeeping behavior of the NTUA series is fully                                                              motion computer program”, NSRDC Rept. 2189,
+competitive. Since the series depicts a satisfactory                                                         Washington D.C. 20034, June, 1970.
+performance in calm water too, as demonstrated by
+Grigoropoulos and Loukakis (2002), they offer an                                                             Fridsma, G. “A systematic study of the rough-water
+attractive design source for vessels 20 – 150 m operating at                                                 performance of planing boats”, Davidson Lab. Rept. 1275,
+the pre-planing regime.                                                                                      Stevens Inst. of Technology, November 1969.
+    Fridsma, G. “A systematic study of the rough-water              Ship Research Centre TNO, Rept. 196 S, December 1974.
+    performance of planing boats, Irregular Waves, Part II”,
+    Davidson Lab. Rept. 1495, Stevens Inst. of Technology,          Zseleczky, J. and McKee, G., “Analysis methods for
+    March 1971.                                                     evaluating motions and accelerations of planing boats in
+                                                                    waves”, Proc. 22nd A.T.T.C., 1987.
+    Grigoropoulos, G.J. and Loukakis, T.A., “Seakeeping
+    performance assessment of planing hulls”, Intl. Conf.
+    ODRA’95, Wessex Inst. of Technology, Szczecin, Poland,
+    September 1995.
+
+    Grigoropoulos, G.J. and Loukakis, T.A., “Seakeeping
+    characteristics of a systematic series of fast monohulls”,
+    Intl. Conf. on Ship Motions and Manoeuvrability SMM'98,
+    London, February 1998.
+
+    Grigoropoulos, G. and Loukakis T., “Resistance and
+    seakeeping characteristics of a systematic series in the pre-
+    planing condition (Part I)”, SNAME Transactions, Vol.
+    110, 2002.
+
+    16th International Towing Tank Conference, “Final Report
+    and Recommendations to the 16th ITTC”, Seakeeping
+    Committee, Leningrad, USSR, pp. 185-247, 1981.
+
+    21st International Towing Tank Conference, “Final Report
+    and Recommendations to the 21st ITTC”, High-Speed
+    Marine Vehicles Committee, Trondheim, Norway, pp. 515-
+    560, 1996.
+
+    Lindgren, H. and Aeke W., “Systematic tests with small,
+    fast displacement vessels, including a study of the
+    influence of spray rails”, Proc. of 75th Anniversary of
+    SNAME, Diamond Jubilee Intl. Meeting, New York, 1968.
+
+    Murdey, D.C. and Simoes Re, A.J., “The NRC Hull Form
+    Series - An Update”, MARIN Symposium, Wageningen,
+    October 1985.
+
+    Savitsky, D. and Brown, P.W., “Procedures for
+    hydrodynamic evaluation of planing hulls in smooth and
+    rough water”, Marine Technology, Vol. 13, No. 4, October,
+    pp. 381-400, 1976.
+
+    Savitsky, D., Roper, J.K. and Benen, L., “Hydrodynamic
+    Development of a High Speed Planing Hull for Rough
+    Water”, 9th Symp. Naval Hydrodynamics ONR, Paris, p.
+    419, 1972.
+
+    Serter, E.H., “Hydrodynamics and Naval Architecture of
+    Deep-Vee Hull Forms”, Hydro Research Systems S.A.,
+    1993.
+
+    Van den Bosch, J.J., “Tests with two planing boat models
+    in waves”, TH Delft, Rept. 266, 1970.
+
+    Van den Bosch, J.J., “Comparative tests of four fast motor
+    boat models in calm water and in irregular head waves and
+    an attempt to obtain full scale confirmation”, Netherlands
+
+
+
+
+View publication stats
+

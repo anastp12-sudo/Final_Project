@@ -433,24 +433,26 @@ Valores no cerrados: Series 62/Mercier a 12–16 kn; fichas reales de reductor a
 # Respuesta a revisión C0 (R-xx) – Agente 4 (2026-12-05)
 Reproducir: `cd calculos/agente4/revision_c0 && python3 canon_c0.py && python3 tanques_dxf_maxsurf.py` (salidas en `revision_c0/salida/`: `canon_c0.txt`, `tanques_espacios_3d.dxf`, `tanques_maxsurf.csv`). R-05..R-08, R-10, R-12: Agente 3. **Estado de todo lo de esta sección: propuesta A4 (pendiente de ratificar A3); no cambia ningún resultado de A4-20, solo fija definiciones.**
 
-## Tabla "Valores canónicos C0" (única; el Agente 5 usa SOLO estos valores en informe y planos)
+## Tabla "Valores canónicos C0" **v2 (piso de cabina z = 2,95 m, R-06)** (única; el Agente 5 usa SOLO estos valores en informe y planos; v1 con piso 3,05 m queda anulada)
+> **Cambios v1 → v2 (A4, `calculos/agente4/revision_c0/cierre_piso295.py`, salida en `revision_c0/salida_piso295/`)**: se aplica dz = −0,10 m a los VCG de los 7 ítems apoyados en el piso de cabina (6,63 t): superestructura (4,05→3,95), HVAC (3,40→3,30), butacas/habilitación (3,55→3,45), navegación/mástil (6,00→5,90), personas y equipaje (3,85→3,75), equipos de seguridad (2,951→2,851), víveres (3,50→3,40). No se mueven casco, maquinaria, sistemas, equipo de cubierta, margen ni tanques. No se editó nada de A3 (`arreglo_general.json` conserva 3,05). Cambian solo C0-03, 05, 06, 13, 14, 15 (KG −0,019/−0,020 m; GMt +0,02 m). **Sin cambio**: Δ, T, asiento, LCG, LCG−LCB, KMt (4,834/4,517; 4,693), potencia, consumo y autonomía (C0-01, 02, 04, 07–12). Plena carga: KG 1,819 m, GMt 3,02 m. Pendiente menor: el ítem de seguridad (z 2,951, x 15 m) se desplazó por criterio A3 aunque está sobre cubierta (efecto < 0,001 m).
+
 | ID | Variable | Valor canónico | Condición / definición | Fuente / cálculo |
 |---|---|---|---|---|
 | C0-01 | **Δ de diseño** | **35,23 t** (∇ = 34,37 m³ a ρ 1,025) | **Plena carga de diseño**: 11 personas, consumibles 100 %, residuos 100 % (= "máxima carga" de la Ordenanza 4.3.1.1) | `tanques/salida/condiciones_carga_c04.csv`; `canon_c0.txt` |
 | C0-02 | **Porte bruto DW de diseño** | **5,60 t** (5,595) = Δ − rosca | mismo estado; incluye 0,42 t de residuos | 35,234 − 29,639 |
-| C0-03 | Rosca | 29,64 t (LCG 8,566 m = 0,439 Lw; KG 1,831 m) | suma de grupos con margen 15 % | `tabla_pesos_centros_c04.csv` |
+| C0-03 | Rosca | 29,64 t (LCG 8,566 m = 0,439 Lw; KG **1,813 m** [v2; v1 1,831]) | suma de grupos con margen 15 % | `tabla_pesos_centros_c04.csv` |
 | C0-04 | Calado de diseño T | **0,978 m** en Lw/2 (Tpp 1,018 / Tpr 0,938; asiento 0,235° = 8 cm por popa) | plena carga en equilibrio. 0,98 m es solo el calado de referencia de las hidrostáticas | `condiciones_carga_c04.csv` |
-| C0-05 | Condición de salida | Δ 34,81 t; DW 5,17 t; T 0,972 m; LCG 8,171 m (0,419 Lw); KG 1,853 m; LCG−LCB −0,22 m (−1,13 % Lw) | consumibles 100 %, residuos 0 %: **condición para GMt, trimado y planos** | idem |
-| C0-06 | Llegada | Δ 31,74 t; T 0,946 m; LCG 8,615 m; KG 1,878 m; +1,05 % Lw | consumibles 10 %, residuos 100 % | idem |
+| C0-05 | Condición de salida | Δ 34,81 t; DW 5,17 t; T 0,972 m; LCG 8,171 m (0,419 Lw); KG **1,834 m** [v2; v1 1,853]; LCG−LCB −0,22 m (−1,13 % Lw) | consumibles 100 %, residuos 0 %: **condición para GMt, trimado y planos** | idem |
+| C0-06 | Llegada | Δ 31,74 t; T 0,946 m; LCG 8,615 m; KG **1,858 m** [v2; v1 1,878]; +1,05 % Lw | consumibles 10 %, residuos 100 % | idem |
 | C0-07 | Potencia a 21 kn | R 41,3 kN; P_E 446 kW; P_B calma 809 kW; **P_B,serv 930 kW** (+15 %); MCR req. 1 034 kW; instalada 2 × 519 = 1 038 kW | Δ 35,23 t (Savitsky acotado, ηG 0,97) | `canon_c0.txt`, A4-20 |
 | C0-08 | Consumo a 21 kn | **235 L/h = 11,2 L/MN** (200 kg/h) | 930 kW × 0,215 kg/kWh ÷ 0,85 kg/L ; ÷ 21 kn | `canon_c0.txt` |
 | C0-09 | Autonomía a 21 kn | **364 MN totales** (sin reserva) ; **304 MN con reserva 20 %** | 4 083 L útiles ÷ 11,21 L/MN ; ÷ 1,2 | idem |
 | C0-10 | Misión 300 MN | 3 362 L (14,29 h); con +20 % = 4 034 L ≤ 4 083 L (margen 49 L); reserva real 721 L = 21,5 % | cumple consigna | idem |
 | C0-11 | Hidrostática de referencia (T = 0,980 m, sin asiento) | Δ 34,88 t (∇ 34,03 m³); LCB 8,385 m (0,430 Lw); KB 0,691; BMt 4,002; **KMt 4,693 m** | es el casco a calado de referencia, **no** una condición de carga | Anexo B (agregar fila, R-18) |
 | C0-12 | **KMt de diseño** | **4,834 m** (salida y plena carga, con el asiento de equilibrio); 4,517 m (llegada) | KMt de la flotación real con asiento | `cierre_kg_lcg_trim_c04.txt` |
-| C0-13 | **GMt de diseño (sólido)** | **2,98 m** salida (= 4,834 − 1,853); 3,00 m plena carga; 2,64 m llegada | KMt con asiento − KG de la condición | idem |
-| C0-14 | GMt cota inferior (sin asiento) | 2,84 m (= 4,693 − 1,853, hidrostática T 0,98) | informar como "cota conservadora" junto al anterior | `canon_c0.txt` |
-| C0-15 | KG por suma de pesos | 1,853 m salida (KG/D 0,756); KG/D estándar 0,60–0,80 [EST] | ver R-09 | `canon_c0.txt` |
+| C0-13 | **GMt de diseño (sólido)** | **3,00 m** salida (= 4,834 − 1,834) [v2; v1 2,98]; 3,02 m plena carga (KG 1,819) [v1 3,00]; 2,66 m llegada [v1 2,64] llegada | KMt con asiento − KG de la condición | idem |
+| C0-14 | GMt cota inferior (sin asiento) | **2,86 m** (= 4,693 − 1,834, hidrostática T 0,98) | informar como "cota conservadora" junto al anterior | `canon_c0.txt` |
+| C0-15 | KG por suma de pesos | **1,834 m** salida (KG/D 0,749) [v2; v1 1,853]; plena carga 1,819; VCG cabina+contenido 3,74 m (6,63 t; v1 3,84); KG/D estándar 0,60–0,80 [EST] | ver R-09 | `canon_c0.txt` |
 
 ## R-02 | Δ y DW: qué es cada valor
 | Valor | Qué representa | Dónde se usa (y dónde NO) |

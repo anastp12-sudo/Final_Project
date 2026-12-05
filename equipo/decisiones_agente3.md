@@ -478,3 +478,60 @@ Alternativa (si no se regeneran planos/hidrostática): conservar z = 3,05 m y co
 ## Debate con Agente 4 (revisión C0)
 - Sin superposición: A4 hizo R-02/03/04/09; usé sus valores canónicos (Δ 35,23 t, T 0,978 m, 235 L/h, 11,2 L/MN, 4 083 L).
 - A4: confirmar (a) R-07: T casco 0,98/1,15 m como definitivo (no se toca Savitsky: no usa T); (b) R-06: aceptar piso de cabina 2,95 m y recalcular KG (−0,019 m estimado con masas sobre piso 6,63 t) y KMt/GMt; (c) R-10: usar el consumo canónico y el traslado ≈ 400–420 MN (reemplaza 350 MN en la reserva de Recalada: ya no es "97 %" sino 115 %).
+
+
+# Re-selección de buques modelo (aclaración de la alumna)
+
+Contexto: Ana aclaró que "MODELO 1/2/3" (ORC 181, ORC 156, Cheoy Lee) no eran su elección. El equipo selecciona por criterio propio. Cálculo: `calculos/agente3/seleccion_modelos/seleccion_modelos.py` (salidas: `matriz_seleccion.csv`, `sensibilidad.csv`, `seleccion_modelos.png`, `contraste_modelos.txt`). Estado de todo lo siguiente: **propuesta** (falta debate con Agente 4).
+
+## A3-31 | C0.1.3 | Método de selección — matriz multicriterio (22 candidatos)
+Universo: 30 filas de `fuentes/buques_modelo.csv` + planilla de Ana (34 filas, sin usar su combustible) + PDF de Damen 1605/1905/2205, Metal Shark Defiant 64, PDL 16 m, Holyhead 16 m + ORC 181/156 y Cheoy Lee (sin preferencia). Puntaje 0–5 por criterio; total 0–100. Excluyentes (puntaje C4 = 0, se muestran al final): waterjet o una sola hélice (Damen 1605/1905, Couach 2200, BWB 180; Ord. 4.7.1 y requisito FPP).
+
+| Criterio | Peso | Justificación del peso |
+|---|---|---|
+| C4 dos hélices FPP | 15 | requisito del armador y Ord. 4.7.1; condiciona el arreglo (sala de máquinas, ejes) |
+| C7 datos técnicos (dim., potencia, autonomía, consumo) | 15 | sin datos no hay modelo contra el cual calibrar |
+| C1 eslora 19–23 m (óptimo 20–22) | 12 | LOA 21 m fija las relaciones de forma |
+| C8 arreglo general disponible | 12 | 1.d pide aspectos del GA |
+| C2 personas (8+3 = 11) | 10 | define cabina/butacas |
+| C5 aluminio | 10 | material de proyecto (pesos, estructura) |
+| C6 servicio en mar abierto | 10 | Beaufort 6 / Hs 4 m |
+| C3 velocidad 21–25 kn | 8 | régimen de planeo (Fn) comparable |
+| C9 compatibilidad Ord. 4-17 (cubierta corrida sin borda) | 8 | no es excluyente: se adapta en el diseño |
+
+**Resultado** (total / % de sorteos con ±40 % en los pesos en el top-3): 1) BWB Pilot 20 WP 88,0 (100 %); 2) BWB Pilot 22 WP 87,0 (100 %); 3) Hart ORC 181 82,0 (100 %); luego Niche Berkeley 74,8, Genesis 18.5 74,8, Camarc/Holyhead 16 m 74,2, Interceptor 60 73,2, Damen 2205 72,2, … Defiant 64 64,0, ZEYA LP 63,8, Cheoy Lee 57,4. Con pesos iguales el top-3 es el mismo. La brecha de 7 puntos entre 3.º y 4.º es robusta. Los puntajes C4–C9 son juicio mío (columna `nota` del CSV); los de C1–C3 salen de regla numérica.
+
+## A3-32 | C0.1.3/1.5 | Modelos elegidos (3) y referencias complementarias (no son modelos)
+**Elegidos:** (M-A) **BWB Pilot 20 WP**, (M-B) **BWB Pilot 22 WP** (Baltic Workboats; aluminio, 2 × D16MH 478 kW, 2 hélices FPP ZF; LOA 20,3 y 22,0 m: encuadran los 21 m), (M-C) **Hart Marine ORC 181.P-sr** (3 + 8 personas, único con plano de arreglo general completo; es el único GRP y de 18,55 m: se usa para el GA, no para material ni eslora).
+**Tomo 3 y no 4:** el 4.º por puntaje (Berkeley/Genesis) tiene solo datos de la planilla y ningún GA (C8 = 1): no aportaría aspectos adoptables.
+**Referencias complementarias** (se citan para un aspecto puntual, sin ser modelo): *ZEYA LP* (único buque argentino de 21 m para Río de la Plata: contexto local, 20 personas; B = 8,2 m sospechosa, sin GA ni propulsión; puntaje 63,8); *Metal Shark Defiant 64* (aluminio 5086, cubierta enrasada 360°, plataforma de embarco de proa, puertas de popa en crujía, escotillas estancas a la maquinaria: respalda las áreas de embarco y las escotillas; sin dimensiones); *Damen Stan Pilot 2205* (22,7 m, 2 × MTU 10V2000 1 800 kW, 2 FPP, BV Sea Area 3, tanque 5 m³/300 MN a vmax; FRP según Damen, aluminio según la planilla: conflicto a resolver; sin GA).
+**Descartados** ORC 156 y Cheoy Lee 15 m: LOA 15–16 m, Lw 13,7–14,9 m < 16 m (Ord. 4.3.3.4); dejan de ser modelos.
+
+## A3-33 | C0.1.6 (1.d) | Qué se adopta de cada modelo y por qué
+| Modelo | Aspecto adoptado | Por qué |
+|---|---|---|
+| BWB 20 WP / 22 WP | relaciones principales (LOA/B = 3,38 y 3,44; adoptado 3,50), B interpolada a 21 m = 6,16 m (adoptado 6,00; regresión 6,11); calado y potencia como control; material aluminio y 2 × FPP ZF 665; autonomía y consumo de referencia (150 L/h a 22 kn = 6,8 L/MN; >400 MN con 3 000 L en el 20 WP; ~300 MN en el 22 WP) | únicos modelos de aluminio con 2 FPP y la eslora de 21 m entre ambos |
+| ORC 181 | arreglo: cabina única de 11 butacas (3 + 8), motores en sala central, auxiliares y gobierno a popa, tanques de aguas bajo piso, cubierta de proa sin borda con defensa perimetral, dos salidas, caseta elevada | misma dotación que el armador; única fuente de GA completo |
+| Defiant 64 (ref.) | cubierta enrasada sin obstáculos y circulación por pasillos laterales, plataforma de embarco, escotillas estancas de maquinaria | respalda 4.4 de la Ord. 4-17 |
+| ZEYA LP / Damen 2205 (ref.) | confirmación de que 21–23 m y 2 FPP son tamaño y propulsión en uso en la región y en prácticos | contexto |
+
+## A3-34 | Efecto sobre las decisiones ya tomadas (ver `contraste_modelos.txt`)
+- **Dimensiones: NO cambian.** Salen de regresión + cierre por pesos, no de un escalado del ORC 181. Corrección de redacción: el informe no debe decir "se parte del Modelo 1 escalado" (escalar el ORC 181 ×1,13 daría B = 6,95 m y T = 1,75 m, que no se adoptan). Debe decir "regresión + cierre; BWB 20/22 WP (interpolación) y ORC 181 como control". Contraste: B 6,00 (BWB interpolada 6,16; ORC 181 isométrico 6,95); potencia instalada 1 038 kW contra 956 kW de ambos BWB (25 kn en el 22 WP): adoptada ≥ modelo, coherente con el margen de 15 %.
+- **Dos alertas que el Agente 4 debe contrastar:** (1) el consumo adoptado, 11,2 L/MN a 21 kn, es 1,64 veces el del BWB 20 WP (6,8 L/MN a 22 kn): o somos conservadores (Δ 35 t, potencia de servicio 930 kW) o el dato del BWB es optimista; no cambia la autonomía exigida (364 MN con margen), pero conviene explicarlo en el informe. (2) el calado 1,15 m con hélices es menor que el de los BWB (1,4 y 1,6 m): confirmar qué calado publican (con hélices/quillote) y su desplazamiento; si fuera comparable, el calado actual sería optimista (el estudio R-07 ya lo acota).
+- **Arreglo general: se MANTIENE, re-fundamentado.** ORC 181 sigue como base del GA (cabina única, motores centrales, auxiliares a popa). Cambia la fundamentación de dos puntos que citaban modelos descartados: (a) la *extracción de motores por escotillas de cubierta "como en el Modelo 3"* pasa a respaldarse en el Defiant 64 y, cuando el Agente 2 lo provea, en el GA del BWB; (b) la *cabina desplazada a proa (x = 8,0–13,5 m) y las áreas de embarco de popa 8 m y de proa* son decisiones propias para cumplir 4.4 de la Ord. 4-17 (cubierta corrida, sin borda), no copiadas de un modelo; el Defiant 64 es referencia de cubierta enrasada. La cabina de 5,5 m para 11 butacas y la sala de máquinas (motores ~520 kW, 4,5 m de longitud) no se tocan; se verificarán contra el GA del BWB 20/22 WP cuando llegue (si difiere el largo de sala de máquinas o la posición de la cabina, se reabre A3-25/26).
+- Se pierde el argumento "solo el Modelo 1 cumple Lw ≥ 16 m": ahora los tres elegidos cumplen (BWB Lw no publicada; ≈ 0,9 LOA ≥ 18 m [EST]).
+
+## Texto listo para el Agente 5 (reemplaza 1.a, 1.b y 1.d del informe; ajustar la tabla de modelos)
+**1.a Selección.** "Los buques modelo se eligieron mediante una matriz multicriterio (tabla y figura 'Matriz de selección'; `calculos/agente3/seleccion_modelos/`) con nueve criterios ponderados: propulsión con dos hélices de paso fijo (15 %), disponibilidad de datos técnicos (15 %), eslora entre 19 y 23 m (12 %), disponibilidad de arreglo general (12 %), capacidad de 8 + 3 personas (10 %), casco de aluminio (10 %), servicio en mar abierto (10 %), velocidad de servicio de 21 a 25 kn (8 %) y compatibilidad con la Ordenanza 4-17 (8 %). Quedaron excluidas las lanchas con waterjet o con una sola hélice. Resultaron elegidos el BWB Pilot 20 WP (88,0 puntos), el BWB Pilot 22 WP (87,0) y el Hart Marine ORC 181 (82,0), que mantienen su lugar en el 100 % de los sorteos con pesos variados ±40 %. Se citan además, como referencias de aspectos puntuales, el ZEYA LP (lancha argentina de 21 m para el Río de la Plata), el Metal Shark Defiant 64 y el Damen Stan Pilot 2205. Los modelos de 15–16 m (ORC 156, Cheoy Lee) se descartaron por tener una eslora en flotación inferior a 16 m (Ord. 4.3.3.4)."
+**1.d Aspectos adoptados:** usar la tabla A3-33; cerrar con: "Las dimensiones principales no se escalan de un modelo: provienen de la regresión de la muestra y del cierre por pesos, y se contrastan con la interpolación de los BWB 20 y 22 WP (B = 6,16 m contra 6,00 m adoptado) y con el ORC 181. El arreglo general sigue la disposición del ORC 181; la ubicación de la cabina y las áreas de embarco son propias, para cumplir la cubierta corrida sin borda de la Ordenanza."
+Reemplazar en secciones 2 y 4 "Modelo 1 / M2 / M3" por los nombres de los modelos elegidos, y eliminar la frase "se parte del Modelo 1 escalado".
+
+## Pedidos al Agente 2 (re-selección)
+1. **BWB Pilot 20 WP y 22 WP**: arreglo general (plano de cubierta y perfil), desplazamiento (rosca y plena carga), calado con y sin hélices, Lw, tanque de agua, ubicación de sala de máquinas y escotillas. Datasheets: https://bwb.ee/wp-content/uploads/2023/10/BWB-datasheet-PILOT-20-WP.pdf y https://bwb.ee/wp-content/uploads/2023/10/BWB-datasheet-PILOT-22-WP.pdf (verificar si incluyen GA; si no, páginas de producto de bwb.ee y folletos).
+2. **ORC 181**: dimensiones y desplazamiento a plena carga con fuente de astillero (hoy solo plano y planilla de Ana).
+3. **Defiant 64**: LOA, manga, calado, velocidad, potencia y desplazamiento (ficha de metalsharkboats.com).
+4. **Damen 2205**: confirmar material (FRP según la hoja de Damen; aluminio según la planilla de Ana) y obtener el arreglo general.
+5. **ZEYA LP**: manga real (¿8,2 m es de un catamarán?), número de motores, propulsión, material y plano (fuentes: comexonline y globalports citadas en `buques_modelo.csv`; consulta a Grupo Servicios Marítimos/Unidelta).
+
+## Debate con Agente 4 (re-selección)
+Propongo acordar: (i) los 3 modelos y los criterios; (ii) que A4 contraste el consumo (6,8 contra 11,2 L/MN) y el calado con los BWB; (iii) que A4 revise sus citas a "Modelo 1/2/3" en `decisiones_agente4.md` (regresiones y Savitsky no dependen de ellos).
