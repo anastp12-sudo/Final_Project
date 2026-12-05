@@ -1,0 +1,67 @@
+item,valor,requisito,cumple
+Butaca (ancho x prof.),450 x 620 mm,>= 450 x 620 (4.6.2.1),True
+Paso entre filas,1020 mm (620 + 400),persona-respaldo siguiente >= 120 mm,True
+Pasillo central cabina = puertas,0.70 m = puertas 0.70 m (popa y laterales),"4.6.2.4: pasillos = ancho de puertas, >= 500 mm; 4.5: puertas >= 600 mm",True
+Pasillo transversal / entre tripulantes / frente a consola,0.71 / 0.70 (abierta ESC_ALOJ) - 1.43 (cerrada) / 0.73 m,">= ancho de puertas 0,70 m (4.6.2.4) en todos (N-15, N-16, N-17)",True
+Altura NETA de cabina (cielorraso terminado - piso terminado),"2.00 m = techo 5.05 - viga 0.09 - revest. 0.01 - piso 2.95 (margen 20 mm); ductos HVAC solo en rincones |y|>1,2, luminarias embutidas",">= 1,98 m donde transiten personas (4.6.2.8)",True
+"Salidas de cabina (cantidad, proa/popa, medidas)","popa crujia 0,70; laterales x 10,55 (2) 0,70; ventanas de escape a proa x 11,50-12,10 (2) 0,60 x 0,80; techo 0,36 m2",">= 2, una a proa y otra a popa del ultimo asiento (4.6.2.5); 500 x 700 (4.6.2.6)",True
+Pasillo lateral de cubierta,1.23 m,">= 0,70 (4.4.2.3)",True
+Barandas / pasamanos de cubierta,"altura 0.90 m a 0.10 m del trancanil; tramos [(0.3, 1.0), (2.2, 17.0)]",">= 0,90 m y <= 1,5 m del trancanil (4.4.3); tramos = nota",True
+Regala/borda,100 mm,"<= 150 mm, sin borda (4.4.4)",True
+Puesto de reunion,3.90 m2,">= 3,85 m2 (0,35 x 11) junto a la balsa (4.6.2.10)",True
+Visibilidad de embarco (4.6.1),proa: h_min 0.55 m en x=14; popa: 1.25 m en x=7,"ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",True
+Inodoro y lavabo,si (cabina),4.6.3,True
+Baterias fuera del local del motor,E2 (auxiliares),4.9.7,True
+2 baterias por motor,4 baterias,4.9.1,True
+Mamparo de colision,"x=18,0 m = 7.7 % Lw desde Ppr: 1,5 m","0,05-0,08 Lw (0,98-1,56 m) [analogia SOLAS II-1/12, EST; sin norma PNA en esta fuente]",True
+Francobordo Ppr / cubierta continua,ver A3-20,4.3.1.2 / 4.4.4,True
+Cucheta CU_E: dimensiones,2.00 x 0.75 m (colchon),">= 1,90 x 0,70 m (criterio de Ana; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable)",True
+Cucheta CU_E: altura libre sobre el colchon,1.26 m,">= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA]",True
+Cucheta CU_E: cabe en el casco,semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m,"semimanga interior >= borde exterior del colchon + 0,05",True
+Cucheta CU_B: dimensiones,2.00 x 0.75 m (colchon),">= 1,90 x 0,70 m (criterio de Ana; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable)",True
+Cucheta CU_B: altura libre sobre el colchon,1.26 m,">= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA]",True
+Cucheta CU_B: cabe en el casco,semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m,"semimanga interior >= borde exterior del colchon + 0,05",True
+"Alojamiento: altura libre del pasillo central (x 10,0-13,9)",2.001 - 2.145 m,">= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento)",True
+Alojamiento: ancho del pasillo central,1.10 m,">= 0,70 m (= puertas 4.6.2.4) y >= 0,50",True
+Alojamiento: 2 vias de salida,"escala inclinada ESC_ALOJ (pie x 11.94) + escotilla de escape 0,70 x 0,70 (0,49 m2) en x 13,25-13,95, escala vertical x 13,80 (separacion 1.86 m)",">= 2 salidas independientes (analogia 4.6.2.5-6: >= 500 x 700 y >= 0,25 m2; SOLAS II-2/13 y HSC 4.7.12 (F11-F12, V-extracto))",True
+Alojamiento: sin motores ni tanques de combustible debajo (Ord. 4.8.3),"motores x 6.0-8.5, combustible x 2,5-5,05 (v7, A4-38); cuchetas x 10.2-12.2; BH3 (x=10,0) entre ellos",4.8.3: no instalar motores/tanques de combustible debajo de espacios de alojamiento,True
+Alojamiento: distancia a la sala de maquinas,cabecera de popa de las cuchetas a 1.7 m del motor,"aislacion acustica/termica/ignifuga del BH3 (A-0, [EST]); ruido < 70 dB(A) en cucheta a verificar en C4/C5",True
+Alojamiento: ventilacion,224 m3/h (8 ren./h sobre 27.9 m3 netos; minimo 2 x 30 m3/h/persona),>= 60 m3/h (2 durmientes x 30) [EST],True
+Toilette: inodoro marino + lavamanos,"0.95 x 1.00 m con puerta 0,60 m","4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]",True
+Cocina: anafe electrico + pileta + heladera,"mesada 0.60 m de fondo, 0.95 m de largo","sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]",True
+Cocina: no invade el pasillo central ni las puertas,"mesada en y 0.45-1.45; pasillo central |y|<=0,35; puerta popa |y|<=0,35","pasillo 0,70 m libre (4.6.2.4)",True
+"Sin solapes tanques de aceite / sentinas vs equipos (GEN, TAB, BAT, CO2, motores)",solapes: ninguno,sin interferencia (A4 observo solape TAC-GEN),True
+Sin solapes entre equipos de E2/E3/E4,solapes: ninguno,sin interferencia,True
+Carter del motor dentro del casco,carter z=0.63; forro en el borde exterior del carter z=0.58 (luz 0.05 m),"fondo del carter >= forro + 0,05 m",True
+Inclinacion del eje,9.0 grados (reductor angular; directo 11.6),"<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]",True
+Cobertura de helice (flotacion - punta superior),0.32 m = 0.35 D,">= 0,5 D deseable (C2); riesgo de ventilacion",False
+Combustible cabe en E2,"4.85 m3 neto vs 4,30",4 298 L (A4-11),True
+ESC_SM: abertura del piso de cabina sin pisar butacas/consola/cocina/toilette,"abertura x 7.95-9.95, y -0.35...0.35 (2.00 x 0.70 m); choques: ninguno","sin interferencia (N-04, N-07)",True
+ESC_SM: pendiente / peldanos / g+2h,"51.3 grados (unico valor), 10 contrahuellas h=0.225 m, huella g=0.180 m, g+2h=0.630 m, ancho libre 0.60 m","600 <= g+2h <= 660 mm (ISO 14122-3 cl. 5.1, confirmado en muestra publica); 45-75 grados = escala de peldanos; ancho >= 0,60 m [NV]",True
+ESC_SM: libre vertical sobre cada peldano,min 2.23 m sobre los 9 peldanos (hasta el cielorraso por la abertura),">= 1,90 m (practica 1,90-2,00; ISO 14122-3 3.1.4 [valor NV])",True
+"ESC_SM: paso de la cabeza (persona 1,80 m, cuerpo 0,30 m hacia el pie)",margen horizontal a los bordes de abertura/trunk min 0.14 m; holgura vertical bajo vigas/piso min 0.05 m,"margen >= 0.10 m y holgura >= 0.05 m (N-04, N-07: antes ~0)",True
+ESC_SM: pasamanos,"ambos lados, 0.95 m normal a la linea de peldanos, diam. 32 mm, prolongado 0,30 m sobre el piso desde el borde superior","[EST] 0,90-1,10 m (ISO 14122-3 [NV])",True
+ESC_ALOJ: abertura del piso de cabina sin pisar butacas/consola/cocina/toilette,"abertura x 10.40-12.00, y -0.45...0.25 (1.60 x 0.70 m); choques: ninguno","sin interferencia (N-04, N-07)",True
+ESC_ALOJ: pendiente / peldanos / g+2h,"59.3 grados (unico valor), 11 contrahuellas h=0.235 m, huella g=0.140 m, g+2h=0.611 m, ancho libre 0.60 m","600 <= g+2h <= 660 mm (ISO 14122-3 cl. 5.1, confirmado en muestra publica); 45-75 grados = escala de peldanos; ancho >= 0,60 m [NV]",True
+ESC_ALOJ: libre vertical sobre cada peldano,min 2.23 m sobre los 10 peldanos (hasta el cielorraso por la abertura),">= 1,90 m (practica 1,90-2,00; ISO 14122-3 3.1.4 [valor NV])",True
+"ESC_ALOJ: paso de la cabeza (persona 1,80 m, cuerpo 0,30 m hacia el pie)",margen horizontal a los bordes de abertura/trunk min 0.14 m; holgura vertical bajo vigas/piso min 0.05 m,"margen >= 0.10 m y holgura >= 0.05 m (N-04, N-07: antes ~0)",True
+ESC_ALOJ: pasamanos,"ambos lados, 0.95 m normal a la linea de peldanos, diam. 32 mm, prolongado 0,30 m sobre el piso desde el borde superior","[EST] 0,90-1,10 m (ISO 14122-3 [NV])",True
+ESC_SM: segunda via de E3 y separacion,"ESC_SM pie x 8.15 / ESC_E3 x 5.70: 2.45 m (E3 x 5,5-10,0)","2 medios de escape en espacios de maquinas (HSC 4.7.17 / SOLAS II-2/13.4, F11-F12, V-extracto, solo analogia; con E3 de 4,5 m < 5 m y sin entrada de rutina bastaria 1: se adopta 2 por conservadurismo); 4-17 sin requisito",True
+ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas,abertura SM hasta x 9.95; ALOJ desde x 10.40: 0.45 m de piso fijo (rellano) entre ambas,">= 0,40 m de rellano, no abrir ambas a la vez (procedimiento)",True
+ESC_SM vs pozo de sentinas (TSL) y motores,"pie x 8.15 entre motores (x 6.0-8.5, |y|>=0,55; escala |y|<=0,35); TSL x 8,8-9,4 bajo el piso z 0,70, bajo la escala",sin interferencia,True
+ESC_EMERG: escotilla y escala vertical,"abertura 0.70 x 0.70 m (0.49 m2); escala 8 peldanos cada 0.279 m, ancho 0.50, libre detras 0,15 m",">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",True
+ESC_E3: escotilla y escala vertical,"abertura 0.70 x 0.70 m (0.49 m2); escala 6 peldanos cada 0.294 m, ancho 0.50, libre detras 0,15 m",">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",True
+ESC_AUX: escotilla y escala vertical,"abertura 0.70 x 0.70 m (0.49 m2); escala 6 peldanos cada 0.263 m, ancho 0.50, libre detras 0,15 m",">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",True
+ESC_AUX2: escotilla y escala vertical,"abertura 0.70 x 0.70 m (0.49 m2); escala 6 peldanos cada 0.267 m, ancho 0.50, libre detras 0,15 m",">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",True
+E2 con CO2: dos vias,ESC_AUX x 4.35 y ESC_AUX2 x 2.15 (2.20 m),"2 medios (HSC 4.7.17 / SOLAS II-2/13.4.2.3, F11-F12, V-extracto: 1 basta si el local mide < 5 m y no se entra de rutina; E2 mide 3,5 m pero tiene CO2 fijo: se adopta 2); 4.8.2.1",True
+Escotillas en la cubierta de embarco: enrasadas sin brazola (R-12),"ESC_POP, ESC_AUX, ESC_AUX2, ESC_E3, ESC_PP, ESC_EMERG, ESC_MOT: tapa enrasada; unica brazola 450 mm: S_TECHO (techo)","4.4.1/4.4.2.1/4.5 (R-12); sin notas ""brazola 450"" en cubierta",True
+Hongos de ventilacion fuera de las areas de embarco,"en el techo de cabina x 12,4, y +-1,30, z 5.05 (brazola 0,30); area de embarco proa x >= 13,5 y popa x <= 7,0",sin aberturas en la cubierta de trabajo (4.4.1; R-12),True
+Puerta S_POP: alto libre / ancho libre / umbral / sentido,"alto 1.95 m, ancho libre 0.70 m, umbral min 0.494 m, hacia afuera (popa), bisagra a estribor, 90 grados sobre la cubierta d","alto >= 1,90; ancho >= 0,70 (pasillo = puerta, 4.6.2.4; >= 0,60, 4.5); umbral >= 0,45 (0,40 popa de crujia, 4.5); apertura hacia la via de evacuacion",True
+Puerta S_LAT_E: alto libre / ancho libre / umbral / sentido,"alto 1.95 m, ancho libre 0.70 m, umbral min 0.484 m, hacia afuera (ruta de evacuacion), bisagra a proa, hoja abatida 180 gr","alto >= 1,90; ancho >= 0,70 (pasillo = puerta, 4.6.2.4; >= 0,60, 4.5); umbral >= 0,45 (0,40 popa de crujia, 4.5); apertura hacia la via de evacuacion",True
+Puerta S_LAT_B: alto libre / ancho libre / umbral / sentido,"alto 1.95 m, ancho libre 0.70 m, umbral min 0.484 m, hacia afuera (ruta de evacuacion), bisagra a proa, hoja abatida 180 gr","alto >= 1,90; ancho >= 0,70 (pasillo = puerta, 4.6.2.4; >= 0,60, 4.5); umbral >= 0,45 (0,40 popa de crujia, 4.5); apertura hacia la via de evacuacion",True
+Pasillo lateral de cubierta con puerta abierta,hoja a 180 grados contra el casillaje: 1.23 - 0.06 = 1.17 m; (a 90 grados: 0.53 m),">= 0,70 m (4.4.2.3)",True
+Salida a proa del ultimo asiento (ventanas de escape),"x 11.80 (0,60 x 0,80) > frente de butacas T 11.47; consola desde x 12.20",4.6.2.5: una a proa y otra a popa de los locales con personas (N-31); 4.6.2.6 500 x 700,True
+S_TECHO: area,"0,36 m2 (0,60 x 0,60)",">= 0,25 m2 (4.6.2.5)",True
+Alturas netas de locales tecnicos E1-E3 (sin transito habitual),"E1 1.42, E2 1.48, E3 1.66 m netos (E3 erguido en el trunk 2.15 m); E4 pasillo 2.00 m","4.6.2.8 aplica a cabina ""donde transiten personas"": E1-E3 sin transito habitual: no aplica (justificado); E4 >= 1,98",True
+Area de embarco de proa neta de balsa (N-34),bruta 25.3 m2 - balsa 0.98 m2 = 24.3 m2; escotillas enrasadas no son obstaculo; pasillos laterales libres >= 1.23 m,"area libre sin obstaculos (4.4.2.1/4.4.2.3): la balsa va sobre cuna junto al eje, fuera de los pasillos laterales",True
+Tiempo de evacuacion estimado [EST] (Agregado 4 pto 6: <= 180 s),central 71 s ; pesimista 123 s ; pesim_bloqueo_babor 123 s ; pesim_bloqueo_popa 126 s,<= 180 s desde zafarrancho (con chalecos) hasta el puesto de reunion; metodo distancias/velocidades/flujo (MSC.1/Circ.1533 simplificado [NV]); prueba real ante la Prefectura (4.6.2.11),True

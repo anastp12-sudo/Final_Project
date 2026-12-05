@@ -1,0 +1,1804 @@
+AD-A114 185   DAVID W TAYLOR NAVAL SHIP RESEARCH AND DEVELOPMENT CE--ETC F/G 13/10
+              PROPULSION EXPERIMENTS WITH A TUNNEL HULL PLANING CRAFT TO DETE--ETC(U)
+              APR 82 G BORDA
+UNCLASSIFID   DTNSROC/SPD-T17-02                                           NL
+
+
+
+
+ EIEEEIIIEEIIE
+*IIIIIIIIIIIIIIflffl[
+                          ~~DAVID                W. TAYLOR NAVAL SHIP                                   ""
+                              RESEARCH AND DEVELOPMENT CENTER
+     ,.                                              Bethemdb, Maryland   20084
+
+
+
+                0
+
+
+
+
+                                           PROPULSION EXPERIMENTS WITH A TUNNEL HULL PLANING
+                                           CRAFT TO DETERMINE OPTIMUM LONGITUDINAL PLACEMENT
+:'        "                                OF PROPELLERS AND EFFECTS OF NOZZLE SIDEPLATES IN
+                              O                               THE TUNNELS
+
+                                  mehtdMryad                              08
+              94                                                GARY BORDA
+
+              0 wF
+
+
+
+
+              I-40
+                                      D APPROVED FOR PUBLIC RELEASE:           DISTRIBUTION UNLIMITED
+
+
+                                                                THLE TUNEL
+
+
+
+                -4C:
+
+
+
+
+              :3 -4
+
+
+
+                                         OF1-
+                                      APPRDFRI    SHIPPUBLI
+                                                       PERFORMANCE
+                                                             REEAE DEPARTENT
+                                                                       DITRB REPORT
+                                                                               TNSUNLIMITD077
+
+
+
+              zJ z            ~DTIC
+
+              0 PAGA                                          MAY7        1982
+      LL..J
+
+              o                                                     A
+
+              5198                  APWRIoNL                        A2
+                                                                    82            05     06
+                                                                                         T0       104
+ tsupetsdes 39        /046)
+                               MAJOR DTNSRDC ORGANIZATIONAL COMPONENTS
+
+
+                                                         DTNSRDC
+                                                       COMMANDER
+                                                    TECHNICAL DIRECTOR
+                                                                      01
+
+
+
+
+                                                                                    OFFICER-IN-CHARGE
+                      OFFICER-IN-CHARGE
+                             CARE ROCK        05                                          ANNAPOLIS        0
+
+
+
+                             SYSTEMS
+                          DEVELOPMENT
+                           DEPARTMENT
+                                              11
+
+
+                                                                                      AVIATION AND
+                       SHIP PERFORMANCE                                              SURFACE EFFECTS
+                          DEPARTMENTDEPARTMENT                                                              16
+                                        15
+
+
+                                                                                          COMPUTATION.
+                             STRUCTURES                                              MATHEMATICS AND
+                             DEPARTMENT                                         LOGISTICS DEPARTMENT
+                                              17                                                   18
+
+
+                                                                                      PROPULSION AND
+                             SHIP ACOUSTICS                                         AUXILIARY SYSTEMS
+                              DEPARTMENTDEPARTMENT
+                                            19                                                                 27
+
+
+
+                          SHIP MATERIALS                                                  CENTRAL
+                           ENGINEERING                                                INSTRUMENTATION
+                           DEPARTMENT          28                                         DEPARTMENT           29
+
+
+
+
+                                                                          GPO   R66 993                        NDW-DTNSRDC 3960/43 IROv. 2,80)
+    Af-ii-
+
+
+                                                               . . ....    ......         .   ..   .....   .        ....                         ..   J
+i ._ " - . .   .. .   .. .     - . . . ..     ... . . . ....
+              UNCLASSIFIED
+SECURITY     CLASSIFICATION OF THIS PAGE (ihen       Data Entered)
+
+
+                    REPORT DOCUMENTATION PAGE                                                       BEFORE COMPLETING FORM
+1. REPORT NUMBER                                            2. GOVT ACCESSION 10           3. RECIPIENT'S CATALOG NUMBER
+
+
+
+4.    TITLE (and Subtitle)                                                               IS.     TYPE OF REPORT & PERIOD COVEREO
+ PROPULSION EXPERIMENTS WITH A TUNNEL HULL PLANING
+ CRAFT TO DETERMINE OPTIMUM LONGITUDINAL PLACEMENT                                                       Final
+ OF PROPELLERS AND EFFECTS OF NOZZLE SIDEPLATES IN                                         s     PERFORMING ORG. REPORT NUMSER
+ THE TUNNELS                                                                                    DTNSRDC/SPD-0717-0!
+7.    AUTHOR(s)                                                                            S.    CONTRACT OR GRANT NUMUSERI()
+
+
+                         Gary Borda
+
+9.    PERFORMING ORGANIZATION NAME AND ADDRESS                                             1O. PROGRAM ELEMENT. PROJECT. TASK
+                                                                                                  AREA & WORK UNIT NUMUBERS
+ David Taylor Naval Ship R&D Center                                                             Element 62543N,          FR 43 400 001
+ Bethesda, Maryland                 20084                                                       Task 23556
+                                                                                                Work Unit        1-1507-101-70
+I1.    CONTROLLING OFFICE NAME AND ADDRESS                                                 12. REPORT DATE
+                                                                                                 APRIL 1982
+ Naval Sea Systems Command (03R)                                                           IS. NUMBER OF PAGES
+ Washington, D.C.                20350                                                              32
+14.    MONITORING AGENCY NAME & ADDRESS(II different from Controlling Office)              IS.    SECURITY CLASS. (of this report)
+
+                                                                                                  UNCLASSIFIED
+                                                                                           1Sa.   DECLASSIFICATION/ DOWNGRADING
+                                                                                                  SCHEDULE
+
+16.    DISTRIBUTION    STATEMENT (of this Report)
+
+
+
+
+              APPROVED FOR PUBLIC RELEASE:                      DISTRIBUTION UNLIMITED
+
+
+17.    DISTRIBUTION STATEMENT (of the abetract entered In Block 20, it different from Report)
+
+
+
+
+18. SUPPLEMENTARY NOTES
+
+
+
+
+19. KEY WORDS (Continue on reveres side if neceesry and identify by block number)
+
+ Tunnel Hull                                             Planing Boat Propulsion
+ Planing Boats                                           Planing Boat Resistance
+ Shallow Draft
+ Propeller Placement
+20     ABSTRACT (Continue on reeres    side if necessary and Identify by block number)
+
+           This report consists of an experimental evaluation of tunnel hull
+      configurations on a planing hull model and determination of the optimum
+      longitudinal placement of the propeller in an existing tunnel design.
+      Resistance, self-propulsion, and draft data are presented for Model 5048
+      fitted with twin tunnels which have a depth of 40 percent of the tunnel
+      diameter. Effects of propeller tip clearance and nozzle sideplates
+      installed in the tunnels were also investigated.
+
+DD I        N'    1473       EDITION OF I NOV 65 IS OBSOLETE                     UNCLASSIFIED
+                                                                      SECURITY CLASSIFICATION OF THIS PAGE
+                                                                                                           (91hon Data Sntered)
+             UNCLASSIFIED
+SECURITY CLASSIFICATION OF THIS PAGE (nan Da   Enfered)
+
+
+(Block 20 Continued)
+
+      The longitudinal placement of the propeller inside the tunnel had a
+ small effect on powering and draft with the forward location having slightly
+ less delivered power than the aft locations. The addition of nozzle
+ sideplates significantly reduced the draft, running trim and propulsive
+ coefficient at high speeds. However, the nozzle sideplates significantly
+ increased the resistance and delivered power.
+
+
+
+
+                                                                      UNCLASSIFIED
+                                                     SECURITY CLASSIFICATION OF THIS PAOE(Men Dat   Etaere.
+
+
+
+
+                                           71
+                                     TABLE OF CONTENTS
+
+                                                                                    Page
+
+LI T O      I U E    . . . . . . . . . . . . . . . . . . . . . . . . . . . .         i
+
+LIST OF FIGURES............................................................iv
+
+LIOTA        LE.................................................................vi
+
+NOSTAT..................................................................vI
+
+AACNITRATIVE.....F       ....................................................... I
+
+AINISTRACTIVE INFOR..ATION..................................................1
+
+INODUDECIN..............................................................12
+
+MOELT   DESCRIPTION...........................................................24
+
+     SRPIONTATION.....................................................4
+TEASSTAN
+ANASSADPSNAION OF RESULTS
+                   ..............................................                    46
+
+DICSINO4EUT..............................
+CONCLUSIONS................................................................ 8
+
+REFERENCES................................................................. 11
+
+APPENDIX:     TEST MATRIX FOR RESISTANCE AND PROPULSION TESTS ON
+              MODEL 5048.....................................................       32
+
+
+
+
+                                                                      AvailA    t
+                                LIST OF FIGURES
+                                                                                Page
+
+1A - Model 5048 with 40 percent Tunnels and Nozzle Sideplates Installed ... 13
+
+LB - Details of Tunnels, Nozzle Sideplates, and Draft Reference Lines   .....    14
+
+IC - Details of Tunnel Design ............................................. 15
+
+2A - Open Water Performance Characteristics for the 6.0 in (0.152 m)
+     Diameter (0.0 percent Tip Clearance) Propellers 4175 and 4176 ........      16
+
+2B - Open Water Performance Characteristics for the 5.25 in (0.133 m)
+     Diameter (7.1 percent Tip Clearance) Propellers 4214 and 4215 ........      17
+
+3A - Resistance Coefficient for the Appended Tunnel Hull .................. 18
+
+3B - Trim Angle from Resistance (PE) Tests on the Appended Tunnel Hull .... 19
+
+ 4 - Trim Angle from Propulsion (PD) Tests as a Function of Froude
+     Number for Various Positions of the Propellers ....................... 20
+ 5 - Baseline Draft as a Function of Froude Number for Various Tip Clear-
+     ances and Nozzle Geometries .......................................... 21
+ 6 - Overall Draft as a Function of Froude Number for Various Tip
+     Clearances and Nozzle Geometries ..................................... 22
+
+ 7 - Normalized Power Ratio, PD, Tunnel/PD,Parent as a Function of Froude
+     Number for Various Positions of the Propellers ....................... 23
+
+ 8 - Thrust Deduction as a Function of Froude Number for Various
+     Positions of the Propellers ..........................................      24
+
+ 9 - Wake Factor Based on Thrust as a Function of Froude Number for
+     Various Positions of the Propellers .................................. 25
+
+10 - Wake Factor Based on Torque as a Function of Froude Number for
+     Various Positions of the Propellers .................................. 26
+
+1I - Relative Rotative Efficiency as a Function of Froude Number for
+     Various Positions of the Propellers .................................. 27
+
+12 - Overall Propulsive Efficiency as a Function of Froude Number for
+     Various Positions of the Propellers .................................. 28
+
+13 - Propeller Revolution Rate (N) as a Function of Froude Number for
+     Various Positions of the Propellers .................................. 29
+
+
+
+
+                                       iv
+     >1                                          LIST OF TABLES                                 Pg
+
+                1 - Specifications of Model 5048 .............................................30
+
+44              2 - The Effect of Propeller Placement, Nozzle Configuration, and Propeller
+                    Tip Clearance on the Draft and Powering Performance of Model 5048
+                    Equipped with Twin Tunnel Hull Propulsion ...............................    31
+
+
+
+
+          -gv
+                                           NOTATION
+
+
+            The notation contained herein conforms with I.T.T.C. notation as
+       presented in the British Shipbuilding Research Association Technical
+       Memorandum 500, May 1976, except where noted.
+
+*The            following additional symbols were necessary for this report:
+
+       Ap      Projected area of planing surface, excluding external spary strips
+
+       BpX    Maximum breadth overchines, excluding external spray strips
+
+       DBL     Baseline draft at transom
+
+       DOA    Overall draft at transom
+
+       DT     Tunnel diameter
+
+       Lp      Projected length of chine
+
+
+
+                                   METRIC CONVERSIONS
+
+               1 degree (angle)                       = 0.01745 rad (radians)
+
+               1 foot                                 = 0.3048 m (meters)
+
+               I foot per second                      = 0.3048 m/sec (meters per second)
+
+               1 inch                                 -   25.40 mm (millimeters)
+
+               1 knot                                 -   0.5144 m/s (meters per second)
+
+               1 fps                                  = 0.3048 m/s (meters per second)
+
+               1 lb (force)                           = 4.448 N (Newtons)
+
+               1 in-lb (forces)                       = 0.1130 N'm (Newton-meter)
+
+               I long ton (2240)                      -   1.016 metric tons, or 1016 kilograms
+
+               I horsepower                           = 0.746 kW (kilowatts)
+
+
+
+
+                                              vi
+
+
+
+
+                        BI
+                                       ABSTRACT
+
+          This report consists of an experimental evaluation of tunnel
+     hull configurations on a planing hull model and determination of
+     the optimum longitudinal placement of the propeller in an existing
+     tunnel design. Resistance, self-propulsion, and draft data are
+     presented for Model 5048 fitted with twin tunnels which have a
+     depth of 40 percent of the tunnel diameter. Effects of propeller
+     tip clearance and nozzle sideplates installed in the tunnels were
+     also investigated.
+
+          The longitudinal placement of the propeller inside the tunnel
+     had a small effect on powering and draft with the forward location
+     having slightly less delivered power than the aft locations. The
+     addition of nozzle sideplates significantly reduced the draft,
+     running trim and propulsive coefficient at high speeds. However,
+     the nozzle sideplates significantly increased the resistance and
+     delivered power.,
+
+                              ADMINISTRATIVE INFORMATION
+
+     The work described in this report was performed under the Surface Ship
+
+Hydromechanics Program, Task Area SF 43 400 001, Task 23556, Element 6254N.
+
+The work was sponsored by the Naval Sea Systems Command (03R) and funded
+
+under Work Unit 1507-101.
+
+                                      INTRODUCTION
+
+     A fundamental requirement for small, high performance craft intended for
+
+shallow water operation is that the craft should have minimum navigational
+
+draft.   Conventional planing craft have propellers and appendages that project
+
+below the keel.     Draft can be minimized through the use of small diameter pro-
+
+pellers or waterjets.    However, th~ese techniques do not necessarily optimize
+
+propulsive efficiency.
+
+     Introduction, into the hull, of tunnels placed around the propellers offer
+
+many advantages to the designer in matching propulsive requirements to mission
+
+requirements.     Advantages include: reduction in static draft due to the raising
+
+of the propellers relative to the baseline;       increased propeller protection
+         during beaching operations;     and greaterr flexibility in placement of interior
+
+         power plant and shafting.     Results of experiments performed by Peck1 indicated
+
+         that the placement of propellers in tunnels has no adverse effects on propeller
+
+         efficiency and, due to the shrouding effect of the tunnels, may increase the
+
+         efficiency.     However, the loss of planing surface and interior volume may
+
+         produce a reduction in buoyancy and dynamic lift while underway.
+
+                Resistance and propulsion data on planing hulls equipped with tunnels is
+
+         scare.    References 2 and 3 presented results of experimentally determined
+
+     *   effects of tunnel depth and propeller tip clearance on the propulsive efficiency
+
+         of a planing hull model.     In a report of limited distribution, the effects of
+
+     *   adding nozzle sideplates or "wedges" which contract the tunnel exit area of a
+
+         full-scale tunnel hull craft were investigated.        Prior to the conduct of the
+
+         experiments reported herein there was no information available on the effect
+
+         of longitudinal propeller position on the powering performance of tunnel hull
+
+         planing craft.     This report contains the experimental results of a series of
+
+         test performed at David W. Taylor Naval Ship Research and Development Center
+
+         (DTNSRDC) for the purpose of determining the propulsive and trim characteristics
+
+         of Model 5048 equipped with 40 percent tunnels, as a function of:
+
+           1. longitudinal placement of propellers in the tunnels;         (3 locations)
+
+           2.     propeller tip clearance inside the tunnels;     (2 tip clearances) and
+
+           3.     presence of nozzle sideplates inside each tunnel, to alter tunnel geometry.
+
+                                            MODEL DESCRIPTION
+
+                DTNSRDC Model 5049 was modified to accept twin tunnels within its original
+
+         hull lines.     The tunnels were designed by the Naval Ship Engineering Center,
+
+
+           References are listed on page 11.
+
+
+
+
+                                                  2
+It
+    Norfolk Division, Small Craft Engineering Department.
+         Model 5048 was selected as the parent hull form because it was repre-
+
+    sentative of a hull which would be used with tunnel hull propulsion.    (All
+    references to the parent hull will mean the original hull without tunnels).
+
+    The model has a constant deadrise over the entire afterbody.    Model specifi-
+
+    cations are given in Table 1. The hull was modified to accept two fiberglass
+
+    tunnels, details of which are shown in Figure 1. The tunnels were formed by
+
+    intersecting sections of two 6.0 in (0.152 m) diameter cylinders, creating a
+
+    roof angle forward of the propellers of 12 degrees, (see Figure IC for defini-
+
+    tion of roof angle).
+
+         Appendages consisted of twin rudders (with stocks mounted directly behind
+
+    the tunnel intersections with the transom), and propeller shafts and struts.
+
+    When installed, the nozzle sideplates were located inside the tunnels at the
+
+    transom and reduced the tunnel exit area.
+
+         The propeller rotation was outboard.    Propeller diameters were 5.25 in
+
+    (0.133 m) (propellers 4214 and 4215) and 6.0 in (0.152 m) (propellers 4175 and
+
+    4176), giving nominal tip clearance in the tunnels of 7.1 percent and 0.0 percent
+
+    of the propeller diameters respectively.    Mean values of open-water characteristics
+
+    of the propellers are represented in Figure 2.
+
+         During testing, the model was ballasted to 341 lb (1.52 kN) and the center
+
+    of gravity was located 40 percent Lp forward of the transom.
+
+         Instrumentation included linear potentiometers fore and aft to measure bow
+
+    and stern vertical displacement data (for determining model attitude and trim),
+
+    transmission dynamometers on each shaft to measure thrust and torque, six pressure
+
+    gages located along the centerline of the port tunnel to measure tunnel roof
+
+    pressure, a force gage to measure model towing force, and a geared shaft with
+
+
+
+
+9                                       3
+    magnetic pickup and instrumentation to measure shaft revolution rate.
+
+*   Pressure data were evaluated in a separate report 4 issued by the Naval Sea
+
+    Systems Command, Detachment Norfolk.
+
+                                       TEST DESCRIPTION
+
+         The model was towed on the thrust axis using the DTNSRDC high-speed tow
+
+    gear and was powered as close as possible to the model self-propulsion point
+
+    throughout the propulsion tests.    Resistance tests were conducted for each
+
+    configuration of the appended hull with tunnels.
+
+         The self-propulsion tests planned consisted of tunnel hull model config-
+
+    urations with and without nozzle sideplates, with two propeller tip clearances
+
+    (different propeller diameters), at each of three different propeller longi-
+
+    tudinal placements corresponding to 25 percent, 50 percent, and 100 percent of
+
+    the tunnel diameter (DT) aft of the intersection (knuckle) of the horizontal
+
+    and inclined portions of the tunnel roof.      These locations will be referred
+
+    to hereafter as the fore, mid, and aft locations respectively.
+
+         The accuracy of the   100 lb (444.8 N) capacity block gage used in these
+
+    experiments for measuring resistance is + 1/2 lb (2.224 N).
+
+         Vibration problems were encountered at high speeds with the large propellers.
+
+    Consequently, these propellers were damaged and were not evaluated at the aft
+
+    placement.   Furthermore, due to insufficient space, the nozzle sideplates could
+
+    not be placed in the tunnels with the propellers at the aft position.      Model
+
+    configurations and test conditions are summarized in the Appendix.
+
+                            ANALYSIS AND PRESENTATION OF RESULTS
+
+         Tests were run at model speeds from 2 to 14 knots.      However, below 5 knots
+
+    the propeller Reynolds number was at or below 3.0 x 105      corresponding to a
+
+    laminar or transitional flow regime 5 .    Data were characteristically non-repeat-
+
+
+
+                                           4
+able in this regime, and data spots that were in obvious error were omitted
+
+from the analysis.
+
+     The data was non-dimensionalized to be more useful to designers wishing
+
+to apply it to hulls of different dimensions. The data was corrected to salt
+
+water at 59* F using the Schoenherr friction formula and all propulsion data
+
+was adjusted to the model self-propulsion point.     The Schoenherr friction form-
+
+ula was chosen to be consistant with past model experiments and with the
+
+Blount and Fox 6 prediction method which states that for a hard chine craft, a
+
+correlation allowance of zero produces best model-full scale correlation.
+
+Therefore all the experiments were conducted at CA equal to zero.
+
+     Resistance and trim data for the appended tunnel hull with and without
+
+nozzle sideplates are presented in Figure 3. The change in resistance due to
+
+change in shaft and strut placement were found to be negligible.
+
+     Figures 4 through 13 present the propulsion data for the matrix of test
+
+conditions shown in the Appendix.
+
+     Trim and draft data from propulsion tests are given in Figures 4 through
+
+6.   Draft data refer to either draft at the baseline (keel in this case), DBL,
+
+or overall draft, DOA, which includes propeller projection below the keel
+
+(Figure IB).
+
+      Figure 7 presents the ratio of delivered shaft horsepower, PD, of the tunnel
+
+hull configurations to that of the parent hull configuration.      Figures 8, 9, 10
+
+and 11 present the thrust deduction factor, (1-t), thrust wake factor, (l-wT),
+
+torque wake factor, (1-wQ), and relative rotative efficiency OR), for the
+                                                             71
+model selfproplusion condition.     Propulsive efficiency,    ), and shaft revolution
+
+rate, N, are presented in Figures 12 and 13.
+
+
+
+
+                                        5
+                                   DISCUSSION OF RESULTS
+
+
+     Changes in resistance for different shaft/strut positions in the tunnel
+
+were negligible.       Above a FnV of 1.75 the addition of nozzle sideplates increased
+
+the resistance.        The increase in resistance with the addition of nozzle side-
+
+plates may be due partially to increased drag of the tunnel surface.        Resistance
+
+changes may also develop due to trim changes which result from the altered
+
+(increased) pressure in the tunnel due to changes in the flow velocity in the
+
+tunnel.
+
+     The effect on powering of longitudinal propeller placement or tip clear-
+
+ance is minimal.       The fore propeller location requires one to seven percent
+
+less power at FnV = 3.0, relative to the mid location.       Above FnV - 2.0 the
+
+addition of nozzle sideplates increases the delivered power.       The delivered
+
+power required of nozzle sideplate configuration was approximately 13 percent
+
+to 24 percent higher, at FnV = 3.0, than that of configurations without
+
+nozzle sideplates.
+
+     The greatest influence on running trim and draft is produced by the
+
+addition of nozzle sideplates.       Nozzle sideplates tend to significantly
+
+decrease the running trim and, to a somewhat lesser degree, the running draft
+
+     Moving the propellers aft generally increases trim angle.       For tests run
+
+without nozzle sideplates, the trim generally increases slightly with decreasing
+
+propeller tip clearance, with the maximum trim of approximately 6.0 degrees
+
+occuring at FnV = 2.5.       Adding nozzle sideplates decreased trim greatly to a
+
+value between 2.0 and 2.5 degrees.       Trim angles at self propulsion were slightly
+
+higher than those observed during the resistance tests at the same speeds.
+
+     The major reason for considering tunnel hull propulsion in a planning
+
+craft is the anticipated decrease in running draft over the running draft of
+
+
+                                           6
+                  Nl
+
+
+
+
+                                                                                         !-
+          a planning hull with a conventional propeller/appendage arrangement,       Curves
+                                         1 3                                             3
+          of baseline (keel) draft, DBL/V 1 (Figure 5),       and overall draft, DOA/VL/
+
+          (Figure 6) as a function of volume Froude number, show identical trends, because
+
+          as shown in Figure IB, DBL and DOA differ by a constant for each hull configur-
+
+          ation.     The maximum draft occurred at the lowest speed reported (FnV     11.3).
+
+          The configuration with the mid propeller placements, 7.1 percent clearance and
+
+          with nozzle sideplates had the least draft.      The forward propeller location with
+
+          0 percent tip clearance and without nozzle sideplates had the greatest draft Gf
+
+          all the configurations tested.
+
+               Nozzle sideplates produce a high pressure region aft of the propeller
+
+          (reference 4).    This ram pressure, which provides additional lift locally,
+
+          tends to decrease the trim angle and running draft.      The magnitude of this lift
+
+          force increases as the area of the tunnel wall aft of the propeller increases.
+
+          The tests reported herein confirm this conclusion in that the running trim tends
+
+          to decrease as the propeller is moved forward.
+
+               The propeller-hull interaction coefficients exhibit many of the same trends
+
+          as shown in previous tests 2,3.     For example, (1-t) is relatively unaffected
+
+          by propeller diameter; both (1-wQ) and (l-wT) are larger for the 7.1 percent
+
+          tip clearance propellers; andaR is highest for 0 percent tip clearance pro-
+
+          pellers.    The following additional trends were observed.     Thrust deduction
+
+          factor, (1-t) presented in Figure 8, increased with FnV for tests with nozzle
+
+          sideplates.     This is due to the significant increase in the resistance of the
+
+          nozzle sideplate configurations relative to the without sideplate configuration
+
+          as speed increases.     In addition (1-t)   is relatively unaffected by propeller
+
+          placement or tip clearance when nozzle sideplates are not present.       Configur-
+
+          ations with nozzle sideplates exhibit a slightly greater variation in (1-t).
+
+
+
+
+                                                  7
+
+
+
+
+6   Uln
+    Denny 7 has derived a simplified mebtod to predict the portion of propeller
+
+    induced pressure drag contributing to the tunnel hull thrust deduction
+    for the various longitudinal propeller placements along with the total (1-0
+
+    found experimentally.     The prediction is better for the 7.1 percent propeller
+
+b   tip clearance configuration than the 0 percent clearance configuration.      It is
+
+    noted that Denny calculates the mean velocities and induced pressure at the
+
+    field points in the vicinity of the propeller and uses the Bernouilli theorem
+
+    to-calculate propeller induced pressure drag, which is then expressed as a
+
+    thrust deduction.   The experimentally derived thrust deduction includes the
+
+    effect of shaft angle as well as thrust forces due to pressure on the hull.
+
+    Therefore one would expect that the predicted (1-t) would be slightly higher
+
+    then the measured (1-t) as shown in Figure 8.
+
+         A summary of the delivered power and overall draft relative to the delivered
+
+    power and draft of the parent hull is shown in Table 2 for each of the config-
+
+    urations that were tested.    It is clear that the configurations with the
+
+    lowest overall draft have the highest delivered power, and conversely, the con-
+
+    figurations with the best powering performance have the greatest draft.
+
+                                         CONCLUSIONS
+
+         Results from the experimental program with a tunnel hulled planing craft
+
+    indicate that:
+
+    1.   The longitudinal placement of the propeller in the tunnel has a small effect
+
+    on the delivered power.    In general, at a volume Froude number equal to 3.0, the
+
+    forward propeller location resulted in a one to seven percent reduction in
+
+    delivered power relative to the mid location.
+
+    2.   In general, the tunnel hull configurations with the shallowest running draft
+
+    had the highest required power.    The shallowest running draft configuration with
+
+    mid-propeller placement, nozzle sideplates and 7.1 percent propeller tip clearance
+
+                                           8
+has a draft which was 67 percent of the parent hull running draft but required
+
+150 percent of the parent hull delivered power.
+
+     The highest propulsive efficiency, 0.64 was achieved by the configuration
+
+with forward propeller placement, 0.0 percent tip clearance propellers and
+
+without nozzle sideplates.   This configuration had the deepest running draft
+
+which was 85 percent that of the parent hull and had the least delivered power
+
+of all the tunnel hull configurations.       The delivered power of this tunnel
+
+hull configuration was 121 percent of the parent hull delivered power.
+
+3.   In every case, addition of nozzle sideplates increased the resistance,
+
+delivered power and decreased the trim and draft.       Power increases ranged from
+
+13 to 24 percent and the draft reduction ranged from 11 to 16 percent.
+
+
+
+
+                                         9
+                                                REFERENCES
+
+           1.   Peck, James G., "Tunnel Hull Cavitation and Propeller Induced Pressure
+                Investigation," DTNSRDC Report SPD-597-01 (November 1974)
+
+           2.   Ellis, Walter E. and Reuel Alder, "Propulsion Experiments with a Deep
+                Tunnel Planing Hull," DTNSRDC Report SPD-717-01 (February 1977)
+
+           3.   Harbaugh, K.H. and D.L. Blount, "An Experimental Study of a High Per-
+                formance Tunnel Craft," presented at the Spring meeting of the Society
+                of Naval Architects and Marine Engineers, Lake Buena Vista, Florida
+                (April 1973)
+
+           4.   Denny, Stephen B., "Tunnel Hull Planing Craft: Propeller Induced Mean
+--Tunnel               Forces," NAVSEADET Norfolk Report 6660-66 (October 1980)
+
+           5.   Comstock, John P. Editor, "Principals of Naval Architecture," published
+                by SNAME, Revised edition, (1976)
+
+           6.   Blount, D.L. and D.L. Fox, "Small Craft Power Predictions," Western Gulf
+                Section, Society of Naval Architects Marine Engineers, (February 1975)
+
+           7.   Denny, Stephen B., "Tunnel Hull Planing Craft: Prediction of Propeller
+                Induced Tunnel Hull Resistance," NAVSEADET Norfolk Report 6660-59 (September
+                1980)
+
+
+
+
+                                                  -11L...
+                                                  ....
+                               N.  I
+                               \                      __             '1   *-
+
+
+
+
+                          -- dll'                                          d
+                                                                     .     4,..
+                                                EnE                       V,4
+
+
+
+             ---   ----
+                      -             [-
+                                   ;4                                r
+
+
+                                                                          r4.
+
+
+
+
+     o                    "                -               ---   -
+
+         1                    --                                           H
+
+                                           13
+
+
+
+
+                                    I 3I
+
+
+
+
+--                             J
+                                                                           WL
+
+
+
+
+           TRAN50M VIE~W
+
+
+
+
+FigreB   -Details
+                    Of Tunnels, Nozzle
+                                         Sideplates   n   rf   eeec   ie
+
+
+
+                                    14
+                 101
+                 0IIj
+                        £
+
+
+
+
+            .i,
+             .
+
+
+
+                 4          WI
+
+
+
+
+     000
+     00
+     cUcc
+
+
+
+
+      I-
+
+
+
+
+     ii
+
+
+
+
+15
+     1.0
+
+
+
+
+                u~a                   IOKQ
+
+
+
+
+     0~.6
+
+
+
+
+     0O.4
+
+
+
+
+     0.2
+
+
+
+
+            0         0.2       0.4          0.6     0.8       1.0         1.2       1.4
+
+
+
+
+Figure 2A   -   Open Water Performance Characteristics for the 6.0 in (0.152 m) Diameter
+                (0.0% Tip Clearance) Propellers 4175 and 4176
+
+
+
+
+                                              16
+     1.0-
+
+                          1OKQ
+
+                                                          '10
+ 0   0.8
+
+
+
+
+     0.6
+
+
+
+
+     U.4                           KT
+
+
+
+
+     0.2
+
+
+
+
+          It.6
+        0.4                  U.8             1. 0       1.2     1.4        1. G
+                                                                           1.
+                                                    J
+
+
+
+
+Figure 2B - Open Water Performance Characteristics for the 5.25 in (0.133 m) Diameter
+            (7.1% Tip Clearance) Propellers 4214 and 4215
+
+
+
+
+                                        17
+                  Parent hull had 5.875 in (15.0 cm) propellers
+
+
+    0.3
+                                                       tunnels without nozzle sideplates
+
+                                                 - 0   tunnels with nozzle sideplates!
+
+
+
+
+      0"
+
+
+
+           1                      2                          3                       4
+
+
+
+
+               Figure 3A - Resistance Coefficient for the Appended     Tunnel Hull
+
+
+
+
+e                                       18
+                                                     0 tunnels without nozzle sideplates
+                                                     0tunnels with nozzle sidepiLates-
+     Parent hull had 5.875 in (15.0 cm) propellers
+
+
+
+
+b5
+
+
+
+
+           4
+
+
+
+                                                                       Parent Hull (ref.3)
+
+     P-4   3
+
+
+
+
+                                               Fnv
+
+
+
+           Figure 3B   -Trim    Angles from Resistance   PE   Tests on the   Appended
+                           Tunnel Hull
+
+
+
+
+                                               19
+                3___________                                    __         Propeller Locat ion
+
+     0                      0% Tip Clearance                                                  Fr
+ 4)0                        WithNozzleSideplates~           ___        _____         ______        _
+       w                                   _______                   ___       ___   ______ Aft
+
+       00
+
+
+Ew              2
+
+
+
+
+                       .4             0                              7.1% Tip Clearance
+                    _0__)                                            With NozzlesSideplates___
+
+
+
+                                                          011
+
+     00
+
+
+
+
+                                A                                    0% Tip Clearance
+                                00                                   Without Nozzle Sideplates
+
+
+
+
+                                    I0-,
+
+
+
+
+           E4
+
+
+
+
+     I.4
+
+
+
+
+                                0                    /V
+
+
+
+
+                            0                              20
+                                                      O~~-                7.1% Tip Clearance w/o Nozzle SideplateE
+                                                                          0% Tip Clearance w/o Nozzle Sideplates
+                                           1-
+                                                                ---
+
+
+         0.5                                                              7.1% Tip Clearance w/ Nozzle Sideplates
+                                                  I    -    -              0% Tip Clearance wliNozzle Sideplates
+
+
+         0.4
+
+
+
+
+                         Re         Hull (ref.2):!-                   -
+                                                           I0.                                              Aft
+               03 Parent Hull Had 5.875 Inch Propellers..
+
+
+
+
+         0.4     _____                       __        __                         __                   __        ____
+
+
+
+
+                              ~-'    .3                                                    _   _   -         Hid
+
+
+         0.53__
+
+
+
+
+         0.45                                                                      __                         __
+
+
+
+
+         0.4
+
+
+
+
+     P   0.3                                                                                                Fr
+
+
+
+                         12                                                              34
+
+                                                                            FnV
+     1 1gure 5    -Baseline       Draft as a Function of Froude Number for Various Tip Clearances
+                         and Nozzle Geometries
+                                                                      21
+
+
+
+
+AU
+                                            Q-    7.1% Tip Clearance w/o Nozzle SideplateEc
+                                            0----0%Tip Clearance v/o Nozzle Sideplates
+                                                   -    7.1% Tip Clearance w/ Nozzle Sideplates
+                        0.6                  Lr        10% Tip Clearance w/ Nozzle Sideplate
+
+
+
+
+        -0.     5
+
+
+
+        0.
+
+
+                    0.4
+                      ParntHull Had 5.875 Inch Propellers
+
+
+
+
+              0.5
+
+
+
+
+              0.4
+
+
+
+
+        40.4
+    0
+
+
+
+
+              0.43_
+
+
+
+
+                           12                                             3                       4
+
+                                            Fn
+
+    Figure 6           -Overall   Draft as a Function Froude Number for Various Tip Clearances
+                           and Nozzle Geometries
+a                                                      22
+                               16    Parent Bull Had 5.875 Inch Propellers                                    Pr4peller Lo cation
+
+                                                                                                                            Fore
+                                                      dMi
+              Cd       1.4          -                                                                                       i
+             04
+                                                 P4                                                                     0 Aft
+             r-1       1.2
+              4)
+
+                       1.
+
+
+
+                                    04                                                            0% Tip Clearance
+                                                                                 ____-            With Nozzle Sideplates    ___
+
+                       0.81
+                   S1.6-
+
+
+                   S 1.4
+        04
+
+
+                       1.2               -   _    _          _    __                          _   __      _             _         _
+
+
+                                                                                                   7.1% Tip Clearance
+                                    1.0________                                                   With Nozzle Sideplates
+
+                       1.4
+                         4
+
+
+
+                       1.42-
+
+                       1.0.
+
+
+
+
+                   S   1.2
+          4
+
+
+
+
+                                      9:                                                          7.% Tip Clearance
+                   r___ 1.0_                                ___        __   __    __     __       Without Nozzle Sideplates---
+
+
+
+
+Aiksi
+                                                                                             Propeller Location
+      1.0
+                                                                                                            Fr
+
+
+
+      .8
+
+
+
+
+       0.7                                             0% Tip Clearance
+                                                       With Nozzle Sideplates
+
+
+
+      1.0
+
+
+     j'0.9                               ~-
+
+
+
+                                                      7.1% Tip Clearance
+                                                      With Nozzle Sideplates
+
+                                                                                  Denny Predictions
+                1.0_                                                   ___        (Ref. 8)
+
+
+
+
+  I0.9
+
+
+
+
+      0.8-                                              __        -
+
+                                                       0% Tip Clearance
+                                                       Without Nozzle Sideplates
+                                                                                            Denny Predictions
+
+       1.0                                                                             r-           -Aft
+                               __                                                                    Fore
+14     0 .9    _______________________
+
+
+
+
+       0.8                                ___Without              Nozzle Sideplates          I___
+
+                        1                         2                               34
+                                                                  FV
+
+            Figure 8        -Thrust   Deduction of a Funct ion of Froude Number for Various
+                               Positions of the Propellers
+
+                                                             24
+                                                                            Propeller Location
+            1.0                                                                            1
+                                          0% Tip Clearancefore
+                                          With Nozzle Sideplates            .             mid
+
+
+
+    '       0.9
+
+
+
+
+            1.1                       ,                IT
+                                          7.1% Tip Clearance
+                                          With Nozzle Sideplates
+
+
+
+            1.0
+
+
+
+
+            0.9
+
+                                          0% Tip Clearance
+
+                                          Without Nozzle Sideplates
+
+
+
+            1.0            0i
+
+
+
+
+            0.9
+
+
+                                                7.1% Tip Clearance
+                           Ek.                  Without Nozzle Sideplates
+            1.1
+
+
+
+
+                  1                            2                       34
+                                                            Fn
+        Figure 9      - Wake Factor Based on Thrust as a Function of Froude Number for Various
+                        Positions of the Propellers
+
+*                                                    25
+                                                                     Propller Location
+                                                                                   I
+
+     1.0                                                                       0   fore
+                              0                                                        mid
+                                   0% Tip Clearance                                    aft
+                                   With Nozzle Sideplates
+     0.9
+
+
+
+
+     0.8
+
+
+
+     1.0
+
+                                         7.1% Tip Clearance
+                              "          With Nozzle Sideplates
+
+
+ , g0. 9                                --
+
+
+
+     0.8
+     1.0
+                                         0% Tip Clearance
+                                         Without Nozzle Sideplates
+
+
+
+     0.9                                                                                     i
+
+
+                                         7.1% Tip Clearance
+                       ____        _     Without Nozzle Sideplates
+
+
+
+     1.0                                                -0-
+
+
+
+
+     0.9
+            1                                     F                                          4
+
+
+Figure 10       -   Wake Factor Based on Torque as a Function of Froude Number for Various
+                    Positions of the Propellers
+                                             2
+                                             26
+                                                     Propeller Location
+
+                                                                 fr
+ 1.0
+
+
+
+                            With~L     NozlmSdelae
+
+
+
+
+ 0.9-
+
+
+       0.8    7.% Tip Clearance              __
+
+              With Nozzle Sideplates
+
+
+
+
+0.9           0%Ti    lerac
+
+
+
+
+        0.8   17.1% Tip Clearance
+       0.8     Withou Nozzle Sideplates
+
+
+
+
+0.
+                                                                                       Propeller Location
+
+
+
+
+                                                         0% Tip Clearance
+     0.5                                            -    Woith Nozzle Sideplates
+
+
+
+
+                                                               7.1% Tip Clearance
+                                  ____   __         I        With Nozzle Sideplates            --
+
+
+
+
+              Parent hullnD
+
+
+
+                                                                       rd
+     0.6-,4
+                                                                            0% Tip Clearance
+                         ____            ________        ___                Without Nozzle Sideplates
+
+
+     0.5      *RferdParent        Hull Had 5.875 Inch Propellers
+     0.1       Re  rdto as Propulsive Coefficient (PC) in refer ences 2 and3
+
+
+
+
+   ~P0. 6
+
+
+
+
+                                     _____ ____          Without Nozzle Sideplates
+
+                    12                                          FnV3                                    14
+Figure 12     -Overall          Propulsive Efficiency as a Function of Froude Number for
+                 Various Positions of the Propellers
+
+                                                        28
+          3000                                                                -Propeller                                      Location
+
+                                      2500                                                                                0 fore
+                                       2500        -           ~mid
+          N                                                  ~aft
+
+          1500
+                                                                      0% Tip Clearance
+                               1500                                   With Nozzle Sideplates
+
+
+          3000                                                                          __          __
+
+
+
+
+4J        2500
+
+
+          200
+                                                                         7.%Tip Clearance
+En2                                                                   With Nozzle Sideplatles
+     0    1500                                                                                                       __
+
+
+
+
+     '4   3000
+
+
+     S 2500
+          N
+0         2000
+
+           1500                                        -         __   0% Tip Clearance
+                                                                      Without Nozzle Sideplates
+
+
+          3000
+                                                                              _O
+
+
+          2500
+          N
+          2000                                                          1   i     aac
+                                                                        Wtout Nozzle Sideplates
+
+          1500            -'                   _                               -_   I
+                                                                                    _   __   __ I   _    __   I __        _    I        I__
+
+                  1                                2                                3                                               4
+
+                                                           Fnv
+
+Figure 13             -Propeller       Revolution Rate (RPM) as a Function of Froude Number for
+                         Various Positions of the Propellers
+
+                                                           29
+                            TABLE I   -   SPECIFICATIONS OF MODEL 5408
+
+
+
+
+          LOA                                            10.125 ft (3.086 m)
+
+          Lp                                               9.75 ft (2.972 m)
+
+          Bpx                                              2.62 ft (0.798 m)
+                                                                            2
+          Ap                                             20.65 ft 2 (1.918 m )
+
+                                                                             2
+          Projected Area per rudder                      0.078 ft2 (0.00725 m )
+
+          Deadrise at Transom                              8.50
+
+          Shaft Angle (with respect to
+                          baseline)
+
+                         hull w/o tunnels                  120
+                         hull w/ tunnels                    50
+
+
+
+
+*                                                30
+
+
+
+
+    -AN
+                                                                                                                                               C1             O
+
+
+
+
+5    ~   14                 E-0.                                                                                                                                  *1
+
+
+
+
+                                                                                                                                                                                                                                  0V
+               0. 0n(q                                                                                                 e                       f              nC                                                                        w
+
+                                                                z                                              w
+
+                                                                                                                                                                                                                                  3t    t
+
+
+
+                                                                                                   -'
+                                                                                                   W)                                                         C'             C0
+                                                                                                                                                                             -r-                                     '            6'
+
+                            E-0l                                                  -;                   -                                       C;                                             --
+*w              0
+                            0.3.                                                             ra.
+                                                                                         I                                                                                                                                         Ox
+                                                                                                                                                                                                                                        CL
+         C)Q
+         F, "                                                                                                                                                                                                                     C 4
+                                                                z                                                  W                                    z-4
+
+
+
+
+                                                                                       040
+
+
+
+         .3      Z 4        W      -                                              0A                                                                                         %CL
+                                                                Q.~~                                                                       0                                                                                           .4
+                                                                             04                                             0                                           -4-4
+                                                                           04                                                          U4                                                                                         -4
+                                                                                       CLo
+                rX -'
+                -1                                                                N                '                                           t-             a                NN                                                 O
+
+
+                                                                                                                                                                                                                                  0
+
+
+                                                                           z                                                                                                                                                      04)
+
+                                                                    00
+
+                                                                0~X~I-4                                                                                                                                                                 W
+         Is.           Zj
+
+                                                                     1                                         0)                                                                                               4L       4             4-I
+
+
+                                       0-4            OD                 w                   U)            1   toC               :    w        4)4                     0o4)                   c%                0) r              4r
+                                             0            i 0            j                   QA ri             0. 4                   41       C:       41    W.4              rO   C6Ww           44                                  4)     4
+
+                    Ik                                m to.              (d to                 G)0 to              co4)                to tv             tv t              )0       41 0               4)                to            U.
+                                                      -4, W               4 0)               -0W w             10 4)                  .- 4 4            .- 4A          *W Sw        m O wW                                        .- 4C
+                     N       -4        w-             a,0 co             Q-4                   -4 C            ,.4-4         To0          6c             cx.- '        .~-           .-                0o                -0           T
+                                                 4)                                           W OG
+                                                                                              cc4)                0         -4         4) 4)               W    4)                      V              4                 u0       ~LAI
+                                             -             -4            W-4                                                0..       -V -4             V4                   1-4                                                        to.
+                                       0)             0                    0                 -4                rA4 V.~     w                            FAC            '-4          .C                          .4O               4J-4
+                                                                                                                                                                                                                                     1..
+                                                                     41                       14 A)            NW      4) (v                                4)         N4                                        w4 w)
+                                                                                                                                                                                                                 N u
+                                                                                                                                                                                                                              ~   C4 u5w
+                                                                                                                                                                                                                                         )
+                                                                       )          v40         w C               NOu       -4          ()       =        wC VQV         %                                                                 0)
+
+                                                      04)                         w)          0                                 044   r4)           )    0
+                                                                                                                                                        -W        .      4)         0         s    .        0            w              a0.
+                                                                                                                0:w.            I..   N                  40            0-                0.                     0 C.               L4)4
+
+                                       0                                 a)             -4                 .                    w     9        CL0                             L         -             I                           )    .
+
+
+
+
+                                                                                                                       31
+  APPENDIX:   TEST MATRIX FOR RESISTANCE AND PROPULSION TESTS ON MODEL 5048
+
+     Resistance (PE) tests were conducted with and without nozzle sideplates
+
+for each tunnel configuration.
+
+
+                           PROPULSION (P'D) TEST MATRIX
+
+                                                            NOZZLE SIDEPLATES
+PROPELLER PLACEMENT                TIP CLEARANCE              CONFIGURATION
+
+       FORE                            0.0 %                       With
+
+                                       7.1 %                       With
+
+                                       0.0 %                       Without
+
+                                       7.1 %                       Without
+
+        MID                            0.0 %                       With
+
+                                       7.1 %                       With
+
+                                       0.0 %                       Without
+
+                                       7.1 %                       Without
+
+        AFT                            7.1 %                       Without
+
+
+      All tests conducted with the model ballasted to a total displacement
+of 341 pounds (1516.8 newtons) and the center of gravity 40 percent of
+LP' forward of the transom.
+
+
+
+
+ a                                    32
+                           DTNSRDC ISSUES THREE TYPES OF REPORTS
+
+        1. DTNSRDC REPORTS. A FORMAL SERIES, CONTAIN INFORMATION OF PERMANENT TECH-
+      NICAL VALUE. THEY CARRY A CONSECUTIVE NUMERICAL IDENTIFICATION REGARDLESS OF
+      THEIR CLASSIFICATION OR THE ORIGINATING DEPARTMENT.
+
+         2. DEPARTMENTAL REPORTS, A SEMIFORMAL SERIES, CONTAIN INFORMATION OF A PRELIM-
+      INARY, TEMPORARY, OR PROPRIETARY NATURE OR OF LIMITED INTEREST OR SIGNIFICANCE.
+      THEY CARRY A DEPARTMENTAL ALPHANUMERCAL IDENTIFICATION.
+
+        3. TECHNICLAL M:MUHANDA, AN INFORMAL SERIES, CONTAIN TECHNICAL DOCUMENTATION
+      OF LIMITED USE AND INTEREST. THEY ARE PRIMARILY WORKING PAPERS INTENDED FOR IN
+      TERNAL USE. THEY CARRY AN IDENTIFYING NUMBER WHICH INDICATES THEIR TYPE AND THE
+      NUMERICAL CODE OF THE ORIGINATING DEPARTMENT. ANY DISTRIBUTION OUTSIDE DTNSRDC
+      MUST BE APPROVED BY THE HEAD OF THE ORIGINATING DEPARTMENT ON A CASE-BY CASE
+      BASIS.
+
+
+
+
+AWL                                                                                 Moi
+

@@ -111,7 +111,7 @@ def marco(msp, W, H, borde=10):
     paper_rect(msp, 0, 0, W, H, 'MARCO', 25)
     paper_rect(msp, borde, borde, W - 5, H - 5, 'MARCO', 70)
 
-def rotulo(msp, x1, y0, titulo, subt, num, escala='1:50', rev='0 (preliminar C0)', fecha='2026-12-05', w=180, h=62, hoja=''):
+def rotulo(msp, x1, y0, titulo, subt, num, escala='1:50', rev='3 (C0 FINAL, v7)', fecha='2026-12-05', w=180, h=62, hoja=''):
     """Rótulo con esquina inferior derecha en (x1, y0)."""
     x0 = x1 - w; y1 = y0 + h
     paper_rect(msp, x0, y0, x1, y1, 'MARCO', 50)

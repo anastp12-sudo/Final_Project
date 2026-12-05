@@ -1,7 +1,7 @@
 espacio,x1,x2,V_m3,LCG_m,VCG_m,nota
-E1_Local de servomotor y timone,0.0000,2.0000,20.4123,1.0114,1.6232,A3 E1; permeabilidad [EST] 0.95
-E2_Local de auxiliares y tanque,2.0000,5.5000,37.6007,3.7597,1.5651,A3 E2; permeabilidad [EST] 0.85
-E3_Sala de maquinas,5.5000,10.0000,48.7429,7.7378,1.5143,A3 E3; permeabilidad [EST] 0.85
-E4_Local de servicios (bajo cab,10.0000,14.0000,40.2518,11.9605,1.5578,A3 E4; permeabilidad [EST] 0.95
-E5_Panol de proa,14.0000,18.0000,29.8345,15.8068,1.7793,A3 E5; permeabilidad [EST] 0.6
-E6_Pique de proa y caja de cade,18.0000,20.8900,6.7694,18.8844,2.1946,A3 E6; permeabilidad [EST] 0.95
+E1_Local de servomotor y timone,0.0000,2.0000,20.3772,1.0114,1.6247,A3 E1; permeabilidad [EST] 0.95
+E2_Local de auxiliares y tanque,2.0000,5.5000,37.5601,3.7599,1.5661,A3 E2; permeabilidad [EST] 0.85
+E3_Sala de maquinas,5.5000,10.0000,48.7250,7.7381,1.5146,A3 E3; permeabilidad [EST] 0.85
+E4_Alojamiento (2 cuchetas) y l,10.0000,14.0000,40.4946,11.9649,1.5529,A3 E4; permeabilidad [EST] 0.95
+E5_Panol de proa,14.0000,18.0000,29.3635,15.7746,1.7825,A3 E5; permeabilidad [EST] 0.6
+E6_Pique de proa y caja de cade,18.0000,20.8900,6.2945,18.8925,2.2401,A3 E6; permeabilidad [EST] 0.95

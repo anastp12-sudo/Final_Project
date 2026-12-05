@@ -169,15 +169,15 @@ dx, dy = 245, 100
 paper_rect(msp, dx, dy, dx + 185, dy + 49, 'TABLA', 25)
 paper(msp, dx + 3, dy + 43, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)', 2.6, 'TEXTO')
 datos = ['LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m',
-         'Hidrostática de referencia T 0,980 m: 34,88 t (34,03 m3)  CB 0,337  CP 0,711  CM 0,474  CWP 0,752',
-         'LCB 8,385 m (0,430 Lw)  LCF 8,057 m  KB 0,691  BMt 4,002  KMt 4,693 m (sin asiento)',
-         'Condición de diseño (plena carga): 35,23 t, T 0,978 m (asiento 8 cm); KMt 4,83 m con asiento',
-         'TPC 0,795 t/cm   MTC 0,951 t·m/cm   Awp 77,6 m2   S mojada 84,1 m2',
-         'Deadrise 16 grados (espejo) / 20 (media nave); pantoques duros; rake de espejo 4 grados',
+         'Hidrostática de referencia T 0,980 m: 34,88 t (34,03 m3)  CB 0,337  CP 0,710  CM 0,474  CWP 0,744',
+         'LCB 8,385 m (0,430 Lw)  LCF 7,959 m  KB 0,688  BMt 3,980  KMt 4,668 m (sin asiento)',
+         'Condición de diseño (plena carga): 36,08 t, T 0,988 m (asiento 7,9 cm por popa); KMt 4,82 m con asiento',
+         'TPC 0,786 t/cm   MTC 0,907 t·m/cm   Awp 76,7 m2   S mojada 83,7 m2',
+         'Deadrise 16 grados (espejo) / 20 (media nave); astilla de proa P1: 52 grados a 0,95 Lw y 62 en la roda',
          'Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
 for i, t in enumerate(datos):
     paper(msp, dx + 3, dy + 37 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
-paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-30, A4-20).', 2.0, 'TEXTO')
+paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-35 (casco P1), valores canónicos v7).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 10, 'Casco de forma preliminar C0: a refinar con Maxsurf (C1). Todas las cotas de líneas en m.', 2.0, 'TEXTO')
 paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil). Tabla completa de offsets (cada 0,5 m): offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')
 barra_escala(msp, dx, dy - 28)

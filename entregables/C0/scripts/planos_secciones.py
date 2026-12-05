@@ -38,32 +38,32 @@ def niveles(v, x0, lst):
 
 # ---- Corte A-A
 xa = 8.2
-A, hd, zd, zk = corte(150, 235, xa, 'CORTE A-A  (x = 8,2 m, mirando a proa)', 'Sala de máquinas E3, escalera ESC_SM, vestíbulo de cabina (inodoro / pañol de chalecos)')
+A, hd, zd, zk = corte(100, 235, xa, 'CORTE A-A  (x = 8,2 m, mirando a proa)', 'E3, ESC_SM, vestíbulo (toilette / cocina)')
 A.line(-2.9, 0.7, 2.9, 0.7, 'ESTRUCTURA', lw=50)
 for m in d['sala_maquinas']['motores']:
     A.rect(m['y0'], m['z0'], m['y1'], m['z1'], 'EQUIPOS', lw=50)
     A.text((m['y0'] + m['y1']) / 2, (m['z0'] + m['z1']) / 2, 'MOTOR', 1.4, 'TEXTO', 'C')
 A.text(0, 0.8, 'pasillo 1 100', 1.3, 'COTAS', 'C'); cota_h(A, -0.55, 0.55, 0.7, '1 100', 0.0)
-A.rect(-0.3, 0.9, 0.3, 1.0, 'ESCALERAS', lt='DASHED', lw=25); A.text(0, 1.1, 'ESC_SM (peldaño)', 1.1, 'ESCALERAS', 'C')
-bn = d['cabina']['bano']; pn = d['cabina']['panol']
-A.rect(bn['y0'], ZC, bn['y1'], ZC + 1.9, 'EQUIPOS', lt='DASHED', lw=25); A.text(-0.95, ZC + 0.5, 'INODORO / LAVABO', 1.1, 'TEXTO', 'C')
-A.rect(pn['y0'], ZC, pn['y1'], ZC + 1.9, 'EQUIPOS', lt='DASHED', lw=25); A.text(0.95, ZC + 0.5, 'PAÑOL CHALECOS', 1.1, 'TEXTO', 'C')
+A.rect(-0.3, 0.9, 0.3, 1.0, 'ESCALERAS', lt='DASHED', lw=25); A.text(0, 1.1, 'ESC_SM (peldaño)', 1.1, 'ESCALERAS', 'C'); A.rect(-0.35, ZC - 0.05, 0.35, ZC, 'ESCALERAS', lw=25); A.text(0, ZC - 0.25, 'abertura ESC_SM', 1.0, 'ESCALERAS', 'C')
+bn = d['cabina']['bano']; ck = d['cabina']['cocina']
+A.rect(bn['y0'], ZC, bn['y1'], ZC + 1.9, 'EQUIPOS', lt='DASHED', lw=25); A.text(-0.95, ZC + 0.5, 'TOILETTE', 1.1, 'TEXTO', 'C')
+A.rect(ck['y0'], ZC, ck['y1'], ZC + 0.9, 'EQUIPOS', lt='DASHED', lw=25); A.text(0.95, ZC + 0.5, 'COCINA (mesada 0,90)', 1.1, 'TEXTO', 'C')
 A.rect(-0.35, ZC, 0.35, ZC + 0.02, 'SEGURIDAD', lw=50)
 persona_perfil(A, 0.0, 0.7)       # de pie en el pasillo (vista frontal esquematica)
 A.text(0.0, 2.5, 'h = 1,75 m', 1.2, 'PERSONAS', 'C')
-cota_v(A, 0.7, zcub(xa), -2.6, 'h libre E3 1 750', 0.0, h=1.4)
+cota_v(A, 0.7, zcub(xa), -2.6, 'h neta E3 1 660', 0.0, h=1.4)
 cota_v(A, ZC, ZCI, 2.2, 'h libre cabina 2 000', 0.0, h=1.4)
 niveles(A, 3.2, [(0.7, 'NP E3 +0,70'), (zcub(xa), 'cubierta +%.2f' % zcub(xa)), (ZC, 'cabina +2,95'), (ZCI, 'cielorraso +4,95'), (ZT, 'techo +5,05')])
 A.rect(-0.3, ZT, 0.3, ZT + 0.45, 'SEGURIDAD', lt='DASHED', lw=25); A.text(0, ZT + 0.5, 'S_TECHO (brazola 450, x = 9,1)', 1.1, 'SEGURIDAD', 'C')
 
 # ---- Corte B-B
 xb = 10.55
-B, hd, zd, zk = corte(400, 235, xb, 'CORTE B-B  (x = 10,55 m, mirando a proa)', 'Cabina: butacas, puertas laterales con umbral de 492 mm, pasillo central 700 mm')
+B, hd, zd, zk = corte(300, 235, xb, 'CORTE B-B  (x = 10,55 m, mirando a proa)', 'Butacas, puertas 700 x 1 950, umbral 492')
 zdk = zcub(xb)
 B.line(-2.9, 0.7, 2.9, 0.7, 'ESTRUCTURA', lw=50)
 for sg in (1, -1):
-    B.rect(sg * 1.6 - 0.35 if False else sg * 1.6 - 0.04, ZC, sg * 1.6 + 0.04, ZC + 1.85, 'SEGURIDAD', lt='DASHED', lw=25)
-B.text(1.6, ZC + 1.95, 'PUERTA 700 x 1 850', 1.1, 'SEGURIDAD', 'C')
+    B.rect(sg * 1.6 - 0.35 if False else sg * 1.6 - 0.04, ZC, sg * 1.6 + 0.04, ZC + 1.95, 'SEGURIDAD', lt='DASHED', lw=25)
+B.text(1.6, ZC + 2.05, 'PUERTA 700 x 1 950', 1.1, 'SEGURIDAD', 'C')
 cota_v(B, zdk, ZC, 2.5, 'umbral 492', 0.0, h=1.4)
 B.line(1.6, zdk, 2.4, zdk, 'ESTRUCTURA', lw=25)
 for yc in (-1.025, -0.575, 0.575, 1.025):      # butacas (dos por lado) con persona sentada
@@ -77,13 +77,33 @@ for t in d['tanques']:
 niveles(B, 3.2, [(0.7, 'NP E4 +0,70'), (zdk, 'cubierta +%.2f' % zdk), (ZC, 'cabina +2,95'), (ZCI, 'cielorraso +4,95'), (ZT, 'techo +5,05')])
 for pr in (0,):
     pass
-notas = ['NOTAS', '1. Cortes mirando a proa; y + estribor, z desde la línea base. Cotas en mm donde se indica.',
-         '2. Piso de cabina z = 2,95 m: umbral 495 mm en puerta de popa (x = 7,5 m) y 492 mm en laterales (x = 10,55 m) >= 450 mm (Ord. 4.5).',
-         '3. El desnivel se salva con un solo paso, sin peldaños exteriores, con agarraderas y antideslizante en el umbral (4.4.2.1, 4.4.2.2) [EST].',
-         '4. Cabina: manga exterior 3,2 m; altura libre 2,00 m >= 1,98 m (4.6.2.8); pasillo central = puertas = 700 mm.',
-         '5. Escalera ESC_SM: 49,6° original, 48,4° con el piso a 2,95 m; pasamanos a 0,90 m. Planos de referencia: C0-AG-01.']
+
+# ---- Corte C-C (alojamiento)
+xc = 11.2
+C, hdc, zdc, zkc = corte(495, 235, xc, 'CORTE C-C  (x = 11,2 m, mirando a proa)', 'Alojamiento: cuchetas, pasillo rebajado, tanques')
+C.line(-2.9, 0.36, 2.9, 0.36, 'ESTRUCTURA', lw=50); C.text(0, 0.44, 'piso E4 +0,36 (pasillo 1 100)', 1.1, 'COTAS', 'C')
+for cu in d['alojamiento']['cuchetas']:
+    C.rect(cu['y0'], cu['z_base'], cu['y1'], cu['z_colchon'], 'EQUIPOS', lw=35); C.text((cu['y0']+cu['y1'])/2, cu['z_colchon']+0.08, cu['id'], 1.1, 'TEXTO', 'C')
+    persona_perfil(C, (cu['y0']+cu['y1'])/2, cu['z_colchon'], h=1.0, sentado=True, mirar=1)
+for t in d['tanques']:
+    if t['id'] in ('TAD', 'TAG', 'TAN') and t['x0'] <= xc <= t['x1'] + 0.05:
+        a, b = sorted([t['signo_banda']*t['y_interior'], t['signo_banda']*t['y_exterior_max']]); C.rect(a, 0.0, b, t['z1'], 'TANQUES', lw=35); C.text((a+b)/2, 0.3, t['id'], 1.1, 'TEXTO', 'C')
+C.rect(-0.45, ZC-0.05, 0.25, ZC, 'ESCALERAS', lw=25); C.text(-0.1, ZC-0.25, 'abertura ESC_ALOJ', 1.0, 'ESCALERAS', 'C')
+for b in d['cabina']['butacas']:
+    if b['id'] in ('T1','T2','T3'):
+        C.rect(b['yc']-0.225, ZC, b['yc']+0.225, ZC+0.45, 'EQUIPOS', lw=25)
+persona_perfil(C, 0.0, 0.36); C.text(0, 2.2, 'h = 1,75 m', 1.2, 'PERSONAS', 'C')
+cota_v(C, 0.36, zdc, -2.6, 'h neta 2 001', 0.0, h=1.4)
+niveles(C, 3.2, [(0.36, 'NP E4 +0,36'), (1.10, 'colchón +1,10'), (zdc, 'cubierta +%.2f' % zdc), (ZC, 'cabina +2,95'), (ZCI, 'cielorraso +4,95'), (ZT, 'techo +5,05')])
+C.rect(1.0, ZT, 1.6, ZT+0.30, 'SEGURIDAD', lt='DASHED', lw=25); C.text(1.3, ZT+0.35, 'hongo', 1.0, 'SEGURIDAD', 'C')
+notas = ['NOTAS', '1. Cortes mirando a proa; y + estribor, z desde la línea base. Cotas en mm donde se indica. Casco con astilla de proa P1.',
+         '2. Piso de cabina z = 2,95 m: umbral 494 mm (popa) y 484 mm (laterales) >= 450 mm (Ord. 4.5); un solo paso, agarraderas y antideslizante (4.4.2.1, 4.4.2.2).',
+         '3. Puertas 0,70 x 1,95 m, abren hacia afuera (ruta de evacuación). Cabina: altura neta 2,00 m >= 1,98 m (4.6.2.8); pasillos = puertas = 700 mm.',
+         '4. ESC_SM: 51,3 grados, 10 contrahuellas de 0,225 m, huella 0,18 m, g+2h = 0,630 m; ESC_ALOJ: 59,3 grados; pasamanos 0,95 m a ambos lados.',
+         '5. Alojamiento: cuchetas 2,00 x 0,75 m; altura neta del pasillo 2,001 m (margen 21 mm); tanques de agua bajo cuchetas; sin motores ni combustible debajo (4.8.3).',
+         '6. Planos de referencia: C0-AG-01 (arreglo general). Valores canónicos C0 v7 (Δ plena carga 36,08 t, T 0,988 m).']
 for i, t in enumerate(notas): paper(msp, 40, 70 - 5.5 * i, t, 2.4 if i else 3.2, 'TEXTO')
 barra_escala(msp, 40, 22)
-rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Cortes transversales', 'Cortes A-A (sala de máquinas / cabina) y B-B (cabina)', 'C0-AG-02', hoja='Hoja 1/1', w=190)
+rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Cortes transversales', 'Cortes A-A (sala de máquinas / cabina), B-B (cabina) y C-C (alojamiento)', 'C0-AG-02', hoja='Hoja 1/1', w=190)
 exportar(doc, OUT, W, H, recortes={'cortes': (10, 215, 590, 395)})
 print('ok')

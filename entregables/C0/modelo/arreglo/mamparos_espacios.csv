@@ -8,7 +8,10 @@ mamparo,BH5,Mamparo de colision,18.0,18.0,36,36,,"estanco, sin aberturas bajo cu
 espacio,E1,Local de servomotor y timones,0.0,2.0,0,4,1.0,"servo hidraulico x2 (circuitos independientes), vastagos de timon, bomba de emergencia, luz y salida por escotilla de cubierta de popa"
 espacio,E2,Local de auxiliares y tanques de combustible,2.0,5.5,4,11,0.9,"tanques laterales de combustible (zona), grupo electrogeno, 4 baterias (2 por motor, Ord. 4.9), tableros, tanque de aceite, CO2/extincion fija"
 espacio,E3,Sala de maquinas,5.5,10.0,11,20,0.7,"2 motores clase DI13/D16 + reductores, ventilacion, filtros Racor; pasillo central 1,1 m entre motores"
-espacio,E4,Local de servicios (bajo cabina),10.0,14.0,20,28,0.7,"tanque de agua dulce, aguas negras y grises, panol de repuestos, bombas de achique"
+espacio,E4,Alojamiento (2 cuchetas) y local de servicios (bajo cabina),10.0,14.0,20,28,0.36,"2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique"
 espacio,E5,Panol de proa,14.0,18.0,28,36,1.0,"panol (estachas, defensas, repuestos), acceso por escotilla de cubierta"
 espacio,E6,Pique de proa y caja de cadenas,18.0,20.89,36,42,1.4,"caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio"
-cabina,CAB,Cabina/timonera,7.5,13.0,15,26,3.05,"piso unico a z=3,05; cielorraso 5,05; techo 5,15"
+alojamiento,ALOJ,"Alojamiento: 2 cuchetas 2,00 x 0,75 m (ER/BR) bajo cubierta en E4; pasillo rebajado z=0,36",10.2,12.2,20,24,1.0,cuchetas con tanques de agua dulce/negras/grises debajo; escalera a cabina y escotilla de escape
+local,TOILETTE,"Toilette (inodoro marino + lavamanos), vestibulo de cabina babor",7.55,8.5,,,2.95,"Ord. 4.6.3; puerta plegable 0,60 m; descarga a TAN"
+local,COCINA,"Cocina (anafe electrico, pileta, heladera), vestibulo de cabina estribor",7.55,8.5,,,2.95,"sin gas; mesada 0,60 x 0,95 m"
+cabina,CAB,Cabina/timonera,7.5,13.0,15,26,2.95,"piso unico a z=2,95; cielorraso 4,95; techo 5,05; vestibulo x 7,55-8,5 con toilette (babor) y cocina (estribor); escalera a alojamiento en pasillo transversal delante de las filas (abertura x 10,40-12,00, y -0,45...+0,25); escala a sala de maquinas en el pasillo central (abertura x 7,95-9,95); tripulantes T1 y T2-T3 a ambos lados de la abertura"
