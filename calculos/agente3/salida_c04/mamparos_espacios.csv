@@ -1,0 +1,14 @@
+tipo,id,nombre,x_inicio_m,x_fin_m,cuaderna_ini,cuaderna_fin,z_piso_m,uso/funcion
+mamparo,BH0,Espejo (Ppp),0.0,0.0,0,0,,cierre de popa
+mamparo,BH1,Mamparo de local de servomotor/timones,2.0,2.0,4,4,,estanco
+mamparo,BH2,Mamparo de popa de sala de maquinas,5.5,5.5,11,11,,estanco (pasaje de ejes con prensaestopas)
+mamparo,BH3,Mamparo de proa de sala de maquinas,10.0,10.0,20,20,,estanco + puerta/escotilla no requerida
+mamparo,BH4,Mamparo de proa del local de servicios,14.0,14.0,28,28,,estanco
+mamparo,BH5,Mamparo de colision,18.0,18.0,36,36,,"estanco, sin aberturas bajo cubierta"
+espacio,E1,Local de servomotor y timones,0.0,2.0,0,4,1.0,"servo hidraulico x2 (circuitos independientes), vastagos de timon, bomba de emergencia, luz y salida por escotilla de cubierta de popa"
+espacio,E2,Local de auxiliares y tanques de combustible,2.0,5.5,4,11,0.9,"tanques laterales de combustible (zona), grupo electrogeno, 4 baterias (2 por motor, Ord. 4.9), tableros, tanque de aceite, CO2/extincion fija"
+espacio,E3,Sala de maquinas,5.5,10.0,11,20,0.7,"2 motores clase DI13/D16 + reductores, ventilacion, filtros Racor; pasillo central 1,8 m"
+espacio,E4,Local de servicios (bajo cabina),10.0,14.0,20,28,0.7,"tanque de agua dulce, aguas negras y grises, panol de repuestos, bombas de achique"
+espacio,E5,Panol de proa,14.0,18.0,28,36,1.0,"panol (estachas, defensas, repuestos), acceso por escotilla de cubierta"
+espacio,E6,Pique de proa y caja de cadenas,18.0,20.89,36,42,1.4,"caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio"
+cabina,CAB,Cabina/timonera,8.0,13.5,16,27,3.05,"piso unico a z=3,05; cielorraso 5,05; techo 5,15"

@@ -2,7 +2,7 @@
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from c0_muestra import load
+from c0_muestra import load, fuel_f01
 import os, json
 OUT = os.path.dirname(os.path.abspath(__file__))
 R = [r for r in load() if not r['excl'] or r['excl'].startswith('un solo')]
@@ -55,16 +55,25 @@ run('pil_LOA', 'LOA', 'pil', 'lin', 'LOA [m]', 'Pasajeros/prácticos [-]', 'reg_
 # Personas totales
 for r in R: r['pers'] = r['pil'] + (r['crew'] if r['crew'] == r['crew'] else 2)
 run('pers_LOA', 'LOA', 'pers', 'lin', 'LOA [m]', 'Personas totales [-]', 'reg_LOA_personas_tot.png')
-# Combustible vs LOA y autonomia vs combustible
-run('comb_LOA', 'LOA', 'comb', 'lin', 'LOA [m]', 'Combustible [L]', 'reg_LOA_comb.png', flt=lambda r: r['comb'] > 0)
-run('aut_comb', 'comb', 'aut', 'lin', 'Combustible [L]', 'Autonomía [MN]', 'reg_comb_autonomia.png',
-    flt=lambda r: r['aut'] == r['aut'] and r['comb'] == r['comb'] and r['comb'] > 0, xr=(1500, 6000))
+# Combustible: SOLO fichas de fabricante (F01). No se usa Combustible_lts de Ana (origen desconocido).
+FF = [d for d in fuel_f01() if LOA0 <= d['LOA'] <= LOA1]
+def fitF(xk, yk, rows):
+    rows = [d for d in rows if d[xk] == d[xk] and d[yk] == d[yk]]
+    a, b, r2, s, n, x, y = fit([d[xk] for d in rows], [d[yk] for d in rows], 'lin')
+    return a, b, r2, s, n, x, y
+a, b, r2, s, n, x, y = fitF('LOA', 'comb', FF)
+res['comb_LOA'] = dict(a=a, b=b, R2=r2, s=s, n=n, form='lin', fuente='F01 fichas de fabricante')
+plot('reg_LOA_comb.png', 'LOA [m]', 'Combustible [L] (fichas F01)', x, y, a, b, 'lin', r2, n)
+FA = [d for d in FF if d['aut'] == d['aut'] and d['comb'] > 0]
+a, b, r2, s, n, x, y = fitF('comb', 'aut', FA)
+res['aut_comb'] = dict(a=a, b=b, R2=r2, s=s, n=n, form='lin', fuente='F01 fichas de fabricante')
+plot('reg_comb_autonomia.png', 'Combustible [L] (fichas F01)', 'Autonomía [MN]', x, y, a, b, 'lin', r2, n, xr=(1500, 6000))
 # Relacion de eslora (Lw/LOA) y B/LOA estadistica
 bl = np.array([r['B']/r['LOA'] for r in R if r['B'] == r['B']])
 ll = np.array([r['LWL']/r['LOA'] for r in R if r['LWL'] == r['LWL']])
 res['B/LOA'] = dict(mean=bl.mean(), sd=bl.std(), n=len(bl)); res['Lw/LOA'] = dict(mean=ll.mean(), sd=ll.std(), n=len(ll))
 # L/MN con datos de autonomia: L por MN (a velocidad de servicio/ maxima segun fuente)
-lpm = [(r['comb']/r['aut'], r['name']) for r in R if r['aut'] == r['aut'] and r['comb'] == r['comb']]
+lpm = [(d['comb']/d['aut'], d['name']) for d in FA]  # autonomia de ficha a vmax: cota baja de L/MN
 res['L_por_MN'] = dict(valores=[(round(a, 1), n) for a, n in lpm], media=float(np.mean([a for a, _ in lpm])))
 
 # Evaluacion en LOA=LD
