@@ -1188,3 +1188,45 @@ Opciones: (A) **subir la caja 0,08 m (z 0,62 → 0,70)**: huelgo con forro 0,14 
 
 ## A4-71 | Debate con Agente 3 (cierre v10)
 Pedidos a A3: (1) ratificar A4-69 (tabla v10) y A4-70 (opción A); (2) regenerar `condiciones_carga`/`valores_finales_C0.md` con la tabla v10 (Δ 34,49 t, T 0,969 m, LCG 8,211, KG 1,864, GMt 2,79) y avisar al A5 de que v9 está superada; (3) diferencia de T (0,975 A3 vs 0,969 A4): aclarar definición (A3-84), sin efecto en otras cifras; (4) A3 verifica que su arreglo no cambia con Δ −2,1 t (T −27 mm: hueco de fondo/huelgo de hélice mejoran). Estado: propuesta hasta respuesta de A3.
+
+
+---
+# A4-72…A4-75 – CIERRE v11 (FINAL C0) tras A3-96…99 (circulación) (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/cierre_v11 && python3 -I cierre_v11.py` (salida `salida/cierre_v11.txt`, `condiciones_carga_v11.csv`, `sensibilidades_v11.csv`). Usa `arreglo_general.json` v11 (tanques) + los 15 ajustes de masa/centro de `c06_efecto_masas.py` aplicados como pares (+nuevo, −viejo) sobre la rosca v10, y los líquidos de mi módulo `tanques/layout_A4.py` (TAN/TAG intercambiados). Sin commit ni push.
+
+## A4-72 | Revisión de A3-96…98 y cierre v11 — estado: **A4 ratifica A3-96…98 con condiciones (A4-73); cierre v11 propuesta hasta respuesta de A3**
+**Recalculado**: Δ +0,089 t con margen 15 % SUMA (A3 +0,077 t sin margen: las 15 filas suman +0,077 t ✓; A3 las "absorbe" en el margen, yo las cuento en la SUMA porque son partidas antes no listadas; elegí lo conservador); LCG +0,009 m (A3 +0,010 ✓); KG +0,0033 m (A3 +0,0035 ✓). Δ 34,49 → **34,58 t**; T 0,969 → 0,970 m; asiento 7,4 → 7,0 cm (+0,21°, ≤ 0,5° ✓); LCG−LCB −0,95 → **−0,89 % Lw** (mejora); GMt 2,78 m (sin cambio); MCR req. 1 012 → 1 015 kW (+0,3 %): **2 × 551 kW se mantiene, tanque 4 315 L se mantiene** (reserva 30,7 %). Las masas [EST] de A3 (ESC_CAD 20 kg, techo 20 kg, asideros 20 kg, peldaños 12 kg, herraje 10 kg, heladera 45 L) son plausibles y de efecto < 0,3 %: se aceptan; pasan a NV en C3.
+**Hallazgo 1 (corrijo mi tabla v10)**: la KG v10 publicada (1,864) NO incluía la caja motor subida 0,08 m (opción A de A4-70, ya adoptada por A3 en el JSON: motores z 1,219 → 1,299). Recalculada v10 con ese JSON: **KG 1,871** (Δ, LCG, T no cambian). Ya está incluida en los valores v11; GMt v10 corregido 2,78 (no 2,79). Control en `cierre_v11.py` [0].
+**Hallazgo 2 (error mío en el módulo de tanques)**: `layout_A4.construir_A3` ubicaba el TAG en `max(x0, x0_TAN+0,9)`; con el intercambio A3-96 quedaba en x 12,1–12,9 (fuera de la zona y a proa del mamparo en 12,2) y daba LCG de TAG 12,49 m. Corregido (ahora x 10,3–11,1; sin efecto sobre v10, donde coincidía). Con ello TAN x 11,2–12,0 (V 126 L geom./118 útiles ≥ 120 L netos pedidos: ver nota), TAG x 10,3–11,1 (105/98,5 L), TAD x 11,2–12,0 (210/197 L).
+**Tanques (A3-98 pide confirmar TAN 1,0 m y TAG 0,9 m)**: confirmo las zonas; mis tanques tienen 0,8 m de largo (cabe en 1,0 y 0,9 m; holgura 0,2/0,1 m para boca de hombre y venteo). Sin solapes (AABB entre los 8 tanques + BAT, TAB, CO2, pañoles E4): ninguno. Topes z: TAD 0,841, TAN 0,724, TAG 0,676 < base de cucheta 1,00 (huecos 0,16/0,28/0,32 m; no hay hueco ≥ 0,50 m sobre ellos y no se exige: son agua/sanitarios, inspección por boca en cara de pasillo, A4-62). Combustible: sin cambio (x 2,5–5,15, tapa z 1,857, hueco ≥ 0,50 m a viga de cubierta de A3-77).
+**Nota TAN**: V neto con 0,8 m de largo es 118 L útiles < 120 L pedidos; se resuelve alargando TAN a 0,85 m (z2 0,77 m) — A4 lo hará en el cierre de tanques C1 (efecto en LCG < 0,03 m·0,12 t); queda como condición menor.
+
+### Valores canónicos C0 **v11 (FINAL)** (ÚNICA tabla vigente; **v10 SUPERADA**, y con ella v1–v9; en conflicto prima esta)
+| ID | Variable | Valor v11 (diseño) | Banda de incertidumbre y efecto | Origen |
+|---|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada 10 % | **34,58 / 34,15 / 30,91 t** | casco 10,9–14,3 t: 32,74–36,65 t (−5,3 / +6,0 %); casco 12,5 + rosca +10 %: 37,33 t; casco 14,33 + rosca +10 %: 39,65 t (extremo) | cierre_v11 [1] |
+| C0-02 | Rosca (margen 15 %) / porte bruto | **28,78 t** / 5,80 t | 26,94–30,85 t según casco | cierre_v11 |
+| C0-03 | T de diseño (Lw/2, con asiento); Tpp / Tpr | **0,970 m**; 1,005 / 0,935 m | 0,945–0,999 m; 1,007 m con rosca +10 % | cierre_v11 |
+| C0-04 | Asiento plena / salida / llegada | **+7,0 cm (+0,21°) / +7,5 cm (+0,22°) por popa; −8,8 cm (−0,26°) llegada** | ≤ 0,5° ✓; casco bajo +9,2 cm; alto +4,6 cm | cierre_v11 [5] |
+| C0-05 | LCG (plena) / LCG−LCB | **8,220 m = 0,422 Lw / −0,174 m = −0,89 % Lw** (salida −0,96 %; llegada +1,35 %) | 8,180–8,261 m | cierre_v11 |
+| C0-06 | KG plena / salida / llegada | **1,874 / 1,890 / 1,929 m** (incluye motores z +0,08) | 1,847–1,901 m (alto = casco liviano) | cierre_v11 |
+| C0-07 | GMt sólido sin asiento (plena/salida/llegada); con asiento | **2,78 / 2,75 / 2,66 m**; 2,90 / 2,89 / 2,50 m (KMt 4,653) | banda 2,70–2,84 m; para C1 el menor: **2,50 m** (llegada con asiento) | cierre_v11 |
+| C0-08 | R a 21 kn / P_E | **40,5 kN / ≈ 437 kW** (Savitsky acotado) | casco 10,9–14,3: 38,3–43,1 kN; M-S/NTUA cota +20–30 % | cierre_v11 |
+| C0-09 | MCR **requerida** (η_o 0,58; margen 15 %) | **1 015 kW** | η_o 0,55–0,65: 1 070–906; casco 960–1 079; 12,5 t + rosca +10 %: 1 101; peor razonable (14,3 t, η_o 0,55) 1 138 kW | cierre_v11 [2] |
+| C0-10 | Potencia **instalada** | **2 × 551 kW = 1 102 kW** [rating NV] (+8,6 % s/ req.) | cubre todo salvo 14,3 t + η_o 0,55 (−3,2 %) y 14,33 t + rosca +10 % (1 177: −6,4 %); C2 decide | A3-85 |
+| C0-11 | V al 90 % de 1 102 kW | **24,4 kn calma / 22,2 kn con +15 % servicio** | η_o 0,55: 23,5 / 21,4 kn ≥ 21 ✓ (Ord. 4.11) | cierre_v11 [4] |
+| C0-12 | Consumo a 21 kn | **diseño 11,00 L/MN = 231 L/h** (P_B 914 kW = 83 %) / esperado 8,53 L/MN = 179 L/h | casco 10,9–14,3: 10,40–11,70 L/MN | cierre_v11 [3] |
+| C0-13 | Combustible útil / autonomía a 21 kn | **4 315 L (sin cambio) / 392 MN (327 MN con reserva 20 %); reserva real 30,7 %** (necesario 3 961 L) | casco 10,9–14,3: reserva 38–23 %, aut. 415–369 MN; 12,5 t + rosca +10 %: 20,5 % (límite); 14,33 t + rosca +10 %: 12,8 % (incumple 20 %: caso extremo) | cierre_v11 |
+| C0-14 | Habilitación / eléctrico / parabrisas 12+12 | sin cambio (0,581 + 0,100 + 0,30 t) más 15 ajustes v11 (+0,077 t) | – | v10 + A3-98 |
+| C0-15 | Tanques TAD/TAN/TAG, hélice/eje, combustible, rails | TAD x 11,2–12,0 (z 0,841); TAN x 11,2–12,0 (z 0,724); TAG x 10,3–11,1 (z 0,676); combustible sin cambio; motor/forro: caja z 0,70 (A4-70 opción A) | – | cierre_v11 [6] |
+**Puntos NO cerrados** (igual que v10, más): (7) TAB–ACEITE_SUCIO separados solo 0,01 m (ver A4-73); (8) masas [EST] de A3-98 (≤ 0,3 % de Δ) sin verificar hasta C3; (9) TAN a 0,85 m de largo para 120 L útiles.
+
+## A4-73 | Condiciones a A3 (derivadas de la revisión) — estado: **propuesta**
+(a) **TAB corrido a x 2,64–3,54 deja 0,01 m a ACEITE_SUCIO (x 3,55–4,15; y 0,4–1,2 vs TAB y 0,65–1,25; ambos z ≥ 0,9)**: no hay solape pero sí interferencia práctica (calor, cables, acceso). Pido: TAB x 2,60–3,45 (−0,09 m de fondo, 0,81 m) o correr ACEITE_SUCIO/LIMPIO hasta que haya ≥ 0,05 m a BAT (hoy 0,05 m): decide A3 y revisa el corredor de 0,62 m. Efecto en masas nulo. (b) El script A3 `c06_efecto_masas.py` usa base Δ 32,78 t / LCG 8,19 (v8): los incrementos son válidos pero actualizá la base a 34,49 / 8,211 / 1,871 (v10 con caja motor +0,08). (c) El cierre A3 `cierre_v10_A3.txt` da LCG 8,231 vs 8,211 (A4): diferencia +0,02 m aceptada (≈ 0,1 % Lw), sin efecto en el criterio.
+
+## A4-74 | Autocrítica y cambios de código propios
+`tanques/layout_A4.py` línea 108 (TAG): corregido (ver Hallazgo 2); no altera v5–v10 (en esos el JSON tenía TAG a proa de TAN). La tabla v10 (A4-69) tenía KG 1,864: superada.
+
+## A4-75 | Debate con Agente 3 (cierre v11)
+Pedidos: (1) ratificar la tabla v11 (A4-72) y las condiciones A4-73; (2) regenerar `valores_finales_C0.md`/`condiciones_carga` con v11 y avisar a A5/A7 que v10 está superada (Δ 34,58; T 0,970; LCG 8,220; KG 1,874; GMt 2,78; asiento 7,0 cm); (3) confirmar que TAD/TAN/TAG de 0,8 m de largo caben en tus zonas (sí: 1,0/1,0/0,9 m). Estado de A4-72: propuesta ratificada por mí; "acordada con Agente 3" cuando A3 responda sobre A4-73.
+**Pedidos al Agente 2**: ninguno nuevo (siguen planos DI13/D16MH + reductor, ISO 12215-5).

@@ -105,7 +105,7 @@ def construir_A3(D, f_central=0.0):
     for nom, fl, rho, mat, Vn, zz, xi, sg, nota in [
         ("AGUA_DULCE", "agua dulce", RHO_AGUA, "PE rotomoldeado grado alimentario (o inox 316L), independiente", 0.200, zd, zd["x0"], 1, "zona TAD (A3 pedia 150 L; A4 propone 200 L utiles)"),
         ("AGUAS_NEGRAS", "aguas negras", 1.010, "PE rotomoldeado, independiente", 0.120, zn, zn["x0"], -1, "zona TAN; 120 L; descarga a tierra / a mar fuera de 12 MN con bomba"),
-        ("AGUAS_GRISES", "aguas grises", 1.000, "PE rotomoldeado, independiente", 0.100, zg, max(zg["x0"], zn["x0"] + 0.9), -1, "zona TAG (volumen definido por A4: 100 L); lavabo")]:
+        ("AGUAS_GRISES", "aguas grises", 1.000, "PE rotomoldeado, independiente", 0.100, zg, (zg["x0"] if zg["x0"] < zn["x0"] else max(zg["x0"], zn["x0"] + 0.9)), -1, "zona TAG (volumen definido por A4: 100 L); lavabo")]:
         y1, y2 = (0.90, 1.80) if sg > 0 else (-1.80, -0.90)
         z2 = _dimensionar(nom, "z2", (0.60, 1.30), Vn / (F_ESTR * LLEN), x1=xi, x2=xi + 0.8, y1=y1, y2=y2, z1=0.0, fluido=fl, rho=rho, material=mat)
         T.append(Espacio(nom, xi, xi + 0.8, y1, y2, 0.0, z2, fluido=fl, rho=rho, material=mat, nota=nota))

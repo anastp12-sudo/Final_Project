@@ -11,21 +11,21 @@ CUB PE_PROA -> S_LAT_B,1.080,12.11,-2.13,8.3,99.00,True,True
 CUB S_POP -> puesto de reunion,1.232,6.75,-0.27,10.2,99.00,True,True
 CUB S_LAT_E -> puesto de reunion,1.040,10.45,2.11,6.6,99.00,True,True
 CUB S_LAT_B -> puesto de reunion,1.080,10.55,-2.13,4.6,99.00,True,True
-CAB S_POP -> P1,0.400,9.27,-0.25,1.6,2.00,False,False
-CAB S_POP -> P2,0.840,8.19,-0.03,0.1,2.00,True,True
-CAB S_POP -> P3,0.934,8.17,0.05,0.1,2.00,True,True
-CAB S_POP -> P4,0.520,8.23,0.45,0.5,2.00,True,False
-CAB S_POP -> P5,0.640,8.51,0.05,2.7,2.00,True,True
-CAB S_POP -> P6,0.720,8.51,0.01,1.2,2.00,True,True
-CAB S_POP -> P7,0.720,8.51,0.01,1.1,2.00,True,True
-CAB S_POP -> P8,0.640,8.51,0.05,2.7,2.00,True,True
-CAB S_POP -> T1,0.720,8.51,0.01,2.9,2.00,True,True
-CAB S_POP -> T2,0.720,8.51,0.01,2.5,2.00,True,True
-CAB S_POP -> T3,0.640,8.51,0.05,2.9,2.00,True,True
-CAB S_LAT_E -> P1,0.400,10.25,0.21,2.2,2.00,False,False
-CAB S_LAT_E -> P2,0.720,10.49,0.97,1.9,2.00,True,True
-CAB S_LAT_E -> P3,0.720,10.49,0.97,1.9,2.00,True,True
-CAB S_LAT_E -> P4,0.520,10.23,0.13,3.3,2.00,True,False
+CAB S_POP -> P1,0.520,9.25,-0.27,1.6,2.00,True,False
+CAB S_POP -> P2,0.777,8.09,-0.03,0.1,2.00,True,True
+CAB S_POP -> P3,0.894,8.09,0.03,0.0,2.00,True,True
+CAB S_POP -> P4,0.520,9.25,0.27,1.6,2.00,True,False
+CAB S_POP -> P5,0.640,10.45,-0.37,2.8,2.00,True,True
+CAB S_POP -> P6,0.720,8.41,0.01,1.2,2.00,True,True
+CAB S_POP -> P7,0.720,8.41,0.01,1.2,2.00,True,True
+CAB S_POP -> P8,0.640,10.03,0.05,2.7,2.00,True,True
+CAB S_POP -> T1,0.720,8.41,0.01,3.0,2.00,True,True
+CAB S_POP -> T2,0.720,8.41,0.01,2.6,2.00,True,True
+CAB S_POP -> T3,0.640,10.45,-0.37,2.9,2.00,True,True
+CAB S_LAT_E -> P1,0.520,10.23,0.13,2.3,2.00,True,False
+CAB S_LAT_E -> P2,0.720,10.49,0.97,2.0,2.00,True,True
+CAB S_LAT_E -> P3,0.720,10.49,0.97,2.0,2.00,True,True
+CAB S_LAT_E -> P4,0.520,10.23,0.13,2.2,2.00,True,False
 CAB S_LAT_E -> P5,0.640,10.45,-0.49,1.5,2.00,True,True
 CAB S_LAT_E -> P6,0.720,10.49,0.97,1.0,2.00,True,True
 CAB S_LAT_E -> P7,0.720,10.49,0.97,0.8,2.00,True,True
@@ -33,10 +33,10 @@ CAB S_LAT_E -> P8,0.640,10.45,0.97,0.0,2.00,True,True
 CAB S_LAT_E -> T1,0.720,10.49,0.97,0.2,2.00,True,True
 CAB S_LAT_E -> T2,0.720,10.49,0.97,1.2,2.00,True,True
 CAB S_LAT_E -> T3,0.640,10.53,-0.61,1.6,2.00,True,True
-CAB S_LAT_B -> P1,0.400,10.29,-0.25,2.2,2.00,False,False
-CAB S_LAT_B -> P2,0.720,10.49,-1.15,2.1,2.00,True,True
-CAB S_LAT_B -> P3,0.720,10.49,-1.15,2.1,2.00,True,True
-CAB S_LAT_B -> P4,0.520,10.23,-0.13,3.5,2.00,True,False
+CAB S_LAT_B -> P1,0.520,10.23,-0.13,2.4,2.00,True,False
+CAB S_LAT_B -> P2,0.720,10.49,-1.15,2.2,2.00,True,True
+CAB S_LAT_B -> P3,0.720,10.49,-1.15,2.2,2.00,True,True
+CAB S_LAT_B -> P4,0.520,10.23,-0.13,2.5,2.00,True,False
 CAB S_LAT_B -> P5,0.640,10.45,-1.15,0.0,2.00,True,True
 CAB S_LAT_B -> P6,0.720,10.49,-1.15,1.0,2.00,True,True
 CAB S_LAT_B -> P7,0.720,10.49,-1.15,1.2,2.00,True,True
@@ -44,25 +44,48 @@ CAB S_LAT_B -> P8,0.640,10.45,0.49,1.7,2.00,True,True
 CAB S_LAT_B -> T1,0.720,10.49,-1.15,1.8,2.00,True,True
 CAB S_LAT_B -> T2,0.720,10.49,-1.15,0.9,2.00,True,True
 CAB S_LAT_B -> T3,0.640,10.53,-1.15,0.0,2.00,True,True
-CAB aisle -> toilette (interior),0.561,7.89,-0.43,0.6,2.00,True,False
-"CAB aisle -> cocina (puesto de trabajo, celdas libres)",0.520,8.23,0.45,0.5,2.00,True,False
-CAB S_POP -> S_LAT_E (tapas abiertas),0.120,7.71,-0.93,5.9,2.00,False,False
-CAB S_POP -> P1 (tapas abiertas),0.240,7.95,-0.47,0.5,2.00,False,False
-CAB S_POP -> T1 (tapas abiertas),0.120,7.71,-0.93,5.6,2.00,False,False
-CAB S_POP -> T3 (tapas abiertas),0.120,7.71,-0.93,3.8,2.00,False,False
-CAB S_POP -> ESC_ALOJ borde (tapas abiertas),0.120,7.71,-0.93,4.7,2.00,False,False
-"E4 pie ESC_ALOJ -> escape (x 13,6) h>=1,80",1.200,12.53,-0.01,0.6,2.08,True,True
-"E4 pie ESC_ALOJ -> escape h>=1,50",1.200,12.53,-0.01,0.6,2.08,True,True
-"E4 pie -> panel TAN (x 10,75) h>=1,20 (agachado)",0.200,12.01,0.25,2.4,1.41,False,False
-"E4 pie -> panel TAG (x 11,7) h>=1,20 (agachado)",0.160,11.93,-0.47,1.0,2.04,False,False
-"E4 pie -> panel TAD (x 11,7) h>=1,20 (agachado)",0.360,12.01,0.37,1.0,2.04,False,False
+CAB aisle -> toilette (interior),0.561,7.89,-0.39,0.5,2.00,True,False
+"CAB aisle -> cocina (puesto de trabajo, celdas libres)",0.283,8.21,0.39,0.5,2.00,False,False
+CAB S_POP -> S_LAT_E (tapas abiertas),0.080,8.03,-0.95,5.3,2.00,False,False
+CAB S_POP -> P1 (tapas abiertas),0.288,8.09,-0.53,0.4,2.00,False,False
+CAB S_POP -> T1 (tapas abiertas),0.080,8.03,-0.95,5.0,2.00,False,False
+CAB S_POP -> T3 (tapas abiertas),0.080,8.03,-0.95,3.3,2.00,False,False
+CAB S_POP -> ESC_ALOJ borde (ambas abiertas),0.080,8.03,-0.95,4.2,2.00,False,False
+R11a S_POP -> borde ESC_ALOJ (solo ALOJ abierta),0.720,8.41,0.01,2.1,2.00,True,True
+R11b S_POP -> borde ESC_SM (solo SM abierta),0.080,8.03,-0.95,4.4,2.00,False,False
+R11a S_LAT_E -> borde ESC_ALOJ (solo ALOJ abierta),0.418,10.35,0.31,1.1,2.00,False,False
+R11b S_LAT_E -> borde ESC_SM (solo SM abierta),0.720,10.49,0.97,1.0,2.00,True,True
+R11a S_LAT_B -> borde ESC_ALOJ (solo ALOJ abierta),0.400,10.39,-0.57,1.3,2.00,False,False
+R11b S_LAT_B -> borde ESC_SM (solo SM abierta),0.720,10.49,-1.15,1.1,2.00,True,True
+R11c ESC_SM borde <-> ESC_ALOJ borde (ambas abiertas),0.600,10.23,-0.07,0.0,2.00,True,False
+R11c S_LAT_E -> borde ESC_ALOJ (ambas abiertas),0.418,10.35,0.31,1.1,2.00,False,False
+R11c S_LAT_B -> borde ESC_ALOJ (ambas abiertas),0.400,10.39,-0.57,1.2,2.00,False,False
+R11d S_POP -> P1 (solo SM abierta),0.288,8.09,-0.53,0.4,2.00,False,False
+R11d S_POP -> S_LAT_E (solo SM abierta),0.080,8.03,-0.95,5.3,2.00,False,False
+"E4 pie ESC_ALOJ -> escape (x 13,6) h>=1,80",1.200,12.69,-0.01,0.5,2.09,True,True
+"E4 pie ESC_ALOJ -> escape h>=1,50",1.200,12.69,-0.01,0.5,2.09,True,True
+"E4 pie -> BOCA_TAN punto serv. (12,4;-0,4) h>=1,20 (agachado)",1.120,12.65,-0.05,0.1,2.08,True,True
+"E4 pie -> BOCA_TAD punto serv. (12,4;+0,4) h>=1,20 (agachado)",1.120,12.65,0.03,0.1,2.08,True,True
+"E4 pie -> BOCA_TAG punto serv. (10,5;-0,4) h>=1,20 (agachado)",0.360,12.17,0.37,2.5,1.70,False,False
+"E4 pie -> panel TAG faldon (10,75;-0,475) h>=1,20 (agachado)",0.360,12.17,0.37,2.3,1.70,False,False
+"E4 pie -> panel TAN faldon (11,7;-0,475) h>=1,20 (agachado)",0.200,12.17,0.25,2.3,1.36,False,False
+"E4 pie -> panel TAD faldon (11,7;+0,375) h>=1,20 (agachado)",0.360,12.17,0.37,1.6,2.03,False,False
 "E3 pie ESC_SM -> aft de motores (x 5,8) h>=1,50",1.080,7.07,-0.01,0.9,1.67,True,True
 "E3 pie ESC_SM -> aft de motores h>=1,80",IMPOSIBLE,,,,,NO,NO
 "E3 pie ESC_SM -> frente de motor E (x 9,5, y 0,9) h>=1,50 (rodeando escala)",0.280,6.37,0.55,6.0,1.66,False,False
 "E3 pie ESC_SM -> frente de motor E (x 9,5, y 0,9) h>=0 (agachado/gateando)",0.280,6.37,0.55,6.3,1.66,False,False
 "E3 ESC_E3 pie -> pie ESC_SM h>=1,50",1.080,6.51,-0.01,0.9,1.67,True,True
 "E3 ESC_E3 pie -> lateral externo del motor E (x 7,7, y 1,72)",0.120,6.51,1.71,3.2,1.66,False,False
-"E2 escotilla ESC_AUX2 (2,15) -> ESC_AUX (4,35) h>=1,40",0.800,3.55,-0.01,1.8,1.49,True,True
-"E2 ESC_AUX -> bocas de hombre TF_E (x 3,8, y 1,5)",0.360,3.37,0.41,2.6,1.49,False,False
-"E2 ESC_AUX -> boca de hombre TF_B (x 3,8, y -1,5)",0.600,2.37,-0.37,4.8,1.49,True,False
-"E2 ESC_AUX -> BAT_E (4,7, 1,45)",0.360,3.37,0.41,3.4,1.48,False,False
+"E3-S servicio (ESC_SM rebatida) pie -> frente motor E (x 9,3; y 0,9) h>=1,50",0.752,9.33,0.39,2.9,1.66,True,True
+"E3-S servicio (ESC_SM rebatida) pie -> frente motor B (x 9,3; y -0,9) h>=1,50",0.752,9.33,-0.39,3.4,1.66,True,True
+"E3-S servicio frente motor E -> aft (5,8;0)",0.752,9.37,0.45,3.8,1.66,True,True
+"E3-S servicio -> cara EXTERIOR motor E (7,75; 1,72)",0.120,6.45,0.55,3.7,1.66,False,False
+"E2 escotilla ESC_AUX2 (2,15) -> ESC_AUX (5,30) h>=1,40",0.800,3.55,0.01,2.3,1.48,True,True
+"E2 pie ESC_AUX (4,65;0) -> bocas de hombre TF_E (x 3,8, y 1,5)",0.600,2.41,0.49,4.9,1.48,True,False
+"E2 pie ESC_AUX (4,65;0) -> boca de hombre TF_B (x 3,8, y -1,5)",0.640,2.39,-0.55,4.9,1.48,True,True
+"E2 pie ESC_AUX (4,65;0) -> TAB (3,09;+0,45)",0.760,3.09,0.29,1.7,1.48,True,True
+"E2 pie ESC_AUX (4,65;0) -> CO2 (3,10;-0,30)",0.480,3.09,-0.31,1.7,1.48,False,False
+"E2 pie ESC_AUX (4,65;0) -> TAC_S (3,85;+0,25)",0.320,3.85,0.25,0.9,1.48,False,False
+"E2 pie ESC_AUX (4,65;0) -> BAT_B (4,7;-1,45)",0.600,2.77,-0.25,5.8,1.48,True,False
+"E2 pie ESC_AUX (4,65;0) -> BH2 estribor (5,25;1,5)",0.520,2.41,0.57,6.2,1.48,True,False
+"E2 pie ESC_AUX (4,65;0) -> BAT_E (4,7, 1,45)",0.600,2.41,0.49,5.8,1.48,True,False

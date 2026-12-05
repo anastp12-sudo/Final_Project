@@ -72,3 +72,46 @@ Script propio `calculos/agente7/circulacion.py` (mapas de ocupación 2,5D, rejil
 | C0-CI19 | E4: acceso a paneles de tanques TAN/TAG/TAD bajo la escala | face_pasillo 0,55 m | Franjas laterales de la escala 0,15 m (babor, TAN/TAG) y 0,35 m (estribor, TAD): no pasa ni de costado (0,16–0,36 m); solo se llega arrastrándose bajo la escala (altura 1,2–1,4 m) | – | ≥0,50 | Ruta con cuello (mantenimiento) | A3: ver si la escala puede ir en el eje (huelgo 0,25 m por lado) o mover los paneles de inspección al lado de proa |
 | C0-CI20 | E2: acceso a la banda exterior de estribor (bocas de hombre TF_E, BAT_E) | corredor exterior 0,72 m | Se llega solo por huelgos de 0,35 m (TAB–TAC_S) o 0,30 m (BAT–BH2); babor por 0,60 m (popa de CO2) | −30 / 0 | ≥0,50 | Cuello a estribor | A3: correr TAB/TAC_S o dar ≥0,50 m entre equipos; A4: ver pesos si se mueven |
 | C0-CI21 | Alturas libres: puertas 1,95 m, cabina 2,00 m, E4 2,00 m, E3 1,66, E2 1,49, E1 1,42 | 1,95 / 2,00 / 2,001 / 1,66 / 1,477 / 1,419 | 1,95 / 2,00 / 2,00 / 1,66 / 1,49 / 1,42 (E2: +0,8 % por interpolación de cubierta) | ≤0,8 | ±1 % | OK; dintel de puerta (1,95) deja 0,10 m a persona de 1,85 m | – |
+
+## Re-verificación de circulación sobre arreglo v11 (A3-96…99; 2026-12-05)
+Script `calculos/agente7/circulacion.py` adaptado a v11 (lee el JSON regenerado; modo servicio con ESC_SM rebatida en E3; tapas abiertas por separado/ambas; pared de toilette del JSON; ESC_AUX en x 5,30; puntos de servicio de BOCA_TAD/TAN/TAG de `alojamiento.paneles_tanques`). Salidas: `calculos/agente7/salida_circulacion/` (`circulacion_a7.txt`, `rutas_a7.csv`, `evacuacion_a7.csv`). Comparado con `calculos/agente3/salida_c04/circulacion_c06.csv` (79 filas: 70 CUMPLE, 9 "NO CUMPLE – aceptada"). Nota de método: en E2/E4 A3 mide hasta un anillo de llegada; yo con `exact=False` (snap a 0,45 m) para que sean comparables; en E2 el cuello a popa de TAB (0,52–0,64 m) es el huelgo TAB–BH1 y el círculo inscripto en la esquina da algo menos que el rectángulo.
+
+### Estado de los 21 hallazgos previos (C0-CI01…21)
+| ID | Magnitud | Valor A3 v11 | Valor A7 v11 | Dif. % | Tol. | Estado | Acción y destinatario |
+|---|---|---|---|---|---|---|---|
+| C0-CI01 | Pasillo lateral cubierta | 1,19 m | 1,24 m | +4,2 | ±5 % | Resuelto/OK | – |
+| C0-CI02 | Rutas de cubierta | 1,04–1,23 | 1,04–1,23 | 0 | – | OK | – |
+| C0-CI03 | Salto único puerta 0,49 m | se mantiene (alt. estribo abatible 0,25 m, no adoptada) | 0,495 / 0,492 m | 0 | – | Abierto, aceptado por A3 con justificación | A3: confirmar al A6 que se mantiene sin estribo (observación de uso con equipo) |
+| C0-CI04 | Pasillo central | 0,70 | 0,70 (círculo 0,89) | 0 | exacta | OK (sin regresión) | – |
+| C0-CI05 | Acceso butacas exteriores | huelgo 0,50; P1/P4 0,51 | huelgo 0,500 (JSON); P1/P4 0,52; P5/P8 0,64 | +2 | ±5 % | Resuelto (pasa 0,50; no 0,60 en P1/P4) | – |
+| C0-CI06 | Tapa ESC_SM abierta parte la cabina | traba + cartel, solo sin pasajeros | S_POP→resto 0,08 m (imposible), S_POP→P1 0,29 m | – | – | Abierto, mitigado solo administrativamente | A3: dejar la restricción en la memoria/plano (A5) y la traba como ítem [NV]; A6: citar como condición de uso |
+| C0-CI07 | Rellano ESC_SM/ESC_ALOJ | 0,60 m | 0,600 m (círculo en 10,23; −0,07) | 0 | ≥0,50 | Resuelto (una persona; no 0,60 P60 con equipo) | – |
+| C0-CI08 | g+2h ESC_ALOJ | 0,611 | 0,611 (pend. 59,26°) | 0 | ±1 % | Resuelto | – |
+| C0-CI09 | Margen horizontal cabeza–borde (ESC_ALOJ) | 0,142 m | 0,010 m (cuerpo ±0,15 m) | −93 | n/d | **Sin cambio** (no tocado en A3-96…99) | A3: documentar el modelo del cuerpo o ampliar abertura/chaflán 0,10 m (quedó fuera de las 9 aceptadas: falta justificar) |
+| C0-CI10 | Toilette | frente inodoro 0,54; puerta 0,60 | círculo 0,573; ruta 0,56 (pasa 0,50, no 0,60) | +5 | ≥0,50 | Resuelto (justo) | A3: fijar posición de puerta (no está en el JSON; supuse x 7,55–8,15) |
+| C0-CI11 | Cocina | en L sin solapes | sin solapes (anafe/pileta/heladera, JSON); puesto de trabajo 0,28 m inscripto | – | – | Resuelto (geometría); observación: se cocina desde el vestíbulo (0,91 m) | – |
+| C0-CI12 | Evacuación | central 120,4 s / pesimista 161,5 s (≤180) | cabina vacía 7,8 s (todas), 21,2 s solo S_POP; con demoras de A3 (40/75 s) ≤ 97 s | n/a | ≤180 s | OK, sin regresión (domina el durmiente, 100 s) | – |
+| C0-CI13 | Salida→reunión en cubierta | – | 4,9–9,7 m (6–12 s) | – | – | OK | – |
+| C0-CI14 | Antepecho de ventanas de escape | no abordado | 0,40 m cabina / 0,88 m exterior | – | – | Abierto (observación) | A3: peldaño/asa exterior o declarar 3ª salida |
+| C0-CI15 | E3 pasillo/altura | 1,10 / 1,66 | 1,08 / 1,66 | −1,8 | ±5 % | OK | – |
+| C0-CI16 | Frente de motores E3 | modo servicio: 1,11 (E) / 1,04 (B) | 0,752 (ambos, h≥1,50; frente 0,70 m de fondo; conectado a 0,50) | −32 / −28 | ±10 % | Resuelto en servicio (≥0,60 en ambos); discrepancia de valor (mi cuello es la esquina del trunk con la escala rebatida a 9,70–9,95); en navegación sigue sin anillo | A3: precisar la huella de la escala rebatida; A4: la masa 10 kg [EST] de herrajes |
+| C0-CI17 | Franja exterior de motor | 0,13–0,31 (A3 adopta "<0,50 en ambos") | 0,306 m | – | – | Conciliado (no es ruta necesaria) | – |
+| C0-CI18 | E4 pasillo | 1,10 / 2,001 | 1,20 / 2,00 | 0 | – | OK | – |
+| C0-CI19 | Paneles TAN/TAG/TAD | BOCA_TAD 1,45; TAN 1,96; TAG 0,38 | TAD 1,12; TAN 1,12; TAG 0,36 | −23 / −43 / −5 | ±10 % | TAD/TAN resueltos (≥0,60; diferencia de método, A3 mide a la llegada); TAG persiste | ver fila R12 TAG abajo |
+| C0-CI20 | E2 estribor | TF_E 0,64; TF_B 0,61; BAT 1,05; BH2 0,64; TAB 0,81 | TF_E 0,60; TF_B 0,64; BAT_E 0,60; BH2 0,52; TAB 0,76 | −6 / +5 / −43 / −19 / −6 | ±5 % | Mejorado (v10: 0,30–0,35); discrepancia menor en BH2 y BAT_E (cuello TAB–BH1 0,64 con esquina) | A3: confirmar ≥0,60 hacia BH2 y BAT_E (el mío 0,52–0,60); si no, +0,05 m a TAB |
+| C0-CI21 | Alturas libres | 1,95 / 2,00 / 2,001 / 1,66 / 1,477 / 1,419 | 1,95 / 2,00 / 2,00 / 1,66 / 1,49 / 1,42 | ≤0,8 | ±1 % | OK, sin regresión | – |
+
+Resumen: 21 hallazgos → 13 resueltos/OK, 4 resueltos con observación (CI05, CI07, CI10, CI16/CI20 parcial), 4 abiertos (CI03, CI06, CI09, CI14) + CI19 TAG aceptado.
+
+### Las 9 filas "NO CUMPLE – aceptada" de A3
+| ID | Ruta | A3 | A7 | Dif. % | Estado | Acción y destinatario |
+|---|---|---|---|---|---|---|
+| C0-CI22 | R6c cara exterior motor E y B (2 filas) | sin ruta (franja 0,13–0,31) | sin ruta (0,12 m con h≥1,50; 0,306 m franja) | – | Coincide | – (no es ruta necesaria; [NV] manual del fabricante) → A4/A3 |
+| C0-CI23 | R11c ambas tapas abiertas (P50 y P60) | 0,42 | 0,40 (S_LAT_B) / 0,42 (S_LAT_E); borde–borde por el rellano 0,60 | −5 | Coincide; cuello = esquina butaca P6/P7–abertura | A3: traba mutua mecánica (no solo cartel) |
+| C0-CI24 | R11a S_LAT_E (P50, P60) | 0,50 / 0,47 | 0,418 | −16 | Discrepancia menor (A7 más estricto; ambos <0,60) | A3: ingreso a E4 solo por S_POP (0,72) como ya declara; verificar con 0,50 solo si se invoca |
+| C0-CI25 | R11a S_LAT_B (P50, P60) | 0,42 / 0,45 | 0,400 | −5 | Coincide | idem |
+| C0-CI26 | R12 BOCA_TAG | 0,38 | 0,36 (franja de la escala 0,15 m a babor) | −5 | Coincide (aceptada) | A3/A4: TAG a estribor o escala 0,50 m si la alumna lo pide |
+R11a S_POP: A3 0,70 / A7 0,72 (OK). R11b S_LAT: A3 0,70 / A7 0,72 (OK). R11b/ESC_SM sola desde S_POP: imposible en ambos (ver CI06).
+
+### Regresiones
+Ninguna: butacas 450×620 (JSON), pasillo central 0,70 (butacas P2/P3 a ±0,35), altura de cabina 2,00 ≥ 1,98, puertas 1,95, E4 2,001 (margen 1 mm sin cambio, ver C0-N11), evacuación 120,4/161,5 s ≤ 180 s (A3; mi cabina vacía 7,8–21,2 s consistente). Pendiente fuera de mi alcance: ratificación de A4 (A3-98, Δmasa +0,077 t, LCG +0,010 m, KG +0,0035 m) y mi re-verificación de pesos/estabilidad cuando A4 lo asiente.
