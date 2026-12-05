@@ -115,3 +115,103 @@ Método: coeficientes por grupo (estilo Watson/Parsons, F03 §3 [bibliográfico]
 ## Debate con Agente 3
 - Leído `decisiones_agente3.md` (A3-01…A3-10) al empezar (estaba vacío; se partió de un caso provisorio 17,5/16,0 m, ver sensibilidad "provisorio previo") y al terminar (valores de A3 incorporados al caso base). Sin solapamiento: Agente 3 = dimensiones, coeficientes, régimen; Agente 4 = pesos, potencia, porte bruto, KG/LCG.
 - A debatir en C0.2.12: (a) Δ 27,0 vs 29,0 t y consecuente T; (b) LCB 0,44 vs 0,42 Lw; (c) validez de Savitsky (Lk/Lw); (d) material aluminio; (e) vía 4.3.3 vs 21 m para Agregado 2 (decide la alumna, A3-02): la potencia necesaria apenas cambia (737 → 826 kW).
+
+---
+# C0.2.12 y cierre – Respuesta al debate con el Agente 3 (Opción B, LOA 21 m, Río de la Plata)
+Caso adoptado: LOA 21,0 / Lw 19,5 / B 6,00 / b 5,45 / D 2,45 / T casco 0,94 (T total 1,55) / aluminio. Reproducir: `cd calculos/agente4 && python3 run_cierre_final.py` (nuevos: `resist2.py`, `run_cierre_final.py`; salidas en `calculos/agente4/salida/`: `resultados_cierre_final_opcionB.txt`, `tabla_pesos_centros_final.csv`, `curva_R_PE_V_opcionB.png`). Estado de A4-07…A4-12: **propuesta cerrada por A4; pendiente de ratificación del Agente 3** (todas las objeciones 1, 2, 3, 5, 6, 7 de A3 se aceptan total o parcialmente, ver abajo).
+
+**Correcciones de método hechas en esta pasada (afectan A4-03)**
+- C_Lβ = C_L0 − 0,0065·β·C_L0^0,6: ya estaba en la forma correcta en `potencia.py` (no invertido; la inversión estaba en `metodos_proyecto.md`, F05 §2).
+- **V1 corregido** a la forma completa de Savitsky (F05 §2): V1 = V·√{1 − [0,012 τ^1,1 √λ − 0,0065 β (0,012 √λ τ^1,1)^0,6]/(λ cos τ)}. La versión previa omitía "/λ" y el término de β, subestimando V1 (0,956 V vs 0,989 V) y la fricción: R sube +2,7 % (opción B: 849 kW de MCR con los supuestos de A3-11, no 826). Interruptor `potencia.V1_FORMA`. [S: forma tomada de openplaning; no contrastada con el original de 1964.]
+
+## A4-07 | Valores acordados de propulsión y pesos (respuesta a objeciones 1, 2, 7)
+| Objeción A3 | Respuesta A4 | Valor |
+|---|---|---|
+| 1. ηD (ηo 0,62 vs 0,58) | **Aceptada**: se dimensiona con ηo = 0,58 (η_D = 0,58; η_total = 0,551). Argumento: Z = 5, Ae/A0 ≈ 0,6, carga alta (Keller) y 21 kn con ejes a 6°; 0,62 queda como objetivo de la hélice en C2. ηH = ηR = 1,00 se mantiene (w ≈ t). Costo: +8 % de MCR (sin otros cambios 849 → 920 kW). | ηo 0,58 |
+| 2. Margen de servicio (10 vs 15 %) | **Aceptada 15 %**. Es sobre P_B para mar (Hs ≤ 4 m; resistencia añadida 15–25 % a esta velocidad en la fuente de A3, no verificada en `fuentes/`), ensuciamiento y envejecimiento. Importante: la Ord. 4.11 se verifica en calma y casco limpio, así que el margen no entra en el chequeo 4.11 (que sí cumple, A4-10); sí entra en MCR y combustible. | 15 % |
+| 7. Rosca subestimada 5–10 % | **Aceptada parcialmente**: margen de diseño de peso 10 → **15 %** sobre la suma de grupos (+1,4 t, +5 %). Justificación: σ de predicción de rosca en aluminio ≈ 10,3 % (Grubišić-Begović, F05 §3, solo resumen); los grupos con coeficientes [EST] no están calibrados. Rosca/(LOA·B) pasa a 0,235 t/m² (Naiad 0,217; GRP 0,27–0,29) y queda a medio camino. **Además** se corrige el peso de motores de 1,95 a **2,4 kg/kW** (Scania DI13: 1 295 kg a ~540 kW; el 1,95 correspondía al rating de 662 kW): +0,5 t. El caso "rosca +10 % adicional" (extremo) se da en sensibilidades: MCR 1 159 kW (2 × 580), que no queda cubierto por 2 × 520 kW pero sí por 2 × 551–600 kW (ver A4-10). | margen 15 %, motores 2,4 kg/kW |
+| 3. Autonomía / L/MN | Sin objeción; se reporta L/MN: 11,3 L/MN con reserva de 20 % incluida (4.083 L útiles/300 MN = 13,6 L/MN contando la reserva). | – |
+| 4. 75 kg/persona | F05 §1 verificó 75 kg (MGN 347, MCA; citado como "IMO"; la cita de MSC.1/Circ.1452 sigue NV) ⇒ se mantiene 75 + 20/10 kg (equipaje de F05: 15 kg, nosotros 20 kg de prácticos). Se acepta pedir en C1 la condición con todos los prácticos en banda/cubierta de embarco. | – |
+| 5. GM indicativo | **Aceptada**: el GM no es resultado. Mi cifra indicativa con T casco 0,94 (KB 0,85–1,04 + BM 3,7 con Cit 0,040 [EST]) da KMt 4,6–4,8 m y GM ≈ 2,9–3,1 m (KG 1,65 m salida / 1,77 m llegada), algo menor que 3,3–3,5 de A3 (T distinto). Ambas son [estimaciones]; valor de diseño = el de las hidrostáticas del casco real (C0.3.3/C1), con KG de la condición de embarco (prácticos en cubierta, +0,3 m a KG estimado) y superficie libre. | no adoptado |
+| 6. Savitsky al borde de validez | **Contrastado** (A4-09). Resultado: el segundo método da más resistencia, no menos (+40 a +81 %), así que no se baja motor. | ver A4-09 |
+
+## A4-08 | Cierre de Δ con valores acordados
+- Con ηo 0,58, margen servicio 15 %, margen rosca 15 %, motores 2,4 kg/kW: **Δ = 34,88 t (rosca 29,64 + porte bruto 5,25)**; ∇ = 34,0 m³ (ρ 1,025). LCG = 8,06 m = 0,414 Lw desde espejo; KG = 1,65 m (KG/D 0,67); llegada: Δ 31,41 t, LCG 0,421 Lw, KG 1,77 m. Con tanque de combustible movido a x = 0,40 Lw el LCG pasa a 0,419 Lw ≈ LCB objetivo 0,42 (el tanque de x = 0,34 deja LCG 0,6 % Lw a popa).
+- Paso a paso (`salida/resultados_cierre_final_opcionB.txt`): A3-11 original con V1 corregido 31,9 t / 849 kW → ηo 0,58: 32,4 / 920 → + margen 15 % + rosca 15 % + motores 2,4: **34,9 / 1 038 kW**. Sensibilidades sobre el acordado: ηo 0,55: 35,4 t / 1 111 kW; sfoc 0,225: 35,1 t / 1 044 kW; rosca +10 % extra: 38,7 t / 1 159 kW.
+- **Consecuencia para A3**: Δ sube 31,8 → **34,9 t (+9,7 %, > ±5 %)** ⇒ T casco (CP 0,68, deadrise 20°, ρ 1,000) pasa de 0,94 a **0,98 m**, T total 1,58 m (vs 1,55 de diseño: +2 %, aceptable; el calado de canal ≈ 1,5–1,6 m queda al límite), CB casco 0,33. A3 debe rehacer CB/CM, Lw/∇^(1/3) = 5,97 (ρ 1,025: 6,0, > 4,2 OK), Lw/b = 3,58 (sin cambio) y fb (media carga). Fn∇ baja a 1,92; Cv 1,48; v/√Lw 4,76 sin cambio. La carga total de entrada de A3 era 31,8 t: **los 3,1 t extra provienen de los márgenes acordados (ηo, 15 %, rosca +15 %, motores)**, no de dimensiones.
+- Tabla final de pesos y centros (salida a plena carga; LCG desde espejo; VCG sobre línea base; `salida/tabla_pesos_centros_final.csv`):
+
+| Categoría | Ítem | t | LCG m | x/Lw | VCG m |
+|---|---|---|---|---|---|
+| rosca | Casco | 14,333 | 8,97 | 0,460 | 1,35 |
+| rosca | Superestructura | 2,935 | 9,16 | 0,470 | 3,60 |
+| rosca | Motores y reductores | 2,958 | 4,29 | 0,220 | 1,16 |
+| rosca | Ejes, hélices, timones | 0,874 | 1,95 | 0,100 | 0,49 |
+| rosca | Sistemas eléctricos | 0,710 | 5,85 | 0,300 | 1,10 |
+| rosca | Tuberías y fluidos de motor | 0,462 | 5,85 | 0,300 | 0,73 |
+| rosca | Gobierno y contra incendio | 0,500 | 2,34 | 0,120 | 0,86 |
+| rosca | Ventilación/HVAC | 0,350 | 9,16 | 0,470 | 2,85 |
+| rosca | Habilitación y butacas | 1,851 | 9,16 | 0,470 | 3,00 |
+| rosca | Navegación y comunicaciones | 0,150 | 12,09 | 0,620 | 4,25 |
+| rosca | Cubierta, fondeo, defensas | 0,650 | 13,65 | 0,700 | 2,70 |
+| rosca | Margen de diseño 15 % | 3,866 | 8,78 | 0,450 | 1,75 |
+| **rosca** | **Subtotal** | **29,639** | **8,19** | **0,420** | **1,72** |
+| porte bruto | Combustible (300 MN + 20 %) | 3,471 | 6,63 | 0,340 | 0,55 |
+| porte bruto | Aceite de reserva | 0,187 | 4,29 | 0,220 | 0,50 |
+| porte bruto | Personas y equipaje (11) | 1,015 | 9,16 | 0,470 | 3,35 |
+| porte bruto | Víveres | 0,050 | 10,73 | 0,550 | 3,05 |
+| porte bruto | Agua dulce | 0,148 | 10,73 | 0,550 | 0,50 |
+| porte bruto | Aguas residuales (lleno) | 0,100 | 4,29 | 0,220 | 0,45 |
+| porte bruto | Equipos de seguridad | 0,275 | 10,73 | 0,550 | 3,45 |
+| **porte bruto** | **Subtotal** | **5,245** | | | |
+| **TOTAL** | **Δ salida** | **34,884** | **8,06** | **0,414** | **1,65** |
+Notas: posiciones x/Lw y z de los grupos son hipótesis de arreglo provisoria (C0.4.1); [EST] los coeficientes de pesos.
+
+## A4-09 | Segundo método de resistencia: Mercier-Savitsky (y Lahtiharju) vs Savitsky
+- **Fuente**: Varda et al. (2012), SORTA2012, core.ac.uk/download/34008607.pdf (F05 §2): Tabla 3 (A1…A27 por Fn∇ = 1,0–2,0) leída por A4 con WebFetch; las ecuaciones aparecen degradadas, así que la forma de los términos (X = L/∇^(1/3), Z = B³/∇, U = ie², W = AT/AX) se infirió de los encabezados [S]. Corrección de fricción a la nave real con ITTC-57 + CA 0,0004 (forma reconstruida de la Eq. 2). Implementación: `resist2.py`. Compton y Series 62 siguen sin coeficientes (Pedidos).
+- **Datos que faltan al método**: semiángulo de entrada de la flotación ie y AT/AX; supuestos ie = 10° (casco hard chine con entrada afinada; **[EST], el resultado depende fuertemente**) y AT/AX = 0,5 (poco sensible). Mercier-Savitsky se calibró con la serie Sklad (Brodarski, popa de espejo), cuyo error en el propio artículo llega a −28 % en un casco.
+- **Resultado a 21 kn** (Δ 34,9 t, apéndices +12 %, aire igual): Savitsky acotado R = 41,5 kN (PE 448 kW); Mercier-Savitsky R = 64,8 kN (PE 700 kW) con ie 10°; banda por ie 6°–14°: 58,1–74,9 kN (+40 a +81 % sobre Savitsky). Admiralty: 122 (Savitsky) vs 78 (M-S).
+- **Lahtiharju** (Tabla 2): suma implementada, pero la escala de la variable de salida no es legible en la fuente y el casco (CX = 0,47) queda fuera del rango (0,567–0,888) ⇒ **no adoptado**.
+- **Curva R–V y PE–V** (0–26 kn): `salida/curva_R_PE_V_opcionB.png` y tabla en `resultados_cierre_final_opcionB.txt`. Savitsky solo es válido para Cv ≥ 1 (V ≥ 14,2 kn); M-S solo para Fn∇ 1–2 (10,8–21,6 kn), fuera de ellos se marca como extrapolado; por debajo de ~14 kn (joroba de semidesplazamiento) **ninguno** de los dos es confiable y no se informa curva fiable de 0 a 14 kn (basta para 4.11 y 21 kn).
+- **Dictamen**: M-S está en una cota superior inverosímil. Evidencia empírica: **BWB Pilot 20 WP** (20,3 m, B 6,0 m, aluminio, 2 × 478 kW = 956 kW, 28 kn máx., 22 kn de servicio, 150 L/h a 22 kn; F01 fila 14) navega a 22 kn con ~600 kW al eje, mientras M-S pediría ≥ 1 270 kW a 21 kn en nuestro casco (η 0,551), y Savitsky 812 kW. Con 956 kW nuestro Savitsky da 23,4 kn al 100 % y 21,8 kn al 90 % ⇒ nuestro método es conservador respecto de la lancha comparable (nuestro Δ es mayor, ~35 t vs ~30 t estimado de BWB, que no publica Δ). La regresión de potencia instalada de la muestra (A4-03) da ≈ 1 070 kW para Δ 34,9 t y 21 kn, consistente con 1 038 kW de MCR. **Se mantiene Savitsky acotado (Lk = Lw) para dimensionar**; M-S queda como cota alta de incertidumbre. El criterio de A3 ("si el contraste da < −10 % se baja el motor") **no se cumple**: no se reduce potencia. Recomendación: ensayo de remolque o CFD en C2 antes de comprometer motor; **riesgo a tener presente**: ±20–30 % en P_E.
+
+## A4-10 | Potencia final MCR y familia de motores (C0.2.9 cerrado)
+- **P_B(21 kn, calma, limpio, carga completa) = 812 kW** (Savitsky, ηo 0,58, η_total 0,551); con margen 15 % = 934 kW. **MCR mínima por 4.11 = 812/0,90 = 903 kW; MCR adoptada = 934/0,90 = 1 038 kW ⇒ 2 × 519 kW por línea** (A3 estimaba 945 kW con Δ 32,5 t; sube por margen de rosca y V1).
+- Verificación 4.11 (carga completa, calma, 90 % MCR): **V = 23,1 kn ≥ 21 kn: cumple**, también al 90 % de MCR con 15 % de margen de servicio (≥ 21 kn). 21 kn se alcanza al 78 % de MCR.
+- **Familia de motores (preliminar; ratings a confirmar con el fabricante, F04)** para 2 × ≈ 520–560 kW continuos:
+  1. **Scania DI13 (IFN/ICFN)**: 13 L, 331–772 kW según rating, ~1 295 kg c/u (sin fluidos). 2 × 520 kW: V(90 %) = 23,1 kn. Es la que se tomó para el peso de rosca (2,4 kg/kW).
+  2. **Volvo Penta D16MH 551 kW** (misma familia que BWB 17/20/22 WP, con ZF 665): 2 × 551 = 1 102 kW; V(90 %) = 24,0 kn; peso no verificado (pedir).
+  3. CAT C18 comercial (339–847 kW, ≥ 1 814 kg) o Scania DI16 (477–662 kW, 1 660 kg): más pesados (+0,8–1,1 t por par vs 2,4 kg/kW): quedan dentro del margen de rosca solo con DI13/D16.
+  Elección preliminar: **2 × ≈ 520–550 kW (clase DI13/D16MH), con reductor ZF 665 o equivalente**; no 2 × 478 kW (956 kW da 21,8 kn al 90 %, margen insuficiente con el resto de márgenes). El caso extremo "rosca +10 %" (1 159 kW) exigiría 2 × 580–600 kW.
+- Cavitación y hélice: Ae/A0 ≥ ~0,6 (Keller) para D ≈ 0,85 m, Z = 5: C2.
+
+## A4-11 | Combustible con la potencia final (C0.2.10) y suficiencia de 300 MN
+- P_B,servicio = 934 kW; t = 14,29 h a 21 kn; consumo 238 L/h = 11,3 L/MN; **útil con 20 % de reserva = 4 083 L (3 471 kg); tanque (95 %) = 4 298 L** (antes 3 429 L). Cota BWB 20 WP: 150 L/h a 22 kn (6,8 L/MN): nuestro consumo es mayor (potencia y margen conservadores).
+- **Suficiencia**: Buenos Aires–Recalada ≈ 130 MN (F02 §6: km 239,1 y 130 MN de La Nación [V]) ⇒ viaje redondo ≈ 260 MN. Los 300 MN dejan solo **40 MN (15 %)** de reserva sobre el ida y vuelta, pero con el 20 % de reserva de combustible ya incluida la capacidad útil equivale a **≈ 360 MN a 21 kn con el consumo con margen de servicio (≈ 414 MN en calma)**, es decir ≈ 38 % sobre el ida y vuelta. Misión tipo: 260 MN a 21 kn = 2 949 L + 3 h de maniobra/espera a 15 % MCR (≈ 143 L, [EST]) = ≈ 3 090 L = 76 % del útil. Conclusión: **suficiente** para Recalada, y el requisito de 300 MN no necesita aumentarse; no cubre el trayecto a Bahía Blanca (≈ 320 MN de ida, F02: NV). Si se hace parte del servicio a velocidades menores (A3-03: 20–25 % del ciclo a 8–12 kn), el margen crece. Pendiente: confirmar con la alumna si "300 MN" debe entenderse como ida y vuelta + reserva o como autonomía de proyecto.
+
+## A4-12 | Verificación normativa actualizada (Opción B, Δ 34,9 t)
+4.11: 23,1 kn al 90 % MCR: cumple. 4.3.3.1 v/√Lw = 4,76 > 4: cumple. 4.3.1.1 Lw/∇^(1/3) = 6,0 > 4,2; 4.3.1.3 Lw/b = 3,58: cumple. Agregado 2: LOA 21,0 m: cumple. Calado total 1,58 m: informativo.
+
+## Para el Agente 3 (actualización)
+1. Δ de diseño = **34,9 t** (rosca 29,6 + DW 5,2); ∇ = 34,9 m³ (ρ 1,000) / 34,0 m³ (1,025); rehacer T casco (0,98 m), CB, CM, fb con T de media carga y la hidrostática; LCG = 0,414 Lw (0,419 con tanque de combustible en 0,40 Lw) para LCB 0,42 Lw.
+2. MCR 1 038 kW (2 × 519 kW): actualizar A3-12 (decía 2 × 415) y volumen de tanque 4 300 L.
+3. GM: usar solo hidrostáticas reales (acordado).
+
+## Valores acordados C0.2 (A4 con A3; ratificar por A3)
+| Variable | Valor | Origen |
+|---|---|---|
+| Dimensiones | LOA 21,00; Lw 19,50; B 6,00; b 5,45; D 2,45; T casco 0,98 (rehacer, antes 0,94); T total ≈ 1,58 | A3-11 / A4-08 |
+| ηo / ηD / η total | 0,58 / 0,58 / 0,551 (ηH = ηR = 1) | objeción 1 aceptada |
+| Margen de servicio | 15 % (no aplica a 4.11) | objeción 2 aceptada |
+| Margen de diseño de peso | 15 % (antes 10 %); motores 2,4 kg/kW | objeción 7 parcial |
+| Resistencia | Savitsky acotado (Lk = Lw) con V1 corregido; M-S = cota alta (+40 a +81 %), no adoptada | A4-09 |
+| R_T / P_E / P_B a 21 kn | 41,5 kN / 448 kW / 812 kW (calma) | cierre |
+| MCR total / por motor | 1 038 kW / ≈ 519 kW (2 × 520–550 kW, clase DI13/D16MH, ZF 665) | A4-10 |
+| 4.11 V al 90 % MCR | 23,1 kn (cumple) | A4-10 |
+| Δ salida / rosca / porte bruto | 34,88 / 29,64 / 5,25 t | A4-08 |
+| LCG / KG (salida) | 8,06 m = 0,414 Lw / 1,65 m (llegada 0,421 Lw / 1,77 m) | A4-08 |
+| Combustible | 4 083 L útiles; tanque 4 298 L; 11,3 L/MN con reserva 20 %; 300 MN suficientes para 260 MN ida y vuelta | A4-11 |
+| GM | no adoptado; indicativo 2,9–3,1 m, calcular en C1 | objeción 5 |
+
+## Pedidos al Agente 2 (nuevos)
+- Pesos y ratings reales (continuo/ICFN, 500–600 kW) de Volvo D16MH, Scania DI13, CAT C18 y del reductor ZF 665; Δ y rosca de BWB Pilot 20 WP; semiángulo de entrada y AT/AX típicos de lanchas semiplaneantes; el texto íntegro de Varda et al. (Eq. 1–3, Lahtiharju escala de salida); coeficientes de Series 62/Compton.

@@ -15,6 +15,8 @@ import numpy as np
 from scipy.optimize import fsolve
 from params import Diseno, RHO_SW, NU_SW, G, KN
 
+V1_FORMA = "F05"   # 'F05' (default, corregido por pedido A3/F05) | 'simple' (version previa)
+
 def cf_ittc57(Re):
     return 0.075 / (np.log10(Re) - 2) ** 2
 
@@ -33,7 +35,11 @@ def savitsky(d: Diseno, Delta_t: float, LCG_x: float, VCG_z: float, z_eje: float
         CLb = CL0 - 0.0065 * d.beta * CL0 ** 0.6
         N = 0.5 * rho * V ** 2 * b ** 2 * CLb
         lcp = lam * b * (0.75 - 1 / (5.21 * Cv ** 2 / lam ** 2 + 2.39))
-        V1 = V * np.sqrt(max(1 - 0.012 * tau_d ** 1.1 * np.sqrt(lam) / np.cos(tau), 0.3))
+        if V1_FORMA == "F05":   # Savitsky 1964 completo (F05 sec. 2, codigo openplaning): incluye /lam y termino de astilla muerta
+            a0 = 0.012 * np.sqrt(lam) * tau_d ** 1.1
+            V1 = V * np.sqrt(max(1 - (a0 - 0.0065 * d.beta * a0 ** 0.6) / (lam * np.cos(tau)), 0.3))
+        else:                   # forma simplificada original de C0.2.9 (sobreestima la caida de velocidad: Rf ~9 % menor)
+            V1 = V * np.sqrt(max(1 - 0.012 * tau_d ** 1.1 * np.sqrt(lam) / np.cos(tau), 0.3))
         Re = V1 * lam * b / NU_SW
         S = lam * b ** 2 / np.cos(beta)
         Rf = 0.5 * rho * V1 ** 2 * S * (cf_ittc57(Re) + 0.0004)

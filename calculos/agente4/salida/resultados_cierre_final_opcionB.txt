@@ -1,0 +1,96 @@
+=== Cierre de Delta, Opcion B (LOA 21 m): sensibilidades ===
+caso                                                        rosca    DW  Delta   MCR comb L    KG LCG/Lw
+A3-11 original (eta_o .62, m 10 %, rosca +10 %) con V1 F05  27.33  4.58  31.91   849   3522  1.68  0.419
+eta_o 0,58 solo                                             27.52  4.83  32.35   920   3813  1.67  0.417
+ACORDADO (eta_o .58, m 15 %, margen rosca 15 %)             29.64  5.25  34.88  1038   4298  1.65  0.414
+acordado + rosca +10 % extra (margen rosca 26,5 %)          33.05  5.67  38.72  1159   4796  1.64  0.414
+acordado, eta_o 0,55                                        29.88  5.50  35.38  1111   4597  1.64  0.412
+acordado, motores 1,95 kg/kW (supuesto previo)              29.04  5.17  34.22  1018   4214  1.66  0.417
+acordado, sfoc 0,225                                        29.66  5.43  35.09  1044   4523  1.65  0.413
+acordado, tanque comb. x=0,40 Lw (ajuste LCG)               29.64  5.25  34.88  1038   4298  1.65  0.419
+
+ACORDADO: Delta 34.88 t (rosca 29.64 + DW 5.25); MCR 1038 kW; rosca/(LOA*B) = 0.235 t/m2; iter 17
+
+--- Curva R-V y PE-V (casco+apendices 12 %+aire; Delta acordado, LCG/KG del cierre) ---
+ V kn   FnV    Cv R Savitsky kN  R M-S kN PE Sav kW PE M-S kW  nota
+  2.0  0.18  0.14           nan      38.5       nan        40  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  3.0  0.27  0.21           nan      38.5       nan        59  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  4.0  0.37  0.28           nan      38.6       nan        79  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  5.0  0.46  0.35           nan      38.7       nan        99  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  6.0  0.55  0.42           nan      38.7       nan       120  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  7.0  0.64  0.49           nan      38.8       nan       140  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  8.0  0.73  0.56           nan      39.0       nan       160  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+  9.0  0.82  0.63           nan      39.1       nan       181  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+ 10.0  0.91  0.70           nan      39.2       nan       202  Savitsky fuera de rango (Cv<1); M-S extrapolado (FnV<1 o >2)
+ 11.0  1.00  0.77           nan      40.4       nan       228  Savitsky fuera de rango (Cv<1)
+ 12.0  1.10  0.84           nan      63.3       nan       391  Savitsky fuera de rango (Cv<1)
+ 13.0  1.19  0.91           nan      94.3       nan       631  Savitsky fuera de rango (Cv<1)
+ 14.0  1.28  0.99           nan      92.8       nan       668  Savitsky fuera de rango (Cv<1)
+ 15.0  1.37  1.06          37.0      86.6       285       668  Savitsky valido
+ 16.0  1.46  1.13          37.6      89.4       310       736  Savitsky valido
+ 17.0  1.55  1.20          38.3      92.5       335       809  Savitsky valido
+ 18.0  1.64  1.27          39.0      87.4       361       809  Savitsky valido
+ 19.0  1.73  1.34          39.8      78.7       389       769  Savitsky valido
+ 20.0  1.83  1.41          40.6      72.2       418       743  Savitsky valido
+ 21.0  1.92  1.48          41.5      64.8       448       700  Savitsky valido
+ 22.0  2.01  1.55          42.3      64.8       479       733  Savitsky valido; M-S extrapolado (FnV<1 o >2)
+ 23.0  2.10  1.62          43.3      65.2       512       771  Savitsky valido; M-S extrapolado (FnV<1 o >2)
+ 24.0  2.19  1.69          44.2      65.6       546       810  Savitsky valido; M-S extrapolado (FnV<1 o >2)
+ 25.0  2.28  1.76          45.3      66.0       582       849  Savitsky valido; M-S extrapolado (FnV<1 o >2)
+ 26.0  2.37  1.83          46.4      66.4       620       888  Savitsky valido; M-S extrapolado (FnV<1 o >2)
+
+Contraste a 21 kn: Savitsky acotado R_tot 41.5 kN (casco 35.8); trimado 4.0 gr; Lk/Lw 1.00
+  M-S AT/AX=0.5 ie=10 gr: R/W(100k) 0.1588, corr friccion -0.0067, R_casco 56.6 kN -> R_tot 64.8 kN (+56 % vs Savitsky), PE 700 kW
+  M-S AT/AX=0.3 ie=10 gr: R/W(100k) 0.1586, corr friccion -0.0067, R_casco 56.6 kN -> R_tot 64.8 kN (+56 % vs Savitsky), PE 700 kW
+  M-S AT/AX=0.7 ie=10 gr: R/W(100k) 0.1582, corr friccion -0.0067, R_casco 56.4 kN -> R_tot 64.6 kN (+56 % vs Savitsky), PE 698 kW
+  M-S AT/AX=0.5 ie=6 gr: R/W(100k) 0.1412, corr friccion -0.0067, R_casco 50.6 kN -> R_tot 58.1 kN (+40 % vs Savitsky), PE 627 kW
+  M-S AT/AX=0.5 ie=14 gr: R/W(100k) 0.1851, corr friccion -0.0067, R_casco 65.6 kN -> R_tot 74.9 kN (+81 % vs Savitsky), PE 809 kW
+  Lahtiharju (suma Tabla 2, escala no verificada, CX 0,47 fuera de rango): 1.82 -> no adoptado
+  Cociente R_M-S/R_Savitsky = 1.56; M-S es la cota superior (no adoptada, ver decisiones_agente4.md A4-09); se dimensiona con Savitsky acotado.
+
+--- 4.11 con MCR adoptada 1038 kW: V(90 % MCR, calma, carga completa) = 23.1 kn (Savitsky); con M-S haria falta P_B = 1270 kW a 21 kn (MCR M-S con 15 % y 0,9: 1622 kW) ---
+    Referencia empirica: BWB Pilot 20 WP (20,3 m, B 6,0, aluminio, 2 x 478 kW = 956 kW): 28 kn max, 22 kn servicio, 150 L/h a 22 kn (F01 fila 14); Savitsky de este diseno con 956 kW: V(90 %) = 21.8 kn, V(100 %) = 23.4 kn; consumo de este diseno a 21 kn 238 L/h
+    Admiralty (Delta^2/3 V^3/P_B calma): Savitsky 122; M-S 78; (A4-03: Hart ORC 188, BWB 20 WP con Delta ~ 32 t y 22 kn al ~90 %: ver nota)
+    P_B(21 kn): Savitsky 812 kW; M-S 1270 kW; margen servicio 15 %: 934 kW; MCR minima 4.11 (P_B/0,9) 903 kW
+
+--- Seleccion preliminar de familia de motores (F04) ---
+MCR requerida 1038 kW => 519 kW por motor (continuo/MCR). Candidatos con rating de ese orden (rating exacto a confirmar con el fabricante):
+  Scania DI13 (IFN/ICFN/patrol, 331-772 kW segun rating, 1 295 kg): rating tentativo 520 kW/motor => 1040 kW; V(90 %) = 23.1 kn; peso 2 motores 2590 kg (supuesto en rosca: 2491 kg)
+  Scania DI16 072M/076M (IFN/patrol 477-662 kW, 1 660-1 670 kg): rating tentativo 560 kW/motor => 1120 kW; V(90 %) = 24.3 kn; peso 2 motores 3330 kg (supuesto en rosca: 2491 kg)
+  CAT C18 comercial (339-847 kW, >= 1 814 kg): rating tentativo 560 kW/motor => 1120 kW; V(90 %) = 24.3 kn; peso 2 motores 3628 kg (supuesto en rosca: 2491 kg)
+  Volvo Penta D16MH (478/551 kW segun BWB; peso no verificado): rating tentativo 551 kW/motor => 1102 kW; V(90 %) = 24.0 kn; peso 2 motores nan kg (supuesto en rosca: 2491 kg)
+
+--- Combustible con potencia final ---
+  P_B,servicio 934 kW; t(300 MN a 21 kn) = 14.29 h; caudal 238 L/h = 11.3 L/MN
+  util (con 20 % reserva) 4083 L = 3471 kg; TANQUE (95 % util.) 4298 L = 14.3 L por MN de requisito
+  Alcance a 21 kn con el volumen util y consumo con margen de servicio: 360 MN (sin reserva distinta de la propia capacidad); con consumo en calma (sin margen): 414 MN
+  Misión Buenos Aires-Recalada-Buenos Aires: 260 MN a 21 kn = 2949 L + 3 h de maniobra/espera a 15 % MCR = 143 L => 3092 L (76 % del util)
+
+--- TABLA FINAL DE PESOS Y CENTROS (salida a plena carga; LCG desde espejo [m]; VCG sobre linea base [m]) ---
+grupo        item                                               t   LCG m   x/Lw  VCG m
+rosca        casco                                         14.333    8.97  0.460   1.35
+rosca        superestructura                                2.935    9.16  0.470   3.60
+rosca        maquinaria_motores_y_reductores                2.958    4.29  0.220   1.16
+rosca        maquinaria_lineas_helices_timones              0.874    1.95  0.100   0.49
+rosca        sistemas_electricos                            0.710    5.85  0.300   1.10
+rosca        sistemas_tuberias_y_fluidos                    0.462    5.85  0.300   0.73
+rosca        sistemas_gobierno_y_contra_incendio            0.500    2.34  0.120   0.86
+rosca        sistemas_ventilacion_HVAC                      0.350    9.16  0.470   2.85
+rosca        habilitacion_butacas_y_acomodacion             1.851    9.16  0.470   3.00
+rosca        equipo_navegacion_comunicaciones               0.150   12.09  0.620   4.25
+rosca        equipo_cubierta_fondeo_defensas                0.650   13.65  0.700   2.70
+rosca        margen_de_diseno                               3.866    8.78  0.450   1.75
+porte bruto  combustible (300 MN + 20 % reserva)            3.471    6.63  0.340   0.55
+porte bruto  aceite lubricante de reserva                   0.187    4.29  0.220   0.50
+porte bruto  personas y equipaje (11)                       1.015    9.16  0.470   3.35
+porte bruto  viveres                                        0.050   10.73  0.550   3.05
+porte bruto  agua dulce                                     0.148   10.73  0.550   0.50
+porte bruto  aguas residuales (tanque lleno)                0.100    4.29  0.220   0.45
+porte bruto  equipos de seguridad removibles                0.275   10.73  0.550   3.45
+SUBTOTAL     rosca                                         29.639    8.19  0.420   1.72
+SUBTOTAL     porte bruto                                    5.245
+TOTAL        Delta salida                                  34.884    8.06  0.414   1.65   (KG/D 0.67; LCB objetivo 0,42 Lw = 8.19 m)
+Llegada (10 % consumibles): Delta 31.41 t, LCG 8.21 m = 0.421 Lw, KG 1.77 m
+
+T casco (CP 0,68, deadrise 20 gr, rho 1,000) = 0.979 m; T total (+0,60) = 1.579 m (A3: 1,55 de diseno)
+KMt indicativo con T casco 0,94: 4.56-4.75 m (KB 0.85-1.04 + BM 3.71); GM indicativo 2.91-3.10 m (NO adoptado)

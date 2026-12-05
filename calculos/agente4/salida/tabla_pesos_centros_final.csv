@@ -1,0 +1,21 @@
+categoria,item,peso_t,LCG_m_desde_espejo,x_sobre_Lw,VCG_m_sobre_linea_base
+rosca,casco,14.333,8.97,0.460,1.35
+rosca,superestructura,2.935,9.16,0.470,3.60
+rosca,maquinaria_motores_y_reductores,2.958,4.29,0.220,1.16
+rosca,maquinaria_lineas_helices_timones,0.874,1.95,0.100,0.49
+rosca,sistemas_electricos,0.710,5.85,0.300,1.10
+rosca,sistemas_tuberias_y_fluidos,0.462,5.85,0.300,0.73
+rosca,sistemas_gobierno_y_contra_incendio,0.500,2.34,0.120,0.86
+rosca,sistemas_ventilacion_HVAC,0.350,9.16,0.470,2.85
+rosca,habilitacion_butacas_y_acomodacion,1.851,9.16,0.470,3.00
+rosca,equipo_navegacion_comunicaciones,0.150,12.09,0.620,4.25
+rosca,equipo_cubierta_fondeo_defensas,0.650,13.65,0.700,2.70
+rosca,margen_de_diseno,3.866,8.78,0.450,1.75
+porte bruto,combustible (300 MN + 20 % reserva),3.471,6.63,0.340,0.55
+porte bruto,aceite lubricante de reserva,0.187,4.29,0.220,0.50
+porte bruto,personas y equipaje (11),1.015,9.16,0.470,3.35
+porte bruto,viveres,0.050,10.73,0.550,3.05
+porte bruto,agua dulce,0.148,10.73,0.550,0.50
+porte bruto,aguas residuales (tanque lleno),0.100,4.29,0.220,0.45
+porte bruto,equipos de seguridad removibles,0.275,10.73,0.550,3.45
+TOTAL,Delta salida,34.884,8.06,0.414,1.65
