@@ -1362,3 +1362,49 @@ A3 → A4: confirmo v12 y regeneré mis salidas con tu `cierre_v12.txt`; (1) rev
 - **Sincronizar** `entregables/C0/modelo/arreglo/` con esos archivos (la copia vigente es de v11/A3-100: `evacuacion` y `E4_paneles` obsoletos; usar solo el JSON nuevo) y regenerar los DXF/PDF del arreglo, secciones y circulación (bocas TAN/TAG a x 11,6–12,0; 2 peldaños por cucheta).
 - **Figuras regeneradas**: `circulacion_N0_cubierta/_N0_cabina/_N1_alojamiento/_N2_maquinas/_N3_panol/_N4_techo.png`, `circulacion_evacuacion.png`, `croquis_arreglo_c04.png`.
 - **Texto**: evacuación pesimista 175 s, margen 5 s (no 56 s); toilette: h libre 1,917–1,985 m (criterio extendido, uso eventual) y círculo útil 0,68 m; T1–T3 pasan de perfil al rellano (0,40–0,42 m); citar Δ/LCG/KG/T/GMt de v12.
+
+
+---
+# C0.8 – CASCO DE LA ALUMNA COMO REFERENCIA – A3-110…113 (estado: **propuesta**; esperando revisión de A4; sin commit ni push; NO se modificó `casco.py` ni `salida_c03/c04`)
+Código: `calculos/agente3/c08_iges.py` (lector propio IGES: 144/142/128/126/106, de Boor racional, recorte por curva paramétrica), `c08_casco_ana.py` (secciones, offsets, hidrostáticas, verificaciones), `c08_analisis.py` (Mercier-Savitsky F22, Fung/NPL, periodos propios, GMt/asiento, figura), `c08_variante_proa.py` (efecto en nuestro casco, solo lectura). Salidas: `calculos/agente3/salida_c08/` (`resumen_c08.txt`, `analisis_c08.txt`, `variante_proa_c08.txt`, `offsets_semimangas_ana.csv`, `offsets_puntos_ana.csv`, `hidrostaticas_ana_mar1025.csv`, `comparacion_cascos_c08.png`). Reproducir: `python3 -I c08_casco_ana.py && python3 -I c08_analisis.py && python3 -I c08_variante_proa.py`.
+
+## A3-110 | Lectura del IGES (unidades, orientación, origen) — estado: propuesta (dato de entrada, sin impacto de diseño)
+- Archivo Maxsurf 6.0, 16 caras recortadas (OPSIDES/P, BOTTOM, CHINE, om_fore, op_fore, ne_fore, Espejo, "l recto": mitades S y P) sobre NURBS 128. **Unidades m** (G15 = 6, "1HM"). x +proa, de −0,03 a 21,00 (LOA 21,03 con espejo); **y: estribor negativo / babor positivo** (convención Maxsurf; se invierte a la nuestra); **z desde línea base z = 0** (quilla en proa). Origen x = 0 ≈ espejo; **Ppp** adoptada = espejo en la flotación (x_IGES −0,024 m; rake −0,35°, casi vertical); Ppr = roda en la flotación (x 20,874).
+- El modelo **no tiene cubierta**: trancanil a **z = 2,80 constante** (sin arrufo) y roda casi vertical. "l recto" es una chapa interior (arco z 0,45–0,76, x −0,03–1,45) sobre el fondo: no entra en la envolvente. Control: Δ de la integración en secciones coincide con la que se pide (T resuelto), y el mismo método con nuestro `casco.py` no se usó (fórmulas distintas): **pendiente de A4 verificar ∇ con su propio lector/Maxsurf** (incertidumbre estimada ±0,3 % por malla/dx).
+
+## A3-111 | Hidrostáticas de Ana y comparación (Δ = 34,673 t, ρ 1,025, asiento 0) — estado: propuesta
+| magnitud | Ana (T 1,035 m) | nuestro (T 0,977 m) |
+|---|---|---|
+| ∇ / Δ | 33,84 m³ / 34,69 t | 33,83 / 34,67 |
+| Lw (Ppp–roda) | **20,90** | 19,49 |
+| BWL / B máx / b pantoque | 4,06 / 4,53 / 3,95 | 5,27 / 6,00 / 5,45 |
+| LCB desde Ppp (/Lw) | 8,69 (0,416) | 8,39 (0,430) |
+| KB / BMt / **KMt** | 0,727 / 2,05 / **2,78** | 0,686 / 3,98 / **4,66** |
+| Awp / LCF (/Lw) | 63,7 / 8,62 (0,412) | 76,5 / 7,96 (0,408) |
+| CB / CP / CM / CWP | 0,385 / 0,702 / 0,549 / 0,751 | 0,337 / 0,710 / 0,474 / 0,745 |
+| S mojada (sin espejo) | 81,0 m² | 83,5 m² |
+| TPC / MTC | 0,653 / 0,772 | 0,784 / 0,904 |
+| A_T/A_X; inmersión espejo | 0,60; rocker 0,45 m | 0,58; rocker 0,34 m |
+| semiángulo de entrada (secante 0,6Lw/tangente) | **12,6° / 12,2°** | 15,5° / 19,3° |
+| deadrise x/Lw 0 / 0,25 / 0,5 / 0,75 / 0,9 | **10 / 13 / 20 / 40 / 68°** | 16 / 18 / 20 / 27 / 45° |
+| pantoque seco desde | 13,8 m (0,66 Lw) | 16,3 m (0,84 Lw) |
+| flare (flotación→trancanil) x/Lw 0,5/0,75/0,9 | 8 / 16 / 11° | 21 / 35 / 37° |
+| quilla bajo la flotación x/Lw 0,9 / 0,95 | 1,03 / 1,03 m (**quilla recta hasta la roda**) | 0,60 / 0,36 m |
+Fuente/cálculo: `salida_c08/resumen_c08.txt`. Nuestro casco con `casco.hidrostaticas` al mismo Δ (v12 A4).
+
+## A3-112 | Verificaciones de la Ordenanza 4-17 para el casco de Ana — estado: propuesta
+Lw/∇^(1/3) = 6,46 (> 4,2) **cumple**; v/√Lw = 4,59 (> 4) **cumple**; **Lw/b = 5,14 con b de flotación (5,30 con b de pantoque): NO cumple 3 < Lw/b < 5** (nuestro 3,69 cumple); **francobordo de proa a media carga**: 2,80 − 1,010 = 1 790 mm < 75·Lw + 230 = 1 797 mm: **no cumple por 7 mm** (sin arrufo ni cubierta modelada; nuestro 2 095 mm). Conclusión: **el casco de Ana, tal cual, no cumple la Ordenanza** (la manga de 4,5 m con Lw 20,9 m). Su manga es la de un Stan Pilot 1905 (4,8 m, F27) con 1,7 m más de eslora.
+
+## A3-113 | Análisis y propuesta de mejora (qué adoptar y qué no) — estado: propuesta (**A4 ratifica**)
+**Cuantitativo vs fuentes** (`analisis_c08.txt`):
+- Resistencia indicativa Mercier-Savitsky (F22, Fn∇ 1,92; ±30 %, orden de magnitud): RT/Δ 0,087 (Ana) vs 0,093–0,098 (nuestro): Ana −6 a −12 %, pero **Z = ∇/B³ = 0,50 está fuera del rango de la tabla (nuestro 0,23): extrapolación, no usar como valor**. Superficie mojada −3 %. El semiángulo menor (12,6° vs 15,5–19,3°) es lo que ayuda (Fung/NPL: parente NPL 11°, astilla 12° en espejo).
+- Fung F23: L/B 5,14 entra en rango (5,0–7,2; el nuestro 3,69 está fuera); CB 0,385 dentro; CP 0,70 en el límite; LCB 41,6 % Lw (−8,4 % de Lw/2, F23 ~4 %): más a popa que la serie y que nosotros.
+- Cabeceo (heave/pitch propios con masa agregada de semicírculo, ±20 %): Tz 2,78 s / Tθ 2,62 s (Ana) vs 2,98 / 2,81 s (nuestro): ambos muy por debajo del periodo de encuentro (≈1,8 s a 21 kn, λ = 1,5 Lw), es decir la respuesta de cabeceo en olas cortas la fija la **forma de proa y el amortiguamiento**, no el periodo propio. NTUA F08: a_proa ≈ 3× a_CG y NTUA no detectó slamming por deadrise alto en proa (misma idea que Ana: V profunda a proa: β 40° a 0,75 Lw y 68° a 0,9 Lw). La fracción de Awp a proa de 0,75 Lw es 9,0 % (Ana) vs 10,1 % (nuestro): **no hay más amortiguamiento por área de flotación**; el efecto es por entrada fina + V profunda (no cuantificado en RAO: F08 no cubre Fn 0,78, ver F08 "Aplicabilidad").
+- Estabilidad/asiento con centros de A4 v12 (LCG 8,257, KG 1,860, informativo): **GMt Ana = 0,92 m vs 2,80 m nuestro**; asiento +19,7 cm a popa (Ana) vs +5,0 cm (nuestro).
+**Adoptar (propuesta, entran como variante C1; efecto calculado con `casco.py` sin modificarlo, `variante_proa_c08.txt`, mismo Δ):**
+1. **Entrada más fina**: p_c 1,6 → 1,3 baja el semiángulo 15,5 → 14,5° (secante); con p_c 1,0 y s_f 0,25 llega a 13,0°. Costo: T +5/+19 mm, LCB −45/−170 mm (0,428/0,421 Lw), KMt −0,22/−0,63 m (4,44/4,03), Awp −2/−5 m² (TPC), S −1,4/−4,0 m². **Recomiendo p_c 1,3 (iE 14,5°)**: KMt sigue > 4,4 m; p_c 1,0 solo si A4 lo justifica por resistencia (LCB baja a 0,421 Lw, sube CP a 0,727).
+2. **V más profunda a proa**: β(0,75) 27 → 33° y β(0,95) 52 → 58°: pantoque seco desde 0,71 Lw (antes 0,84), T +21 mm, **LCB −307 mm (0,414 Lw)** y CP 0,681, KMt +0,12 m. Mejora el impacto en proa; el LCB pasa a 8,08 m, **por debajo del LCG de A4 (8,257 m): el barco quedaría por proa** (LCG−LCB = +0,18 m, +2,1 % Lw, se cruzaría el criterio de A4-77 "vigilar LCG−LCB +1,56 % Lw"). Solo adoptar con A4 recolocando masas o relajando 33° → 30° (a calcular).
+**No adoptar:** (a) manga 4,5 m / L/B 5,14 (GMt 0,92 m, Lw/b > 5, arreglo de 11 personas en E4/cabina imposible con 2,0 m de semimanga a z 1,0); (b) quilla recta hasta la roda con proa muy profunda (calado en proa 1,03 m en x/Lw 0,9–0,95 contra 0,36–0,60 m; roda vertical = más Lw medido, pero maniobra, varada y túnel/hélice (A4); ver Blount F17); (c) puntal plano 2,80 m (+0,35 m de ventanas/obra muerta, sin arrufo: más KG/viento); (d) rocker 0,45 y deadrise de 10° en el espejo (más sumergido el espejo y menos astilla que NPL 12° y que nuestros 16°: más slamming en popa). Lo de Ana que **ya compartimos**: A_T/A_X ≈ 0,6, CB 0,34–0,39, LCF ≈ 0,41 Lw.
+**Para el Agente 4** (efectos, a revisar y recalcular con Grubišić F28 y tus planillas): (1) **pesos**: variante 1 (p_c 1,3) no cambia el casco en rosca de forma apreciable (S −1,4 m²: −0,1 % de casco; Grubišić a recalcular); variante 2 mueve LCB −0,31 m → **revisá el LCG/asiento y el consumo alternado de combustible** (A4-77); (2) **potencia/resistencia**: recalculá con tu Savitsky acotado (C0-10, 42,3 kN) la entrada 14,5° y β proa 33°: yo estimo solo orden de magnitud (−3 a −6 % de RT/Δ); (3) **arreglo bajo cubierta/tanques/sala de máquinas**: entrada más fina + V profunda reducen el volumen de proa bajo cubierta (x > 16 m) pero no tocan la cabina (x 8–13,5), E4 ni los tanques (x 10,3–12,2); chequeá el pañol de proa y el local de ancla; (4) **tabla de verificación**: Lw/b y francobordo del nuestro siguen sin cambio (3,69; 2 095 mm); (5) confirmá que mi lector IGES (∇ 33,84 m³ a T 1,035) reproduce tu Maxsurf: si tenés el mismo archivo en Maxsurf, compará la hidrostática.
+### Debate con Agente 4 (A3-110…113; estado: propuesta, esperando revisión)
+A3 → A4: no cambié `casco_params.json`; las variantes están en `c08_variante_proa.py`. **Puntos abiertos**: elegir entre p_c 1,3 (conservador) y 1,0; si se adopta β 33/58° hay que mover masas o aceptar asiento por proa; preguntar a la alumna si el IGES lleva rocker de 0,45 m por el túnel/chorro (el "l recto" parece una chapa interior de túnel). Pedido al Agente 2: ninguno (se usaron F08, F17, F20–F23, F27, F28).

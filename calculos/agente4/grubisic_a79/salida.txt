@@ -1,0 +1,63 @@
+== 0. Validacion de escala f_MAT x1e-3 ==
+K0*1500^1.3318 = 190.2 t (Fig.7 ~190-200 t)
+f_MAT medio ponderado DB1 = 11.64 -> x1e-3 x f_SAR(N=3) x f_SRV(1,05) = 0.0111 vs K0 0,0112 ( -0.9 %)
+Sin escala daria 190 -> W100 x1000 (absurdo): la escala 1e-3 es la unica coherente. Paper NO trae ejemplo de buque con W_S: NV formal, coherente.
+Ejemplo A2: SR 177.2 ES 174.2 ES^1.33 956 W100 AL PATROL N=3 7.44 t
+
+== 1. Nuestro casco (v12: LOA 21; Lw 19,5; BM 6,0; DX 2,45; TX 0,98; D 34,67 t; LP=Lw) ==
+NWTB 5 {'S1': 73.454, 'S2': 76.91, 'S3': 99.994, 'S4': 44.1, 'SR': 227.259, 'fdis': 0.923, 'ctd': 0.915, 'ES': 191.836}
+NWTB 6 {'S1': 73.454, 'S2': 76.91, 'S3': 99.994, 'S4': 52.92, 'SR': 232.992, 'fdis': 0.923, 'ctd': 0.915, 'ES': 196.676}
+Areas reales A3 (fondo 86,5; costado 71,8; cubierta 107,8; mamparos 9,9..4,6) vs S1..S4: 73.5 76.9 100.0 44.1
+MIL [7.82, 8.08]
+PATROL [8.46, 8.74]
+WORK [10.75, 11.11]
+SAR [11.17, 11.55]
+Central: N_LR 3, PATROL, NWTB 5 -> 8.46 t
+Banda parametrica (N 2-4, MIL..WORK, NWTB 5-6): 7.28 - 11.88
+Con sigma 10,3 % (IMAM 2009, F05) sobre central: 7.58 9.33 ; con 13,22 %: 7.34 9.57
+Rango de uso del E_S: DB1 hasta ~1700 m2; nuestro 192.0 m2 (dentro).
+
+== 2. Casillaje (cabina x 7,5-13,0; y +-1,6; z piso 2,95 -> techo 5,05) ==
+perimetro 16.56 m; paredes 33.1 m2; techo 17.1 m2
+bajo t_par/techo 3 3 mm; aperturas 0.35 ; ref 0.3 -> chapa 313 kg; total 0.59 t
+central t_par/techo 4 4 mm; aperturas 0.3 ; ref 0.4 -> chapa 435 kg; total 0.91 t
+alto t_par/techo 5 5 mm; aperturas 0.2 ; ref 0.5 -> chapa 588 kg; total 1.34 t
+Otros = trunks de escaleras (2), consola/timonera, base de mastil y radar (0,25 t del vigente en parte); puertas 4 x 30 kg central. Vidrio: parabrisas 12+12 contado aparte; vidrios laterales ~6-8 m2 x 8 mm (0,12-0,16 t) NV en que grupo estan.
+Vigente (pesos.py): 25 kg/m2 x a_sup x 1,35 + 0,25 = 2,935 t; implica ~ 39.6 kg/m2 sobre A_par+A_techo = 50.2 m2 (chapa 4 mm = 10,8 kg/m2).
+
+== 3. Sensibilidad (cierre v12, modo SUMA, margen 15 %) ==
+v12 vigente                        casco 12.50 sup 2.94 | D 34.67 T 0.973 LCG 8.257 KG 1.860 GM 2.80 MCR 1018 L/MN 11.03 aut 391 MN res 30.3% | asiento 5.5 cm (LCG-LCB -0.69% Lw)
+casco 12,5 + casillaje PROPUESTO 1,1 casco 12.50 sup 1.10 | D 32.56 T 0.941 LCG 8.141 KG 1.744 GM 2.85 MCR  954 L/MN 10.35 aut 417 MN res 39.0% | asiento 10.7 cm (LCG-LCB -1.45% Lw)
+casco 12,5 + casillaje 0,7 (banda baja) casco 12.50 sup 0.70 | D 32.10 T 0.934 LCG 8.113 KG 1.716 GM 2.86 MCR  941 L/MN 10.20 aut 423 MN res 41.0% | asiento 11.9 cm (LCG-LCB -1.62% Lw)
+casco 12,5 + casillaje fisico 1,2  casco 12.50 sup 1.20 | D 32.68 T 0.943 LCG 8.147 KG 1.750 GM 2.85 MCR  958 L/MN 10.38 aut 416 MN res 38.5% | asiento 10.4 cm (LCG-LCB -1.40% Lw)
+casco 12,5 + casillaje fisico 0,9  casco 12.50 sup 0.90 | D 32.33 T 0.937 LCG 8.127 KG 1.730 GM 2.86 MCR  948 L/MN 10.27 aut 420 MN res 40.0% | asiento 11.3 cm (LCG-LCB -1.53% Lw)
+casco 12,5 + casillaje fisico 1,5  casco 12.50 sup 1.50 | D 33.02 T 0.948 LCG 8.167 KG 1.770 GM 2.84 MCR  968 L/MN 10.49 aut 411 MN res 37.1% | asiento 9.6 cm (LCG-LCB -1.27% Lw)
+Grubisic W100 total (sup 0,25)     casco 8.46 sup 0.25 | D 26.93 T 0.857 LCG 7.932 KG 1.733 GM 2.60 MCR  795 L/MN 8.62 aut 500 MN res 66.8% | asiento 19.4 cm (LCG-LCB -2.94% Lw)
+Grubisic W100 banda alta (sup 0,25) casco 11.88 sup 0.25 | D 30.87 T 0.915 LCG 8.061 KG 1.691 GM 2.84 MCR  905 L/MN 9.81 aut 440 MN res 46.6% | asiento 14.1 cm (LCG-LCB -1.98% Lw)
+Grubisic W100 banda baja (sup 0,25) casco 7.28 sup 0.25 | D 25.58 T 0.836 LCG 7.879 KG 1.750 GM 2.49 MCR  760 L/MN 8.23 aut 524 MN res 74.7% | asiento 21.4 cm (LCG-LCB -3.33% Lw)
+
+== 4. Iteracion D <-> W100 (central, N 3, PATROL, NWTB 5) ==
+0 D_in 34.67 -> W100 8.455 -> D_cierre 26.93
+1 D_in 26.93 -> W100 7.457 -> D_cierre 25.79
+2 D_in 25.79 -> W100 7.311 -> D_cierre 25.62
+3 D_in 25.62 -> W100 7.289 -> D_cierre 25.59
+4 D_in 25.59 -> W100 7.286 -> D_cierre 25.59
+5 D_in 25.59 -> W100 7.286 -> D_cierre 25.59
+
+== 5. Contraste por grupos (L=(LOA+LWL)/2=20.25; B=6,0; D=2,45; SPB=1102 kW; R2>=0,8) ==
+W200 (46) R2 0,933     9.65 t
+W300 (47) R2 0,919     1.97 t
+W400 (50) R2 0,884     0.47 t
+W500 (52) R2 0,918     4.04 t
+W600 (53) R2 0,841     5.92 t
+W700 (54,55): NO usar (R2<0,8); W_U = 0,036 W_FL = 1.25 t
+W100 G central         rosca = 31.75 t (sin W700)
+W100 G iterado         rosca = 30.59 t (sin W700)
+W100 propio 12,5+1,1   rosca = 36.90 t (sin W700)
+Vigente: rosca sin margen 25,11 t; con margen 15 % 28,88 t. W200 vigente (motor+reductor+lineas+tuberias) = 4.32 t
+Karayannis W=K*Em^1,36 con Em=L(B+T)+0,85L(D-T)=160.5: K 0,0082-0,0169 (Al DB1) -> 8.2-16.9 t (solo rango, sin R2)
+
+== 6. Banda de rosca total ==
+sigma 13.22%: sobre rosca sin margen 25.11 t = 3.32 t; margen 15% (3.77 t) = 1.13 sigma
+sigma 10.30%: sobre rosca sin margen 25.11 t = 2.59 t; margen 15% (3.77 t) = 1.46 sigma
+Banda actual del cierre: casco 10,9-14,3 -> rosca 27,04-30,95 (-6.4% / +7.2%); con rosca +10 % 12,5 t: ~+2,5 t. sigma 13,22 % sobre 28,88 = +-3.82 t (1 sigma: 25.06-32.70; 2 sigma 21.24-36.52)

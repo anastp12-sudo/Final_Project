@@ -1,0 +1,48 @@
+== C0.8 Casco de Ana: IGES -> hidrostaticas ==
+IGES: Maxsurf 'Version 6.0', 16 caras recortadas (144) de 128 NURBS; unidades m; x +proa (-0,03..21,00), y babor +, z desde linea base 0; LOA 21.00 m (-0,03 a 21,00)
+Ppp: espejo x=-0.024 (en la flotacion z=1.035); rake del espejo -0.35 deg; Ppr x=20.874 -> Lw=20.898 m
+Calado de Ana para Delta=34.673 t: T=1.0348 m (nuestro casco T=0.9773 m, mismo Delta)
+magnitud                             Ana     nuestro
+V [m3]                           33.8401     33.8272
+Delta [t]                        34.6861     34.6729
+LCB desde Ppp [m]                 8.6949      8.3876
+LCB/Lw                            0.4161      0.4301
+KB [m]                            0.7270      0.6863
+Awp [m2]                         63.7257     76.5168
+LCF desde Ppp [m]                 8.6167      7.9626
+LCF/Lw                            0.4123      0.4083
+BMt [m]                           2.0549      3.9781
+KMt [m]                           2.7820      4.6644
+BMl [m]                          46.5024     50.8566
+Lwl [m]                          20.8984     19.4939
+BWL [m]                           4.0625      5.2712
+Am (x=Lw/2) [m2]                  2.3075      2.4439
+Am max [m2]                       2.4096      2.4483
+CB                                0.3851      0.3368
+CP                                0.7017      0.7100
+CM                                0.5488      0.4744
+CWP                               0.7506      0.7446
+S mojada sin espejo [m2]         80.9856     83.4851
+TPC [t/cm]                        0.6532      0.7843
+MTC [t m/cm]                      0.7718      0.9043
+Seccion del espejo sumergida (x=Ppp) Ana: 1.436 m2 -> A_T/A_X(max) = 0.596; nuestro: 1.417 m2 -> 0.579
+Seccion maxima de Ana en x=8.72 m (0.417 Lw)
+Manga maxima (trancanil z=2,80) Ana: B=4.529 m en x=8.85; manga de pantoque (fondo) 2*1.973 = 3.947 m en x=8.95; nuestro B=6,000 / pantoque 5,450
+Puntal: Ana trancanil z=2,80 constante (sin arrufo ni cubierta modelada) vs nuestro D=2,45 en media nave (arrufo hasta 3,40 en roda)
+Semiangulo de entrada en flotacion (secante 0,6 Lw->Ppr / tangente 0,85-0,97 Lw): Ana 12.6/12.2 deg; nuestro 15.5/19.3 deg (A3 c03)
+Pantoque seco en proa desde x=13.77 m (0.659 Lw) Ana vs 16.33 m (0.837 Lw) nuestro
+Deadrise (grados) por seccion, x/Lw: 0.00  0.10  0.25  0.40  0.50  0.60  0.75  0.90  0.95
+   Ana    :  10.3   11.6   13.3   16.4   20.4   25.8   40.1   68.0   79.9
+   nuestro:  16.0   16.8   18.0   19.0   20.0   21.8   27.0   45.2   52.0
+Flare (desde la vertical, flotacion->trancanil) x/Lw 0,5 / 0,75 / 0,9: Ana 7.8 / 15.9 / 11.4 deg; nuestro 21.5 / 34.7 / 36.6 deg
+Quilla bajo la flotacion (proa profunda) x/Lw 0,75 / 0,9 / 0,95: Ana 1.01 / 1.03 / 1.03 m (z quilla: 0.03 / 0.00 / 0.00); nuestro 0.92 / 0.60 / 0.36 m
+Area de seccion sumergida x/Lw 0,75 / 0,9 / 0,95 [m2] Ana: 1.19 / 0.45 / 0.21; nuestro: 1.63 / 0.36 / 0.10
+Rocker en el espejo (z quilla en x=Ppp): Ana 0.450 m; nuestro 0.342 m
+== Verificaciones Ordenanza 4-17 (casco de Ana al Delta de diseno) ==
+  Lw/V^(1/3) > 4,2                                            6.461  CUMPLE
+  3 < Lw/b(flotacion) < 5                                     5.144  NO CUMPLE
+  3 < Lw/b(pantoque) < 5                                      5.295  NO CUMPLE
+  v/sqrt(Lw) > 4 (v=21 kn)                                    4.594  CUMPLE
+  francobordo proa (media carga) >= 75 Lw + 230 mm         1790.000  NO CUMPLE
+  (fb requerido 1797 mm; cubierta/trancanil en Ppr z=2,80 y T media carga 1.010 -> fb 1790 mm; sin cubierta modelada ni arrufo: fb proa = fb en todo el largo)
+== Ana a T=0,98 m (misma T que nuestro casco): V 30.36 Delta 31.12 t LCB 8.71 KMt 2.93 S 78.3

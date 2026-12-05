@@ -1,0 +1,18 @@
+== A3-110 Resistencia indicativa Mercier-Savitsky (F22, Fn_vol 1.92) ==
+  Ana      iE secante   12.6 deg  X=0.1548 Z=0.5047 W=0.596  RT/D=0.0870  R=29.6 kN (D 34.69 t)
+  Ana      iE tangente  12.2 deg  X=0.1548 Z=0.5047 W=0.596  RT/D=0.0865  R=29.4 kN (D 34.69 t)
+  nuestro  iE secante   15.5 deg  X=0.1659 Z=0.2310 W=0.579  RT/D=0.0931  R=31.7 kN (D 34.67 t)
+  nuestro  iE tangente  19.3 deg  X=0.1659 Z=0.2310 W=0.579  RT/D=0.0979  R=33.3 kN (D 34.67 t)
+  Cociente R_Ana/R_nuestro (secante) = 0.935; (tangente) = 0.884   [orden de magnitud, +-30 %: F22 base 100000 lb]
+== Parametros vs Fung F23 / NPL F20 / Art. 4808 F21 ==
+  Ana: L/B(flot) 5.14; B/T 3.93; CB 0.385; CP 0.702; LCB 41.6 % Lw desde Ppp (-8.4 % Lw de Lw/2); A_T/A_X 0.60; semiangulo entrada 12.6 deg
+  Nuestro: L/B 3.70; B/T 5.39; CB 0.337; CP 0.710; LCB 43.0 %; A_T/A_X 0.58; entrada 15.5 deg
+  Fung (F23 L/B 5,00-7,23, CB 0,33-0,51, CP 0,61-0,70, LCB ~4 % a popa, A_T/A_X 0,29): Ana L/B 5,14 ENTRA en rango de L/B (nuestro 3,69 fuera); CB 0,385 dentro; CP 0,70 en el limite; A_T/A_X 0,60 (alto, como el nuestro).
+  NPL (F20, L/B 3,33-7,5, semiangulo entrada del parente 11 deg, astilla 12 deg en espejo): Ana 12,6 deg y 10 deg en espejo -> mas cercana al parente NPL que la nuestra (15,5 deg y 16 deg).
+== Trim y GMt con los centros de A4 v12 (LCG 8,257 m desde Ppp, KG 1,860 m, Delta 34,673 t; informativo, sin superficie libre) ==
+  Asiento por LCB-LCG (+ = popa): Ana +19.7 cm (LCB 8.69); nuestro +5.0 cm (LCB 8.39). Ojo: LCB de Ana medido desde SU Ppp con Lw 20.90 m.
+  GMt = KMt - KG: Ana 0.92 m (KMt 2.78); nuestro 2.80 m (KMt 4.66).  Con 8 practicos de pie en banda + viento, GMt < 1 m exige verificar el criterio 4-17 / HSC de escora (C1)
+== Periodos naturales de heave y cabeceo (masa agregada de semicirculo por estrips; orden de magnitud +-20 %) ==
+  Ana: Tz 2.78 s, Tcabeceo 2.62 s (a33/m 2.62); nuestro: Tz 2.98 s, Tcabeceo 2.81 s (a33/m 4.00)
+  Periodo de encuentro olas de proa lambda=1,5 Lw a 21 kn: 1.76 s (Ana, lambda 31.3 m)
+  Fraccion de Awp a proa de 0,75 Lw: Ana 0.090; nuestro 0.101; a proa de 0,5 Lw: Ana 0.374; nuestro 0.363
