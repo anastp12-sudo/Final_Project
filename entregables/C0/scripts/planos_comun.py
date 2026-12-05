@@ -141,8 +141,11 @@ def barra_escala(msp, px, py):
     paper(msp, px + 100, py + 3, '5 m', 2.2, 'TEXTO', 'C')
     paper(msp, px, py - 4, 'ESCALA GRÁFICA 1:50', 2.2, 'TEXTO')
 
-def exportar(doc, base, W, H, dpi_png=45):
-    """Guarda .dxf, .pdf (hoja W x H mm a escala 1:50) y .png de baja resolución."""
+DPI_PNG = 220   # R-11: PNG >= 200 dpi (la hoja A1 a 220 dpi = 7285 x 5146 px)
+
+def exportar(doc, base, W, H, dpi_png=DPI_PNG, recortes=None):
+    """Guarda .dxf, .pdf (hoja W x H mm a escala 1:50) y .png a >= 200 dpi.
+    recortes: {nombre: (x0, y0, x1, y1)} en mm de papel (origen abajo-izquierda) -> PNG por vista en planos/vistas/."""
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -161,8 +164,16 @@ def exportar(doc, base, W, H, dpi_png=45):
     Frontend(ctx, MatplotlibBackend(ax), config=cfg).draw_layout(msp, layout_properties=lp, finalize=False)
     fig.savefig(base + '.pdf', facecolor='white')
     fig.savefig(base + '.png', dpi=dpi_png, facecolor='white')
-    fig.savefig('/tmp/' + os.path.basename(base) + '_hi.png', dpi=110, facecolor='white')
     plt.close(fig)
+    if recortes:
+        from PIL import Image
+        Image.MAX_IMAGE_PIXELS = None
+        im = Image.open(base + '.png')
+        vd = os.path.join(os.path.dirname(base), 'vistas'); os.makedirs(vd, exist_ok=True)
+        k = dpi_png / 25.4
+        for nm, (x0, y0, x1, y1) in recortes.items():
+            box = (int(x0 * k), int((H - y1) * k), int(x1 * k), int((H - y0) * k))
+            im.crop(box).save(os.path.join(vd, os.path.basename(base) + '_' + nm + '.png'))
 
 # ------------------------------------------------------------------ figura humana 1,75 m
 def persona_perfil(v, x, z, h=1.75, mirar=1, sentado=False):
@@ -183,6 +194,16 @@ def persona_perfil(v, x, z, h=1.75, mirar=1, sentado=False):
         v.poly([(x, z + 1.05*k), (x + d*0.25*k, z + 0.8*k), (x + d*0.35*k, z + 0.62*k)], 'PERSONAS')
         v.poly([(x, z + 0.50*k), (x + d*0.45*k, z + 0.5*k), (x + d*0.5*k, z)], 'PERSONAS')
         v.line(x + d*0.5*k, z, x + d*0.62*k, z, 'PERSONAS')
+
+def persona_agachada(v, x, z, mirar=1, h=1.40):
+    """Persona de 1,75 m caminando agachada (altura total ~1,40 m) en locales de altura libre < 1,75 m."""
+    d = mirar
+    v.circle(x + d*0.50, z + 1.30, 0.105, 'PERSONAS')
+    v.poly([(x + d*0.12, z + 0.88), (x + d*0.42, z + 1.18)], 'PERSONAS')                       # tronco inclinado
+    v.poly([(x + d*0.38, z + 1.12), (x + d*0.58, z + 0.90), (x + d*0.55, z + 0.70)], 'PERSONAS')  # brazo
+    v.poly([(x + d*0.12, z + 0.88), (x + d*0.35, z + 0.48), (x + d*0.10, z)], 'PERSONAS')       # pierna flexionada
+    v.poly([(x + d*0.12, z + 0.88), (x - d*0.06, z + 0.45), (x - d*0.10, z)], 'PERSONAS')
+    v.line(x + d*0.10, z, x + d*0.24, z, 'PERSONAS'); v.line(x - d*0.10, z, x + d*0.04, z, 'PERSONAS')
 
 def persona_planta(v, x, y, rot=0.0):
     """Hombros (0,45 x 0,22) + cabeza, vista en planta."""

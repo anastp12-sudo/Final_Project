@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461380.1608564816
+2461380.1802083333
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461380.1608564816
+2461380.1802199073
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-28A
+28C
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{22668D8B-CA44-452C-B145-864AF7D110FE}
+{38D40E35-4E7C-462C-B7BE-EE2A7BADF84E}
   9
 $VERSIONGUID
   2
-{BF0429FD-B5A3-43DF-80A0-236FA0215B8E}
+{ADF1E8AC-DB69-411A-8074-47A946C5760D}
   9
 $EXTNAMES
 290
@@ -3469,7 +3469,7 @@ ACAD
   0
 APPID
   5
-287
+289
 330
 3
 100
@@ -3483,7 +3483,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-288
+28A
 330
 3
 100
@@ -38077,7 +38077,7 @@ TEXTO
 100
 AcDbText
  10
-26650.0
+26770.0
  20
 18600.0
  30
@@ -38089,7 +38089,7 @@ B0.5
  72
 1
  11
-26650.0
+26770.0
  21
 18600.0
  31
@@ -44963,7 +44963,7 @@ AcDbText
  40
 130.0
   1
-DATOS DE FORMA (T = 0,980 m, agua de mar 1,025, asiento 0)
+DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)
  11
 12400.0
  21
@@ -44989,7 +44989,7 @@ AcDbText
  10
 12400.0
  20
-6800.0
+6850.0
  30
 0.0
  40
@@ -44999,7 +44999,7 @@ LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m
  11
 12400.0
  21
-6800.0
+6850.0
  31
 0.0
 100
@@ -45021,17 +45021,17 @@ AcDbText
  10
 12400.0
  20
-6525.0
+6600.0
  30
 0.0
  40
 114.99999999999999
   1
-Desplazamiento 34,88 t (34,03 m3)   CB 0,337  CP 0,711  CM 0,474  CWP 0,752
+Hidrostática de referencia T 0,980 m: 34,88 t (34,03 m3)  CB 0,337  CP 0,711  CM 0,474  CWP 0,752
  11
 12400.0
  21
-6525.0
+6600.0
  31
 0.0
 100
@@ -45053,17 +45053,17 @@ AcDbText
  10
 12400.0
  20
-6250.0
+6350.0
  30
 0.0
  40
 114.99999999999999
   1
-LCB 8,385 m (0,430 Lw)  LCF 8,057 m  KB 0,691  BMt 4,002  KMt 4,693 m
+LCB 8,385 m (0,430 Lw)  LCF 8,057 m  KB 0,691  BMt 4,002  KMt 4,693 m (sin asiento)
  11
 12400.0
  21
-6250.0
+6350.0
  31
 0.0
 100
@@ -45085,17 +45085,17 @@ AcDbText
  10
 12400.0
  20
-5975.0
+6100.0
  30
 0.0
  40
 114.99999999999999
   1
-TPC 0,795 t/cm   MTC 0,951 t·m/cm   Awp 77,6 m2   S mojada 84,1 m2
+Condición de diseño (plena carga): 35,23 t, T 0,978 m (asiento 8 cm); KMt 4,83 m con asiento
  11
 12400.0
  21
-5975.0
+6100.0
  31
 0.0
 100
@@ -45117,17 +45117,17 @@ AcDbText
  10
 12400.0
  20
-5700.0
+5850.0
  30
 0.0
  40
 114.99999999999999
   1
-Deadrise 16 grados (espejo) / 20 (media nave); pantoques duros; rake de espejo 4 grados
+TPC 0,795 t/cm   MTC 0,951 t·m/cm   Awp 77,6 m2   S mojada 84,1 m2
  11
 12400.0
  21
-5700.0
+5850.0
  31
 0.0
 100
@@ -45149,17 +45149,17 @@ AcDbText
  10
 12400.0
  20
-5425.0
+5600.0
  30
 0.0
  40
 114.99999999999999
   1
-Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor
+Deadrise 16 grados (espejo) / 20 (media nave); pantoques duros; rake de espejo 4 grados
  11
 12400.0
  21
-5425.0
+5600.0
  31
 0.0
 100
@@ -45170,6 +45170,38 @@ AcDbText
 TEXT
   5
 25D
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+12400.0
+ 20
+5350.0
+ 30
+0.0
+ 40
+114.99999999999999
+  1
+Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor
+ 11
+12400.0
+ 21
+5350.0
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+TEXT
+  5
+25E
 330
 17
 100
@@ -45201,7 +45233,7 @@ AcDbText
   0
 TEXT
   5
-25E
+25F
 330
 17
 100
@@ -45231,9 +45263,41 @@ AcDbText
  73
 1
   0
+TEXT
+  5
+260
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+12250.0
+ 20
+4300.0
+ 30
+0.0
+ 40
+100.0
+  1
+Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil). Tabla completa de offsets (cada 0,5 m): offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).
+ 11
+12250.0
+ 21
+4300.0
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
 LWPOLYLINE
   5
-25F
+261
 330
 17
 100
@@ -45267,7 +45331,7 @@ AcDbPolyline
   0
 SOLID
   5
-260
+262
 330
 17
 100
@@ -45303,7 +45367,7 @@ AcDbTrace
   0
 TEXT
   5
-261
+263
 330
 17
 100
@@ -45337,7 +45401,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-262
+264
 330
 17
 100
@@ -45371,7 +45435,7 @@ AcDbPolyline
   0
 TEXT
   5
-263
+265
 330
 17
 100
@@ -45405,7 +45469,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-264
+266
 330
 17
 100
@@ -45439,7 +45503,7 @@ AcDbPolyline
   0
 SOLID
   5
-265
+267
 330
 17
 100
@@ -45475,7 +45539,7 @@ AcDbTrace
   0
 TEXT
   5
-266
+268
 330
 17
 100
@@ -45509,7 +45573,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-267
+269
 330
 17
 100
@@ -45543,7 +45607,7 @@ AcDbPolyline
   0
 TEXT
   5
-268
+26A
 330
 17
 100
@@ -45577,7 +45641,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-269
+26B
 330
 17
 100
@@ -45611,7 +45675,7 @@ AcDbPolyline
   0
 SOLID
   5
-26A
+26C
 330
 17
 100
@@ -45647,7 +45711,7 @@ AcDbTrace
   0
 TEXT
   5
-26B
+26D
 330
 17
 100
@@ -45681,7 +45745,7 @@ AcDbText
   0
 TEXT
   5
-26C
+26E
 330
 17
 100
@@ -45715,7 +45779,7 @@ AcDbText
   0
 TEXT
   5
-26D
+26F
 330
 17
 100
@@ -45747,7 +45811,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-26E
+270
 330
 17
 100
@@ -45781,58 +45845,6 @@ AcDbPolyline
   0
 LINE
   5
-26F
-330
-17
-100
-AcDbEntity
-  8
-MARCO
-370
-25
-100
-AcDbLine
- 10
-20200.0
- 20
-2300.0
- 30
-0.0
- 11
-29200.0
- 21
-2300.0
- 31
-0.0
-  0
-LINE
-  5
-270
-330
-17
-100
-AcDbEntity
-  8
-MARCO
-370
-25
-100
-AcDbLine
- 10
-20200.0
- 20
-1700.0
- 30
-0.0
- 11
-29200.0
- 21
-1700.0
- 31
-0.0
-  0
-LINE
-  5
 271
 330
 17
@@ -45847,6 +45859,58 @@ AcDbLine
  10
 20200.0
  20
+2300.0
+ 30
+0.0
+ 11
+29200.0
+ 21
+2300.0
+ 31
+0.0
+  0
+LINE
+  5
+272
+330
+17
+100
+AcDbEntity
+  8
+MARCO
+370
+25
+100
+AcDbLine
+ 10
+20200.0
+ 20
+1700.0
+ 30
+0.0
+ 11
+29200.0
+ 21
+1700.0
+ 31
+0.0
+  0
+LINE
+  5
+273
+330
+17
+100
+AcDbEntity
+  8
+MARCO
+370
+25
+100
+AcDbLine
+ 10
+20200.0
+ 20
 1100.0
  30
 0.0
@@ -45859,7 +45923,7 @@ AcDbLine
   0
 LINE
   5
-272
+274
 330
 17
 100
@@ -45885,7 +45949,7 @@ AcDbLine
   0
 TEXT
   5
-273
+275
 330
 17
 100
@@ -45917,7 +45981,7 @@ AcDbText
   0
 TEXT
   5
-274
+276
 330
 17
 100
@@ -45949,7 +46013,7 @@ AcDbText
   0
 TEXT
   5
-275
+277
 330
 17
 100
@@ -45981,7 +46045,7 @@ AcDbText
   0
 TEXT
   5
-276
+278
 330
 17
 100
@@ -46013,7 +46077,7 @@ AcDbText
   0
 TEXT
   5
-277
+279
 330
 17
 100
@@ -46045,7 +46109,7 @@ AcDbText
   0
 TEXT
   5
-278
+27A
 330
 17
 100
@@ -46077,7 +46141,7 @@ AcDbText
   0
 TEXT
   5
-279
+27B
 330
 17
 100
@@ -46109,7 +46173,7 @@ AcDbText
   0
 TEXT
   5
-27A
+27C
 330
 17
 100
@@ -46141,7 +46205,7 @@ AcDbText
   0
 TEXT
   5
-27B
+27D
 330
 17
 100
@@ -46173,7 +46237,7 @@ AcDbText
   0
 TEXT
   5
-27C
+27E
 330
 17
 100
@@ -46205,7 +46269,7 @@ AcDbText
   0
 LINE
   5
-27D
+27F
 330
 17
 100
@@ -46231,7 +46295,7 @@ AcDbLine
   0
 TEXT
   5
-27E
+280
 330
 17
 100
@@ -46263,7 +46327,7 @@ AcDbText
   0
 LINE
   5
-27F
+281
 330
 17
 100
@@ -46289,7 +46353,7 @@ AcDbLine
   0
 TEXT
   5
-280
+282
 330
 17
 100
@@ -46321,7 +46385,7 @@ AcDbText
   0
 LINE
   5
-281
+283
 330
 17
 100
@@ -46347,7 +46411,7 @@ AcDbLine
   0
 TEXT
   5
-282
+284
 330
 17
 100
@@ -46379,7 +46443,7 @@ AcDbText
   0
 LINE
   5
-283
+285
 330
 17
 100
@@ -46405,7 +46469,7 @@ AcDbLine
   0
 TEXT
   5
-284
+286
 330
 17
 100
@@ -46437,7 +46501,7 @@ AcDbText
   0
 LINE
   5
-285
+287
 330
 17
 100
@@ -46463,7 +46527,7 @@ AcDbLine
   0
 TEXT
   5
-286
+288
 330
 17
 100
@@ -47583,7 +47647,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-289
+28B
   0
 DICTIONARYVAR
   5
@@ -47595,7 +47659,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-05T03:51:38.048274+00:00
+1.4.5 @ 2026-12-05T04:19:30.412676+00:00
   0
 VISUALSTYLE
   5
@@ -48299,7 +48363,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-289
+28B
 330
 2D
 100
@@ -48307,7 +48371,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-05T03:51:38.717933+00:00
+1.4.5 @ 2026-12-05T04:19:31.079589+00:00
   0
 ENDSEC
   0

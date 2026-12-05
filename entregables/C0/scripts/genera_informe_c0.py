@@ -10,7 +10,9 @@ Sintaxis del .md (subconjunto):
   FIG2|ruta1|ruta2|titulo    (dos figuras lado a lado)
   EQ|n|expresion -> ecuacion centrada con numero (n)
   NOTA|texto     -> parrafo sin numerar (cursiva)
-  PAGEBREAK, INDICE (indice de secciones), SIMBOLOS (sin uso)
+  VISTA|ruta|titulo -> recorte de plano (PNG >= 200 dpi) a ancho/alto maximo de la hoja vigente
+  APAISADO / VERTICAL -> cambia la orientacion de pagina (nueva seccion)
+  PAGEBREAK, INDICE (indice con numeros de pagina, 2 pasadas con LibreOffice)
 Uso: python3 genera_informe_c0.py   (desde cualquier directorio)
 """
 import re, glob, os, sys
@@ -18,6 +20,7 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.enum.section import WD_SECTION, WD_ORIENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 from PIL import Image
@@ -48,6 +51,13 @@ def fig_local(ruta):
     return dst
 
 
+def vista_local(src):
+    """Copia del recorte (PNG de 220 dpi) con ancho <= 4000 px, conservando la legibilidad."""
+    dst = os.path.join(FIGDIR, os.path.basename(src))
+    im = Image.open(src); im.thumbnail((4000, 4000)); im.save(dst, optimize=True)
+    return dst
+
+
 def add_field(run, instr):
     for t, txt in (('begin', None), ('instr', instr), ('end', None)):
         if t == 'instr':
@@ -57,26 +67,30 @@ def add_field(run, instr):
         run._r.append(e)
 
 
-def inline(p, text, size=None, italic=False):
-    """Soporta **negrita**, *cursiva* y ^{sup} / _{sub}."""
-    toks = re.split(r'(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|\^\{[^}]*\}|_\{[^}]*\})', text)
+def inline(p, text, size=None, italic=False, bold=False, sup=False, sub=False):
+    """Soporta **negrita**, *cursiva*, `codigo` y ^{sup} / _{sub}, anidados (p. ej. **4,76 kn/m^{1/2}**)."""
+    toks = re.split(r'(`[^`]+`|\*\*.+?\*\*(?!\*)|\*[^*\s][^*]*\*|\^\{[^}]*\}|_\{[^}]*\})', text)
     for t in toks:
         if not t:
             continue
         if t.startswith('`'):
             r = p.add_run(t[1:-1]); r.font.name = 'Consolas'; r.font.size = Pt(8.5)
-        elif t.startswith('**'):
-            r = p.add_run(t[2:-2]); r.bold = True
-        elif t.startswith('*') and t.endswith('*') and len(t) > 2:
-            r = p.add_run(t[1:-1]); r.italic = True
-        elif t.startswith('^{'):
-            r = p.add_run(t[2:-1]); r.font.superscript = True
-        elif t.startswith('_{'):
-            r = p.add_run(t[2:-1]); r.font.subscript = True
-        else:
-            r = p.add_run(t)
+            r.bold = bold or None; r.italic = italic or None
+            continue
+        if t.startswith('**') and t.endswith('**') and len(t) > 4:
+            inline(p, t[2:-2], size, italic, True, sup, sub); continue
+        if t.startswith('*') and t.endswith('*') and len(t) > 2:
+            inline(p, t[1:-1], size, True, bold, sup, sub); continue
+        if t.startswith('^{'):
+            inline(p, t[2:-1], size, italic, bold, True, sub); continue
+        if t.startswith('_{'):
+            inline(p, t[2:-1], size, italic, bold, sup, True); continue
+        r = p.add_run(t)
         if size: r.font.size = Pt(size)
         if italic: r.italic = True
+        if bold: r.bold = True
+        if sup: r.font.superscript = True
+        if sub: r.font.subscript = True
 
 
 def shade(cell, color):
@@ -95,7 +109,8 @@ def parse_table(lines):
     return rows
 
 
-def main():
+def main(pages=None):
+    pages = pages or {}
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
@@ -118,10 +133,10 @@ def main():
 
     lines = open(MD, encoding='utf-8').read().split('\n')
     # --- primera pasada: titulos para el indice
-    heads = [(len(m.group(1)), m.group(2)) for l in lines if (m := re.match(r'^(#{1,2}) (.+)$', l))]
+    heads = [(len(m.group(1)), m.group(2)) for l in lines if (m := re.match(r'^(#{1,3}) (.+)$', l))]
 
     cont = {'tabla': 0, 'fig': 0}
-    seccion = '0'; kpar = 0
+    seccion = '0'; kpar = 0; apais = False
     i = 0
     first_h1 = True
     while i < len(lines):
@@ -129,8 +144,9 @@ def main():
         if not l.strip():
             i += 1; continue
         if l.startswith('CARATULA'):
-            for _ in range(5): doc.add_paragraph()
-            for txt, sz, b in (('UNIVERSIDAD / DEPARTAMENTO DE INGENIERÍA NAVAL', 12, True),
+            partes = l.split('|')[1:]
+            for _ in range(4): doc.add_paragraph()
+            for txt, sz, b in (('DEPARTAMENTO DE INGENIERÍA NAVAL', 12, True),
                                ('PROYECTO FINAL', 14, True), ('', 10, False),
                                ('CONSIGNA Nro. 0: PROYECTO BÁSICO', 20, True),
                                ('Lancha de prácticos de 21 m de eslora total', 16, False),
@@ -139,18 +155,47 @@ def main():
                 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 rr = p.add_run(txt); rr.font.size = Pt(sz); rr.bold = b
             for _ in range(3): doc.add_paragraph()
-            for txt in l.split('|')[1:]:
+            for txt in partes:
                 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 rr = p.add_run(txt); rr.font.size = Pt(10.5)
             doc.add_page_break(); i += 1; continue
+        if l in ('APAISADO', 'VERTICAL'):
+            ns = doc.add_section(WD_SECTION.NEW_PAGE)
+            ap = (l == 'APAISADO')
+            ns.orientation = WD_ORIENT.LANDSCAPE if ap else WD_ORIENT.PORTRAIT
+            ns.page_width, ns.page_height = (Cm(29.7), Cm(21)) if ap else (Cm(21), Cm(29.7))
+            ns.left_margin = ns.right_margin = Cm(1.8); ns.top_margin = Cm(1.6); ns.bottom_margin = Cm(1.8)
+            if not ap:
+                ns.left_margin = ns.right_margin = Cm(2.2); ns.top_margin = ns.bottom_margin = Cm(2.2)
+            ns.different_first_page_header_footer = False
+            apais = ap; i += 1; continue
+        if l.startswith('VISTA|'):
+            _, ruta, tit = l.split('|', 2)
+            src = os.path.join(RAIZ, ruta)
+            cont['fig'] += 1
+            wmax, hmax = (26.0, 15.0) if apais else (16.6, 22.0)
+            if os.path.exists(src):
+                dst = vista_local(src)
+                w0, h0 = Image.open(dst).size
+                wd = min(wmax, hmax * w0 / h0)
+                p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.keep_with_next = True
+                p.paragraph_format.space_after = Pt(2)
+                p.add_run().add_picture(dst, width=Cm(wd))
+            else:
+                p = doc.add_paragraph(); p.add_run(f'[vista no disponible: {ruta}]').italic = True
+            cap = doc.add_paragraph(); cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            rr = cap.add_run(f"Figura {cont['fig']} – {tit} Archivo: {ruta}"); rr.font.size = Pt(8.5); rr.italic = True
+            i += 1; continue
         if l == 'PAGEBREAK':
             doc.add_page_break(); i += 1; continue
         if l == 'INDICE':
+            from docx.enum.text import WD_TAB_ALIGNMENT, WD_TAB_LEADER
             for lv, t in heads:
+                if t.startswith('Índice'): continue
                 p = doc.add_paragraph(); p.paragraph_format.left_indent = Cm(0.8 * (lv - 1))
                 p.paragraph_format.space_after = Pt(1)
-                rr = p.add_run(t); rr.bold = (lv == 1)
-            doc.add_paragraph()
+                p.paragraph_format.tab_stops.add_tab_stop(Cm(16.6), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+                rr = p.add_run(t + '\t' + str(pages.get(t, ''))); rr.bold = (lv == 1)
             i += 1; continue
         m = re.match(r'^(#{1,3}) (.+)$', l)
         if m:
@@ -240,7 +285,7 @@ def main():
         # parrafo normal (puede continuar en lineas siguientes hasta linea en blanco)
         txt = l
         i += 1
-        while i < len(lines) and lines[i].strip() and not re.match(r'^(#|-\s|TABLA\||FIG|EQ\||NOTA\||PLANOS\||PAGEBREAK|INDICE|\|)', lines[i]):
+        while i < len(lines) and lines[i].strip() and not re.match(r'^(#|-\s|TABLA\||FIG|EQ\||NOTA\||PLANOS\||VISTA\||APAISADO|VERTICAL|PAGEBREAK|INDICE|\|)', lines[i]):
             txt += ' ' + lines[i].strip(); i += 1
         kpar += 1
         p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
@@ -252,5 +297,30 @@ def main():
     print('OK', OUT, 'tablas', cont['tabla'], 'figuras', cont['fig'])
 
 
+def paginas_indice(docx_path):
+    """Convierte a PDF con LibreOffice y devuelve {titulo: pagina} para los encabezados del .md."""
+    import subprocess, tempfile
+    td = tempfile.mkdtemp()
+    subprocess.run(['soffice', '--headless', '--convert-to', 'pdf', '--outdir', td, docx_path], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
+    pdf = os.path.join(td, os.path.splitext(os.path.basename(docx_path))[0] + '.pdf')
+    txt = subprocess.run(['pdftotext', '-layout', pdf, '-'], capture_output=True, text=True).stdout
+    paginas = txt.split('\f')
+    heads = [m.group(2) for l in open(MD, encoding='utf-8').read().split('\n') if (m := re.match(r'^(#{1,3}) (.+)$', l))]
+    out = {}; k0 = 3
+    for t in heads:
+        if t.startswith('Índice'): continue
+        for k in range(k0, len(paginas) + 1):
+            pg = paginas[k - 1]
+            if any(ln.strip() == t or (ln.strip().startswith(t[:50]) and not re.search(r'\s\d+$', ln.strip())) for ln in pg.split('\n')):
+                out[t] = k; k0 = k; break
+    return out
+
+
 if __name__ == '__main__':
     main()
+    try:
+        pg = paginas_indice(OUT)
+        main(pg)
+    except Exception as e:
+        print('indice sin paginas:', e)

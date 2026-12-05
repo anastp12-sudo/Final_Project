@@ -125,13 +125,13 @@ for z in ZLEV + [T]:
     bv.text(3.2, z - 0.05, 'DWL' if dw else '%.1f' % z, 1.5, 'TEXTO', 'L')
 for y in YBUT:
     for sg in (-1, 1): bv.line(sg * y, 0, sg * y, 3.3, 'BUTTOCKS', lw=9, lt='DASHED')
-    bv.text(y, 3.35, 'B%.1f' % y, 1.4, 'TEXTO', 'C')
+    bv.text(y + (0.12 if y == 0.5 else 0), 3.35, 'B%.1f' % y, 1.4, 'TEXTO', 'C')
 for x in list(range(0, 21)):
     sec = c.seccion(float(x)); sg = -1 if x < 10 else 1
     pts = [(sg * sec[0][0], sec[0][1]), (sg * sec[1][0], sec[1][1]), (sg * sec[2][0], sec[2][1]), (0, sec[3][1])]
     bv.poly(pts, 'CASCO' if x % 2 == 0 else 'CUADERNAS', lw=25 if x % 2 == 0 else 13)
     if x % 4 == 0:
-        bv.text(sg * (sec[2][0] + 0.05), sec[2][1] + 0.05 + 0.2 * ((x // 4) % 2), '#%d' % (2 * x), 1.5, 'TEXTO', 'C')
+        bv.text(sg * (sec[2][0] + 0.05), sec[2][1] + 0.05 + 0.2 * ((x // 4) % 2) + (0.22 if x >= 36 else 0), '#%d' % (2 * x), 1.5, 'TEXTO', 'C')
 bv.text(-1.6, 3.55, 'ESTACIONES #0 a #18 (popa)', 1.8, 'TEXTO', 'C')
 bv.text(1.6, 3.55, '#20 a #40 (proa)', 1.8, 'TEXTO', 'C')
 cota_h(bv, -3.0, 3.0, 0, 'B = 6 000', -0.55)
@@ -167,17 +167,19 @@ paper(msp, tx, ty - 6 * len(sel) - 13, "'-' : la sección no corta esa altura (b
 # ---------------------------------------------------------------- Datos hidrostáticos y notas
 dx, dy = 245, 100
 paper_rect(msp, dx, dy, dx + 185, dy + 49, 'TABLA', 25)
-paper(msp, dx + 3, dy + 43, 'DATOS DE FORMA (T = 0,980 m, agua de mar 1,025, asiento 0)', 2.6, 'TEXTO')
+paper(msp, dx + 3, dy + 43, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)', 2.6, 'TEXTO')
 datos = ['LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m',
-         'Desplazamiento 34,88 t (34,03 m3)   CB 0,337  CP 0,711  CM 0,474  CWP 0,752',
-         'LCB 8,385 m (0,430 Lw)  LCF 8,057 m  KB 0,691  BMt 4,002  KMt 4,693 m',
+         'Hidrostática de referencia T 0,980 m: 34,88 t (34,03 m3)  CB 0,337  CP 0,711  CM 0,474  CWP 0,752',
+         'LCB 8,385 m (0,430 Lw)  LCF 8,057 m  KB 0,691  BMt 4,002  KMt 4,693 m (sin asiento)',
+         'Condición de diseño (plena carga): 35,23 t, T 0,978 m (asiento 8 cm); KMt 4,83 m con asiento',
          'TPC 0,795 t/cm   MTC 0,951 t·m/cm   Awp 77,6 m2   S mojada 84,1 m2',
          'Deadrise 16 grados (espejo) / 20 (media nave); pantoques duros; rake de espejo 4 grados',
-         'Z Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
+         'Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
 for i, t in enumerate(datos):
-    paper(msp, dx + 3, dy + 36 - 5.5 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
+    paper(msp, dx + 3, dy + 37 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
 paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-30, A4-20).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 10, 'Casco de forma preliminar C0: a refinar con Maxsurf (C1). Todas las cotas de líneas en m.', 2.0, 'TEXTO')
+paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil). Tabla completa de offsets (cada 0,5 m): offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')
 barra_escala(msp, dx, dy - 28)
 
 # Leyenda de capas
@@ -193,5 +195,5 @@ for i, (ly_, tx_) in enumerate(leg):
     yy = 140 - 4.6 * i
     paper_line(msp, 447, yy + 1, 460, yy + 1, ly_, lw=35)
     paper(msp, 462, yy, tx_, 2.0, 'TEXTO')
-exportar(doc, OUT, W, H)
+exportar(doc, OUT, W, H, recortes={'perfil_planta': (10, 180, 440, 410), 'cuadernas': (462, 268, 594, 412), 'offsets_datos': (10, 20, 440, 200)})
 print('ok')
