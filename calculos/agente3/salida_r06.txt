@@ -1,0 +1,6 @@
+areas de embarco (arreglo_general.json): popa x=0.0-7.0 39.4 m2 (7.0 m de largo) ; proa x=13.5-20.0 25.3 m2 (6.5 m)
+piso de cabina z=3.05 m: S_POP (crujia, mamparo popel) umbral 595 mm (req 400); S_LAT (proa de cabina, x=10,55) umbral 592 mm (req 450) -> cumple; dKG ~ -0 mm (masas sobre piso 6.63 t)
+piso de cabina z=3.00 m: S_POP (crujia, mamparo popel) umbral 545 mm (req 400); S_LAT (proa de cabina, x=10,55) umbral 542 mm (req 450) -> cumple; dKG ~ -9 mm (masas sobre piso 6.63 t)
+piso de cabina z=2.95 m: S_POP (crujia, mamparo popel) umbral 495 mm (req 400); S_LAT (proa de cabina, x=10,55) umbral 492 mm (req 450) -> cumple; dKG ~ -19 mm (masas sobre piso 6.63 t)
+piso de cabina z=2.90 m: S_POP (crujia, mamparo popel) umbral 445 mm (req 400); S_LAT (proa de cabina, x=10,55) umbral 442 mm (req 450) -> NO cumple; dKG ~ -28 mm (masas sobre piso 6.63 t)
+Escalon en circulacion de cubierta: el umbral esta en la puerta (casillaje), no en la cubierta de embarco; la cubierta x=0-7,0 y x=13,5-20 es corrida (4.4.2.1).

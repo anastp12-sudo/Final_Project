@@ -1,0 +1,20 @@
+Regresion T-LOA a LOA=21.0: 1.575 m (sigma 0.207, n=33, R2=0.26)
+  T casco 0.980 m: -38 %  = -2.9 sigma
+  T total con helices 1.152 m: -27 %  = -2.0 sigma
+
+CB implicito de los modelos si T_casco = T_pub - 0,55 m [EST] (b = B-0,5; rho 1,025):
+  M1 ORC 181       T_pub 1.55  T_casco_est 1.00  T_casco/Lw 0.057  CB_est 0.314
+  M2 ORC 156       T_pub 1.42  T_casco_est 0.87  T_casco/Lw 0.058  CB_est nan
+  M3 Cheoy Lee 15  T_pub 1.35  T_casco_est 0.80  T_casco/Lw 0.059  CB_est nan
+  Holyhead 15 m    T_pub 1.30  T_casco_est 0.75  T_casco/Lw 0.052  CB_est 0.501
+  Naiad 17.3       T_pub 1.50  T_casco_est 0.95  T_casco/Lw 0.063  CB_est 0.282
+  PROYECTO         T_tot 1.15  T_casco 0.98  T_casco/Lw 0.050  CB 0,337 (calculado)
+
+T casco necesario para el volumen de diseno segun CB (V/(Lw*bwl*T)):
+  CB 0.337: T casco 0.98 m ; T total (con 0,172 m de helice) 1.15 m
+  CB 0.300: T casco 1.10 m ; T total (con 0,172 m de helice) 1.27 m
+  CB 0.280: T casco 1.18 m ; T total (con 0,172 m de helice) 1.35 m
+  CB 0.250: T casco 1.32 m ; T total (con 0,172 m de helice) 1.49 m
+  CB 0.220: T casco 1.50 m ; T total (con 0,172 m de helice) 1.67 m
+
+Margen frente al limite de canal 1,5 m [EST]: 0.35 m ; calado a popa con 8 cm de asiento: 1,014 m casco (informe)

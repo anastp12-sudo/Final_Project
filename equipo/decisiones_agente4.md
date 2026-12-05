@@ -427,3 +427,68 @@ Valores no cerrados: Series 62/Mercier a 12–16 kn; fichas reales de reductor a
 
 ## Pedidos al Agente 2 (nuevos, C0.4.6)
 - Ficha del reductor angular ZF 665 (o equivalente): peso, descenso del eje de salida, rendimiento ηG; altura cigüeñal–cárter y peso de Scania DI13 / Volvo D16MH; coeficientes de Series 62/Compton para 12–16 kn.
+
+
+---
+# Respuesta a revisión C0 (R-xx) – Agente 4 (2026-12-05)
+Reproducir: `cd calculos/agente4/revision_c0 && python3 canon_c0.py && python3 tanques_dxf_maxsurf.py` (salidas en `revision_c0/salida/`: `canon_c0.txt`, `tanques_espacios_3d.dxf`, `tanques_maxsurf.csv`). R-05..R-08, R-10, R-12: Agente 3. **Estado de todo lo de esta sección: propuesta A4 (pendiente de ratificar A3); no cambia ningún resultado de A4-20, solo fija definiciones.**
+
+## Tabla "Valores canónicos C0" (única; el Agente 5 usa SOLO estos valores en informe y planos)
+| ID | Variable | Valor canónico | Condición / definición | Fuente / cálculo |
+|---|---|---|---|---|
+| C0-01 | **Δ de diseño** | **35,23 t** (∇ = 34,37 m³ a ρ 1,025) | **Plena carga de diseño**: 11 personas, consumibles 100 %, residuos 100 % (= "máxima carga" de la Ordenanza 4.3.1.1) | `tanques/salida/condiciones_carga_c04.csv`; `canon_c0.txt` |
+| C0-02 | **Porte bruto DW de diseño** | **5,60 t** (5,595) = Δ − rosca | mismo estado; incluye 0,42 t de residuos | 35,234 − 29,639 |
+| C0-03 | Rosca | 29,64 t (LCG 8,566 m = 0,439 Lw; KG 1,831 m) | suma de grupos con margen 15 % | `tabla_pesos_centros_c04.csv` |
+| C0-04 | Calado de diseño T | **0,978 m** en Lw/2 (Tpp 1,018 / Tpr 0,938; asiento 0,235° = 8 cm por popa) | plena carga en equilibrio. 0,98 m es solo el calado de referencia de las hidrostáticas | `condiciones_carga_c04.csv` |
+| C0-05 | Condición de salida | Δ 34,81 t; DW 5,17 t; T 0,972 m; LCG 8,171 m (0,419 Lw); KG 1,853 m; LCG−LCB −0,22 m (−1,13 % Lw) | consumibles 100 %, residuos 0 %: **condición para GMt, trimado y planos** | idem |
+| C0-06 | Llegada | Δ 31,74 t; T 0,946 m; LCG 8,615 m; KG 1,878 m; +1,05 % Lw | consumibles 10 %, residuos 100 % | idem |
+| C0-07 | Potencia a 21 kn | R 41,3 kN; P_E 446 kW; P_B calma 809 kW; **P_B,serv 930 kW** (+15 %); MCR req. 1 034 kW; instalada 2 × 519 = 1 038 kW | Δ 35,23 t (Savitsky acotado, ηG 0,97) | `canon_c0.txt`, A4-20 |
+| C0-08 | Consumo a 21 kn | **235 L/h = 11,2 L/MN** (200 kg/h) | 930 kW × 0,215 kg/kWh ÷ 0,85 kg/L ; ÷ 21 kn | `canon_c0.txt` |
+| C0-09 | Autonomía a 21 kn | **364 MN totales** (sin reserva) ; **304 MN con reserva 20 %** | 4 083 L útiles ÷ 11,21 L/MN ; ÷ 1,2 | idem |
+| C0-10 | Misión 300 MN | 3 362 L (14,29 h); con +20 % = 4 034 L ≤ 4 083 L (margen 49 L); reserva real 721 L = 21,5 % | cumple consigna | idem |
+| C0-11 | Hidrostática de referencia (T = 0,980 m, sin asiento) | Δ 34,88 t (∇ 34,03 m³); LCB 8,385 m (0,430 Lw); KB 0,691; BMt 4,002; **KMt 4,693 m** | es el casco a calado de referencia, **no** una condición de carga | Anexo B (agregar fila, R-18) |
+| C0-12 | **KMt de diseño** | **4,834 m** (salida y plena carga, con el asiento de equilibrio); 4,517 m (llegada) | KMt de la flotación real con asiento | `cierre_kg_lcg_trim_c04.txt` |
+| C0-13 | **GMt de diseño (sólido)** | **2,98 m** salida (= 4,834 − 1,853); 3,00 m plena carga; 2,64 m llegada | KMt con asiento − KG de la condición | idem |
+| C0-14 | GMt cota inferior (sin asiento) | 2,84 m (= 4,693 − 1,853, hidrostática T 0,98) | informar como "cota conservadora" junto al anterior | `canon_c0.txt` |
+| C0-15 | KG por suma de pesos | 1,853 m salida (KG/D 0,756); KG/D estándar 0,60–0,80 [EST] | ver R-09 | `canon_c0.txt` |
+
+## R-02 | Δ y DW: qué es cada valor
+| Valor | Qué representa | Dónde se usa (y dónde NO) |
+|---|---|---|
+| **35,23 t** (DW 5,60) | Plena carga de diseño, residuos 100 % | **Δ de diseño**: Ordenanza 4.3.1.1/4.3.3, Savitsky/EQ12–19, potencia, Lw/∇^(1/3) |
+| 34,81 t (DW 5,17) | Salida: consumibles 100 %, residuos 0 % | GMt, trimado, LCG, tabla 2.10, planos de arreglo |
+| 34,88 t (DW 5,25) | Cierre ascendente de A4-08 (rosca 29,64 + DW previo al layout de tanques) y casco a T = 0,980 m (hidrostática exacta 34,884 t) | Solo historia del cierre y Anexo B. DW 5,25 t es previo al arreglo (comb. 3,471 → 3,525 t, aceite 0,187 → 0,107, agua 0,148 → 0,200, residuos 0,100 → 0,424 t) |
+| 34,90 t | Interpolación lineal 0,95–1,00 del Anexo B (error de interpolación de +0,02 t): **no es un valor de diseño** | eliminar; reemplazar por 34,88 en 2.11 y poner fila T = 0,98 en Anexo B |
+| 31,74 t | Llegada (10 %) | verificación de trimado/GMt |
+| 29,64 t | Rosca | pesos |
+
+Tabla de condiciones (rosca 29,639 t; DW = Δ − rosca): plena carga 35,234 / 5,595 / T 0,978 m; salida 34,810 / 5,171 / 0,972; media 33,082 / 3,44 / 0,958 (fb 2 092–2 095 mm: **usar 0,958 m**, el 0,955 es redondeo de una corrida previa); llegada 31,741 / 2,102 / 0,946; rosca 29,639 / 0 / calado sin asiento 0,912 m. **"+0,9 cm"**: 35,234 − 34,884 = 0,35 t ÷ TPC 0,795 t/cm = **0,4 cm** (sin asiento: 0,984 m); con el asiento de equilibrio T(Lw/2) = 0,978 m, por eso resulta menor que 0,98 m (es calado en Lw/2 con 8 cm de asiento). **Savitsky se corrió con 35,23 t**; EQ17 debe usar 35,2 t. Ordenanza: ∇ = 34,37 m³, Lw/∇^(1/3) = 5,997 ≈ 6,00 (con 34,03 m³ da 6,017; ambos cumplen); 4.3.3.1 (v/√Lw = 4,76) es solo control.
+
+## R-03 | Cadena única de potencia, consumo y autonomía
+P_E = R·V = 41,3 kN × 10,803 m/s = 446 kW; P_B,calma = 809 kW (η_total 0,552); P_B,serv = 809 × 1,15 = **930 kW** → ṁ = 930 × 0,215 = 200,0 kg/h → Q = 200,0/0,85 = **235,3 L/h** → q = 235,3/21 = **11,21 L/MN** → autonomía = 4 083/11,21 = **364 MN** (304 MN con la reserva del 20 %).
+Origen de los demás números (todos explicables, ninguno es de diseño): **919 kW / 232 L/h / 11,1 L/MN / 369 MN** = corrida A3 de `autonomia_c04.txt` con Δ salida 34,81 t (−1,2 % de Δ); **934 kW / 238 L/h / 11,3 L/MN / 360–363 MN** = A4-11, con el cierre previo (Δ 34,88 t, V1 anterior): con él se dimensionó el tanque, 300 × 11,34 × 1,2 = 4 083 L, que es 1,2 % conservador respecto de 11,21. **Nota para 2.9:** "los 4 083 L se dimensionaron con 934 kW; la cadena final con Δ 35,23 t da 930 kW y 11,2 L/MN: el tanque cumple con margen 49 L". 41,3 kN (Δ 35,23) vs 40,8 kN (Δ 34,81 en A3): ambos correctos, distinta condición. El % de reserva en el traslado a Recalada: 350 MN × 11,21 = 3 924 L = 96 % (no 95 %). Ciclo Bahía Blanca: 100 MN ≈ 1 121 L (usar 11,2 L/MN). Recalada–BA 260 MN: 2 914 L = 71 % (R-16c). (P_B de 930 kW con 11,2 L/MN, no 11,1.)
+Corrección sobre mi propuesta de R-03 del Agente 6: sus valores "930 kW, 232 L/h, 11,1 L/MN, 369 MN" no son coherentes entre sí (930 kW da 235 L/h); el canónico es el de arriba.
+
+## R-04 | KMt y GMt
+- KMt = KB + BMt (BMt = I_T/∇), por integración Simpson (`casco.hidrostaticas`). Sin asiento a T = 0,980: 0,691 + 4,002 = **4,693 m**. Con el asiento de equilibrio de la salida (+0,247° por popa, mismo ∇): KB 0,691 + BMt 4,143 = **4,834 m**. El aumento (+0,141 m, +3 %) es solo de BMt: I_T +3,5 % porque la popa inclinada sumerge secciones más anchas (I_T ∝ y³ pesa la popa; Awp apenas +0,5 %, 77,6 → 78,0 m²). La comprobación es numérica de la geometría A3, no un ajuste; por la sensibilidad (casco de pantoques duros con espejo ancho, 3 puntos por sección) se informa **también la cota sin asiento**.
+- **Canónico**: GMt (salida) = KMt_equilibrio − KG = 4,834 − 1,853 = **2,98 m**; sin asiento (T 0,98, hidrostática de referencia) 2,84 m; sin asiento a T 0,972: 2,83 m. Llegada (asiento negativo, BMt baja): KMt 4,517, GMt 2,64 m (sin asiento 2,76).
+- LCG − LCB: se usa LCB de la flotación a calado de la condición sin asiento (salida 8,391 m → −0,220 m = −1,13 % Lw; con LCB 8,385 de T 0,98 sería −0,214 m = −1,10 %). La tabla 2.10 debe llevar las columnas LCB(T,sin asiento) y KMt de cada condición (8,386–8,410 m; 4,834/4,834/4,663/4,517). Plano AG: rotular "KMt 4,83 m (con asiento) / GMt 2,98 m (salida); sin asiento 4,69/2,84 m".
+
+## R-09 | KG "estándar" independiente vs KG por suma de pesos
+No hay fuente verificada en `fuentes/` para KG/D (`metodos_ampliacion.md`: "KG típico: no hay fuente verificada"); los rangos son **[EST]** de práctica (lanchas rápidas/semiplaneantes; Watson/Parsons, Larsson–Eliasson no verificados) y no se presentan como dato firme.
+| Método | KG (m) | Observación |
+|---|---|---|
+| KG/D = 0,70 (rango 0,60–0,80) [EST] | 1,72 (1,47–1,96) | D = 2,45 m |
+| KG/T = 1,6–2,2 [EST] | 1,57–2,16 | T 0,98 m |
+| Cierre A4-08 sin arreglo (KG/D 0,67) | 1,65 | grupos con superestructura simple |
+| **Suma de pesos final (salida)** | **1,853** (KG/D 0,756; KG/T 1,89; KG/B 0,31) | dentro del rango; +8 % sobre el estándar 0,70 D |
+Causa del paso 1,65 → 1,853 m (+0,20 m, +12 %): cabina elevada (piso z 3,05 m para umbral y E3 alta), superestructura 2,94 t a KG 3,60 m, butacas 1,85 t a 3,00 m, HVAC 0,35 t a 2,85 m, combustible a 1,44 m. No es un error del "estándar": el arreglo es pesado en altura; el KG queda 8 % sobre el medio del rango y 5 % bajo su techo. Compatibilidad con la carena: KG − KB = 1,16 m; KMt − KG = 2,84–2,98 m ⇒ no limita la estabilidad (el GMt alto es característico del casco de B = 6 m, BMt 4,0 m). Bajar el piso de cabina 50 mm (R-06) reduce el KG solo 0,007 m (despreciable).
+
+## R-01 (parte A4) | Modelo 3D de tanques y espacios
+- `calculos/agente4/revision_c0/salida/tanques_espacios_3d.dxf` (R2010, m, INSUNITS 6; ejes del casco: x desde el espejo + proa, y + estribor, z desde la base): 8 tanques + 6 espacios como sólidos cerrados (9 secciones transversales como POLYLINE 3D cerradas + 3DFACE laterales y tapas = 3 072 caras), **recortados por el forro del casco y el espejo** (mismos polígonos que `tanques.py`); capas `TQ_<nombre>` (8), `ESP_E1…E6`, `REF_EJES` (Ppp/Ppr). Comprobación: volumen por secciones COMB_ES 2,170 m³ (vs 2,181, −0,5 %), E3 48,33 m³ (vs 48,74, −0,9 %: muestreo).
+- `.../salida/tanques_maxsurf.csv`: por tanque/espacio, límites (x_popa, x_proa, y_babor, y_estribor, z_fondo, z_tope), densidad del fluido (t/m³), V geométrico (m³), `permeabilidad_tanque_Maxsurf` (0,97 = factor estructural [EST] de tanques; en espacios, la de inundación), llenado máx 0,98, permeabilidad de inundación vacío 0,95 / lleno 0 [EST], capa DXF, material y nota. Permeabilidades de espacios [EST, A4-14]: E1 0,95; E2 0,85; E3 0,85; E4 0,95; E5 0,60; E6 0,95 (sin verificar en `fuentes/`; pedido al Agente 2 ya anotado).
+- **Pasos para Maxsurf Stability** (para el `LEEME_Maxsurf.md` del Agente 5): (1) Modeler: importar `casco_3d.dxf` (curvas) y rearmar el casco; Frame of Reference: Ppp 0,000, Ppr 19,500, base 0; Coefficients: Lw 19,50 m, T 0,98 m. (2) Stability: Tanks → "Create tank from DXF/geometry" o importar `tanques_espacios_3d.dxf` y asignar cada capa `TQ_*` a un tanque; si la importación DXF de sólidos falla, crear cada tanque como caja con los límites del CSV (la intersección con el casco la hace Maxsurf con "Clip to hull"). (3) Para cada tanque cargar densidad y permeabilidad del CSV; llenado 98 %. (4) Espacios `ESP_E*` como compartimientos de inundación con su permeabilidad. (5) Cargar las condiciones de `condiciones_carga_c04.csv`/`tabla_pesos_centros_c04.csv`. Los centros esperados están en `tanques/salida/resumen_tanques.csv` para comparar.
+
+## Debate con Agente 3 (R-xx) y pedidos
+- A3: confirmar que adopta **35,23 t / T 0,978 m como Δ de diseño** y 34,81 t como salida en `valores_finales_C0.md`, y KMt 4,834 con asiento (+4,693 sin asiento) en `arreglo_general`/plano AG (R-04). Sin cambios en tu geometría.
+- Pedido al Agente 2: fuente verificable de KG/D (Watson/Parsons, Larsson–Eliasson o fichas de lanchas con GM/KG) y de permeabilidades (HSC Code 2000, SOLAS II-1) para sustituir los [EST].

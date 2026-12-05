@@ -1,0 +1,9 @@
+coef,objetivo_inicial,resultado,ref_min,ref_max,fuente/estado
+"CB (casco, T de trazado)",0.36,0.337,0.3,0.45,[EST] semiplaneantes pantoque duro; sin tabla verificada
+CP,0.68,0.711,0.62,0.75,[EST] Larsson-Eliasson/Compton (NV)
+CM,0.53,0.474,0.45,0.65,"[EST]; CM<=~0,5 con V y pantoque cerca de la flotacion (cota calculada)"
+CWP,0.78,0.752,0.75,0.85,[EST] popa de espejo ancha (NV)
+LCB (% Lw desde espejo),42.0,43.0,38,46,"[EST] Savitsky/Blount: LCG 0,40-0,45 L (NV); Lk<Lw exige <= ~0,40-0,42"
+Lw/b,,3.687,3.0,5.0,V: Ord. 4.3.1.3
+b/T (flotacion),,5.397,1.72,10.21,"V: serie Sklad (Varda 2012, F05)"
+Lw/V^(1/3),,6.017,4.2,99,V: Ord. 4.3.1.1

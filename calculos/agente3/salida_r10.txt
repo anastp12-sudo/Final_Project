@@ -1,0 +1,67 @@
+A4 canonico a 21 kn: 235.2 L/h, 11.20 L/MN (autonomia_c04.csv, corrida previa: 232.4 L/h); combustible util 4083 L
+BB-Recalada circulo maximo 352 MN (cruza la provincia de Buenos Aires: NO navegable); derrota costera por Quequen-Mar del Plata-Cabo San Antonio 398 MN (+5 % de resguardo 418 MN) [EST]
+  tramos: BB-Quequen 152, Quequen-MdP 65, MdP-C.S.Antonio 110, C.S.Antonio-Recalada 71 MN
+BB-Buenos Aires en linea recta 313 MN (= 'findaport ~320 MN': distancia entre dos puertos, no derrota de lancha)
+
+== Bahia Blanca, d = 20 MN a la estacion [EST] ==
+tramo                                              MN    kn      h      L
+Salida del puerto de asiento y canal interior (ida)    3.0  10.0   0.30     24
+Transito a 21 kn hacia la estacion (ida)         17.0  21.0   0.81    190
+Transito a 21 kn de regreso                      17.0  21.0   0.81    190
+Canal interior y entrada al puerto (vuelta)       3.0  10.0   0.30     24
+Preparacion, zarpada y atraque (2 x 0,25 h)       0.0   0.0   0.50      4
+Aproximacion y maniobra de embarco/desembarco (2 x 0,25 h, ~5 kn)    0.0   0.0   0.50     18
+Espera en estacion                                0.0   0.0   0.25      4
+TOTAL                                            40.0         3.47    454   (11.4 L/MN medio; 11 % del util)
+  % del tiempo: canal 10 17 %, 21 47 %, atraque 14 %, maniobra 5 14 %, espera/ralenti 7 %
+
+== Bahia Blanca, d = 35 MN a la estacion [EST] ==
+tramo                                              MN    kn      h      L
+Salida del puerto de asiento y canal interior (ida)    3.0  10.0   0.30     24
+Transito a 21 kn hacia la estacion (ida)         32.0  21.0   1.52    358
+Transito a 21 kn de regreso                      32.0  21.0   1.52    358
+Canal interior y entrada al puerto (vuelta)       3.0  10.0   0.30     24
+Preparacion, zarpada y atraque (2 x 0,25 h)       0.0   0.0   0.50      4
+Aproximacion y maniobra de embarco/desembarco (2 x 0,25 h, ~5 kn)    0.0   0.0   0.50     18
+Espera en estacion                                0.0   0.0   0.25      4
+TOTAL                                            70.0         4.90    790   (11.3 L/MN medio; 19 % del util)
+  % del tiempo: canal 10 12 %, 21 62 %, atraque 10 %, maniobra 5 10 %, espera/ralenti 5 %
+
+== Bahia Blanca, d = 50 MN a la estacion [EST] ==
+tramo                                              MN    kn      h      L
+Salida del puerto de asiento y canal interior (ida)    3.0  10.0   0.30     24
+Transito a 21 kn hacia la estacion (ida)         47.0  21.0   2.24    526
+Transito a 21 kn de regreso                      47.0  21.0   2.24    526
+Canal interior y entrada al puerto (vuelta)       3.0  10.0   0.30     24
+Preparacion, zarpada y atraque (2 x 0,25 h)       0.0   0.0   0.50      4
+Aproximacion y maniobra de embarco/desembarco (2 x 0,25 h, ~5 kn)    0.0   0.0   0.50     18
+Espera en estacion                                0.0   0.0   0.25      4
+TOTAL                                           100.0         6.33   1126   (11.3 L/MN medio; 28 % del util)
+  % del tiempo: canal 10 9 %, 21 71 %, atraque 8 %, maniobra 5 8 %, espera/ralenti 4 %
+
+== Rio de la Plata, Buenos Aires - Recalada - Buenos Aires (2 x 130 MN) ==
+tramo                                              MN    kn      h      L
+Dársena/canal de acceso, limite de velocidad (ida) [EST 15 MN a 10 kn]   15.0  10.0   1.50    120
+Transito a 21 kn (ida)                          115.0  21.0   5.48   1288
+Transito a 21 kn (vuelta)                       115.0  21.0   5.48   1288
+Canal de acceso y Dársena (vuelta)               15.0  10.0   1.50    120
+Atraque y zarpada (2 x 0,25 h)                    0.0   0.0   0.50      4
+Maniobra de embarco/desembarco en Recalada (2 x 0,25 h)    0.0   0.0   0.50     18
+Espera en Zona de Espera                          0.0   0.0   0.50      8
+TOTAL                                           260.0        15.45   2845   (10.9 L/MN medio; 70 % del util)
+  % del tiempo: canal 10 19 %, 21 71 %, atraque 3 %, maniobra 5 3 %, espera/ralenti 3 %
+
+== Recalada: lanzadera pontón/buques, 10 MN por tramo [EST] ==
+tramo                                              MN    kn      h      L
+Pontón -> buque (ida), 10 MN                     10.0  21.0   0.48    112
+Buque -> pontón (vuelta), 10 MN                  10.0  21.0   0.48    112
+Aproximación y transferencia por escala (2 x 0,25 h)    0.0   0.0   0.50     18
+Espera / abarloado al pontón                      0.0   0.0   0.50      8
+TOTAL                                            20.0         1.95    249   (12.5 L/MN medio; 6 % del util)
+  % del tiempo: 21 49 %, maniobra 5 26 %, espera/ralenti 26 %
+
+Traslado BB-Recalada por derrota costera ~418 MN a 21 kn: 19.9 h, 4678 L = 115 % del util -> NO alcanza con reserva 20 % (364 MN totales): requiere una escala (Quequen a 152 MN o Mar del Plata a 217 MN desde BB)
+
+Capacidad del servicio [EST]: 8 practicos por viaje; un viaje BB d=50 MN atiende hasta 4 buques (1 entrada + 1 salida c/u).
+Duracion de ciclo BB (d=50): 6.3 h -> max 3.8 ciclos/dia por lancha (24 h); con 2/3 de disponibilidad operativa: 2.5
+Combustible por ciclo BB d=50: 1126 L -> 3.6 ciclos con el util; reabastecer cada 3 ciclos (~3379 L = 83 %)
