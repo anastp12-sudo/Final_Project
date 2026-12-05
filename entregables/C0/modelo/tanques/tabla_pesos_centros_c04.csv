@@ -1,121 +1,79 @@
 condicion,item,peso_t,LCG_m,TCG_m,VCG_m
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",casco,14.333,8.970,0.000,1.350
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",superestructura,2.935,10.250,0.000,3.950
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",maquinaria_motores_y_reductores,2.958,7.250,0.000,1.228
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",maquinaria_lineas_helices_timones,0.874,3.000,0.000,0.400
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",sistemas_electricos,0.710,3.800,0.000,1.200
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",margen_de_diseno,3.475,8.780,0.000,1.750
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",personas y equipaje (11),1.015,9.900,0.000,3.750
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",equipos de seguridad removibles,0.275,15.000,0.000,2.951
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",viveres,0.050,8.000,0.000,3.400
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",COMB_ES,1.791,3.790,2.360,1.442
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",COMB_BR,1.791,3.790,-2.360,1.442
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",AGUA_DULCE,0.200,11.595,1.256,0.674
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",AGUAS_GRISES,0.100,11.591,-1.169,0.584
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",ACEITE_SUCIO,0.108,3.850,0.800,1.029
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",SENTINAS_LODOS,0.095,9.102,0.000,0.217
-"Plena carga de diseno (consumibles 100 %, residuos 100 %)",TOTAL,34.901,8.167,-0.000,1.820
-"Salida (consumibles 100 %, residuos 0 %)",casco,14.333,8.970,0.000,1.350
-"Salida (consumibles 100 %, residuos 0 %)",superestructura,2.935,10.250,0.000,3.950
-"Salida (consumibles 100 %, residuos 0 %)",maquinaria_motores_y_reductores,2.958,7.250,0.000,1.228
-"Salida (consumibles 100 %, residuos 0 %)",maquinaria_lineas_helices_timones,0.874,3.000,0.000,0.400
-"Salida (consumibles 100 %, residuos 0 %)",sistemas_electricos,0.710,3.800,0.000,1.200
-"Salida (consumibles 100 %, residuos 0 %)",sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
-"Salida (consumibles 100 %, residuos 0 %)",sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
-"Salida (consumibles 100 %, residuos 0 %)",sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
-"Salida (consumibles 100 %, residuos 0 %)",habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
-"Salida (consumibles 100 %, residuos 0 %)",equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
-"Salida (consumibles 100 %, residuos 0 %)",equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-"Salida (consumibles 100 %, residuos 0 %)",margen_de_diseno,3.475,8.780,0.000,1.750
-"Salida (consumibles 100 %, residuos 0 %)",personas y equipaje (11),1.015,9.900,0.000,3.750
-"Salida (consumibles 100 %, residuos 0 %)",equipos de seguridad removibles,0.275,15.000,0.000,2.951
-"Salida (consumibles 100 %, residuos 0 %)",viveres,0.050,8.000,0.000,3.400
-"Salida (consumibles 100 %, residuos 0 %)",COMB_ES,1.791,3.790,2.360,1.442
-"Salida (consumibles 100 %, residuos 0 %)",COMB_BR,1.791,3.790,-2.360,1.442
-"Salida (consumibles 100 %, residuos 0 %)",AGUA_DULCE,0.200,11.595,1.256,0.674
-"Salida (consumibles 100 %, residuos 0 %)",ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
-"Salida (consumibles 100 %, residuos 0 %)",AGUAS_NEGRAS,0.000,10.700,0.000,0.000
-"Salida (consumibles 100 %, residuos 0 %)",AGUAS_GRISES,0.000,11.600,0.000,0.000
-"Salida (consumibles 100 %, residuos 0 %)",ACEITE_SUCIO,0.000,3.850,0.000,0.900
-"Salida (consumibles 100 %, residuos 0 %)",SENTINAS_LODOS,0.000,9.100,0.000,0.000
-"Salida (consumibles 100 %, residuos 0 %)",TOTAL,34.477,8.160,0.005,1.835
-"Media carga (consumibles 50 %, residuos 50 %)",casco,14.333,8.970,0.000,1.350
-"Media carga (consumibles 50 %, residuos 50 %)",superestructura,2.935,10.250,0.000,3.950
-"Media carga (consumibles 50 %, residuos 50 %)",maquinaria_motores_y_reductores,2.958,7.250,0.000,1.228
-"Media carga (consumibles 50 %, residuos 50 %)",maquinaria_lineas_helices_timones,0.874,3.000,0.000,0.400
-"Media carga (consumibles 50 %, residuos 50 %)",sistemas_electricos,0.710,3.800,0.000,1.200
-"Media carga (consumibles 50 %, residuos 50 %)",sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
-"Media carga (consumibles 50 %, residuos 50 %)",sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
-"Media carga (consumibles 50 %, residuos 50 %)",sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
-"Media carga (consumibles 50 %, residuos 50 %)",habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
-"Media carga (consumibles 50 %, residuos 50 %)",equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
-"Media carga (consumibles 50 %, residuos 50 %)",equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-"Media carga (consumibles 50 %, residuos 50 %)",margen_de_diseno,3.475,8.780,0.000,1.750
-"Media carga (consumibles 50 %, residuos 50 %)",personas y equipaje (11),1.015,9.900,0.000,3.750
-"Media carga (consumibles 50 %, residuos 50 %)",equipos de seguridad removibles,0.275,15.000,0.000,2.951
-"Media carga (consumibles 50 %, residuos 50 %)",viveres,0.025,8.000,0.000,3.400
-"Media carga (consumibles 50 %, residuos 50 %)",COMB_ES,0.896,3.798,2.322,1.188
-"Media carga (consumibles 50 %, residuos 50 %)",COMB_BR,0.896,3.798,-2.322,1.188
-"Media carga (consumibles 50 %, residuos 50 %)",AGUA_DULCE,0.100,11.591,1.169,0.584
-"Media carga (consumibles 50 %, residuos 50 %)",ACEITE_LIMPIO,0.053,3.850,-0.800,0.964
-"Media carga (consumibles 50 %, residuos 50 %)",AGUAS_NEGRAS,0.061,10.695,-1.113,0.522
-"Media carga (consumibles 50 %, residuos 50 %)",AGUAS_GRISES,0.050,11.589,-1.090,0.521
-"Media carga (consumibles 50 %, residuos 50 %)",ACEITE_SUCIO,0.054,3.850,0.800,0.964
-"Media carga (consumibles 50 %, residuos 50 %)",SENTINAS_LODOS,0.048,9.104,0.000,0.159
-"Media carga (consumibles 50 %, residuos 50 %)",TOTAL,32.720,8.400,-0.000,1.837
-"Llegada (consumibles 10 %, residuos 100 %)",casco,14.333,8.970,0.000,1.350
-"Llegada (consumibles 10 %, residuos 100 %)",superestructura,2.935,10.250,0.000,3.950
-"Llegada (consumibles 10 %, residuos 100 %)",maquinaria_motores_y_reductores,2.958,7.250,0.000,1.228
-"Llegada (consumibles 10 %, residuos 100 %)",maquinaria_lineas_helices_timones,0.874,3.000,0.000,0.400
-"Llegada (consumibles 10 %, residuos 100 %)",sistemas_electricos,0.710,3.800,0.000,1.200
-"Llegada (consumibles 10 %, residuos 100 %)",sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
-"Llegada (consumibles 10 %, residuos 100 %)",sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
-"Llegada (consumibles 10 %, residuos 100 %)",sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
-"Llegada (consumibles 10 %, residuos 100 %)",habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
-"Llegada (consumibles 10 %, residuos 100 %)",equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
-"Llegada (consumibles 10 %, residuos 100 %)",equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-"Llegada (consumibles 10 %, residuos 100 %)",margen_de_diseno,3.475,8.780,0.000,1.750
-"Llegada (consumibles 10 %, residuos 100 %)",personas y equipaje (11),1.015,9.900,0.000,3.750
-"Llegada (consumibles 10 %, residuos 100 %)",equipos de seguridad removibles,0.275,15.000,0.000,2.951
-"Llegada (consumibles 10 %, residuos 100 %)",viveres,0.005,8.000,0.000,3.400
-"Llegada (consumibles 10 %, residuos 100 %)",COMB_ES,0.179,3.856,2.195,0.954
-"Llegada (consumibles 10 %, residuos 100 %)",COMB_BR,0.179,3.856,-2.195,0.954
-"Llegada (consumibles 10 %, residuos 100 %)",AGUA_DULCE,0.020,11.584,1.020,0.466
-"Llegada (consumibles 10 %, residuos 100 %)",ACEITE_LIMPIO,0.011,3.850,-0.800,0.913
-"Llegada (consumibles 10 %, residuos 100 %)",AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
-"Llegada (consumibles 10 %, residuos 100 %)",AGUAS_GRISES,0.100,11.591,-1.169,0.584
-"Llegada (consumibles 10 %, residuos 100 %)",ACEITE_SUCIO,0.108,3.850,0.800,1.029
-"Llegada (consumibles 10 %, residuos 100 %)",SENTINAS_LODOS,0.095,9.102,0.000,0.217
-"Llegada (consumibles 10 %, residuos 100 %)",TOTAL,31.356,8.612,-0.005,1.860
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",casco,14.333,8.970,0.000,1.350
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",superestructura,2.935,10.250,0.000,3.950
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",maquinaria_motores_y_reductores,2.958,7.250,0.000,1.228
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",maquinaria_lineas_helices_timones,0.874,3.000,0.000,0.400
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",sistemas_electricos,0.710,3.800,0.000,1.200
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",margen_de_diseno,3.475,8.780,0.000,1.750
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",personas y equipaje (11),1.015,9.900,0.000,3.750
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",equipos de seguridad removibles,0.275,15.000,0.000,2.951
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",viveres,0.013,8.000,0.000,3.400
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",COMB_ES,0.448,3.813,2.283,1.050
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",COMB_BR,0.448,3.813,-2.283,1.050
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",AGUA_DULCE,0.050,11.589,1.090,0.521
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",ACEITE_LIMPIO,0.027,3.850,-0.800,0.932
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",AGUAS_GRISES,0.100,11.591,-1.169,0.584
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",ACEITE_SUCIO,0.108,3.850,0.800,1.029
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",SENTINAS_LODOS,0.095,9.102,0.000,0.217
-"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",TOTAL,31.947,8.531,-0.004,1.846
+Plena carga (consumibles y residuos 100 %),casco,12.500,8.970,0.000,1.350
+Plena carga (consumibles y residuos 100 %),superestructura,2.935,10.250,0.000,3.950
+Plena carga (consumibles y residuos 100 %),maquinaria_motores_y_reductores,2.958,7.750,0.000,1.299
+Plena carga (consumibles y residuos 100 %),maquinaria_lineas_helices_timones,0.904,3.250,0.000,0.400
+Plena carga (consumibles y residuos 100 %),sistemas_electricos,0.710,3.800,0.000,1.200
+Plena carga (consumibles y residuos 100 %),sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
+Plena carga (consumibles y residuos 100 %),sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
+Plena carga (consumibles y residuos 100 %),sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
+Plena carga (consumibles y residuos 100 %),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
+Plena carga (consumibles y residuos 100 %),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
+Plena carga (consumibles y residuos 100 %),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
+Plena carga (consumibles y residuos 100 %),margen_de_diseno,4.033,8.780,0.000,1.750
+Plena carga (consumibles y residuos 100 %),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
+Plena carga (consumibles y residuos 100 %),personas y equipaje (11),1.015,9.900,0.000,3.750
+Plena carga (consumibles y residuos 100 %),equipos de seguridad removibles,0.275,15.000,0.000,2.951
+Plena carga (consumibles y residuos 100 %),parabrisas_vidrio_12+12,0.300,12.900,0.000,4.400
+Plena carga (consumibles y residuos 100 %),viveres,0.050,8.000,0.000,3.400
+Plena carga (consumibles y residuos 100 %),COMB_ES,1.862,3.841,2.310,1.385
+Plena carga (consumibles y residuos 100 %),COMB_BR,1.862,3.841,-2.310,1.385
+Plena carga (consumibles y residuos 100 %),AGUA_DULCE,0.200,11.595,1.256,0.674
+Plena carga (consumibles y residuos 100 %),ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
+Plena carga (consumibles y residuos 100 %),AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
+Plena carga (consumibles y residuos 100 %),AGUAS_GRISES,0.100,11.591,-1.169,0.584
+Plena carga (consumibles y residuos 100 %),ACEITE_SUCIO,0.108,3.850,0.800,1.029
+Plena carga (consumibles y residuos 100 %),SENTINAS_LODOS,0.095,9.102,0.000,0.217
+Plena carga (consumibles y residuos 100 %),TOTAL (Delta),34.490,8.231,-0.000,1.867
+Salida (residuos 0 %),casco,12.500,8.970,0.000,1.350
+Salida (residuos 0 %),superestructura,2.935,10.250,0.000,3.950
+Salida (residuos 0 %),maquinaria_motores_y_reductores,2.958,7.750,0.000,1.299
+Salida (residuos 0 %),maquinaria_lineas_helices_timones,0.904,3.250,0.000,0.400
+Salida (residuos 0 %),sistemas_electricos,0.710,3.800,0.000,1.200
+Salida (residuos 0 %),sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
+Salida (residuos 0 %),sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
+Salida (residuos 0 %),sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
+Salida (residuos 0 %),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
+Salida (residuos 0 %),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
+Salida (residuos 0 %),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
+Salida (residuos 0 %),margen_de_diseno,4.033,8.780,0.000,1.750
+Salida (residuos 0 %),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
+Salida (residuos 0 %),personas y equipaje (11),1.015,9.900,0.000,3.750
+Salida (residuos 0 %),equipos de seguridad removibles,0.275,15.000,0.000,2.951
+Salida (residuos 0 %),parabrisas_vidrio_12+12,0.300,12.900,0.000,4.400
+Salida (residuos 0 %),viveres,0.050,8.000,0.000,3.400
+Salida (residuos 0 %),COMB_ES,1.862,3.841,2.310,1.385
+Salida (residuos 0 %),COMB_BR,1.862,3.841,-2.310,1.385
+Salida (residuos 0 %),AGUA_DULCE,0.200,11.595,1.256,0.674
+Salida (residuos 0 %),ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
+Salida (residuos 0 %),AGUAS_NEGRAS,0.000,10.700,0.000,0.000
+Salida (residuos 0 %),AGUAS_GRISES,0.000,11.600,0.000,0.000
+Salida (residuos 0 %),ACEITE_SUCIO,0.000,3.850,0.000,0.900
+Salida (residuos 0 %),SENTINAS_LODOS,0.000,9.100,0.000,0.000
+Salida (residuos 0 %),TOTAL (Delta),34.066,8.224,0.005,1.883
+Llegada (10 % consumibles),casco,12.500,8.970,0.000,1.350
+Llegada (10 % consumibles),superestructura,2.935,10.250,0.000,3.950
+Llegada (10 % consumibles),maquinaria_motores_y_reductores,2.958,7.750,0.000,1.299
+Llegada (10 % consumibles),maquinaria_lineas_helices_timones,0.904,3.250,0.000,0.400
+Llegada (10 % consumibles),sistemas_electricos,0.710,3.800,0.000,1.200
+Llegada (10 % consumibles),sistemas_tuberias_y_fluidos,0.462,7.000,0.000,0.900
+Llegada (10 % consumibles),sistemas_gobierno_y_contra_incendio,0.500,1.600,0.000,1.200
+Llegada (10 % consumibles),sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
+Llegada (10 % consumibles),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
+Llegada (10 % consumibles),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
+Llegada (10 % consumibles),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
+Llegada (10 % consumibles),margen_de_diseno,4.033,8.780,0.000,1.750
+Llegada (10 % consumibles),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
+Llegada (10 % consumibles),personas y equipaje (11),1.015,9.900,0.000,3.750
+Llegada (10 % consumibles),equipos de seguridad removibles,0.275,15.000,0.000,2.951
+Llegada (10 % consumibles),parabrisas_vidrio_12+12,0.300,12.900,0.000,4.400
+Llegada (10 % consumibles),viveres,0.005,8.000,0.000,3.400
+Llegada (10 % consumibles),COMB_ES,0.186,3.915,2.115,0.928
+Llegada (10 % consumibles),COMB_BR,0.186,3.915,-2.115,0.928
+Llegada (10 % consumibles),AGUA_DULCE,0.020,11.584,1.020,0.466
+Llegada (10 % consumibles),ACEITE_LIMPIO,0.011,3.850,-0.800,0.913
+Llegada (10 % consumibles),AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
+Llegada (10 % consumibles),AGUAS_GRISES,0.100,11.591,-1.169,0.584
+Llegada (10 % consumibles),ACEITE_SUCIO,0.108,3.850,0.800,1.029
+Llegada (10 % consumibles),SENTINAS_LODOS,0.095,9.102,0.000,0.217
+Llegada (10 % consumibles),TOTAL (Delta),30.816,8.704,-0.005,1.922

@@ -1,13 +1,20 @@
-"""R-01 (parte A4): DXF 3D de tanques y espacios + CSV de definicion para Maxsurf Stability.  Agente 4.
+"""[v10] Tanques y espacios tomados de calculos/agente3/c04_cierre_trim.cargar() (arreglo_general.json v10 + modulo de tanques de A4, 4 315 L, x 2,5-5,15 m);
+escribe SOLO en entregables/C0/modelo/tanques (DXF 3D, tanques_maxsurf.csv, resumen, tablas de sondaje, espacios, pesos y condiciones de carga v10).
+R-01 (parte A4): DXF 3D de tanques y espacios + CSV de definicion para Maxsurf Stability.  Agente 4.
 Ejes (iguales a casco_3d.dxf de A3): x desde el espejo (Ppp=0) + a proa (Ppr=19,5), y + estribor, z desde linea base; unidades m.
 Cada tanque/espacio = solido cerrado: secciones transversales (poligono casco ∩ caja, `Espacio._poly_caja`) como POLYLINE 3D cerradas
 + 3DFACE (tapas de extremos triangulados en abanico y tiras laterales).  Capa por tanque: TQ_<nombre>; espacios: ESP_<Ex>.
 Ejecutar: python3 tanques_dxf_maxsurf.py   -> salida/tanques_espacios_3d.dxf, salida/tanques_maxsurf.csv"""
-import os, sys, json, csv
+import os, sys, json, csv, shutil
+sys.dont_write_bytecode = True
 import numpy as np, ezdxf
-H = os.path.dirname(os.path.abspath(__file__)); A4 = os.path.join(H, "..", "..", "..", "calculos", "agente4", "tanques")
-sys.path.insert(0, A4); import tanques as TQ
-J = json.load(open(os.path.join(A4, "salida", "tanques_A4.json"), encoding="utf-8"))
+H = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.abspath(os.path.join(H, "..", "..", ".."))
+A3 = os.path.join(RAIZ, "calculos", "agente3"); A4 = os.path.join(RAIZ, "calculos", "agente4", "tanques")
+for p in (A3, A4, os.path.join(RAIZ, "calculos", "agente4")): sys.path.insert(0, p)
+import tanques as TQ
+import c04_cierre_trim as T3
+D3, TK, S3 = T3.cargar()
+J = dict(tanques=[t.dict_def() for t in TK.values()], espacios=[s.dict_def() for s in S3])
 OUT = os.path.join(H, "..", "modelo", "tanques"); os.makedirs(OUT, exist_ok=True)
 PERM_ESP = {"E1": 0.95, "E2": 0.85, "E3": 0.85, "E4": 0.95, "E5": 0.60, "E6": 0.95}      # [EST] A4-14 / A4-15
 PERM_VACIO = 0.95                                                                       # tanque vacio, inundacion [EST]
@@ -75,3 +82,32 @@ cnt = Counter((e.dxf.layer, e.dxftype()) for e in d2.modelspace())
 print("capas:", sorted({l for l, _ in cnt}))
 print("entidades:", sum(cnt.values()), "3DFACE:", sum(v for (l, t), v in cnt.items() if t == "3DFACE"), "POLYLINE:", sum(v for (l, t), v in cnt.items() if t == "POLYLINE"))
 for r in rows: print(f"{r['nombre']:34s} V_geom {r['V_geom_m3']} perm {r['permeabilidad_tanque_Maxsurf']}")
+
+# ---- tablas de sondaje, resumen, espacios, pesos/centros y condiciones de carga (v10)
+for t in TK.values():
+    tb = t.tabla(21)
+    with open(os.path.join(OUT, f"tabla_{t.nombre}.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(tb[0].keys())); w.writeheader()
+        for r in tb: w.writerow({k: f"{v:.5f}" for k, v in r.items()})
+fil = []
+for t in TK.values():
+    c98 = t.condicion(1.0); pr = t.props(t.nivel_para_volumen(t.V_geom * 0.5))
+    fil.append(dict(tanque=t.nombre, fluido=t.fluido, rho=t.rho, x1=t.x1, x2=t.x2, y1=t.y1, y2=t.y2, z1=t.z1, z2=t.zmax, V_geom_L=t.V_geom * 1000, V_neto98_L=t.V_neto * 1000,
+                    V_util_L=t.V_util * 1000, masa98_t=c98["masa"], LCG_m=c98["LCG"], TCG_m=c98["TCG"], VCG_m=c98["VCG"], I_T_50pct_m4=pr["I_T"], material=t.material))
+with open(os.path.join(OUT, "resumen_tanques.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(fil[0].keys())); w.writeheader()
+    for r in fil: w.writerow({k: (f"{v:.4f}" if isinstance(v, float) else v) for k, v in r.items()})
+esp = []
+for s_ in S3:
+    p = s_.props(s_.zmax + 1); esp.append(dict(espacio=s_.nombre, x1=s_.x1, x2=s_.x2, V_m3=p["V"], LCG_m=p["LCG"], VCG_m=p["VCG"], nota=s_.nota))
+with open(os.path.join(OUT, "espacios_A4.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.DictWriter(f, fieldnames=list(esp[0].keys())); w.writeheader()
+    for r in esp: w.writerow({k: (f"{v:.4f}" if isinstance(v, float) else v) for k, v in r.items()})
+with open(os.path.join(OUT, "tabla_pesos_centros_c04.csv"), "w", newline="", encoding="utf-8") as f:
+    w = csv.writer(f); w.writerow(["condicion", "item", "peso_t", "LCG_m", "TCG_m", "VCG_m"])
+    for nm, fc, fr in (("Plena carga (consumibles y residuos 100 %)", 1.0, 1.0), ("Salida (residuos 0 %)", 1.0, 0.0), ("Llegada (10 % consumibles)", 0.10, 1.0)):
+        r = T3.condicion(D3, TK, nm, fc, fr)
+        for it in r["items"]: w.writerow([nm, it[0], f"{it[1]:.3f}", f"{it[2]:.3f}", f"{it[3]:.3f}", f"{it[4]:.3f}"])
+        w.writerow([nm, "TOTAL (Delta)", f"{r['W']:.3f}", f"{r['LCG']:.3f}", f"{r['TCG']:.3f}", f"{r['KG']:.3f}"])
+shutil.copy(os.path.join(RAIZ, "calculos", "agente4", "cierre_v10", "salida", "condiciones_carga_v10.csv"), os.path.join(OUT, "condiciones_carga_c04.csv"))
+print("v10: tablas, resumen, espacios, pesos y condiciones escritos en", OUT)
