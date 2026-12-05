@@ -1,5 +1,7 @@
 # Decisiones de diseño – Agente 3 (C0 partes 1 y 2)
 
+**Actualización C0.3 (2026-12-05)**: ratificación de A4-07…A4-12 y definición del casco (A3-16…A3-22, al final de este archivo; código `calculos/agente3/casco.py`, `c03_ajuste.py`, `c03_genera.py`, salidas en `calculos/agente3/salida_c03/`). Los valores de CB/CP/CM/CWP, T y francobordo de A3-11/A3-13 quedan reemplazados por los de A3-19/A3-20.
+
 **Actualización C0.1.8 / C0.2.12 (2026-12-05)**: por decisión de coordinación, mientras la alumna decide (A: 18,5 m vía 4.3.3; B: 21 m Río de la Plata, Agregado 2; C: 18,5 m Quequén/Mar del Plata) el equipo avanza con la **Opción B: LOA 21,0 m** (secciones A3-11 a A3-15 y "Para el Agente 4" abajo). Las decisiones A3-05 a A3-09 conservan los valores de la Opción A como alternativa paramétrica (también reproducida en `c0_cierre_opcionB.py`).
 
 Estado de todas las decisiones: **propuesta** (pendiente de debate C0.1.8 / C0.2.12 con el Agente 4 y de revisión de la alumna donde se indica).
@@ -193,3 +195,72 @@ No aparecieron fuentes nuevas en `fuentes/` durante este trabajo (INDICE.md sin 
 6. **Savitsky al borde de validez (Lk/Lw = 1,0)**: se adopta Lk = Lw (conservador, +4 % de R). Acuerdo, pero pido contraste con Compton/Series 62 (Fn∇ ≈ 2); si el contraste da menos de −10 % de R, el motor se puede bajar.
 7. **Rosca de B**: el casco aluminio K = 0,050 t/m³·Lw·B·D es proporcional al volumen de caja; B tiene 27,3 t (+4,5 t sobre A); la relación rosca/(LOA·B) = 0,217 t/m² está en línea con el Naiad 17,3 m (0,217) pero al borde inferior del rango GRP (0,27–0,29): riesgo de rosca subestimada ≈ +5–10 % (+1,4–2,7 t). Pido a A4 un análisis de Δ con rosca +10 %: MCR resultante (≈ 900 kW) debe quedar cubierto por 2 × 450 kW.
 **Resultado del debate**: B se cierra con Δ = 31,8 t (sin objeciones al valor, pero con reservas 1, 2 y 7 que podrían subirlo a ≈ 33 t y MCR ≈ 950 kW). Estado: **propuesta, pendiente de respuesta de A4**.
+
+
+---
+# C0.3 – Perpendiculares, modelo de casco e hidrostáticas (Opción B, LOA 21 m)
+
+## Debate con Agente 4 (ratificación de A4-07 a A4-12)
+- **Ratificado** (estado: acordada): Δ de salida 34,88 t (rosca 29,64 + DW 5,25); ηo 0,58; margen de servicio 15 %; margen de rosca 15 % y motores 2,4 kg/kW; MCR 1 038 kW = 2 × 519 kW (clase DI13/D16MH, ZF 665); 4.11: 23,1 kn al 90 % MCR; Savitsky acotado como método de diseño y Mercier-Savitsky como cota alta (no se baja motor); 300 MN suficientes para 260 MN ida y vuelta; LCG 0,414 Lw (0,419 con tanque en 0,40 Lw); T casco 0,98 m. Mis objeciones 1, 2, 5, 6 y 7 quedan cerradas por A4-07/A4-09.
+- **Observaciones (no cambian valores)**:
+  1. T 0,98 m en A4-08 se calculó con ρ = 1,000 y CP 0,68 estimado. El casco real (A3-19) da **Δ = 34,90 t a T = 0,98 m en agua de mar 1,025** (error +0,05 %): con la forma lograda, el calado de diseño en mar es 0,98 m y en agua dulce (ρ 1,000) **0,991 m** (+1,1 cm; T total ≈ 1,59 m). El Río de la Plata es agua dulce/salobre (ρ ≈ 1,000–1,010 aguas arriba de la Recalada; salinidad creciente hacia el exterior): el efecto es +1 a +2 cm de calado, dentro del margen de T total 1,58–1,60 m. Se adopta como calado de diseño el de agua de mar (consigna de esta tarea) e informa el de agua dulce como calado máximo de canal.
+  2. **Corrección propia**: en A3-09/A3-11 calculé la altura de cubierta en Ppr con T *total* (1,52 m, incluye hélices); el francobordo se mide desde la flotación, que está a T casco sobre la línea base. Con T media carga 0,955 m (Δ 32,96 t) la cubierta en Ppr debe estar ≥ 0,955 + 1,693 = **2,65 m**; se adoptó 3,05 m (fb 2 095 mm, +24 % sobre el mínimo) por mojadura de cubierta de proa y visibilidad de embarco. No se requería el sheer de 0,76 m que había supuesto.
+  3. **LCB vs LCG**: LCB hidrostático = 0,4152 Lw (8,10 m); LCG A4 = 0,414 (salida) / 0,421 (llegada) ⇒ diferencia +0,1 % Lw (salida), asiento por popa/proa < 2 cm. Está dentro de ±1 % Lw: **no hace falta mover el tanque**; con tanque en 0,40 Lw (LCG 0,419) la diferencia es −0,4 % Lw, también válida. Preferible dejar el arreglo actual.
+  2b. **Restricción de forma**: con b de pantoque 5,45 m y deadrise 16°–20°, un casco de pantoque paralelo a todo el largo da ∇ ≈ 44 m³ a T = 0,98 (Δ ≈ 45 t); para cerrar Δ 34,9 t fue necesario cerrar el pantoque en planta desde 0,30 Lw y **levantar la quilla 0,30 m en el espejo (rocker)**. Efecto sobre A4: b de pantoque medio entre 0 y 0,6 Lw = 5,15 m (máx. 5,45 m); β = 19,1° en el CG (x = 8,06 m). Savitsky con b = 5,45 queda del lado conservador en resistencia por fricción; pedir a A4 re-evaluar con b = 5,25 ± 0,2 m (sensibilidad) y con la quilla elevada a popa (ver Para el Agente 4).
+  4. **GM**: KMt hidrostático = 4,86 m (KB 0,69 + BMt 4,17); GMt sólido con KG A4 1,65 m = **3,21 m** (sin superficie libre): sigue siendo muy alto (rolido rápido); no es resultado de C1.
+  5. Volumen de apéndices (skeg, bocinas, timones, ≈ 0,3–0,5 m³ estimado) **no** está en ∇; si se contabilizan, el calado baja ≈ 0,5–1,5 cm. Pedir a A4 el volumen de apéndices en C0.4/C1.
+
+## A3-16 | C0.3.1 | Perpendiculares, línea base y convención (acordar con A4/A5)
+| Ítem | Definición adoptada |
+|---|---|
+| **Línea base** (z = 0) | canto inferior de la quilla en crujía en el tramo más bajo (x ≈ 10–11 m); la quilla sube 0,30 m en el espejo y hacia la roda. **T casco = 0,98 m** sobre la línea base; hélices/skeg bajan 0,60 m más (T total 1,58 m, no modelados) |
+| **Ppr** | intersección de la roda (quilla/roda en crujía) con la flotación de diseño z = 0,98 m: x = **19,50 m** |
+| **Ppp** | intersección del espejo con la flotación de diseño, x = **0**. Se adopta el espejo y no el eje de mechas porque los dos timones van detrás de las hélices con el eje de mechas a ≈ 0,40 m a proa del espejo (provisorio, C2) y así **Lpp = Lw = 19,50 m**, coincidente con la base de A4 (LCG "desde el espejo") |
+| **Origen x** | Ppp, **positivo hacia proa**; y positivo a estribor; z positivo hacia arriba. Escora (+) = estribor abajo; asiento (+) = por popa. Cuaderna #n en x = 0,5·n m (#0 = Ppp … #39 = Ppr, #41 = x 20,5, tope de roda x = 20,89 m) |
+| LOA | 21,00 m: de x = −0,11 (trancanil de popa por inclinación del espejo 4°) a x = 20,89 (tope de roda en cubierta) |
+| **Eslora de reglas** | 96 % de la eslora en flotación al 85 % D (z = 2,083 m): L85 = 20,40 m ⇒ 0,96·L85 = **19,58 m**; Ppr–mecha = 19,10 m (menor) ⇒ **L_reglas = 19,58 m** (≈ +0,4 % sobre Lw) |
+- En Maxsurf (Data > Frame of Reference / Coefficients): Perp. de popa = 0,000 m; Perp. de proa = 19,500 m; línea base = 0,000 (quilla); longitud para coeficientes = 19,50 m (Lpp); calado de diseño 0,98 m; densidad 1,025 (agua de mar) y 1,000 (dulce). Fuente: consigna C0 parte 3; cálculo en `c03_genera.py`.
+
+## A3-17 | C0.3.2 | Modelo paramétrico del casco (hard chine) – `casco.py`
+- Curvas guía: quilla/roda zk(x) (recta con rocker 0,30 m a popa en 14 m; ascenso potencial hasta Ppr; Hermite hasta el tope de roda con pendiente 2,4 ≈ 23° de caída de roda); **deadrise** β(x): 16° espejo, 18° (0,25 Lw), 19,1° en el CG, **20° media nave**, 27° (0,75 Lw), 38° (0,95 Lw), 43° en Ppr, 48° en la roda; pantoque en planta hc(x) con máximo 2,725 m (b = 5,45 m), espejo 0,92·hc_max y cierre de proa desde 0,30 Lw (exponente 1,6); **pantoque en altura** zc = zk + hc·tanβ (derivado ⇒ consistente con β); trancanil en planta hd(x) (B/2 = 3,00 m, espejo 2,79 m) y en altura zd(x) con **arrufo** (2,55 m en el espejo; 2,45 m mínimo en x = 9,75 m = D; 3,05 m en Ppr; 3,40 m en la roda); combado 0,06 m.
+- Sección: quilla–pantoque–trancanil rectas (fondo en V y costado con **abanico** 10,5° en el espejo, 21,5° en media nave, 36° en x = 15 m: se abre hacia proa); espejo plano con **inclinación 4°** (tope hacia popa). Sin borda (el trancanil es el borde de cubierta, 0 mm).
+- Cuadernas cada **0,5 m** (#0 … #41 + roda): `offsets_semimangas.csv` (semimangas a z = 0…3,5 cada 0,25 m + quilla, pantoque, trancanil y centro de cubierta por sección) y `offsets_puntos.csv` (formato largo: cuaderna, punto, x, y, z; #0 con x del espejo inclinado) en `salida_c03/`.
+- API (`import casco as C; c = C.Casco()`): `c.seccion(x)`; `c.semimanga(x, z)`; `c.area_sumergida(x, calado, escora_deg, asiento_deg)` (área, centroide, perímetro mojado y polígono recortado, sirve para tanques); `c.poligono_seccion(x)`; `c.volumen(calado, escora, asiento)` (∇, LCB, TCB, VCB); `c.calado_para_volumen`, `c.calado_para_delta`; `c.hidrostaticas(T, rho, asiento_deg, KG)`; `C.secciones(c, paso)`. Verificado: volumen por polígonos vs fórmula analítica −0,03 %.
+
+## A3-18 | C0.3.3 | Ajuste de forma (`c03_ajuste.py`)
+- Parámetros fijados por criterio: rocker 0,30 m, hc_tr 0,92, p_c 1,6, s_a 0,20. Libres (mínimos cuadrados): x_ks = 6,0 m, m_k = 4,5, s_f = 0,30 ⇒ **Δ = 34,90 t vs 34,88 (+0,05 %), LCB = 0,4152 Lw vs 0,4165 objetivo (−0,13 % Lw)**, T casco 0,98 m. Los parámetros ajustados están en `casco_params.json` (leídos por `casco.py`).
+
+## A3-19 | C0.3.3 | Hidrostáticas a la flotación de diseño (T = 0,98 m, ρ = 1,025, asiento 0, sin apéndices)
+| ∇ m³ | Δ t | LCB m (Lw) | KB m | Awp m² | LCF m (Lw) | BMt m | KMt m | BMl m | KMl m | TPC t/cm | MTC t·m/cm | S m² |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 34,05 | 34,90 | 8,096 (0,4152) | 0,692 | 78,05 | 7,926 (0,4064) | 4,165 | 4,857 | 52,85 | 53,54 | 0,800 | 0,946 | 84,3 (sin espejo) |
+- Coeficientes (Lwl 19,50 m, bwl 5,334 m): **CB 0,334, CP 0,710, CM 0,471, CWP 0,750** (A3-08 suponía 0,36/0,68/0,53/0,78; ahora son resultado del casco). Am (x = Lw/2) = 2,46 m². MTC con GML ≈ BML.
+- Agua dulce ρ 1,000: Δ(T 0,98) = 34,05 t; T = 0,991 m para 34,88 t. Llegada (31,41 t): T 0,936 m, LCB 0,416 Lw (LCG A4 0,421). Media carga (32,96 t): T 0,955 m. Con escora a ∇ constante (5/10/20°): calado en crujía 0,968/0,934/0,810 m, TCB 0,33/0,60/1,02 m.
+- Curvas para T 0,30–1,40 m cada 0,05: `hidrostaticas_mar_1025.csv`, `hidrostaticas_dulce_1000.csv`, `curvas_hidrostaticas_c03.png`. Para T < 0,6 m la flotación pierde la popa (rocker) y Lwl < Lw: CB, CP usan Lwl y bwl de cada T.
+
+## A3-20 | C0.3.4 | Verificaciones normativas
+| Criterio | Valor | Resultado |
+|---|---|---|
+| Lw/∇^(1/3) > 4,2 (4.3.1.1) | 6,02 | cumple |
+| 3 < Lw/b < 5 (b = manga en flotación 5,334 m; con b de pantoque 5,45: 3,58) | 3,66 | cumple |
+| v/√Lw > 4 (21 kn, Lw 19,5) | 4,76 | cumple |
+| Francobordo en Ppr a media carga ≥ 75·Lw + 230 = 1 692 mm | 2 095 mm (cubierta 3,05 m, T 0,955 m) | cumple |
+| Cubierta continua sin borda (4.4.4), sin escalones | trancanil C1 continuo, borda 0 mm | cumple |
+| Verificaciones geométricas | hd ≥ hc, zc ≤ zd, pantoque fuera del agua desde x ≈ 17 m, deadrise 16/19,1/20° | OK |
+
+## A3-21 | Archivos y uso (salida en `calculos/agente3/salida_c03/`)
+`casco_3d.dxf` (R2010, m; capas SECCIONES, ESPEJO, CUBIERTA, LINEAS_AGUA, LONGITUDINALES (y = ±0,5…2,5), QUILLA_RODA, PANTOQUE, TRANCANIL, PERPENDICULARES, FLOTACION_DISENO; polilíneas 3D); `plano_lineas_c03.png` (cuadernas, perfil, planta); `curvas_hidrostaticas_c03.png`; `resumen_c03.txt` (salida completa). Reproducir: `cd calculos/agente3 && python3 c03_ajuste.py && python3 c03_genera.py`.
+- **Límites**: forma preliminar en rectas por sección (sin superficie NURBS ni suavizado de pantoque); sin apéndices, spray rails ni skeg; la superficie del DXF es de líneas (importar en Maxsurf/Rhino como curvas y loft/Developable). **Riesgo**: el rocker de 0,30 m y el cierre temprano del pantoque son una solución de ajuste de volumen, y no un casco optimizado en resistencia; validar con Savitsky/CFD en C2.
+
+## A3-22 | Pedidos al Agente 2
+(1) Planos de líneas reales de lanchas semiplaneantes de 18–22 m (rocker aft, cierre de pantoque, quilla/roda) para validar CP 0,71 y CWP 0,75; (2) salinidad/densidad de referencia del Río de la Plata entre Buenos Aires y la Recalada; (3) procedimiento de importación de curvas DXF en Maxsurf Modeler (superficies a partir de curvas) si se dispone.
+
+## Para el Agente 4
+1. Usar `calculos/agente3/casco.py` para tanques y estabilidad: `from casco import Casco; c = Casco(); c.area_sumergida(x, calado, escora, asiento)` y `c.volumen(...)`; polígono de cuaderna `c.poligono_seccion(x)` (recortar con `casco._clip` por los límites del tanque); `c.hidrostaticas(T, rho, KG=...)`. Coordenadas: x desde el espejo (Ppp) positivo a proa, z desde línea base: **idénticas a las de su LCG/VCG** (`tabla_pesos_centros_final.csv`).
+2. Hidrostáticas de diseño: KB 0,692 m, KMt 4,857 m, LCB 8,096 m (0,4152 Lw) ⇒ GMt sólido = 3,21 m con KG 1,65 m (informativo; C1 con superficie libre).
+3. Re-evaluar Savitsky con b 5,25–5,45 m, β(CG) 19,1° y quilla 0,30 m más alta en el espejo (afecta Lk/trimado); reportar variación de MCR (si < 3 % se mantiene 2 × 519 kW).
+4. Cotas: cubierta 2,45 m en x = 9,75 m, 2,55 m en el espejo, 3,05 m en Ppr; piso de la sala de máquinas ≥ zk + 0,10 m (quilla elevada 0,30 m en el espejo, 0,06 m en x = 8 m); altura libre hasta cubierta ≈ 2,4 m en x = 4,3 m (motores).
+5. Aportar volumen de apéndices y KG de condición de embarco (prácticos en cubierta) para C1.
+
+## Para el Agente 5
+Plano de líneas: usar `offsets_semimangas.csv` / `offsets_puntos.csv` (offsets por cuaderna), `casco_3d.dxf` (capas listas para AutoCAD/Maxsurf/Rhino; DXF 3D en metros) y las figuras `plano_lineas_c03.png`, `curvas_hidrostaticas_c03.png`. Cuadernas cada 0,5 m desde Ppp (#0) a Ppr (#39). Referencias: Ppp x = 0, Ppr x = 19,50 m, línea base z = 0 (quilla), flotación de diseño z = 0,98 m, y a estribor positivo. Tabla hidrostática: `hidrostaticas_mar_1025.csv`. Para el plano de líneas se dibujan: plano de cuadernas (secciones), perfil (quilla/roda, trancanil, pantoque) y planta (líneas de agua, pantoque, trancanil) con `c.semimanga`/`c.zk`/`c.zd` o con los CSV.
