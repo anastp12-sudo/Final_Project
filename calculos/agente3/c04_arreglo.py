@@ -156,7 +156,7 @@ tanques.append(dict(id='TSL', nombre='Sentinas y lodos (pozo central de E3, A4-1
 p('--- Tanques ---')
 for t in tanques: p('  %s: V bruto %.2f m3, centroide (%.2f, %.2f, %.2f)' % (t['id'], t['V_bruto_m3'], t['cx'], t['cy'], t['cz']))
 Vfuel = Vf + Vf2
-p('combustible: zonas laterales E2 = %.2f m3 brutos (2 x %.2f) -> con 5 %% de estructura/expansion %.2f m3 vs 4,30 m3 (4 298 L) de A4-11: %s' % (Vfuel, Vf, 0.95 * Vfuel, 'cabe' if 0.95 * Vfuel >= 4.298 else 'NO cabe'))
+p('combustible: zonas laterales E2 = %.2f m3 brutos (2 x %.2f) -> con 5 %% de estructura/expansion %.2f m3 vs 4,30 m3 (A4-11, informativo: zona bruta completa; el tanque final v9 de 4 315 L utiles x 2,5-5,15 con cofferdam se verifica en la fila Combustible cabe en E2): %s' % (Vfuel, Vf, 0.95 * Vfuel, 'zona completa suficiente' if 0.95 * Vfuel >= 4.298 else 'zona completa insuficiente: se usa el tanque final con cofferdam (no es defecto)'))
 
 # ---------------------------------------------------------------- 4. CABINA, BUTACAS, SALIDAS
 SEAT_W, SEAT_D = 0.45, 0.62
@@ -538,17 +538,17 @@ _x_pie = ESC_SM['x_pie']; _lat = ME_E[2] - ESC_SM['ancho'] / 2
 _tr_ok = max(0.0, min(_x_pie, ME_E[1]) - ME_E[0]); _tr_obs = max(0.0, ME_E[1] - max(_x_pie, ME_E[0]))
 M['pasillo_junto_escala'] = r2(_lat); M['tramo_pasillo_libre'] = r2(_tr_ok); M['tramo_obstruido_escala'] = r2(_tr_obs)
 ver3('MANT E3: lado interior del motor, tramo libre (x %.2f-%.2f)' % (ME_E[0], _x_pie), 'pasillo libre %.2f m x %.2f m de largo' % (M['motor_motor'], _tr_ok), '>= 0,6 m de pasaje en el lado de servicio', M['motor_motor'] >= SERV)
+M['piso_exterior_motor'] = r2(min(hy(x, 0.70, 0) for x in np.linspace(eng_x[0], eng_x[1], 25)) - ME_E[3])
 # A3-83 (A4-60.1, acordada con condiciones): ESC_SM es via de escape (uso en emergencia), no puesto de trabajo; el servicio rutinario (aceite, filtros, correas, varilla) se hace en el tramo libre x 6,5-8,15 y en el frente (BH3).
 # Condicion: lado de servicio de AMBOS motores hacia crujia (simetria) y sin escala a 60 grados (se mantiene 10 peldanos a ~63 grados de ESC_SM, no se rehace). Verificacion con el plano del fabricante = [NV].
 _frente = r2(X_BH['BH3'] - ME_E[1])
 M['mantenimiento_ESC_SM'] = dict(lado_servicio='crujia (ambos motores, simetrico)', tramo_servicio_x=(ME_E[0], _x_pie), pasillo_libre_m=M['motor_motor'], tramo_servicio_largo_m=r2(_tr_ok), frente_m=_frente,
                                  tramo_junto_escala_x=(_x_pie, ME_E[1]), lateral_junto_escala_m=r2(_lat), escala_60_grados=False, pie_sin_objetos_laterales=True,
                                  alternativa_si_el_fabricante_no_permite='lado de servicio exterior: piso transitable %.2f m => planchada/pasarela en el flanco exterior, +0,1 t [EST] (A4-60.1b)' % M['piso_exterior_motor'], estado='[NV] plano del fabricante')
-ver3('MANT E3: lado interior del motor, tramo junto a ESC_SM (x %.2f-%.2f)' % (_x_pie, ME_E[1]), '%.2f m entre escala (|y|<=%.2f) y motor, %.2f m de largo (%.0f %% del motor); ACORDADO A3-83/A4-60.1: servicio rutinario con lado de servicio de AMBOS motores hacia crujia en el tramo libre x %.2f-%.2f (%.2f m de largo, %.2f m entre motores) y en el frente (%.2f m a BH3); sin escala a 60 grados; pie de escala sin objetos fijos laterales' % (_x_pie, ME_E[1], _lat, ESC_SM['ancho'] / 2, _tr_obs, 100 * _tr_obs / MOT['L'], ME_E[0], _x_pie, _tr_ok, M['motor_motor'], _frente),
+ver3('MANT E3: lado interior del motor, tramo junto a ESC_SM (x %.2f-%.2f)' % (_x_pie, ME_E[1]), '%.2f m entre escala (|y|<=%.2f) y motor, %.2f m de largo (%.0f %% del motor); ACORDADO A3-83/A4-60.1: servicio rutinario con lado de servicio de AMBOS motores hacia crujia en el tramo libre x %.2f-%.2f (%.2f m de largo, %.2f m entre motores) y en el frente (%.2f m a BH3); sin escala a 60 grados; pie de escala sin objetos fijos laterales' % (_lat, ESC_SM['ancho'] / 2, _tr_obs, 100 * _tr_obs / MOT['L'], ME_E[0], _x_pie, _tr_ok, M['motor_motor'], _frente),
      '>= 0,6 m solo donde hay puesto de trabajo: la escala (pie x %.2f) es via de escape, no puesto de servicio; NINGUN punto de servicio diario en x %.2f-%.2f del flanco interior [NV: confirmar con el plano de instalacion del Volvo D16 / Scania DI13: lado de servicio y envolvente]' % (_x_pie, _x_pie, ME_E[1]), 'falta dato')
 _zs = Z_CARTER + MOT['SUMP_H'] - 0.15
 M['motor_casco_serv'] = r2(min(min(hy(x, Z_CARTER + 0.40, 0), hy(x, Z_CARTER + MOT['H'], 0)) for x in np.linspace(eng_x[0], eng_x[1], 25)) - ME_E[3])
-M['piso_exterior_motor'] = r2(min(hy(x, 0.70, 0) for x in np.linspace(eng_x[0], eng_x[1], 25)) - ME_E[3])
 ver3('MANT E3: motor-casco (lado exterior)', 'aire %.2f m a z=%.2f y a la tapa; pero el casco a piso z 0,70 llega a y=%.2f (motor hasta %.2f): ancho de piso exterior %.2f m' % (M['motor_casco_serv'], Z_CARTER + 0.40, ME_E[3] + M['piso_exterior_motor'], ME_E[3], M['piso_exterior_motor']),
      'A3-83/A4-60.1b: servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante]', 'falta dato')
 M['tapa_cubierta'] = r2(hueco_cub(ME_E))

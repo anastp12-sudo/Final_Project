@@ -1,12 +1,12 @@
-Base (v7 plena carga SUMA): Delta 36.075 t, LCG 8.183 m, KG 1.826 m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util 4150 L
+Base (v9 plena carga SUMA, con vidrio 12+12): Delta 36.597 t, LCG 8.253 m, KG 1.837 m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util 4315 L
  V kn    Cv   tau   R kN  PE kW PB serv  %MCR   sfoc    L/h   L/MN aut. total MN aut. c/res.20 % t 350 MN h comb. 350 MN L reserva 350 MN %
- 21.0  1.52  4.10   42.3    457     954    92  0.215    241  11.49           361             301       16.7           4022                3
- 19.0  1.38  4.23   40.8    398     831    80  0.215    210  11.07           375             313       18.4           3873                7
- 17.0  1.23  4.35   39.4    344     718    69  0.215    182  10.68           389             324       20.6           3738               11
- 16.0  1.16  4.41   38.7    319     664    64  0.215    168  10.50           395             329       21.9           3676               13
- 15.5  1.12  4.44   38.4    306     638    61  0.215    161  10.42           398             332       22.6           3646               14
- 15.0  1.09  4.47   38.1    294     613    59  0.226    163  10.85           382             319       23.3           3798                9
- 14.0  1.01  4.52   37.5    270     563    54  0.226    150  10.68           388             324       25.0           3739               11
+ 21.0  1.52  4.13   43.0    464     969    93  0.215    245  11.67           370             308       16.7           4084                6
+ 19.0  1.38  4.26   41.4    405     845    81  0.215    214  11.25           384             320       18.4           3937               10
+ 17.0  1.23  4.39   40.0    350     730    70  0.215    185  10.87           397             331       20.6           3803               13
+ 16.0  1.16  4.45   39.4    324     676    65  0.215    171  10.69           404             336       21.9           3742               15
+ 15.5  1.12  4.48   39.1    312     650    63  0.215    164  10.61           407             339       22.6           3712               16
+ 15.0  1.09  4.50   38.8    299     624    60  0.215    158  10.52           410             342       23.3           3684               17
+ 14.0  1.01  4.56   38.2    275     574    55  0.226    152  10.88           396             330       25.0           3810               13
 Notas: (1) la resistencia de Savitsky acotado (Lk = Lw) es casi plana con V (R/Delta 0,12 a 21 kn, 0,11 a 15,5 kn): sobre el 'joroba' (Fn ~0,6, 12-15 kn) un semiplaneante real puede tener mas resistencia que la calculada; Cv < 1,2 por debajo de ~16 kn queda en el borde de validez del metodo (Cv_min 1,0).
-(2) especificacion del armador: 300 MN a 21 kn con 20 % de reserva (4150 L utiles) = 361 MN de autonomia total a 21 kn; BB-Recalada ~350 MN: a 21 kn consume el 97 % del util (reserva real 3 %).
+(2) especificacion del armador: 300 MN a 21 kn con 20 % de reserva (4315 L utiles) = 370 MN de autonomia total a 21 kn; BB-Recalada ~350 MN: a 21 kn consume el 95 % del util (reserva real 6 %).
 (3) a 15-16 kn la autonomia total sube a ~382-398 MN (+6 a +10 %), o ~319-332 MN manteniendo el 20 % de reserva: el traslado de ~350 MN en un solo tramo queda con una reserva de solo 9-14 % (22-23 h de navegacion); no hay ganancia fuerte por bajar la velocidad porque el casco semiplaneante tiene R/Delta casi constante y la sfoc empeora a carga parcial. Se necesita escala de reabastecimiento (Quequen / Mar del Plata) para conservar el 20 % de reserva.

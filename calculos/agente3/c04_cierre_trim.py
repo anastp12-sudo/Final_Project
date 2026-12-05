@@ -12,6 +12,7 @@ A4 = os.path.join(HERE, "..", "agente4")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(A4, "tanques")); sys.path.insert(0, A4)
 from tanques import casco                      # noqa: E402  (A4, usa casco.py de A3)
 import layout_A4 as LA                         # noqa: E402
+LA.TF_X2 = 5.15; LA.LUTIL_COMB = 4315.0; LA.V_GEOM_COMB = LA.LUTIL_COMB / 1000 / (LA.F_ESTR * (LA.LLEN - LA.INUTIL))   # A3-83 (A4-53/59): tanque v9 4 315 L (x 2,5-5,15), mismo override que A4 (cierre_v9.py)
 OUT = os.path.join(HERE, "salida_c04")
 RHO = 1.025
 c = casco(); Lw = c.p.Lw
@@ -21,6 +22,7 @@ RESID = ["AGUAS_NEGRAS", "AGUAS_GRISES", "ACEITE_SUCIO", "SENTINAS_LODOS"]
 ROSCA_KEYS = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos',
               'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion',
               'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
+VIDRIO = ('parabrisas_vidrio_12+12', 0.30, 12.9, 0.0, 4.4, 0.0)
 PERS = ["personas y equipaje (11)", "equipos de seguridad removibles"]
 VIV = "viveres"
 
@@ -33,6 +35,7 @@ def condicion(D, TK, nombre, fc, fr):
     cp = D["centros_propuestos_t"]
     items = [(k, cp[k]["peso_t"], cp[k]["x"], 0.0, cp[k]["z"], 0.0) for k in ROSCA_KEYS]
     for k in PERS: items.append((k, cp[k]["peso_t"], cp[k]["x"], 0.0, cp[k]["z"], 0.0))
+    items.append(VIDRIO)      # A3-83 (A4-55/59): parabrisas laminado 12+12 +0,30 t en (12,9; 0; 4,4); no esta en nuevos_items del arreglo (evita doble conteo con A4)
     items.append((VIV, cp[VIV]["peso_t"] * fc, cp[VIV]["x"], 0.0, cp[VIV]["z"], 0.0))
     for nm, f in [(n, fc) for n in CONSUM] + [(n, fr) for n in RESID]:
         cd = TK[nm].condicion(f); items.append((nm, cd["masa"], cd["LCG"], cd["TCG"], cd["VCG"], cd["rhoIT"]))
@@ -72,7 +75,7 @@ if __name__ == "__main__":
     P(f"Casco: casco_params.json; LCB(T 0,98) = {h['LCB']:.3f} m = {h['LCB_Lw']:.4f} Lw; Delta {h['Delta']:.3f} t; KMt {h['KMt']:.3f} m; MTC {h['MTC']:.3f} t m/cm")
     P(f"Tanques de A4 (layout_A4.construir_A3) sobre zonas de {os.path.relpath(LA.RUTA_A3, HERE)}")
     cp = D["centros_propuestos_t"]; ros = [(k, cp[k]['peso_t'], cp[k]['x'], cp[k]['z']) for k in ROSCA_KEYS]
-    Wr = sum(r[1] for r in ros); P(f"Rosca {Wr:.3f} t: LCG {sum(r[1]*r[2] for r in ros)/Wr:.3f} m ({sum(r[1]*r[2] for r in ros)/Wr/Lw:.4f} Lw), KG {sum(r[1]*r[3] for r in ros)/Wr:.3f} m")
+    Wr = sum(r[1] for r in ros); P(f"Rosca (sin vidrio 12+12: +0,30 t en x 12,9 z 4,4, sumado en las condiciones) {Wr:.3f} t: LCG {sum(r[1]*r[2] for r in ros)/Wr:.3f} m ({sum(r[1]*r[2] for r in ros)/Wr/Lw:.4f} Lw), KG {sum(r[1]*r[3] for r in ros)/Wr:.3f} m")
     res = evaluar(D, TK)
     with open(os.path.join(OUT, "condiciones_carga_c04_A3.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["condicion", "Delta_t", "LCG_m", "LCG_sobre_Lw", "KG_m", "T_m", "asiento_cm_(+proa)", "Tpp_m", "Tpr_m", "LCB_m", "LCG-LCB_m", "LCG-LCB_%Lw", "KMt_m", "GM_solido_m", "GM_corr_SL_m"])

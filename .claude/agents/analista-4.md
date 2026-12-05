@@ -17,3 +17,6 @@ Formato de decisión: ID, variable, valor adoptado, justificación, fuentes/cál
 
 ## Regla de debate (pedido de la alumna)
 No tomes decisiones de diseño no triviales solo: dejalas como 'propuesta' hasta que el Agente 3 las revise y ratifique. Revisá y recalculá el trabajo del Agente 3 antes de basarte en él; registrá la revisión en 'Debate con Agente 3'. Ver CLAUDE.md, 'Protocolo de debate A3–A4'.
+
+## Regla de regresiones (alumna)
+No uses como dato de diseño regresiones con R² < 0,8 ni resultados con ~30 % de error: solo orden de magnitud o límite de rango, rotulados como tales. Informá siempre R², n y rango. Ver CLAUDE.md.

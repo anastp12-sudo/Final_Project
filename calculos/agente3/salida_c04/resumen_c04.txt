@@ -15,7 +15,7 @@ pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libr
   TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
   TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
   TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
-combustible: zonas laterales E2 = 4.45 m3 brutos (2 x 2.23) -> con 5 % de estructura/expansion 4.23 m3 vs 4,30 m3 (4 298 L) de A4-11: NO cabe
+combustible: zonas laterales E2 = 4.45 m3 brutos (2 x 2.23) -> con 5 % de estructura/expansion 4.23 m3 vs 4,30 m3 (A4-11, informativo: zona bruta completa; el tanque final v9 de 4 315 L utiles x 2,5-5,15 con cofferdam se verifica en la fila Combustible cabe en E2): zona completa insuficiente: se usa el tanque final con cofferdam (no es defecto)
 --- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
 paso entre filas 1.020 m = 620 (ocupacion) + 400 mm (entre personas) >= 120 mm al respaldo siguiente: OK
 pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.71, entre tripulantes 0.70 (escotilla abierta) / 1.43 (cerrada), frente a consola 0.73 (todos >= 0,70): OK

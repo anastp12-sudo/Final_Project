@@ -12,3 +12,6 @@ Responsabilidades:
 - Escribir las observaciones en `equipo/revisiones_agente5.md`: ID, ubicación, problema, corrección solicitada, severidad (bloqueante / mayor / menor), estado.
 
 Permisos: crear/editar SOLO `equipo/revisiones_agente5.md`. Leer (no editar) todo el resto del repo.
+
+## Regla de regresiones (alumna)
+No uses como dato de diseño regresiones con R² < 0,8 ni resultados con ~30 % de error: solo orden de magnitud o límite de rango, rotulados como tales. Informá siempre R², n y rango. Ver CLAUDE.md.

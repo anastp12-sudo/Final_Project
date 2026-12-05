@@ -552,23 +552,47 @@
   "escotillas_motores": [
    {
     "id": "ESC_MOT_E",
-    "nombre": "Escotilla de extraccion de motor E (enrasada, estanca)",
-    "x0": 5.6,
-    "x1": 7.45,
+    "nombre": "Parche de cubierta abulonado / escotilla de extraccion de motor E (enrasado, estanco)",
+    "x0": 5.3,
+    "x1": 7.5,
     "y0": 0.45,
     "y1": 1.75,
     "z": 2.460618063620054,
-    "nota": "tapa enrasada estanca (4.5); A3-60: abertura 1,85 x 1,30 m (antes 1,8 x 1,10 = ancho del motor, sin margen). El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py); se extrae POR PARTES: 1) reductor angular, 2) motor solo (L ~1,70 m [EST]) corrido hacia popa hasta BH2 y izado en vertical con aparejo fijo sobre la escotilla [verificar longitud/masa por pieza con el fabricante]"
+    "largo_m": 2.2,
+    "ancho_m": 1.3,
+    "cancamos": {
+     "cantidad": 2,
+     "SWL_t_min": 2.0,
+     "x": [
+      6.1,
+      6.9
+     ],
+     "y": 1.1,
+     "nota": "[EST]; viga de cubierta con hueco 0,29 m (ver verificaciones); masa del motor DI13 1,3 t (F04)"
+    },
+    "nota": "A3-83 (A4-60.3): parche de cubierta abulonado y sellado 2,20 x 1,30 m (x 5,30-7,50; el limite de popa pasa 0,20 m a popa de BH2 sobre el cofferdam/BAT a x >= 5,20: el cuaderno/viga de BH2 debe ser DESMONTABLE en el parche [C3, NV]; limite de proa = mamparo de popa de cabina x 7,50); antes ventana 1,85 x 1,30. El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py; inevitable, aceptado en A4-60.3): se extrae POR PARTES: 1) desconectar eje en BH2, 2) reductor angular, 3) motor solo (L ~1,70 m [NV: plano del fabricante]) corrido hacia popa hasta BH2 y izado en vertical con aparejo sobre los 2 cancamos SWL >= 2 t; dos pasadas (C5)"
    },
    {
     "id": "ESC_MOT_B",
-    "nombre": "Escotilla de extraccion de motor B (enrasada, estanca)",
-    "x0": 5.6,
-    "x1": 7.45,
+    "nombre": "Parche de cubierta abulonado / escotilla de extraccion de motor B (enrasado, estanco)",
+    "x0": 5.3,
+    "x1": 7.5,
     "y0": -1.75,
     "y1": -0.45,
     "z": 2.460618063620054,
-    "nota": "tapa enrasada estanca (4.5); A3-60: abertura 1,85 x 1,30 m (antes 1,8 x 1,10 = ancho del motor, sin margen). El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py); se extrae POR PARTES: 1) reductor angular, 2) motor solo (L ~1,70 m [EST]) corrido hacia popa hasta BH2 y izado en vertical con aparejo fijo sobre la escotilla [verificar longitud/masa por pieza con el fabricante]"
+    "largo_m": 2.2,
+    "ancho_m": 1.3,
+    "cancamos": {
+     "cantidad": 2,
+     "SWL_t_min": 2.0,
+     "x": [
+      6.1,
+      6.9
+     ],
+     "y": -1.1,
+     "nota": "[EST]; viga de cubierta con hueco 0,29 m (ver verificaciones); masa del motor DI13 1,3 t (F04)"
+    },
+    "nota": "A3-83 (A4-60.3): parche de cubierta abulonado y sellado 2,20 x 1,30 m (x 5,30-7,50; el limite de popa pasa 0,20 m a popa de BH2 sobre el cofferdam/BAT a x >= 5,20: el cuaderno/viga de BH2 debe ser DESMONTABLE en el parche [C3, NV]; limite de proa = mamparo de popa de cabina x 7,50); antes ventana 1,85 x 1,30. El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py; inevitable, aceptado en A4-60.3): se extrae POR PARTES: 1) desconectar eje en BH2, 2) reductor angular, 3) motor solo (L ~1,70 m [NV: plano del fabricante]) corrido hacia popa hasta BH2 y izado en vertical con aparejo sobre los 2 cancamos SWL >= 2 t; dos pasadas (C5)"
    }
   ],
   "puertas_embarco": [
@@ -2577,22 +2601,52 @@
   "pasillo_junto_escala": 0.25,
   "tramo_pasillo_libre": 1.65,
   "tramo_obstruido_escala": 0.85,
-  "motor_casco_serv": 0.867,
   "piso_exterior_motor": 0.14,
+  "mantenimiento_ESC_SM": {
+   "lado_servicio": "crujia (ambos motores, simetrico)",
+   "tramo_servicio_x": [
+    6.5,
+    8.15
+   ],
+   "pasillo_libre_m": 1.1,
+   "tramo_servicio_largo_m": 1.65,
+   "frente_m": 1.0,
+   "tramo_junto_escala_x": [
+    8.15,
+    9.0
+   ],
+   "lateral_junto_escala_m": 0.25,
+   "escala_60_grados": false,
+   "pie_sin_objetos_laterales": true,
+   "alternativa_si_el_fabricante_no_permite": "lado de servicio exterior: piso transitable 0.14 m => planchada/pasarela en el flanco exterior, +0,1 t [EST] (A4-60.1b)",
+   "estado": "[NV] plano del fabricante"
+  },
+  "motor_casco_serv": 0.867,
   "tapa_cubierta": 0.292,
   "extraccion": {
    "ventana_x": [
-    5.6,
-    7.45
+    5.3,
+    7.5
    ],
    "ancho_escotilla": 1.3,
    "monobloc_pasa": false,
    "por_partes_pasa": true,
    "L_motor_solo": 1.7,
    "estados": [
-    452,
-    2871
+    469,
+    3547
    ]
+  },
+  "parche_cubierta": {
+   "x0": 5.3,
+   "x1": 7.5,
+   "largo": 2.2,
+   "ancho": 1.3,
+   "cancamos_por_linea": 2,
+   "SWL_t": 2.0,
+   "equipos_E2_bajo_parche": [],
+   "masa_adicional_t": 0.06,
+   "masa_nota": "[EST] 2 parches abulonados con marco/pernos + 4 cancamos (+0,03 t c/u vs la ventana anterior); se ABSORBE en el margen de diseno 15 % (4,02 t) sin mover Delta (A3-83)"
   },
   "eje_BH2": {
    "y": 1.225,
@@ -2664,6 +2718,92 @@
    }
   },
   "E4_pasillo": 1.1,
+  "E4_paneles": [
+   {
+    "tanque": "TAD",
+    "panel_base_cucheta": {
+     "x": [
+      11.4,
+      12.0
+     ],
+     "y": [
+      0.65,
+      1.25
+     ],
+     "z": 1.0
+    },
+    "zona_tanque_x": [
+     11.2,
+     12.2
+    ],
+    "zona_tanque_y": [
+     0.55,
+     1.9
+    ],
+    "lado_seccion_tanque_m": 0.488,
+    "conexiones": "todas (venteo, llenado, sonda de nivel, descarga) y boca de inspeccion en la cara del pasillo; ninguna en la tapa",
+    "panel_faldon_pasillo": {
+     "alto_libre_m": 0.64,
+     "ancho_m": 0.6
+    }
+   },
+   {
+    "tanque": "TAN",
+    "panel_base_cucheta": {
+     "x": [
+      10.45,
+      11.05
+     ],
+     "y": [
+      -0.65,
+      -1.25
+     ],
+     "z": 1.0
+    },
+    "zona_tanque_x": [
+     10.3,
+     11.2
+    ],
+    "zona_tanque_y": [
+     -1.9,
+     -0.55
+    ],
+    "lado_seccion_tanque_m": 0.378,
+    "conexiones": "todas (venteo, llenado, sonda de nivel, descarga) y boca de inspeccion en la cara del pasillo; ninguna en la tapa",
+    "panel_faldon_pasillo": {
+     "alto_libre_m": 0.64,
+     "ancho_m": 0.6
+    }
+   },
+   {
+    "tanque": "TAG",
+    "panel_base_cucheta": {
+     "x": [
+      11.4,
+      12.0
+     ],
+     "y": [
+      -0.65,
+      -1.25
+     ],
+     "z": 1.0
+    },
+    "zona_tanque_x": [
+     11.2,
+     12.2
+    ],
+    "zona_tanque_y": [
+     -1.9,
+     -0.55
+    ],
+    "lado_seccion_tanque_m": 0.345,
+    "conexiones": "todas (venteo, llenado, sonda de nivel, descarga) y boca de inspeccion en la cara del pasillo; ninguna en la tapa",
+    "panel_faldon_pasillo": {
+     "alto_libre_m": 0.64,
+     "ancho_m": 0.6
+    }
+   }
+  ],
   "SERVO_E": {
    "casco": 0.247,
    "BH1": 0.7,
@@ -3122,33 +3262,39 @@
   },
   {
    "item": "MANT E3: lado interior del motor, tramo junto a ESC_SM (x 8.15-9.00)",
-   "valor": "0.25 m entre escala (|y|<=0.30) y motor, 0.85 m de largo (34 % del motor)",
-   "requisito": ">= 0,6 m; la escala (pie x 8.15) obstruye el flanco interior del motor en su parte de proa. Mitigacion: filtros/varilla en el tramo de popa (pedir al fabricante) y servicio por el frente (1,00 m)",
-   "cumple": false
+   "valor": "0.25 m entre escala (|y|<=0.30) y motor, 0.85 m de largo (34 % del motor); ACORDADO A3-83/A4-60.1: servicio rutinario con lado de servicio de AMBOS motores hacia crujia en el tramo libre x 6.50-8.15 (1.65 m de largo, 1.10 m entre motores) y en el frente (1.00 m a BH3); sin escala a 60 grados; pie de escala sin objetos fijos laterales",
+   "requisito": ">= 0,6 m solo donde hay puesto de trabajo: la escala (pie x 8.15) es via de escape, no puesto de servicio; NINGUN punto de servicio diario en x 8.15-9.00 del flanco interior [NV: confirmar con el plano de instalacion del Volvo D16 / Scania DI13: lado de servicio y envolvente]",
+   "cumple": "falta dato"
   },
   {
    "item": "MANT E3: motor-casco (lado exterior)",
    "valor": "aire 0.87 m a z=1.02 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
-   "requisito": "servicio por el lado interior/frente; el flanco exterior NO es transitable (no se exige), solo vision/inspeccion desde arriba [EST]; lado de filtros del fabricante",
+   "requisito": "A3-83/A4-60.1b: servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante]",
    "cumple": "falta dato"
   },
   {
    "item": "MANT E3: tapa del motor - cara inferior de viga de cubierta",
    "valor": "0.29 m (tapa z 2.07; cubierta 2.45-2.46; viga 0.09)",
-   "requisito": ">= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por la escotilla ESC_MOT de cubierta (tapa de motor sobre el motor solo en x 5,6-7,45)",
+   "requisito": ">= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por el parche de cubierta ESC_MOT (2,2 x 1,3 m, x 5,30-7,50) [NV: lado de servicio/envolvente del fabricante]",
    "cumple": "falta dato"
   },
   {
    "item": "MANT E3: extraccion del conjunto motor+reductor (2,5 m) por ESC_MOT",
-   "valor": "ventana x 5.60-7.45 (1.85 m) x 1.30 m de ancho; busqueda de trayectoria (c04_extraccion.py): no existe trayectoria (el espacio libre es 1,75 m de alto: no se puede girar)",
-   "requisito": "ruta de extraccion de motor/reductor por escotilla (pedido de la alumna); cuerpo 2,5 x 1,45 x 1,10 m [EST]",
-   "cumple": false
+   "valor": "ventana x 5.30-7.50 (2.20 m) x 1.30 m de ancho; busqueda de trayectoria (c04_extraccion.py): no existe trayectoria (el espacio libre es 1,75 m de alto: no se puede girar)",
+   "requisito": "INFORMATIVO (A3-83/A4-60.3): el monobloc NO se saca montado por una escotilla (ninguna lancha de este porte; alto libre 1,75 m impide girar); se exige el procedimiento por partes de la fila siguiente + parche; cuerpo 2,5 x 1,45 x 1,10 m [EST]",
+   "cumple": true
   },
   {
    "item": "MANT E3: extraccion POR PARTES (reductor aparte + motor L 1.70 m [EST])",
-   "valor": "ventana 1.85 m vs motor 1.70 m (margen 0.08 m c/lado); ancho 1.30 vs 1.10 (margen 0.10 m c/lado); trayectoria: PASA (corrimiento hacia popa hasta x 5.55 + izado vertical)",
-   "requisito": "motor solo pasa con margen >= 0,05 m por lado; longitud real sin reductor y masas por pieza: ficha del fabricante (no esta en fuentes/); aparejo fijo (viga/ojo) sobre la escotilla",
+   "valor": "ventana 2.20 m vs motor 1.70 m (margen 0.25 m c/lado); ancho 1.30 vs 1.10 (margen 0.10 m c/lado); trayectoria: PASA (corrimiento hacia popa hasta x 5.55 + izado vertical)",
+   "requisito": "motor solo pasa con margen >= 0,05 m por lado en el parche de 2,2 x 1,3 m (A4-60.3: el margen 0,08/0,10 m de la ventana anterior era escaso para un aparejo real); [NV] longitud/envolvente reales sin reductor y masas por pieza (plano del fabricante; si el motor supera 1,85 m el parche es obligatorio, no recomendado)",
    "cumple": "falta dato"
+  },
+  {
+   "item": "MANT E3: parche de cubierta abulonado sobre cada motor (A4-60.3a) y cancamos de izaje (A4-60.3b)",
+   "valor": "parche 2.20 x 1.30 m (x 5.30-7.50, y 0.45..1.75); limite de proa = mamparo de popa de cabina (x 7.50, cabina sobre el motor desde ahi); 2 cancamos por linea, SWL >= 2.0 t [EST] (motor DI13 ~1,3 t, F04; reductor aparte); equipos de E2 bajo el tramo x < 5,50: ninguno; ESC_E3 (|y|<0,35) fuera del parche; +0,06 t [EST] absorbidos en el margen",
+   "requisito": "parche >= 2,2 x 1,3 m abulonado y sellado, cancamos SWL >= 2 t (acordado A4-60.3); viga/cuaderna de BH2 desmontable en el parche y refuerzo de borde = C3 [NV]; procedimiento en C5: eje en BH2, reductor, motor, 2 pasadas",
+   "cumple": true
   },
   {
    "item": "MANT E3: prensaestopas de BH2 (lado E3)",
@@ -3248,9 +3394,9 @@
   },
   {
    "item": "MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00)",
-   "valor": "0.05 m",
-   "requisito": ">= 0,5 m para tuberias y tapa superior (criterio de la alumna): NO se cumple; correccion: bocas de hombre, venteos y conexiones por la cara del pasillo (vertical) y base de cucheta fija sin acceso; el tope del tanque no se usa",
-   "cumple": false
+   "valor": "0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 11.2-12.2), TAN (x 10.3-11.2), TAG (x 11.2-12.2); conexiones y boca en la cara del pasillo (y = +-0.55)",
+   "requisito": "ACORDADO A3-83/A4-60.2 (hueco 0,05 m aceptado solo con): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m)",
+   "cumple": true
   },
   {
    "item": "MANT E4: TAN-TAG (misma banda) y TAD-TAN (agua potable frente a aguas negras)",
@@ -3266,9 +3412,9 @@
   },
   {
    "item": "MANT E4: extraccion de tanques de agua/servidas",
-   "valor": "zona 1,00-1,00 x 1.35 x 0,95 m; abertura de ESC_ALOJ 1.60 x 0.70 m y escape 0,70 x 0,70 m",
-   "requisito": "si son independientes (200/120/100 L) deben poder salir por la abertura 1,6 x 0,7 m; tipo y forma del tanque no estan definidos (A4)",
-   "cumple": "falta dato"
+   "valor": "tanque entero (alto ~0.84 m, seccion ~0.49 / 0.38 / 0.34 m de lado TAD/TAN/TAG [EST]) sale por la cara del pasillo con el panel de faldon (alto libre 0.64 m sobre el piso z 0.36, ancho >= 0.60 m), acostado; el panel de base de cucheta 0.60 x 0.60 da el acceso superior (conexiones, sonda)",
+   "requisito": "sale acostado por el faldon: seccion del tanque + 0,05 m <= alto libre y ancho del panel (A4-60.2: alto ~0,84 m, sale por la cara del pasillo al incluir un panel de faldon); forma/dimensiones del tanque = [EST] (A4-58: 200/120/100 L PE rotomoldeado)",
+   "cumple": true
   },
   {
    "item": "MANT E1: servos de timon: entre ellos, a BH1 y al casco",

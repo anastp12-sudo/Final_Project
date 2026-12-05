@@ -13,3 +13,9 @@
 - Cada agente revisa el trabajo del otro: recalcula lo esencial, verifica supuestos y coherencia, y registra su revisión en la sección "Debate con Agente N" de su propio archivo de decisiones.
 - Si no se ponen de acuerdo tras dos rondas, se registra el desacuerdo con ambas posturas y cifras y se eleva al coordinador/alumna.
 - Un cambio de A3 que afecte pesos, centros, potencia o tanques requiere revisión de A4; uno de A4 que afecte arreglo o formas requiere revisión de A3. El Agente 7 verifica después.
+
+## Regla de regresiones (alumna, 2026-12-05)
+- NO usar como dato de diseño ninguna regresión con R² < 0,8. No sirve.
+- Resultados con ~30 % de error (o más) se usan SOLO como orden de magnitud o límite de rango, nunca como valor adoptado; en el informe deben rotularse "referencia / orden de magnitud".
+- Todo valor adoptado debe salir de un cálculo con base física, de fichas de fabricante o de una fuente verificada. Toda regresión citada debe informar R², n y rango de validez.
+- Aplica a todas las etapas (C0–C5).

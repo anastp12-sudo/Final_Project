@@ -13,3 +13,6 @@ Responsabilidades:
 
 Permisos: crear/editar SOLO `equipo/verificaciones_agente7.md` y `calculos/agente7/`. Leer todo el resto del repositorio.
 Formato: ID | Magnitud | Valor A3/A4 | Valor verificado | Diferencia % | Tolerancia | Estado (OK / discrepancia) | Acción y destinatario.
+
+## Regla de regresiones (alumna)
+No uses como dato de diseño regresiones con R² < 0,8 ni resultados con ~30 % de error: solo orden de magnitud o límite de rango, rotulados como tales. Informá siempre R², n y rango. Ver CLAUDE.md.
