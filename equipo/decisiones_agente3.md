@@ -1092,3 +1092,52 @@ Reproducir: `cd calculos/agente3 && python3 -I c05_debate_a4_63_67.py` (salida `
 
 ### Para el Agente 4
 Si se adopta 12,5 t: (1) masas: casco 12,5 t en x 8,97/z 1,35 (sin cambio de centro), margen 15 % proporcional; (2) arreglo: sin cambios de espacios; tanques sin cambio de tamaño (4 315 L), reserva 31 %; (3) regenerar `condiciones_carga` con Δ 34,49 t, T 0,975 m, LCG 8,215, KG 1,863, GMt 2,80; (4) motores: caja 2,5 × 1,10 × 1,45 m y eje 7,85° sin cambio; reserva de 0,03–0,10 m de interferencia del forro con la esquina inferior (cárter [NV]). Pedido a A2: planos DI13/D16MH + reductor (L, A, H, cárter, rating 551 kW), ISO 12215-5 (presiones de diseño y σ de 5083-H116 soldado).
+
+
+---
+# A3-88…90 – Cierre v10 (FINAL C0): revisión de A4-69…71 y choque motor–forro (Agente 3, 2026-12-05)
+Reproducir: `cd calculos/agente3 && python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c04_valores_finales.py && python3 c06_cierre_v10_A3.py` (y `python3 c03_genera.py` para salida_c03). Sin commit ni push.
+
+## A3-88 | A4-69 | Revisión del cierre v10 (casco 12,5 t, 2 × 551 kW) — estado: **acordada con A4**
+Recalculado con `casco.py` y los centros de A3 (arreglo con la caja subida, A3-89; margen de rosca SUMA 15 %, rosca 28,694 t) en `c06_cierre_v10_A3.py` → `salida_c04/cierre_v10_A3.txt`:
+| Magnitud | A3 | A4 (v10) | Dif. |
+|---|---|---|---|
+| Δ plena carga | 34,490 t | 34,489 t | 0,001 t |
+| LCG | 8,231 m | 8,211 m | +0,020 m (centros de A3: motores/margen) |
+| KG | 1,867 m | 1,864 m | +0,003 m |
+| T(Lw/2) con asiento | **0,9696 m** | 0,969 m | 0,6 mm |
+| T0 (quilla paralela, `calado_para_delta`) | **0,9750 m** | – | T0 − T(Lw/2) = 5,4 mm |
+| Asiento | 0,195° (6,3 cm por popa) | 0,22° (7,4 cm) | LCG−LCB −0,84 % vs −0,95 % Lw |
+| GMt sin / con asiento | 2,793 / 2,902 m | 2,787 / 2,919 m | −0,4 % / +0,6 % |
+**Los 6 mm de T**: no son de pesos. Mi 0,975 de A3-84 es el calado a **quilla paralela** (T0, sin asiento) para Δ = 34,49 t; el 0,969 de A4 es T en Lw/2 **con** el asiento de equilibrio (Tpp+Tpr)/2. Como el LCF está a popa de Lw/2 (0,409 Lw), con asiento por popa T(Lw/2) < T0 en asiento × (Lw/2 − LCF) ≈ 5 mm. Con la misma definición difieren 0,6 mm. **Convención adoptada: T de diseño = T(Lw/2) con asiento = 0,969 m** (la de v9 y A4-33); T0 0,975 m solo como referencia hidrostática. Potencia, consumo y autonomía: reproducidos (c04_autonomia.py: 10,96 L/MN, 394 MN vs A4 10,97 / 393). Se ratifica la tabla C0 v10 de A4-69 (v1–v9 superadas); la diferencia de LCG (2 cm) no cambia ningún criterio (asiento ≤ 0,5° ✓).
+
+## A3-89 | A4-70 | Choque motor–forro: caja motor-reductor subida 0,08 m — estado: **acordada con A4 (opción A)**, con una condición
+Cambio aplicado (c04_arreglo.py: `LIFT_CAJA` 0,08, `DROP_ANG` 0,38): caja 2,5 × 1,10 × 1,45 m en x 6,5–9,0, |y| 0,55–1,65, **z 0,70–2,15** (antes 0,62–2,07); descenso del reductor angular 0,30 → 0,38 m [EST/NV].
+Verificación (variantes corridas con la misma geometría; semimanga del casco a z 0,70 = 1,79 m, `motor_forro_v10.py` de A4 reproducido):
+| Criterio | Antes (z 0,62) | Opción A (z 0,70, caída 0,38) | Alternativas (z 0,67) |
+|---|---|---|---|
+| Esquina inferior externa |y| 1,65 vs forro | interferencia 0,098 m | **huelgo 0,14 m** (≥ 0,05 soldadura/aislación) | 0,05 m (justo) |
+| Carter (|y| 1,40) vs forro | 0,05 m | **0,13 m** | 0,10 m |
+| Eje ε (3D / x-z) | 7,79° / 7,85° | **7,79° / 7,85° (igual)** | con caída 0,30: ε 8,4° (x-z; 0,05 m de subida) |
+| ψ eje–flujo | 13,83° | **13,83°**; con caída 0,30: ≈ 14,3° (subida 0,05) a ≈ 14,7° (0,08, estimado) (−0,2 % ηo; ε ≤ 10° ✓) | 14,3° |
+| Huelgo punta–casco (3D) | 0,181 m = 0,201 D | **0,181 m = 0,201 D (hub z 0,152 fijo)** ≥ 0,15 D ✓ | = |
+| Salida del eje por el fondo | x 4,50 m | x 4,50 m | 4,35 m (con caída 0,30) |
+| Luz tapa–cubierta / tapa–viga (viga 0,09) | 0,38 / **0,29 m** | 0,30 / **0,21 m** | 0,33 / 0,24 m |
+| Pasillo central entre motores / pie ESC_SM | 1,10 m / 0,25 m a cada motor | **igual** (y no cambia); ESC_SM sin choques | igual |
+| Extracción por partes (motor 1,70 m) | PASA | **PASA** (corrimiento a x 5,55 + izado vertical por el parche 2,2 × 1,3 m) | – |
+| KG (arreglo A3) | – | +0,003 (A4 estima +0,007) m; GMt −0,007 m: sin efecto en la tabla v10 (±0,01) | – |
+**Ratifico**: es la única solución que cumple el huelgo con holgura sin tocar y (pasillo central, 0,70 m), ε, ψ ni el huelgo de hélice. **Costo que hay que decir**: la luz tapa–viga baja de 0,29 a 0,21 m (< 0,30 m [EST] del fabricante para tapa de balancines/filtro; ya era marginal y figuraba "falta dato"): se resuelve por el parche de cubierta (retirar la cubierta sobre el motor), no con la tapa debajo de la viga. **Condiciones [NV]**: (i) descenso 0,38 m del reductor angular fuera del rango [EST] 0,20–0,30 m: si el fabricante da solo 0,30 m, ε sube a 8,7° (≤ 10° ✓, ψ +0,5°, −0,2 % ηo, absorbido por el +8,9 % de potencia); (ii) plano del cárter/colector (A2) para confirmar el huelgo real (el bloque es más angosto que la caja); (iii) si (A) fallara, la caja 0,05 + (C) cárter angosto queda de reserva (huelgo 0,05–0,10). No hay objeción; no hay posturas enfrentadas.
+
+## A3-90 | Regeneración y estado de verificaciones (v10) — estado: acordada con A4 (A4 revisa KG +0,003/+0,007 m y la luz tapa–viga)
+- Regenerados: `salida_c03/` (sin cambio de casco; solo DXF), `salida_c04/` (arreglo_general.json, mamparos_espacios.csv, evacuacion_c04.csv, croquis, resumen_c04.txt, verificaciones_c04.csv, condiciones_carga_c04_A3.csv, cierre_trim_c04.*, tanques_c04_A3.csv, autonomia_c04.*, **valores_finales_C0.md = v10**, `cierre_v10_A3.txt` nuevo).
+- `condiciones_carga_c04_A3.csv` ahora en modo SUMA (rosca 28,694 t): Δ 34,490 / 34,066 / 30,816 t (plena / salida / llegada) con T 0,970 / 0,964 / 0,935 m.
+- `verificaciones_c04.csv` (102 filas): **1 "no cumple"** = cobertura de hélice 0,42 D < 0,5 D (**C2**); **7 "falta dato" [NV]** (lado interior del motor junto a ESC_SM, motor–casco exterior, tapa–viga 0,21 m, extracción por partes con L motor [EST], chumacera intermedia, tuberías, cofferdam); el resto cumple.
+- Puntos [NV] vigentes: rating 551 kW de un motor concreto, peso/descenso del reductor, cárter/colector, casco 12,5 t (ISO 12215-5/12216 en C3), η_o 0,55–0,65 (C2).
+
+### Debate con Agente 4 (cierre v10)
+A3 → A4: (1) ratifico A4-69/70/71 con A3-88/89; (2) T: convención T(Lw/2) con asiento = 0,969 m, T0 0,975 m solo hidrostático; (3) revisá KG +0,003…+0,007 por la subida de caja y la luz tapa–viga 0,21 m; (4) la caída 0,38 m es [NV]: ¿alcanzás una cifra del fabricante?. Estado: acordada (pendiente de tu revisión de A3-89 por protocolo).
+
+### Para el Agente 5 (lista final de archivos, v10)
+- `calculos/agente3/salida_c04/valores_finales_C0.md` (**tabla única v10**), `verificaciones_c04.csv`, `cierre_v10_A3.txt`, `condiciones_carga_c04_A3.csv`, `arreglo_general.json`, `croquis_arreglo_c04.png`, `resumen_c04.txt`, `mamparos_espacios.csv`, `evacuacion_c04.csv`, `tanques_c04_A3.csv`, `autonomia_c04.csv/.txt`, `cierre_trim_c04.txt/.json`.
+- `calculos/agente3/salida_c03/` (planos de líneas, offsets, hidrostáticas, DXF); `calculos/agente4/cierre_v10/salida/` (cierre, condiciones, sensibilidades, motor_forro_v10).
+- Texto: "La caja motor–reductor se eleva 0,08 m (base z 0,70 m) para librar el forro del fondo en V (huelgo 0,14 m en la esquina externa); el reductor angular desciende 0,38 m [NV] para mantener el eje a 7,8°; la luz tapa–viga queda en 0,21 m, resuelta con el parche de cubierta." Superadas v1–v9; mencionar [NV] y la cobertura de hélice (C2).

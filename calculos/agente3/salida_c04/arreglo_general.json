@@ -1706,13 +1706,13 @@
     "x1": 9.0,
     "y0": 0.55,
     "y1": 1.6500000000000001,
-    "z0": 0.6188460923531138,
-    "z1": 2.068846092353114,
+    "z0": 0.6988460923531138,
+    "z1": 2.148846092353114,
     "eje": {
      "brida": [
       6.5,
       1.1,
-      0.8688460923531138
+      0.8688460923531139
      ],
      "helice": [
       1.3,
@@ -1730,13 +1730,13 @@
     "x1": 9.0,
     "y0": -1.6500000000000001,
     "y1": -0.55,
-    "z0": 0.6188460923531138,
-    "z1": 2.068846092353114,
+    "z0": 0.6988460923531138,
+    "z1": 2.148846092353114,
     "eje": {
      "brida": [
       6.5,
       -1.1,
-      0.8688460923531138
+      0.8688460923531139
      ],
      "helice": [
       1.3,
@@ -2485,16 +2485,16 @@
    "KG": 1.653
   },
   "arreglo": {
-   "Delta": 34.885,
-   "LCG": 8.232,
-   "LCG_Lw": 0.422,
-   "KG": 1.832
+   "Delta": 32.777,
+   "LCG": 8.187,
+   "LCG_Lw": 0.42,
+   "KG": 1.867
   },
   "LCB_hidro": 8.38501016084284
  },
  "centros_propuestos_t": {
   "casco": {
-   "peso_t": 14.333,
+   "peso_t": 12.5,
    "x": 8.97,
    "z": 1.35
   },
@@ -2506,7 +2506,7 @@
   "maquinaria_motores_y_reductores": {
    "peso_t": 2.958,
    "x": 7.75,
-   "z": 1.219
+   "z": 1.299
   },
   "maquinaria_lineas_helices_timones": {
    "peso_t": 0.904,
@@ -2549,7 +2549,7 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 3.4450000000000003,
+   "peso_t": 3.1700500000000003,
    "x": 8.78,
    "z": 1.75
   },
@@ -2621,8 +2621,8 @@
    "alternativa_si_el_fabricante_no_permite": "lado de servicio exterior: piso transitable 0.14 m => planchada/pasarela en el flanco exterior, +0,1 t [EST] (A4-60.1b)",
    "estado": "[NV] plano del fabricante"
   },
-  "motor_casco_serv": 0.867,
-  "tapa_cubierta": 0.292,
+  "motor_casco_serv": 0.894,
+  "tapa_cubierta": 0.212,
   "extraccion": {
    "ventana_x": [
     5.3,
@@ -2633,8 +2633,8 @@
    "por_partes_pasa": true,
    "L_motor_solo": 1.7,
    "estados": [
-    469,
-    3547
+    258,
+    2609
    ]
   },
   "parche_cubierta": {
@@ -3040,13 +3040,13 @@
   },
   {
    "item": "Carter del motor dentro del casco",
-   "valor": "carter z=0.62; forro en el borde exterior del carter z=0.57 (luz 0.05 m)",
+   "valor": "carter z=0.70; forro en el borde exterior del carter z=0.57 (luz 0.13 m)",
    "requisito": "fondo del carter >= forro + 0,05 m",
    "cumple": true
   },
   {
    "item": "Inclinacion del eje",
-   "valor": "7.8 grados (reductor angular; directo 11.1)",
+   "valor": "7.8 grados (reductor angular; directo 11.9)",
    "requisito": "<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]",
    "cumple": true
   },
@@ -3268,13 +3268,13 @@
   },
   {
    "item": "MANT E3: motor-casco (lado exterior)",
-   "valor": "aire 0.87 m a z=1.02 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
+   "valor": "aire 0.89 m a z=1.10 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
    "requisito": "A3-83/A4-60.1b: servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante]",
    "cumple": "falta dato"
   },
   {
    "item": "MANT E3: tapa del motor - cara inferior de viga de cubierta",
-   "valor": "0.29 m (tapa z 2.07; cubierta 2.45-2.46; viga 0.09)",
+   "valor": "0.21 m (tapa z 2.15; cubierta 2.45-2.46; viga 0.09)",
    "requisito": ">= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por el parche de cubierta ESC_MOT (2,2 x 1,3 m, x 5,30-7,50) [NV: lado de servicio/envolvente del fabricante]",
    "cumple": "falta dato"
   },

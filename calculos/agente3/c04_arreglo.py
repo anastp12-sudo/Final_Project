@@ -99,9 +99,10 @@ CLEAR_HEL = zh(X_PR, Y_PR) - Z_PR - DPROP / 2     # luz vertical casco-pala resu
 X_FL, Y_FL = 6.5, 1.10        # A3-59: brida de salida del reductor (extremo de popa del conjunto) 6,0 -> 6,5 m (A4-42 recomienda 7,0: deja 0,50 m a BH3 < 0,6 m de servicio); y del eje de cada motor
 MOT = dict(L=2.5, W=1.10, H=1.45, dx0=X_FL, kw=520, SUMP_W=0.60, SUMP_H=0.55)   # clase Scania DI13 / Volvo D16 + ZF 665 [EST: 2,3-2,6 m con reductor]; SUMP_H = eje cigueñal sobre fondo del carter [EST]
 # el fondo del carter (ancho 0,60 m) debe quedar sobre el forro: z_carter >= zh(x, y_ext_carter) + 0,05 en todo x del motor
-Z_CARTER = max(zh(x, Y_FL + MOT['SUMP_W'] / 2) for x in np.linspace(X_FL, X_FL + MOT['L'], 30)) + 0.05
+LIFT_CAJA = float(os.environ.get('A3_LIFT', '0.08'))   # A3-88 (A4-70 opcion A): subida de la caja motor-reductor sobre la base minima del carter (0,619 m) para librar el forro en la esquina externa |y| 1,65
+Z_CARTER = max(zh(x, Y_FL + MOT['SUMP_W'] / 2) for x in np.linspace(X_FL, X_FL + MOT['L'], 30)) + 0.05 + LIFT_CAJA
 Z_CIG = Z_CARTER + MOT['SUMP_H']          # eje del cigueñal
-DROP_ANG = 0.30               # A3-59 (A4-42): 0,22 -> 0,30 m; descenso del eje de salida de un reductor angular (down-angle) respecto del cigueñal [EST 0,20-0,30 m; confirmar ZF/fabricante]
+DROP_ANG = float(os.environ.get('A3_DROP', '0.38'))               # A3-88: 0,30 -> 0,38 m con la caja subida 0,08 m (A4-70 A), eje eps 7,8 grados sin cambio [NV: confirmar con ZF; si solo 0,30: eps 8,7, psi +0,5 grados, -0,2 % eta]; A3-59 (A4-42): 0,22 -> 0,30 m; descenso del eje de salida de un reductor angular (down-angle) respecto del cigueñal [EST 0,20-0,30 m; confirmar ZF/fabricante]
 def eps_de(z_fl): return math.degrees(math.atan2(z_fl - Z_PR, X_FL - X_PR))
 EPS_DIRECTO = eps_de(Z_CIG); EPS_ANG = eps_de(Z_CIG - DROP_ANG)
 REDUCTOR = 'angular'          # base del arreglo C0.4.6: reductor angular (down-angle); 'directo' = ejes a ~11 grados
@@ -696,6 +697,11 @@ NUEVOS = [  # id, nombre, masa t, x, y, z, nota
 M_NUEVA = sum(n[2] for n in NUEVOS)
 Wm = nuevo['margen_de_diseno']
 nuevo['margen_de_diseno'] = (Wm[0] - M_NUEVA - DM_EJE, Wm[1], Wm[2])
+# A3-84/A3-88 (cierre v10, A4-69): casco Al 14,333 -> 12,5 t en el mismo centro (x 8,97; z 1,35); margen de rosca 15 % proporcional (-0,275 t)
+CASCO_V10 = 12.5
+_dm = nuevo['casco'][0] - CASCO_V10
+nuevo['casco'] = (CASCO_V10,) + tuple(nuevo['casco'][1:])
+_Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - 0.15 * _dm, _Wm[1], _Wm[2])
 nuevo['alojamiento_cocina_toilette'] = (M_NUEVA, sum(n[2] * n[3] for n in NUEVOS) / M_NUEVA, sum(n[2] * n[5] for n in NUEVOS) / M_NUEVA)
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w

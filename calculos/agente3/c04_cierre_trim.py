@@ -22,6 +22,7 @@ RESID = ["AGUAS_NEGRAS", "AGUAS_GRISES", "ACEITE_SUCIO", "SENTINAS_LODOS"]
 ROSCA_KEYS = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos',
               'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion',
               'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
+ROSCA_V10 = 28.694   # A4-69 (cierre v10): rosca con margen 15 % SUMA, casco 12,5 t
 VIDRIO = ('parabrisas_vidrio_12+12', 0.30, 12.9, 0.0, 4.4, 0.0)
 PERS = ["personas y equipaje (11)", "equipos de seguridad removibles"]
 VIV = "viveres"
@@ -34,6 +35,9 @@ def cargar(path=LA.RUTA_A3):
 def condicion(D, TK, nombre, fc, fr):
     cp = D["centros_propuestos_t"]
     items = [(k, cp[k]["peso_t"], cp[k]["x"], 0.0, cp[k]["z"], 0.0) for k in ROSCA_KEYS]
+    # A3-88: margen de rosca en modo SUMA (A4-59/69): rosca total = 28,694 t (casco 12,5 t; 15 % sobre rosca sin margen incl. 14 items A3-41, electricidad y vidrio), margen en su centro (x 8,78; z 1,75)
+    _snm = sum(i[1] for i in items if i[0] != 'margen_de_diseno') + VIDRIO[1]
+    items = [(k, (ROSCA_V10 - _snm) if k == 'margen_de_diseno' else w, x_, y_, z_, f_) for (k, w, x_, y_, z_, f_) in items]
     for k in PERS: items.append((k, cp[k]["peso_t"], cp[k]["x"], 0.0, cp[k]["z"], 0.0))
     items.append(VIDRIO)      # A3-83 (A4-55/59): parabrisas laminado 12+12 +0,30 t en (12,9; 0; 4,4); no esta en nuevos_items del arreglo (evita doble conteo con A4)
     items.append((VIV, cp[VIV]["peso_t"] * fc, cp[VIV]["x"], 0.0, cp[VIV]["z"], 0.0))

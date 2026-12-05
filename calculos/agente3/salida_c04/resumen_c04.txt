@@ -1,10 +1,10 @@
---- Motores/ejes (C0.4.6) --- y_motor 1.10, carter (0,60 m) con fondo z=0.619 sobre el forro (0.569 en y=1.40); cigueñal z=1.169
+--- Motores/ejes (C0.4.6) --- y_motor 1.10, carter (0,60 m) con fondo z=0.699 sobre el forro (0.649 en y=1.40); cigueñal z=1.249
 helice (1.30, +-1.75, 0.152) D=0.90, luz casco-pala 0.20 m; brida a x=6.50
-inclinacion del eje: reductor directo 11.1 grados | reductor angular (descenso 0.30 m) 7.8 grados | adoptado: angular -> 7.8 grados (A4-13 uso 6 grados + 1,2 de rocker)
+inclinacion del eje: reductor directo 11.9 grados | reductor angular (descenso 0.38 m) 7.8 grados | adoptado: angular -> 7.8 grados (A4-13 uso 6 grados + 1,2 de rocker)
 verificacion del arreglo C0.4.1 (A3-25): brida z=1,00, carter z=0.45 vs forro z=0.68 en y=1,75 (motor y=1,45): el carter quedaba FUERA del casco (error corregido)
 salida del eje por el fondo en x = 4.50 m (eje z=0.59); tramo expuesto 3.20 m (soporte P-bracket/botella en x=2.4)
 helice: punta inferior z=-0.298 (calado total 1.28 m vs 1,58 supuesto en A3-16); luz casco-pala 0.20 m; cobertura sobre la pala (flotacion-punta superior) 0.38 m = 0.42 D
-carter motor z=0.62 vs forro bajo el borde exterior del carter z=0.57: luz 0.05 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.07 vs cubierta 2.46
+carter motor z=0.70 vs forro bajo el borde exterior del carter z=0.57: luz 0.13 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.15 vs cubierta 2.46
 pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libre a proa del motor: 1.00 m (BH3 x=10,0)
 --- Tanques ---
   TF_E: V bruto 2.23 m3, centroide (3.84, 2.30, 1.40)
@@ -37,4 +37,4 @@ evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
 evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 34.88 t  LCG 8.23 m (0.422 Lw)  KG 1.83 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.15 m (-0.8 % Lw)
+con este arreglo       : Delta 32.78 t  LCG 8.19 m (0.420 Lw)  KG 1.87 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.20 m (-1.0 % Lw)
