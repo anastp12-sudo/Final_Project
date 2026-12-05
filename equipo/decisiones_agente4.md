@@ -701,3 +701,68 @@ Cargas [EST] en `cierre_v5.py` (tabla completa en la salida). Sistema 24 V CC + 
 
 ## Pedidos al Agente 2 (nuevos)
 Ficha de alternador del motor candidato (Scania DI13/Volvo D16MH: tensión, corriente), potencia de grupos electrógenos y consumo eléctrico de climatización de lanchas modelo; fuente de MLC/ISO 9094 (ya pedida por A3).
+
+---
+# C0/C2 – Túnel de hélice, hélice preliminar, observaciones A7 y +0,19 t de A3 (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/tunel && python3 -I helice_tunel.py` (salida `salida/helice_tunel.txt`, `alternativas.json`) y `cd calculos/agente4/cierre_v6 && python3 -I cierre_v6.py` (salida `salida/cierre_v6.txt`; deriva de `cierre_v5.py` sin editarlo). (Los ID A4-27…A4-29 ya estaban usados; esta sección es A4-30…A4-36.) Fuentes: F17 (Blount, leído con figuras 1 y 3), F18; **F16 (Gerr) no accesible: ningún valor se atribuye a Gerr**.
+
+## A4-30 | C2.1 / C0 | Hélice preliminar, con y sin túnel (estado: **propuesta**)
+- **Método** (declarado): óptimo de Betz/Prandtl con pérdidas de perfil (Adkins & Liebeck 1994, **de memoria, no está en `fuentes/`**, pedir verificación a A2) en lugar de Gawn/B-series (no hay tablas en `fuentes/`); cavitación por **Keller** (K = 0,20 bimotor; fórmula clásica, también sin fuente) con inmersión del eje; **Burrill no calculado** (sin curva en fuentes). El η_o absoluto se calibra al supuesto de proyecto (0,60 con D 0,85/900 rpm): **valen las diferencias, no el absoluto**. Pérdida por eje inclinado 0,25 %/° de ψ [EST, sin fuente].
+- **Punto de diseño**: 21 kn, w = t = 0,05 (Va 10,26 m/s), R 42,0 kN → T = 22,1 kN/hélice en calma, **25,4 kN con +15 % de mar** (se diseña a servicio); P_B serv. 946 kW → 450 kW entregados por hélice. K_T/J_T² = 0,33 (Fig. 3 de Blount: X/D 0,4–0,6). Fn∇ = 1,92 (≤ 2,5).
+- **Resultado**: con Z = 5, la carga es alta: **Keller exige Ae/A0 = 1,12 con D 0,85 (inmersión actual), 1,02 con D 0,90, 0,94 con D 0,95** (≈ ∝ 1/D²; la inmersión pesa poco: p₀ = p_atm + ρgh, bajar el eje 0,35 m cambia p₀ −3,4 %). η_AL a 21 kn: D 0,85: 0,623 (900 rpm)/0,642 (800); D 0,90: 0,646 (800)/0,618 (900); D 0,95: 0,643 (800)/0,608 (900). El óptimo está en **n ≈ 800–850 rpm** (i ≈ 2,5 con motor a 2 100 rpm; el BWB usa ZF 665V i = 2,517, F09) y D 0,90–0,95; con 1 000 rpm la velocidad de punta llega a 45–52 m/s (>45: riesgo de erosión/ruido).
+- **Adopto D = 0,90 m, 5 palas, ≈ 850 rpm (i ≈ 2,5), Ae/A0 ≈ 1,0 (≈ Keller)**; η_o +0,01 respecto de D 0,85 (calibrado 0,61 vs 0,60), MCR req. ≈ 1 000 kW (−1,7 %). **No cambia la MCR de 2 × 519 kW** ni el tanque (diferencia menor que el error ±2 %); C2 fija con diagrama del fabricante.
+- **Hallazgo nuevo: el ángulo eje-flujo no es 8,5° sino ≈ 14,7°** (elevación 8,4° + trimado dinámico 4,08° + divergencia **en planta 7,9°**: brida en y 1,10, hélice en y 1,75). El 8,5° de A3 es solo la elevación respecto de la base. Costo estimado ≈ 3,7 % de η_o [EST]: Savitsky usa ε 9,9°, sin esa componente. Mitigación sin túnel: acercar la hélice a crujía o los motores hacia afuera (cada 0,1 m de convergencia: −0,7° de planta); hoy la hélice está en y 1,75 por el huelgo al casco (0,12 m).
+- Estado: **propuesta**.
+
+## A4-31 | C2.2 | Comparación de alternativas (estado: **propuesta**)
+| Alternativa | D m | hub z m | elev. / ψ eje-flujo ° | cobertura estática m (D) | punta–casco m (% D) | Keller Ae/A0 | η_o | MCR req. kW | calado navegac. m |
+|---|---|---|---|---|---|---|---|---|---|
+| A. actual (angular, sin túnel) | 0,85 | 0,256 | 8,4 / 14,7 | 0,338 (0,40 D) | 0,120 (14 %) | 1,12 | 0,600 | 1 017 | 1,188 |
+| A0d. reductor directo, sin túnel | 0,85 | 0,256 | 11,0 / 17,0 | 0,338 | 0,120 | 1,12 | 0,597 | 1 022 | 1,188 |
+| A'. sin túnel, hélice bajada a 0,5 D | 0,85 | 0,168 | 9,4 / 15,6 | 0,425 (0,50 D) | 0,208 | 1,11 | 0,599 | 1 017 | 1,275 |
+| **R. sin túnel, D 0,90, 850 rpm** | 0,90 | 0,215 | 8,9 / 15,1 | 0,353 (0,39 D) | 0,136 (15 %) | 1,02 | 0,610 | 1 000 | 1,253 |
+| T20 túnel 20 %, angular | 0,85 | 0,531 | 5,1 / 12,1 | **0,063 (0,07 D)** | d = 0,026 (3 %) | 1,14 | 0,601 | 1 014 | 0,913 |
+| T20d túnel 20 %, directo | 0,85 | 0,531 | 7,8 / 14,2 | 0,063 | 0,026 | 1,14 | 0,598 | 1 020 | 0,913 |
+| T30 túnel 30 %, angular | 0,85 | 0,621 | 4,1 / 11,3 | **−0,027 (hélice sobre la flotación)** | 0,026 | 1,15 | 0,602 | 1 014 | 0,823 |
+| T40 túnel 40 % | 0,85 | 0,711 | 3,0 / 10,6 | −0,117 | 0,026 | 1,16 | 0,602 | 1 014 | 0,733 |
+(Flotación estática en x 1,3 = 1,018 m: T(Lw/2) 0,985 + asiento 7,7 cm por popa; con 0,98 de A3 la cobertura actual es 0,299 m = 0,35 D. Fondo del casco en x 1,3, y 1,75: z 0,801. Calado navegacional = flotación local − punta inferior: el 1,149 m de A3 se calculó con 0,98 y subestima ≈ 4 cm.)
+**Efectos del túnel (calculados)**: el túnel **no mejora la inmersión**, la empeora: en T20 el techo llega a la flotación estática (0,98–1,02 m) y la cobertura baja a 0,07 D; en T30/T40 la hélice queda emergida en reposo. Solo sirve a velocidad (techo inundado por la corriente, Blount) y a 6–8 kn (maniobra de embarco del práctico) hay riesgo de aire/ventilación y de marcha atrás sin aleta. Ventajas reales: elevación del eje 8,4 → 5,1° (**ψ −2,6°, η_o +0,2 %**, despreciable), calado −0,3 m (no es restrictivo: 1,19–1,25 < 1,4 m del BWB), **reductor directo viable** con T20d (7,8° ≤ 10°), huelgo punta-túnel 3 % D. Costos: **volumen quitado 0,40 m³ (0,41 t) en T20 y 0,62 m³ en T30**; **LCB +0,087 m (T20) / +0,136 m (T30)** ⇒ LCG−LCB pasa de −0,98 % a **−1,45 % / −1,70 % Lw** (> ±1 % de A3) y asiento +3,5/+5,4 cm; pérdida de sustentación de popa 1,9–2,3 % del área mojada ⇒ **R +2,0 % (T20) / +2,5 % (T30)** [EST, F17 no da cifra], MCR +2 %; más peso/costo de construcción en aluminio, timón en la salida (A3: eje de mecha a 0,4 m, plano de hélice a 1,3 m).
+- Un d/D de 3 % (Blount: 0,5–3 %, óptimo ≤ 2 %) sube las presiones inducidas a frecuencia de pala (Fig. 8: K_P3 0,10–0,23 a 7 % → 0,17–0,39 a 1 %): vibración en un casco liviano de aluminio. La ganancia de Blount (Fig. 7: +3 % de velocidad a potencia constante, d/D 3 % frente a 6 %) está fuera de rango frente a nuestro 14 % y no la cuento.
+- Estado: **propuesta**.
+
+## A4-32 | C2.3 | Recomendación: **sin túnel** (alternativa R) y geometría de reserva T20 (estado: **propuesta**)
+- **Recomiendo no hacer túnel**: (1) no resuelve el problema planteado (cobertura 0,35–0,40 D): lo agrava a 0,07 D; (2) la cavitación casi no depende de la inmersión (−3,4 % en p₀); (3) cuesta +2 % de R, 0,4–0,6 t de flotabilidad de popa y −0,5 % Lw de LCG−LCB, para ganar ≈ 0,2 % de η_o; (4) la maniobra a 6–8 kn con hélice a ras es la operación principal de una lancha de prácticos. El túnel se justificaría con calado limitado (aquí 1,25 < 1,4 m) o con eje > 10° (aquí 8,9°).
+- **Adoptar R**: **D 0,90 m, hub (x 1,30; y ±1,75; z 0,215)**, eje 8,9° (angular), ≈ 850 rpm; cobertura estática 0,353 m = 0,39 D (0,5 D exigiría calado 1,275 m y ψ +0,9°, A'); huelgos: punta–casco 0,136 m = 15 % D (orientativo 15–20 % D, F18 no verificado); separación punta–punta 2,60 m = 2,9 D; punta exterior–pantoque 0,40 m = 44 % D; plano de hélice–eje de mecha del timón 0,90 m = 1,0 D; punta inferior z −0,235 m (0,52 m bajo la quilla local ⇒ skeg/protección y soporte en x 2,4); **calado navegacional 1,253 m** (hoy 1,188 con flotación local). Pedir a A3 que baje 0,04 m el hub (0,256 → 0,215) y revise el pasaje de eje.
+- **Geometría de reserva del túnel (si el armador o los ensayos de ventilación lo exigen), T20 por banda** (Blount): sección circular concéntrica, D_túnel 0,901 m (d = 0,026 m = 3 % D), **ancho 0,90 m**, centro y = ±1,75; techo en z 0,98 (profundidad 0,18 m = 20 % del diámetro sobre el fondo 0,80); **entrada con techo a 12° (≤ 15° para Fn∇ ≤ 2,5)**, rampa de 0,85 m: **inicio en x = 2,62 m**; sección completa desde **x = 1,77 m** (X = 0,47 m = 0,55 D del plano de la hélice, rango 0,5–0,6 D) **hasta el espejo (x 0)**, salida abierta con timón dentro; hub z 0,531, eje 5,1°. Con túnel, el motor/reductor sigue en x 6,0–8,5: no cambia sala de máquinas, y con reductor directo el eje queda en 7,8°. **No integrar al casco hoy**: solo reservar espacio.
+- Estado: **propuesta A4**; la decisión final de la alumna (hélice abierta vs túnel) queda para C2 con ensayo/CFD.
+
+## A4-33 | A7 C0-H07 | Definición del calado (estado: **propuesta**)
+- **T de diseño = calado en Lw/2** (media de Tpp y Tpr, con asiento): v6 plena carga **0,988 m** (Tpp 1,028 / Tpr 0,948; asiento 8,0 cm por popa). **Calado medio en LCF** (x 7,84 m) ≈ 0,996 m (A7: 0,991 con v5, sin asiento). **T de referencia hidrostático 0,98 m** = casco sin asiento (solo hidrostáticas). **Calado navegacional** = flotación local en la hélice − punta inferior = 1,253 m (A4-32). El informe debe rotular siempre cuál se usa; francobordo con Tpr. Las diferencias (≤ 1,6 cm) son menores que las tolerancias del cierre.
+
+## A4-34 | A7 C0-R08 | Savitsky libre vs acotado Lk ≤ Lw (estado: **propuesta**)
+Con Δ/LCG/KG v6 plena carga: **libre**: Lk = 22,67 m (**1,16 Lw**, fuera de validez), τ 3,29°, R 38,7 kN, P_E 418 kW; **acotado (Lk = Lw)**: τ 4,10°, R 42,3 kN, P_E 457 kW. No acotar **subestima R en −8,6 %** (MCR req. ≈ 970 kW en vez de 1 060 kW). **Se adopta el acotado** (conservador); leyenda para el informe: "cota conservadora; Savitsky fuera de validez para Lk > Lw; incertidumbre ±20–30 %".
+
+## A4-35 | A7 C0-R07 | Reserva de combustible ≥ 20 % (estado: **propuesta**)
+Con Δ v6, η_o 0,58, sfoc 0,215, +15 %: 11,49 L/MN; 300 MN = 3 447 L. Con 4 083 L la reserva real es **18,4 %** (A7: 19,4 % con v5). **Tanque útil → 4 150 L (+67 L, +0,057 t en el centroide de los tanques: x 3,76, z 1,44)**: reserva **20,4 %**, autonomía 361 MN (301 MN con reserva 20 %). Ajuste a pedir a A3: +1,6 % de volumen útil (≈ +0,05 m de largo o +0,03 m de alto en cada tanque de 2 073 L; revisar con `tanques_c04_A3.csv`). Con el consumo esperado (8,9 L/MN) la reserva es 55 %.
+
+## A4-36 | C0.4.6 | +0,190 t de A3-41/42 y reubicaciones: **se suman** (estado: **propuesta**)
+Mismo criterio de A4-27 (alcance definido ⇒ suma; margen 15 % recalculado): ítems 0,581 t (A3-40 + A3-41) + electricidad 0,100 t; margen 3,968 t; rosca 30,422 t; fuel +0,057 t. Posiciones corregidas de A3 (cuchetas, butacas, ventilación) ya en `arreglo_general.json` (cierre las lee).
+| Condición (v6) | Δ t (v5 → v6) | LCG m (/Lw) | KG m | T Lw/2 m | asiento cm | LCG−LCB % Lw | GMt sin / con asiento m |
+|---|---|---|---|---|---|---|---|
+| Plena carga | 35,80 → **36,08** | 8,180 (0,4195) | 1,826 | 0,988 | 8,0 popa | −1,01 | 2,85 / 2,99 |
+| Salida | 35,38 → **35,65** | 8,173 | 1,840 | 0,982 | 8,4 popa | −1,07 | 2,83 / 2,98 |
+| Llegada (10 %) | 32,31 → **32,53** | 8,613 | 1,865 | 0,956 | 6,9 proa | +1,05 | 2,76 / 2,64 |
+Efecto: Δ +0,8 % (< ±5 % de A3), T +3 mm, KG −0,003 m: el casco no se rehace. **Potencia**: R 42,3 kN, P_E 457 kW, P_B 830/954 kW, MCR req. 1 060 kW (**+2,1 %** vs 1 038: en el borde del error; con η_o 0,61 de A4-30, ≈ 1 040 kW): **se mantiene 2 × 519 kW**; V al 90 % de MCR 22,8 kn calma / 20,7 con +15 %. Consumo diseño 11,5 L/MN = 241 L/h. LCG−LCB sigue en ≈ ±1 % Lw. **Valores C0 v6**: Δ 36,08/35,65/32,53 t; rosca 30,42 t; tanque 4 150 L; resto de la tabla v5 sin cambio salvo T 0,988 m y potencia indicada.
+- Interferencia pedida por A3: ESC_E3 (x 5,55–6,25, |y| < 0,35) **no interfiere** con bancada/cajas de aceite (x 3,55–4,15: 1,4 m) ni con los motores (y ≥ 0,55; x ≥ 6,0); líneas de combustible por los costados (tanques en y ±2,36) [EST, sin plano de tuberías]. ESC_AUX2 libre de GEN/TAB (|y| ≥ 0,55).
+
+## Para el Agente 3
+1. **Sin túnel hoy.** Subir la hélice a **D 0,90 m, hub (1,30; ±1,75; 0,215)**, eje 8,9° (reductor angular), ≈ 850 rpm; revisar casco/skeg: punta–casco 0,136 m; calado navegacional 1,253 m (no 1,15).
+2. **Divergencia en planta del eje (7,9°)**: evaluar motores a y = ±1,25 o hélice a y 1,6 (cada 0,1 m ≈ −0,7° y 1 cm de huelgo).
+3. Reservar (no modelar) túnel T20: ancho 0,90 m, y ±1,75, x 0–2,62, techo z 0,98.
+4. **Tanques de combustible +1,6 %** (4 150 L útiles). 5. Actualizar `centros_propuestos_t`: margen de diseño 3,968 t, electricidad 0,100 t, 0,190 t de A3-41, combustible +0,057 t.
+
+## Debate con Agente 3 (túnel/cierre v6)
+Propongo no tunelar; A3 (A3-30) ya había anticipado "reduce aún más la cobertura". Divergencia posible: A3 puede preferir túnel T20 para reductor directo; costo calculado en A4-31 (+2 % R, LCG−LCB −1,45 %). Estado: **propuesta A4, pendiente de A3**.
+
+## Pedidos al Agente 2
+Verificar Adkins & Liebeck 1994 y la fórmula de Keller; curvas Burrill y Gawn/B-series; Gerr Tabla 7-1 (huelgos); efecto del ángulo de eje sobre η_o (Gutsche/Boswell); ratios y alturas de reductor ZF 665 (directo/angular) y rpm nominales del DI13/D16MH.
