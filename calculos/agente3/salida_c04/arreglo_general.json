@@ -739,35 +739,44 @@
    {
     "id": "BOCA_TAN",
     "tanque": "TAN",
-    "x0": 11.8,
-    "x1": 12.2,
+    "x0": 11.6,
+    "x1": 12.0,
     "y": -0.55,
     "z0": 0.25,
     "z1": 0.8,
     "punto_servicio": [
-     12.4,
+     12.25,
      -0.4
     ]
    },
    {
     "id": "BOCA_TAG",
     "tanque": "TAG",
-    "x0": 11.8,
-    "x1": 12.2,
+    "x0": 11.6,
+    "x1": 12.0,
     "y": 0.55,
     "z0": 0.25,
     "z1": 0.8,
     "punto_servicio": [
-     12.4,
+     12.25,
      0.4
     ]
    }
   ],
   "peldano_cucheta": {
-   "descripcion": "peldano abatible de 0,30 m en el faldon de cada cucheta (alto 0,30; ancho 0,40), en la cabecera x 12,00-12,20; salto piso (z 0,36)-colchon (z 1,10) = 0,74 m queda en 0,44 + 0,30",
+   "descripcion": "A3-109 (obs. 5 de A7): DOS peldanos abatibles en el faldon de cada cucheta (ancho 0,40), en la cabecera x 12,00-12,20, a z 0,60 y z 0,85 + asa vertical continua en la cabecera: saltos piso (z 0,36) -> 0,60 -> 0,85 -> colchon (z 1,10) = 0,24 / 0,25 / 0,25 m (antes 0,30 + 0,44); abatidos quedan a ras del faldon",
    "x0": 12.0,
    "x1": 12.2,
-   "masa_t": 0.006
+   "z_peldanos": [
+    0.6,
+    0.85
+   ],
+   "saltos_m": [
+    0.24,
+    0.25,
+    0.25
+   ],
+   "masa_t": 0.012
   },
   "toilette": {
    "x0": 12.5,
@@ -805,7 +814,7 @@
     -0.6
    ],
    "altura_libre_min": 1.917,
-   "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m en x < 13,3: local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m); interior libre 0,79 x 0,40 m + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
+   "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m hasta x ~ 13,85, o sea en toda la puerta y el local: 1,917 m en x 12,5; 1,955 en x 13,3; 1,985 en x 13,9; local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m de pie: la 4.6.2.8 habla de la cabina y se extiende a E4 por criterio propio); circulo util inscripto 0,68 m (x 13,11, y -0,89; la franja 0,79 x 0,40 m es solo el espacio entre inodoro y pared de popa) + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
   },
   "cocina": {
    "x0": 12.55,
@@ -911,7 +920,7 @@
    -0.6
   ],
   "altura_libre_min": 1.917,
-  "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m en x < 13,3: local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m); interior libre 0,79 x 0,40 m + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
+  "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m hasta x ~ 13,85, o sea en toda la puerta y el local: 1,917 m en x 12,5; 1,955 en x 13,3; 1,985 en x 13,9; local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m de pie: la 4.6.2.8 habla de la cabina y se extiende a E4 por criterio propio); circulo util inscripto 0,68 m (x 13,11, y -0,89; la franja 0,79 x 0,40 m es solo el espacio entre inodoro y pared de popa) + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
  },
  "cocina": {
   "x0": 12.55,
@@ -1088,11 +1097,14 @@
   }
  },
  "evacuacion": {
-  "metodo": "c04_evacuacion.py [EST]",
+  "metodo": "c06_circulacion.py run_evac [EST] (A* real; cabina 11 personas + 2 durmientes + cocinero + usuario del toilette + maquinista; A3-109)",
+  "limite_s": 180.0,
   "escenarios": {
    "central": {
-    "t_max_s": 70.7,
-    "margen_s": 109.3,
+    "t_max_s": 125.4,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 69.7,
+    "margen_s": 54.6,
     "cumple": true,
     "t_reac": 10.0,
     "t_chaleco": 30.0,
@@ -1102,11 +1114,15 @@
     "t_umbral": 1.5,
     "t_ventana": 6.0,
     "t_pos": 5.0,
+    "t_bajar": 2.0,
+    "t_tapa": 5.0,
     "bloqueo": null
    },
    "pesimista": {
-    "t_max_s": 123.4,
-    "margen_s": 56.6,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1116,11 +1132,15 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": null
    },
    "pesim_bloqueo_babor": {
-    "t_max_s": 123.4,
-    "margen_s": 56.6,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1130,11 +1150,15 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": "S_LAT_B"
    },
    "pesim_bloqueo_popa": {
-    "t_max_s": 126.2,
-    "margen_s": 53.8,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 122.6,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1144,10 +1168,31 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": "S_POP"
+   },
+   "pesim_bloqueo_lat_E": {
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
+    "cumple": true,
+    "t_reac": 15.0,
+    "t_chaleco": 60.0,
+    "v_cab": 0.7,
+    "v_cub": 0.6,
+    "Fs": 1.0,
+    "t_umbral": 3.0,
+    "t_ventana": 10.0,
+    "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
+    "bloqueo": "S_LAT_E"
    }
   },
-  "detalle_csv": "salida_c04/evacuacion_c04.csv"
+  "supuestos": "durmientes t_reac +60 s; bajada de cucheta 2/4 s y tapa de ESC_EMERG 5/10 s (central/pesimista); escala vertical 0,3 m/s; sin cola de cabina en ESC_EMERG (de a uno)",
+  "detalle_csv": "salida_c04/circulacion_c06_evac.csv"
  },
  "nuevos_items_para_A4": [
   {
@@ -3254,7 +3299,7 @@
   },
   {
    "item": "Toilette: inodoro marino + lavamanos BAJO CUBIERTA (A3-104)",
-   "valor": "1.40 x 0.90 m (x 12.50-13.90, y -1.45...-0.55), puerta plegable 0.60 m sobre el pasillo; interior libre 0,79 x 0,40 m; frente libre al inodoro 0.79 m",
+   "valor": "1.40 x 0.90 m (x 12.50-13.90, y -1.45...-0.55), puerta plegable 0.60 m sobre el pasillo; circulo util 0,68 m (franja 0,79 x 0,40 m entre inodoro y pared); frente libre al inodoro 0.79 m",
    "requisito": "4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]; frente libre al inodoro >= 0,50 m",
    "cumple": true
   },
@@ -3553,7 +3598,7 @@
    "cumple": true
   },
   {
-   "item": "Tiempo de evacuacion estimado [EST] (Agregado 4 pto 6: <= 180 s)",
+   "item": "Tiempo de evacuacion estimado SOLO CABINA, 11 personas [EST] (la evacuacion completa con E4 y maquinista, pesimista 175 s, margen 5 s, es CIRC R8 en c06; A3-109)",
    "valor": "central 71 s ; pesimista 123 s ; pesim_bloqueo_babor 123 s ; pesim_bloqueo_popa 126 s",
    "requisito": "<= 180 s desde zafarrancho (con chalecos) hasta el puesto de reunion; metodo distancias/velocidades/flujo (MSC.1/Circ.1533 simplificado [NV]); prueba real ante la Prefectura (4.6.2.11)",
    "cumple": true

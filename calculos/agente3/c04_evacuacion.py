@@ -7,11 +7,12 @@ Ejes: x desde el espejo (+proa), y + estribor.  Unidades m, s."""
 import json, math, os, csv
 
 PAR = {
-    'central':   dict(t_reac=10.0, t_chaleco=30.0, v_cab=1.0, v_cub=0.8, Fs=1.3, t_umbral=1.5, t_ventana=6.0, t_pos=5.0, bloqueo=None),
-    'pesimista': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, bloqueo=None),
-    'pesim_bloqueo_babor': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, bloqueo='S_LAT_B'),
-    'pesim_bloqueo_popa': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, bloqueo='S_POP'),
+    'central':   dict(t_reac=10.0, t_chaleco=30.0, v_cab=1.0, v_cub=0.8, Fs=1.3, t_umbral=1.5, t_ventana=6.0, t_pos=5.0, t_bajar=2.0, t_tapa=5.0, bloqueo=None),
+    'pesimista': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, t_bajar=4.0, t_tapa=10.0, bloqueo=None),
+    'pesim_bloqueo_babor': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, t_bajar=4.0, t_tapa=10.0, bloqueo='S_LAT_B'),
+    'pesim_bloqueo_popa': dict(t_reac=15.0, t_chaleco=60.0, v_cab=0.7, v_cub=0.6, Fs=1.0, t_umbral=3.0, t_ventana=10.0, t_pos=10.0, t_bajar=4.0, t_tapa=10.0, bloqueo='S_POP'),
 }
+# A3-109 (obs. 1 de A7): t_bajar = bajar de la cucheta (0,74 m, 2 peldanos) y t_tapa = abrir la tapa de ESC_EMERG (solo E4; no afectan la cabina)
 # Flujo especifico en puerta Fs [p/(s*m)] ~ 1,3 (corredor/puerta, MSC.1/Circ.1533 [NV]); pesimista 1,0 (chalecos puestos, equipaje de mano)
 
 def d(a, b): return math.hypot(a[0] - b[0], a[1] - b[1])

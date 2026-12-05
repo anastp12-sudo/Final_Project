@@ -584,7 +584,7 @@ def rest(recs, accs, det):
         a.seg('N1', (xp + 0.11, -0.10), pn['punto_servicio'], per='P50', hmin=1.2, v=V_CAB, label=pn['id'], trim=0.1, wreq=0.60)
         a.clase = 'mantenimiento'; accs[(a.rid, 'P50')] = a; recs.append(a.rec('N1'))
     for bed, yy in (('CU_E', 0.40), ('CU_B', -0.40)):
-        a = Acc('R12 %s por la cabecera' % bed, 'E4: pie de ESC_ALOJ -> cabecera de la cucheta (peldano abatible 0,30 m, x 12,00-12,20) %s' % bed, 'A3-96 (salto piso-colchon 0,74 m)', 0.60, 1.8, 'P60')
+        a = Acc('R12 %s por la cabecera' % bed, 'E4: pie de ESC_ALOJ -> cabecera de la cucheta (2 peldanos abatibles 0,24/0,25/0,25 m, asa, x 12,00-12,20) %s' % bed, 'A3-96/A3-109 (salto piso-colchon 0,74 m en 3 saltos <= 0,25 m)', 0.60, 1.8, 'P60')
         a.seg('N1', (xp + 0.11, -0.10), (12.30, yy), per='P60', hmin=1.2, v=V_CAB, label=bed, trim=0.1, wreq=0.60)
         a.clase = 'operacion'; accs[(a.rid, 'P60')] = a; recs.append(a.rec('N1'))
     return recs, accs, det
@@ -664,10 +664,10 @@ def run_evac(accs):
                                  t_reunion_s=round(fin[pid], 1), t_balsa_s=round(finb[pid], 1)))
         # alojamiento E4 (A3-104): 2 durmientes (t_reac +60 s [EST]) + cocinero + usuario del toilette (despiertos); salida por ESC_EMERG (escala vertical, de a uno) o ESC_ALOJ + puerta; cola en cada salida
         Lv = ESC['ESC_EMERG']['z_tope'] - ESC['ESC_EMERG']['z_pie']; Ls = math.hypot(*(stair_rec('ESC_ALOJ')[k] for k in ('dx', 'dz')))
-        srv_E = Lv / V_VERT + 5.0; srv_S = Ls / V_ESC_S + 4.0
+        srv_E = Lv / V_VERT + P['t_tapa']; srv_S = Ls / V_ESC_S + P['t_tapa'] - 1.0
         tail_E = math.hypot(13.8 - REUNION[0], 0.0 - REUNION[1]) / P['v_cub'] + P['t_pos']
         tail_S = cab[('T2', 'S_LAT_B')][0] * 0.5 / P['v_cab'] + deck[('S_LAT_B', 'reunion')][0] / P['v_cub'] + P['t_pos']
-        occ = [(bed, P['t_reac'] + 60.0 + P['t_chaleco'], extra[bed]) for bed in ('CU_E', 'CU_B')] + [(w_, P['t_reac'] + P['t_chaleco'], extra[w_]) for w_ in ('cocinero', 'usuario toilette')]
+        occ = [(bed, P['t_reac'] + 60.0 + P['t_chaleco'] + P['t_bajar'], extra[bed]) for bed in ('CU_E', 'CU_B')] + [(w_, P['t_reac'] + P['t_chaleco'], extra[w_]) for w_ in ('cocinero', 'usuario toilette')]
         libre = {'E': 0.0, 'S': 0.0}; e4fin = {}
         for nm_, tr_, ex_ in sorted(occ, key=lambda q: q[1] + min(q[2]['L_emerg_N1'], q[2]['L_escala_N1']) / P['v_cab']):
             opts = {}
@@ -798,6 +798,14 @@ def main():
     r1, a1, d1 = run_all('v11')
     rows, res, cab, deck, wv, notes, extra = run_evac(a1)
     evac_figure(cab, deck, 'circulacion_evacuacion.png'); make_figures(a1, cab, deck)
+    # A3-109 (obs. 6 de A7): el bloque 'evacuacion' del JSON se regenera con el modelo completo (cabina + E4 + maquinista, A* real)
+    jf = os.path.join(OUT, 'arreglo_general.json'); Jx = json.load(open(jf, encoding='utf-8'))
+    Jx['evacuacion'] = dict(metodo='c06_circulacion.py run_evac [EST] (A* real; cabina 11 personas + 2 durmientes + cocinero + usuario del toilette + maquinista; A3-109)', limite_s=180.0,
+        escenarios={k_: dict(t_max_s=round(v_['t_max'], 1), persona_critica=v_['persona'], t_max_solo_cabina_s=round(v_['tmax_cabina'], 1), margen_s=round(180.0 - v_['t_max'], 1), cumple=bool(v_['t_max'] <= 180.0),
+                           **{q_: SCEN[k_][q_] for q_ in ('t_reac', 't_chaleco', 'v_cab', 'v_cub', 'Fs', 't_umbral', 't_ventana', 't_pos', 't_bajar', 't_tapa', 'bloqueo')}) for k_, v_ in res.items()},
+        supuestos='durmientes t_reac +60 s; bajada de cucheta 2/4 s y tapa de ESC_EMERG 5/10 s (central/pesimista); escala vertical 0,3 m/s; sin cola de cabina en ESC_EMERG (de a uno)',
+        detalle_csv='salida_c04/circulacion_c06_evac.csv')
+    json.dump(Jx, open(jf, 'w', encoding='utf-8'), indent=1, ensure_ascii=False, default=float)
     fields = ['ruta', 'descripcion', 'clase', 'persona', 'nivel', 'L_m', 't_s', 'ancho_min_m_v10', 'ancho_min_m_v11', 'ancho_req_m', 'pos_ancho_v11', 'altura_min_m', 'altura_req_m', 'pend_max_deg', 'n_giros', 'giro_D_min_m',
               'cuellos_v10', 'cumple_v10', 'cumple_v11', 'estado_v11', 'puertas', 'ref', 'nota_v11']
     with open(os.path.join(OUT, 'circulacion_c06.csv'), 'w', newline='', encoding='utf-8') as f:
@@ -826,7 +834,7 @@ def main():
     V.append(fila('CIRC R1: embarco proa/popa -> puerta -> butaca (8 practicos, butacas ocupadas)', ['R1 '], 'P60', '>= 0,70 m pasillos (= puertas, 4.6.2.4; min 0,50); huelgo entre filas 0,50 m (A3-96, antes 0,40); h >= 1,90 en puertas', '; butacas exteriores de fila 1 (P1, P4) por el huelgo de 0,50 m; embarcar primero los exteriores'))
     V.append(fila('CIRC R2: tripulantes puesto <-> cubierta de embarco (ida y vuelta)', ['R2 '], 'P60', '>= 0,70 m (4.4.2.3 / 4.6.2.4), h >= 1,90 m'))
     V.append(fila('CIRC R3: cubierta <-> cabina por puertas (salto de umbral 0,48-0,49 m, ambos sentidos)', ['R3 '], 'P60', 'umbral >= 450 mm (4.5); sin escalon en cubierta de circulacion (4.4.2.1); agarraderas (4.4.2.2)', '; un solo paso de 0,49 m: riesgo de caida con equipo (agarraderas y antideslizante; alternativa para la alumna: estribo abatible de 0,25 m en cada puerta, solo en puerto)'))
-    V.append(fila('CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados; abertura x 10,55-12,15)', ['R4'], 'P60', 'ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada', '; acceso a cuchetas por la cabecera con peldano abatible (franjas junto a la escalera 0,35 m E / 0,15 m B)'))
+    V.append(fila('CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados; abertura x 10,55-12,15)', ['R4'], 'P60', 'ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada', '; R4 = 0,51 m es el minimo de los 8 practicos (P5/P8; P1-P4, P6, P7: 0,64-0,72); los tripulantes T1-T3 llegan al rellano con 0,40-0,42 m por la esquina de las butacas (misma esquina que R11c/CI23-25): pasan de perfil, uso excepcional (cocinero, usuario del toilette, durmientes); acceso a cuchetas por la cabecera con 2 peldanos abatibles de 0,25 m (A3-109; franjas junto a la escalera 0,35 m E / 0,15 m B)'))
     V.append(fila('CIRC R5a (A3-104): toilette BAJO CUBIERTA (E4): rellano de ESC_ALOJ -> escala -> pasillo -> toilette (puerta plegable 0,60 m; solado z 0,52)', ['R5 toilette'], 'P60', '>= 0,60 m (puerta 4.5; pasillo E4 1,10 m); frente libre al inodoro >= 0,50 m (4.6.2.4)', '; frente libre al inodoro 0,79 m; altura libre 1,92-1,99 m (local de uso eventual); el tramo butaca -> rellano es R4'))
     V.append(fila('CIRC R5b (A3-104): cocina BAJO CUBIERTA (E4): rellano -> escala -> pasillo -> anafe/pileta/heladera', ['R5 cocina'], 'P60', '>= 0,60 m', '; cocinero de pie en el pasillo (mesada a estribor, y 0,55-1,05)'))
     V.append(fila('CIRC R5c (A3-104): paso al pie de ESC_EMERG con el cocinero trabajando en el anafe', ['R5 paso'], 'P60', '>= 0,60 m', '; paso libre 0,80 m'))
@@ -852,7 +860,7 @@ def main():
                   requisito='D >= 0,90 m deseable en giros (criterio de la alumna); 0,50 m = hombros (4.6.2.4)', cumple='falta dato' if nlt else True))
     for nom in ('central', 'pesimista', 'pesim_bloqueo_popa', 'pesim_bloqueo_babor', 'pesim_bloqueo_lat_E'):
         V.append(dict(item='CIRC R8 evacuacion (%s): cabina + 2 durmientes + cocinero + usuario del toilette + maquinista -> puesto de reunion con A* real' % nom, valor='T max %.0f s (%s); solo cabina (11 personas) %.0f s; limite 180 s (4.6.2.11): margen %.0f s; ventanas de escape pasan P50 %s / P60 %s' % (res[nom]['t_max'], res[nom]['persona'], res[nom]['tmax_cabina'], 180 - res[nom]['t_max'], wv['P50'], wv['P60']),
-                      requisito='<= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s, v 0,3 m/s escala vertical]', cumple=bool(res[nom]['t_max'] <= 180)))
+                      requisito='<= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s y bajada de cucheta +2/+4 s, tapa ESC_EMERG 5/10 s, v 0,3 m/s escala vertical]', cumple=bool(res[nom]['t_max'] <= 180)))
     fn = os.path.join(OUT, 'verificaciones_c04.csv')
     with open(fn, newline='', encoding='utf-8') as f: old = list(csv.DictReader(f))
     old = [r for r in old if not r['item'].startswith('CIRC ')]

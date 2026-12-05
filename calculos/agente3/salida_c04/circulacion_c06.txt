@@ -61,8 +61,8 @@ R11a S_LAT_B                                     P60 [operacion frecuente   ] L 
 R11c ambas abiertas                              P60 [mantenimiento ocasional] L 2.1   w v10       v11 0.42  req 0.6  h 1.95  cumple v10       v11 False | rellano: 0.42 m en (10.34, -0.46)
 R11b                                             P50 [mantenimiento ocasional] L 2.2   w v10       v11 0.7   req 0.6  h 1.95  cumple v10       v11 True  | 
 R12 BOCA_TAD                                     P50 [mantenimiento ocasional] L 2.4   w v10       v11 0.38  req 0.6  h 2.01  cumple v10       v11 False | BOCA_TAD: 0.38 m en (12.06, 0.36)
-R12 BOCA_TAN                                     P50 [mantenimiento ocasional] L 0.4   w v10       v11 1.96  req 0.6  h 2.07  cumple v10       v11 True  | 
-R12 BOCA_TAG                                     P50 [mantenimiento ocasional] L 0.5   w v10       v11 1.45  req 0.6  h 2.07  cumple v10       v11 True  | 
+R12 BOCA_TAN                                     P50 [mantenimiento ocasional] L 0.3   w v10       v11 1.6   req 0.6  h 2.07  cumple v10       v11 True  | 
+R12 BOCA_TAG                                     P50 [mantenimiento ocasional] L 0.6   w v10       v11 0.74  req 0.6  h 2.06  cumple v10       v11 True  | 
 R12 CU_E por la cabecera                         P60 [operacion frecuente   ] L 0.6   w v10       v11 1.23  req 0.6  h 2.07  cumple v10       v11 True  | 
 R12 CU_B por la cabecera                         P60 [operacion frecuente   ] L 0.3   w v10       v11 1.6   req 0.6  h 2.07  cumple v10       v11 True  | 
 rutas que no cumplen en v11: 9 de 85; aceptadas con justificacion: 9
@@ -75,8 +75,8 @@ rutas que no cumplen en v11: 9 de 85; aceptadas con justificacion: 9
   NO CUMPLE: R11a S_LAT_B (P60) NO CUMPLE - aceptada: con ESC_ALOJ abierta, desde las puertas laterales se llega al borde de la abertura por un cuello de esquina de 0,42-0,50 m (butaca P6/P7 contra el borde de la abertura; A3-100: e
   NO CUMPLE: R11c ambas abiertas (P60) NO CUMPLE - aceptada: ambas tapas abiertas a la vez dejan un cuello de esquina de 0,42 m (butaca P6/P7 contra el borde de la abertura): se PROHIBE con traba mutua (cada tapa cumple abierta sola: R11a/
   NO CUMPLE: R12 BOCA_TAD (P50) NO CUMPLE - aceptada: TAD (agua dulce, 200 L) en el bolsillo de popa de estribor de E4 (x 10,3-11,1), junto al cuerpo de la escala: franja de 0,35 m (A3-104; en v11 el TAG tenia 0,15 m a babor); la bo
-EVAC central                T max 123.4 s (CU_E), cabina 69.7 s, margen 56.6 s
-EVAC pesimista              T max 165.9 s (CU_E), cabina 121.9 s, margen 14.1 s
-EVAC pesim_bloqueo_babor    T max 165.9 s (CU_E), cabina 121.9 s, margen 14.1 s
-EVAC pesim_bloqueo_popa     T max 165.9 s (CU_E), cabina 122.6 s, margen 14.1 s
-EVAC pesim_bloqueo_lat_E    T max 165.9 s (CU_E), cabina 121.9 s, margen 14.1 s
+EVAC central                T max 125.4 s (CU_E), cabina 69.7 s, margen 54.6 s
+EVAC pesimista              T max 174.9 s (CU_E), cabina 121.9 s, margen 5.1 s
+EVAC pesim_bloqueo_babor    T max 174.9 s (CU_E), cabina 121.9 s, margen 5.1 s
+EVAC pesim_bloqueo_popa     T max 174.9 s (CU_E), cabina 122.6 s, margen 5.1 s
+EVAC pesim_bloqueo_lat_E    T max 174.9 s (CU_E), cabina 121.9 s, margen 5.1 s

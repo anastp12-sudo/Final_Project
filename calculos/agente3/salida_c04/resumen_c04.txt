@@ -31,10 +31,10 @@ minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
 area libre de embarco de popa x=0..7.0: 39.4 m2 ; de proa x=13.5..20,0: 25.3 m2
 puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.0 m
 A3-59: eps(3D) 7.79 grados (proyectado x-z 7.85); planta 7.13; psi = 13.83 grados (tau 4.10); huelgo punta-casco 3D 0.181 m = 0.201 D (vertical 0.199 m); cobertura 0.42 D
-evacuacion [EST] central: 71 s (<= 180 s; margen 109 s)
-evacuacion [EST] pesimista: 123 s (<= 180 s; margen 57 s)
-evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
-evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] central: 71 s (<= 180 s; margen 109 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesimista: 123 s (<= 180 s; margen 57 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
 con este arreglo       : Delta 32.78 t  LCG 8.23 m (0.422 Lw)  KG 1.85 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.16 m (-0.8 % Lw)
