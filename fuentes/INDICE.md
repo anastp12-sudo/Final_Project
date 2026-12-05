@@ -17,6 +17,9 @@
 | F13 | `F13_ISO_14122-3_9094_15085_parcial.md`: g+2h 600-660 verificado; ángulos/ancho/pasamanos/escotilla 9094 NV | Normas ISO (parcial) | N-02..N-09, N-12, N-13 |
 | F14 | `F14_PNA_ordenanzas_busqueda.md`: Ord. 3-19, 3-02 sin cifras; Anexos 16/17 de 3-19 pendientes | Normativa PNA | N-19, N-21 |
 | F15 | `F15_Workboat_Code_3_pendiente.md`: no se pudo leer cap. 6 y 15 | Pendiente | N-09..N-11, N-19 |
+| F16 | `F16_Gerr_tuneles_huelgos.md`: Gerr (Boat Mechanical Systems Handbook 2009; Propeller Handbook 2001 Cap. 7 / Tabla 7-1 "Minimum Tip Clearance"); **texto no accesible, valores no verificados**; solo rules of thumb de foros marcados | Ficha (pendiente de página de la alumna) | túnel/huelgos |
+| F17 | `F17_Blount_Propeller_Tunnels.md`: Blount, Design of Propeller Tunnels for High-Speed Craft (techo <= 15° a Fn_V <= 2,5; X/D 0,5–0,6; d/D 0,5–3 %; túnel <= 40 %; Figs. 3-8) | Ficha de paper (de la alumna) | túnel/huelgos |
+| F18 | `F18_huelgos_otras_fuentes.md`: huelgos Wärtsilä (15–30 % D), ABS/DNV/Barnaby/Blount-Bartee no verificados | Ficha comparativa | huelgos |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F15 agregadas).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F18 agregadas).
