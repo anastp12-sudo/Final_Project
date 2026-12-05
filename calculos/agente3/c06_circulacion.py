@@ -353,8 +353,8 @@ def build_N3():
     for pe in [e for e in J['equipos'] if e['id'].startswith('PANOL_E5')]:      # v11: estiba en modulos laterales + pasillo central 0,90 y pozo bajo la escotilla
         L.add_obst(L.m_rect(pe['x0'], pe['x1'], pe['y0'], pe['y1']), pe['id'], 'rect', (pe['x0'], pe['y0'], pe['x1'] - pe['x0'], pe['y1'] - pe['y0']), '#d9c7a0')
     L.items.append(('rect', (15.0, -1.0, 0.9, 0.6), '#ffffff', 'pozo escotilla ESC_PP'))
-    cc = [e for e in J['equipos'] if e['id'] == 'CAJA_CAD'][0]
-    L.items.append(('rect', (cc['x0'], cc['y0'], cc['x1'] - cc['x0'], cc['y1'] - cc['y0']), '#bfbfbf', 'caja de cadenas'))
+    for cc in [e for e in J['equipos'] if e['id'].startswith('CAJA_CAD')]:      # v13 (A3-118): tramo ancho |y|<=0,5 hasta x 18,6 + nicho de proa que sigue al casco
+        L.items.append(('rect', (cc['x0'], cc['y0'], cc['x1'] - cc['x0'], cc['y1'] - cc['y0']), '#bfbfbf', 'caja de cadenas' if cc['id'] == 'CAJA_CAD' else None))
     L.add_obst(L.m_rect(18.03 - 0.03, 18.03 + 0.03, -2, 2), 'BH5 colision', None, None)
     L.items.append(('rect', (17.97, -2.0, 0.06, 4.0), '#222222', None))
     L.add_obst(L.m_rect(15.6, 15.7, -0.95, -0.45), 'ESC_PP', None, None)

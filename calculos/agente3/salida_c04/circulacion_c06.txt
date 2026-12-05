@@ -1,4 +1,4 @@
-filas CIRC agregadas a verificaciones_c04.csv: 28 (total 140)
+filas CIRC agregadas a verificaciones_c04.csv: 28 (total 142)
 === RESUMEN circulacion v11 (P60/P50) vs v10 (A3-92) ===
 R1 proa-E                                        P60 [operacion frecuente   ] L 9.9   w v10 0.41  v11 0.51  req 0.5  h 1.95  cumple v10 True  v11 True  | 
 R1 proa-B                                        P60 [operacion frecuente   ] L 9.9   w v10 0.41  v11 0.51  req 0.5  h 1.95  cumple v10 True  v11 True  | 

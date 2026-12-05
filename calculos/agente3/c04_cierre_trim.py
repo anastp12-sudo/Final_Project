@@ -22,7 +22,7 @@ RESID = ["AGUAS_NEGRAS", "AGUAS_GRISES", "ACEITE_SUCIO", "SENTINAS_LODOS"]
 ROSCA_KEYS = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos',
               'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion',
               'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
-ROSCA_V10 = 28.782   # A3-100: rosca v11 de A4 (A4-72, cierre_v11: 28,694 + 0,089 t de los 15 ajustes de A3-98 con margen 15 % SUMA), casco 12,5 t (nombre de variable historico)
+ROSCA_V10 = 27.112   # A3-118 (v13): rosca del cierre v13 de A4 (A4-94: 27,112 t, casillaje 1,4 t, margen 15 % SUMA). Antes 28.782 (v12).   # A3-100: rosca v11 de A4 (A4-72, cierre_v11: 28,694 + 0,089 t de los 15 ajustes de A3-98 con margen 15 % SUMA), casco 12,5 t (nombre de variable historico)
 VIDRIO = ('parabrisas_vidrio_12+12', 0.30, 12.9, 0.0, 4.4, 0.0)
 PERS = ["personas y equipaje (11)", "equipos de seguridad removibles"]
 VIV = "viveres"

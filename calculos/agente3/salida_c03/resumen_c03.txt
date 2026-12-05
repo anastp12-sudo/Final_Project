@@ -4,47 +4,47 @@ LOA=21.00 m: x desde -0.110 (trancanil de popa) a 20.890 (tope de roda)
 Eslora de reglas: flotacion al 85% D = 2.083 m -> L85=20.390 m; 0,96*L85=19.574 m; Ppr-mecha=19.100 m -> L_reglas=19.574 m
 
 == C0.3.3 Hidrostaticas a la flotacion de diseno (T casco 0.98 m, rho 1,025, asiento 0) ==
-  V          34.0331
-  Delta      34.8840
-  LCB         8.3850
-  LCB_Lw      0.4300
-  KB          0.6881
-  Awp        76.6863
-  LCF         7.9590
-  LCF_Lw      0.4082
-  BMt         3.9803
-  KMt         4.6684
-  BMl        50.7024
-  KMl        51.3905
-  TPC         0.7860
-  MTC         0.9070
+  V          33.7082
+  Delta      34.5509
+  LCB         8.3448
+  LCB_Lw      0.4279
+  KB          0.6861
+  Awp        74.5445
+  LCF         7.8457
+  LCF_Lw      0.4023
+  BMt         3.7549
+  KMt         4.4410
+  BMl        49.7769
+  KMl        50.4630
+  TPC         0.7641
+  MTC         0.8820
   Lwl        19.5000
-  bwl         5.2850
-  Am          2.4568
-  CB          0.3370
-  CP          0.7104
-  CM          0.4744
-  CWP         0.7441
-  S          83.6965
-  Delta objetivo A4 = 34.884 t -> error -0.00 %;  LCB-LCG(A4 0.413Lw) = +1.67 % Lw
-  Agua dulce rho 1,000: a T=0,98 Delta = 34.03 t; para Delta 34.884 t T casco = 0.991 m (+1.1 cm), T total ~ 1.59 m
-  Llegada Delta 31.41 t: T=0.935 m; LCB=0.432 Lw (LCG A4 0.421); media carga Delta 32.96 t: T=0.955 m
-  Asiento por LCB != LCG (salida): +12.5 cm (+ = por popa) con MTC 0.91 t m/cm
-  KMt = 4.67 m; GMt solido con KG A4 1.65 = 3.02 m (sin superficie libre; informativo, C1 hara el calculo)
+  bwl         5.2658
+  Am          2.4285
+  CB          0.3350
+  CP          0.7118
+  CM          0.4706
+  CWP         0.7260
+  S          81.9621
+  Delta objetivo A4 = 34.884 t -> error -0.95 %;  LCB-LCG(A4 0.413Lw) = +1.46 % Lw
+  Agua dulce rho 1,000: a T=0,98 Delta = 33.71 t; para Delta 34.884 t T casco = 0.996 m (+1.6 cm), T total ~ 1.60 m
+  Llegada Delta 31.41 t: T=0.938 m; LCB=0.430 Lw (LCG A4 0.421); media carga Delta 32.96 t: T=0.959 m
+  Asiento por LCB != LCG (salida): +11.3 cm (+ = por popa) con MTC 0.88 t m/cm
+  KMt = 4.44 m; GMt solido con KG A4 1.65 = 2.79 m (sin superficie libre; informativo, C1 hara el calculo)
 
 == C0.3.4 Verificaciones ==
-  Lw/V^(1/3) > 4,2 (4.3.1.1): 6.017  -> CUMPLE
-  3 < Lw/b < 5 con b = manga en flotacion (4.3.1.3): 3.690  -> CUMPLE
+  Lw/V^(1/3) > 4,2 (4.3.1.1): 6.037  -> CUMPLE
+  3 < Lw/b < 5 con b = manga en flotacion (4.3.1.3): 3.703  -> CUMPLE
   3 < Lw/b < 5 con b de pantoque 5,45 m: 3.578  -> CUMPLE
   v/sqrt(Lw) > 4 con v=21 kn (4.3.3.1): 4.756  -> CUMPLE
-  francobordo proa a media carga >= 75 Lw + 230 [mm] (4.3.1.2): 2094.797  -> CUMPLE
-  (fb requerido 1692 mm; cubierta en Ppr z=3.050 m, T media carga 0.955 m => fb=2095 mm)
+  francobordo proa a media carga >= 75 Lw + 230 [mm] (4.3.1.2): 2091.066  -> CUMPLE
+  (fb requerido 1692 mm; cubierta en Ppr z=3.050 m, T media carga 0.959 m => fb=2091 mm)
   Cubierta continua sin borda: trancanil z(x) unico (sin escalones), zd continuo C1, arrufo sin saltos (max |d2z| = 3.02e-05); altura de regala/borda = 0 mm (<= 150 mm, 4.4.4)
-  Abanico (flare) desde vertical: espejo 10.8 deg, media nave 21.5 deg, x=15 m 35.0 deg
-  Controles: hd>=hc: True; zc<zd: True; chine seco en proa (zc>T) desde x=16.4 m
-  Deadrise: espejo 16.0, CG(x=8.06) 19.1, media nave 20.0, Ppr 57.7; semimanga de pantoque max 2.725 m (b=5.45), b medio de pantoque entre x=0 y 0,6Lw 5.15 m
-  Control numerico: volumen por poligonos 34.023 m3 vs analitico 34.033 m3 (dif -0.029 %)
-  Escora  0 deg a V=cte: calado en crujia 0.981 m, VCB 0.688, TCB -0.000, LCB 8.395
-  Escora  5 deg a V=cte: calado en crujia 0.967 m, VCB 0.702, TCB 0.327, LCB 8.315
-  Escora 10 deg a V=cte: calado en crujia 0.933 m, VCB 0.737, TCB 0.591, LCB 8.189
-  Escora 20 deg a V=cte: calado en crujia 0.808 m, VCB 0.849, TCB 1.014, LCB 7.908
+  Abanico (flare) desde vertical: espejo 10.8 deg, media nave 25.7 deg, x=15 m 37.4 deg
+  Controles: hd>=hc: True; zc<zd: True; chine seco en proa (zc>T) desde x=17.2 m
+  Deadrise: espejo 16.0, CG(x=8.06) 19.1, media nave 20.0, Ppr 57.7; semimanga de pantoque max 2.725 m (b=5.45), b medio de pantoque entre x=0 y 0,6Lw 5.03 m
+  Control numerico: volumen por poligonos 33.698 m3 vs analitico 33.708 m3 (dif -0.029 %)
+  Escora  0 deg a V=cte: calado en crujia 0.981 m, VCB 0.686, TCB -0.000, LCB 8.354
+  Escora  5 deg a V=cte: calado en crujia 0.968 m, VCB 0.700, TCB 0.311, LCB 8.274
+  Escora 10 deg a V=cte: calado en crujia 0.935 m, VCB 0.733, TCB 0.569, LCB 8.137
+  Escora 20 deg a V=cte: calado en crujia 0.815 m, VCB 0.844, TCB 0.986, LCB 7.828

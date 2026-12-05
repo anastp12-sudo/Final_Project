@@ -1,3 +1,3 @@
-Casco: casco_params.json; LCB(T 0,98) = 8.385 m = 0.4300 Lw; Delta 34.884 t; KMt 4.668 m; MTC 0.907 t m/cm
+Casco: casco_params.json; LCB(T 0,98) = 8.345 m = 0.4279 Lw; Delta 34.551 t; KMt 4.441 m; MTC 0.882 t m/cm
 Tanques de A4 (layout_A4.construir_A3) sobre zonas de salida_c04/arreglo_general.json
-Rosca (sin vidrio 12+12: +0,30 t en x 12,9 z 4,4, sumado en las condiciones) 27.531 t: LCG 8.650 m (0.4436 Lw), KG 1.844 m
+Rosca (sin vidrio 12+12: +0,30 t en x 12,9 z 4,4, sumado en las condiciones) 25.766 t: LCG 8.594 m (0.4407 Lw), KG 1.750 m

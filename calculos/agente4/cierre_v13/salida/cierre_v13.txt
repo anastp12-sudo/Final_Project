@@ -1,0 +1,109 @@
+[0] Control v12 (casillaje 2,935 t en 10,25/3,95; casco base): Delta 34.673 (v12 34,673), LCG 8.257 (8,257), KG 1.860 (1,860), T 0.973, asiento 5.5 cm (5,5)
+
+[1] Casillaje (casco 12,5 t, hull base, SIN corrimientos): efecto de masa, x y z
+A4-83: 1,1 t (10,25; 3,95)                   D  32.56 T 0.941 LCG 8.141 KG 1.744 LCB 8.423 ast +10.7 cm (+0.32 gr) dif -1.45 %Lw KMt 4.59 GMt 2.85 | MCR   954 L/MN 10.35 res 39.0 %
+A3-115: 1,4 t (10,0; 4,5)                    D  32.91 T 0.946 LCG 8.150 KG 1.787 LCB 8.418 ast +10.3 cm (+0.30 gr) dif -1.37 %Lw KMt 4.61 GMt 2.82 | MCR   965 L/MN 10.46 res 37.6 %
+1,4 t en (10,25; 3,95)                       D  32.91 T 0.946 LCG 8.161 KG 1.764 LCB 8.418 ast  +9.9 cm (+0.29 gr) dif -1.32 %Lw KMt 4.61 GMt 2.84 | MCR   965 L/MN 10.46 res 37.6 %
+1,2 t (10,0; 4,5)                            D  32.68 T 0.942 LCG 8.138 KG 1.770 LCB 8.421 ast +10.8 cm (+0.32 gr) dif -1.45 %Lw KMt 4.60 GMt 2.83 | MCR   958 L/MN 10.38 res 38.5 %
+1,6 t (10,0; 4,5)                            D  33.14 T 0.949 LCG 8.162 KG 1.803 LCB 8.415 ast  +9.7 cm (+0.29 gr) dif -1.30 %Lw KMt 4.61 GMt 2.81 | MCR   971 L/MN 10.53 res 36.6 %
+
+[2] Casillaje 1,4 t (10,0; 4,5), casco 12,5 t: variantes de proa, SIN corrimientos
+base                                         D  32.91 T 0.946 LCG 8.150 KG 1.787 LCB 8.418 ast +10.3 cm (+0.30 gr) dif -1.37 %Lw KMt 4.61 GMt 2.82
+A p_c1,3                                     D  32.91 T 0.950 LCG 8.150 KG 1.787 LCB 8.378 ast  +8.9 cm (+0.26 gr) dif -1.17 %Lw KMt 4.39 GMt 2.60
+C b33/58                                     D  32.91 T 0.977 LCG 8.150 KG 1.787 LCB 8.097 ast  -1.5 cm (-0.04 gr) dif +0.27 %Lw KMt 4.75 GMt 2.96
+D A+C                                        D  32.91 T 0.980 LCG 8.150 KG 1.787 LCB 8.081 ast  -2.1 cm (-0.06 gr) dif +0.36 %Lw KMt 4.53 GMt 2.74
+F A+b30/55                                   D  32.91 T 0.965 LCG 8.150 KG 1.787 LCB 8.226 ast  +3.5 cm (+0.10 gr) dif -0.39 %Lw KMt 4.46 GMt 2.67
+   Con los corrimientos A3-116 (ancla/cadena 0,4 t a x 16,0; seguridad a x 17; TAD a x 14,5)
+base + corr. A3 completos                    D  32.91 T 0.949 LCG 8.233 KG 1.787 LCB 8.415 ast  +7.2 cm (+0.21 gr) dif -0.94 %Lw KMt 4.61 GMt 2.82
+A p_c1,3 + corr. A3 completos                D  32.91 T 0.953 LCG 8.233 KG 1.787 LCB 8.374 ast  +5.8 cm (+0.17 gr) dif -0.73 %Lw KMt 4.39 GMt 2.61
+C b33/58 + corr. A3 completos                D  32.91 T 0.981 LCG 8.233 KG 1.787 LCB 8.095 ast  -4.7 cm (-0.14 gr) dif +0.71 %Lw KMt 4.75 GMt 2.97
+D A+C + corr. A3 completos                   D  32.91 T 0.983 LCG 8.233 KG 1.787 LCB 8.078 ast  -5.4 cm (-0.16 gr) dif +0.79 %Lw KMt 4.53 GMt 2.74
+F A+b30/55 + corr. A3 completos              D  32.91 T 0.968 LCG 8.233 KG 1.787 LCB 8.223 ast  +0.2 cm (+0.01 gr) dif +0.05 %Lw KMt 4.47 GMt 2.68
+
+[3] Efecto individual de cada corrimiento (hull base, casillaje 1,4): dLCG [m] / dasiento [cm]
+  ancla/cadena 0,4 t 12,5 -> 16,0                                dLCG +0.043 m  dT +1.5 mm  asiento  +8.7 cm (base +10.3)  dif -1.15 %Lw
+  ancla/cadena 0,4 t 12,5 -> 19,0 (caja de cadenas real x 18,2-19,8) dLCG +0.079 m  dT +2.8 mm  asiento  +7.3 cm (base +10.3)  dif -0.95 %Lw
+  seguridad 0,275 t 15,0 -> 17,0                                 dLCG +0.017 m  dT +0.6 mm  asiento  +9.6 cm (base +10.3)  dif -1.28 %Lw
+  seguridad 0,275 t 15,0 -> 16,0                                 dLCG +0.008 m  dT +0.3 mm  asiento  +9.9 cm (base +10.3)  dif -1.33 %Lw
+  TAD x 10,7 -> 14,5                                             dLCG +0.023 m  dT +0.8 mm  asiento  +9.4 cm (base +10.3)  dif -1.25 %Lw
+  lastre 0,3 t x 16,5 z 1,4                                      dLCG +0.076 m  dT +7.3 mm  asiento  +7.3 cm (base +10.3)  dif -0.95 %Lw
+
+[4] Casillaje A3-115: reproduccion de la tabla (central) y centro ponderado
+  paredes brutas 34.8 m2 (A3 34,8), techo 17.7 (17,7), aberturas 18.8, chapa neta pared 16.0 m2 (A3 16,0)
+  chapa pared 4 mm 173 kg (173), techo 5 mm 238 (239), vidrio 376 (377), refuerzos/puertas/otros (A3, no recalculados) 592 -> total 1.380 t (A3 1,38 t; 1,00 sin vidrio)
+  z ponderado (paredes 4,0; techo 5,05; refuerzos 4,5; puertas 3,9; otros 4,8; vidrio 4,25) = 4.42 m (A3 4,5; A4-80 3,95): dKG por usar 4.42 en vez de 4,5 = -0.0033 m
+  Contraste A4-80 (central 0,91 t + vidrios laterales 0,12-0,16 t = 1,03-1,07 t): A3 es +30 % (techo 5 mm caminable, 11,4 m2 de vidrio de 10 mm + marcos vs 6-8 m2 de 8 mm). Banda ADOPTADA 1,0-1,7 t (A4+A3).
+  casillaje 1.0 t (A + ancla 16,0): D 32.45 T 0.945 LCG 8.169 KG 1.754 asiento +8.4 cm (+0.25 gr) dif -1.10 %Lw GMt 2.62 MCR 951
+  casillaje 1.4 t (A + ancla 16,0): D 32.91 T 0.952 LCG 8.193 KG 1.787 asiento +7.3 cm (+0.21 gr) dif -0.94 %Lw GMt 2.60 MCR 965
+  casillaje 1.7 t (A + ancla 16,0): D 33.25 T 0.957 LCG 8.210 KG 1.811 asiento +6.5 cm (+0.19 gr) dif -0.82 %Lw GMt 2.59 MCR 975
+
+[5] Tanques TAD/TAN/TAG (cajas x 0,8 m, |y| 0,9-1,8, base z 0; el volumen es el de la caja INTERSECTADA con el casco, tanques.py): V con z2 actual y z2 necesario para conservar V_geom
+  base      AGUA_DULCE    x 10.3-11.1 y 0.9-1.8: V_geom objetivo   210 L; con z2 0.823:   210 L (+0.0 %, util 196.9 L); z2 necesario 0.823 m <= 0.95 -> CABE
+  base      AGUAS_NEGRAS  x 11.2-12.0 y 1.8-0.9: V_geom objetivo   126 L; con z2 0.724:   126 L (+0.0 %, util 118.2 L); z2 necesario 0.724 m <= 0.95 -> CABE
+  base      AGUAS_GRISES  x 11.2-12.0 y 0.9-1.8: V_geom objetivo   105 L; con z2 0.694:   105 L (+0.0 %, util  98.5 L); z2 necesario 0.694 m <= 0.95 -> CABE
+  A p_c1,3  AGUA_DULCE    x 10.3-11.1 y 0.9-1.8: V_geom objetivo   210 L; con z2 0.823:   210 L (+0.0 %, util 196.9 L); z2 necesario 0.823 m <= 0.95 -> CABE
+  A p_c1,3  AGUAS_NEGRAS  x 11.2-12.0 y 1.8-0.9: V_geom objetivo   126 L; con z2 0.724:   126 L (-0.0 %, util 118.2 L); z2 necesario 0.724 m <= 0.95 -> CABE
+  A p_c1,3  AGUAS_GRISES  x 11.2-12.0 y 0.9-1.8: V_geom objetivo   105 L; con z2 0.694:   105 L (+0.0 %, util  98.5 L); z2 necesario 0.694 m <= 0.95 -> CABE
+  D A+C     AGUA_DULCE    x 10.3-11.1 y 0.9-1.8: V_geom objetivo   210 L; con z2 0.823:   202 L (-4.1 %, util 188.8 L); z2 necesario 0.835 m <= 0.95 -> CABE
+  D A+C     AGUAS_NEGRAS  x 11.2-12.0 y 1.8-0.9: V_geom objetivo   126 L; con z2 0.724:   102 L (-19.3 %, util  95.3 L); z2 necesario 0.762 m <= 0.95 -> CABE
+  D A+C     AGUAS_GRISES  x 11.2-12.0 y 0.9-1.8: V_geom objetivo   105 L; con z2 0.694:    84 L (-20.5 %, util  78.3 L); z2 necesario 0.730 m <= 0.95 -> CABE
+  Panoles de proa (E5) y caja de cadenas (E6): esquina inferior exterior de cada caja contra el casco (claro 0,03 m)
+  base      PANOL_E5_E: huelgo min -0.501 m (interfiere desde x 16.77) | PANOL_E5_B1: huelgo min +0.498 m | PANOL_E5_B2: huelgo min -0.501 m (interfiere desde x 16.58) | CAJA_CAD: huelgo min -0.428 m (interfiere desde x 18.77)
+  A p_c1,3  PANOL_E5_E: huelgo min -0.501 m (interfiere desde x 16.51) | PANOL_E5_B1: huelgo min +0.395 m | PANOL_E5_B2: huelgo min -0.501 m (interfiere desde x 16.44) | CAJA_CAD: huelgo min -0.428 m (interfiere desde x 18.66)
+  D A+C     PANOL_E5_E: huelgo min -0.617 m (interfiere desde x 16.00) | PANOL_E5_B1: huelgo min +0.257 m | PANOL_E5_B2: huelgo min -0.617 m (interfiere desde x 15.90) | CAJA_CAD: huelgo min -0.441 m (interfiere desde x 18.43)
+  Volumen de los panoles/caja de cadenas realmente dentro del casco (caja INTERSECTADA con el casco, sin claro de pared)
+  base      PANOL_E5_E 1.53/1.58 m3 (-3 %); PANOL_E5_B1 0.35/0.35 m3 (-0 %); PANOL_E5_B2 0.78/0.84 m3 (-6 %); CAJA_CAD 1.07/1.12 m3 (-4 %) | panol total 2.67 m3
+  A p_c1,3  PANOL_E5_E 1.52/1.58 m3 (-4 %); PANOL_E5_B1 0.35/0.35 m3 (-0 %); PANOL_E5_B2 0.77/0.84 m3 (-8 %); CAJA_CAD 1.07/1.12 m3 (-5 %) | panol total 2.64 m3
+  D A+C     PANOL_E5_E 1.44/1.58 m3 (-9 %); PANOL_E5_B1 0.35/0.35 m3 (-0 %); PANOL_E5_B2 0.69/0.84 m3 (-17 %); CAJA_CAD 1.06/1.12 m3 (-6 %) | panol total 2.49 m3
+  base      a z 1,0 la semimanga cubre |y| 1,0 (+0,03) hasta x 16.53 m y |y| 0,45 hasta x 17.94 m (modulo pedido hasta 17,8)
+  A p_c1,3  a z 1,0 la semimanga cubre |y| 1,0 (+0,03) hasta x 16.35 m y |y| 0,45 hasta x 17.94 m (modulo pedido hasta 17,8)
+  D A+C     a z 1,0 la semimanga cubre |y| 1,0 (+0,03) hasta x 15.85 m y |y| 0,45 hasta x 17.54 m (modulo pedido hasta 17,8)
+
+[5b] TAD trasladado a x 14,1-14,9 (E5, a proa de BH4 x 14,0), |y| 0,9-1,8, hull A: volumen necesario 210 L
+  Caja sobre el piso de E5 (z 1,0-1,8): 538 L (cabe en volumen), pero ocupa el pañol E5 (solapa PANOL_E5_E en |y| 0,9-1,0), queda a z ~1,4 (KG +0,006 m) y exige cruzar BH4 (estanco) con la tuberia de E4. Beneficio: dLCG +0,023 m (0,12 % Lw, -0,9 cm de asiento): NO justifica; no adoptado.
+
+[6] Casos de casco y rosca (v13: p_c 1,3; casillaje 1,4 t (10,0; 4,5); fondeo 0,4 t a x 16,0). eta_o 0,58, margen de servicio 15 %
+caso                            rosca  Delta    T m ast cm  LCG m   KG m  GMt0 dif%Lw  R kN MCRreq vs1102  L/MN res % aut MN
+v12 (referencia)                28.88  34.67  0.973    5.5  8.257  1.860  2.80  -0.69  40.7   1018  -7.6% 11.03  30.3    391
+v13 DISENO casco 12,5 t         27.11  32.91  0.952    7.3  8.193  1.787  2.60  -0.94  38.5    965 -12.5% 10.46  37.6    413
+casco 9,1 t (Grubisic corr., cota inf.)  23.20  29.00  0.893   12.8  8.091  1.839  2.41  -1.81  34.0    852 -22.7%  9.24  55.7    467
+casco BAJO 10,9 t               25.27  31.07  0.925    9.8  8.148  1.810  2.52  -1.33  36.4    911 -17.4%  9.87  45.7    437
+casco ALTO 14,3 t               29.18  34.98  0.982    4.6  8.237  1.764  2.68  -0.54  41.0   1027  -6.8% 11.14  29.2    387
+12,5 t + rosca +10 %            29.69  35.49  0.988    5.1  8.217  1.785  2.67  -0.61  41.7   1043  -5.3% 11.31  27.2    382
+14,33 t + rosca +10 %           32.01  37.81  1.021    2.1  8.262  1.761  2.73  -0.20  44.6   1116  +1.3% 12.10  18.8    357
+casillaje 1,0 t                 26.65  32.45  0.945    8.4  8.169  1.754  2.62  -1.10  38.0    951 -13.7% 10.31  39.5    419
+casillaje 1,7 t                 27.46  33.25  0.957    6.5  8.210  1.811  2.59  -0.82  38.9    975 -11.5% 10.57  36.1    408
+rosca +13,22 % (1 sigma EB06)   30.52  36.32  0.999    4.4  8.225  1.784  2.69  -0.51  42.7   1069  -3.0% 11.59  24.1    372
+
+[7] MCR requerida [kW] segun eta_o y casco; instalada 2 x 551 = 1 102 kW
+casco                      eta 0.55 eta 0.58 eta 0.62 eta 0.65
+casco 9,1 t (Grubisic corr., cota inf.)       898      852      797      760
+casco BAJO 10,9 t                             960      911      852      813
+v13 DISENO casco 12,5 t                      1017      965      902      861
+casco ALTO 14,3 t                            1083     1027      961      917
+12,5 t + rosca +10 %                         1100     1043      976      931
+14,33 t + rosca +10 %                        1177     1116     1044      996
+
+[8] Consumo a 21 kn: R 38.5 kN, P_E 416 kW, tau 3.89; P_B serv 868 kW (79 % de 1 102); diseno 10.46 L/MN = 220 L/h; esperado 8.11 L/MN = 170 L/h
+  Necesario 300 MN x 1,2 x q = 3764 L; tanque 4 315 L (sin cambio) -> reserva real 37.6 %; autonomia 413 MN (344 con reserva 20 %)
+
+[9] Velocidad al 90 % de 1 102 kW (Ord. 4-17 4.11)
+  eta_o 0.55: 24.3 kn calma / 22.2 kn con +15 % de servicio (>= 21 CUMPLE)
+  eta_o 0.58: 25.1 kn calma / 22.9 kn con +15 % de servicio (>= 21 CUMPLE)
+  eta_o 0.62: 26.1 kn calma / 23.9 kn con +15 % de servicio (>= 21 CUMPLE)
+  4.3.1.1 Lw/Vol^(1/3) = 6.14 (> 4,2 CUMPLE); 4.3.1.3 Lw/b = 3.79 con b 5,15 (3-5 CUMPLE; A3 confirma b de flotacion)
+
+[10] Condiciones de carga v13
+Plena carga     Delta 32.908 t (rosca 27.112) | LCG 8.193 m = 0.4201 Lw | KG 1.787 | T 0.952 m, asiento +7.3 cm Tpp 0.989/Tpr 0.915 | LCB 8.376 LCG-LCB -0.183 m = -0.94 % Lw | asiento +0.21 gr | KMt 4.390 (4.520 c/asiento) | GMt 2.603 / c/asiento 2.733
+Salida          Delta 32.484 t (rosca 27.112) | LCG 8.181 m = 0.4196 Lw | KG 1.802 | T 0.946 m, asiento +8.0 cm Tpp 0.985/Tpr 0.906 | LCB 8.383 LCG-LCB -0.202 m = -1.04 % Lw | asiento +0.23 gr | KMt 4.377 (4.519 c/asiento) | GMt 2.575 / c/asiento 2.717
+Llegada (10 %)  Delta 29.235 t (rosca 27.112) | LCG 8.684 m = 0.4453 Lw | KG 1.838 | T 0.917 m, asiento -8.9 cm Tpp 0.872/Tpr 0.961 | LCB 8.416 LCG-LCB +0.267 m = +1.37 % Lw | asiento -0.26 gr | KMt 4.312 (4.160 c/asiento) | GMt 2.474 / c/asiento 2.322
+
+[11] Eje: epsilon (3D, estatico, del arreglo) no cambia con v13; psi = arccos(cos(eps + tau) cos(planta)), tau = trimado dinamico de Savitsky a 21 kn
+  v12 (2,935 t)         : tau 4.01 gr; eps 3D 7.79 gr; eps_din = eps + tau = 11.80 gr; planta 7.13; psi 13.76 gr (limite 15 gr de Gerr [NV, F19]); asiento estatico +0.16 gr suma 7.95 gr sobre la horizontal en reposo
+  v13 (1,4 t, p_c 1,3)  : tau 3.89 gr; eps 3D 7.79 gr; eps_din = eps + tau = 11.68 gr; planta 7.13; psi 13.66 gr (limite 15 gr de Gerr [NV, F19]); asiento estatico +0.21 gr suma 8.00 gr sobre la horizontal en reposo
+  Huelgo de punta de helice a la quilla/casco: depende de T en Ppp: v12 Tpp 1.001 m, v13 Tpp 0.989 m (-12 mm: el calado a popa baja: la cobertura estatica de la helice baja ~12 mm (0,42 D -> 0,41 D, criterio NV); el huelgo geometrico de Gerr (0,181 m = 0,201 D) no depende de T)
+
+[12] Balance transversal v13 (tan escora = TCG / GMt corregido por superficie libre)
+  Plena carga: TCG +0.0069 m, escora +0.152 gr (GMt corr. 2.603); v12: +0,135 gr
+  Peor de 54 combinaciones: (TAD,TAN,TAG) (1.0, 0.5, 1.0), comb 0.10: TCG +0.0130 m, escora +0.30 gr, GMt corr. 2.48 (criterio [EST A4] <= 1 gr: CUMPLE); v12 +0,26 gr
+  Combustible desbalanceado ES 100 % / BR 10 %: escora +3.10 gr (v12 +2,7: consumo alternado obligatorio, sin cambio)
