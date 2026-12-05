@@ -10,7 +10,7 @@ Plena carga (consumibles y residuos 100 %),sistemas_ventilacion_HVAC,0.350,8.500
 Plena carga (consumibles y residuos 100 %),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
 Plena carga (consumibles y residuos 100 %),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
 Plena carga (consumibles y residuos 100 %),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-Plena carga (consumibles y residuos 100 %),margen_de_diseno,4.033,8.780,0.000,1.750
+Plena carga (consumibles y residuos 100 %),margen_de_diseno,4.121,8.780,0.000,1.750
 Plena carga (consumibles y residuos 100 %),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
 Plena carga (consumibles y residuos 100 %),personas y equipaje (11),1.015,9.900,0.000,3.750
 Plena carga (consumibles y residuos 100 %),equipos de seguridad removibles,0.275,15.000,0.000,2.951
@@ -20,11 +20,11 @@ Plena carga (consumibles y residuos 100 %),COMB_ES,1.862,3.841,2.310,1.385
 Plena carga (consumibles y residuos 100 %),COMB_BR,1.862,3.841,-2.310,1.385
 Plena carga (consumibles y residuos 100 %),AGUA_DULCE,0.200,11.595,1.256,0.674
 Plena carga (consumibles y residuos 100 %),ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
-Plena carga (consumibles y residuos 100 %),AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
-Plena carga (consumibles y residuos 100 %),AGUAS_GRISES,0.100,11.591,-1.169,0.584
+Plena carga (consumibles y residuos 100 %),AGUAS_NEGRAS,0.121,11.592,-1.194,0.604
+Plena carga (consumibles y residuos 100 %),AGUAS_GRISES,0.100,10.696,-1.175,0.569
 Plena carga (consumibles y residuos 100 %),ACEITE_SUCIO,0.108,3.850,0.800,1.029
 Plena carga (consumibles y residuos 100 %),SENTINAS_LODOS,0.095,9.102,0.000,0.217
-Plena carga (consumibles y residuos 100 %),TOTAL (Delta),34.490,8.231,-0.000,1.867
+Plena carga (consumibles y residuos 100 %),TOTAL (Delta),34.578,8.233,-0.000,1.867
 Salida (residuos 0 %),casco,12.500,8.970,0.000,1.350
 Salida (residuos 0 %),superestructura,2.935,10.250,0.000,3.950
 Salida (residuos 0 %),maquinaria_motores_y_reductores,2.958,7.750,0.000,1.299
@@ -36,7 +36,7 @@ Salida (residuos 0 %),sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
 Salida (residuos 0 %),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
 Salida (residuos 0 %),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
 Salida (residuos 0 %),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-Salida (residuos 0 %),margen_de_diseno,4.033,8.780,0.000,1.750
+Salida (residuos 0 %),margen_de_diseno,4.121,8.780,0.000,1.750
 Salida (residuos 0 %),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
 Salida (residuos 0 %),personas y equipaje (11),1.015,9.900,0.000,3.750
 Salida (residuos 0 %),equipos de seguridad removibles,0.275,15.000,0.000,2.951
@@ -46,11 +46,11 @@ Salida (residuos 0 %),COMB_ES,1.862,3.841,2.310,1.385
 Salida (residuos 0 %),COMB_BR,1.862,3.841,-2.310,1.385
 Salida (residuos 0 %),AGUA_DULCE,0.200,11.595,1.256,0.674
 Salida (residuos 0 %),ACEITE_LIMPIO,0.107,3.850,-0.800,1.029
-Salida (residuos 0 %),AGUAS_NEGRAS,0.000,10.700,0.000,0.000
-Salida (residuos 0 %),AGUAS_GRISES,0.000,11.600,0.000,0.000
+Salida (residuos 0 %),AGUAS_NEGRAS,0.000,11.600,0.000,0.000
+Salida (residuos 0 %),AGUAS_GRISES,0.000,10.700,0.000,0.000
 Salida (residuos 0 %),ACEITE_SUCIO,0.000,3.850,0.000,0.900
 Salida (residuos 0 %),SENTINAS_LODOS,0.000,9.100,0.000,0.000
-Salida (residuos 0 %),TOTAL (Delta),34.066,8.224,0.005,1.883
+Salida (residuos 0 %),TOTAL (Delta),34.154,8.225,0.005,1.883
 Llegada (10 % consumibles),casco,12.500,8.970,0.000,1.350
 Llegada (10 % consumibles),superestructura,2.935,10.250,0.000,3.950
 Llegada (10 % consumibles),maquinaria_motores_y_reductores,2.958,7.750,0.000,1.299
@@ -62,7 +62,7 @@ Llegada (10 % consumibles),sistemas_ventilacion_HVAC,0.350,8.500,0.000,3.300
 Llegada (10 % consumibles),habilitacion_butacas_y_acomodacion,1.851,9.700,0.000,3.450
 Llegada (10 % consumibles),equipo_navegacion_comunicaciones,0.150,9.500,0.000,5.900
 Llegada (10 % consumibles),equipo_cubierta_fondeo_defensas,0.650,12.500,0.000,2.700
-Llegada (10 % consumibles),margen_de_diseno,4.033,8.780,0.000,1.750
+Llegada (10 % consumibles),margen_de_diseno,4.121,8.780,0.000,1.750
 Llegada (10 % consumibles),alojamiento_cocina_toilette,0.391,10.158,0.000,2.194
 Llegada (10 % consumibles),personas y equipaje (11),1.015,9.900,0.000,3.750
 Llegada (10 % consumibles),equipos de seguridad removibles,0.275,15.000,0.000,2.951
@@ -72,8 +72,8 @@ Llegada (10 % consumibles),COMB_ES,0.186,3.915,2.115,0.928
 Llegada (10 % consumibles),COMB_BR,0.186,3.915,-2.115,0.928
 Llegada (10 % consumibles),AGUA_DULCE,0.020,11.584,1.020,0.466
 Llegada (10 % consumibles),ACEITE_LIMPIO,0.011,3.850,-0.800,0.913
-Llegada (10 % consumibles),AGUAS_NEGRAS,0.121,10.696,-1.201,0.588
-Llegada (10 % consumibles),AGUAS_GRISES,0.100,11.591,-1.169,0.584
+Llegada (10 % consumibles),AGUAS_NEGRAS,0.121,11.592,-1.194,0.604
+Llegada (10 % consumibles),AGUAS_GRISES,0.100,10.696,-1.175,0.569
 Llegada (10 % consumibles),ACEITE_SUCIO,0.108,3.850,0.800,1.029
 Llegada (10 % consumibles),SENTINAS_LODOS,0.095,9.102,0.000,0.217
-Llegada (10 % consumibles),TOTAL (Delta),30.816,8.704,-0.005,1.922
+Llegada (10 % consumibles),TOTAL (Delta),30.904,8.704,-0.005,1.921

@@ -171,13 +171,13 @@ paper(msp, dx + 3, dy + 43, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, 
 datos = ['LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m',
          'Hidrostática de referencia T 0,980 m: 34,88 t (34,03 m3)  CB 0,337  CP 0,710  CM 0,474  CWP 0,744',
          'LCB 8,385 m (0,430 Lw)  LCF 7,959 m  KB 0,688  BMt 3,980  KMt 4,668 m (sin asiento)',
-         'Condición de diseño (plena carga v10): 34,49 t, T 0,969 m en Lw/2 (asiento 7,4 cm por popa); KMt 4,65 m (con asiento 4,78 m)',
+         'Condición de diseño (plena carga v11): 34,58 t, T 0,970 m en Lw/2 (asiento 7,0 cm por popa); KMt 4,65 m (con asiento 4,78 m)',
          'TPC 0,786 t/cm   MTC 0,907 t·m/cm   Awp 76,7 m2   S mojada 83,7 m2',
          'Deadrise 16 grados (espejo) / 20 (media nave); astilla de proa P1: 52 grados a 0,95 Lw y 62 en la roda',
          'Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
 for i, t in enumerate(datos):
     paper(msp, dx + 3, dy + 37 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
-paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-35 (casco P1), valores canónicos C0 v10).', 2.0, 'TEXTO')
+paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-35 (casco P1), valores canónicos C0 v11).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 10, 'Casco de forma preliminar C0: a refinar con Maxsurf (C1). Todas las cotas de líneas en m.', 2.0, 'TEXTO')
 paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil). Tabla completa de offsets (cada 0,5 m): offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')
 barra_escala(msp, dx, dy - 28)

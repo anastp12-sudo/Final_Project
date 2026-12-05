@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461380.8225462963
+2461380.8902199073
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461380.8225462963
+2461380.8902199073
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{260AB5D0-1736-40FA-8B44-7CE48F5296DE}
+{B203FFD5-2C24-48BA-92EA-33904BC6A930}
   9
 $VERSIONGUID
   2
-{ADE5B59E-8040-4748-90C4-373C78480536}
+{64D1232F-77C1-4ABD-B86B-3EB44DC6BF03}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -5953,7 +5953,7 @@ AcDbText
  40
 70.0
   1
-FD ref. 0,98 (T dis. 0,969)
+FD ref. 0,98 (T dis. 0,970)
  11
 8450.0
  21
@@ -6733,11 +6733,11 @@ AcDbPolyline
  20
 14700.0
  10
-4550.0
+4600.0
  20
 14700.0
  10
-4550.0
+4600.0
  20
 16600.0
  10
@@ -7993,7 +7993,7 @@ AcDbText
  40
 70.0
   1
-FD ref. 0,98 (T dis. 0,969)
+FD ref. 0,98 (T dis. 0,970)
  11
 18450.0
  21
@@ -10201,7 +10201,7 @@ AcDbText
  40
 70.0
   1
-FD ref. 0,98 (T dis. 0,969)
+FD ref. 0,98 (T dis. 0,970)
  11
 28200.0
  21
@@ -12239,7 +12239,7 @@ AcDbText
  40
 120.0
   1
-6. Planos de referencia: C0-AG-01 (arreglo general). Valores canónicos C0 v10 (Δ plena carga 34,49 t, T 0,969 m; motor-reductor en caja con base z 0,70 m, A3-89).
+6. Planos de referencia: C0-AG-01 (arreglo general). Valores canónicos C0 v11 FINAL (Δ plena carga 34,58 t, T 0,970 m; motor-reductor en caja con base z 0,70 m, A3-89).
  11
 2000.0
  21
@@ -13115,7 +13115,7 @@ AcDbText
  40
 140.0
   1
-REV.: 4 (C0 FINAL, v10)
+REV.: 5 (C0 FINAL, v11)
  11
 24350.0
  21
@@ -14293,7 +14293,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-05T19:44:28.092811+00:00
+1.4.5 @ 2026-12-05T21:21:55.407447+00:00
   0
 VISUALSTYLE
   5
@@ -15005,7 +15005,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-05T19:44:28.330204+00:00
+1.4.5 @ 2026-12-05T21:21:55.617228+00:00
   0
 ENDSEC
   0
