@@ -11,21 +11,24 @@
   "puerto_asiento": "Bahia Blanca (opera tambien en Rio de la Plata)",
   "generado_por": "calculos/agente3/c04_arreglo.py",
   "estado": "propuesta",
-  "nota": "[EST] = estimado"
+  "nota": "[EST] = estimado",
+  "revision": "A3-35: piso de cabina 2,95 m (R-06), cuchetas/toilette/cocina (decision de Ana), casco con astilla de proa P1 52/62 grados"
  },
  "niveles_piso": {
   "linea_base": 0.0,
   "sala_maquinas": 0.7,
-  "local_servicios": 0.7,
+  "alojamiento_E4_pasillo": 0.38,
+  "base_cuchetas": 1.0,
+  "tope_colchon": 1.1,
   "local_auxiliares": 0.9,
   "local_servomotor": 1.0,
   "panol_proa": 1.0,
   "caja_cadenas": 1.4,
   "cubierta_principal": "z_cub(x): 2,45 (x=9,75) a 2,55 (espejo) y 3,05 (Ppr)",
-  "piso_cabina_timonera": 3.05,
-  "cielorraso_cabina": 5.05,
-  "techo_senales": 5.15,
-  "tope_mastil": 8.15,
+  "piso_cabina_timonera": 2.95,
+  "cielorraso_cabina": 4.95,
+  "techo_senales": 5.05,
+  "tope_mastil": 8.05,
   "flotacion_diseno": 0.98
  },
  "mamparos": [
@@ -108,12 +111,12 @@
   },
   {
    "id": "E4",
-   "nombre": "Local de servicios (bajo cabina)",
+   "nombre": "Alojamiento (2 cuchetas) y local de servicios (bajo cabina)",
    "x0": 10.0,
    "x1": 14.0,
-   "z_piso": 0.7,
+   "z_piso": 0.38,
    "z_cubierta_prom": 2.513,
-   "uso": "tanque de agua dulce, aguas negras y grises, panol de repuestos, bombas de achique",
+   "uso": "2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,38 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escalera a cabina (x 10,2-11,5) y escotilla de escape a cubierta (x 13,35-13,95); bombas de achique",
    "cuaderna0": 20,
    "cuaderna1": 28
   },
@@ -145,98 +148,98 @@
    {
     "x": 0.0,
     "z_cub": 2.55,
-    "z_quilla": 0.338,
+    "z_quilla": 0.342,
     "semimanga_cub": 2.79,
     "semimanga_pant": 2.507
    },
    {
     "x": 0.5,
     "z_cub": 2.539,
-    "z_quilla": 0.314,
+    "z_quilla": 0.318,
     "semimanga_cub": 2.84,
     "semimanga_pant": 2.559
    },
    {
     "x": 1.0,
     "z_cub": 2.529,
-    "z_quilla": 0.292,
+    "z_quilla": 0.295,
     "semimanga_cub": 2.884,
     "semimanga_pant": 2.604
    },
    {
     "x": 1.5,
     "z_cub": 2.519,
-    "z_quilla": 0.27,
+    "z_quilla": 0.273,
     "semimanga_cub": 2.92,
     "semimanga_pant": 2.642
    },
    {
     "x": 2.0,
     "z_cub": 2.509,
-    "z_quilla": 0.248,
+    "z_quilla": 0.251,
     "semimanga_cub": 2.95,
     "semimanga_pant": 2.673
    },
    {
     "x": 2.5,
     "z_cub": 2.5,
-    "z_quilla": 0.228,
+    "z_quilla": 0.231,
     "semimanga_cub": 2.973,
     "semimanga_pant": 2.697
    },
    {
     "x": 3.0,
     "z_cub": 2.492,
-    "z_quilla": 0.209,
+    "z_quilla": 0.211,
     "semimanga_cub": 2.989,
     "semimanga_pant": 2.713
    },
    {
     "x": 3.5,
     "z_cub": 2.485,
-    "z_quilla": 0.19,
+    "z_quilla": 0.192,
     "semimanga_cub": 2.998,
     "semimanga_pant": 2.723
    },
    {
     "x": 4.0,
     "z_cub": 2.479,
-    "z_quilla": 0.173,
+    "z_quilla": 0.174,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.725
    },
    {
     "x": 4.5,
     "z_cub": 2.474,
-    "z_quilla": 0.156,
+    "z_quilla": 0.157,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.725
    },
    {
     "x": 5.0,
     "z_cub": 2.47,
-    "z_quilla": 0.14,
+    "z_quilla": 0.141,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.725
    },
    {
     "x": 5.5,
     "z_cub": 2.467,
-    "z_quilla": 0.125,
+    "z_quilla": 0.126,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.725
    },
    {
     "x": 6.0,
     "z_cub": 2.464,
-    "z_quilla": 0.11,
+    "z_quilla": 0.112,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.723
    },
    {
     "x": 6.5,
     "z_cub": 2.461,
-    "z_quilla": 0.097,
+    "z_quilla": 0.098,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.706
    },
@@ -250,28 +253,28 @@
    {
     "x": 7.5,
     "z_cub": 2.455,
-    "z_quilla": 0.073,
+    "z_quilla": 0.074,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.64
    },
    {
     "x": 8.0,
     "z_cub": 2.453,
-    "z_quilla": 0.062,
+    "z_quilla": 0.063,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.595
    },
    {
     "x": 8.5,
     "z_cub": 2.452,
-    "z_quilla": 0.052,
+    "z_quilla": 0.053,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.544
    },
    {
     "x": 9.0,
     "z_cub": 2.451,
-    "z_quilla": 0.043,
+    "z_quilla": 0.044,
     "semimanga_cub": 3.0,
     "semimanga_pant": 2.486
    },
@@ -292,126 +295,126 @@
    {
     "x": 10.5,
     "z_cub": 2.457,
-    "z_quilla": 0.023,
+    "z_quilla": 0.022,
     "semimanga_cub": 2.999,
     "semimanga_pant": 2.28
    },
    {
     "x": 11.0,
     "z_cub": 2.469,
-    "z_quilla": 0.019,
+    "z_quilla": 0.017,
     "semimanga_cub": 2.996,
     "semimanga_pant": 2.201
    },
    {
     "x": 11.5,
     "z_cub": 2.485,
-    "z_quilla": 0.017,
+    "z_quilla": 0.013,
     "semimanga_cub": 2.988,
     "semimanga_pant": 2.117
    },
    {
     "x": 12.0,
     "z_cub": 2.504,
-    "z_quilla": 0.017,
+    "z_quilla": 0.011,
     "semimanga_cub": 2.975,
     "semimanga_pant": 2.029
    },
    {
     "x": 12.5,
     "z_cub": 2.527,
-    "z_quilla": 0.02,
+    "z_quilla": 0.012,
     "semimanga_cub": 2.955,
     "semimanga_pant": 1.936
    },
    {
     "x": 13.0,
     "z_cub": 2.551,
-    "z_quilla": 0.027,
+    "z_quilla": 0.015,
     "semimanga_cub": 2.926,
     "semimanga_pant": 1.839
    },
    {
     "x": 13.5,
     "z_cub": 2.575,
-    "z_quilla": 0.038,
+    "z_quilla": 0.022,
     "semimanga_cub": 2.886,
     "semimanga_pant": 1.738
    },
    {
     "x": 14.0,
     "z_cub": 2.6,
-    "z_quilla": 0.054,
+    "z_quilla": 0.034,
     "semimanga_cub": 2.833,
     "semimanga_pant": 1.633
    },
    {
     "x": 14.5,
     "z_cub": 2.625,
-    "z_quilla": 0.077,
+    "z_quilla": 0.052,
     "semimanga_cub": 2.767,
     "semimanga_pant": 1.523
    },
    {
     "x": 15.0,
     "z_cub": 2.651,
-    "z_quilla": 0.106,
+    "z_quilla": 0.076,
     "semimanga_cub": 2.686,
     "semimanga_pant": 1.41
    },
    {
     "x": 15.5,
     "z_cub": 2.68,
-    "z_quilla": 0.143,
+    "z_quilla": 0.108,
     "semimanga_cub": 2.587,
     "semimanga_pant": 1.294
    },
    {
     "x": 16.0,
     "z_cub": 2.711,
-    "z_quilla": 0.191,
+    "z_quilla": 0.151,
     "semimanga_cub": 2.47,
     "semimanga_pant": 1.173
    },
    {
     "x": 16.5,
     "z_cub": 2.745,
-    "z_quilla": 0.25,
+    "z_quilla": 0.206,
     "semimanga_cub": 2.333,
     "semimanga_pant": 1.049
    },
    {
     "x": 17.0,
     "z_cub": 2.783,
-    "z_quilla": 0.322,
+    "z_quilla": 0.277,
     "semimanga_cub": 2.173,
     "semimanga_pant": 0.921
    },
    {
     "x": 17.5,
     "z_cub": 2.826,
-    "z_quilla": 0.411,
+    "z_quilla": 0.367,
     "semimanga_cub": 1.99,
     "semimanga_pant": 0.79
    },
    {
     "x": 18.0,
     "z_cub": 2.873,
-    "z_quilla": 0.519,
+    "z_quilla": 0.477,
     "semimanga_cub": 1.782,
     "semimanga_pant": 0.656
    },
    {
     "x": 18.5,
     "z_cub": 2.926,
-    "z_quilla": 0.647,
+    "z_quilla": 0.614,
     "semimanga_cub": 1.546,
     "semimanga_pant": 0.518
    },
    {
     "x": 19.0,
     "z_cub": 2.985,
-    "z_quilla": 0.8,
+    "z_quilla": 0.78,
     "semimanga_cub": 1.283,
     "semimanga_pant": 0.376
    },
@@ -425,14 +428,14 @@
    {
     "x": 20.0,
     "z_cub": 3.148,
-    "z_quilla": 1.498,
+    "z_quilla": 1.507,
     "semimanga_cub": 0.663,
     "semimanga_pant": 0.084
    },
    {
     "x": 20.5,
     "z_cub": 3.286,
-    "z_quilla": 2.481,
+    "z_quilla": 2.485,
     "semimanga_cub": 0.304,
     "semimanga_pant": 0.0
    }
@@ -519,15 +522,15 @@
   "mastil": {
    "x": 8.7,
    "y": 0.0,
-   "z_base": 5.15,
+   "z_base": 5.05,
    "altura": 3.0,
-   "nota": "mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = 8.15"
+   "nota": "mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = 8.05"
   },
   "techo": {
    "x0": 7.8,
    "x1": 12.8,
    "ymax": 1.6,
-   "z": 5.15,
+   "z": 5.05,
    "nota": "cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa, escotilla S_TECHO en el techo sobre la fila 1"
   },
   "escotillas_motores": [
@@ -576,14 +579,182 @@
    }
   ]
  },
+ "alojamiento": {
+  "cuchetas": [
+   {
+    "id": "CU_E",
+    "banda": "estribor",
+    "x0": 10.2,
+    "x1": 12.2,
+    "y0": 0.55,
+    "y1": 1.3,
+    "z_base": 1.0,
+    "z_colchon": 1.1,
+    "cabeza": "proa",
+    "libre_sobre_colchon": 1.263,
+    "semimanga_casco_a_z_colchon": 2.117
+   },
+   {
+    "id": "CU_B",
+    "banda": "babor",
+    "x0": 10.2,
+    "x1": 12.2,
+    "y0": -1.3,
+    "y1": -0.55,
+    "z_base": 1.0,
+    "z_colchon": 1.1,
+    "cabeza": "proa",
+    "libre_sobre_colchon": 1.263,
+    "semimanga_casco_a_z_colchon": 2.117
+   }
+  ],
+  "x0": 10.0,
+  "x1": 14.0,
+  "piso_central": 0.38,
+  "ancho_pasillo": 1.1,
+  "nota": "alojamiento bajo cubierta en E4, entre BH3 (x=10,0) y BH4 (x=14,0)",
+  "altura_libre_pasillo_min": 1.996,
+  "altura_libre_pasillo_max": 2.125,
+  "tope_tanques_bajo_cuchetas": null,
+  "volumen_bruto_m3": 34.798,
+  "volumen_neto_m3": 27.839,
+  "ventilacion": {
+   "ACH": 8.0,
+   "caudal_extractor_m3h": 222.71,
+   "caudal_minimo_2_durmientes_m3h": 60.0,
+   "desc": "extractor de 12/24 V en la escotilla de escape + toma de aire por conducto del HVAC de cabina con rejillas a nivel de cucheta; 2 hongos de ventilacion con brazola alta en cubierta (x 13,0-14,0) [EST]"
+  }
+ },
+ "toilette": {
+  "x0": 7.55,
+  "x1": 8.5,
+  "y0": -1.45,
+  "y1": -0.45,
+  "puerta_m": 0.6,
+  "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
+  "inodoro": {
+   "x": 7.95,
+   "y": -1.15,
+   "ancho": 0.37,
+   "prof": 0.46,
+   "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
+  },
+  "lavamanos": {
+   "x": 8.35,
+   "y": -0.8,
+   "ancho": 0.3,
+   "prof": 0.25,
+   "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
+  },
+  "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,95 x 1,00 m"
+ },
+ "cocina": {
+  "x0": 7.55,
+  "x1": 8.5,
+  "y0": 0.45,
+  "y1": 1.45,
+  "h_mesada": 0.9,
+  "fondo": 0.6,
+  "anafe": {
+   "x": 7.8,
+   "y": 1.15,
+   "ancho": 0.55,
+   "prof": 0.5,
+   "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas"
+  },
+  "pileta": {
+   "x": 7.8,
+   "y": 0.72,
+   "ancho": 0.4,
+   "prof": 0.34,
+   "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG"
+  },
+  "heladera": {
+   "x": 8.28,
+   "y": 1.15,
+   "ancho": 0.5,
+   "prof": 0.5,
+   "alto": 0.85,
+   "desc": "heladera bajo mesada 12/24 V, ~60 L (compresor, bajo consumo ~60 W medio)"
+  },
+  "extractor": {
+   "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
+  },
+  "nota": "cocina/kitchenette en el vestibulo de cabina (estribor): mesada + pileta + anafe + heladera; ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
+ },
+ "nuevos_items_para_A4": [
+  {
+   "id": "CUCHETAS",
+   "nombre": "2 cuchetas (estructura Al + colchon + ropa de cama + estiba)",
+   "masa_t": 0.1,
+   "x": 11.2,
+   "y": 0.0,
+   "z": 1.1,
+   "nota": "2 x 50 kg; centros (x 11,2; y +-0,93; z 1,10)"
+  },
+  {
+   "id": "ESCALERA_ALOJ",
+   "nombre": "Escalera + trunk + tapa estanca en el piso de cabina",
+   "masa_t": 0.045,
+   "x": 10.9,
+   "y": 0.0,
+   "z": 1.75,
+   "nota": "[EST]"
+  },
+  {
+   "id": "ESCAPE",
+   "nombre": "Escotilla de escape 0,60 x 0,60 + escala vertical",
+   "masa_t": 0.03,
+   "x": 13.65,
+   "y": 0.0,
+   "z": 1.5,
+   "nota": "[EST]"
+  },
+  {
+   "id": "AISLACION_BH3",
+   "nombre": "Aislacion acustica/termica/ignifuga BH3 y cielo del alojamiento",
+   "masa_t": 0.056,
+   "x": 10.1,
+   "y": 0.0,
+   "z": 1.4,
+   "nota": "7 m2 x 8 kg/m2 [EST]"
+  },
+  {
+   "id": "VENT_ALOJ",
+   "nombre": "Extractor + ductos + rejillas + 2 hongos",
+   "masa_t": 0.02,
+   "x": 12.8,
+   "y": 0.0,
+   "z": 2.1,
+   "nota": "[EST]"
+  },
+  {
+   "id": "TOILETTE",
+   "nombre": "Inodoro marino electrico + lavamanos + griferia + tabiques",
+   "masa_t": 0.045,
+   "x": 8.0,
+   "y": -0.95,
+   "z": 3.35,
+   "nota": "puede solaparse en parte con \"habilitacion\" de A4 (A4 decide)"
+  },
+  {
+   "id": "COCINA",
+   "nombre": "Mesada + pileta + anafe electrico + heladera 60 L + muebles + extractor",
+   "masa_t": 0.095,
+   "x": 8.0,
+   "y": 0.95,
+   "z": 3.4,
+   "nota": "heladera 15 kg, anafe 6, pileta 5, muebles 60 [EST]"
+  }
+ ],
  "cabina": {
   "x0": 7.5,
   "x1": 13.0,
   "y_ext": 1.6,
   "y_int": 1.5,
-  "z_piso": 3.05,
-  "z_cielorraso": 5.05,
-  "z_techo": 5.15,
+  "z_piso": 2.95,
+  "z_cielorraso": 4.95,
+  "z_techo": 5.05,
   "h_libre": 2.0,
   "planta_exterior": [
    [
@@ -614,11 +785,11 @@
   "parabrisas": {
    "base": [
     13.0,
-    3.9
+    3.8000000000000003
    ],
    "tope": [
     11.9,
-    5.0
+    4.8999999999999995
    ],
    "inclinacion_deg": 45.0
   },
@@ -627,8 +798,8 @@
    "x1": 12.9,
    "y0": -1.4,
    "y1": 1.4,
-   "z0": 3.05,
-   "z1": 3.9
+   "z0": 2.95,
+   "z1": 3.8000000000000003
   },
   "butacas": [
    {
@@ -736,14 +907,57 @@
    "x1": 8.5,
    "y0": -1.45,
    "y1": -0.45,
-   "nota": "inodoro + lavabo en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (4.6.3)"
+   "puerta_m": 0.6,
+   "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
+   "inodoro": {
+    "x": 7.95,
+    "y": -1.15,
+    "ancho": 0.37,
+    "prof": 0.46,
+    "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
+   },
+   "lavamanos": {
+    "x": 8.35,
+    "y": -0.8,
+    "ancho": 0.3,
+    "prof": 0.25,
+    "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
+   },
+   "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,95 x 1,00 m"
   },
-  "panol": {
+  "cocina": {
    "x0": 7.55,
    "x1": 8.5,
    "y0": 0.45,
    "y1": 1.45,
-   "nota": "pañol/estiba de chalecos y equipo (4.6.2.3: chalecos bajo butacas tambien)"
+   "h_mesada": 0.9,
+   "fondo": 0.6,
+   "anafe": {
+    "x": 7.8,
+    "y": 1.15,
+    "ancho": 0.55,
+    "prof": 0.5,
+    "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas"
+   },
+   "pileta": {
+    "x": 7.8,
+    "y": 0.72,
+    "ancho": 0.4,
+    "prof": 0.34,
+    "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG"
+   },
+   "heladera": {
+    "x": 8.28,
+    "y": 1.15,
+    "ancho": 0.5,
+    "prof": 0.5,
+    "alto": 0.85,
+    "desc": "heladera bajo mesada 12/24 V, ~60 L (compresor, bajo consumo ~60 W medio)"
+   },
+   "extractor": {
+    "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
+   },
+   "nota": "cocina/kitchenette en el vestibulo de cabina (estribor): mesada + pileta + anafe + heladera; ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
   },
   "escaleras": [
    {
@@ -753,9 +967,9 @@
     "x_pie": 7.9,
     "y": 0.0,
     "ancho": 0.6,
-    "z_tope": 3.05,
+    "z_tope": 2.95,
     "z_pie": 0.7,
-    "pendiente_deg": 49.6,
+    "pendiente_deg": 48.366,
     "nota": "desciende hacia popa; tipo escala vertical-inclinada 56 grados con pasamanos"
    },
    {
@@ -793,6 +1007,43 @@
     "z_pie": 1.0,
     "pendiente_deg": 90.0,
     "nota": "tapa enrasada estanca"
+   },
+   {
+    "id": "ESC_ALOJ",
+    "nombre": "Escalera de alojamiento: cabina (z 2.95) -> E4 (z 0.38); escotilla estanca abisagrada en el piso de cabina (pasillo transversal, y=+-0,30)",
+    "x_tope": 10.2,
+    "x_pie": 11.5,
+    "y": 0.0,
+    "ancho": 0.56,
+    "z_tope": 2.95,
+    "z_pie": 0.38,
+    "pendiente_deg": 63.168,
+    "abertura_piso": {
+     "x0": 10.15,
+     "x1": 10.9,
+     "y0": -0.3,
+     "y1": 0.3
+    },
+    "nota": "escala marinera con pasamanos a ambos lados y peldanos antideslizantes; trunk estanco desde la cubierta hasta el piso de cabina; la abertura queda cerrada con tapa enrasada y solo se abre para bajar"
+   },
+   {
+    "id": "ESC_EMERG",
+    "nombre": "Salida de emergencia del alojamiento a cubierta de proa (escotilla 0,60 x 0,60 m, escala vertical)",
+    "x_tope": 13.65,
+    "x_pie": 13.65,
+    "y": 0.0,
+    "ancho": 0.5,
+    "z_tope": 2.5828238192535378,
+    "z_pie": 0.38,
+    "pendiente_deg": 90.0,
+    "abertura_cubierta": {
+     "x0": 13.35,
+     "x1": 13.95,
+     "y0": -0.3,
+     "y1": 0.3,
+     "area_m2": 0.36
+    },
+    "nota": "abatible desde ambos lados, con traba en abierto; estanca; enrasada (4.4.2.1); separada 2,2 m de la escalera principal"
    }
   ],
   "salidas": [
@@ -804,7 +1055,7 @@
     "y": 0.0,
     "ancho": 0.7,
     "alto": 1.9,
-    "umbral": 0.59
+    "umbral": 0.49
    },
    {
     "id": "S_LAT_E",
@@ -814,7 +1065,7 @@
     "y": 1.6,
     "ancho": 0.7,
     "alto": 1.85,
-    "umbral": 0.59
+    "umbral": 0.49
    },
    {
     "id": "S_LAT_B",
@@ -824,7 +1075,7 @@
     "y": -1.6,
     "ancho": 0.7,
     "alto": 1.85,
-    "umbral": 0.59
+    "umbral": 0.49
    },
    {
     "id": "S_TECHO",
@@ -850,27 +1101,27 @@
   "ojos_patron": {
    "x": 11.15,
    "y": 0.95,
-   "z": 4.6
+   "z": 4.5
   },
   "visibilidad": {
    "proa": {
-    "14.0": 0.624,
-    "15.0": 0.09,
-    "16.0": -0.452,
-    "17.0": -1.008,
-    "18.0": -1.58,
-    "19.5": -2.481
+    "14.0": 0.524,
+    "15.0": -0.01,
+    "16.0": -0.552,
+    "17.0": -1.108,
+    "18.0": -1.68,
+    "19.5": -2.581
    },
    "popa": {
-    "0.5": 0.051,
-    "1.5": 0.261,
-    "3.0": 0.57,
-    "5.0": 0.97,
-    "7.0": 1.359
+    "0.5": -0.049,
+    "1.5": 0.161,
+    "3.0": 0.47,
+    "5.0": 0.87,
+    "7.0": 1.259
    }
   },
-  "alfeizar_popa": 3.65,
-  "alfeizar_proa": 3.9,
+  "alfeizar_popa": 3.5500000000000003,
+  "alfeizar_proa": 3.8000000000000003,
   "estrado_patron_m": 0.3,
   "altura_respaldo_butaca": 1.05
  },
@@ -883,20 +1134,20 @@
     "x1": 8.5,
     "y0": 0.55,
     "y1": 1.6500000000000001,
-    "z0": 0.6265625516265783,
-    "z1": 2.076562551626578,
+    "z0": 0.627790914825942,
+    "z1": 2.077790914825942,
     "eje": {
      "brida": [
       6.0,
       1.1,
-      0.9565625516265783
+      0.957790914825942
      ],
      "helice": [
       1.3,
       1.75,
-      0.2527309114221766
+      0.2558265786163228
      ],
-     "inclinacion_deg": 8.516835520945387,
+     "inclinacion_deg": 8.494569973109073,
      "diam_helice": 0.85
     }
    },
@@ -907,32 +1158,32 @@
     "x1": 8.5,
     "y0": -1.6500000000000001,
     "y1": -0.55,
-    "z0": 0.6265625516265783,
-    "z1": 2.076562551626578,
+    "z0": 0.627790914825942,
+    "z1": 2.077790914825942,
     "eje": {
      "brida": [
       6.0,
       -1.1,
-      0.9565625516265783
+      0.957790914825942
      ],
      "helice": [
       1.3,
       -1.75,
-      0.2527309114221766
+      0.2558265786163228
      ],
-     "inclinacion_deg": 8.516835520945387,
+     "inclinacion_deg": 8.494569973109073,
      "diam_helice": 0.85
     }
    }
   ],
   "pasillo_central_m": 1.1,
   "eje": {
-   "inclinacion_deg": 8.516835520945387,
+   "inclinacion_deg": 8.494569973109073,
    "salida_casco_x": 3.787,
    "soporte_popa_x": 2.4,
    "diam_helice": 0.85,
-   "T_total_resultante": 1.152,
-   "cobertura_helice_m": 0.302
+   "T_total_resultante": 1.149,
+   "cobertura_helice_m": 0.299
   },
   "timones": {
    "x_mecha": 0.4,
@@ -954,10 +1205,10 @@
    "z0": 0.0,
    "z1": 1.95,
    "signo_banda": 1,
-   "V_bruto_m3": 2.556,
+   "V_bruto_m3": 2.55,
    "cx": 3.919,
    "cy": 2.348,
-   "cz": 1.462,
+   "cz": 1.463,
    "nota": "tanque lateral, hasta la altura z=1,95; deja 0,5 m a cubierta para ventilas/tuberias"
   },
   {
@@ -970,59 +1221,59 @@
    "z0": 0.0,
    "z1": 1.95,
    "signo_banda": -1,
-   "V_bruto_m3": 2.556,
+   "V_bruto_m3": 2.55,
    "cx": 3.919,
    "cy": -2.348,
-   "cz": 1.462,
+   "cz": 1.463,
    "nota": "idem"
   },
   {
    "id": "TAD",
    "nombre": "Tanque agua dulce (zona)",
    "x0": 11.2,
-   "x1": 12.6,
+   "x1": 12.2,
    "y_interior": 0.9,
-   "y_exterior_max": 3.2,
+   "y_exterior_max": 1.9,
    "z0": 0.0,
-   "z1": 1.3,
+   "z1": 0.95,
    "signo_banda": 1,
-   "V_bruto_m3": 1.146,
-   "cx": 11.876,
-   "cy": 1.447,
-   "cz": 0.97,
-   "nota": "A4: 150 L; la zona admite ampliar"
+   "V_bruto_m3": 0.373,
+   "cx": 11.693,
+   "cy": 1.311,
+   "cz": 0.753,
+   "nota": "A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)"
   },
   {
    "id": "TAN",
    "nombre": "Tanque aguas negras (zona)",
    "x0": 10.3,
-   "x1": 11.3,
+   "x1": 11.2,
    "y_interior": 0.9,
-   "y_exterior_max": 3.2,
+   "y_exterior_max": 1.9,
    "z0": 0.0,
-   "z1": 1.3,
+   "z1": 0.95,
    "signo_banda": -1,
-   "V_bruto_m3": 0.937,
-   "cx": 10.792,
-   "cy": -1.512,
-   "cz": 0.962,
-   "nota": "A4: 100 L, bajo piso lateral de babor; pasa a E4; tuberia de descarga por cubierta"
+   "V_bruto_m3": 0.355,
+   "cx": 10.747,
+   "cy": -1.32,
+   "cz": 0.744,
+   "nota": "A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta"
   },
   {
    "id": "TAG",
    "nombre": "Tanque aguas grises (zona)",
-   "x0": 11.4,
-   "x1": 12.6,
+   "x0": 11.2,
+   "x1": 12.2,
    "y_interior": 0.9,
-   "y_exterior_max": 3.2,
+   "y_exterior_max": 1.9,
    "z0": 0.0,
-   "z1": 1.3,
+   "z1": 0.95,
    "signo_banda": -1,
-   "V_bruto_m3": 0.968,
-   "cx": 11.982,
-   "cy": -1.44,
-   "cz": 0.971,
-   "nota": "lavabo/duchas; opcional, volumen a definir por A4"
+   "V_bruto_m3": 0.373,
+   "cx": 11.693,
+   "cy": -1.311,
+   "cz": 0.753,
+   "nota": "lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor"
   },
   {
    "id": "TAC_L",
@@ -1152,17 +1403,6 @@
    "esp": "E1"
   },
   {
-   "id": "PANOL_E4",
-   "nombre": "Panol de repuestos y herramientas (bajo cabina)",
-   "x0": 12.7,
-   "x1": 13.9,
-   "y0": -1.3,
-   "y1": 1.3,
-   "z0": 0.7,
-   "z1": 1.5,
-   "esp": "E4"
-  },
-  {
    "id": "PANOL_E5",
    "nombre": "Panol de proa (estachas, defensas)",
    "x0": 14.2,
@@ -1194,6 +1434,28 @@
    "z0": 3.023076529256078,
    "z1": 3.3730765292560783,
    "esp": "cubierta"
+  },
+  {
+   "id": "PANOL_E4_E",
+   "nombre": "Panol de repuestos estribor (bajo cabina, proa de la cucheta)",
+   "x0": 12.35,
+   "x1": 13.85,
+   "y0": 0.6,
+   "y1": 1.4,
+   "z0": 0.8,
+   "z1": 1.6,
+   "esp": "E4"
+  },
+  {
+   "id": "PANOL_E4_B",
+   "nombre": "Panol de repuestos babor",
+   "x0": 12.35,
+   "x1": 13.85,
+   "y0": -1.4,
+   "y1": -0.6,
+   "z0": 0.8,
+   "z1": 1.6,
+   "esp": "E4"
   }
  ],
  "escaleras": [
@@ -1204,9 +1466,9 @@
    "x_pie": 7.9,
    "y": 0.0,
    "ancho": 0.6,
-   "z_tope": 3.05,
+   "z_tope": 2.95,
    "z_pie": 0.7,
-   "pendiente_deg": 49.6,
+   "pendiente_deg": 48.366,
    "nota": "desciende hacia popa; tipo escala vertical-inclinada 56 grados con pasamanos"
   },
   {
@@ -1244,6 +1506,43 @@
    "z_pie": 1.0,
    "pendiente_deg": 90.0,
    "nota": "tapa enrasada estanca"
+  },
+  {
+   "id": "ESC_ALOJ",
+   "nombre": "Escalera de alojamiento: cabina (z 2.95) -> E4 (z 0.38); escotilla estanca abisagrada en el piso de cabina (pasillo transversal, y=+-0,30)",
+   "x_tope": 10.2,
+   "x_pie": 11.5,
+   "y": 0.0,
+   "ancho": 0.56,
+   "z_tope": 2.95,
+   "z_pie": 0.38,
+   "pendiente_deg": 63.168,
+   "abertura_piso": {
+    "x0": 10.15,
+    "x1": 10.9,
+    "y0": -0.3,
+    "y1": 0.3
+   },
+   "nota": "escala marinera con pasamanos a ambos lados y peldanos antideslizantes; trunk estanco desde la cubierta hasta el piso de cabina; la abertura queda cerrada con tapa enrasada y solo se abre para bajar"
+  },
+  {
+   "id": "ESC_EMERG",
+   "nombre": "Salida de emergencia del alojamiento a cubierta de proa (escotilla 0,60 x 0,60 m, escala vertical)",
+   "x_tope": 13.65,
+   "x_pie": 13.65,
+   "y": 0.0,
+   "ancho": 0.5,
+   "z_tope": 2.5828238192535378,
+   "z_pie": 0.38,
+   "pendiente_deg": 90.0,
+   "abertura_cubierta": {
+    "x0": 13.35,
+    "x1": 13.95,
+    "y0": -0.3,
+    "y1": 0.3,
+    "area_m2": 0.36
+   },
+   "nota": "abatible desde ambos lados, con traba en abierto; estanca; enrasada (4.4.2.1); separada 2,2 m de la escalera principal"
   }
  ],
  "salidas": [
@@ -1255,7 +1554,7 @@
    "y": 0.0,
    "ancho": 0.7,
    "alto": 1.9,
-   "umbral": 0.59
+   "umbral": 0.49
   },
   {
    "id": "S_LAT_E",
@@ -1265,7 +1564,7 @@
    "y": 1.6,
    "ancho": 0.7,
    "alto": 1.85,
-   "umbral": 0.59
+   "umbral": 0.49
   },
   {
    "id": "S_LAT_B",
@@ -1275,7 +1574,7 @@
    "y": -1.6,
    "ancho": 0.7,
    "alto": 1.85,
-   "umbral": 0.59
+   "umbral": 0.49
   },
   {
    "id": "S_TECHO",
@@ -1298,11 +1597,11 @@
   },
   "arreglo": {
    "Delta": 34.885,
-   "LCG": 8.181,
+   "LCG": 8.196,
    "LCG_Lw": 0.42,
-   "KG": 1.853
+   "KG": 1.839
   },
-  "LCB_hidro": 8.385008842956786
+  "LCB_hidro": 8.38501016084284
  },
  "centros_propuestos_t": {
   "casco": {
@@ -1313,12 +1612,12 @@
   "superestructura": {
    "peso_t": 2.935,
    "x": 10.25,
-   "z": 4.05
+   "z": 3.95
   },
   "maquinaria_motores_y_reductores": {
    "peso_t": 2.958,
    "x": 7.25,
-   "z": 1.227
+   "z": 1.228
   },
   "maquinaria_lineas_helices_timones": {
    "peso_t": 0.874,
@@ -1343,17 +1642,17 @@
   "sistemas_ventilacion_HVAC": {
    "peso_t": 0.35,
    "x": 8.5,
-   "z": 3.4
+   "z": 3.3
   },
   "habilitacion_butacas_y_acomodacion": {
    "peso_t": 1.851,
    "x": 9.7,
-   "z": 3.55
+   "z": 3.45
   },
   "equipo_navegacion_comunicaciones": {
    "peso_t": 0.15,
    "x": 9.5,
-   "z": 6.0
+   "z": 5.9
   },
   "equipo_cubierta_fondeo_defensas": {
    "peso_t": 0.65,
@@ -1361,14 +1660,14 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 3.866,
+   "peso_t": 3.475,
    "x": 8.78,
    "z": 1.75
   },
   "combustible (300 MN + 20 % reserva)": {
    "peso_t": 3.471,
    "x": 3.919,
-   "z": 1.462
+   "z": 1.463
   },
   "aceite lubricante de reserva": {
    "peso_t": 0.187,
@@ -1378,12 +1677,12 @@
   "personas y equipaje (11)": {
    "peso_t": 1.015,
    "x": 9.9,
-   "z": 3.85
+   "z": 3.75
   },
   "viveres": {
    "peso_t": 0.05,
    "x": 8.0,
-   "z": 3.5
+   "z": 3.4
   },
   "agua dulce": {
    "peso_t": 0.148,
@@ -1399,6 +1698,11 @@
    "peso_t": 0.275,
    "x": 15.0,
    "z": 2.951
+  },
+  "alojamiento_cocina_toilette": {
+   "peso_t": 0.391,
+   "x": 10.132,
+   "z": 2.117
   }
  },
  "verificaciones": [
@@ -1464,7 +1768,7 @@
   },
   {
    "item": "Visibilidad de embarco (4.6.1)",
-   "valor": "proa: h_min 0.62 m en x=14; popa: 1.36 m en x=7",
+   "valor": "proa: h_min 0.52 m en x=14; popa: 1.26 m en x=7",
    "requisito": "ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",
    "cumple": true
   },
@@ -1499,6 +1803,108 @@
    "cumple": true
   },
   {
+   "item": "Cucheta CU_E: dimensiones",
+   "valor": "2.00 x 0.75 m (colchon)",
+   "requisito": ">= 1,90 x 0,70 m (criterio de Ana; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable)",
+   "cumple": true
+  },
+  {
+   "item": "Cucheta CU_E: altura libre sobre el colchon",
+   "valor": "1.26 m",
+   "requisito": ">= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA]",
+   "cumple": true
+  },
+  {
+   "item": "Cucheta CU_E: cabe en el casco",
+   "valor": "semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m",
+   "requisito": "semimanga interior >= borde exterior del colchon + 0,05",
+   "cumple": true
+  },
+  {
+   "item": "Cucheta CU_B: dimensiones",
+   "valor": "2.00 x 0.75 m (colchon)",
+   "requisito": ">= 1,90 x 0,70 m (criterio de Ana; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable)",
+   "cumple": true
+  },
+  {
+   "item": "Cucheta CU_B: altura libre sobre el colchon",
+   "valor": "1.26 m",
+   "requisito": ">= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA]",
+   "cumple": true
+  },
+  {
+   "item": "Cucheta CU_B: cabe en el casco",
+   "valor": "semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m",
+   "requisito": "semimanga interior >= borde exterior del colchon + 0,05",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: altura libre del pasillo central (x 10,9-13,9)",
+   "valor": "2.00 - 2.12 m",
+   "requisito": ">= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento)",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: ancho del pasillo central",
+   "valor": "1.10 m",
+   "requisito": ">= 0,70 m (= puertas 4.6.2.4) y >= 0,50",
+   "cumple": true
+  },
+  {
+   "item": "Escalera de alojamiento: abertura vs pasillo transversal de cabina",
+   "valor": "abertura x 10.15-10.90 (0,75 m) en pasillo x 10.14-10.90",
+   "requisito": "sin invadir butacas (fila 2 termina en x=10.14; tripulantes desde x=10.90)",
+   "cumple": true
+  },
+  {
+   "item": "Escalera de alojamiento: pendiente",
+   "valor": "63 grados (escala marinera con pasamanos)",
+   "requisito": "<= ~65 grados [EST, practica; PNA no fija pendiente]",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: 2 vias de salida",
+   "valor": "escalera a cabina (x 10,2-11,5) + escotilla de escape a cubierta 0,60 x 0,60 (0,36 m2) en x 13,35-13,95",
+   "requisito": ">= 2 salidas independientes del espacio de alojamiento (analogia 4.6.2.5-6 y SOLAS II-2/13; 0,36 m2 [EST])",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: sin motores ni tanques de combustible debajo (Ord. 4.8.3)",
+   "valor": "motores x 6.0-8.5, combustible x 2,5-5,0; cuchetas x 10.2-12.2; BH3 (x=10,0) entre ellos",
+   "requisito": "4.8.3: no instalar motores/tanques de combustible debajo de espacios de alojamiento",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: distancia a la sala de maquinas",
+   "valor": "cabecera de popa de las cuchetas a 1.7 m del motor",
+   "requisito": "aislacion acustica/termica/ignifuga del BH3 (A-0, [EST]); ruido < 70 dB(A) en cucheta a verificar en C4/C5",
+   "cumple": true
+  },
+  {
+   "item": "Alojamiento: ventilacion",
+   "valor": "223 m3/h (8 ren./h sobre 27.8 m3 netos; minimo 2 x 30 m3/h/persona)",
+   "requisito": ">= 60 m3/h (2 durmientes x 30) [EST]",
+   "cumple": true
+  },
+  {
+   "item": "Toilette: inodoro marino + lavamanos",
+   "valor": "0.95 x 1.00 m con puerta 0,60 m",
+   "requisito": "4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]",
+   "cumple": true
+  },
+  {
+   "item": "Cocina: anafe electrico + pileta + heladera",
+   "valor": "mesada 0.60 m de fondo, 0.95 m de largo",
+   "requisito": "sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]",
+   "cumple": true
+  },
+  {
+   "item": "Cocina: no invade el pasillo central ni las puertas",
+   "valor": "mesada en y 0.45-1.45; pasillo central |y|<=0,35; puerta popa |y|<=0,35",
+   "requisito": "pasillo 0,70 m libre (4.6.2.4)",
+   "cumple": true
+  },
+  {
    "item": "Sin solapes tanques de aceite / sentinas vs equipos (GEN, TAB, BAT, CO2, motores)",
    "valor": "solapes: ninguno",
    "requisito": "sin interferencia (A4 observo solape TAC-GEN)",
@@ -1524,13 +1930,13 @@
   },
   {
    "item": "Cobertura de helice (flotacion - punta superior)",
-   "valor": "0.30 m = 0.36 D",
+   "valor": "0.30 m = 0.35 D",
    "requisito": ">= 0,5 D deseable (C2); riesgo de ventilacion",
    "cumple": false
   },
   {
    "item": "Combustible cabe en E2",
-   "valor": "4.86 m3 neto vs 4,30",
+   "valor": "4.85 m3 neto vs 4,30",
    "requisito": "4 298 L (A4-11)",
    "cumple": true
   }

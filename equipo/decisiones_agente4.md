@@ -555,3 +555,85 @@ Todas las filas C0-01…C0-15 de la tabla v2 **se mantienen** (incluida C0-08 = 
 1. Ficha original BWB 20 WP / 22 WP: desplazamiento, calado, Lw, hélice (D, rpm, ηo si figura), reductor; condición a la que se refiere "150 L/h a 22 kn" (carga, potencia % y mar). Verificar el original: A4 solo vio la fila de `buques_modelo.csv`.
 2. Curvas de consumo específico a carga parcial (50–100 %) de Scania DI13 y Volvo D16MH (hoy solo g/kWh a plena carga: 217–228 Scania, 192 MAN).
 3. Tablas de la serie NTUA (C_R numérico) si existen en otras publicaciones de Grigoropoulos & Loukakis (el PDF solo trae gráficos; mi lectura es visual ±3–4 %); y Series 62 / Compton para contraste adicional.
+
+---
+# Recalibración con BWB 20 WP (Δ ≈ 33 t), NTUA 32 vs 41,2 kN, potencia y habilitación de Ana (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/recalib_a423 && python3 -I recalib_a423.py` (salida `salida/recalib_a423.txt`). Estado de la sección: **propuesta A4, pendiente de A3 (coordenadas) y de C2 (hélice)**.
+
+## A4-23 | C0.2.10 (revisión de A4-22) | NTUA 41,2 kN (A4) vs 32 kN (A2): misma curva, distinta base
+- **Lectura de CR**: mi lectura visual (`ntua.py`) contra la tabla numérica de F07 (L/B 4,00, CDL 4,23): diferencias ≤ 1,5 % (Fn 0,767: 4,83 vs 4,807; Fn 0,821: 4,24 vs 4,267). También verifiqué sobre el PDF (Fig. 4, p. 8, ejes 0,4–1,0 y 0–10): × a Fn 0,77 ≈ 4,8e-3. **Ninguna de las dos lecturas está equivocada.**
+- **Origen de los 9 kN** (R a 21 kn, Δ 35,234 t; cálculo en `recalib_a423.py` §1): A2: S = 7,66∇^(2/3) = 81,0 m², CR 4,67e-3, C_F 1,92e-3 → **31,9 kN** (casco desnudo) → S real del casco A3 84,7 m² **33,4** → + C_A 0,4e-3 **35,4** → CR extrapolado (CDL 4,64, L/B 3,50) **35,6** → + apéndices 12 % **39,8** → + aire 1,4 kN = **41,2 kN**. Es decir: A2 da R **desnudo sin márgenes**; A4 da R **total de proyecto** (con apéndices, C_A y aire, igual criterio que Savitsky). Para potencia al eje corresponde la total. A2: 32 kN → 345 kW EHP → 585–625 kW al eje con η_total 0,59–0,55 (sin apéndices ni margen); sumando +15–20 % da su 650–750 kW; con apéndices y aire sube a ≈ 800 kW calma (A4: 821 kW).
+- **Conclusión**: NTUA y Savitsky coinciden (±8 %); la diferencia con el 32 kN es de **base**, no de lectura. Estado: **propuesta** (A2 a confirmar en su ficha F07 que 32 kN = desnudo).
+
+## A4-24 | C0.2.10 (revisión) | Diagnóstico de la brecha con BWB 20 WP con Δ ≈ 33 t: **corrijo A4-22**
+**Qué se corrige**: A4-22 dedujo un Δ implícito de 23–29 t y dijo que con Δ ≥ 32 t "habría que revisar η_o". Con **Δ ≈ 33 t** (folleto 2019, "approx."; 30 t en la página EE.UU.; condición no declarada) y casco A3 como proxy (Lw 19,5 vs ~18,9 del BWB):
+| Δ t | η_o / sfoc | P_B 22 kn kW (L/h) vs 150 L/h | P_B 28 kn kW (L/h) vs 220 L/h; tope 956 kW |
+|---|---|---|---|
+| 33 | 0,58 / 0,215 (A4-22) | 810 (205) **+37 %** | 1 192 (302) +37 %: **no alcanza** |
+| 33 | 0,62 / 0,205 | 758 (183) +22 % | 1 115 (269) +22 %: no alcanza |
+| 33 | 0,65 / 0,205 | 723 (174) **+16 %** | 1 064 (257) +17 %: no alcanza |
+| 30 | 0,65 / 0,205 | 660 (159) +6 % | 988 (238) +8 %: no alcanza |
+| 28 | 0,65 / 0,205 | 620 (149) −0 % | 940 (227) +3 %: alcanza |
+(NTUA a 22 kn da lo mismo que Savitsky ±3 %; a 28 kn está fuera de su rango y da 20–40 % más.)
+- **Términos revisados**: (i) **η_o 0,58 sobreestima la potencia ≈ 12–20 % respecto de 0,62–0,65**: es el término más grande de lo que se puede corregir (acepto que A4-22 lo marcó como incógnita; con Δ publicado ya no se puede escudar en Δ). (ii) **sfoc 0,215 → 0,205** (carga parcial 62–70 %): −5 %. (iii) **densidad 0,85 vs 0,84**: 1,2 %, irrelevante. (iv) **margen 15 %**: no está en la ficha (solo aplica a diseño). (v) **R**: con η_o 0,65 y sfoc 0,205 a Δ 33 t sobran **+16 %**: o el BWB ensayó a **Δ ≈ 27–28 t** (dos puntos de la ficha dan Δ implícito **28,1 t (22 kn) y 26,8 t (28 kn)**, mutuamente consistentes: ver A4-22 que daba 23–29 t con η_o 0,58), o su R es ~14 % menor que el de un pantoque simple (R que cierra la ficha 34,0 kN vs 39,5 kN del modelo). Esto último es verosímil en parte: doble pantoque 4–8 % (A3-N03) + proa wave-piercing + L/B mayor. **No puedo separar Δ de forma del casco con una ficha sin condición**; por eso **no recalibro R** (Savitsky/NTUA siguen: NTUA experimental coincide ±8 %).
+- **Recalibración adoptada** (justificada, no ajustada a la ficha): η_o **0,62** (rango 0,60–0,65, hélice de 5 palas, 2 FPP; coincide con el default del proyecto y el "objetivo de C2" de A4-09) y sfoc **0,205** solo para **consumo esperado**; **η_o 0,58 y sfoc 0,215 + 15 % se mantienen para dimensionar** potencia y tanque hasta C2 (objeción 1 del Agente 5 aceptada en A4-09). Con ellos el modelo A4 reproduce BWB a ±6 % si Δ ≈ 28–30 t.
+- Estado: **propuesta**. Pedido a A2: condición exacta del "150 L/h" (A2 ya trajo 140 L/h).
+
+## A4-25 | C0.2.11 | Potencia instalada, consumo de diseño/esperado y tanque
+Δ de plena carga con la habilitación nueva (A4-26) = **35,74 t**, LCG 8,194 m, KG 1,852 m. R(21 kn) = 41,9 kN; P_E 453 kW (`recalib_a423.py` §4).
+| η_o | P_B calma kW | P_B serv. (+15 %) | MCR req. (÷0,90) | V a 90 % de 1 038 kW, calma / con +15 % de mar |
+|---|---|---|---|---|
+| 0,55 | 866 | 996 | 1 107 | 22,1 / 20,1 kn |
+| **0,58 (diseño)** | 821 | 945 | **1 050** | 23,0 / 20,8 kn |
+| 0,62 (esperado C2) | 768 | 884 | 982 | 24,0 / 21,8 kn |
+| 0,65 | 733 | 843 | 937 | 24,8 / 22,6 kn |
+| 0,675 | 706 | 812 | 902 | 25,4 / 23,1 kn |
+- **Decisión de potencia: se mantiene 2 × 519 kW (1 038 kW) como MCR de proyecto; NO baja a 2 × 450.** Con 2 × 450 kW (900 kW) el 21 kn al 90 % de MCR con +15 % de mar exige **η_o ≥ 0,676** (inalcanzable en FPP de 5 palas con 21 kn a Δ 36 t); solo en calma pura (sin margen) cumpliría con 0,58 (V = 20,8 kn: ni eso: queda **corto**). Con 2 × 478 kW (D16MH, la del BWB) hace falta η_o ≥ 0,637; con 1 038 kW, η_o ≥ 0,587. Por Ord. 4.11 pura (calma, limpio) el piso es 913 kW (η_o 0,58) pero 4.11 se entiende con Hs moderada y el margen de 15 % es la traducción (A4-08). Nota: con Δ +0,5 t la MCR req. sube a 1 050 kW (+1,1 % vs 1 038 kW, dentro del error de cálculo ±2 %); no se sube a 2 × 525 porque η_o 0,58 ya es conservador frente a 0,62 (req. 982 kW). **Se fija el motor en C2** con diagrama de hélice y curva del fabricante; si η_o ≥ 0,62, la banda defendible es 2 × 491–500 kW (−4 a −5 %, no −10 %).
+- **Consumo de diseño (tanques)**: **11,4 L/MN = 239 L/h** (P_B 945 kW, sfoc 0,215, +15 %) a Δ 35,74 t (era 11,2 con Δ 35,23). **Esperado a 21 kn** (calma, limpio, plena carga): **8,8 L/MN = 185 L/h** con η_o 0,62 y sfoc 0,205 (P_B 768 kW, 74 % MCR); **banda 8,4–9,9 L/MN** (η_o 0,65/sfoc 0,205 a 0,58/0,215). **Reemplaza a C0-16 (9,7)**. Para el informe: 11,4 de diseño con margen, 8,8 esperado, BWB 6,8 a 22 kn y carga ligera, comparable 6,4–8,6 L/MN.
+- **Combustible de tanque: se mantiene 4 083 L** (2 × 2 181 L brutos de A3): 300 MN × 1,2 × 11,38 = 4 096 L (+0,3 %, 13 L: dentro del error); reserva real tras 300 MN = 19,6 % (antes 21,5 %). Con η_o 0,62 el tanque sería 3 832 L (−6 %, −0,2 t, −1,2 % Δ): **no se reduce hoy** porque el tanque está cerrado en el arreglo y η_o no está verificada; **si C2 confirma η_o ≥ 0,62, reducir a ≈ 3 850 L**. Autonomía a 21 kn: 359 MN (299 con reserva 20 %) con consumo de diseño; 463 MN (386) con el esperado.
+- Estado: **propuesta**.
+
+## A4-26 | C0.4.1 / C0.4.6 | Masas de habilitación de Ana: 2 cuchetas, toilette, cocina con anafe (estado: **propuesta; coordenadas provisorias**)
+Masas [EST] (kg típicos de equipo marino liviano; ver detalle en `recalib_a423.py` §3):
+| Ítem | kg | x provisoria m | z m |
+|---|---|---|---|
+| 2 cuchetas (estructura Al 36 + colchones ignífugos 20 + ropa 6) | 62 | 10,5 | 3,60 |
+| mobiliario, mamparas/puertas toilette y cocina, forro y aislación | 120 | 8,6 | 3,80 |
+| toilette: inodoro 10 + lavamanos y grifería 8 + bomba y cañerías 10 + accesorios 4 | 32 | 8,0 | 3,30 |
+| cocina: anafe eléctrico 2 hornallas 4 + mesada inox con pileta 25 + trinchero 25 + heladera 12 V 50 L 20 + extractor 4 + vajilla 15 | 93 | 9,0 | 3,55 |
+| electricidad adicional (cables, protecciones, inversor 24/230 V 2 kVA) | 40 | 6,0 | 2,00 |
+| margen de diseño 15 % sobre lo nuevo (A4-08) | 52 | 8,78 | 1,75 |
+| **Rosca nueva** | **399** | | |
+| agua dulce +50 L (200 → 250 L: 22,7 L/persona) | 50 | 11,59 | 0,68 |
+| aguas grises +30 L (100 → 130 L) | 30 | 11,79 | 0,60 |
+| víveres | 30 | 9,0 | 3,55 |
+| **Porte bruto nuevo** | **110** | | |
+Total **+0,509 t**. Posible solapamiento: la habilitación vigente ya lleva un global de 0,25 t (cabina) y la toilette (inodoro/lavabo, tanques de 120/100 L) estaba en el arreglo; no lo descuento (conservador, ≈ 0,05 t). Anafe **eléctrico** (sin gas a bordo; 1,6 kW ≈ 67 A a 24 V: verificar alternadores y baterías en C5). Aguas negras 120 L alcanzan (11 pers. × 2 usos × 2,5 L = 55 L).
+**Cierre provisorio** (misma cadena que `cierre_tanques.py`; A4-20 → nuevo):
+| Condición | Δ t | LCG m (/Lw) | KG m | T m (asiento gr) | GMt sólido m |
+|---|---|---|---|---|---|
+| Plena carga | 35,234 → **35,743** | 8,179 → **8,194** (0,4202) | 1,838 → **1,852** | 0,977 → **0,984** (+0,22) | 2,97 → **2,96** |
+| Salida | 34,810 → **35,289** | 8,171 → **8,183** | 1,853 → **1,868** | 0,972 → **0,978** | 2,96 → **2,94** |
+| Llegada (10 %) | 31,741 → **32,178** | 8,615 → **8,620** | 1,878 → **1,894** | 0,946 → **0,952** (−0,21) | 2,61 → **2,60** |
+Efecto: Δ +1,4 %, T +6–7 mm, LCG +0,015 m (+0,08 % Lw), KG +0,014 m: todo menor que los umbrales de A3 (±5 %); no hay que rehacer el casco. Calado del BWB: 1,4 m "máximo" vs nuestro 1,15 m con apéndices (+0,007 m): lo ve A3 (R-07/C1). Pendiente: coordenadas finales de A3 ("Para el Agente 4"); si las cuchetas reemplazan butacas, descontar ≈ 0,05 t.
+- Estado: **propuesta**.
+
+## Valores canónicos C0 **v4-prov** (cambian respecto de v3; confirma A3 con coordenadas)
+| ID | Variable | Valor | Nota |
+|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada | 35,74 / 35,29 / 32,18 t | A4-26 |
+| C0-07 | Potencia | R 41,9 kN; P_E 453 kW; P_B calma 821; serv. 945 kW; MCR req. 1 050; **instalada 2 × 519 = 1 038 kW (se mantiene)** | A4-25 |
+| C0-08 | Consumo de diseño | **11,4 L/MN = 239 L/h**; tanque **4 083 L (se mantiene)**; autonomía 359 MN (299 con reserva 20 %) | A4-25 |
+| C0-16 | Consumo esperado (reemplaza 9,7) | **8,8 L/MN = 185 L/h** (banda 8,4–9,9) | η_o 0,62, sfoc 0,205 |
+| C0-17 | R NTUA | 41,2 kN total (desnudo A2: 31,9) | A4-23 |
+
+## Debate con Agente 2
+1. **32 kN vs 41,2 kN**: mismas lecturas de CR (verificadas contra su tabla de F07, ≤ 1,5 %); la diferencia es de **base** (desnudo con S 81 m² sin C_A, apéndices ni aire vs. total de proyecto con S real 84,7 m²): A2 debe aclarar en F07 que 32 kN es R desnudo. Su 650–750 kW es compatible con el mío (821 kW calma) una vez sumados apéndices y aire; no es una divergencia del método.
+2. **Pedido**: condición del "150 L/h" y Δ del BWB (rosca, ensayo); curva sfoc a 50–100 % del D16MH (el Δ implícito 27–28 t y η_o 0,65 son hoy el único cierre posible); Lw y desplazamiento del BWB; geometría de túneles/hélices de la BWB (calado 1,4 m).
+3. Reconozco: F10 tenía razón en que 11,2 L/MN está 1,3–1,75 veces arriba de las fichas; **es margen de diseño + η_o conservador**, no un error de R; ya separado en diseño 11,4 / esperado 8,8.
+
+## Debate con Agente 3
+1. **Aceptado** (A3-34/F09): Δ del BWB ≈ 33 t; **A4-22 se corrige** (A4-24): el modelo A4 sobreestima 16–37 % a ese Δ; se recalibra η_o (esperado 0,62) y sfoc (0,205); R no se toca.
+2. **Potencia (2 × 519 kW) y tanque (4 083 L) se mantienen** (A4-25): no cambia la arquitectura de sala de máquinas ni E2; el reductor/motor se fijan en C2. Mensaje: la banda defendible baja a 2 × 491–500 kW solo si C2 da η_o ≥ 0,62.
+3. **Habilitación de Ana**: se estimó +0,51 t (A4-26) con coordenadas provisorias; A3 debe pasar x, y, z finales de cuchetas, toilette, cocina, heladera y mobiliario en "Para el Agente 4" y confirmar si las 2 cuchetas son adicionales a las 11 butacas (si las reemplazan, −0,05 t). Pedido: ¿el tanque de agua dulce de 250 L y grises de 130 L caben en E4/E5 sin tocar mamparos? (cada tanque +0,4 m de largo aprox.).
+4. Estado: **propuesta A4, pendiente de ratificar A3**.

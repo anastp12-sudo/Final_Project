@@ -15,7 +15,7 @@ R = {r["nombre"].split(" (")[0]: r for r in json.load(open(os.path.join(OUT, "ci
 TK = {r["tanque"]: r for r in csv.DictReader(open(os.path.join(OUT, "tanques_c04_A3.csv")))}
 AU = {float(r["V"]): r for r in csv.DictReader(open(os.path.join(OUT, "autonomia_c04.csv")))}
 cp = J["centros_propuestos_t"]
-rosca_keys = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos', 'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion', 'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno']
+rosca_keys = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos', 'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion', 'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
 Wr = sum(cp[k]["peso_t"] for k in rosca_keys); xr = sum(cp[k]["peso_t"] * cp[k]["x"] for k in rosca_keys) / Wr; zr = sum(cp[k]["peso_t"] * cp[k]["z"] for k in rosca_keys) / Wr
 S_, PL, LL, LO = R["Salida"], R["Plena carga de diseno"], R["Llegada"], R["Llegada operativa"]
 d0 = replace(OPCION_B_21M, T=1.55, eta_o=0.58, margen_servicio=0.15, margen_rosca=0.15, b=5.15, beta=19.14, eps_eje=9.9)
@@ -74,7 +74,9 @@ sec("6. Tanques y espacios (A4-14/A4-16 sobre arreglo de A3)")
 for k, lab in (("AGUA_DULCE", "Agua dulce"), ("AGUAS_NEGRAS", "Aguas negras"), ("AGUAS_GRISES", "Aguas grises"), ("ACEITE_LIMPIO", "Aceite limpio"), ("ACEITE_SUCIO", "Aceite sucio"), ("SENTINAS_LODOS", "Sentinas y lodos")):
     t = TK[k]; row(f"{lab}", f"{f(float(t['V_neto98_L']),0)} L netos ({f(float(t['V_geom_L']),0)} L geom.)", f"x {f(t['x1'])}–{f(t['x2'])} m, y {f(t['y1'])}…{f(t['y2'])}; LCG {f(float(t['LCG_m']),2)} m, VCG {f(float(t['VCG_m']),2)} m", "A4-16")
 row("Mamparos estancos", "BH1 x = 2,0; BH2 5,5; BH3 10,0; BH4 14,0; BH5 (colisión) 18,0 m", "cuadernas cada 0,5 m (#n en x = 0,5 n)", "A3-25")
-row("Cabina/timonera", f"x {f(cab['x0'],1)}–{f(cab['x1'],1)} m, piso z = 3,05 m, h libre 2,00 m", "11 butacas 450 × 620 mm, paso 1,02 m; pasillo central = puertas = 0,70 m", "A3-26, A3-30")
+row("Cabina/timonera", f"x {f(cab['x0'],1)}–{f(cab['x1'],1)} m, piso z = 2,95 m (R-06), h libre 2,00 m", "11 butacas 450 × 620 mm, paso 1,02 m; pasillo central = puertas = 0,70 m", "A3-26, A3-30")
+row("Alojamiento (A3-35)", "2 cuchetas 2,00 × 0,75 m (ER/BR) en E4, x 10,2–12,2 m, colchón z 1,10 m; pasillo central 1,10 m, piso z 0,38 m (h libre ≥ 2,00 m)", "escalera a cabina (63°) + escotilla de escape 0,60 × 0,60 m a cubierta; ventilación forzada 223 m³/h; no hay motores ni combustible debajo (4.8.3)", "A3-35")
+row("Toilette y cocina (A3-35)", "toilette 0,95 × 1,00 m (inodoro marino + lavamanos, babor) y cocina 0,95 × 1,00 m (anafe eléctrico 2 × 1,2 kW, pileta, heladera 60 L, estribor) en el vestíbulo de cabina", "Ord. 4.6.3; sin gas a bordo", "A3-35")
 row("Sala de máquinas / local de auxiliares", "E3 x 5,5–10,0 m (motores x 6,0–8,5 m, y = ±1,10 m, pasillo 1,1 m); E2 x 2,0–5,5 m", "baterías fuera de E3 (4.9.7)", "A3-25, A3-30")
 row("Tripulación / pasajeros", "11 personas: 8 prácticos + 3 tripulantes", "75 kg + 20/10 kg de equipaje", "A4-01")
 sec("7. Reservas y riesgos abiertos")

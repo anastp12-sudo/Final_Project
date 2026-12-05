@@ -51,7 +51,7 @@ class Params:
     p_c: float = 1.8
     q_c: float = 1.0
     # deadrise: (x/Lw, grados)
-    beta_pts: tuple = ((0.0, 16.0), (0.25, 18.0), (0.50, 20.0), (0.75, 27.0), (0.95, 38.0), (1.04, 48.0))
+    beta_pts: tuple = ((0.0, 16.0), (0.25, 18.0), (0.50, 20.0), (0.75, 27.0), (0.95, 52.0), (1.04, 62.0))  # A3-35: P1 (antes 38/48)
     # trancanil en planta
     hd_max: float = 3.00     # B/2
     hd_tr: float = 0.93

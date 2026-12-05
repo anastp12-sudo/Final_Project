@@ -1,0 +1,83 @@
+=== 1. Reconciliacion NTUA a 21 kn, Delta 35,234 t (Fn 0,781; F07 Apendice I L/B 4,00 CDL 4,23) ===
+  Control de lectura de A4 (ntua.py, L/B 4,00 CDL 4,23) contra la tabla de F07: Fn 0.603: tabla 7.251 / A4 7.16; Fn 0.657: tabla 6.374 / A4 6.39; Fn 0.713: tabla 5.515 / A4 5.46; Fn 0.767: tabla 4.807 / A4 4.83; Fn 0.821: tabla 4.267 / A4 4.24; Fn 0.877: tabla 3.803 / A4 3.76
+  Fn 0.781; CR(F07, interp.) 4.665e-3; C_F(ITTC-57, Rn 1.773e+08) 1.921e-3
+  A2 (F07): S 7,66 nabla^(2/3) = 81.0 m2, CR 4,67, sin C_A, sin apendices, sin aire                    R =  31.9 kN
+    S real del casco A3 (84,7 m2)                                                                      R =  33.4 kN
+    + C_A 0,4e-3 (rugosidad/correlacion, igual que Savitsky de A4)                                     R =  35.4 kN
+    + CR extrapolado a CDL 4,64 y L/B 3,50 (4,70e-3, A4-21 central)                                    R =  35.6 kN
+    + apendices 12 % (2 ejes/arbotantes/2 timones, mismo criterio que Savitsky)                        R =  39.8 kN
+    + aire 1,4 kN = R_total de A4 (41,2 kN)                                                            R =  41.2 kN
+  => la lectura de CR coincide con la tabla de F07 (<1 %); 32 kN y 41,2 kN son la MISMA curva en bases distintas (casco desnudo sin margenes vs. resistencia total de diseno). Correcta para comparar contra potencia al eje: la total (41,2 kN).
+     Base A2 a potencia al eje: 32 kN x 10,80 m/s = 345 kW (EHP desnudo) -> con eta_tot 0,551: 625 kW; con eta_tot 0,62*0,98*0,97 = 0,589: 585 kW. A2 reporta 650-750 kW porque suma +15-20 % y usa eta_D 0,55-0,60 y no incluye apendices.
+
+=== 2. BWB 20 WP con Delta 33 t (F09: ~33 t folleto 2019; 30 t pagina EE.UU.) - casco A3 como proxy (Lw 19,5; BWB LOA 20,3 = 0,97 de la nuestra) ===
+Delta t met eta_o  sfoc | PB22 kW L/h 22 dif vs 150 | PB28 kW L/h 28 dif vs 220 PB28<=956
+   33.0   S  0.58 0.215 |     810    205       +37% |    1192    302       +37%        NO
+   33.0   S  0.62 0.205 |     758    183       +22% |    1115    269       +22%        NO
+   33.0   S  0.65 0.205 |     723    174       +16% |    1064    257       +17%        NO
+   33.0   N  0.58 0.215 |     802    203       +35% |    1393    352       +60%        NO
+   33.0   N  0.62 0.205 |     750    181       +21% |    1303    314       +43%        NO
+   33.0   N  0.65 0.205 |     715    173       +15% |    1243    300       +36%        NO
+   30.0   S  0.58 0.215 |     740    187       +25% |    1108    280       +27%        NO
+   30.0   S  0.62 0.205 |     692    167       +11% |    1036    250       +14%        NO
+   30.0   S  0.65 0.205 |     660    159        +6% |     988    238        +8%        NO
+   30.0   N  0.58 0.215 |     715    181       +21% |    1305    330       +50%        NO
+   30.0   N  0.62 0.205 |     669    161        +8% |    1221    294       +34%        NO
+   30.0   N  0.65 0.205 |     638    154        +3% |    1164    281       +28%        NO
+   28.0   S  0.58 0.215 |     695    176       +17% |    1053    266       +21%        NO
+   28.0   S  0.62 0.205 |     650    157        +4% |     985    238        +8%        NO
+   28.0   S  0.65 0.205 |     620    149        -0% |     940    227        +3%        si
+   28.0   N  0.58 0.215 |     659    167       +11% |    1245    315       +43%        NO
+   28.0   N  0.62 0.205 |     616    149        -1% |    1165    281       +28%        NO
+   28.0   N  0.65 0.205 |     588    142        -6% |    1111    268       +22%        NO
+  (S = Savitsky acotado de A4; N = NTUA central; BWB: 2 x 478 kW = 956 kW, 31 kn max segun folleto)
+  Delta implicito (eta_o 0,65; sfoc 0,205) con cada punto de la ficha:
+    22 kn, 150 L/h -> Delta 28.1 t
+    28 kn, 220 L/h -> Delta 26.8 t
+    (eta_o 0.62, sfoc 0.205: 22 kn -> 26.6 t ; 28 kn -> 25.0 t)
+    (eta_o 0.58, sfoc 0.215: 22 kn -> 23.2 t ; 28 kn -> 20.9 t)
+  Delta 33 t, eta_o 0.58, sfoc 0.215: P_B modelo 810 kW vs implicito de la ficha 593 kW -> el modelo sobreestima +37 % (R modelo 39.5 kN; R que cierra la ficha 28.9 kN)
+  Delta 33 t, eta_o 0.62, sfoc 0.205: P_B modelo 758 kW vs implicito de la ficha 622 kW -> el modelo sobreestima +22 % (R modelo 39.5 kN; R que cierra la ficha 32.4 kN)
+  Delta 33 t, eta_o 0.65, sfoc 0.205: P_B modelo 723 kW vs implicito de la ficha 622 kW -> el modelo sobreestima +16 % (R modelo 39.5 kN; R que cierra la ficha 34.0 kN)
+  Densidad del gasoil: 0,84 (A2) vs 0,85 (A4): 1.2 % en L/h: despreciable.
+  Ventaja del doble pantoque NTUA vs pantoque simple (A3-N03): 4-8 % en R, no aplicada a nuestro casco (pantoque simple, sin spray rails).
+
+=== 3. Potencia instalada (Delta de plena carga con habilitacion nueva, ver seccion 4) y consumo ===
+  Rosca nueva [EST; kg tipicos de equipo marino liviano de aluminio; coordenadas provisorias]:
+    cuchetas x2 (estructura Al 2x18 + colchon ignifugo 2x10 + ropa 2x3)                                                                           0.062 t  x 10.50  z 3.60
+    mobiliario, mamparas y puertas de toilette y cocina, forro/aislacion (nuevo)                                                                  0.120 t  x  8.60  z 3.80
+    toilette: inodoro marino 10 + lavamanos y griferia 8 + bomba y canerias 10 + accesorios 4 kg                                                  0.032 t  x  8.00  z 3.30
+    cocina: anafe electrico 2 hornallas 4 + mesada inox con pileta 25 + trinchero 25 + heladera 12 V 50 L 20 + extractor 4 + vajilla 11 pers. 15 kg  0.093 t  x  9.00  z 3.55
+    electricidad adicional (anafe 1,6 kW, heladera, extractor): cables, protecciones, inversor 24/230 V 2 kVA                                     0.040 t  x  6.00  z 2.00
+    margen de diseno 15 % sobre lo nuevo (politica A4-08): 0.052 t en x 8,78, z 1,75 ;  total rosca nueva 0.399 t
+  Porte bruto nuevo:
+    AGUA_DULCE extra: +50 L (200 -> 250 L): 11 pers. x ~1,5 L cocina/bebida/lavado + 20 L de cocina       0.050 t  (a x 11.59, z 0.68; fraccion de consumibles)
+    AGUAS_GRISES extra: +30 L (100 -> 130 L): lavamanos 11x3x1,5 L + cocina                               0.030 t  (a x 11.79, z 0.60; fraccion de residuos)
+    viveres extra (heladera + secos, 11 pers.)                                                            0.030 t  (a x  9.00, z 3.55; fraccion de consumibles)
+  Agua: 250 L / 11 pers. = 22,7 L/pers (>= 10 L/pers.dia de uso marino de mision de 14 h); aguas negras 120 L: 11 pers. x ~2 usos x 2,5 L = 55 L OK; grises 130 L OK. Cocina: anafe ELECTRICO (sin gas a bordo, coherente con checklist 4.8).
+
+=== 4. Cierre provisorio con la habilitacion nueva (misma cadena que tanques/cierre_tanques.py; viejo = A4-20) ===
+condicion        Delta viejo Delta nuevo   LCG v   LCG n LCG/Lw n   KG v   KG n    T v    T n asiento n GMt solido v GMt solido n
+Plena carga           35.234      35.743   8.179   8.194   0.4202  1.838  1.852  0.977  0.984    +0.223        2.973        2.955
+Salida                34.810      35.289   8.171   8.183   0.4196  1.853  1.868  0.972  0.978    +0.240        2.959        2.942
+Llegada (10 %)        31.741      32.178   8.615   8.620   0.4420  1.878  1.894  0.946  0.952    -0.205        2.612        2.603
+
+  Potencia a 21 kn con Delta/LCG/KG nuevos (Savitsky acotado, b 5,15, beta 19,14, eje 9,9 gr, eta_G 0,97, margen servicio 15 %):
+eta_o   R kN  PE kW PB calma PB serv MCR req.(4.11+15 %) MCR min 4.11 (calma) | V90 calma [kn] con MCR 900 / 956 / 1000 / 1038 / 1102 | V90 con +15 % mar
+0.550   41.9    453      866     996                1107                  963 | 20.0 / 20.9 / 21.6 / 22.1 / 23.1 | 18.1 / 18.9 / 19.5 / 20.1 / 20.9
+0.580   41.9    453      821     945                1050                  913 | 20.8 / 21.7 / 22.4 / 23.0 / 23.9 | 18.8 / 19.6 / 20.3 / 20.8 / 21.7
+0.620   41.9    453      768     884                 982                  854 | 21.8 / 22.7 / 23.4 / 24.0 / 25.0 | 19.7 / 20.6 / 21.3 / 21.8 / 22.7
+0.650   41.9    453      733     843                 937                  814 | 22.5 / 23.4 / 24.2 / 24.8 / 25.7 | 20.4 / 21.3 / 22.0 / 22.6 / 23.5
+0.675   41.9    453      706     812                 902                  784 | 23.1 / 24.0 / 24.8 / 25.4 / 26.4 | 21.0 / 21.9 / 22.6 / 23.1 / 24.1
+  (Con Delta 35,234 t: MCR req. 1 034 kW; con el Delta nuevo 35.74 t: 1050 kW = +1.1 % vs 1 038 kW)
+  eta_o minimo para cerrar 21 kn al 90 % de MCR = 900 kW CON margen de servicio 15 %: 0.676
+  eta_o minimo para cerrar 21 kn al 90 % de MCR = 956 kW CON margen de servicio 15 %: 0.637
+  eta_o minimo para cerrar 21 kn al 90 % de MCR = 1038 kW CON margen de servicio 15 %: 0.587
+
+  Consumo a 21 kn (Delta nuevo):
+    DISENO/tanques: eta_o 0,58, sfoc 0,215, margen 15 %            P_B   945 kW ( 91 % de 1 038) ->   239 L/h = 11.38 L/MN ; autonomia 4 083 L:  359 MN (con reserva 20 %:  299 MN)
+    diseno con eta_o 0,62 (objetivo C2)                            P_B   884 kW ( 85 % de 1 038) ->   224 L/h = 10.64 L/MN ; autonomia 4 083 L:  384 MN (con reserva 20 %:  320 MN)
+    ESPERADO calma/limpio: eta_o 0,58, sfoc 0,215                  P_B   821 kW ( 79 % de 1 038) ->   208 L/h =  9.89 L/MN ; autonomia 4 083 L:  413 MN (con reserva 20 %:  344 MN)
+    ESPERADO recalibrado: eta_o 0,62, sfoc 0,205, sin margen       P_B   768 kW ( 74 % de 1 038) ->   185 L/h =  8.83 L/MN ; autonomia 4 083 L:  463 MN (con reserva 20 %:  386 MN)
+    ESPERADO optimista: eta_o 0,65, sfoc 0,205, sin margen         P_B   733 kW ( 71 % de 1 038) ->   177 L/h =  8.42 L/MN ; autonomia 4 083 L:  485 MN (con reserva 20 %:  404 MN)
+  Tanque (300 MN x 1,2 reserva x consumo de diseno): eta_o 0,58 -> 4096 L ; eta_o 0,62 -> 3832 L ; instalado 4 083 L (2 x 2 181 L brutos A3)

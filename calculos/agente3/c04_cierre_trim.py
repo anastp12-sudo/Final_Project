@@ -20,7 +20,7 @@ CONSUM = ["COMB_ES", "COMB_BR", "AGUA_DULCE", "ACEITE_LIMPIO"]
 RESID = ["AGUAS_NEGRAS", "AGUAS_GRISES", "ACEITE_SUCIO", "SENTINAS_LODOS"]
 ROSCA_KEYS = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos',
               'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion',
-              'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno']
+              'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
 PERS = ["personas y equipaje (11)", "equipos de seguridad removibles"]
 VIV = "viveres"
 
