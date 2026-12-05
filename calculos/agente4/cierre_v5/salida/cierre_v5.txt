@@ -1,0 +1,44 @@
+Rosca sin margen y sin habilitacion nueva: 25.773 t ; margen vigente 15 % = 3.866 t (A3 lo reducia a 3.475 t para absorber 0,391 t)
+Items nuevos A3-40: 0.391 t (7 items) + electricidad A4 0.100 t = 0.491 t
+
+=== Cierre, modo ABSORBE (casco con P1: KMt 4.668 m; LCB 0,98 m = 8.385 m) ===
+Plena carga     Delta 35.234 t (rosca 29.639) | LCG 8.194 m = 0.4202 Lw | KG 1.824 | T(Lw/2) 0.978 m, asiento +7.8 cm (+popa) Tpp 1.017/Tpr 0.939 | LCG-LCB -0.193 m = -0.99 % Lw | KMt sin asiento 4.665, con asiento 4.802 | GMt sin asiento 2.841, con asiento 2.978, con SL 2.978
+Salida          Delta 34.810 t (rosca 29.639) | LCG 8.186 m = 0.4198 Lw | KG 1.839 | T(Lw/2) 0.972 m, asiento +8.2 cm (+popa) Tpp 1.013/Tpr 0.931 | LCG-LCB -0.206 m = -1.06 % Lw | KMt sin asiento 4.656, con asiento 4.802 | GMt sin asiento 2.817, con asiento 2.963, con SL 2.963
+Llegada (10 %)  Delta 31.741 t (rosca 29.639) | LCG 8.631 m = 0.4426 Lw | KG 1.863 | T(Lw/2) 0.946 m, asiento -7.2 cm (+popa) Tpp 0.910/Tpr 0.982 | LCG-LCB +0.214 m = +1.10 % Lw | KMt sin asiento 4.606, con asiento 4.482 | GMt sin asiento 2.743, con asiento 2.619, con SL 2.613
+
+=== Cierre, modo SUMA (casco con P1: KMt 4.668 m; LCB 0,98 m = 8.385 m) ===
+Plena carga     Delta 35.799 t (rosca 30.204) | LCG 8.189 m = 0.4200 Lw | KG 1.821 | T(Lw/2) 0.985 m, asiento +7.7 cm (+popa) Tpp 1.024/Tpr 0.946 | LCG-LCB -0.191 m = -0.98 % Lw | KMt sin asiento 4.676, con asiento 4.810 | GMt sin asiento 2.854, con asiento 2.989, con SL 2.989
+Salida          Delta 35.375 t (rosca 30.204) | LCG 8.182 m = 0.4196 Lw | KG 1.836 | T(Lw/2) 0.979 m, asiento +8.2 cm (+popa) Tpp 1.020/Tpr 0.938 | LCG-LCB -0.204 m = -1.05 % Lw | KMt sin asiento 4.667, con asiento 4.811 | GMt sin asiento 2.832, con asiento 2.975, con SL 2.975
+Llegada (10 %)  Delta 32.306 t (rosca 30.204) | LCG 8.619 m = 0.4420 Lw | KG 1.859 | T(Lw/2) 0.953 m, asiento -7.0 cm (+popa) Tpp 0.918/Tpr 0.989 | LCG-LCB +0.208 m = +1.07 % Lw | KMt sin asiento 4.622, con asiento 4.500 | GMt sin asiento 2.762, con asiento 2.641, con SL 2.636
+
+  Diferencia SUMA - ABSORBE en plena carga: Delta +0.565 t (+1.60 %), T +7.1 mm, LCG -0.005 m, KG -0.003 m
+  Margen de rosca: ABSORBE -> 3.475 t sobre 26.164 t = 13.3 % (< 15 % de A4-08) ; SUMA -> 3.940 t = 15,0 %
+
+=== Potencia a 21 kn (Savitsky acotado; mismos parametros que A4-25), Delta/LCG/KG de SUMA plena carga ===
+  eta_o 0.58: R 42.0 kN, P_E 454 kW, tau 4.08 gr, P_B calma 823, serv. 946, MCR req. 1051 (+1.3 % vs 1 038), MCR min 4.11 914; V al 90 % de 1 038 kW: 22.9 kn calma / 20.8 kn con +15 % mar
+  eta_o 0.62: R 42.0 kN, P_E 454 kW, tau 4.08 gr, P_B calma 770, serv. 885, MCR req. 984 (-5.2 % vs 1 038), MCR min 4.11 855; V al 90 % de 1 038 kW: 24.0 kn calma / 21.8 kn con +15 % mar
+  Consumo de diseno 11.40 L/MN = 239 L/h ; esperado 8.84 L/MN = 186 L/h (74 % MCR)
+  Tanque util 4 083 L: autonomia 358 MN diseno (299 MN con reserva 20 %); 462 MN esperado (385 con reserva). Requerido 300 MN x 1,2 x 11.40 = 4103 L (+0.5 % vs 4 083 L)
+
+=== Balance electrico preliminar [EST: potencias tipicas de equipo marino; detalle y fabricantes en C5] ===
+  Instrumentos de motores, alarmas, gobierno (4.7)                                             120 W x 1.00 =    120 W   nav x  coc x
+  Navegacion: radar 40, plotter/ecosonda 40, GPS/AIS 20                                        100 W x 1.00 =    100 W   nav x  coc x
+  VHF x2 (rx 10 W, tx 60 W al 10 %) + sirena                                                    50 W x 1.00 =     50 W   nav x  coc x
+  Luces de navegacion/cubierta LED                                                              90 W x 1.00 =     90 W   nav x  coc x
+  Proyector de busqueda 100 W                                                                  100 W x 0.20 =     20 W   nav x  coc -
+  Limpiaparabrisas 3 x 60 W                                                                    180 W x 0.50 =     90 W   nav x  coc -
+  Extractores de sala de maquinas 2 x 150 W (4.8)                                              300 W x 1.00 =    300 W   nav x  coc x
+  Bombas de achique 2 x 120 W                                                                  240 W x 0.10 =     24 W   nav x  coc x
+  Iluminacion interior LED                                                                     150 W x 0.80 =    120 W   nav x  coc x
+  Ventilacion alojamiento (A3-36) + extractor cocina                                           260 W x 0.70 =    182 W   nav x  coc x
+  Bomba de agua a presion + inodoro electrico (0,10+0,25 kW al 15 %)                           350 W x 0.15 =     52 W   nav x  coc x
+  Heladera 60 L (A3-38)                                                                         60 W x 0.50 =     30 W   nav x  coc x
+  Climatizacion de cabina (split inverter ~1,2 kW electricos) [HVAC: sin dato en fuentes]     1200 W x 0.60 =    720 W   nav x  coc -
+  Anafe electrico 2 x 1,2 kW (A3-38), uso 1 h por comida                                      2400 W x 0.50 =   1200 W   nav -  coc x
+  Navegando a 21 kn (sin cocina): media 1.90 kW (pico 3.20 kW) -> a 24 V: 79 A medios, pico 133 A
+  Atracada/espera con cocina (sin HVAC ni limpiaparabrisas): media 2.27 kW (pico 4.12 kW)
+  Alternadores (4.9.4, uno por motor, 24 V, 100 A [EST: oferta tipica del fabricante, no verificada]): 4.08 kW utiles totales con 2 motores; con 1 motor 2.04 kW
+  Margen navegando: +115 % sobre la carga media; a ralenti (~35 % de corriente) 2 alt. dan 1.43 kW vs cocina 2.27 kW
+  Motores parados: hotel 360 W ; 1 h de cocina (1.2 kWh) + t horas de hotel; banco LiFePO4 24 V 200 Ah = 4.8 kWh nominales, 3.8 kWh utiles (DoD 80 %) -> 1 comida + 7.3 h de hotel
+  Inversor/cargador: pico anafe 2,4 kW + heladera + extractores ~0,5 kW = 2.9 kW -> 3 kVA continuos (el 2 kVA de A4-26 era corto); 2 zonas solo con motores en marcha o toma de muelle 230 V/16 A (3,7 kW)
+  Si se exigiera cocina + climatizacion prolongadas con motores parados: ~2.3 kW medios (pico 4.0 kW) -> grupo de 6 kW (7,5 kVA), ~250-300 kg [EST], con bancada y escape: a decidir en C5 (NO incluido en el peso ni en el arreglo)

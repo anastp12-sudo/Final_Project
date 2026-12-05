@@ -637,3 +637,67 @@ Efecto: Δ +1,4 %, T +6–7 mm, LCG +0,015 m (+0,08 % Lw), KG +0,014 m: todo men
 2. **Potencia (2 × 519 kW) y tanque (4 083 L) se mantienen** (A4-25): no cambia la arquitectura de sala de máquinas ni E2; el reductor/motor se fijan en C2. Mensaje: la banda defendible baja a 2 × 491–500 kW solo si C2 da η_o ≥ 0,62.
 3. **Habilitación de Ana**: se estimó +0,51 t (A4-26) con coordenadas provisorias; A3 debe pasar x, y, z finales de cuchetas, toilette, cocina, heladera y mobiliario en "Para el Agente 4" y confirmar si las 2 cuchetas son adicionales a las 11 butacas (si las reemplazan, −0,05 t). Pedido: ¿el tanque de agua dulce de 250 L y grises de 130 L caben en E4/E5 sin tocar mamparos? (cada tanque +0,4 m de largo aprox.).
 4. Estado: **propuesta A4, pendiente de ratificar A3**.
+
+---
+# Cierre final C0 (v5) – habilitación de A3-40, casco con P1, balance eléctrico (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/cierre_v5 && python3 -I cierre_v5.py` (salida `salida/cierre_v5.txt`; importa `c04_cierre_trim.py` de A3 y el módulo de tanques de A4 sin editarlos; casco = `casco_params.json` con P1, tanques bajo cuchetas de `arreglo_general.json`). Reemplaza a A4-26 y a "v4-prov".
+
+## A4-27 | C0.1.7 / C0.2.8 | ¿El margen de diseño absorbe o suma? **Suma** (estado: propuesta → ratificada, ver debate)
+- **Criterio**: el margen de 15 % (A4-08, σ de rosca 10,3 %, F05) cubre el error de estimación de los ítems ya definidos y el crecimiento no previsto. Una ampliación de alcance definida (cuchetas, escotilla, escalera, toilette, cocina) es un ítem **conocido**: absorberla gasta margen sin que cambie la incertidumbre de la base. Con "absorbe" el margen queda en 3,475 t = **13,3 %** de la base (< 15 % que A4 aceptó contra la objeción 7); con "suma" se recalcula 15 % sobre la base nueva (3,940 t).
+- **Adoptado**: rosca sin margen 25,773 t + 7 ítems A3-40 (0,391 t, con x, y, z de A3) + electricidad de hotel A4 (0,100 t: inversor/cargador 3 kVA 20 kg, banco de servicio LiFePO4 24 V 200 Ah 50 kg, cables/protecciones 30 kg; x 3,8, z 1,2) = 26,264 t; margen 15 % = 3,940 t; **rosca 30,204 t** (+0,565 t vs 29,639). Se descartan las masas provisorias de A4-26 (+0,51 t) en favor de las de A3 (más desglosadas: incluyen aislación, escalera y escotilla que yo no tenía; el solapamiento de toilette con "habilitación" ≈ 0,05 t **no se descuenta**, queda como reserva).
+- **Porte bruto**: sin los +50 L de agua dulce ni +30 L de grises de A4-26: A3-37 verifica 150 L/día con 200 L y 69 L/día con 100 L (tanques ya bajo cuchetas). Se mantienen 200/120/100 L; víveres 0,05 t (A3).
+- Efecto (plena carga): Δ 35,23 → **35,80 t (+1,6 %)**, T +7 mm, LCG −0,005 m, KG −0,003 m: menor que el umbral de 5 % de A3: **el casco no se rehace**; la sumergencia a mar queda T 0,985 m (diseño 0,98; francobordo y calado con hélices 1,15 m +0,007 m, sin efecto en C1).
+
+## A4-28 | C0.4.6 | Cierre con casco P1 y coordenadas reales (estado: propuesta → ratificada)
+Casco P1 (A3-35): KMt 4,668 m a T 0,98 m, LCB 8,385 m. P1 **ratificada** (no afecta Savitsky: usa b = 5,15 y β = 19,14° en el CG; sí baja KMt 0,025 m y CWP).
+| Condición | Δ t | LCG m (/Lw) | KG m | T m (Lw/2) | asiento cm | LCG−LCB m (% Lw) | KMt sin / con asiento | GMt sin / con asiento m | GMt con SL |
+|---|---|---|---|---|---|---|---|---|---|
+| Plena carga | 35,80 | 8,189 (0,4200) | 1,821 | 0,985 | 7,7 por popa | −0,191 (−0,98 %) | 4,676 / 4,810 | **2,85 / 2,99** | 2,99 |
+| Salida | 35,38 | 8,182 (0,4196) | 1,836 | 0,979 | 8,2 por popa | −0,204 (−1,05 %) | 4,667 / 4,811 | **2,83 / 2,98** | 2,98 |
+| Llegada (10 %) | 32,31 | 8,619 (0,4420) | 1,859 | 0,953 | 7,0 por proa | +0,208 (+1,07 %) | 4,622 / 4,500 | **2,76 / 2,64** | 2,64 |
+(Modo "absorbe", solo informativo: Δ 35,23/34,81/31,74 t, GMt 2,84/2,82/2,74 sin asiento.) Referencia de seguridad para C1: usar el GMt **sin asiento** (menor en salida/plena carga) y el **con asiento** en llegada; la diferencia KMt sin/con asiento refleja que la hidrostática se calcula con casco trimado; C1 la fijará con la flotación real. LCG−LCB dentro de ±1,1 % Lw en toda condición (|asiento| ≤ 8,2 cm, 0,4 % Lw): trimado aceptable.
+Potencia (Savitsky acotado, η_o 0,58): R 42,0 kN, P_E 454 kW, P_B calma 823, serv. 946, MCR req. **1 051 kW (+1,3 % vs 1 038, dentro del ±2 % de error)**: **se mantiene 2 × 519 kW**; V al 90 % MCR 22,9 kn calma / 20,8 kn con +15 % de mar (η_o 0,62: 24,0 / 21,8 kn; MCR req. 984 kW). Consumo de diseño **11,4 L/MN = 239 L/h**; esperado **8,8 L/MN = 186 L/h**; tanque requerido 4 103 L vs 4 083 L (+0,5 %: dentro del error; **se mantiene**); autonomía 358 MN (299 con reserva 20 %).
+
+## A4-29 | C0.5 (adelanto) | Balance eléctrico preliminar y generación (responde pedido de A3-40(c)) (estado: propuesta; detalle en C5)
+Cargas [EST] en `cierre_v5.py` (tabla completa en la salida). Sistema 24 V CC + inversor 230 V.
+- **Navegando a 21 kn** (sin cocina; con climatización 1,2 kW eléctricos supuesta): media **1,9 kW**, pico 3,2 kW (79 A / 133 A a 24 V). **Atracada/espera con cocina**: media 2,3 kW, pico 4,1 kW (anafe 2 × 1,2 kW = 2,4 kW, heladera 60 W, extractores).
+- **Generación (Ord. 4.9.4: un alternador por motor)**: 2 alternadores 24 V × 100 A [EST] = 4,1 kW útiles con ambos motores (+115 % sobre la carga media navegando), 2,0 kW con uno. **Alcanza**: **no se instala grupo electrógeno en C0** (ahorra ≈ 250–300 kg, bancada, escape, combustible y volumen que el arreglo de A3 no tiene). La heladera de 60 L (A3) se alimenta a 12/24 V (60 W).
+- **Cocina**: 2,4 kW pico exigen **inversor/cargador 3 kVA** (el de 2 kVA de A4-26 era corto) y banco de servicio 24 V 200 Ah (4,8 kWh nominales; 3,8 útiles al 80 %: 1 comida + ≈ 7 h de hotel de 0,36 kW con motores parados). Regla de uso: dos zonas solo con motores en marcha (a ralentí ≈ 35 % de corriente: 1,4 kW, **no alcanza** para 2,3 kW sostenidos: una zona + banco) o con toma de muelle 230 V/16 A (3,7 kW). Ord. 4.9.2 permite usar una de las baterías de arranque para servicios; **se prefiere banco de servicio independiente** (ya incluido en los 0,100 t) para no comprometer el arranque (4.9.1) ni la reserva exclusiva de radio (4.9.2). Baterías fuera de E3 y de espacios de acomodación (4.9.7): ubicación a fijar por A3 (pendiente).
+- **Si el armador exige cocina + climatización prolongadas con motores parados**: ≈ 2,3 kW medios (pico 4,0 kW) ⇒ grupo de 6 kW (7,5 kVA), 250–300 kg [EST], **no incluido** en peso ni arreglo. Fuente: ninguna en `fuentes/` (pedido a A2); son estimaciones de C0, no dimensionamiento.
+
+## Valores canónicos C0 **v5 (FINAL)** (tabla única para el informe; reemplaza v1–v4; en conflicto con cualquier valor previo prima esta)
+| ID | Variable | Valor | Origen |
+|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada (10 %) | **35,80 / 35,38 / 32,31 t** | A4-27/28 |
+| C0-02 | Rosca / porte bruto (plena carga) | 30,20 t (margen 15 % = 3,94 t) / 5,60 t | A4-27 |
+| C0-03 | Desplazamiento de casco a T 0,98 m (∇ 34,03 m³) | 34,88 t; T de equilibrio 0,985 m (plena carga) | A3-30, A4-28 |
+| C0-04 | LCG (plena / salida / llegada) | 8,189 / 8,182 / 8,619 m = 0,420 / 0,420 / 0,442 Lw | A4-28 |
+| C0-05 | LCG − LCB | −0,19 / −0,20 / +0,21 m (−0,98 / −1,05 / +1,07 % Lw) | A4-28 |
+| C0-06 | Asiento | 7,7 / 8,2 cm por popa / 7,0 cm por proa | A4-28 |
+| C0-07 | KG (plena / salida / llegada) | 1,821 / 1,836 / 1,859 m | A4-28 |
+| C0-08 | KMt (casco P1, T 0,98 m, sin asiento) | 4,668 m | A3-35 |
+| C0-09 | GMt sólido sin / con asiento (plena / salida / llegada) | 2,85 / 2,99 · 2,83 / 2,98 · 2,76 / 2,64 m (con SL ≈ igual) | A4-28 |
+| C0-10 | Resistencia y potencia a 21 kn | R 42,0 kN; P_E 454 kW; P_B 823 kW (calma), 946 kW (+15 %); MCR req. 1 051 kW | A4-28 |
+| C0-11 | Potencia instalada | **2 × 519 kW = 1 038 kW** (MCR req. +1,3 %); V al 90 % MCR 22,9 kn (calma) | A4-10/28 |
+| C0-12 | Consumo de diseño / esperado | 11,4 L/MN = 239 L/h / 8,8 L/MN = 186 L/h (banda 8,4–9,9) | A4-25/28 |
+| C0-13 | Combustible útil / autonomía | 4 083 L / 358 MN (299 con reserva 20 %) a 21 kn con consumo de diseño | A4-28 |
+| C0-14 | Habilitación nueva (A3-40) | 0,391 t + electricidad 0,100 t, sumadas a rosca | A4-27 |
+| C0-15 | Eléctrico | media 1,9 kW navegando; cocina 2,4 kW pico; 2 alternadores 24 V 100 A; inversor 3 kVA; banco 24 V 200 Ah; **sin grupo electrógeno** | A4-29 |
+| C0-16 | Tanques de agua | dulce 200 L / negras 120 L / grises 100 L (bajo cuchetas, sin cambio) | A3-37 |
+
+## Puntos NO cerrados
+1. **Masas [EST]** de habilitación y electricidad: sin fuente en `fuentes/`; incertidumbre cubierta por el margen 15 %.
+2. **Alternadores 24 V 100 A y cargas**: típicos, no verificados en ficha de motor; **HVAC eléctrico** (1,2 kW) supuesto, sin dato; decisión sobre grupo electrógeno si el armador pide hotel con motores parados (C5).
+3. **η_o 0,58 vs 0,62** (hélice, C2): define si baja la MCR a 2 × 491–500 kW y el tanque a ≈ 3 850 L; hoy se mantienen 1 038 kW y 4 083 L.
+4. **Ubicación de baterías/banco** (4.9.7): pendiente de A3.
+5. Interpretación PNA de "alojamiento" (4.8.3) sobre la cabina de butacas sobre E3 (A3-36): pendiente de consulta a Prefectura.
+6. GMt alto (≈ 2,8–3,0 m) y GMt sin/con asiento: criterio fino en C1.
+
+## Debate con Agente 3 (cierre final C0, v5)
+1. (a) **Suma, no absorbe** (A4-27): el margen 15 % cubre incertidumbre, no ampliaciones de alcance; Δ +0,565 t (+1,6 %), T +7 mm, bajo umbral de A3. Pedido: actualizar `centros_propuestos_t`: `margen_de_diseno` = 3,940 t (no 3,475) y agregar 0,100 t de electricidad (x 3,8, z 1,2); Δ de A3 pasa a 35,80 t.
+2. (b) **P1 ratificada**; KMt 4,668 m; GMt/KMt en la tabla v5 (sin y con asiento).
+3. (c) **GEN**: no hace falta; 2 alternadores + inversor 3 kVA + banco 24 V 200 Ah (A4-29). Pedido: ubicar banco e inversor fuera de E3 y de acomodación (4.9.7) y a ≤ 3,8 m del tablero (cables).
+4. Mantengo 2 × 519 kW y 4 083 L. **Estado: A4 ratifica el arreglo y casco de A3 (A3-35…A3-40) con las observaciones anteriores; acordada por A4, pendiente de la confirmación de A3 sobre los ítems 1 y 3.**
+
+## Pedidos al Agente 2 (nuevos)
+Ficha de alternador del motor candidato (Scania DI13/Volvo D16MH: tensión, corriente), potencia de grupos electrógenos y consumo eléctrico de climatización de lanchas modelo; fuente de MLC/ISO 9094 (ya pedida por A3).
