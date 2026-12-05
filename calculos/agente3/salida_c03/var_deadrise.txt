@@ -1,0 +1,3 @@
+beta_mid 20.0: Delta 34.88 LCB 0.4300 CP 0.709 CM 0.474 CWP 0.744 KMt 4.668 rocker 0.34 cost 0.00011
+beta_mid 18.0: Delta 34.88 LCB 0.4300 CP 0.653 CM 0.504 CWP 0.720 KMt 4.614 rocker 0.36 cost 0.00021
+beta_mid 16.0: Delta 35.12 LCB 0.4050 CP 0.622 CM 0.523 CWP 0.717 KMt 4.972 rocker 0.36 cost 84

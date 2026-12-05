@@ -1,0 +1,73 @@
+=== 1. HUELGOS DE GERR (F19, figura leida) con la geometria actual v7 ===
+D 0.9 m; hub [1.3, 1.75, 0.215]; brida [6.0, 1.1, 0.958]; soporte x 2.4; mecha timon x 0.4; flotacion estatica x 1,3: 1.018 m
+Fondo del casco bajo el hub (x 1,3; y 1,75): z = 0.801 m; pendiente del fondo en x: -0.031 (sube hacia popa)
+huelgo                                                                     min m   max m   real m  detalle
+Punta-casco (0,15-0,20 D)                                                  0.135   0.180    0.123  min 3D circulo de puntas-fondo 0.123 m (vertical 0.136); en x 1.22, z 0.64 -> NO CUMPLE (en el minimo, < 0,20 D)
+Punta-timon, cuerda 0.5 m [EST]                                            0.135       -    0.705  borde de ataque x 0.53; punta superior mas a popa x 1.23; gap 0.705 m = 0.78 D -> CUMPLE
+Punta-timon, cuerda 0.7 m [EST]                                            0.135       -    0.655  borde de ataque x 0.57; punta superior mas a popa x 1.23; gap 0.655 m = 0.73 D -> CUMPLE
+Entre helices (punta-punta) 0,5 D                                          0.450       -    2.600  ejes y +-1.75 -> 2.60 m = 2.89 D -> CUMPLE
+Helice-soporte/skeg 0,3 D (axial, cara de proa de la pala a cara de popa del soporte; espesor 0,15 m [EST])   0.270       -    0.955  0.955 m = 1.06 D -> CUMPLE
+Punta interior-crujia (quilla/skeg central) 0,3 D                          0.270       -    1.300  1.30 m = 1.44 D -> CUMPLE
+Sobresalida de la punta inferior bajo la quilla local: tip z -0.235 vs quilla zk(1,3) 0.281 -> 0.517 m: exige skeg/soporte de proteccion (no hay huelgo de Gerr, pero es requisito de varada)
+
+=== 2a. DEFINICION y valores de la inclinacion del eje ===
+epsilon = angulo entre la recta del eje (hub -> brida) y el plano horizontal, medido en el plano vertical longitudinal (+ = el eje sube hacia proa/motor). Estatica, sobre la linea base.
+  epsilon 3D (asin(dz/L)) = 8.90 gr; proyeccion x-z (atan(dz/dx)) = 8.98 gr (diferencia +0.08: irrelevante); L eje = 4.80 m, dz 0.743, dx 4.70
+  Respecto de la horizontal con el barco a flote en reposo (asiento 7,9 cm por popa = 0.23 gr, la linea base sube a proa): 9.13 gr
+  Navegando a 21 kn (trimado 4.1 gr bow-up): epsilon_din = 13.00 gr respecto de la horizontal real/flujo
+  Divergencia en planta 7.87 gr (brida y 1,10 -> hub y 1,75). Angulo eje-flujo psi (arccos(cos(eps+tau)cos(plan))) = 15.16 gr  [magnitud DISTINTA: incluye trimado y planta]
+  Limite 15 gr de Gerr (F19: dicho por la alumna, NO verificado en la captura): se interpreta como epsilon estatico. Margen: 15 - 8.9 = 6.1 gr. Si se aplicara a psi o a epsilon_din, los valores serian 15.2 y 13.0 gr.
+
+=== 2b. REDUCCION de epsilon sin tunel (modelo de A3: carter apoyado a 0,05 m del fondo, cigueñal 0,55 sobre el carter, reductor angular con descenso 'drop') ===
+Base (v7): eps 8.90, plan 7.9, psi 15.2, zcar 0.628, hold 0.889, lib tapa-cubierta 0.284
+  sensibilidades de epsilon: d(eps)/d(z_hub) = +1.17 gr por +0,10 m de hub mas bajo (cobertura); d(eps)/d(drop) = -1.18 gr por +0,10 m de descenso; d(eps)/d(xf) = -1.69 gr por +1 m de motor a proa
+
+opcion                                            xf  drop  hub z |   eps  plan   psi |   hold libTap dLCG m LCG-LCB% | cobertura m (D) / Tnav / tip-casco
+V7 actual                                        6.0  0.22  0.215 |   8.9   7.9  15.2 |  0.889  0.284 +0.000   -0.99 | 0.353 (0.39 D) / 1.253 / 0.123 m (0.14 D) 3D
+drop 0,30                                        6.0  0.30  0.215 |   8.0   7.9  14.4 |  0.889  0.284 +0.000   -0.99 | 0.353 (0.39 D) / 1.253 / 0.121 m (0.13 D) 3D
+drop 0,38 (eps~7)                                6.0  0.38  0.215 |   7.0   7.9  13.6 |  0.889  0.284 +0.000   -0.99 | 0.353 (0.39 D) / 1.253 / 0.120 m (0.13 D) 3D
+drop 0,47 (eps~6)                                6.0  0.47  0.215 |   5.9   7.9  12.7 |  0.889  0.284 +0.000   -0.99 | 0.353 (0.39 D) / 1.253 / 0.119 m (0.13 D) 3D
+motores 0,5 m a proa                             6.5  0.22  0.215 |   8.0   7.1  14.0 |  0.837  0.292 +0.041   -0.78 | 0.353 (0.39 D) / 1.253 / 0.121 m (0.13 D) 3D
+motores 1,0 m a proa (x 7,0)                     7.0  0.22  0.215 |   7.2   6.5  13.0 |  0.781  0.299 +0.082   -0.57 | 0.353 (0.39 D) / 1.253 / 0.120 m (0.13 D) 3D
+x 7,0 + drop 0,30                                7.0  0.30  0.215 |   6.4   6.5  12.4 |  0.781  0.299 +0.082   -0.57 | 0.353 (0.39 D) / 1.253 / 0.119 m (0.13 D) 3D
+x 6,5 + drop 0,30                                6.5  0.30  0.215 |   7.1   7.1  13.3 |  0.837  0.292 +0.041   -0.78 | 0.353 (0.39 D) / 1.253 / 0.120 m (0.13 D) 3D
+x 6,5 + drop 0,30 + hub 0,5 D de cobertura       6.5  0.30  0.118 |   8.2   7.1  14.1 |  0.837  0.292 +0.041   -0.78 | 0.450 (0.50 D) / 1.350 / 0.214 m (0.24 D) 3D
+x 7,0 + drop 0,30 + hub 0,5 D de cobertura       7.0  0.30  0.118 |   7.4   6.5  13.2 |  0.781  0.299 +0.082   -0.57 | 0.450 (0.50 D) / 1.350 / 0.213 m (0.24 D) 3D
+x 7,0 + drop 0,30 + hub tip-casco 0,20 D         7.0  0.30  0.171 |   6.9   6.5  12.7 |  0.781  0.299 +0.082   -0.57 | 0.397 (0.44 D) / 1.297 / 0.161 m (0.18 D) 3D
+hub 0,5 D de cob., motor v7, drop 0,22           6.0  0.22  0.118 |  10.0   7.9  16.1 |  0.889  0.284 +0.000   -0.99 | 0.450 (0.50 D) / 1.350 / 0.218 m (0.24 D) 3D
+motores a popa 0,3 m (x 5,7)                     5.7  0.22  0.215 |   9.6   8.4  16.0 |  0.918  0.279 -0.025   -1.12 | 0.353 (0.39 D) / 1.253 / 0.125 m (0.14 D) 3D
+hold = semimanga interior - (yf + 0,55) a z carter+0,40 (>=0 cabe); libTap = cubierta - viga 0,09 - tapa motor; LCG-LCB base -0,194 m (-1,00 % Lw), limite A3 +-1 %; dLCG por masa de motores 2,958 t (A3-48 mismo criterio). Limites de espacio: BH2 x 5,5 (motor desde 6,0), BH3 x 10,0 (motor hasta 8,5 -> 9,5 con 0,5 m de acceso).
+Descenso requerido para epsilon objetivo con motor en xf (hub actual): drop = zcar + 0,55 - hub_z - L sin(eps)
+  xf 6.0: eps 7 gr exige descenso total 0.38 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+  xf 6.0: eps 6 gr exige descenso total 0.46 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+  xf 6.5: eps 7 gr exige descenso total 0.31 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+  xf 6.5: eps 6 gr exige descenso total 0.40 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+  xf 7.0: eps 7 gr exige descenso total 0.24 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+  xf 7.0: eps 6 gr exige descenso total 0.34 m (A3 usa 0,22; la tabla de reductores angulares NO esta en fuentes/ -> pedido a A2)
+
+=== 2c. Paquetes: hub resuelto para huelgo punta-casco 3D de Gerr (0,15 D = 0,135 m o 0,20 D = 0,18 m), motor a proa y descenso ===
+paquete                                                  xf   drop hub z   eps   psi |  cob D  Tnav m    3D m   dLCG LCG-LCB%
+P0 v7 tal cual (3D 0,122 m = 0,14 D)                    6.0   0.22 0.215   8.9  15.2 |   0.39   1.253   0.123 +0.000   -0.99
+P1 v7, hub para 0,15 D (Gerr minimo)                    6.0   0.22 0.202   9.0  15.3 |   0.41   1.266   0.135 +0.000   -0.99
+P2 v7, hub para 0,20 D                                  6.0   0.22 0.156   9.6  15.8 |   0.46   1.312   0.180 +0.000   -0.99
+P3 xf 6,5, drop 0,30, 0,15 D                            6.5   0.30 0.199   7.3  13.4 |   0.41   1.269   0.135 +0.041   -0.78
+P4 xf 6,5, drop 0,30, 0,20 D                            6.5   0.30 0.153   7.8  13.8 |   0.46   1.315   0.180 +0.041   -0.78
+P5 xf 7,0, drop 0,22, 0,15 D                            7.0   0.22 0.199   7.4  13.2 |   0.41   1.269   0.135 +0.082   -0.57
+P6 xf 7,0, drop 0,30, 0,15 D                            7.0   0.30 0.198   6.6  12.5 |   0.41   1.270   0.135 +0.082   -0.57
+P7 xf 7,0, drop 0,30, 0,20 D                            7.0   0.30 0.152   7.0  12.9 |   0.46   1.316   0.180 +0.082   -0.57
+P8 xf 7,0, drop 0,30, cobertura 0,5 D                   7.0   0.30 0.118   7.4  13.2 |   0.50   1.350   0.213 +0.082   -0.57
+Asiento estimado por LCG (lineal, [EST]): 7,9 cm por popa con LCG-LCB -0,194 m -> con +0,082 m: 4.6 cm por popa (requiere rehacer cierre v7/Savitsky).
+
+=== 3. TUNEL / POCKET con Borda (F24), Ellis (F25) y Gerr (F19) ===
+Datos publicados (leidos de los PDF en contexto/material_ana/formas_tunel):
+  Ellis y Alder 1977 (p.13 del informe): a Fn_V 4,0 el tunel 100 % D con helice 5,25 in requiere +43 % de potencia vs casco sin tunel (conclusion: ~+40 %); resistencia coef. +50 % (desnudo) / +32 % (con apendices); 65 % requiere mas potencia que 40 %; calado total mejor con tunel (hasta 65 %).
+  Borda 1982: tunel 40 % D: mejor caso (helice a proa, huelgo 0 %, sin sideplates) potencia 121 % del casco sin tunel (+21 %) a Fn_V 3,0; con sideplates +13 a +24 % adicional; ejes 12 gr sin tunel / 5 gr con tunel; huelgo 7,1 % D vs 0 %: efecto minimo en potencia; vibracion con 0 %.
+  Gerr (F19): punta-casco 0,15-0,20 D. Nuestro casco ya cumple ese huelgo SIN tunel: el fondo bajo el hub esta a z 0.801 (tip z 0.665). Un tunel/pocket solo puede ELEVAR la helice (el techo reemplaza al fondo): empeora cobertura.
+  Gerr 0,15 D de huelgo punta-techo exigiria D_tunel = D (1+2 x 0,15) = 1.17 m (vs d/D 3 % de Blount, F17, y 7,1 % de Borda): tunel de 1.17 m de ancho, +50 % de volumen quitado que A4-31 (d/D 3 %).
+Cobertura estatica y psi (A4-31 recalculado con D 0,90 y eps 3D):
+variante                                       hub z    elev    psi   cobM  cobertura (D)
+Abierta v7 (sin tunel)                         0.215    8.9   15.2  0.353     0.39 D
+Pocket 10 % D (techo sobre el fondo, d/D 3 %)   0.414    6.5   13.2  0.154     0.17 D
+Pocket 20 % D (techo sobre el fondo, d/D 3 %)   0.504    5.5   12.4  0.064     0.07 D
+Tunel 40 % D (Borda), eje 5 gr (A4-31 T40)     0.705    3.0   10.6 -0.137    -0.15 D
+Conclusion numerica: cada 0,10 m que sube la helice cuesta 0,11 D de cobertura y baja psi ~1,2 gr (eta_o +0,3 % [EST 0,25 %/gr]); el tunel 40 % deja la helice sobre la flotacion estatica (cobertura < 0).

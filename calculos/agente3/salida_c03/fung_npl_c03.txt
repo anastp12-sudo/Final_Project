@@ -1,0 +1,15 @@
+Fn_L=0.781  Fn_vol=1.92
+Area maxima 2.462 m2 en x=9.28 m (0.476 Lw desde espejo); Am(Lw/2)=2.457
+CP con Am maxima 0.709; CP con Am a Lw/2 0.710; CM 0.474; CB 0.337
+A_T (x=0,05 m, espejo inclinado) = 1.429 m2 -> A_T/A_X = 0.581 (Fung 0,29; NPL 0,40; semidesplaz. 0,5-0,8)
+inmersion del espejo 0.638 m;  Fn_T = 4.32 (espejo seco desde ~2,5-3)
+LCB = 8.385 m desde el espejo = 43.0 % Lw desde espejo = 7.0 % Lw a popa de Lw/2
+Fung: CP 0.646; LCB 4.13 % aft de Lw/2 = 45.9 % desde espejo; A_T/A_X 0.289
+NPL: LCB 6,4 % aft = 43,6 % desde espejo; CP 0,693; A_T/A_X 0,40
+Superficie mojada Fung Eq.3.5-1 (m2): 77.6 (casco: 83.7 sin espejo)
+CM necesario para CP 0,646 con CB 0.337: 0.522 (hoy 0.474); Am necesaria 2.70 m2 vs 2.46
+
+LCG canonico (A4 v7 plena carga) = 0.4196 Lw = 8.0 % Lw a popa de Lw/2
+LCB obj 0.4300: LCB 0.4300 Delta 34.88 CP(Am max) 0.709 CM 0.474 CWP 0.744 A_T/A_X 0.581 rocker 0.34 x_ks 8.14 m_k 5.08; LCG-LCB -1.04 % Lw
+LCB obj 0.4413: LCB 0.4379 Delta 34.93 CP(Am max) 0.713 CM 0.475 CWP 0.746 A_T/A_X 0.551 rocker 0.36 x_ks 8.15 m_k 6.00; LCG-LCB -1.83 % Lw
+LCB obj 0.4590: LCB 0.4402 Delta 35.13 CP(Am max) 0.717 CM 0.475 CWP 0.748 A_T/A_X 0.551 rocker 0.36 x_ks 8.92 m_k 6.00; LCG-LCB -2.05 % Lw

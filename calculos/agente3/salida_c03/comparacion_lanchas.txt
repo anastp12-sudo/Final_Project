@@ -1,0 +1,37 @@
+lancha                                 LOA    B    T  LOA/B   B/T  D/LOA  LWL/B  vmax
+Holyhead 16m Pilot Boat               16.6  4.6 1.30   3.61  3.54  0.000   3.15  27.0
+Holyhead 15m Pilot Boat               16.5  4.6 1.30   3.59  3.54  0.000   3.15  24.0
+Damen Stan Pilot 1605 FRP             15.7  4.8 0.80   3.27  6.00  0.127   0.00  28.5
+Damen Stan Pilot 1905                 19.3  4.8 1.10   4.02  4.36  0.109   0.00  30.0
+Damen Stan Pilot 2205 FRP             22.7  6.1 1.90   3.72  3.21  0.115   0.00  30.0
+Kewatec Pilot 1620                    16.2  5.1 1.20   3.18  4.25  0.000   0.00  27.0
+Kewatec Pilot 1630                    16.3  5.1 1.40   3.20  3.64  0.000   0.00  27.0
+Safehaven Interceptor 48 (Pilot)      15.0  4.4 0.00   3.41  0.00  0.000   0.00   0.0
+Safehaven Pilot 42 (Interceptor 42    13.2  4.4 1.35   3.00  3.26  0.000   0.00   0.0
+Med Marine MED-P16                    16.9  5.1 1.70   3.34  2.98  0.000   0.00  22.0
+Vigor/Camarc 56 ft Pilot Boat         16.9  5.0 0.00   3.38  0.00  0.000   0.00  27.0
+BWB Pilot 15 WP                       14.9  4.5 1.34   3.32  3.36  0.000   0.00   0.0
+BWB Pilot 17 WP                       17.0  5.6 1.45   3.03  3.86  0.000   0.00   0.0
+BWB Pilot 20 WP                       20.3  6.0 1.40   3.38  4.29  0.000   0.00  28.0
+BWB Pilot 22 WP                       22.0  6.4 1.60   3.44  4.00  0.000   0.00  25.0
+BWB Pilot 180                         19.5  5.5 1.85   3.58  2.95  0.000   0.00   0.0
+BWB Pilot 160 (hielo)                 16.0  5.3 2.40   3.02  2.21  0.000   0.00   0.0
+Swede Ship 17 m Fast Pilot Boat       17.0  4.9 0.90   3.47  5.44  0.135   0.00  25.0
+Naiad Pilot 17.3 m (shaft)            17.3  5.6 1.50   3.09  3.73  0.000   2.68  28.0
+Hike Metal Pilot Boat 18 m            18.0  5.6 0.00   3.21  0.00  0.000   0.00  25.0
+Docksta AP 14.7 WJ                    14.7  4.7 0.00   3.16  0.00  0.000   0.00  33.0
+Docksta AP 16.5 m                     16.7  5.1 0.00   3.27  0.00  0.000   0.00  22.0
+Docksta AP 17 m (v1)                  16.8  5.2 0.00   3.23  0.00  0.000   0.00  29.0
+Docksta AP 20 m                       19.4  5.5 0.00   3.56  0.00  0.000   0.00  29.0
+ZEYA LP (Lanchas del Este / Grupo     21.0  8.2 0.00   2.56  0.00  0.000   0.00  25.0
+Safehaven Interceptor 60 (Pilot)      19.0  5.0 1.50   3.80  3.33  0.000   0.00  28.0
+Aresa Pilot Boat 2200                 22.0  6.5 1.70   3.38  3.82  0.000   0.00  30.0
+Couach 2200 FPB (patrullera semi-d    22.4  5.6 1.35   3.99  4.15  0.000   0.00  30.0
+Camarc 55 ft Angels Navigator / An    17.0  5.0 1.00   3.40  5.00  0.000   0.00  27.0
+LOA/B: n=29 min 2.56 mediana 3.38 max 4.02
+B/T: n=21 min 2.21 mediana 3.73 max 6.00
+D/LOA: n=4 min 0.11 mediana 0.12 max 0.14
+LWL/B: n=3 min 2.68 mediana 3.15 max 3.15
+Nuestro casco: LOA/B 3,50; Lw/B(pantoque 6,0) 3,25; Lw/b flotacion 3,69; B/T(flot.) 5,39 (B 6,0/T 0,98: 6,12); D/LOA 2,45/21 = 0,117
+Stan Pilot 1905 (F27): LOA/B 4,02; B/T 4,4; D/LOA 0,109; 8 practicos + 2 tripulantes en 19,3 m, 30 kn waterjet
+Escalado de Damen 1905 a nuestra LOA 21 m: B 5,2 m, T 1,2 m (vs B 6,0 y T 0,98)

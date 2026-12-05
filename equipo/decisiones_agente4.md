@@ -824,3 +824,62 @@ A4 → A3: confirmo A3-48/49/50 (A4-37); aplicado `LUTIL_COMB` 4 150 L y x 2,5�
 
 ## Pedidos al Agente 2 (v7)
 Sin nuevos; siguen vigentes: descenso del eje de reductores angulares y ángulo máximo del fabricante, efecto ψ → η_o (Gutsche/Boswell), curva de sfoc a carga parcial del DI13/D16MH.
+
+---
+# A4-40…A4-43 – Huelgos de Gerr (F19), inclinación del eje y túnel/pocket (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/huelgos && python3 -I eje_huelgos.py` (~60 s; salida `salida/eje_huelgos.txt`). Geometría: `arreglo_general.json` (hub 1,30/±1,75/0,215; brida 6,0/±1,10/0,958; D 0,90) y `calculos/agente3/casco.py`. Fuentes: F19 (figura leída), F24 (Borda), F25 (Ellis y Alder; números releídos en `Ensayos_tunel_2_Ellis.pdf` p. 13), F20, F27. **El límite de 15° de Gerr sigue NO verificado** (solo dicho por la alumna).
+
+## A4-40 | C2 / C0.4 | Huelgos de Gerr con la geometría v7 (estado: **propuesta**)
+Método: huelgo punta-casco = distancia mínima 3D entre la circunferencia de puntas (plano ⟂ eje) y el fondo en V (A4-32 usaba solo la vertical: 0,136 m; la 3D es **0,123 m** porque el disco inclinado sube hacia popa donde el fondo se eleva, pendiente −0,031).
+| Huelgo (F19) | Exigido | Real v7 | Resultado |
+|---|---|---|---|
+| Punta–casco | 0,15–0,20 D = 0,135–0,18 m | 0,123 m = 0,137 D | **NO cumple** (déficit 12 mm; ni siquiera 0,15 D) |
+| Punta–timón | 0,15 D = 0,135 m | 0,66–0,71 m = 0,73–0,78 D (mecha x 0,40; cuerda 0,5–0,7 m y 25 % de compensación **[EST]**) | cumple |
+| Entre hélices | 0,5 D = 0,45 m | 2,60 m = 2,89 D | cumple (sobra) |
+| Hélice–soporte/skeg | 0,3 D = 0,27 m | 0,955 m = 1,06 D (soporte x 2,4, espesor 0,15 [EST]); punta interior–crujía 1,30 m = 1,44 D | cumple |
+Aparte: la punta inferior queda 0,52 m bajo la quilla local (z −0,235 vs 0,281): requiere skeg/soporte de protección (no es huelgo de Gerr).
+**Qué cambiar**: solo el punta–casco: bajar el hub a **z 0,202 m** (0,15 D) o **0,156 m** (0,20 D), o compensar con A4-42. (El 0,3 D de la figura es ambiguo —axial al soporte o a quilla—; se verificó con ambas lecturas.)
+
+## A4-41 | C2 | Inclinación del eje: definición, valor y distinción con ψ (estado: **propuesta**)
+- **ε = ángulo entre la recta hub→brida y el plano horizontal, medido en el vertical longitudinal** (+ = sube hacia proa), estático. ε(3D) = **8,90°** (arcsen dz/L, dz 0,743, L 4,80 m); proyectado en x–z 8,98° (A3: 8,98°/"9,0°"): diferencia 0,08°. Con la lancha a flote en reposo (asiento 7,9 cm por popa = 0,23°): 9,13°.
+- **ψ = ángulo eje–flujo** (A4-30): ψ = arccos[cos(ε + τ)·cos(planta)], con τ = 4,10° (trimado a 21 kn) y planta 7,87° ⇒ **ψ = 15,16°**. ε a 21 kn respecto de la horizontal real: 13,0°. **Son magnitudes distintas**: ε es geométrica (instalación, la que limitaría Gerr, si el 15° es cierto); ψ es hidrodinámica y la que afecta a η_o [EST 0,25 %/°].
+- Verificación de la preferencia de la alumna: ε = 8,9° queda **6,1° por debajo** de 15° (no está "justo en 15°"). Lo que sí ronda 15° es ψ (15,2°): conviene bajarlo (A4-42) y rotularlo siempre como ψ, nunca como "inclinación del eje". Cuidado en el informe: no atribuir a Gerr ningún límite sobre ψ.
+
+## A4-42 | C2 / C0.4 | ¿Se puede bajar ε a 6–7° sin túnel? **Sí: motores 1,0 m a proa (+ descenso 0,30 m)** (estado: **propuesta**)
+Sensibilidades (modelo A3: cárter a 0,05 m del fondo, cigüeñal 0,55 m sobre el cárter): **ε −1,69° por +1 m de motor a proa; −1,18° por +0,10 m de descenso del reductor; +1,17° por −0,10 m de hub** (bajar la hélice para cobertura/huelgo SUBE ε: "hélice más sumergida" va contra el ángulo). Motores a popa: empeoran (x 5,7: ε 9,6°, LCG−LCB −1,12 % Lw: fuera de ±1 %; BH2 en x 5,5).
+| Paquete (hub resuelto con 3D de Gerr) | xf | descenso | hub z | ε | ψ | cobertura | huelgo punta–casco | Tnav | LCG−LCB |
+|---|---|---|---|---|---|---|---|---|---|
+| P0 v7 | 6,0 | 0,22 | 0,215 | 8,9° | 15,2° | 0,39 D | 0,123 m (0,14 D) ✗ | 1,253 | −0,99 % |
+| P1 v7 + hub p/ 0,15 D | 6,0 | 0,22 | 0,202 | 9,0° | 15,3° | 0,41 D | 0,135 (0,15 D) | 1,266 | −0,99 % |
+| P2 v7 + hub p/ 0,20 D | 6,0 | 0,22 | 0,156 | 9,6° | 15,8° | 0,46 D | 0,18 (0,20 D) | 1,312 | −0,99 % |
+| P5 | 7,0 | 0,22 | 0,199 | 7,4° | 13,2° | 0,41 D | 0,135 (0,15 D) | 1,269 | −0,57 % |
+| P6 | 7,0 | 0,30 | 0,198 | 6,6° | 12,5° | 0,41 D | 0,135 (0,15 D) | 1,270 | −0,57 % |
+| **P7 (recomendado)** | **7,0** | **0,30** | **0,152** | **7,0°** | **12,9°** | **0,46 D** | **0,18 (0,20 D)** | 1,316 | −0,57 % |
+| P8 | 7,0 | 0,30 | 0,118 | 7,4° | 13,2° | 0,50 D | 0,213 (0,24 D) | 1,350 | −0,57 % |
+- Descenso total necesario para ε objetivo con hub v7: con xf 6,0: 0,38 m (7°) / 0,46 m (6°); con xf 7,0: 0,24 m (7°) / 0,34 m (6°). **A3 usa 0,22 m (y A3-48 estimó 0,20–0,30 [EST])**: solo el motor a proa llega a ~7° con el descenso actual (P5).
+- **Cabe**: semimanga libre (hold) 0,78 m (≥ 0), tapa–cubierta 0,30 m (v7: 0,28), motores en x 7,0–9,5 (BH3 en 10,0: 0,5 m de acceso; ESC_E3 x 5,55–6,25 queda libre; la escalera central |y| < 0,35 no interfiere con motores y ≥ 0,55). Debe verificarlo A3 en `c04_arreglo.py` (escalera x 7,95–9,95, ventilación, cuchetas/cabina sobre la sala de máquinas).
+- **LCG**: motores +1,0 m ⇒ ΔLCG +0,082 m (2,958 t) ⇒ **LCG−LCB de −0,99 % a −0,57 % Lw** (dentro de ±1 %; mejora); asiento ≈ 4,6 cm por popa (lineal, **[EST]**; hay que rehacer cierre v7/Savitsky). Eje 1,0 m más largo (≈ +0,06 t de línea de ejes [EST]; apoyos intermedios).
+- Ganancia: ψ −2,3° (15,2 → 12,9°) ⇒ η_o ≈ +0,6 % [EST] y cobertura 0,39 → 0,46 D, sin túnel.
+- Riesgos/no verificado: (a) descenso 0,30 m y ángulo máximo del reductor angular **no están en `fuentes/`** (pedido a A2); (b) NPL ejes 5–12,5° (F20) y Borda 12°/5° (F24) **contienen** 7°: coherente; (c) "motor a proa" no es gratis en arreglo: A3 debe validar espacios.
+
+## A4-43 | C2 | Túnel/pocket reevaluado con Borda, Ellis y Gerr: se mantiene A4-32 (sin túnel) (estado: **propuesta**)
+- **Publicado**: Ellis y Alder: túnel 100 % D = **+43 % de potencia** (Fn_V 4,0) y **+50 %/+32 %** de resistencia (desnudo/con apéndices); 65 % requiere más potencia que 40 %. Borda: túnel 40 % D, mejor caso (hélice a proa, huelgo 0 %, sin sideplates) **121 % de la potencia** del casco sin túnel; sideplates +13…+24 %; ejes 12° sin túnel/5° con túnel; huelgo 7,1 % D vs 0 %: efecto mínimo en potencia, vibración con 0 %. Ambos a Fn_V 3,0–4,0, casco de astilla 8,5°: **no extrapolables sin ajuste a Fn_V 1,92** (nuestro +2 % de R para T20 es [EST], A4-31); sirven como cota de que la penalidad crece con la profundidad.
+- **Con Gerr**: el casco abierto ya da el huelgo de Gerr contra el fondo (A4-40); un túnel/pocket **solo puede subir** la hélice, y exigir 0,15 D de punta-techo daría un túnel de 1,17 m (1,3 D) contra el d/D 3 % de Blount (F17) y 7,1 % de Borda.
+- **Cobertura y ψ** (D 0,90, geometría v7, ε 3D): abierta 0,39 D / ψ 15,2°; pocket 10 % D **0,17 D** / ψ 13,2°; pocket/túnel 20 % D **0,07 D** / ψ 12,4°; túnel 40 % D **−0,15 D** (hélice emergida en reposo) / ψ 10,6°. Deseable ≥ 0,5 D: el túnel **empeora** la cobertura en 0,22–0,54 D.
+- **Comparación**: P7 baja ψ 2,3° (como el pocket 10–20 %: 2,0–2,8°) y **mejora** la cobertura a 0,46 D, sin pérdida de sustentación ni de volumen (T20: −0,40 m³, LCG−LCB −1,45 %). **Recomendación A4-32 mantenida y reforzada**; túnel y pocket quedan solo como reserva geométrica.
+
+## Recomendación concreta A4 (ε, hélice)
+**P7**: hélice D 0,90 m en **hub (1,30; ±1,75; z 0,152)** (huelgo punta–casco 3D 0,18 m = 0,20 D; cobertura estática 0,46 D; calado navegacional 1,316 m < 1,4 m BWB); **motores y reductores angulares 1,0 m a proa (brida x 7,0; y ±1,10)** con **descenso 0,30 m**; **ε = 7,0°** (limite de Gerr 15°: margen 8°), **ψ = 12,9°**. Si el reductor no entrega 0,30 m: P5 (descenso 0,22; hub z 0,199, 0,15 D de huelgo, ε 7,4°, ψ 13,2°, cobertura 0,41 D). Rotular ε y ψ por separado en el informe.
+
+## Para el Agente 3
+1. Mover motores/reductores a **brida x 7,0** (x 7,0–9,5), y ±1,10; descenso del reductor 0,30 m (o 0,22: P5); validar espacios (escalera x 7,95–9,95, accesos, BH3 x 10,0, cabina sobre SM) y regenerar `arreglo_general.json`.
+2. **Hub z 0,152** (P7) o 0,199 (P5); D 0,90 sin cambio; revisar casco/skeg: punta inferior ≈ z −0,298; soporte x 2,4 (distancia al plano de hélice 1,1 m ≈ 1,2 D, voladizo a verificar).
+3. Rehacer `c04_cierre_trim.py`: ΔLCG +0,082 m (LCG−LCB −0,57 %), asiento ≈ 4,6 cm por popa [EST]; KG −0,002 m.
+4. Timón: confirmar cuerda y compensación (A4 supuso 0,5–0,7 m y 25 %) para el huelgo punta–timón.
+5. Sin túnel ni pocket (A3-49 ratificado).
+
+## Debate con Agente 3 (A4-40…43)
+A4 → A3: A3-48 concluyó "ψ no se puede bajar con el arreglo" moviendo motores **hacia crujía** (laterales); aquí se mueve **hacia proa** (longitudinal), que reduce ε 1,7°/m y mejora LCG−LCB; no contradice A3-48 (otro grado de libertad). Pendiente de que A3 valide espacios. Respuesta a A3-58: el huelgo sube bajando el hub (el casco está encima), **no subiéndolo**: para 0,18 D es hub −0,06 m (z 0,152 con 3D, que ya incluye la inclinación del disco), con ε +0,7° si no se mueven motores. Estado: **propuesta A4, pendiente de A3**.
+
+## Pedidos al Agente 2 (A4-40…43)
+(1) Verificar en texto el **límite de 15° de Gerr** y si es sobre ε estático; página/ISBN de la figura F19 y si el 0,3 D es axial o a quilla. (2) Descenso y ángulo máximo de reductores angulares (ZF 665/similares) y ángulo máximo de instalación del motor. (3) Cuerda/compensación típicas de timón para lancha de 21 m.
