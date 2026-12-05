@@ -535,3 +535,61 @@ Reemplazar en secciones 2 y 4 "Modelo 1 / M2 / M3" por los nombres de los modelo
 
 ## Debate con Agente 4 (re-selección)
 Propongo acordar: (i) los 3 modelos y los criterios; (ii) que A4 contraste el consumo (6,8 contra 11,2 L/MN) y el calado con los BWB; (iii) que A4 revise sus citas a "Modelo 1/2/3" en `decisiones_agente4.md` (regresiones y Savitsky no dependen de ellos).
+
+## Contraste con serie NTUA (formas del casco vs Grigoropoulos & Loukakis) — estado: propuesta (pendiente de debate con A4)
+Fuentes: NTUA_1 (resistencia, `contexto/texto/NTUA_1.txt`), NTUA_2 (resistencia + serie, Tabla 1 con LWL, WS, BWL, Δ, LCG, T), NTUA_3 (RAO en olas regulares, Figs. 9–47). Cálculos: `calculos/agente3/c0_ntua_contraste.py` (+`salida_ntua_contraste.txt`), `c0_ntua_aceleracion.py` (+salida), `c0_ntua_variantes.py` (+salida; **no toca** `casco_params.json`). Lecturas gráficas (Fig. 6, Fig. 2 de NTUA_3, RAO) son aproximadas (±25 %). CB de la serie calculada con ρ = 1000 kg/m³ (supuesto: el paper no lo dice).
+
+### A3-N01 | Serie NTUA: qué es y dónde cae nuestro casco
+Serie de **doble pantoque**, popa de espejo ancha, fondo alabeado; pantoques sucesivos hasta 70 % de la eslora; astilla 10° en popa → ~70° en proa; pensada para **40–150 m** en pre-planeo (**Fn 0,50–0,90**), CDL = ∇/(0,1·Lwl)³ = 1,00–4,23; L/B (L total / manga máx. en pantoque superior) = 4,00–7,00, padre 5,50 (NTUA_1 §Series, NTUA_2 §3; el extender a L/B 3,25 y 2,5 está "en diseño", NTUA_3). Nuestro casco (resumen_c03): Fn_L 0,78 (dentro del rango), pero **fuera de la serie en dos ejes**: CDL = 4,59 (> 4,23, +8 %) y L/B = 3,85 (con b = 5,45 m; 3,50 con B = 6,00 m) < 4,00; Lw/bwl = 3,69 < 4,29 (mínimo de la serie). Es extrapolación leve, no interpolación; no hay C_R de la serie para nuestro punto (los C_R están solo en figuras, sin tabla).
+
+### A3-N02 | Tabla de referencia de coeficientes de R-08 actualizada (reemplaza [EST] donde la serie permite)
+| Coeficiente | Nuestro casco | Rango anterior [EST] | **Rango verificado NTUA** (CDL 3,00–4,23, L/B 4,00–5,50) | Lectura / estado |
+|---|---|---|---|---|
+| CB (∇/Lw·bwl·T) | 0,337 | 0,30–0,45 | **0,34–0,51** (0,34 en CDL 3,00; 0,40–0,51 en CDL 4,23) | V (calculado de Tabla 1, ρ supuesto). Estamos en el borde inferior: a igual CDL nuestra CB es baja porque Lw/bwl es menor (B/L y T/L mayores). OK |
+| LCB desde espejo, /Lw | 0,430 | 0,38–0,46 | **0,355–0,371** si "media" = Lwl/2; **0,396–0,399** si "media" = LOA/2 (ambiguo en el paper; el LCG de la serie es casi constante: −13 a −14,6 % Lwl) | V con la ambigüedad. En ambas lecturas la serie queda **3–7 % Lw más a popa** que nosotros. No transferible directo (otro casco), pero no respalda adelantar más el LCB |
+| Lw/bwl | 3,69 | 3–5 (Ord.) | **4,29–5,93** | V. Estamos 14 % bajo el mínimo de la serie |
+| bwl/T | 5,40 | 1,72–10,21 (Sklad) | **3,5–6,1** | V. Dentro |
+| S/√(∇·Lw) (superficie mojada) | 3,27 | – | **2,7–3,3** | V. Dentro (alto: poco refinado, esperable por Lw/bwl bajo) |
+| CDL | 4,59 | – | **1,00–4,23** | V. Fuera (+8 %) |
+| Astilla β(x/L) | 16°(0) – 18°(0,25) – 20°(0,5) – 27°(0,75) – 38°(0,95) – 48°(1,04) | – | **10°(0) – 15°(0,25) – 22°(0,5) – 28°(0,7) – ~55° (proa)** (lectura gráfica de NTUA_3 Fig. 2; x/LOA) | V (gráfico). Coincide desde la sección media; difiere en popa (+6° nuestro) y proa (−15°) |
+| CP, CM, CWP | 0,711 / 0,474 / 0,752 | 0,62–0,75 / 0,45–0,65 / 0,75–0,85 | **no publicados** (NTUA no da plano de formas numérico) | **siguen [EST]**; se pide a A2 la fuente (Series 62 / Blount–Fox) |
+| Régimen | Fn_L 0,78; Fn_∇ 1,92 | Fn_L > 0,65 | pre-planeo Fn 0,50–0,90 (NTUA_1 §Intro) | V |
+Texto para el informe: reemplazar "[EST] bibliografía sin acceso abierto" de CB, LCB, bwl/T por "serie NTUA doble pantoque (Grigoropoulos y Loukakis), Tabla 1"; dejar CP, CM, CWP como estimados.
+
+### A3-N03 | (a) ¿Segundo pantoque? — recomendación: **NO adoptarlo; ajustes menores sí** (propuesta)
+Justificación cuantitativa:
+1. **Resistencia.** NTUA_2 Fig. 6 (CDL 3,00, L/B 5,5, Fn 0,78): R_T/Δ ≈ 0,108 (doble pantoque sin spray rails) contra ≈ 0,113–0,118 (Series 62, doble pantoque s/Series 62, Deep-V, con rails) ⇒ **ventaja ≈ 4–8 %**; a Fn 0,6 ≈ 10 %. Los autores atribuyen la mejora "ligera" a la **popa de espejo ancha**, no al segundo pantoque (solo el DC y su variante de fondo redondo tienen espejo ancho; "might explain their slightly better resistance"). **Nuestro casco ya tiene espejo ancho** (hc_tr = 0,96 hc_max). Nuestro Savitsky acotado da R/Δ = 0,121 (41,9 kN, 35,23 t), coherente con el orden de la serie a CDL 3. Cota superior de ganancia si se pudiera trasladar entero: 8 % × 41,9 kN × 10,8 m/s ≈ 36 kW de P_E ≈ 60 kW al eje (η 0,59) ≈ 6 % de la potencia de servicio; **dentro de la incertidumbre del método (±15–20 %, A4-03)** y sin datos de la serie en nuestro CDL/L/B.
+2. **Spray rails.** Para el DC NTUA los rails *aumentan* R; para los de pantoque simple (Series 62, Deep-V) los rails *mejoran* R (NTUA_1 §Resistance, NTUA_2 §2). Es decir: parte de la "ventaja" DC desaparece si el pantoque simple lleva tiras de salpicadura. **Acción barata: agregar spray rails/tiras de pantoque** (soldadas, peso despreciable) y que A4 las evalúe; no cambia el trazado.
+3. **Aceleración / olas.** Los papers **no cuantifican** una ventaja del DC en aceleración frente a un pantoque simple: NTUA_3 concluye "fully competitive" con cascos redondos y cita a Blount–Hankley (1976, ensayo a escala real, solo cualitativo). Lo que sí muestran los RAO es el efecto de **L/B y CDL**: a CDL 4,23 y Fn 0,34, el RAO de aceleración en el LCG es similar para L/B 4,00 y 5,50 (≈ 12 y 9 en el máximo) y ≈ 2 veces mayor para L/B 7,00 (≈ 23); en la proa ≈ 43 / 40 / 52. **Casco corto y pesado (el nuestro) está del lado favorable.** El "bajo nivel de impactos" lo atribuyen a la **astilla muy alta en proa** (hasta 70°) y a la baja velocidad (NTUA_3 §Experimental) — esto sí es transferible.
+4. **Costo de cambio:** rehacer plano de líneas, offsets, hidrostáticas (C0.3), arreglo de cuadernas, recálculo de C1; ~+0,2–0,4 t por refuerzos de pantoque [EST]; y quedaríamos igual fuera de la serie en CDL y L/B. No se justifica por 4–8 % no demostrable.
+
+**Aceleración vertical en el puesto de mando (Ord. 4.3.3.2; Hs 4 m, Lw 19,5 m ⇒ v_min = 4√Lw = 17,66 kn; 60–80 % = 10,6–14,1 kn ⇒ Fn_L 0,39–0,53).** Estimación de orden de magnitud con RAO NTUA (Fn 0,34, CDL 4,23, olas regulares) y espectro Bretschneider (`c0_ntua_aceleracion.py`), interpolando LCG→proa:
+| Tp | a_rms/g en LCG (x = 0,42 Lw) | x = 0,55 Lw (10,7 m) | x = 0,65 Lw (12,7 m) |
+|---|---|---|---|
+| 7 s | 0,31 | 0,44 | 0,55 |
+| 8,5 s | **0,27** | **0,36** | **0,43** |
+| 10 s | 0,24 | 0,31 | 0,36 |
+(L/B 4,00; L/B 5,50 da ≈ 8 % menos; L/B 7,00 da 1,7 veces más.) **Lectura: el límite de 0,275 g se cumple solo si el puesto de mando está cerca del LCG (≤ 0,45–0,5 Lw ≈ 9–9,8 m desde el espejo) y para períodos largos; a 0,55–0,65 Lw (cabina en x = 8,0–13,5 m, mando en la parte de proa) se esperaría 0,3–0,45 g.** Incertidumbre ±40 % (lectura de gráficos, Fn y CDL no coincidentes, ola regular→espectro lineal, sin ensayo). **Riesgo real de 4.3.3.2**; no se resuelve con el segundo pantoque sino con: (i) ubicar el puesto de mando en la mitad de popa de la cabina (x ≈ 9–10 m; coordinar con A3-25/26), (ii) astilla alta a proa (ver abajo), (iii) verificar con software de seakeeping (strip/Savitsky–Brown) en C1–C3 o consulta a la cátedra. La fórmula de Savitsky–Brown (1976), que NTUA_3 cita pero no reproduce, **no está en `fuentes/`** ⇒ Pedido a A2.
+
+### A3-N04 | Ajustes de parámetros propuestos (sin modificar aún; impacto con `c0_ntua_variantes.py`, T 0,98 m, ρ 1,025)
+| Variante | Δ a T = 0,98 | T para Δ base (34,88 t) | LCB/Lw | CB / CM / CWP | KMt | Lectura |
+|---|---|---|---|---|---|---|
+| Base | 34,88 t | 0,980 | 0,430 | 0,337 / 0,474 / 0,752 | 4,693 | – |
+| **P1: astilla de proa 52° a 0,95 Lw y 62° en la roda** (hoy 38°/48°; NTUA ~55–70°) | −0,37 t (−1,1 %) | 0,985 (+5 mm) | **0,4247** (−0,5 % Lw) | 0,333 / 0,474 / 0,741 | 4,725 | **Recomendada.** Casi gratis: Δ, KM sin cambio relevante; menos golpeteo (C3) y mejor entrada; el LCB retrocede 0,10 m hacia el LCG (0,413) y baja el trimado estático de 0,35° a ≈ 0,23° por popa. Sin impacto en arreglo (zona de proa sin maquinaria; −1,2 m² de Awp). Potencia: ~0 (Savitsky no lo sensibiliza) |
+| P2: astilla en sección media 23° (hoy 20°; NTUA 22°) | −2,56 t | 1,013 (+3,3 cm) | 0,426 | 0,340 / 0,445 / 0,781 | 4,492 | No recomendada: −0,20 m de KMt, CM 0,445 (< rango), pantoque 0,2 m sobre la flotación; la ganancia en aceleración no está respaldada por los papers |
+| P3: astilla en espejo 12° (hoy 16°; NTUA 10°) | +2,51 t | 0,949 | 0,412 | 0,349 / 0,458 / 0,754 | 5,186 | No recomendada: Δ +2,5 t sobre el de cierre (o −3 cm de calado con Δ fijo), KMt +0,5 m, LCB 1,8 % Lw a proa del LCG y menos astilla a popa = más golpeteo (Savitsky–Brown: mayor astilla reduce n_cg, [NV]) |
+| **P4 (arreglo, no forma): adelantar el LCG 0,2–0,3 m** | – | – | – | – | – | NTUA: trimado por proa 0,8° **reduce** R, por popa 0,5° la **aumenta** (NTUA_2 §4.4); nuestro LCB está 1,7 % Lw a proa del LCG (A3-19, trim +11,9 cm por popa = 0,35°, dentro de los ~0,5° que "no afectan significativamente"). Con P1 la brecha baja a 1,2 % Lw ⇒ adelantar ≈ 4 t de combustible ≈ 2 m (8 t·m) la anula. Savitsky: −1 kN por 1 % Lw que avanza el LCG, **cota superior** −1,2 kN (−3 %; ≈ −20 kW al eje) porque con Lk acotado el efecto es menor |
+**LCB / B/T / Lw/b:** mantener (CB, B/T y S dentro de la serie; Lw/b = 3,69 cumple 4.3.1.3). No adelantar más el LCB (la serie lo tiene más a popa, ≈ 0,36–0,40 Lw).
+**Recomendación a debatir con A4:** adoptar **P1** (y spray rails a evaluar por A4) y **P4** (arreglo: tanque de combustible/pesos 0,2–0,3 m a proa), mantener pantoque simple. Si A4 acuerda, A3 aplica P1 en `casco_params.json` y regenera C0.3 (offsets, hidrostáticas, DXF).
+
+### Debate con Agente 4 (NTUA) — propuestas
+1. A4: ¿acepta que NTUA no justifica el doble pantoque (ganancia 4–8 % ≈ incertidumbre de Savitsky, atribuida al espejo ancho que ya tenemos)?
+2. A4: evaluar tiras de pantoque/spray rails (+R aire/mojado) y, **como contraste** (no método principal), leer C_R de NTUA para L/B 4,00 (CDL 4,23, Fn 0,78) con su CF ITTC-57 para cotejar los 41,9 kN. Ojo: es extrapolación (CDL +8 %, Lw/bwl −14 %).
+3. A4: ¿acepta P4 (mover pesos 0,2–0,3 m a proa) y la ubicación del puesto de mando en x ≈ 9–10 m (0,46–0,51 Lw)?
+4. Ambos: tratar el 4.3.3.2 (RMS 0,275 g) como **riesgo abierto**: la estimación NTUA da 0,27–0,36 g en el LCG–0,55 Lw.
+
+### Pedidos al Agente 2 (NTUA)
+- Savitsky & Brown (1976), "Procedures for hydrodynamic evaluation of planing hulls in smooth and rough water", Marine Technology 13(4): fórmula de n_cg (aceleración en LCG y proa, β, L/B, CΔ).
+- Grigoropoulos & Loukakis (2002), SNAME Trans. 110 (Part I): tabla numérica de C_R de la serie, para extraer CP/CM/CWP y C_R sin lectura gráfica.
+- Blount & Hankley (1976) (ensayos a escala real DC vs pantoque simple) y Series 62 (Clement–Blount 1963): CP, CM, CWP, LCB.
+- Aclarar el origen de la "sección media" (LWL/2 o LOA/2) de la Tabla 1 NTUA (afecta LCB: 0,36 vs 0,40 Lw).

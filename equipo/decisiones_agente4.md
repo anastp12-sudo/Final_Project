@@ -494,3 +494,64 @@ Causa del paso 1,65 → 1,853 m (+0,20 m, +12 %): cabina elevada (piso z 3,05 m 
 ## Debate con Agente 3 (R-xx) y pedidos
 - A3: confirmar que adopta **35,23 t / T 0,978 m como Δ de diseño** y 34,81 t como salida en `valores_finales_C0.md`, y KMt 4,834 con asiento (+4,693 sin asiento) en `arreglo_general`/plano AG (R-04). Sin cambios en tu geometría.
 - Pedido al Agente 2: fuente verificable de KG/D (Watson/Parsons, Larsson–Eliasson o fichas de lanchas con GM/KG) y de permeabilidades (HSC Code 2000, SOLAS II-1) para sustituir los [EST].
+
+
+---
+# Alerta de consumo vs BWB Pilot 20 WP y método NTUA (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/ntua_bwb && python3 -I diag_bwb.py` (módulo `ntua.py`; salidas `salida/diag_bwb.txt`, `salida/waterfall_consumo.csv`). Estado de esta sección: **propuesta A4, pendiente de debate con A3**. Resultado en una línea: **ningún valor canónico cambia** (potencia, Δ, tanques, LCG, KG); se agregan dos cifras informativas de consumo esperado.
+
+## A4-21 | C0.2.9 (contraste) | Método NTUA (Grigoropoulos & Loukakis, 1999)
+- **Qué es el método**: el paper (`contexto/texto/NTUA_1.txt`, PDF `contexto/material_ana/NTUA/NTUA_1.pdf`) **no da ecuaciones de regresión**; es una serie sistemática (5 modelos, L/B = 4,00–7,00, C_DL = 1,00–4,23) cuyo **C_R = R_R/(½ρ·WS·V²)** está graficado vs Fn (Figs. 4–8). R = ½ρ·WS·V²(C_F + C_R) con WS y Lwl **estáticos** (pág. 6) y C_F ITTC (aquí ITTC-57 + C_A 0,0004, igual que Savitsky del proyecto). Los C_R de `ntua.py` son **lectura visual** de las figuras (±0,15e-3, ±3–4 %); el paper aclara que las curvas son solo ajuste de ayuda y los puntos son datos crudos sin alisar.
+- **Rango de validez vs nuestro casco**: Fn = 0,78 (rango 0,50–0,90: **dentro**); C_DL = 34,37/(0,1·19,5)³ = **4,64 (> 4,23: +10 %, fuera)**; L/B = LOA/B = 21/6 = **3,50 (< 4,00: fuera)**; el casco de la serie es de doble pantoque con alabeo, el nuestro (A3) es de pantoque simple; la serie no incluye apéndices. ⇒ **no cae en el rango; se usa como contraste con extrapolación declarada** (lineal en C_DL con 3,62–4,23 y lineal en L/B con 4,00–4,75; ambas por separado más la cota sin extrapolar).
+- **Resultado a 21 kn, Δ 35,23 t** (WS estática 84,7 m² del casco A3 a T 0,978 m con asiento; +12 % apéndices y aire 1,4 kN como en Savitsky del proyecto):
+| Método | C_R·10³ | R_casco kN | R_total kN | P_E kW | vs Savitsky |
+|---|---|---|---|---|---|
+| Savitsky acotado (A4-13/20) | – | 35,6 | **41,3** | 446 | – |
+| **NTUA central** (extrapola C_DL y L/B) | 4,70 | 35,5 | **41,2** | 445 | −0,2 % |
+| NTUA solo C_DL extrapolado (L/B 4,00) | 5,25 | 38,4 | 44,4 | 479 | +7,5 % |
+| NTUA solo L/B extrapolado (C_DL 4,23) | 4,16 | 32,8 | 38,2 | 412 | −7,6 % |
+| NTUA sin extrapolar (cota) | 4,68 | 35,4 | 41,1 | 444 | −0,5 % |
+| Mercier-Savitsky (ie 10° [EST]) | – | 49,5 | 56,8 | 613 | +38 % |
+  Las dos extrapolaciones se compensan (más C_DL sube C_R, menos L/B lo baja); la banda honesta es **±8 %**, no el −0,2 % de la central. R/W = 0,120 (Savitsky) y 0,119 (NTUA): coincidencia independiente (experimento de remolque de una serie de pre-planeo vs teoría de casco prismático planeante).
+- **Conclusión**: NTUA **corrobora Savitsky** y **no respalda Mercier-Savitsky** (+38 a +57 %, ya descartado como cota alta en A4-09). **Método de diseño: Savitsky acotado (se mantiene)**; NTUA = contraste con banda ±8 %. Con NTUA central la MCR requerida sería 1 032 kW (−0,2 %) y con la banda ±8 % sería 0,92–1,08 veces 1 034 kW (950–1 120 kW): **no se baja el motor** (criterio A3: −10 % no se cumple).
+- Estado: **propuesta**.
+
+## A4-22 | C0.2.10 (diagnóstico) | Por qué 11,2 L/MN (A4) frente a 6,8 L/MN (BWB 20 WP) y qué se adopta
+**Datos BWB** (`fuentes/buques_modelo.csv` fila 14, ficha del fabricante, no verificada por A4 en el original): 2 × D16MH 478 kW (956 kW), 28 kn máx., 22 kn "referencia", **150 L/h a 22 kn**, > 400 MN con 3 000 L, **Δ no publicado**. Chequeos: 3 000 L/150 L/h × 22 kn = 440 MN (consistente: es un consumo **sin reserva**); 150 L/h × 0,85 / 0,215 = **593 kW al eje = 62 % de 956 kW** (638 kW = 67 % con sfoc 0,200): el dato corresponde a **potencia parcial, calma y casco limpio**, no a "servicio con margen". Los otros BWB de la misma tabla dan 11,2 L/MN (17 WP, 2 800 L/250 MN a 25 kn) y 10,0 L/MN (22 WP, 3 000 L/~300 MN a 25 kn): **a 25 kn**; escalando 6,8 L/MN por V² da 8,8 L/MN a 25 kn, orden de los 10–11 L/MN. Los datos BWB son coherentes entre sí y con nuestra cifra una vez igualada la velocidad y el margen.
+
+**Cascada (`salida/waterfall_consumo.csv`)**, L/MN a 21 kn salvo el último paso:
+| Paso | P_B kW | sfoc | L/MN | L/h |
+|---|---|---|---|---|
+| 0. A4: servicio (+15 %), η_o 0,58, Δ 35,2 t | 930 | 0,215 | **11,21** | 235 |
+| 1. sin margen de servicio (calma/limpio) | 809 | 0,215 | **9,75** | 205 |
+| 2. η_o 0,65 (hélice bien adaptada [EST], 0,60–0,70) | 722 | 0,215 | 8,70 | 183 |
+| 3. sfoc 0,205 (70–80 % de carga [EST], banda 192–225) | 722 | 0,205 | 8,29 | 174 |
+| 4. Δ 28 t (carga ligera [EST]) | 575 | 0,205 | 6,60 | 139 |
+| 5. igual a 22 kn (velocidad de la ficha) | 620 | 0,205 | **6,79** | 149 |
+| BWB 20 WP (ficha) | ≈ 622 | – | 6,82 | 150 |
+Lectura: de 11,2 a 9,75 L/MN (−13 %) es **política de diseño** (margen 15 % de mar/ensuciamiento/envejecimiento, que la ficha del astillero no incluye); el resto (9,75 → 6,8) se explica con tres factores que **A4 no puede verificar** porque faltan datos: η_o del BWB (0,58 nuestro, conservador), sfoc a carga parcial y, sobre todo, **Δ del BWB**. Con el modelo A4 el Δ implícito del BWB para reproducir 150 L/h a 22 kn es **23–29 t** (η_o 0,58–0,65; sfoc 0,215–0,200) contra 35,2 t nuestro; además con η_o 0,65 y Δ ≈ 25 t el modelo da P_B(28 kn) ≈ 890 kW ≤ 956 kW (la vmax de la ficha es alcanzable). **Esto no es una prueba**: la cascada tiene tres incógnitas ajustables y una ecuación; solo demuestra que el dato BWB es **compatible** con nuestro método con un casco de ≈ 25 t a carga ligera y potencia parcial, y que no hay evidencia de un error en R.
+- **Δ 35,2 vs BWB**: nuestra plena carga incluye 8 prácticos + 3 tripulantes, 4 083 L de combustible (3,47 t) y residuos; el BWB probablemente se publica a carga ligera (A4-09 ya estimaba ~30 t [EST, no publicado]). A 35,2 t, R/Δ no cambia (0,12): lo que cambia es R absoluto (∝ Δ).
+- **Potencia: se mantiene.** R (Savitsky = NTUA ±8 %) → P_B de servicio 930 kW → MCR requerida 1 034 kW → **2 × 519 = 1 038 kW**; 4.11: 23,1 kn al 90 %. El motor se dimensiona por el requisito normativo (21 kn al 90 % de MCR con 15 % de margen), no por la cifra de consumo de un competidor.
+- **Consumo: se separan dos cifras**: (i) **de diseño/tanques = 11,2 L/MN (235 L/h)** (servicio, 90 % de la MCR, sfoc 0,215) → autonomía 364 MN (304 con reserva 20 %), **se mantiene**; (ii) **esperado en calma, casco limpio, plena carga = 9,7 L/MN (205 L/h)** (78 % de la MCR) → autonomía 419 MN (349 con reserva 20 %), informativa. **No se reducen los tanques** aunque el esperado sea 13 % menor: el 15 % es margen de diseño acordado (A4-08), el Río de la Plata exige mar/corriente, y el tanque ya está cerrado en el arreglo. Para informe: "el consumo de 11,2 L/MN es de servicio con margen; el de la lancha de referencia (6,8 L/MN a 22 kn) es potencia parcial en calma y con un desplazamiento menor, no publicado; con η_o 0,65, sfoc 0,205 y Δ ≈ 28 t nuestro método reproduce 6,8 L/MN".
+- **Cierre de pesos**: potencia instalada y combustible **no cambian** ⇒ Δ (35,23/34,81/31,74 t), T, LCG, KG, GMt y tanques de A4-20 / "Valores canónicos C0 v2" **quedan vigentes**; no se recalculó el cierre porque no hay entrada nueva.
+- Sensibilidades abiertas: η_o real (C2: diagrama de hélice), curva de consumo específico del motor elegido a 50–100 % (pedido), Δ y Lw del BWB (pedido). Si C2 da η_o ≥ 0,65 el MCR requerido bajaría ≈ 11 %, pero se decide recién con hélice diseñada.
+- Estado: **propuesta**.
+
+## Valores canónicos C0 **v3** (= v2 sin cambios + 2 filas informativas; el Agente 5 usa estos)
+Todas las filas C0-01…C0-15 de la tabla v2 **se mantienen** (incluida C0-08 = 11,2 L/MN de diseño). Se agregan:
+| ID | Variable | Valor | Condición / definición | Fuente |
+|---|---|---|---|---|
+| C0-16 | Consumo **esperado** a 21 kn | **9,7 L/MN = 205 L/h** (P_B 809 kW, 78 % MCR); autonomía 419 MN (349 con reserva 20 %) | calma, casco limpio, Δ 35,23 t, sfoc 0,215; **informativo**, no dimensiona tanques | `ntua_bwb/salida/diag_bwb.txt`, A4-22 |
+| C0-17 | Resistencia a 21 kn: contraste NTUA | R 41,2 kN (NTUA central) vs 41,3 kN (Savitsky), banda NTUA ±8 % | Δ 35,23 t; NTUA extrapolado (C_DL 4,64, L/B 3,50) | A4-21 |
+
+## Debate con Agente 3 (alerta BWB / NTUA)
+1. **Respuesta a la alerta** (A3-34, punto 1): somos "conservadores en la definición, no en la física": el 11,2 L/MN incluye margen de servicio 15 % (−13 % sin él = 9,7 L/MN) y plena carga de 35 t; el 6,8 L/MN del BWB es potencia parcial (62–67 % de 956 kW) en calma y a un Δ no publicado (implícito 23–29 t). La resistencia R no es la causa: NTUA (experimental) = Savitsky ±8 %.
+2. **Pedido a A3 / Agente 2**: Δ (rosca y plena carga), Lw y calado del BWB 20/22 WP; curva de consumo del D16MH y el GA. Con un Δ publicado la cascada deja de tener tres incógnitas y se puede cerrar de verdad. Si el Δ del BWB resulta ≥ 32 t, la diferencia sería **real** y habría que revisar η_o (0,58) en C2.
+3. **Para el informe** (reemplaza "contraste de consumo" de 1.d): usar el texto de A4-22 (11,2 de diseño / 9,7 esperado / 6,8 BWB a 22 kn y carga ligera). Evitar escribir que "somos 65 % más que el BWB" sin esas aclaraciones.
+4. **Calado de apéndices (alerta 2 de A3-34)**: no se tocó; sigue en R-07/C1.
+5. Estado: **propuesta A4 (pendiente de ratificación de A3)**.
+
+## Pedidos al Agente 2 (nuevos)
+1. Ficha original BWB 20 WP / 22 WP: desplazamiento, calado, Lw, hélice (D, rpm, ηo si figura), reductor; condición a la que se refiere "150 L/h a 22 kn" (carga, potencia % y mar). Verificar el original: A4 solo vio la fila de `buques_modelo.csv`.
+2. Curvas de consumo específico a carga parcial (50–100 %) de Scania DI13 y Volvo D16MH (hoy solo g/kWh a plena carga: 217–228 Scania, 192 MAN).
+3. Tablas de la serie NTUA (C_R numérico) si existen en otras publicaciones de Grigoropoulos & Loukakis (el PDF solo trae gráficos; mi lectura es visual ±3–4 %); y Series 62 / Compton para contraste adicional.

@@ -1,0 +1,56 @@
+=== 1. Resistencia total a 21 kn, Delta 35,234 t (plena carga) ===
+Savitsky acotado (b 5,15; beta 19,14; tau 4.04 gr; Lk/Lw 1.00; acotado=True): R_casco 35.6 + apend. 12 % 4.3 + aire 1.4 = R_tot 41.3 kN ; PE 446 kW ; R/W 0.1195
+NTUA: Fn 0.781 (0,50-0,90 OK) ; C_DL 4.64 (serie <= 4,23: FUERA +10 %) ; L/B 3.50 (serie >= 4,00: FUERA) ; WS estatica 84.7 m2 (casco A3, T 0,978 m, asiento 0,235 gr)
+  Rn 1.773e+08; C_F(ITTC-57) 1.921e-3 ; C_A 0,4e-3
+  NTUA extrapolando C_DL y L/B (central)              : C_R 4.70e-3 ; R_casco 35.5 (Rf 11.8 + Rr 23.8) ; +12 % apend. + aire = R_tot 41.2 kN ; PE 445 kW ; dif. vs Savitsky -0.2 %
+  NTUA extrapolando solo C_DL (L/B 4,00)              : C_R 5.25e-3 ; R_casco 38.4 (Rf 11.8 + Rr 26.6) ; +12 % apend. + aire = R_tot 44.4 kN ; PE 479 kW ; dif. vs Savitsky +7.5 %
+  NTUA solo L/B extrapolado (C_DL saturado 4,23)      : C_R 4.16e-3 ; R_casco 32.8 (Rf 11.8 + Rr 21.1) ; +12 % apend. + aire = R_tot 38.2 kN ; PE 412 kW ; dif. vs Savitsky -7.6 %
+  NTUA sin extrapolar (C_DL 4,23, L/B 4,00) = cota baja: C_R 4.68e-3 ; R_casco 35.4 (Rf 11.8 + Rr 23.7) ; +12 % apend. + aire = R_tot 41.1 kN ; PE 444 kW ; dif. vs Savitsky -0.5 %
+Mercier-Savitsky (ie 10 gr [EST], AT/AX 0,5; S 84.7 m2, L mojada 15.5 m; Fn_V 1.91): R_casco 49.5 -> R_tot 56.8 kN (+38 % vs Savitsky) ; A4-09 informo 64,8 kN a Delta 34,9 t.
+Relacion R/W: Savitsky 0.120 ; NTUA 0.119 ; M-S 0.164.
+
+=== 2. Cadena R -> P_E -> P_B -> consumo (Savitsky, igual que C0-07/08) ===
+eta_total = eta_o 0.58 x eta_S 0.98 x eta_G 0.97 = 0.551 ; P_E 446 kW -> P_B calma 809 kW -> con margen 15 % 930 kW
+Consumo: calma/limpio 9.75 L/MN (205 L/h) ; de servicio 11.21 L/MN (235 L/h)  [sfoc 0,215]
+Carga del motor (1 038 kW): calma 78 % ; servicio 90 %
+  con NTUA central: P_B calma 807 kW ; servicio 929 kW ; MCR req. (/0,90) 1032 kW ; consumo servicio 11.18 L/MN
+  con NTUA sin extrapolar: P_B calma 805 kW ; servicio 926 kW ; MCR req. (/0,90) 1029 kW ; consumo servicio 11.16 L/MN
+
+=== 3. Que implica el dato BWB 20 WP (150 L/h a 22 kn) ===
+  sfoc 0.200 kg/kWh -> P_B = 150 x 0,85 / sfoc = 638 kW al eje = 67 % de 956 kW
+  sfoc 0.215 kg/kWh -> P_B = 150 x 0,85 / sfoc = 593 kW al eje = 62 % de 956 kW
+  sfoc 0.225 kg/kWh -> P_B = 150 x 0,85 / sfoc = 567 kW al eje = 59 % de 956 kW
+  150 L/h / 22 kn = 6.82 L/MN ; 3 000 L / 150 L/h = 20 h x 22 kn = 440 MN (ficha '>400 MN': consistente; es consumo SIN reserva)
+  Otros BWB (buques_modelo.csv): 17 WP 2 800 L / 250 MN a 25 kn = 11.2 L/MN ; 22 WP 3 000 L / ~300 MN a 25 kn = 10.0 L/MN
+  Escala de velocidad q ~ V^2: 6,8 L/MN a 22 kn -> a 25 kn 8.8 L/MN (compatible con 10-11 L/MN de 17/22 WP a 25 kn) ; a 21 kn 6.2 L/MN
+  Nuestro consumo calma/limpio a 21 kn: 9.75 L/MN ; a 22 kn (V^2) 10.70 L/MN
+
+Casco A3 mas liviano (Savitsky acotado, LCG 0,43 Lw, KG 1,75 m), 22 y 28 kn; P_B = P_E/eta_tot (eta_o 0,58) y con eta_o 0,65
+ Delta t    T m  R22 kN  PB22 .58   L/h  L/MN | PB22 .65 L/MN s.200 | PB28 .58 PB28 .65 | NTUA R22 NTUA PB22 .65
+    22.0  0.803    27.7       568   144  6.53 |      507       5.42 |      898      801 |     26.3           482
+    24.0  0.833    29.7       609   154  7.00 |      543       5.81 |      948      846 |     28.1           514
+    26.0  0.862    31.7       651   165  7.48 |      581       6.21 |     1000      892 |     30.1           551
+    28.0  0.890    33.8       695   176  7.99 |      620       6.63 |     1053      940 |     32.3           591
+    30.0  0.917    36.0       740   187  8.50 |      660       7.06 |     1108      988 |     35.0           642
+    32.0  0.943    38.3       786   199  9.04 |      702       7.50 |     1164     1038 |     37.8           693
+    35.2  0.984    42.1       865   219  9.95 |      772       8.26 |     1258     1122 |     42.4           777
+  (para que 'vmax 28 kn' sea posible con 956 kW al eje, PB28 debe ser <= 956 kW)
+Delta de BWB que reproduce 150 L/h a 22 kn con el modelo A4 (casco A3 mas liviano; BWB es 3 % mas corto: simplificacion):
+  eta_o 0.58, sfoc 0.215: P_B objetivo 593 kW -> Delta implicito 23.2 t
+  eta_o 0.58, sfoc 0.200: P_B objetivo 638 kW -> Delta implicito 25.4 t
+  eta_o 0.65, sfoc 0.215: P_B objetivo 593 kW -> Delta implicito 26.6 t
+  eta_o 0.65, sfoc 0.200: P_B objetivo 638 kW -> Delta implicito 28.9 t
+
+=== 4. Cascada de consumo: 11,2 L/MN (A4, 21 kn) -> comparable con BWB (6,8 L/MN, 22 kn) ===
+  0. A4: servicio (margen 15 %), eta_o 0,58, sfoc 0,215, Delta 35,2 t    P_B   930 kW sfoc 0.215 V 21.0 -> 11.21 L/MN ( 235 L/h)
+  1. sin margen de servicio (calma, casco limpio)                        P_B   809 kW sfoc 0.215 V 21.0 ->  9.75 L/MN ( 205 L/h)
+  2. eta_o 0,65 (helice bien adaptada, [EST] practica 0,60-0,70)         P_B   722 kW sfoc 0.215 V 21.0 ->  8.70 L/MN ( 183 L/h)
+  3. sfoc 0,205 (motor al 70-80 % de carga, [EST]; banda 192-225)        P_B   722 kW sfoc 0.205 V 21.0 ->  8.29 L/MN ( 174 L/h)
+  4. Delta 28 t (carga ligera, [EST]) a 21 kn                            P_B   575 kW sfoc 0.205 V 21.0 ->  6.60 L/MN ( 139 L/h)
+  5. misma condicion a 22 kn (velocidad de la cifra BWB)                 P_B   620 kW sfoc 0.205 V 22.0 ->  6.79 L/MN ( 149 L/h)
+  BWB 20 WP (ficha): 150 L/h a 22 kn (P_B implicito con sfoc 0,205)      P_B   622 kW sfoc 0.205 V 22.0 ->  6.82 L/MN ( 150 L/h)
+
+=== 5. Decision de potencia y consumo ===
+Potencia: Savitsky (R 41.3 kN) y NTUA central (R 41.2 kN, -0.2 %) coinciden dentro de la incertidumbre (+-5 %); M-S (57 kN) queda +38 % y NTUA no lo respalda.
+  MCR requerida se mantiene: PB_serv 930 kW ; MCR 1034 kW ; instalada 2 x 519 = 1 038 kW. Con NTUA central la requerida seria 1032 kW (-0.2 %).
+Consumo: (i) DISENO/TANQUES (servicio, margen 15 %, sfoc 0,215, plena carga): 11.2 L/MN (235 L/h) -> autonomia 4 083 L / 11.21 = 364 MN (con reserva 20 %: 304 MN) ; (ii) ESPERADO (calma, limpio, plena carga): 9.7 L/MN (205 L/h).

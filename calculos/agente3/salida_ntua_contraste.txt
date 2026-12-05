@@ -1,0 +1,31 @@
+L/B  CDL  LWL/BWL BWL/T   CB   S/sqrt(V*L)  LCG/LWL(s.med.) LCB desde espejo (a: med=LWL/2 ; b: med=LOA/2)
+4.00 3.00(3.00)  4.32   6.10  0.342   3.31    -14.5 %      0.355 / 0.399
+4.00 3.62(3.62)  4.29   5.66  0.376   3.20    -14.5 %      0.355 / 0.398
+4.00 4.23(4.23)  4.30   5.15  0.402   3.08    -14.4 %      0.356 / 0.396
+4.75 2.23(2.23)  5.13   6.03  0.354   3.30    -14.6 %      0.354 / 0.399
+4.75 3.00(3.00)  5.11   5.14  0.402   3.09    -14.2 %      0.358 / 0.398
+4.75 3.62(3.62)  5.09   4.88  0.458   2.95    -14.0 %      0.360 / 0.396
+4.75 4.23(4.23)  5.09   4.22  0.463   2.86    -13.7 %      0.363 / 0.396
+5.50 2.23(2.25)  5.93   5.11  0.404   3.09    -13.8 %      0.362 / 0.401
+5.50 3.00(3.00)  5.93   4.36  0.460   2.89    -13.8 %      0.362 / 0.396
+5.50 3.62(3.62)  5.90   3.85  0.486   2.78    -13.3 %      0.367 / 0.397
+5.50 4.23(4.23)  5.91   3.47  0.513   2.71    -12.9 %      0.371 / 0.398
+4.00 3.00(3.01)  4.32   6.07  0.341   3.31    -14.5 %      0.355 / 0.399
+5.50 1.61(1.62)  5.93   6.08  0.345   3.33    -14.6 %      0.354 / 0.400
+5.50 1.00(1.03)  6.11   7.29  0.280   3.62    -14.0 %      0.360 / 0.417
+
+Rangos serie (solo modelos con CDL 3.00-4.23, i.e. comparables con el nuestro):
+  LWL/BWL      4.289 - 5.925
+  BWL/T        3.472 - 6.100
+  CB           0.341 - 0.513
+  LCB/Lw (a)   0.355 - 0.371
+  LCB/Lw (b)   0.396 - 0.399
+
+Casco actual: CDL = V/(0.1 Lw)^3 = 4.59 ; Lw/bwl 3.69 ; LOA/B(trancanil 6,00) 3.50 ; LOA/b(pantoque 5,45) 3.85 ; LOA/Lw 1.077 (serie 2.292/2.145 = 1.069)
+  Fn_L = 0.78 (serie: pre-planeo 0.50-0.90)
+
+Trim estatico: 11,9 cm sobre Lw=19,5 m -> 0.35 gr (NTUA: variaciones ~0,5 gr no afectan significativamente R; trim por proa 0,8 gr reduce R, trim por popa 0,5 gr la aumenta)
+Mover LCG a proa 0.32 m (= 1.7 % Lw) anula el trimado; con Delta 34,88 t: momento 11.3 t.m (p.ej. 4,1 t de combustible 2,8 m a proa)
+
+Fig.6 (CDL 3.00, Fn 0.78): R/D doble pantoque sin spray rails ~0.108; pantoque simple (Series 62, Deep-V) con rails ~0.113-0.118 -> ventaja ~4-8 %
+  Nuestro Savitsky acotado: R/D = 41.9/(35.23*9.807) = 0.121
