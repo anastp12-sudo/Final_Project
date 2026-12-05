@@ -1062,3 +1062,33 @@ Alcance: A3-05, A3-07, A3-08, A3-11, A3-14, A3-24, R-07/R-08, `valores_finales_C
 
 ### Debate con Agente 4 (auditoría R²)
 Propuestas para ratificar/objetar: (i) reclasificación de B y D como decisiones de diseño con los fundamentos de la tabla; (ii) A4 revise A4-03 (regresión de potencia, informar R²) y verifique β ±2°; (iii) A4 confirme el ancho interior mínimo de cabina contra B = 6,00 m. Estado: propuesta.
+
+
+---
+# A3-84…87 – Debate con Agente 4, revisión de A4-63…67 (auditoría R², Agente 3, 2026-12-05)
+Reproducir: `cd calculos/agente3 && python3 -I c05_debate_a4_63_67.py` (salida `salida_c04/debate_a4_63_67.txt`). Recalculado por mi cuenta con `casco.py`, `arreglo_general.json` y `potencia.py` (solo la cadena de potencia de A4). Sin commit ni push.
+
+## Debate con Agente 4 (A3-84…87)
+
+### A3-84 | A4-63/64 | Casco Al 14,33 → 12,5 t — estado: **acordada con A4, con condiciones** (valor de diseño 12,5 t; banda 10,9–14,3 t)
+- Áreas: fondo 86,5 / costados 71,8 / cubierta 107,8 m² (266 m²): **coinciden con A4**. Espesores por panel (misma forma que ISO 12215-5, k2 ≈ 0,5, σd = min(0,6·240; 0,9·125) = 112 MPa [EST de memoria: ISO 12215-5 no está en `fuentes/`, **[NV]**]): fondo 5,2–6,8 mm, costado 3,7–5,0, cubierta 2,6–3,6 con las presiones [EST] de A4. Los 8/6/5 mm centrales ya incluyen el mínimo de armado/corrosión (4–5 mm): razonables. Presiones de slamming [EST]: **no verificadas**; son la mayor incertidumbre.
+- Rigidizadores por conteo (longitudinales 0,35–0,40 m, 2,0/1,5 kg/m; marcos cada 1,0 m, 4 kg/m): 1,17 + 1,02 = **2,19 t** (A4 central 2,02). Mi central: **11,0 t** (A4 10,85, +2 %). Se reproduce.
+- Omisiones (brazolas/regala, vigas del parche de extracción 2,2 × 1,3 m y cáncamos, bancadas reforzadas, basamentos de ejes/timones, mamparos de tanque): +8…+15 % ⇒ **11,9–12,7 t**. Coincido: **12,5 t = valor esperado corregido, no "extremo alto"**. Densidad 47 kg/m² de envolvente (41 central; 54 la vigente [sin fuente de comparación]).
+- **Adoptar 12,5 t con banda 10,9–14,3 t.** Condiciones: (i) se mantiene el margen de rosca 15 % (no recortarlo); (ii) el peso sigue [NV] hasta verificar con ISO 12215-5/12216 (A2) en C3; (iii) los tanques y la potencia se verifican también con el caso 14,33 t (cota superior).
+- Efecto (mi cálculo, hull −1,83 t + margen −0,27 t): **Δ plena 34,49 t (−2,11 t)**; LCG 8,215 m (8,253), KG 1,863 m (1,837: sube porque el casco bajo z 1,35 sale); **T casco 0,975 m (1,002; −27 mm)**; LCB 8,390 m (0,4302 Lw); LCG−LCB −0,90 % Lw, **asiento −0,20°** (≤ 0,5° A3-80 ✓; el criterio ±1 % Lw sigue cumpliendo); KMt 4,661, **GMt 2,798 m** (2,858). Tanque 4 315 L: reserva 31 % (A4-65) en lugar de 23 %.
+
+### A3-85 | A4-65/66 | Potencia: 2 × 551 kW — estado: **acordada con A4, con condiciones**
+- Reproduzco la cadena: v9 (14,33 t) MCR req. **1 078 kW** (η_o 0,58) / 1 137 (0,55) / 1 008 (0,62) / 962 (0,65); con 12,5 t: R 40,4 kN, **1 012 / 1 068 / 947 / 903 kW**; 12,5 t + rosca +10 %: 1 109 kW. **Coincido en la banda 0,9–1,15 MW** y en que 519 kW no es rating de catálogo.
+- **Ratifico 2 × 551 kW (1 102 kW)** porque cubre 1 078 (η_o 0,58, casco vigente) y 1 109 (casco 12,5 t + rosca +10 %: −0,6 %, límite). Condición: confirmar el rating 551 kW **de un motor concreto**: `motores_preliminar.md` solo documenta 551 kW para el D16MH (según BWB; F09 muestra 478) y para el DI13 solo "331–772 kW por rating" sin 551 explícito ⇒ **[NV]**; si el fabricante solo da 478 o 589/662, la decisión pasa a C2. Dos plantas de 478 (956 kW) NO cubren ni el caso favorable (1 012).
+- **Motor/reductor en mi sala de máquinas**: caja del conjunto 2,5 × 1,10 × 1,45 m (x 6,5–9,0, |y| 0,55–1,65, z 0,62–2,07, eje 7,85°) [EST A3-25]. Largo: DI13 ≈ 1,7 m [NV] + reductor angular ≈ 0,8 m [NV] ≈ 2,5 m: justo. Alto: luz a cubierta sobre la caja 0,38–0,39 m ✓. Ancho: el casco en z 0,62 tiene semimanga 1,55–1,62 m < 1,65 de la caja: la esquina inferior externa de la caja **invade el forro 0,03–0,10 m**; sólo se salva porque el cárter es más angosto que el bloque (≈ 0,6–0,7 m ⇒ |y| ≤ 1,45) [NV: plano del fabricante]. **Peso**: 1,295 t/motor (F04) + reductor 0,25–0,45 t: el 2,958 t vigente cabe en la banda; acepto 2,59 t + [NV] como A4 (±0,3 t, ±1 % Δ). Incluir en la caja el reductor angular de 551 kW es [NV].
+- Condición: C2 verifica η_o con diagrama de la hélice; el consumo/tanque se calcula con la potencia demandada, no la nominal (A4-66).
+
+### A3-86 | A4-64/65 | β ±2° y ancho de cabina — **calculado por A3**
+- **β ±2° (mid, 0,2–0,8 Lw; casco sin re-ajustar, orden de magnitud)** a Δ 36,6 t: β−2: T 0,963 m, KMt 4,805, GMt 2,968, R 41,8 kN, MCR 1 046 kW; β base (20° mid / 19,14° en CG): T 1,002 / 2,858 / 43,0 kN / 1 078; β+2: T 1,041 m, KMt 4,390, GMt 2,553, R 44,4 kN, MCR 1 111 kW. Efecto: ±3 % en R/MCR, ±0,04 m en T, GMt −0,31/+0,11 m; LCB ±0,001 Lw. No gobierna; menor β eleva la aceleración vertical (A3-54/56). Queda como decisión de diseño con sensibilidad declarada.
+- **Cabina**: interior 3,00 m (y_int 1,50) = pasillo central 0,70 + 4 butacas × 0,45 + 2 × 0,25 m (butaca contra el costado); exterior 3,20 m; pasillo lateral de cubierta 1,37–1,40 m ≥ 0,70 (4.4) en x 7,5–12,1 m. **B mínimo por cabina + pasillos = 4,60 m ≪ 6,00 m**: la cabina cabe holgadamente y NO gobierna B; B lo fijan Lw/b 3–5 (4.3.1.3), la sala de máquinas (motores ±1,65, tanques |y| ≤ 3,20) y GMt. Escalera ESC_SM en el pasillo central 0,70 m: abertura de piso 0,70 (útil 0,60); pie entre motores deja 0,25 m a cada motor [A3-60]. La reclasificación de B como decisión de diseño se ratifica sobre estos hechos.
+
+### A3-87 | A4-67 | Tabla de auditoría — estado: acordada con A4, con dos correcciones
+(i) casco: rotular "valor de diseño 12,5 t, banda 10,9–14,3 t [EST P y omisiones]", no "extremo alto"; (ii) potencia: rating 551 kW [NV] por motor concreto. El resto de la tabla coincide con mi auditoría (B/D decisiones de diseño; sin regresión como dato).
+
+### Para el Agente 4
+Si se adopta 12,5 t: (1) masas: casco 12,5 t en x 8,97/z 1,35 (sin cambio de centro), margen 15 % proporcional; (2) arreglo: sin cambios de espacios; tanques sin cambio de tamaño (4 315 L), reserva 31 %; (3) regenerar `condiciones_carga` con Δ 34,49 t, T 0,975 m, LCG 8,215, KG 1,863, GMt 2,80; (4) motores: caja 2,5 × 1,10 × 1,45 m y eje 7,85° sin cambio; reserva de 0,03–0,10 m de interferencia del forro con la esquina inferior (cárter [NV]). Pedido a A2: planos DI13/D16MH + reductor (L, A, H, cárter, rating 551 kW), ISO 12215-5 (presiones de diseño y σ de 5083-H116 soldado).
