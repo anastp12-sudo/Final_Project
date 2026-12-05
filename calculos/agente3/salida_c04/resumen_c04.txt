@@ -18,18 +18,22 @@ pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libr
 combustible: zonas laterales E2 = 5.10 m3 brutos (2 x 2.55) -> con 5 % de estructura/expansion 4.85 m3 vs 4,30 m3 (4 298 L) de A4-11: cabe
 --- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
 paso entre filas 1.020 m = 620 (ocupacion) + 400 mm (entre personas) >= 120 mm al respaldo siguiente: OK
-pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.76, entre tripulantes 0.60: OK
+pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.71, entre tripulantes 0.70 (escotilla abierta) / 1.43 (cerrada), frente a consola 0.73 (todos >= 0,70): OK
 altura libre interior: 2.00 m (piso 2.95 -> cielorraso 4.95) >= 1,98: OK
 umbral de puertas exteriores (piso de cabina - cubierta) en puertas (x=7,5 y 10,55) 0.492 m >= 0,45 m (Ord. 4.5, Rio de la Plata exterior); puerta de popa 0,50 m (reduccion permitida 50 mm en mamparo popel)
-salidas: popa (crujia, 0,70 m), laterales proa (0,70 m, x=10.55), techo 0,275 m2: OK
---- Visibilidad desde el puesto del patron (ojos x=11.15 z=4.50): altura minima visible sobre cubierta [m]
-  hacia proa: {'14.0': 0.524, '15.0': -0.01, '16.0': -0.552, '17.0': -1.108, '18.0': -1.68, '19.5': -2.581}
-  hacia popa: {'0.5': -0.049, '1.5': 0.161, '3.0': 0.47, '5.0': 0.87, '7.0': 1.259}
+salidas: puertas popa (crujia) y laterales x=10.55 (0,70 x 1.95 m, abren hacia afuera), ventanas de escape a proa x 11,50-12,10 (0,60 x 0,80), techo 0,36 m2: OK
+--- Visibilidad desde el puesto del patron (ojos x=11.10 z=4.50): altura minima visible sobre cubierta [m]
+  hacia proa: {'14.0': 0.547, '15.0': 0.029, '16.0': -0.498, '17.0': -1.037, '18.0': -1.593, '19.5': -2.47}
+  hacia popa: {'0.5': -0.078, '1.5': 0.135, '3.0': 0.45, '5.0': 0.857, '7.0': 1.254}
   => cabeza y torso de personas de pie (altura 1,0-1,7 m) visibles en toda el area de proa (x>=14) y de popa (x<=7); los pies quedan ocultos en los primeros metros: refuerzo con camara de popa y ventanas laterales bajas
 --- Cubierta --- anchos libres de pasillo lateral (de cabina a pasamanos/trancanil): [(3.5, 2.898), (6.0, 2.9), (7.5, 1.3), (10.0, 1.3), (12.0, 1.275), (13.0, 1.226)]
 minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
 area libre de embarco de popa x=0..7.0: 39.4 m2 ; de proa x=13.5..20,0: 25.3 m2
 puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.5 m
+evacuacion [EST] central: 71 s (<= 180 s; margen 109 s)
+evacuacion [EST] pesimista: 123 s (<= 180 s; margen 57 s)
+evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
+evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
 con este arreglo       : Delta 34.88 t  LCG 8.20 m (0.420 Lw)  KG 1.84 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.19 m (-1.0 % Lw)

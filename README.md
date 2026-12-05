@@ -20,7 +20,8 @@ Proyecto final de Ingeniería Naval: diseño de una lancha para transporte de pr
 | `equipo/decisiones_agente4.md` + `calculos/agente4/` | Decisiones de diseño y cálculos | Agente 4 – Analista B |
 | `entregables/Cx/` | Informes (.docx/.md), planos (.dxf/.pdf), modelos | Agente 5 – Entregables |
 | `equipo/revisiones_agente5.md` | Observaciones de revisión | Agente 6 – Revisor |
-| `.claude/agents/` | Definición de los 6 agentes | Coordinación |
+| `equipo/verificaciones_agente7.md` + `calculos/agente7/` | Verificación independiente de cálculos y normativa | Agente 7 – Verificador |
+| `.claude/agents/` | Definición de los 7 agentes | Coordinación |
 
 Todos los agentes pueden **leer** todo el repositorio; solo **editan** lo indicado en la columna "Dueño".
 
@@ -33,7 +34,7 @@ Las consignas piden MS Word, AutoCAD y Maxsurf. En este entorno se usan equivale
 ## Etapas
 | Etapa | Tema | Estado |
 |---|---|---|
-| C0 | Proyecto básico | en curso |
+| C0 | Proyecto básico | en revisión final |
 | C1 | Cuadernillo de estabilidad | pendiente |
 | C2 | Diseño de propulsión | pendiente |
 | C3 | Diseño de la estructura | pendiente |

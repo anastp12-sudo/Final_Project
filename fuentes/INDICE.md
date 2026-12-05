@@ -12,6 +12,11 @@
 | F08 | `F08_NTUA_3_Olas_regulares_2010.md`: RAOs de heave, cabeceo y aceleración (CG y proa) Fn 0,34 y 0,68, Tabla 1 con BWL/CB/B/T/LCG; relación con art. 4.3.3.2 Ord. 4-17 | Ficha de paper | 4.3.3, C0.2.2 |
 | F09 | `F09_BWB_Pilot_20_22_WP.md`: datos BWB Pilot 20 WP / 22 WP / Patrol 22 WP (desplazamiento ~33 y ~40 t, calado 1,4 y 1,6–1,75 m, consumo 150 L/h a 22 kn verificado como dato de astillero sin condición), GA solo en PDF (pp. 18–21, 32–35) | Ficha de buque modelo (URLs) | C0.1.3, C0.1.6, A3-31..34 |
 | F10 | `F10_consumos_lanchas_practicos.md`: consumos de 10 lanchas 15–23 m (6,4–8,6 L/MN) vs 11,2 L/MN adoptado | Contraste de consumo | C0.2.9, A3-34 |
+| F11 | `F11_HSC_Code_cap4_escape.md`: HSC 2000 cap. 4.7.x (2 salidas, pasajes >= 900/700/600 mm, sala de máquinas < 5 m una salida) | Normativa (analogía; V-extracto) | auditoría N-10/11/15/21/31 |
+| F12 | `F12_SOLAS_II2_reg13_escape.md`: SOLAS II-2/13.4 (escalas 800x800, 5 m, < 1000 GT dispensa) | Normativa (analogía; V-extracto) | N-10, N-11, N-36 |
+| F13 | `F13_ISO_14122-3_9094_15085_parcial.md`: g+2h 600-660 verificado; ángulos/ancho/pasamanos/escotilla 9094 NV | Normas ISO (parcial) | N-02..N-09, N-12, N-13 |
+| F14 | `F14_PNA_ordenanzas_busqueda.md`: Ord. 3-19, 3-02 sin cifras; Anexos 16/17 de 3-19 pendientes | Normativa PNA | N-19, N-21 |
+| F15 | `F15_Workboat_Code_3_pendiente.md`: no se pudo leer cap. 6 y 15 | Pendiente | N-09..N-11, N-19 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F10 agregadas).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F15 agregadas).

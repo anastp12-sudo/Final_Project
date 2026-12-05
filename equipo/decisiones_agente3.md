@@ -648,3 +648,89 @@ Reproducir (desde `calculos/agente3/`): `python3 c03_ajuste.py && python3 c03_ge
 - Fuente verificable de habitabilidad: MLC 2006 A3.1 / reglamentación PNA de alojamiento de embarcaciones menores, ISO 9094 (cocina y fuego), ISO 10239 (GLP, para sustentar que se descarta), y la potencia del grupo electrógeno de las lanchas modelo.
 ### Debate con Agente 4
 - A4: (a) ¿absorbe los 0,391 t en el margen o suma a rosca? (b) ¿ratifica P1 (A3-35) y recalcula KMt/GMt en la tabla canónica? (c) ¿potencia del GEN para 2,4 kW de cocina?
+
+
+---
+# A3-41…A3-48 – Corrección del arreglo por la auditoría normativa de A5 (N-01…N-47) (Agente 3, 2026-12-05)
+Reproducir (desde `calculos/agente3/`): `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c04_valores_finales.py`. Nuevo: `c04_evacuacion.py` (llamado por `c04_arreglo.py`), `salida_c04/evacuacion_c04.csv`. Salidas actualizadas: `arreglo_general.json` (claves nuevas `escaleras[*]` con peldaños, `locales_alturas_netas`, `evacuacion`, `nuevos_items_A3_41_para_A4`), `mamparos_espacios.csv`, `verificaciones_c04.csv` (65 cumplen; 1 incumple, ya conocida: cobertura de hélice 0,35 D), `croquis_arreglo_c04.png`. Estado de todas: **propuesta** (pendiente de A4/A5). Fuentes usadas: `fuentes/F11` (HSC cap. 4), `F12` (SOLAS II-2/13), `F13` (ISO 14122-3 parcial; confirmado solo 600 ≤ g + 2h ≤ 660 mm), todas "V-extracto" y por **analogía** (no obligatorias para una lancha de 11 personas); Workboat Code y alto de puertas/escotillas de escape: no encontrados (F15 pendiente) → se adoptan valores [EST] declarados. Criterio de persona: 1,80 m con casco/chaleco, cuerpo a 0,30 m hacia el lado del pie (A5), margen horizontal ≥ 0,10 m y vertical ≥ 0,05 m.
+
+## A3-41 | N-02…N-07 | Escaleras de cabina (ESC_SM y ESC_ALOJ) — estado: propuesta
+| | ESC_SM (cabina → sala de máquinas E3) | ESC_ALOJ (cabina → alojamiento E4) |
+|---|---|---|
+| Rango z | 2,95 → 0,70 (2,25 m) | 2,95 → 0,38 (2,57 m) |
+| Peldaños | 10 contrahuellas h = 0,225 m, huella g = 0,18 m | 11 contrahuellas h = 0,2336 m, g = 0,14 m |
+| g + 2h | **0,630 m** ∈ [0,600; 0,660] (ISO 14122-3 cl. 5.1) | **0,607 m** ∈ [0,600; 0,660] |
+| Pendiente (valor único) | **51,3°** (antes 48,4/49,6/50/56°) | **59,1°** (antes 63,2°) |
+| Tipo | escala de peldaños (stepladder, 45–75°), antideslizante | ídem; ambas con pasamanos a ambos lados, Ø 32 mm, 0,95 m normal a la línea de peldaños, prolongados 0,30 m sobre el piso desde el **borde superior** (N-13) |
+| Ancho libre | 0,60 m (abertura 0,70 m) | 0,60 m (antes 0,56; abertura 0,70 m) |
+| Sentido / pie | baja hacia popa, tope x 9,95, pie x 8,15 entre los motores | baja hacia proa, tope x 10,40, pie x 11,94 |
+| Abertura del piso de cabina | x 7,95–9,95 × y ±0,35 | x 10,40–12,00 × y −0,45…+0,25 (1,60 × 0,70 m, 2 hojas) |
+| Abertura en cubierta/trunk | x 7,70–9,95 | x 10,40–12,30 |
+| Libre vertical sobre cada peldaño | **2,225 m** ≥ 1,90 | **2,234 m** ≥ 1,90 |
+| Cabeza (margen horizontal / holgura vertical mín.) | **0,144 m / 0,051 m** (antes ≈ 0) | **0,134 m / 0,052 m** |
+- Cálculo en `escalera_incl()` (400 posiciones de pies a lo largo de la línea de peldaños; cabeza contra viga de cubierta z_d − 0,09, cara inferior del piso de cabina 2,85 y cielorraso). La abertura del piso y el trunk de cubierta (el vacío entre cubierta 2,455 y piso 2,95 se encaja con paredes) cubren toda la trayectoria; en el pie de ESC_SM se puede estar erguido (el trunk llega 0,15 m a popa de la cabeza), aunque E3 solo mida 1,66 m netos.
+- **N-07**: la abertura ya no pisa T2: se **reubicaron los tripulantes** (respaldos x 10,85, −0,05 m; T1 y = +1,175; T2 −0,70; T3 −1,15; T2–T3 contiguos como las butacas de prácticos). Pasillos: transversal 0,71 m; entre tripulantes **0,70 m con la escotilla abierta / 1,43 m cerrada**; frente a la consola 0,73 m (todos ≥ 0,70, 4.6.2.4; N-15, N-16, N-17). Rellano compartido entre ambas aberturas: 0,45 m (x 9,95–10,40); no se abren a la vez.
+- **N-05/N-08**: tapas con traba, cerradas en navegación, se abren solo en puerto; la abertura de ESC_SM coincide con el pasillo central (0,70 m); cuando está cerrada el pasillo es continuo. Sin choque con butacas, consola, cocina ni toilette (verificado numéricamente). El pozo TSL (x 8,8–9,4) queda bajo la escala.
+- **N-01**: el salto cubierta→cabina (0,484–0,494 m) se mantiene en un solo paso (4.4.2.1 prohíbe peldaños exteriores); se agregan 2 agarraderas verticales de 0,40 m (0,9–1,3 m de altura) a cada lado de cada puerta, barra en el marco y umbral antideslizante (`cubierta.agarraderas_puertas`).
+
+## A3-42 | N-09, N-10, N-11, N-36 | Escapes y segunda vía de locales técnicos — estado: propuesta
+- **ESC_EMERG** (alojamiento → cubierta): 0,70 × 0,70 m = 0,49 m² (≥ 0,25 de 4.6.2.5 y ≥ 500 × 700 por analogía con 4.6.2.6); escala vertical de 8 peldaños cada 0,276 m, ancho 0,50 m, libre detrás 0,15 m, en x 13,80 contra BH4; a 1,86 m del pie de ESC_ALOJ (HSC 4.7.12: dos vías separadas). Escala vertical: ISO 14122-4 **no verificada**, valores [EST].
+- **ESC_E3** (nueva, segunda salida de la sala de máquinas): escotilla de escape enrasada 0,70 × 0,70 m a la cubierta de popa en x 5,55–6,25, escala vertical contra BH2 (x 5,70), en el pasillo central entre motores; separada 2,45 m del pie de ESC_SM. **ESC_AUX2** (nueva, E2 con CO₂ fijo): escotilla 0,70 × 0,70 en x 2,05–2,75, escala contra BH1 (x 2,15); ESC_AUX se amplía a 0,70 × 0,70 (x 4,35); separación 2,20 m.
+- **Norma encontrada (F11, F12, analogía, V-extracto)**: HSC 4.7.17 y SOLAS II-2/13.4.2.3 aceptan **un solo medio** de escape en un espacio de máquinas < 5 m de largo (≈ 5 m) sin entrada de rutina; E3 mide 4,5 m y E2 3,5 m. Se adoptan igualmente **dos vías** (el pedido de A5 y la presencia de CO₂ en E2), a costa de 0,07 t [EST]. E1 y E5/E6 (2,0 m, pañoles, sin presencia permanente, sin CO₂) mantienen una sola vía, justificadas por esa misma regla (entrada ocasional, 4.7.18). Falta dato: tamaño de escotilla de escape (no hay valor en F11–F12): se adopta 0,70 × 0,70 [EST].
+- Todas las tapas en cubierta de embarco: **enrasadas, estancas, sin brazola** (R-12); las notas de ESC_POP/ESC_AUX ya no dicen "brazola 450" (N-37). ESC_PP movida a y = −0,70 para no pisar la cuna de la balsa (y ≥ −0,35).
+- 4.4.1: toda abertura bajo cubierta es tapa al ras o está dentro del casillaje (trunk de ESC_SM/ESC_ALOJ bajo el piso de cabina).
+
+## A3-43 | N-19, N-21, N-31, N-33, N-12, N-40 | Puertas, ventanas de escape, techo — estado: propuesta
+- **Puertas** (popa crujía y laterales x 10,55): ancho libre 0,70 m, **alto 1,95 m** (antes 1,85–1,90; cabina neta 2,00 m), umbral 0,484–0,494 m ≥ 0,45 m (4.5), abren **hacia afuera** (ruta de evacuación); las laterales con la hoja abatida 180° contra el casillaje y retén, dejando 1,23 − 0,06 = 1,17 m de pasillo lateral (a 90° quedarían 0,53 m < 0,70, 4.4.2.3). Accionamiento desde ambos lados, cartel fotoluminiscente, iluminación de emergencia 12/24 V y vidrio inastillable (4.6.2.7): especificados; el equipo es de C4.
+- **Salida a proa del último asiento (N-31)**: dos **ventanas de escape destacables** de 0,60 × 0,80 m (≥ 500 × 700, 4.6.2.6; 4.6.2.5 admite una ventana destacable) a ambos lados en x 11,50–12,10 (antes del chaflán de 12,1), con antepecho 0,40 m, bisagras a proa y maniguetas. No se usó una puerta porque el umbral en x ≥ 11,9 baja de 0,45 m (0,450 en x 11,9; 0,441 en x 12,1; verificado) y T1 está contra la pared. Total: 3 puertas + 2 ventanas + techo.
+- **S_TECHO** 0,60 × 0,60 = 0,36 m² (antes 0,275), brazola 0,45 m, **acceso interior por escala rebatible** (7 peldaños cada ≤ 0,30 m, articulada en la tapa) y exterior por peldaño/agarradera sobre la brazola; **escala exterior** (babor, mamparo de popa, y = −1,25, ancho 0,45 m, peldaños ≤ 0,30 m, 2,60 m de altura): no reduce el pasillo lateral (1,23 − 0,30 = 0,93 m ≥ 0,70).
+- Mástil: tope z 8,05 m = **7,07 m sobre la flotación** (abatible) (N-30).
+
+## A3-44 | N-24…N-29 | Alturas netas y locales técnicos — estado: propuesta
+- **Viga única 0,09 m + revestimiento 0,01 m** en todo el arreglo. La inconsistencia 0,075/0,09 m de la auditoría: `c04_arreglo.py` y el JSON siempre usaron 0,09 (el mínimo 1,996 m sale de 2,465 − 0,09 − 0,38); no existe 0,075 en el código (se unifica y se documenta; el "2,00–2,12" de A3-36 era redondeo).
+- **Cabina neta 2,00 m** = techo 5,05 − viga 0,09 − revestimiento 0,01 − piso terminado 2,95 (margen 20 mm sobre 1,98; ductos HVAC solo en rincones |y| > 1,2 y luminarias embutidas: no reducen el pasillo; asegurar en C3 que la estructura de techo no supere 0,10 m, o subir el techo). **Alojamiento**: pasillo 1,996–2,125 m (margen 16 mm; criterio extendido, la 4-17 no lo exige allí); cuchetas 1,26 m libres.
+- **E1 1,42 m, E2 1,48 m, E3 1,66 m (erguido 2,15 m dentro del trunk), E5 1,51 m, E6 1,38 m netos**: son espacios **sin tránsito habitual** (acceso en puerto, sin puesto permanente); 4.6.2.8 habla de la cabina "donde transiten personas" y **no aplica**. Alternativa no adoptada para E3: casillaje bajo cabina hasta el piso (+0,48 m netos), a costa de estructura y masa.
+
+## A3-45 | N-23, N-34, N-46, N-47 | Cubierta — estado: propuesta
+- Pasamanos: tramos [0,30–1,0] y [2,2–17,0] (arranque en el extremo de popa), coinciden con la nota. Hongos de ventilación del alojamiento: **al techo de cabina** (x 12,4, y ±1,30, brazola 0,30 m), con ductos Ø 125 mm por los montantes de la consola, fuera de las áreas de embarco (R-12; N-38). Área de embarco de proa neta de la balsa: 25,3 − 0,98 = **24,3 m²** (las escotillas enrasadas no son obstáculo; los pasillos laterales ≥ 1,23 m no cambian).
+- Sin cambio (quedan para A4/A5): cámara de popa (N-46), cobertura de hélice 0,35 D (N-47, C2), cocina: detector/extintor (N-44, C4/C5), 4.8.3 con cabina sobre E3 (N-45, consulta a Prefectura), accionamiento eléctrico de puertas/ventanas (C4).
+
+## A3-46 | N-35 | Tiempo de evacuación — [EST], estado: propuesta
+`c04_evacuacion.py` (método de distancias, velocidades y flujo por puerta; MSC.1/Circ.1533 simplificado, **no verificado**). Asignación: P1–P4 → puerta de popa; P5–P6 → puerta lateral de babor; P7–P8 → puerta lateral de estribor; T1 → ventana de estribor; T2–T3 → ventana de babor; luego recorrido por el pasillo lateral hasta el puesto de reunión (x 14–16, babor). Parámetros [EST]: reacción 10 s (15), chaleco 30 s (60), velocidad en cabina 1,0 (0,7) m/s, en cubierta 0,8 (0,6) m/s, flujo 1,3 (1,0) p/(s·m), umbral 1,5 (3,0) s, ventana 6 (10) s, posicionado 5 (10) s.
+| Escenario | Tiempo | Margen sobre 180 s |
+|---|---|---|
+| central | **71 s** | 109 s |
+| pesimista | **123 s** | 57 s |
+| pesimista + puerta lateral de babor bloqueada | 123 s | 57 s |
+| pesimista + puerta de popa bloqueada | **126 s** | 54 s |
+Domina el tiempo de colocación del chaleco (30–60 s); es una estimación, no la prueba del Agregado 4 punto 6 (la hace la Prefectura, 4.6.2.11). Detalle: `salida_c04/evacuacion_c04.csv`.
+
+## A3-47 | Resumen por ítem de la auditoría
+N-01 agarraderas (A3-41) · N-02/N-03 unificado 51,3° y peldaños (A3-41) · N-04/N-07 abertura y cabeza (A3-41) · N-05/N-08 tapas con traba · N-06 ancho 0,60 m (A3-41) · N-09 escape 0,70 × 0,70 · N-10/N-11 (A3-42) · N-12/N-40 (A3-43) · N-13 pasamanos 0,95 m desde el borde superior · N-14 pasillo 0,70 m neto con apoyabrazos retráctiles · N-15 → 0,70/1,43 · N-16/N-17 0,71/0,73 · N-19/N-21 (A3-43) · N-23 (A3-45) · N-24…N-29 (A3-44) · N-30 · N-31 ventanas · N-33 especificado (equipo en C4) · N-34 · N-35 (A3-46) · N-37/N-38 · fuera de A3: N-39 (fabricante), N-44…N-47.
+
+## Para el Agente 4 (C0.4; cambios que mueven masas; ejes x desde espejo + proa, y + estribor, z desde línea base; masas [EST], **no** incluidas en los 0,391 t de A3-40: ver `nuevos_items_A3_41_para_A4`; total **+0,190 t**)
+| Ítem | Masa t | x | y | z |
+|---|---|---|---|---|
+| Trunk/tapa/peldaños de ESC_SM | 0,045 | 8,9 | 0 | 2,2 |
+| ESC_E3 (escotilla + escala) | 0,035 | 5,70 | 0 | 1,6 |
+| ESC_AUX2 | 0,030 | 2,15 | 0 | 1,7 |
+| ESC_AUX 0,70 × 0,70 | 0,005 | 4,35 | 0 | 1,7 |
+| 2 ventanas de escape | 0,040 | 11,8 | 0 | 3,8 |
+| Escalas de techo + brazola | 0,025 | 8,3 | −0,6 | 3,9 |
+| Agarraderas | 0,010 | 10,0 | 0 | 3,6 |
+- **Posiciones corregidas de ítems ya adoptados** (misma masa): ESCALERA_ALOJ x 10,9 → 11,2, y −0,10 (abertura 1,6 m); ESCAPE x 13,65 → 13,80 (0,70 × 0,70); VENT_ALOJ x 12,8 → 12,4, z 2,10 → 3,60 (hongos al techo). Butacas de tripulantes: x −0,05 m; y T1 +1,05 → +1,175, T2 0 → −0,70, T3 −1,05 → −1,15 (efecto en TCG ≈ −0,001 m, despreciable). El cierre de trimado de A3 (`cierre_trim_c04.txt`) se regeneró con las posiciones nuevas (los +0,19 t no están sumados: A4 decide si los absorbe en el margen, 13,3 % → ≈ 12,7 %, o los suma).
+- Pedido: comprobar con A4 si ESC_E3 (x 5,55–6,25, |y| < 0,35) interfiere con la bancada/cajas de aceite (x 3,55–4,15) o con tuberías de combustible; ESC_AUX2 (x 2,05–2,75) con GEN/TAB (|y| ≥ 0,55: libre).
+
+## Para el Agente 5 (cambios de plano)
+1. Perfil/plantas: **ESC_SM** baja **hacia popa** desde x 9,95 (z 2,95) a x 8,15 (z 0,70), 51,3°, abertura de piso x 7,95–9,95 × y ±0,35, trunk en cubierta x 7,70–9,95; **ESC_ALOJ** baja hacia proa desde x 10,40 a x 11,94, 59,1°, abertura x 10,40–12,00 × y −0,45…+0,25. Cotas de peldaños en `escaleras[*].peldanos`. Informe: unificar ángulos (51,3° y 59,1°; borrar 48,4/49,6/50/56/63°).
+2. **Tripulantes**: T1 (x 10,85–11,47, y +0,95…+1,40), T2 (y −0,925…−0,475), T3 (−1,375…−0,925); pasillos 0,71 / 0,70–1,43 / 0,73.
+3. Nuevas **escotillas enrasadas** de 0,70 × 0,70 en la cubierta de popa: ESC_E3 (x 5,55–6,25) y ESC_AUX2 (x 2,05–2,75); ESC_AUX x 3,85–4,55; ESC_EMERG x 13,25–13,95 (y ±0,35), escala en x 13,80; ESC_PP en y −0,70 (x 15,3–15,9).
+4. Puertas: alto 1,95 m, abren hacia afuera (laterales 180° contra el casillaje, hoja hacia popa); **ventanas de escape** 0,60 × 0,80 (antepecho 0,40 m) en x 11,50–12,10, ambos costados; S_TECHO 0,60 × 0,60; escala rebatible interior y escala exterior (y −1,25); agarraderas en las puertas.
+5. Techo: hongos de ventilación en x 12,4, y ±1,30 (brazola 0,30); sin hongos en la cubierta de proa. Mástil: tope 8,05 m (7,07 m sobre la flotación).
+6. Pasamanos de cubierta desde x 0,30 (tramos 0,30–1,0 y 2,2–17,0). Informe: sección 4.6.2 con las alturas netas (cabina 2,00 m; E1 1,42; E2 1,48; E3 1,66 m), la justificación de "sin tránsito habitual", la estimación de evacuación (71/123/126 s) rotulada [EST] y la lista de referencias externas **analogía, V-extracto** (F11–F13).
+
+## Pedidos al Agente 2
+- Altura/ancho de escotillas de escape y pendiente máxima de escaleras en una norma verificable (ISO 9094 cl. 6.2.2, ISO 14122-3 ángulos/pasamanos, ISO 14122-4); Workboat Code (F15 pendiente); MSC.1/Circ.1533 (velocidades y flujos).
+
+## Debate con Agente 4
+- A4: (a) ¿acepta el cambio de butacas de tripulantes (T2–T3 contiguos a babor, T1 a estribor, x −0,05 m) y la visión del patrón (ojos x 11,10, antes 11,15; altura mínima visible a proa en x = 14 m: 0,55 m)? (b) ¿absorbe los +0,19 t o los suma? (c) ¿Prefiere un solo medio en E2 (HSC 4.7.17 lo aceptaría) para ahorrar 0,03 t? Propuesta de A3: mantener 2 por el CO₂.

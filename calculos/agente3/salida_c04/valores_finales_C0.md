@@ -26,13 +26,13 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | **3. Hidrostáticas y estabilidad inicial (T = 0,98 m)** |  |  |  |
 | LCB / LCF | 8,385 m (0,430 Lw) / 7,959 m (0,408 Lw) | desde el espejo; LCB ajustado de 0,415 a 0,430 Lw para cerrar el trimado | A3-30 |
 | KB / BMt / KMt | 0,688 m / 3,980 m / 4,668 m |  | A3-30 |
-| KG (salida / llegada) | 1,839 m / 1,863 m | KG/D = 0,76 | A4-18 recalc. |
+| KG (salida / llegada) | 1,840 m / 1,864 m | KG/D = 0,76 | A4-18 recalc. |
 | GMt sólido (salida / llegada) | 2,96 m / 2,62 m | con superficie libre: 2,96 / 2,61 m; alto: rolido rápido; C1 lo evalúa | A3-30 |
 | TPC / MTC | 0,786 t/cm / 0,907 t·m/cm |  | A3-30 |
 | **4. Centro de gravedad, trimado (módulo de tanques de A4 + arreglo de A3)** |  |  |  |
 | LCG salida / plena carga / media / llegada operativa / llegada | 8,19 / 8,19 / 8,42 / 8,55 / 8,63 m | = 0,420 / 0,420 / 0,432 / 0,439 / 0,443 Lw | A3-30 |
 | LCG − LCB (salida) | -0,21 m = -1,06 % Lw | asiento 8,0 cm por popa; T proa/popa 0,931 / 1,013 m | A3-30 |
-| LCG − LCB (llegada operativa 25 % comb.) | 0,14 m = 0,72 % Lw | asiento 5,1 cm por proa | A3-30 |
+| LCG − LCB (llegada operativa 25 % comb.) | 0,14 m = 0,72 % Lw | asiento 5,2 cm por proa | A3-30 |
 | LCG − LCB (llegada, 10 % consumibles) | 0,21 m = 1,10 % Lw | asiento 7,8 cm por proa; T 0,946 m | A3-30 |
 | **5. Resistencia, propulsión y combustible (Savitsky acotado, ηo 0,58, margen de servicio 15 %)** |  |  |  |
 | Potencia efectiva PE a 21 kn / R total | 446 kW / 41,3 kN | R/Δ = 0,120; trimado dinámico τ = 4,04°; Lk/Lw = 1,00 (acotado) | A4-13, recalc. A3-30 |
