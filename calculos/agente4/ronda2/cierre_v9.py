@@ -121,3 +121,15 @@ for V in (21.0, 19.0, 17.0, 16.0, 15.5, 15.0, 14.0):
     pb = pv["PB_servicio_kW"]; fr = pb/1038; sf = 0.215*(1.05 if fr < 0.60 else 1.0); lh = pb*sf/RHO_G; lm = lh/V; au = 4315/lm
     P(f"{V:5.1f} {sv['R_tot_kN']:6.1f} {pb:8.0f} {100*fr:5.0f} {sf:6.3f} {lh:5.0f} {lm:6.2f} {au:7.0f} {au/1.2:10.0f} {100*(4315/(350*lm)-1):17.0f}")
 open(os.path.join(OUT, "cierre_v9.txt"), "w", encoding="utf-8").write("\n".join(L))
+
+# --- A4-59: exportes CSV v9 (tanques 4 315 L y condiciones de carga con vidrio 12+12), mismo formato que A3 (tanques_c04_A3.csv / condiciones_carga_c04_A3.csv) ---
+import csv
+with open(os.path.join(OUT, "tanques_c04_A4_v9.csv"), "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["tanque","fluido","x1","x2","y1","y2","z1","z2_tope","V_geom_L","V_neto98_L","V_util_L","masa98_t","LCG_m","TCG_m","VCG_m"])
+    for k, t in TK.items():
+        c98 = t.condicion(1.0)
+        w.writerow([k, t.fluido, t.x1, t.x2, t.y1, t.y2, t.z1, round(t.zmax,3), round(t.V_geom*1000,1), round(t.V_neto*1000,1), round(t.V_util*1000,1), round(c98["masa"],3), round(c98["LCG"],3), round(c98["TCG"],3), round(c98["VCG"],3)])
+with open(os.path.join(OUT, "condiciones_carga_v9.csv"), "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["condicion","modo","Delta_t","rosca_t","LCG_m","LCG_sobre_Lw","KG_m","T_m","asiento_cm_(+popa)","Tpp_m","Tpr_m","LCG-LCB_m","LCG-LCB_%Lw","KMt_m","GM_solido_sin_asiento_m","GM_solido_con_asiento_m","GM_corr_SL_m","incluye_vidrio_12+12_t"])
+    for (modo, nm), cd in res.items():
+        w.writerow([nm, modo, round(cd["W"],3), round(cd["Wr"],3), round(cd["LCG"],3), round(cd["LCG"]/Lw,4), round(cd["KG"],3), round(cd["T"],3), round(cd["asiento_cm"],1), round(cd["Tpp"],3), round(cd["Tpr"],3), round(cd["dif"],3), round(100*cd["dif"]/Lw,2), round(cd["KMt0"],3), round(cd["GM0"],3), round(cd["GM"],3), round(cd["GMc"],3), 0.30])
