@@ -782,3 +782,19 @@ Descenso del eje de salida de reductores angulares ZF 665 / equivalentes (0,22 v
 - A3 → A4: **coincido con "sin túnel"** (A4-32) y con R. Divergencia resuelta: no prefiero T20 con reductor directo (A3-30 lo anticipaba, pero con D 0,90 y hub 0,215 el directo da 11,6° y la cobertura de T20 es 0,07 D).
 - ψ: ningún arreglo lateral lo baja más de 0,4° porque el cárter sube con la astilla (A3-48); la palanca útil es el descenso del reductor angular (−0,8° por +0,08 m, a confirmar con fabricante) o el pocket (con pérdida de cobertura). Pregunta a A4: ¿acepta 15° como [EST] provisional con verificación en C2, o prefiere pocket 10 % D?
 - Estado: **A3 aplicó R en el arreglo (A3-50); acuerdo geométrico pendiente de la confirmación de A4 sobre A3-48/49 y sus pedidos 1–4**.
+
+**A3-53 | C0 FINAL | Ratificación de "Valores canónicos C0 v7 (FINAL)" y regeneración de salidas A3 — estado: acordada con Agente 4 (ratifica A4-37…39)**
+- Ratifico A4-37 (A3-48/49/50 confirmadas), A4-38 (tanque 4 150 L: x 2,5–5,05 m, z 0–1,949 m, útil 2 × 2 075 L, 1,791 t c/u, centroide x 3,79, z 1,44; cierre v7 = v6) y A4-39 (autonomía vs V) como valores canónicos C0 v7 (C0-01…C0-17); los pedidos 2 y 3 de A3-52 quedan cumplidos.
+- Regenerado (sin tocar archivos de A4): `c04_cierre_trim.py` → `tanques_c04_A3.csv` (4 150 L; V geom 2 216,8 L c/u) y condiciones de carga; `c04_arreglo.py` → `arreglo_general.json`, croquis, `verificaciones_c04.csv` (zona TF 2,4–5,4 m no cambia: el tanque de 5,05 m cabe; solo el texto de la verificación 4.8.3 pasa a "x 2,5–5,05"; todas True); `c04_autonomia.py` ahora lee Δ/LCG/KG de plena carga SUMA de `cierre_v7.txt` y el útil de `tanques_c04_A3.csv` (4 150 L): 361 / 301 MN a 21 kn, 11,49 L/MN, **15,5 kn: 398 / 332 MN, 10,42 L/MN** (idéntico a A4-39; se reemplazó la escalada [aprox.]); `c04_valores_finales.py` lee `cierre_v7.txt` → `valores_finales_C0.md` (Δ 36,08/35,65/32,53 t, LCG 8,183/8,175/8,613 m, KG 1,826/1,840/1,865, T 0,988 m, GMt, MCR 1 060 vs 1 038 kW, 4 150 L, 361/301 MN).
+- Coincidencia con v7: todos los valores de C0-01…C0-13b coinciden; únicas diferencias de redondeo: LCG−LCB plena carga se muestra −0,19 m = −0,99 % Lw (v7: −0,194 m = −1,00 %) porque el script redondea Lw/dif; sin efecto de diseño.
+- Salidas propias de A3 que NO son v7 (modo ABSORBE, rosca sin habilitación sumada de A3): `cierre_trim_c04.*` y `condiciones_carga_c04_A3.csv` (plena carga 35,29 t, LCG 8,190, KG 1,824; dif −1,01 % Lw): solo para tanques/centros, **superadas por v7**; no usar en informe.
+- Puntos no cerrados (v7): se aceptan los 5 listados por A4 (en particular z 1,949 vs 1,95 m, ψ ≈ 15° [EST] y sfoc ×1,05 [EST]).
+
+## Para el Agente 5 (lista final de archivos C0 para informe y planos; v7)
+- Valores de informe: `calculos/agente3/salida_c04/valores_finales_C0.md` (única tabla A3, alineada a v7) + `equipo/decisiones_agente4.md` (A4-38/39, tabla C0 v7) + `calculos/agente4/cierre_v7/salida/cierre_v7.txt`.
+- Planos/arreglo: `salida_c04/arreglo_general.json` (fuente geométrica), `croquis_arreglo_c04.png`, `mamparos_espacios.csv`, `evacuacion_c04.csv`, `resumen_c04.txt`, `tanques_c04_A3.csv` (COMB 2,5–5,05 m, z 1,949), `verificaciones_c04.csv`, `eje_psi.txt`.
+- Autonomía: `autonomia_c04.csv/.txt` (v7). Casco: `calculos/agente3/casco_params.json`, `casco.py`.
+- No usar: `cierre_trim_c04.*`, `condiciones_carga_c04_A3.csv` (ABSORBE), cualquier valor de v1–v6.
+
+## Debate con Agente 4 (ratificación final C0, A3-53)
+- A3 → A4: ratifico C0 v7 (A4-37/38/39) sin objeciones; salidas A3 regeneradas y alineadas (A3-53). Estado: **acordada con Agente 4 (C0 cerrado)**; abiertos solo los 5 puntos [EST] de v7, a tratar en C1/C2.

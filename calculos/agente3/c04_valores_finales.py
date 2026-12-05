@@ -1,4 +1,4 @@
-"""A3-48: alineado con el cierre v6 de A4 (modo SUMA; calculos/agente4/cierre_v6/salida/cierre_v6.txt, parseado).
+"""A3-48/53: alineado con el cierre v7 de A4 (modo SUMA; calculos/agente4/cierre_v7/salida/cierre_v7.txt, parseado).
 C0.4.6 punto 5: genera salida_c04/valores_finales_C0.md (tabla unica 'Caracteristicas principales finales C0') leyendo los resultados vigentes.
 Requiere haber corrido: c03_ajuste.py, c03_genera.py, c04_arreglo.py, c04_cierre_trim.py, c04_autonomia.py.  Reproducir: python3 c04_valores_finales.py"""
 import os, sys, json, csv, math, re
@@ -18,17 +18,17 @@ AU = {float(r["V"]): r for r in csv.DictReader(open(os.path.join(OUT, "autonomia
 cp = J["centros_propuestos_t"]
 rosca_keys = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos', 'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion', 'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
 Wr = sum(cp[k]["peso_t"] for k in rosca_keys); xr = sum(cp[k]["peso_t"] * cp[k]["x"] for k in rosca_keys) / Wr; zr = sum(cp[k]["peso_t"] * cp[k]["z"] for k in rosca_keys) / Wr
-V6T = open(os.path.join(A4, "cierre_v6", "salida", "cierre_v6.txt"), encoding="utf-8").read()
-SUMA = V6T.split("modo SUMA")[1].split("Diferencia SUMA")[0]
-def _v6(nombre):
+V7T = open(os.path.join(A4, "cierre_v7", "salida", "cierre_v7.txt"), encoding="utf-8").read()
+SUMA = V7T.split("modo SUMA")[1].split("Diferencia SUMA")[0]
+def _v7(nombre):
     l = [x for x in SUMA.splitlines() if x.startswith(nombre)][0]; n = lambda pat: float(re.search(pat, l).group(1))
     return dict(W=n(r"Delta ([\d.]+) t"), ros=n(r"rosca ([\d.]+)"), LCG=n(r"LCG ([\d.]+) m"), KG=n(r"KG ([\d.]+)"), T=n(r"T\(Lw/2\) ([\d.]+)"), trim_cm=n(r"asiento ([+-][\d.]+) cm"),
                 Tpp=n(r"Tpp ([\d.]+)"), Tpr=n(r"Tpr ([\d.]+)"), dif=n(r"LCG-LCB ([+-][\d.]+) m"), GM=n(r"GMt sin asiento [\d.]+, con asiento ([\d.]+)"), GMc=n(r"con SL ([\d.]+)"), GM0=n(r"GMt sin asiento ([\d.]+)"))
-S_, PL, LL = _v6("Salida"), _v6("Plena carga"), _v6("Llegada (10 %)")
-for _d in (S_, PL, LL): _d["trim_cm"] = -_d["trim_cm"]      # v6: +popa; las filas siguientes usan + proa
+S_, PL, LL = _v7("Salida"), _v7("Plena carga"), _v7("Llegada (10 %)")
+for _d in (S_, PL, LL): _d["trim_cm"] = -_d["trim_cm"]      # v7: +popa; las filas siguientes usan + proa
 Wr = PL["ros"]; xr = zr = float("nan")
-CONS = re.search(r"Consumo de diseno ([\d.]+) L/MN = (\d+) L/h", V6T); ADOP = re.search(r"Adoptado: (\d[\d ]*) L utiles .* reserva ([\d.]+) %", V6T)
-AUT = re.search(r"Tanque util 4150 L: consumo 300 MN x [\d.]+ L/MN = (\d+) L -> reserva real ([\d.]+) % ; autonomia (\d+) MN \((\d+) MN con reserva 20 %\)", V6T)
+CONS = re.search(r"Consumo de diseno ([\d.]+) L/MN = (\d+) L/h", V7T); ADOP = re.search(r"Adoptado: (\d[\d ]*) L utiles .* reserva ([\d.]+) %", V7T)
+AUT = re.search(r"Tanque util 4150 L: consumo 300 MN x [\d.]+ L/MN = (\d+) L -> reserva real ([\d.]+) % ; autonomia (\d+) MN \((\d+) MN con reserva 20 %\)", V7T)
 d0 = replace(OPCION_B_21M, T=1.55, eta_o=0.58, margen_servicio=0.15, margen_rosca=0.15, b=5.15, beta=19.14, eps_eje=9.9)
 sv = potencia.savitsky_acotado(d0, PL["W"], PL["LCG"], PL["KG"]); pf = potencia.potencia_freno(d0, sv["PE_kW"])
 V = 21 * kn; vol = h["V"]
@@ -46,13 +46,13 @@ row("Eslora de reglas", "19,58 m", "0,96 × L85 (flotación al 85 % D)", "A3-16"
 row("Manga de trazado B / BOA con cintón", f"{f(6.0)} m / {f(6.55)} m", "cintón 0,275 m por banda", "A3-11")
 row("Manga de pantoque máx. b / manga en flotación bwl", f"{f(2*p.hc_max)} m / {f(h['bwl'],3)} m", "b medio de pantoque 0–0,6 Lw: 5,15 m (Savitsky)", "A3-19, A4-13")
 row("Puntal D (cubierta en x = 9,75 m)", f"{f(p.D)} m", "cubierta 2,55 m en el espejo; 3,05 m en Ppr; sin borda (regala 100 mm)", "A3-17")
-row("Calado de casco T (flotación de diseño, mar 1,025)", f"{f(p.T)} m (referencia hidrostática) / {f(PL['T'],3)} m (T en Lw/2, plena carga v6)", f"T de diseño = calado en Lw/2 con asiento (A4-33); Tpp/Tpr plena carga {f(PL['Tpp'],3)} / {f(PL['Tpr'],3)} m; agua dulce 1,000: T = 0,991 m", "A3-19, A4-33")
+row("Calado de casco T (flotación de diseño, mar 1,025)", f"{f(p.T)} m (referencia hidrostática) / {f(PL['T'],3)} m (T en Lw/2, plena carga v7)", f"T de diseño = calado en Lw/2 con asiento (A4-33); Tpp/Tpr plena carga {f(PL['Tpp'],3)} / {f(PL['Tpr'],3)} m; agua dulce 1,000: T = 0,991 m", "A3-19, A4-33")
 row("Calado navegacional (flotación local en la hélice − punta inferior)", "1,253 m (plena carga trimada; estático 0,98 m: " + f(eje['T_total_resultante']) + " m)", "hélice Ø 0,90 m, 5 palas, ≈ 850 rpm, luz casco–pala 0,136 m = 15 % D; hub z 0,215 m (A4-32); < 1,4 m del BWB", "A3-48, A4-32/33")
 row("Francobordo en Ppr (media carga)", "2 095 mm", "requerido 75·Lw + 230 = 1 692 mm", "A3-20")
 row("Deadrise β", "16° espejo / 19,1° en el CG / 20° media nave / 43° Ppr", "pantoques duros, quilla elevada (rocker) 0,34 m en el espejo", "A3-17, A3-30")
 sec("2. Desplazamiento y coeficientes (T = 0,98 m, agua de mar 1,025, asiento 0, sin apéndices)")
-row("Desplazamiento Δ (plena carga / salida / llegada 10 %)", f"{f(PL['W'],2)} / {f(S_['W'],2)} / {f(LL['W'],2)} t", f"cierre v6 de A4 (modo SUMA); ∇ de casco = {f(vol,2)} m³ a T 0,98 m ⇒ {f(h['Delta'],2)} t sin asiento", "A4-27/28/36 (v6)")
-row("Peso en rosca / margen de diseño", f"{f(Wr,2)} t / 3,97 t (15 %)", "incluye habilitación nueva 0,581 t + electricidad 0,100 t sumadas (A4-27/36); aluminio naval", "A4-07, A4-36 (v6)")
+row("Desplazamiento Δ (plena carga / salida / llegada 10 %)", f"{f(PL['W'],2)} / {f(S_['W'],2)} / {f(LL['W'],2)} t", f"cierre v7 de A4 (modo SUMA); ∇ de casco = {f(vol,2)} m³ a T 0,98 m ⇒ {f(h['Delta'],2)} t sin asiento", "A4-27/28/36 (v7)")
+row("Peso en rosca / margen de diseño", f"{f(Wr,2)} t / 3,97 t (15 %)", "incluye habilitación nueva 0,581 t + electricidad 0,100 t sumadas (A4-27/36); aluminio naval", "A4-07, A4-36 (v7)")
 row("Porte bruto (salida / plena carga)", f"{f(S_['W']-Wr,2)} t / {f(PL['W']-Wr,2)} t", "11 personas + equipaje, víveres, 100 % consumibles (combustible 98 % de los tanques)", "A4-14, A4-36")
 row("Coeficientes CB / CP / CM / CWP", f"{f(h['CB'],3)} / {f(h['CP'],3)} / {f(h['CM'],3)} / {f(h['CWP'],3)}", "sobre Lw y bwl", "A3-30 (recalculado)")
 row("Superficie mojada estática / Am / Awp", f"{f(h['S'],1)} m² / {f(h['Am'],2)} m² / {f(h['Awp'],1)} m²", "sin espejo", "A3-30")
@@ -61,25 +61,25 @@ row("Régimen a 21 kn", f"Fn = {f(V/math.sqrt(g*Lw),2)}; Fn∇ = {f(V/math.sqrt(
 sec("3. Hidrostáticas y estabilidad inicial (T = 0,98 m)")
 row("LCB / LCF", f"{f(h['LCB'],3)} m ({f(h['LCB_Lw'],3)} Lw) / {f(h['LCF'],3)} m ({f(h['LCF']/Lw,3)} Lw)", "desde el espejo; LCB ajustado de 0,415 a 0,430 Lw para cerrar el trimado", "A3-30")
 row("KB / BMt / KMt", f"{f(h['KB'],3)} m / {f(h['BMt'],3)} m / {f(h['KMt'],3)} m", "", "A3-30")
-row("KG (plena carga / salida / llegada)", f"{f(PL['KG'],3)} / {f(S_['KG'],3)} / {f(LL['KG'],3)} m", "KG/D = 0,76", "A4-36 (v6)")
-row("GMt sólido sin / con asiento (plena carga · salida · llegada)", f"{f(PL['GM0'])} / {f(PL['GM'])} · {f(S_['GM0'])} / {f(S_['GM'])} · {f(LL['GM0'])} / {f(LL['GM'])} m", f"con superficie libre ≈ igual (llegada {f(LL['GMc'])} m); alto: rolido rápido; C1 lo evalúa", "A4-36 (v6)")
+row("KG (plena carga / salida / llegada)", f"{f(PL['KG'],3)} / {f(S_['KG'],3)} / {f(LL['KG'],3)} m", "KG/D = 0,76", "A4-36 (v7)")
+row("GMt sólido sin / con asiento (plena carga · salida · llegada)", f"{f(PL['GM0'])} / {f(PL['GM'])} · {f(S_['GM0'])} / {f(S_['GM'])} · {f(LL['GM0'])} / {f(LL['GM'])} m", f"con superficie libre ≈ igual (llegada {f(LL['GMc'])} m); alto: rolido rápido; C1 lo evalúa", "A4-36 (v7)")
 row("TPC / MTC", f"{f(h['TPC'],3)} t/cm / {f(h['MTC'],3)} t·m/cm", "", "A3-30")
 sec("4. Centro de gravedad, trimado (módulo de tanques de A4 + arreglo de A3)")
-row("LCG plena carga / salida / llegada", f"{f(PL['LCG'],3)} / {f(S_['LCG'],3)} / {f(LL['LCG'],3)} m", "= " + " / ".join(f(x['LCG']/Lw,4) for x in (PL, S_, LL)) + " Lw", "A4-36 (v6)")
-row("LCG − LCB (plena carga / salida)", f"{f(PL['dif'],2)} m = {f(100*PL['dif']/Lw,2)} % Lw / {f(S_['dif'],2)} m = {f(100*S_['dif']/Lw,2)} % Lw", f"asiento {f(abs(PL['trim_cm']),1)} / {f(abs(S_['trim_cm']),1)} cm por popa; T proa/popa (salida) {f(S_['Tpr'],3)} / {f(S_['Tpp'],3)} m", "A4-36 (v6)")
-row("LCG − LCB (llegada, 10 % consumibles)", f"{f(LL['dif'],2)} m = {f(100*LL['dif']/Lw,2)} % Lw", f"asiento {f(LL['trim_cm'],1)} cm por proa; T {f(LL['T'],3)} m", "A4-36 (v6)")
+row("LCG plena carga / salida / llegada", f"{f(PL['LCG'],3)} / {f(S_['LCG'],3)} / {f(LL['LCG'],3)} m", "= " + " / ".join(f(x['LCG']/Lw,4) for x in (PL, S_, LL)) + " Lw", "A4-36 (v7)")
+row("LCG − LCB (plena carga / salida)", f"{f(PL['dif'],2)} m = {f(100*PL['dif']/Lw,2)} % Lw / {f(S_['dif'],2)} m = {f(100*S_['dif']/Lw,2)} % Lw", f"asiento {f(abs(PL['trim_cm']),1)} / {f(abs(S_['trim_cm']),1)} cm por popa; T proa/popa (salida) {f(S_['Tpr'],3)} / {f(S_['Tpp'],3)} m", "A4-36 (v7)")
+row("LCG − LCB (llegada, 10 % consumibles)", f"{f(LL['dif'],2)} m = {f(100*LL['dif']/Lw,2)} % Lw", f"asiento {f(LL['trim_cm'],1)} cm por proa; T {f(LL['T'],3)} m", "A4-36 (v7)")
 sec("5. Resistencia, propulsión y combustible (Savitsky acotado, ηo 0,58, margen de servicio 15 %)")
 row("Potencia efectiva PE a 21 kn / R total", f"{f(sv['PE_kW'],0)} kW / {f(sv['R_tot_kN'],1)} kN", f"R/Δ = {f(sv['R_over_W'],3)}; trimado dinámico τ = {f(sv['tau'],2)}°; Lk/Lw = {f(sv['Lk_Lw'],2)} (acotado)", "A4-13, recalc. A3-30")
 row("Rendimiento propulsivo ηD / ηS·ηG", "0,58 / 0,98·0,97", "ηo 0,58 (objetivo de hélice 0,62 en C2)", "A4-07")
 row("Potencia al freno P_B (calma) / con margen de servicio", f"{f(pf['PB_calma_kW'],0)} kW / {f(pf['PB_servicio_kW'],0)} kW", "", "A4-07")
-row("MCR instalada", "2 × 519 kW = 1 038 kW", "MCR requerida v6 1 060 kW (+2,1 %, en el borde del error ±2 %; con ηo 0,61 de A4-30 ≈ 1 040 kW): se mantiene", "A4-36 (v6)")
+row("MCR instalada", "2 × 519 kW = 1 038 kW", "MCR requerida v7 1 060 kW (+2,1 %, en el borde del error ±2 %; con ηo 0,61 de A4-30 ≈ 1 040 kW): se mantiene", "A4-36 (v7)")
 row("Motores / reductores", "2 × clase Scania DI13 / Volvo D16MH (~520 kW) + reductor angular (down-angle) clase ZF 665 [familia no verificada]", f"motores y= ±1,10 m (se mantienen: A3-48); ejes a {f(eje['inclinacion_deg'],1)}° (directo: 11,6°); ángulo eje–flujo ≈ 15° (A4-30; elev. + trimado dinámico 4,1° + divergencia en planta 7,9°); hélices 5 palas Ø 0,90 m, ≈ 850 rpm (A4-30)", "A4-10, A3-48")
-row("Velocidad de servicio / al 90 % MCR (4.11)", "21 kn / 22,8 kn calma, 20,7 kn con +15 % de mar", "≥ 14 kn mínimo del Agregado 2; con ηo 0,62: 23,9 / 21,7 kn", "A4-36 (v6)")
-row("Consumo de diseño a 21 kn", f"{CONS.group(1).replace('.', ',')} L/MN ({CONS.group(2)} L/h)", "P_B,serv 954 kW × sfoc 0,215 kg/kWh / 0,85; consumo esperado 8,9 L/MN (187 L/h, 75 % MCR)", "A4-35/36 (v6)")
-row("Combustible: tanques (geométrico / neto 98 % / útil)", f"{f(fuel_geom,0)} L / {f(fuel_neto,0)} L / {f(fuel_util,0)} L", "2 tanques integrales Al 5083 simétricos, x 2,5–5,0 m (v6: +0,05 m de largo ⇒ 5,05 m; zona de A3 hasta 5,4 m, cofferdam 0,45 m a BH2), |y| 1,95–3,20 m", "A4-14, A4-16; geometría vigente en layout_A4.py (4 083 L): pendiente de A4 aplicar +1,6 %")
-row("Combustible de proyecto (útil)", "4 150 L = 3,53 t", "300 MN a 21 kn + 20 % de reserva: reserva real 20,4 % con consumo de diseño (con 4 083 L: 18,4 %); +0,057 t en x 3,76, z 1,44", "A4-35 (v6)")
-row("Autonomía a 21 kn", f"{AUT.group(3)} MN totales; {AUT.group(4)} MN con reserva 20 %", "BB–Recalada (~350 MN) a 21 kn consume el 97 % del útil; con el consumo esperado la reserva es 55 %", "A4-35 (v6)")
-row("Autonomía a 15,5 kn (sfoc +5 % por carga parcial)", f"≈ {f(float(A155['aut'])*4150/4083,0)} MN totales / ≈ {f(float(A155['aut_res'])*4150/4083,0)} MN con 20 % de reserva", "[aprox.] cifra de A3 (4 083 L) × 4 150/4 083; Δ v6 no reevaluado a 15,5 kn", "A3-30 (cota; Savitsky en borde de validez)")
+row("Velocidad de servicio / al 90 % MCR (4.11)", "21 kn / 22,8 kn calma, 20,7 kn con +15 % de mar", "≥ 14 kn mínimo del Agregado 2; con ηo 0,62: 23,9 / 21,7 kn", "A4-36 (v7)")
+row("Consumo de diseño a 21 kn", f"{CONS.group(1).replace('.', ',')} L/MN ({CONS.group(2)} L/h)", "P_B,serv 954 kW × sfoc 0,215 kg/kWh / 0,85; consumo esperado 8,9 L/MN (187 L/h, 75 % MCR)", "A4-35/36 (v7)")
+row("Combustible: tanques (geométrico / neto 98 % / útil)", f"{f(fuel_geom,0)} L / {f(fuel_neto,0)} L / {f(fuel_util,0)} L", "2 tanques integrales Al 5083 simétricos, x 2,5–5,05 m (v7; zona de A3 hasta 5,4 m, cofferdam 0,45 m a BH2), |y| 1,95–3,20 m", "A4-14, A4-16, A4-38 (layout_A4.py v7: 4 150 L); tanques_c04_A3.csv regenerado")
+row("Combustible de proyecto (útil)", "4 150 L = 3,53 t", "300 MN a 21 kn + 20 % de reserva: reserva real 20,4 % con consumo de diseño (con 4 083 L: 18,4 %); 2 × 1,791 t a 98 %, centroide x 3,79, z 1,44", "A4-35/38 (v7)")
+row("Autonomía a 21 kn", f"{AUT.group(3)} MN totales; {AUT.group(4)} MN con reserva 20 %", "BB–Recalada (~350 MN) a 21 kn consume el 97 % del útil; con el consumo esperado la reserva es 55 %", "A4-35/38 (v7)")
+row("Autonomía a 15,5 kn (sfoc +5 % por carga parcial)", f"{f(float(A155['aut']),0)} MN totales / {f(float(A155['aut_res']),0)} MN con 20 % de reserva ({f(float(A155['LMN']),2)} L/MN)", "recalculado con Δ/LCG/KG v7 y 4 150 L (c04_autonomia.py = A4-39); orientativa (±20–30 %, Savitsky con Cv < 1,2)", "A3-30 (cota; Savitsky en borde de validez)")
 sec("6. Tanques y espacios (A4-14/A4-16 sobre arreglo de A3)")
 for k, lab in (("AGUA_DULCE", "Agua dulce"), ("AGUAS_NEGRAS", "Aguas negras"), ("AGUAS_GRISES", "Aguas grises"), ("ACEITE_LIMPIO", "Aceite limpio"), ("ACEITE_SUCIO", "Aceite sucio"), ("SENTINAS_LODOS", "Sentinas y lodos")):
     t = TK[k]; row(f"{lab}", f"{f(float(t['V_neto98_L']),0)} L netos ({f(float(t['V_geom_L']),0)} L geom.)", f"x {f(t['x1'])}–{f(t['x2'])} m, y {f(t['y1'])}…{f(t['y2'])}; LCG {f(float(t['LCG_m']),2)} m, VCG {f(float(t['VCG_m']),2)} m", "A4-16")
@@ -93,8 +93,8 @@ sec("7. Reservas y riesgos abiertos")
 row("Cobertura de hélice (flotación − punta superior)", f"{f(eje['cobertura_helice_m'],2)} m = {f(eje['cobertura_helice_m']/0.90,2)} D (T 0,98 sin asiento); 0,353 m = 0,39 D con flotación trimada (x 1,3)", "se adopta sin túnel (A4-32, A3-48): con T20 baja a 0,07 D; la cavitación casi no depende de la inmersión (−3,4 % en p₀)", "A3-48, A4-32")
 row("Eje: salida por el fondo", f"x = {f(eje['salida_casco_x'],2)} m", "tramo expuesto ≈ 2,5 m con soporte en x = 2,4 m", "A3-30")
 md = ["# Características principales finales C0 (Opción B, LOA 21 m, puerto de asiento Bahía Blanca)", "",
-      "Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params.json`, `salida_c04/arreglo_general.json`, `cierre_trim_c04.json`, `tanques_c04_A3.csv` y `autonomia_c04.csv`; **Δ, LCG, KG, calados, GMt, potencia y combustible provienen del cierre v6 de A4 (`calculos/agente4/cierre_v6/salida/cierre_v6.txt`, modo SUMA), leído por el script**. "
-      "Ejes: x desde el espejo (+proa), y + estribor, z desde la línea base (quilla en x ≈ 10 m). Estado: propuesta del Agente 3, alineada con A4-36 (v6) y A3-48; a ratificar por el Agente 4.", "",
+      "Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params.json`, `salida_c04/arreglo_general.json`, `cierre_trim_c04.json`, `tanques_c04_A3.csv` y `autonomia_c04.csv`; **Δ, LCG, KG, calados, GMt, potencia y combustible provienen del cierre v7 de A4 (`calculos/agente4/cierre_v7/salida/cierre_v7.txt`, modo SUMA), leído por el script**. "
+      "Ejes: x desde el espejo (+proa), y + estribor, z desde la línea base (quilla en x ≈ 10 m). Estado: propuesta del Agente 3, alineada con A4-36 (v7) y A3-48; a ratificar por el Agente 4.", "",
       "| Variable | Valor | Observación | Origen |", "|---|---|---|---|"]
 for a, b, c_, d in rows: md.append(f"| {a} | {b} | {c_} | {d} |")
 md += ["", "## Supuestos y límites", "- [EST] = estimación de ingeniería a confirmar con fabricantes (dimensiones del conjunto motor + reductor angular, descenso del eje de salida 0,22 m, altura del cigüeñal sobre el cárter 0,55 m, densidad del gasoil 0,85 t/m³, permeabilidades).",

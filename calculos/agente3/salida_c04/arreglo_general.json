@@ -2721,7 +2721,7 @@
   },
   {
    "item": "Alojamiento: sin motores ni tanques de combustible debajo (Ord. 4.8.3)",
-   "valor": "motores x 6.0-8.5, combustible x 2,5-5,0; cuchetas x 10.2-12.2; BH3 (x=10,0) entre ellos",
+   "valor": "motores x 6.0-8.5, combustible x 2,5-5,05 (v7, A4-38); cuchetas x 10.2-12.2; BH3 (x=10,0) entre ellos",
    "requisito": "4.8.3: no instalar motores/tanques de combustible debajo de espacios de alojamiento",
    "cumple": true
   },

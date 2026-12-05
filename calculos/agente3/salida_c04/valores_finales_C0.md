@@ -1,6 +1,6 @@
 # Características principales finales C0 (Opción B, LOA 21 m, puerto de asiento Bahía Blanca)
 
-Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params.json`, `salida_c04/arreglo_general.json`, `cierre_trim_c04.json`, `tanques_c04_A3.csv` y `autonomia_c04.csv`; **Δ, LCG, KG, calados, GMt, potencia y combustible provienen del cierre v6 de A4 (`calculos/agente4/cierre_v6/salida/cierre_v6.txt`, modo SUMA), leído por el script**. Ejes: x desde el espejo (+proa), y + estribor, z desde la línea base (quilla en x ≈ 10 m). Estado: propuesta del Agente 3, alineada con A4-36 (v6) y A3-48; a ratificar por el Agente 4.
+Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params.json`, `salida_c04/arreglo_general.json`, `cierre_trim_c04.json`, `tanques_c04_A3.csv` y `autonomia_c04.csv`; **Δ, LCG, KG, calados, GMt, potencia y combustible provienen del cierre v7 de A4 (`calculos/agente4/cierre_v7/salida/cierre_v7.txt`, modo SUMA), leído por el script**. Ejes: x desde el espejo (+proa), y + estribor, z desde la línea base (quilla en x ≈ 10 m). Estado: propuesta del Agente 3, alineada con A4-36 (v7) y A3-48; a ratificar por el Agente 4.
 
 | Variable | Valor | Observación | Origen |
 |---|---|---|---|
@@ -11,13 +11,13 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | Manga de trazado B / BOA con cintón | 6,00 m / 6,55 m | cintón 0,275 m por banda | A3-11 |
 | Manga de pantoque máx. b / manga en flotación bwl | 5,45 m / 5,285 m | b medio de pantoque 0–0,6 Lw: 5,15 m (Savitsky) | A3-19, A4-13 |
 | Puntal D (cubierta en x = 9,75 m) | 2,45 m | cubierta 2,55 m en el espejo; 3,05 m en Ppr; sin borda (regala 100 mm) | A3-17 |
-| Calado de casco T (flotación de diseño, mar 1,025) | 0,98 m (referencia hidrostática) / 0,988 m (T en Lw/2, plena carga v6) | T de diseño = calado en Lw/2 con asiento (A4-33); Tpp/Tpr plena carga 1,028 / 0,948 m; agua dulce 1,000: T = 0,991 m | A3-19, A4-33 |
+| Calado de casco T (flotación de diseño, mar 1,025) | 0,98 m (referencia hidrostática) / 0,988 m (T en Lw/2, plena carga v7) | T de diseño = calado en Lw/2 con asiento (A4-33); Tpp/Tpr plena carga 1,028 / 0,949 m; agua dulce 1,000: T = 0,991 m | A3-19, A4-33 |
 | Calado navegacional (flotación local en la hélice − punta inferior) | 1,253 m (plena carga trimada; estático 0,98 m: 1,22 m) | hélice Ø 0,90 m, 5 palas, ≈ 850 rpm, luz casco–pala 0,136 m = 15 % D; hub z 0,215 m (A4-32); < 1,4 m del BWB | A3-48, A4-32/33 |
 | Francobordo en Ppr (media carga) | 2 095 mm | requerido 75·Lw + 230 = 1 692 mm | A3-20 |
 | Deadrise β | 16° espejo / 19,1° en el CG / 20° media nave / 43° Ppr | pantoques duros, quilla elevada (rocker) 0,34 m en el espejo | A3-17, A3-30 |
 | **2. Desplazamiento y coeficientes (T = 0,98 m, agua de mar 1,025, asiento 0, sin apéndices)** |  |  |  |
-| Desplazamiento Δ (plena carga / salida / llegada 10 %) | 36,08 / 35,65 / 32,53 t | cierre v6 de A4 (modo SUMA); ∇ de casco = 34,03 m³ a T 0,98 m ⇒ 34,88 t sin asiento | A4-27/28/36 (v6) |
-| Peso en rosca / margen de diseño | 30,42 t / 3,97 t (15 %) | incluye habilitación nueva 0,581 t + electricidad 0,100 t sumadas (A4-27/36); aluminio naval | A4-07, A4-36 (v6) |
+| Desplazamiento Δ (plena carga / salida / llegada 10 %) | 36,08 / 35,65 / 32,53 t | cierre v7 de A4 (modo SUMA); ∇ de casco = 34,03 m³ a T 0,98 m ⇒ 34,88 t sin asiento | A4-27/28/36 (v7) |
+| Peso en rosca / margen de diseño | 30,42 t / 3,97 t (15 %) | incluye habilitación nueva 0,581 t + electricidad 0,100 t sumadas (A4-27/36); aluminio naval | A4-07, A4-36 (v7) |
 | Porte bruto (salida / plena carga) | 5,23 t / 5,65 t | 11 personas + equipaje, víveres, 100 % consumibles (combustible 98 % de los tanques) | A4-14, A4-36 |
 | Coeficientes CB / CP / CM / CWP | 0,337 / 0,710 / 0,474 / 0,744 | sobre Lw y bwl | A3-30 (recalculado) |
 | Superficie mojada estática / Am / Awp | 83,7 m² / 2,46 m² / 76,7 m² | sin espejo | A3-30 |
@@ -26,25 +26,25 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | **3. Hidrostáticas y estabilidad inicial (T = 0,98 m)** |  |  |  |
 | LCB / LCF | 8,385 m (0,430 Lw) / 7,959 m (0,408 Lw) | desde el espejo; LCB ajustado de 0,415 a 0,430 Lw para cerrar el trimado | A3-30 |
 | KB / BMt / KMt | 0,688 m / 3,980 m / 4,668 m |  | A3-30 |
-| KG (plena carga / salida / llegada) | 1,826 / 1,840 / 1,865 m | KG/D = 0,76 | A4-36 (v6) |
-| GMt sólido sin / con asiento (plena carga · salida · llegada) | 2,85 / 2,99 · 2,83 / 2,98 · 2,76 / 2,64 m | con superficie libre ≈ igual (llegada 2,64 m); alto: rolido rápido; C1 lo evalúa | A4-36 (v6) |
+| KG (plena carga / salida / llegada) | 1,826 / 1,840 / 1,865 m | KG/D = 0,76 | A4-36 (v7) |
+| GMt sólido sin / con asiento (plena carga · salida · llegada) | 2,85 / 2,99 · 2,83 / 2,98 · 2,76 / 2,64 m | con superficie libre ≈ igual (llegada 2,64 m); alto: rolido rápido; C1 lo evalúa | A4-36 (v7) |
 | TPC / MTC | 0,786 t/cm / 0,907 t·m/cm |  | A3-30 |
 | **4. Centro de gravedad, trimado (módulo de tanques de A4 + arreglo de A3)** |  |  |  |
-| LCG plena carga / salida / llegada | 8,180 / 8,173 / 8,613 m | = 0,4195 / 0,4191 / 0,4417 Lw | A4-36 (v6) |
-| LCG − LCB (plena carga / salida) | -0,20 m = -1,01 % Lw / -0,21 m = -1,08 % Lw | asiento 8,0 / 8,4 cm por popa; T proa/popa (salida) 0,940 / 1,025 m | A4-36 (v6) |
-| LCG − LCB (llegada, 10 % consumibles) | 0,20 m = 1,05 % Lw | asiento 6,9 cm por proa; T 0,956 m | A4-36 (v6) |
+| LCG plena carga / salida / llegada | 8,183 / 8,175 / 8,613 m | = 0,4196 / 0,4192 / 0,4417 Lw | A4-36 (v7) |
+| LCG − LCB (plena carga / salida) | -0,19 m = -0,99 % Lw / -0,21 m = -1,06 % Lw | asiento 7,9 / 8,3 cm por popa; T proa/popa (salida) 0,941 / 1,024 m | A4-36 (v7) |
+| LCG − LCB (llegada, 10 % consumibles) | 0,21 m = 1,06 % Lw | asiento 6,9 cm por proa; T 0,956 m | A4-36 (v7) |
 | **5. Resistencia, propulsión y combustible (Savitsky acotado, ηo 0,58, margen de servicio 15 %)** |  |  |  |
 | Potencia efectiva PE a 21 kn / R total | 457 kW / 42,3 kN | R/Δ = 0,120; trimado dinámico τ = 4,10°; Lk/Lw = 1,00 (acotado) | A4-13, recalc. A3-30 |
 | Rendimiento propulsivo ηD / ηS·ηG | 0,58 / 0,98·0,97 | ηo 0,58 (objetivo de hélice 0,62 en C2) | A4-07 |
 | Potencia al freno P_B (calma) / con margen de servicio | 830 kW / 954 kW |  | A4-07 |
-| MCR instalada | 2 × 519 kW = 1 038 kW | MCR requerida v6 1 060 kW (+2,1 %, en el borde del error ±2 %; con ηo 0,61 de A4-30 ≈ 1 040 kW): se mantiene | A4-36 (v6) |
+| MCR instalada | 2 × 519 kW = 1 038 kW | MCR requerida v7 1 060 kW (+2,1 %, en el borde del error ±2 %; con ηo 0,61 de A4-30 ≈ 1 040 kW): se mantiene | A4-36 (v7) |
 | Motores / reductores | 2 × clase Scania DI13 / Volvo D16MH (~520 kW) + reductor angular (down-angle) clase ZF 665 [familia no verificada] | motores y= ±1,10 m (se mantienen: A3-48); ejes a 9,0° (directo: 11,6°); ángulo eje–flujo ≈ 15° (A4-30; elev. + trimado dinámico 4,1° + divergencia en planta 7,9°); hélices 5 palas Ø 0,90 m, ≈ 850 rpm (A4-30) | A4-10, A3-48 |
-| Velocidad de servicio / al 90 % MCR (4.11) | 21 kn / 22,8 kn calma, 20,7 kn con +15 % de mar | ≥ 14 kn mínimo del Agregado 2; con ηo 0,62: 23,9 / 21,7 kn | A4-36 (v6) |
-| Consumo de diseño a 21 kn | 11,49 L/MN (241 L/h) | P_B,serv 954 kW × sfoc 0,215 kg/kWh / 0,85; consumo esperado 8,9 L/MN (187 L/h, 75 % MCR) | A4-35/36 (v6) |
-| Combustible: tanques (geométrico / neto 98 % / útil) | 4362 L / 4146 L / 4083 L | 2 tanques integrales Al 5083 simétricos, x 2,5–5,0 m (v6: +0,05 m de largo ⇒ 5,05 m; zona de A3 hasta 5,4 m, cofferdam 0,45 m a BH2), |y| 1,95–3,20 m | A4-14, A4-16; geometría vigente en layout_A4.py (4 083 L): pendiente de A4 aplicar +1,6 % |
-| Combustible de proyecto (útil) | 4 150 L = 3,53 t | 300 MN a 21 kn + 20 % de reserva: reserva real 20,4 % con consumo de diseño (con 4 083 L: 18,4 %); +0,057 t en x 3,76, z 1,44 | A4-35 (v6) |
-| Autonomía a 21 kn | 361 MN totales; 301 MN con reserva 20 % | BB–Recalada (~350 MN) a 21 kn consume el 97 % del útil; con el consumo esperado la reserva es 55 % | A4-35 (v6) |
-| Autonomía a 15,5 kn (sfoc +5 % por carga parcial) | ≈ 397 MN totales / ≈ 331 MN con 20 % de reserva | [aprox.] cifra de A3 (4 083 L) × 4 150/4 083; Δ v6 no reevaluado a 15,5 kn | A3-30 (cota; Savitsky en borde de validez) |
+| Velocidad de servicio / al 90 % MCR (4.11) | 21 kn / 22,8 kn calma, 20,7 kn con +15 % de mar | ≥ 14 kn mínimo del Agregado 2; con ηo 0,62: 23,9 / 21,7 kn | A4-36 (v7) |
+| Consumo de diseño a 21 kn | 11,49 L/MN (241 L/h) | P_B,serv 954 kW × sfoc 0,215 kg/kWh / 0,85; consumo esperado 8,9 L/MN (187 L/h, 75 % MCR) | A4-35/36 (v7) |
+| Combustible: tanques (geométrico / neto 98 % / útil) | 4434 L / 4215 L / 4150 L | 2 tanques integrales Al 5083 simétricos, x 2,5–5,05 m (v7; zona de A3 hasta 5,4 m, cofferdam 0,45 m a BH2), |y| 1,95–3,20 m | A4-14, A4-16, A4-38 (layout_A4.py v7: 4 150 L); tanques_c04_A3.csv regenerado |
+| Combustible de proyecto (útil) | 4 150 L = 3,53 t | 300 MN a 21 kn + 20 % de reserva: reserva real 20,4 % con consumo de diseño (con 4 083 L: 18,4 %); 2 × 1,791 t a 98 %, centroide x 3,79, z 1,44 | A4-35/38 (v7) |
+| Autonomía a 21 kn | 361 MN totales; 301 MN con reserva 20 % | BB–Recalada (~350 MN) a 21 kn consume el 97 % del útil; con el consumo esperado la reserva es 55 % | A4-35/38 (v7) |
+| Autonomía a 15,5 kn (sfoc +5 % por carga parcial) | 398 MN totales / 332 MN con 20 % de reserva (10,42 L/MN) | recalculado con Δ/LCG/KG v7 y 4 150 L (c04_autonomia.py = A4-39); orientativa (±20–30 %, Savitsky con Cv < 1,2) | A3-30 (cota; Savitsky en borde de validez) |
 | **6. Tanques y espacios (A4-14/A4-16 sobre arreglo de A3)** |  |  |  |
 | Agua dulce | 200 L netos (210 L geom.) | x 11,20–12,00 m, y 0,90…1,80; LCG 11,60 m, VCG 0,67 m | A4-16 |
 | Aguas negras | 120 L netos (126 L geom.) | x 10,30–11,10 m, y -1,80…-0,90; LCG 10,70 m, VCG 0,59 m | A4-16 |
