@@ -269,7 +269,7 @@ ALOJ['ventilacion'] = dict(ACH=ACH, caudal_extractor_m3h=r2(ACH * 0.80 * V_ALOJ)
                            hongos=[dict(id='HONGO_E', x=12.4, y=+1.30, z_base=Z_ROOF, brazola_m=0.30), dict(id='HONGO_B', x=12.4, y=-1.30, z_base=Z_ROOF, brazola_m=0.30)])
 # escaleras y escapes (A3-41)
 AP_SM = dict(piso=(7.95, 9.95), cub=(7.70, 9.95))        # abertura del piso de cabina / trunk-abertura de cubierta de la sala de maquinas
-AP_AL = dict(piso=(10.55, 12.15), cub=(10.55, 12.45))     # A3-96: 0,15 m a proa (v10: 10,40-12,00): rellano compartido con ESC_SM = 10,55 - 9,95 = 0,60 m    # idem alojamiento
+AP_AL = dict(piso=(10.55, 12.20), cub=(10.55, 12.45))     # A3-100 (CI09 de A7): borde de proa del piso 12,15 -> 12,20 (a ras de la consola, x 12,2): margen de cabeza 0,142 -> 0,19 m;     # A3-96: 0,15 m a proa (v10: 10,40-12,00): rellano compartido con ESC_SM = 10,55 - 9,95 = 0,60 m    # idem alojamiento
 ESC_SM = escalera_incl('ESC_SM', 'Escala inclinada cabina -> sala de maquinas E3 (tapa abisagrada en el pasillo central de cabina)', Z_CAB, 0.70, 10, 0.18, 9.95, -1, -0.35, 0.35, 0.60, AP_SM,
     'escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; '
     'la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). '
@@ -318,6 +318,11 @@ SALIDAS = [
 ]
 AGARRADERAS = dict(descripcion='A3-41 (N-01): salto de %.3f m entre cubierta y piso de cabina en un solo paso (sin peldanos exteriores, 4.4.2.1): 2 agarraderas verticales de 0,40 m a cada lado de cada puerta (altura 0,9-1,3 m), barra horizontal en el marco superior y umbral antideslizante (4.4.2.2); sin escalon intermedio' % max(s_['umbral'] for s_ in SALIDAS if 'umbral' in s_),
                    lados='ambos lados de S_POP, S_LAT_E, S_LAT_B', altura_m=(0.9, 1.3), largo_m=0.40)
+# A3-100 (CI14 de A7): antepecho de las ventanas de escape = 0,40 m sobre el piso de cabina (0,89 m sobre la cubierta exterior): ayudas de salida
+for _q in SALIDAS:
+    if _q['id'].startswith('S_VENT'):
+        _q['ayudas_salida'] = dict(interior='antepecho 0,40 m (paso normal); asa de cielorraso/maniguetas a ambos lados', exterior='asa tubular inox 0,60 m (D 25 mm) a cada lado del marco, a 1,00-1,60 m sobre la cubierta, y estribo empotrado en el casillaje (hueco 0,30 x 0,15 x 0,10 m, sin saliente en navegacion) a 0,45 m sobre la cubierta',
+                                   uso='3.a via de escape de la cabina (las vias normativas son S_POP y S_LAT_E/B + S_TECHO); masa [EST] 2 x 6 kg', masa_t=0.012, x=_q['x'])
 p('salidas: puertas popa (crujia) y laterales x=%.2f (0,70 x %.2f m, abren hacia afuera), ventanas de escape a proa x 11,50-12,10 (0,60 x 0,80), techo 0,36 m2: OK' % (XC0 + 3.05, H_PUERTA))
 
 # ---------------------------------------------------------------- 5. VISIBILIDAD (4.6.1)
@@ -372,7 +377,7 @@ ROOF = dict(x0=XC0, x1=XC1 + PB_VISERA - 0.05, ymax=1.60, z=Z_ROOF, nota='cubier
 EQUIPOS = [
     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
-    dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.54, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15)
+    dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.45, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15); A3-100 (A4-73a): cara de proa 3,54 -> 3,45 (fondo 0,81 m): 0,10 m a TAC_S (x 3,55); el huelgo de 0,64 m a BH1 no cambia
     dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.70, x1=3.50, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=1.5, y1=2.3, z0=1.00, z1=1.60, esp='E1'),
     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-2.3, y1=-1.5, z0=1.00, z1=1.60, esp='E1'),
@@ -484,6 +489,12 @@ for e in (ESC_SM, ESC_AL):
     ver('%s: pasamanos' % e['id'], 'ambos lados, %.2f m normal a la linea de peldanos, diam. 32 mm, prolongado 0,30 m sobre el piso desde el borde superior' % e['pasamanos']['altura_normal_m'], '[EST] 0,90-1,10 m (ISO 14122-3 [NV])', True)
 ver('ESC_SM: segunda via de E3 y separacion', 'ESC_SM pie x %.2f / ESC_E3 x %.2f: %.2f m (E3 x 5,5-10,0)' % (ESC_SM['x_pie'], ESC_E3['x_tope'], ESC_SM['x_pie'] - ESC_E3['x_tope']), '2 medios de escape en espacios de maquinas (HSC 4.7.17 / SOLAS II-2/13.4, F11-F12, V-extracto, solo analogia; con E3 de 4,5 m < 5 m y sin entrada de rutina bastaria 1: se adopta 2 por conservadurismo); 4-17 sin requisito', ESC_SM['x_pie'] - ESC_E3['x_tope'] >= 2.0)
 ver('ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas', 'abertura SM hasta x %.2f; ALOJ desde x %.2f: %.2f m de piso fijo (rellano) entre ambas' % (AP_SM['piso'][1], AP_AL['piso'][0], AP_AL['piso'][0] - AP_SM['piso'][1]), '>= 0,40 m de rellano, no abrir ambas a la vez (procedimiento)', AP_AL['piso'][0] - AP_SM['piso'][1] >= 0.40)
+ESC_SM['condicion_de_uso'] = 'A3-100 (CI06 de A7): tapa abierta SOLO en puerto y SIN pasajeros en cabina (con la tapa abierta la cabina queda partida: S_POP -> resto solo por franjas de 0,08-0,29 m); traba mecanica del piso y traba mutua con la tapa de ESC_ALOJ; cartel; cerrada y trabada en navegacion (2.a salida de E3: se abre desde abajo con la traba de emergencia)'
+chk.append(dict(item='ESC_SM/ESC_ALOJ: traba mecanica mutua de tapas y restriccion de uso de la tapa de ESC_SM', valor='procedimiento + traba mecanica (no solo cartel): ESC_SM abierta solo sin pasajeros en cabina; ESC_SM y ESC_ALOJ nunca abiertas a la vez (cuello de esquina 0,40-0,42 m)', requisito='memoria descriptiva y plano (A5); herraje de traba [NV: proveedor], condicion de uso para A6', cumple='falta dato'))
+_hz = ESC_AL['abertura_piso']
+ver('ESC_ALOJ: margen de cabeza (modelos de cuerpo)', 'margen del centro de la cabeza (cuerpo inclinado 0,30 m hacia el pie) %.3f m; con cabeza de semi-ancho 0,12 m (casco): %.3f m; con el modelo de A7 (cuerpo +-0,15 m): %.3f m' % (ESC_AL['margen_cabeza_h_min'], ESC_AL['margen_cabeza_h_min'] - 0.12, ESC_AL['margen_cabeza_h_min'] - 0.15 - 0.0), '>= 0,10 m del centro (M_MIN); > 0 con cabeza de 0,12 m (A3-100; v11: 0,142 -> 0,02 con casco)', ESC_AL['margen_cabeza_h_min'] - 0.12 > 0.05)
+_tab = [e_ for e_ in EQUIPOS if e_['id'] == 'TAB'][0]; _tacs = [t_ for t_ in tanques if t_['id'] == 'TAC_S'][0]
+ver('TAB vs caja de aceite sucio TAC_S: separacion en x (A4-73a)', 'TAB x %.2f-%.2f; TAC_S x %.2f-%.2f: %.2f m (BH1-TAB %.2f m)' % (_tab['x0'], _tab['x1'], _tacs['x0'], _tacs['x1'], _tacs['x0'] - _tab['x1'], _tab['x0'] - 2.0), '>= 0,05 m (calor, cables, acceso; A4-73a); huelgo TAB-BH1 >= 0,60 m (R6d)', _tacs['x0'] - _tab['x1'] >= 0.05 - 1e-9 and _tab['x0'] - 2.0 >= 0.60 - 1e-9)
 ver('ESC_SM vs pozo de sentinas (TSL) y motores', 'pie x %.2f entre motores (x %.1f-%.1f, |y|>=0,55; escala |y|<=0,35); TSL x 7,2-7,8 bajo el piso z 0,70, a popa de la escala (A3-60)' % (ESC_SM['x_pie'], eng_x[0], eng_x[1]), 'sin interferencia', True)
 for e in (ESC_EM, ESC_E3, ESC_AUX, ESC_AUX2):
     ab = e['abertura']

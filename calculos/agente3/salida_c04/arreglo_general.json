@@ -1397,7 +1397,8 @@
      "prolongacion_sobre_piso_m": 0.3,
      "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
     },
-    "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3)."
+    "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3).",
+    "condicion_de_uso": "A3-100 (CI06 de A7): tapa abierta SOLO en puerto y SIN pasajeros en cabina (con la tapa abierta la cabina queda partida: S_POP -> resto solo por franjas de 0,08-0,29 m); traba mecanica del piso y traba mutua con la tapa de ESC_ALOJ; cartel; cerrada y trabada en navegacion (2.a salida de E3: se abre desde abajo con la traba de emergencia)"
    },
    {
     "id": "ESC_ALOJ",
@@ -1478,11 +1479,11 @@
      }
     ],
     "libre_vertical_min_sobre_peldano": 2.235,
-    "margen_cabeza_h_min": 0.142,
+    "margen_cabeza_h_min": 0.191,
     "holgura_cabeza_v_min": 0.054,
     "abertura_piso": {
      "x0": 10.55,
-     "x1": 12.15,
+     "x1": 12.2,
      "y0": -0.45,
      "y1": 0.25
     },
@@ -1731,7 +1732,14 @@
     "alto": 0.8,
     "z_antepecho": 3.35,
     "sentido_apertura": "hacia afuera, bisagras a proa, maniguetas ambos lados (4.6.2.5: una salida puede ser ventana destacable); 0,60 x 0,80 m >= 500 x 700 (4.6.2.6)",
-    "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables"
+    "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables",
+    "ayudas_salida": {
+     "interior": "antepecho 0,40 m (paso normal); asa de cielorraso/maniguetas a ambos lados",
+     "exterior": "asa tubular inox 0,60 m (D 25 mm) a cada lado del marco, a 1,00-1,60 m sobre la cubierta, y estribo empotrado en el casillaje (hueco 0,30 x 0,15 x 0,10 m, sin saliente en navegacion) a 0,45 m sobre la cubierta",
+     "uso": "3.a via de escape de la cabina (las vias normativas son S_POP y S_LAT_E/B + S_TECHO); masa [EST] 2 x 6 kg",
+     "masa_t": 0.012,
+     "x": 11.8
+    }
    },
    {
     "id": "S_VENT_B",
@@ -1744,7 +1752,14 @@
     "alto": 0.8,
     "z_antepecho": 3.35,
     "sentido_apertura": "hacia afuera, bisagras a proa, maniguetas ambos lados",
-    "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables"
+    "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables",
+    "ayudas_salida": {
+     "interior": "antepecho 0,40 m (paso normal); asa de cielorraso/maniguetas a ambos lados",
+     "exterior": "asa tubular inox 0,60 m (D 25 mm) a cada lado del marco, a 1,00-1,60 m sobre la cubierta, y estribo empotrado en el casillaje (hueco 0,30 x 0,15 x 0,10 m, sin saliente en navegacion) a 0,45 m sobre la cubierta",
+     "uso": "3.a via de escape de la cabina (las vias normativas son S_POP y S_LAT_E/B + S_TECHO); masa [EST] 2 x 6 kg",
+     "masa_t": 0.012,
+     "x": 11.8
+    }
    },
    {
     "id": "S_TECHO",
@@ -2023,7 +2038,7 @@
    "id": "TAB",
    "nombre": "Tableros electricos",
    "x0": 2.64,
-   "x1": 3.54,
+   "x1": 3.45,
    "y0": 0.65,
    "y1": 1.25,
    "z0": 0.9,
@@ -2237,7 +2252,8 @@
     "prolongacion_sobre_piso_m": 0.3,
     "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
    },
-   "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3)."
+   "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3).",
+   "condicion_de_uso": "A3-100 (CI06 de A7): tapa abierta SOLO en puerto y SIN pasajeros en cabina (con la tapa abierta la cabina queda partida: S_POP -> resto solo por franjas de 0,08-0,29 m); traba mecanica del piso y traba mutua con la tapa de ESC_ALOJ; cartel; cerrada y trabada en navegacion (2.a salida de E3: se abre desde abajo con la traba de emergencia)"
   },
   {
    "id": "ESC_ALOJ",
@@ -2318,11 +2334,11 @@
     }
    ],
    "libre_vertical_min_sobre_peldano": 2.235,
-   "margen_cabeza_h_min": 0.142,
+   "margen_cabeza_h_min": 0.191,
    "holgura_cabeza_v_min": 0.054,
    "abertura_piso": {
     "x0": 10.55,
-    "x1": 12.15,
+    "x1": 12.2,
     "y0": -0.45,
     "y1": 0.25
    },
@@ -2571,7 +2587,14 @@
    "alto": 0.8,
    "z_antepecho": 3.35,
    "sentido_apertura": "hacia afuera, bisagras a proa, maniguetas ambos lados (4.6.2.5: una salida puede ser ventana destacable); 0,60 x 0,80 m >= 500 x 700 (4.6.2.6)",
-   "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables"
+   "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables",
+   "ayudas_salida": {
+    "interior": "antepecho 0,40 m (paso normal); asa de cielorraso/maniguetas a ambos lados",
+    "exterior": "asa tubular inox 0,60 m (D 25 mm) a cada lado del marco, a 1,00-1,60 m sobre la cubierta, y estribo empotrado en el casillaje (hueco 0,30 x 0,15 x 0,10 m, sin saliente en navegacion) a 0,45 m sobre la cubierta",
+    "uso": "3.a via de escape de la cabina (las vias normativas son S_POP y S_LAT_E/B + S_TECHO); masa [EST] 2 x 6 kg",
+    "masa_t": 0.012,
+    "x": 11.8
+   }
   },
   {
    "id": "S_VENT_B",
@@ -2584,7 +2607,14 @@
    "alto": 0.8,
    "z_antepecho": 3.35,
    "sentido_apertura": "hacia afuera, bisagras a proa, maniguetas ambos lados",
-   "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables"
+   "nota": "accionamiento facil desde ambos lados (manigueta interior / exterior con traba, 4.6.2.7); cartel \"SALIDA DE EMERGENCIA\" fotoluminiscente e iluminacion de emergencia 12/24 V (C4); vidrios inastillables",
+   "ayudas_salida": {
+    "interior": "antepecho 0,40 m (paso normal); asa de cielorraso/maniguetas a ambos lados",
+    "exterior": "asa tubular inox 0,60 m (D 25 mm) a cada lado del marco, a 1,00-1,60 m sobre la cubierta, y estribo empotrado en el casillaje (hueco 0,30 x 0,15 x 0,10 m, sin saliente en navegacion) a 0,45 m sobre la cubierta",
+    "uso": "3.a via de escape de la cabina (las vias normativas son S_POP y S_LAT_E/B + S_TECHO); masa [EST] 2 x 6 kg",
+    "masa_t": 0.012,
+    "x": 11.8
+   }
   },
   {
    "id": "S_TECHO",
@@ -3216,7 +3246,7 @@
   },
   {
    "item": "ESC_ALOJ: abertura del piso de cabina sin pisar butacas/consola/cocina/toilette",
-   "valor": "abertura x 10.55-12.15, y -0.45...0.25 (1.60 x 0.70 m); choques: ninguno",
+   "valor": "abertura x 10.55-12.20, y -0.45...0.25 (1.65 x 0.70 m); choques: ninguno",
    "requisito": "sin interferencia (N-04, N-07)",
    "cumple": true
   },
@@ -3234,7 +3264,7 @@
   },
   {
    "item": "ESC_ALOJ: paso de la cabeza (persona 1,80 m, cuerpo 0,30 m hacia el pie)",
-   "valor": "margen horizontal a los bordes de abertura/trunk min 0.14 m; holgura vertical bajo vigas/piso min 0.05 m",
+   "valor": "margen horizontal a los bordes de abertura/trunk min 0.19 m; holgura vertical bajo vigas/piso min 0.05 m",
    "requisito": "margen >= 0.10 m y holgura >= 0.05 m (N-04, N-07: antes ~0)",
    "cumple": true
   },
@@ -3254,6 +3284,24 @@
    "item": "ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas",
    "valor": "abertura SM hasta x 9.95; ALOJ desde x 10.55: 0.60 m de piso fijo (rellano) entre ambas",
    "requisito": ">= 0,40 m de rellano, no abrir ambas a la vez (procedimiento)",
+   "cumple": true
+  },
+  {
+   "item": "ESC_SM/ESC_ALOJ: traba mecanica mutua de tapas y restriccion de uso de la tapa de ESC_SM",
+   "valor": "procedimiento + traba mecanica (no solo cartel): ESC_SM abierta solo sin pasajeros en cabina; ESC_SM y ESC_ALOJ nunca abiertas a la vez (cuello de esquina 0,40-0,42 m)",
+   "requisito": "memoria descriptiva y plano (A5); herraje de traba [NV: proveedor], condicion de uso para A6",
+   "cumple": "falta dato"
+  },
+  {
+   "item": "ESC_ALOJ: margen de cabeza (modelos de cuerpo)",
+   "valor": "margen del centro de la cabeza (cuerpo inclinado 0,30 m hacia el pie) 0.191 m; con cabeza de semi-ancho 0,12 m (casco): 0.071 m; con el modelo de A7 (cuerpo +-0,15 m): 0.041 m",
+   "requisito": ">= 0,10 m del centro (M_MIN); > 0 con cabeza de 0,12 m (A3-100; v11: 0,142 -> 0,02 con casco)",
+   "cumple": true
+  },
+  {
+   "item": "TAB vs caja de aceite sucio TAC_S: separacion en x (A4-73a)",
+   "valor": "TAB x 2.64-3.45; TAC_S x 3.55-4.15: 0.10 m (BH1-TAB 0.64 m)",
+   "requisito": ">= 0,05 m (calor, cables, acceso; A4-73a); huelgo TAB-BH1 >= 0,60 m (R6d)",
    "cumple": true
   },
   {

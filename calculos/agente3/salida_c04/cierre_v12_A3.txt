@@ -1,0 +1,7 @@
+A3-100: efecto v12 vs v11 de A4 (A4-72)
+id | masa | x v11 -> v12 | z
+TAB (tableros)                     0.150 t  3.090 -> 3.045  z 1.35  (dM_x -0.0078 t m)
+TAN (liquido, 118 L)               0.118 t  11.600 -> 11.775  z 0.62  (dM_x +0.0207 t m)
+asas+estribos ventanas (nuevo)     0.012 t  11.800 -> 11.800  z 3.40  (dM_x +0.1628 t m)
+dDelta = +0.0138 t (0.040 % de 34.578 t) ; LCG 8.220 -> 8.222 m (+0.0018 m = +0.009 % Lw) ; KG 1.8740 -> 1.8746 m (+0.00061 m) ; dT = +0.00018 m ; dGMt = -0.00061 m
+Conclusion: variaciones < 0,04 % de Delta, < 0,03 %Lw en LCG, < 0,001 m en KG y T: sin efecto en potencia, tanques ni estabilidad; A4 las incorpora en C3 (lista: TAB centro -0,045 m; TAN x 11,35-12,20 largo 0,85 m; +0,012 t ventanas).
