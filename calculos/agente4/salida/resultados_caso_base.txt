@@ -1,0 +1,131 @@
+=== CASO BASE (Opcion A del Agente 3, propuesta) === Diseno(LOA=18.5, Lw=17.2, B=5.45, b=4.95, T=1.5, D=2.3, beta=19.0, V_kn=21.0, rango_MN=300.0, n_motores=2, material='aluminio', cabina_L=6.5, cabina_h=2.0, eta_o=0.62, eta_H=1.0, eta_R=1.0, eta_S=0.98, eta_G=0.97, eps_eje=6.0, apend_frac=0.12, margen_servicio=0.1, sfoc=0.215, reserva_comb=0.2, P_aux_kW=6.0, margen_rosca=0.1, x_motor=0.22, x_tanque_comb=0.34, x_cabina=0.47)
+
+--- C0.1.7 Perfil de carga ---
+practicos (75 + 20 kg equipaje): 760 kg
+tripulantes (75 + 10 kg efectos): 255 kg
+viveres 50 kg; agua dulce 148 L; aguas residuales 100 L
+  seguridad: balsa inflable 12 personas con contenedor y zafa: 140 kg
+  seguridad: chalecos SOLAS 12 x 1,4 kg: 17 kg
+  seguridad: aros salvavidas 4 x 2,5 kg (2 con guindola luminosa): 10 kg
+  seguridad: pirotecnia (Ord. 2-87) y linternas: 8 kg
+  seguridad: extintores portatiles y botiquin: 30 kg
+  seguridad: dispositivo de recuperacion de hombre al agua (articulado): 45 kg
+  seguridad: bichero, cabos de guia, megafono, otros: 25 kg
+
+--- C0.2.8 Peso en rosca por grupos (aluminio) [t, x/Lw desde espejo, z m] ---
+casco                                       10.78 t  x=0.46  z=1.26
+superestructura                              2.77 t  x=0.47  z=3.45
+maquinaria_motores_y_reductores              1.77 t  x=0.22  z=1.10
+maquinaria_lineas_helices_timones            0.87 t  x=0.10  z=0.46
+sistemas_electricos                          0.71 t  x=0.30  z=1.03
+sistemas_tuberias_y_fluidos                  0.44 t  x=0.30  z=0.69
+sistemas_gobierno_y_contra_incendio          0.50 t  x=0.12  z=0.80
+sistemas_ventilacion_HVAC                    0.35 t  x=0.47  z=2.70
+habilitacion_butacas_y_acomodacion           1.73 t  x=0.47  z=2.85
+equipo_navegacion_comunicaciones             0.15 t  x=0.62  z=4.10
+equipo_cubierta_fondeo_defensas              0.65 t  x=0.70  z=2.55
+margen_de_diseno                             2.07 t  x=0.45  z=1.67
+TOTAL rosca 22.80 t; LCG rosca 0.421 Lw; KG rosca 1.69 m; rosca/(LOA*B) = 0.226 t/m2
+Acero: rosca 32.50 t; Delta cierra en 37.89 t; MCR 1078 kW  (+9.7 t vs aluminio)
+LSW/(LOA*B) de la muestra (GRP/Al, F01+Ana):
+    Ana:Interceptor 48 17.5 t 0.267
+    Ana:Interceptor 55 24.0 t 0.287
+    Ana:Pilot 1500 WP 22.9 t 0.340
+Regresion Delta = 0.5899 (LOA*B)^0.835, n=15, sigma_ln=0.17 -> Delta(100.8 m2) = 27.8 t
+
+--- C0.2.9 Potencia (Savitsky + contraste) ---
+  Cv = 1.551
+  Fn_L = 0.832
+  Fn_vol = 2.000
+  tau = 4.161
+  lam = 2.721
+  Lk_Lw = 1.000
+  lcp = 6.803
+  R_casco_kN = 28.215
+  R_apend_kN = 3.386
+  R_aire_kN = 1.278
+  R_tot_kN = 32.879
+  R_over_W = 0.124
+  LD = 8.050
+  PE_kW = 355.200
+  T_empuje_kN = 28.665
+  ACOTADO: Savitsky libre da Lk/Lw=1.07 (>1, no fisico), trim 3.8 gr, R 31.6 kN; se adopta R con Lk=Lw (LCG equivalente 0.401 Lw)
+  validez: {'Cv_ok': True, 'tau_ok': True, 'lam_ok': True, 'Lk_ok': False}
+  propulsion: {'etaD': 0.62, 'eta_total': 0.589, 'PD_kW': 572.903, 'PB_calma_kW': 602.675, 'PB_servicio_kW': 662.942, 'MCR_min_Ord411_kW': 669.639, 'MCR_adoptada_kW': 736.603}
+  Keller Ae/A0 min (D 0,85 m, Z=5) = 0.61
+  Contraste regresion P_inst = 16.89(Delta V)^0.630 (n=42, sigma_ln=0.25) -> 918 kW instalada a Delta=27.0 t y 21 kn (banda +-1 sigma 715-1177); la muestra instala potencia para 24-30 kn
+  Coef. Admiralty (Delta^2/3 V^3/P_B) = 138
+
+--- C0.2.10 Porte bruto ---
+  combustible (300 MN + 20 % reserva): 2471 kg
+  aceite lubricante de reserva: 133 kg
+  personas y equipaje (11): 1015 kg
+  viveres: 50 kg
+  agua dulce: 148 kg
+  aguas residuales (tanque lleno): 100 kg
+  equipos de seguridad removibles: 275 kg
+  PORTE BRUTO 4.19 t; combustible 2907 L utiles (3060 L de tanque), autonomia 14.3 h a 21 kn, consumo 170 L/h
+  DELTA de cierre = 26.99 t (rosca 22.80 + DW 4.19); iteraciones 16
+
+--- C0.2.11 KG / LCG ---
+  Salida (100 %): Delta 26.99 t, LCG 7.16 m desde espejo = 0.416 Lw, KG 1.65 m (KG/D 0.72)
+  Llegada (10 % consumibles): Delta 24.47 t, LCG 0.423 Lw, KG 1.76 m
+  Volumen 26.3 m3; CB(Lw*b*T) 0.206; KB tipico 0.83-1.01 m; BM 3.17 m; KMt 3.99-4.17 m -> GM indicativo 2.35-2.53 m (sin superficie libre)
+  Barrido de LCG (Savitsky, resistencia total a 21 kn):
+    LCG 0.34 Lw: R 40.3 kN, trimado 6.2 gr, Lk/Lw 0.73
+    LCG 0.36 Lw: R 37.5 kN, trimado 5.4 gr, Lk/Lw 0.81
+    LCG 0.38 Lw: R 35.1 kN, trimado 4.8 gr, Lk/Lw 0.90
+    LCG 0.40 Lw: R 33.0 kN, trimado 4.2 gr, Lk/Lw 0.99
+    LCG 0.42 Lw: R 31.3 kN, trimado 3.7 gr, Lk/Lw 1.09
+    LCG 0.44 Lw: R 30.0 kN, trimado 3.2 gr, Lk/Lw 1.20
+    LCG 0.46 Lw: R 29.0 kN, trimado 2.8 gr, Lk/Lw 1.31
+    LCG 0.48 Lw: R 28.2 kN, trimado 2.5 gr, Lk/Lw 1.42
+    LCG 0.50 Lw: R 27.8 kN, trimado 2.2 gr, Lk/Lw 1.54
+
+--- C0.2.13 Verificacion normativa ---
+4.7.1 | Minimo dos motores / dos vectores de propulsion | 2 motores diesel + 2 lineas de eje con helice de paso fijo | CUMPLE (diseno)
+4.7.1 | Alarmas visual y sonora de baja presion de aceite y alta temperatura de agua en puesto de gobierno y sala de maquinas | A incluir en especificacion; sala de maquinas con acceso del personal -> alarma en ambos lugares | A VERIFICAR en C5/C0.4.4
+4.7.2 | Arranque/parada independiente de cada motor desde timonera y desde el motor; instrumentos rpm, presion aceite, temp. agua, carga de baterias | Panel de instrumentos duplicado (timonera + local) por motor | A VERIFICAR en C2/C5
+4.9.1 | Arranque: 2 baterias o grupos por motor, 10 intentos de 6 s, intercambiables | 4 baterias (peso incluido en sistemas electricos) con conmutacion cruzada | CUMPLE (diseno)
+4.9.4 | Generador/alternador acoplado a cada motor propulsor | Un alternador por motor | CUMPLE (diseno)
+4.10 | Minimo dos palas de timon (o equivalente) telecomandadas; diametro tactico <= 3 esloras con ambas maquinas adelante | Dos timones detras de las helices, comando hidraulico + medio auxiliar. Diametro tactico a verificar en C2 (planeantes con timones dobles suelen 2-3 L) [no calculado] | A VERIFICAR (C2)
+4.10 | Medio auxiliar: timones de banda a banda en < 30 s a >= 7 kn (salvo dos sistemas independientes) | Dos sistemas hidraulicos independientes (uno por timon) -> no se exige auxiliar | A VERIFICAR (C5)
+4.11 | Velocidad requerida (21 kn) con carga completa, mar calmo, 90 % de la potencia maxima continua | P_B(21 kn, calma) = 603 kW = 81.8 % de MCR adoptada (737 kW); velocidad a 90 % MCR = 22.5 kn; a 100 % MCR = 24.0 kn; a 90 % MCR con 10 % de margen de servicio = 21.0 kn | CUMPLE
+4.3.3.1 | v/sqrt(Lw) >= 4 (expresion a verificar en el PDF; texto extraido degradado) | v = 21 kn, Lw = 17.2 m -> 5.06 (kn, m); 2.80 si Lw en pies | CUMPLE solo con Lw en m: VERIFICAR la unidad con el Agente 2
+Agregado 2 | Eslora total minima 21 m / 14 kn (Rio de la Plata, Bahia Blanca) | LOA = 18.5 m < 21 m -> se requiere la via de 4.3.3 (demostrar con software v/sqrt(Lw), RMS aceleracion <= 0,275 g, RMS rolido <= 6 gr) o LOA >= 21 m | NO CUMPLE por eslora; ver Agente 3
+4.3.1.1 | Lw/Vol^(1/3) > 4,2 | 5.78 | CUMPLE
+4.3.1.3 | 3 < Lw/b < 5 (b = manga en flotacion) | Lw/b = 3.47 con b = 5.0 m (manga de pantoque, proxy de la manga en flotacion) | CUMPLE (Agente 3 debe confirmar b de flotacion)
+
+--- Sensibilidades (cierre completo Delta-potencia) ---
+caso                                    rosca t   DW t  Delta t  PE kW  MCR kW  comb L   KG m  LCG/Lw   tau  Lk/Lw
+base A3 (Al, 18,5/17,2/5,45/b4,95/T1,5)     22.8   4.19     27.0    355     737    3060   1.65   0.416   4.2   1.00
+provisorio previo 17,5/16,0                22.1   4.19     26.3    356     737    3064   1.66   0.415   4.5   0.99
+opcion B 21 m (A3-10)                      27.3   4.51     31.8    399     826    3429   1.69   0.420   3.8   1.00
+acero                                      32.5   5.39     37.9    520    1078    4464   1.61   0.420   5.1   1.00
+prfv (ref.)                                24.4   4.37     28.7    380     787    3267   1.60   0.417   4.3   1.00
+Lw 16,5 (LOA 17,8)                         22.3   4.21     26.5    358     742    3081   1.65   0.415   4.4   1.00
+Lw 18,0 (LOA 19,3)                         23.3   4.18     27.5    353     732    3041   1.64   0.417   4.0   1.00
+b 4,65                                     22.8   4.16     26.9    351     729    3027   1.65   0.416   4.2   1.00
+b 5,25                                     22.8   4.22     27.0    359     745    3094   1.64   0.416   4.1   1.00
+T 1,35                                     22.8   4.19     27.0    355     737    3060   1.65   0.416   4.2   1.00
+beta 14                                    22.6   3.98     26.6    326     675    2808   1.66   0.418   3.6   1.00
+beta 22                                    22.9   4.34     27.2    375     778    3230   1.64   0.415   4.5   1.00
+etaO 0,55                                  23.1   4.60     27.7    365     854    3541   1.62   0.413   4.2   1.00
+etaO 0,68                                  22.6   3.92     26.5    349     659    2743   1.66   0.418   4.1   1.00
+sfoc 0,195                                 22.8   3.94     26.7    352     729    2750   1.66   0.417   4.1   1.00
+sfoc 0,235                                 22.8   4.45     27.3    359     744    3377   1.64   0.415   4.2   1.00
+reserva comb 10%                           22.8   3.96     26.7    352     730    2779   1.66   0.417   4.1   1.00
+margen servicio 15%                        22.9   4.34     27.2    359     778    3229   1.64   0.415   4.2   1.00
+apendices 8%                               22.7   4.09     26.8    341     706    2935   1.65   0.417   4.1   1.00
+apendices 15%                              22.9   4.27     27.1    366     760    3155   1.64   0.415   4.2   1.00
+motor mas a proa x=0.32                    22.8   4.19     27.0    355     737    3060   1.65   0.423   4.2   1.00
+motor mas a popa x=0.18                    22.8   4.19     27.0    355     737    3060   1.65   0.413   4.2   1.00
+tanque comb x=0.45                         22.8   4.19     27.0    355     737    3060   1.65   0.426   4.2   1.00
+
+--- Potencia en funcion de Delta (Savitsky, LCG 0,44, KG 1,7; casco base) ---
+  Delta 26 t: R 31.6 kN, PE 342 kW, P_B 580 kW, MCR adoptada 709 kW, trim 4.1 gr, Lk/Lw 1.00
+  Delta 28 t: R 34.2 kN, PE 369 kW, P_B 626 kW, MCR adoptada 765 kW, trim 4.2 gr, Lk/Lw 1.00
+  Delta 29 t: R 35.5 kN, PE 383 kW, P_B 650 kW, MCR adoptada 794 kW, trim 4.3 gr, Lk/Lw 1.00
+  Delta 30 t: R 36.8 kN, PE 397 kW, P_B 674 kW, MCR adoptada 824 kW, trim 4.4 gr, Lk/Lw 1.00
+  Delta 32 t: R 39.5 kN, PE 427 kW, P_B 724 kW, MCR adoptada 885 kW, trim 4.6 gr, Lk/Lw 1.00
+  Delta 34 t: R 42.3 kN, PE 457 kW, P_B 776 kW, MCR adoptada 948 kW, trim 4.8 gr, Lk/Lw 1.00
