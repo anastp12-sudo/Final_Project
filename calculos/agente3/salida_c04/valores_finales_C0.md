@@ -12,7 +12,7 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | Manga de pantoque máx. b / manga en flotación bwl | 5,45 m / 5,285 m | b medio de pantoque 0–0,6 Lw: 5,15 m (Savitsky) | A3-19, A4-13 |
 | Puntal D (cubierta en x = 9,75 m) | 2,45 m | cubierta 2,55 m en el espejo; 3,05 m en Ppr; sin borda (regala 100 mm) | A3-17 |
 | Calado de casco T (flotación de diseño, mar 1,025) | 0,98 m (referencia hidrostática) / 0,988 m (T en Lw/2, plena carga v7) | T de diseño = calado en Lw/2 con asiento (A4-33); Tpp/Tpr plena carga 1,028 / 0,949 m; agua dulce 1,000: T = 0,991 m | A3-19, A4-33 |
-| Calado navegacional (flotación local en la hélice − punta inferior) | 1,253 m (plena carga trimada; estático 0,98 m: 1,22 m) | hélice Ø 0,90 m, 5 palas, ≈ 850 rpm, luz casco–pala 0,136 m = 15 % D; hub z 0,215 m (A4-32); < 1,4 m del BWB | A3-48, A4-32/33 |
+| Calado navegacional (flotación local en la hélice − punta inferior) | 1,316 m (plena carga trimada; estático 0,98 m: 1,28 m) | hélice Ø 0,90 m, 5 palas, ≈ 850 rpm, huelgo punta–casco 3D 0,18 m = 0,20 D (Gerr F19); hub z 0,152 m (A3-59/A4-42, antes 0,215 m con 0,123 m = 0,137 D); < 1,4 m del BWB | A3-48, A4-32/33 |
 | Francobordo en Ppr (media carga) | 2 095 mm | requerido 75·Lw + 230 = 1 692 mm | A3-20 |
 | Deadrise β | 16° espejo / 19,1° en el CG / 20° media nave / 43° Ppr | pantoques duros, quilla elevada (rocker) 0,34 m en el espejo | A3-17, A3-30 |
 | **2. Desplazamiento y coeficientes (T = 0,98 m, agua de mar 1,025, asiento 0, sin apéndices)** |  |  |  |
@@ -38,7 +38,7 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | Rendimiento propulsivo ηD / ηS·ηG | 0,58 / 0,98·0,97 | ηo 0,58 (objetivo de hélice 0,62 en C2) | A4-07 |
 | Potencia al freno P_B (calma) / con margen de servicio | 830 kW / 954 kW |  | A4-07 |
 | MCR instalada | 2 × 519 kW = 1 038 kW | MCR requerida v7 1 060 kW (+2,1 %, en el borde del error ±2 %; con ηo 0,61 de A4-30 ≈ 1 040 kW): se mantiene | A4-36 (v7) |
-| Motores / reductores | 2 × clase Scania DI13 / Volvo D16MH (~520 kW) + reductor angular (down-angle) clase ZF 665 [familia no verificada] | motores y= ±1,10 m (se mantienen: A3-48); ejes a 9,0° (directo: 11,6°); ángulo eje–flujo ≈ 15° (A4-30; elev. + trimado dinámico 4,1° + divergencia en planta 7,9°); hélices 5 palas Ø 0,90 m, ≈ 850 rpm (A4-30) | A4-10, A3-48 |
+| Motores / reductores | 2 × clase Scania DI13 / Volvo D16MH (~520 kW) + reductor angular (down-angle) clase ZF 665 [familia no verificada] | motores y= ±1,10 m (se mantienen: A3-48); ejes a 7,8° (directo: 11,1°; A3-59: motores 0,5 m a proa y descenso 0,30 m [EST]); ángulo eje–flujo ≈ 13,8° (A4-30; elev. + trimado dinámico 4,1° + divergencia en planta 7,1°); hélices 5 palas Ø 0,90 m, ≈ 850 rpm (A4-30) | A4-10, A3-48 |
 | Velocidad de servicio / al 90 % MCR (4.11) | 21 kn / 22,8 kn calma, 20,7 kn con +15 % de mar | ≥ 14 kn mínimo del Agregado 2; con ηo 0,62: 23,9 / 21,7 kn | A4-36 (v7) |
 | Consumo de diseño a 21 kn | 11,49 L/MN (241 L/h) | P_B,serv 954 kW × sfoc 0,215 kg/kWh / 0,85; consumo esperado 8,9 L/MN (187 L/h, 75 % MCR) | A4-35/36 (v7) |
 | Combustible: tanques (geométrico / neto 98 % / útil) | 4434 L / 4215 L / 4150 L | 2 tanques integrales Al 5083 simétricos, x 2,5–5,05 m (v7; zona de A3 hasta 5,4 m, cofferdam 0,45 m a BH2), |y| 1,95–3,20 m | A4-14, A4-16, A4-38 (layout_A4.py v7: 4 150 L); tanques_c04_A3.csv regenerado |
@@ -56,14 +56,14 @@ Generado por `calculos/agente3/c04_valores_finales.py` a partir de `casco_params
 | Cabina/timonera | x 7,5–13,0 m, piso z = 2,95 m (R-06), h libre 2,00 m | 11 butacas 450 × 620 mm, paso 1,02 m; pasillo central = puertas = 0,70 m | A3-26, A3-30 |
 | Alojamiento (A3-35) | 2 cuchetas 2,00 × 0,75 m (ER/BR) en E4, x 10,2–12,2 m, colchón z 1,10 m; pasillo central 1,10 m, piso z 0,36 m (h libre neta mínima 2,001 m en x 10,0, margen +21 mm sobre 1,98 m) | escalera a cabina (63°) + escotilla de escape 0,70 × 0,70 m a cubierta; ventilación forzada 223 m³/h; no hay motores ni combustible debajo (4.8.3) | A3-35, A3-48 (obs. 2 de A7) |
 | Toilette y cocina (A3-35) | toilette 0,95 × 1,00 m (inodoro marino + lavamanos, babor) y cocina 0,95 × 1,00 m (anafe eléctrico 2 × 1,2 kW, pileta, heladera 60 L, estribor) en el vestíbulo de cabina | Ord. 4.6.3; sin gas a bordo | A3-35 |
-| Sala de máquinas / local de auxiliares | E3 x 5,5–10,0 m (motores x 6,0–8,5 m, y = ±1,10 m, pasillo 1,1 m); E2 x 2,0–5,5 m | baterías fuera de E3 (4.9.7) | A3-25, A3-30 |
+| Sala de máquinas / local de auxiliares | E3 x 5,5–10,0 m (motores x 6,5–9,0 m (A3-59), y = ±1,10 m, pasillo 1,1 m, 1,00 m a BH2 y a BH3); E2 x 2,0–5,5 m | baterías fuera de E3 (4.9.7) | A3-25, A3-30 |
 | Tripulación / pasajeros | 11 personas: 8 prácticos + 3 tripulantes | 75 kg + 20/10 kg de equipaje | A4-01 |
 | **7. Reservas y riesgos abiertos** |  |  |  |
-| Cobertura de hélice (flotación − punta superior) | 0,32 m = 0,35 D (T 0,98 sin asiento); 0,353 m = 0,39 D con flotación trimada (x 1,3) | se adopta sin túnel (A4-32, A3-48): con T20 baja a 0,07 D; la cavitación casi no depende de la inmersión (−3,4 % en p₀) | A3-48, A4-32 |
-| Eje: salida por el fondo | x = 3,87 m | tramo expuesto ≈ 2,5 m con soporte en x = 2,4 m | A3-30 |
+| Cobertura de hélice (flotación − punta superior) | 0,38 m = 0,42 D (T 0,98 sin asiento); ≈ 0,42 m = 0,46 D con flotación trimada (x 1,3; A4-42) | se adopta sin túnel (A4-32, A3-48): con T20 baja a 0,07 D; la cavitación casi no depende de la inmersión (−3,4 % en p₀) | A3-48, A4-32 |
+| Eje: salida por el fondo | x = 4,50 m | tramo expuesto ≈ 2,5 m con soporte en x = 2,4 m | A3-30 |
 
 ## Supuestos y límites
-- [EST] = estimación de ingeniería a confirmar con fabricantes (dimensiones del conjunto motor + reductor angular, descenso del eje de salida 0,22 m, altura del cigüeñal sobre el cárter 0,55 m, densidad del gasoil 0,85 t/m³, permeabilidades).
+- [EST] = estimación de ingeniería a confirmar con fabricantes (dimensiones del conjunto motor + reductor angular, descenso del eje de salida 0,30 m (A3-59; v7: 0,22 m), altura del cigüeñal sobre el cárter 0,55 m, densidad del gasoil 0,85 t/m³, permeabilidades).
 - Resistencia: Savitsky acotado (Lk = Lw) con geometría real (b 5,15 m, β 19,1°, rocker); es el método de diseño, con Mercier–Savitsky como cota alta (A4-09). Incertidumbre ±20–30 %.
 - GMt alto (≈ 3,0 m sólido): resultado preliminar; la estabilidad completa (superficie libre, criterio aplicable) es de C1.
 - Distancias de Bahía Blanca estimadas (A3-23); sin carta del SHN en `fuentes/`.

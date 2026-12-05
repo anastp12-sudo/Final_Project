@@ -1,7 +1,7 @@
 """C0.4.1 / C0.4.5 / C0.4.6  Arreglo general preliminar (Agente 3).  Opcion B, LOA 21 m.  Unidades: m, t, L, grados.
 REVISION A3-35 (decision de Ana): + 2 cuchetas bajo cubierta (E4), toilette y cocina (vestibulo de cabina), escalera y escotilla de escape; piso de cabina z=2,95 m (R-06); casco con astilla de proa P1 (52/62 grados).
 REVISION C0.4.6 (debate con A4): cabina 0,5 m a popa (x 7,5-13,0), casco con LCB 0,430 Lw (c03_ajuste.py), pasillos = puertas = 0,70 m,
-tanques de aceite de A4 incorporados (sin solape con GEN), asiento del motor/carter compatible con el fondo del casco y reductor angular.
+tanques de aceite de A4 incorporados (sin solape con GEN; GEN eliminado en A3-60), asiento del motor/carter compatible con el fondo del casco y reductor angular.
 
 REVISION A3-41 (auditoria normativa de A5, N-01...N-47): escaleras con geometria completa y verificada (peldanos, g+2h, libre sobre cada peldano, cabeza),
 aberturas ampliadas (ESC_SM/ESC_ALOJ), butacas de tripulantes reubicadas, segunda salida de E3 (ESC_E3) y de E2 (ESC_AUX2), escape de alojamiento 0,70 x 0,70,
@@ -71,6 +71,7 @@ ESP = [  # id, nombre, x0, x1, z_piso (plan), uso
     ('E5', 'Panol de proa', 14.0, 18.0, 1.00, 'panol (estachas, defensas, repuestos), acceso por escotilla de cubierta'),
     ('E6', 'Pique de proa y caja de cadenas', 18.0, 20.89, 1.40, 'caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio'),
 ]
+Y_PAS = 0.55              # semi-ancho del pasillo central rebajado del alojamiento (A3-60: los tanques de E4 arrancan en Y_PAS: bocas de hombre sobre la cara que da al pasillo)
 Z_CAB = 2.95           # piso de timonera/cabina (R-06; antes 3,05): umbral de puertas >= 450 mm sobre la cubierta (Ord. 4.5), medido SOLO en las puertas (x=7,5 y 10,55)
 H_LIBRE = 2.00         # altura libre interior (>= 1,98 m, 4.6.2.8)
 Z_TECHO_INT = Z_CAB + H_LIBRE
@@ -91,14 +92,14 @@ def zh(x, y):
     return zk(x) + (zc(x) - zk(x)) * min(abs(y), hc(x)) / hc(x)
 X_PR, Y_PR = 1.30, 1.75       # centro de helice (y reducido de 1,90 a 1,75: menor toe-out y fondo mas bajo => helice mas sumergida)
 DPROP = 0.90                  # A3-48 / A4-30,32: D 0,90 m, Z=5, ~850 rpm (antes 0,85 m); [EST] C2 lo fija con el diagrama del fabricante
-CLEAR_HEL = 0.136             # A3-48 / A4-32: luz casco-pala 0,136 m = 15 % D (orientativo 15-20 % D, F18 sin verificar); hub z = 0,215 (antes 0,256 con D 0,85 y 0,12)
-Z_PR = zh(X_PR, Y_PR) - CLEAR_HEL - DPROP / 2
-X_FL, Y_FL = 6.0, 1.10        # brida de salida del reductor (extremo de popa del conjunto), y del eje de cada motor
+Z_PR = 0.152                  # A3-59 (A4-40/42, P7): hub z 0,152 m => huelgo punta-casco 3D 0,18 m = 0,20 D (Gerr F19: 0,15-0,20 D); v7 tenia 0,215 (0,123 m 3D = 0,137 D: NO cumplia)
+CLEAR_HEL = zh(X_PR, Y_PR) - Z_PR - DPROP / 2     # luz vertical casco-pala resultante (m)
+X_FL, Y_FL = 6.5, 1.10        # A3-59: brida de salida del reductor (extremo de popa del conjunto) 6,0 -> 6,5 m (A4-42 recomienda 7,0: deja 0,50 m a BH3 < 0,6 m de servicio); y del eje de cada motor
 MOT = dict(L=2.5, W=1.10, H=1.45, dx0=X_FL, kw=520, SUMP_W=0.60, SUMP_H=0.55)   # clase Scania DI13 / Volvo D16 + ZF 665 [EST: 2,3-2,6 m con reductor]; SUMP_H = eje cigueñal sobre fondo del carter [EST]
 # el fondo del carter (ancho 0,60 m) debe quedar sobre el forro: z_carter >= zh(x, y_ext_carter) + 0,05 en todo x del motor
 Z_CARTER = max(zh(x, Y_FL + MOT['SUMP_W'] / 2) for x in np.linspace(X_FL, X_FL + MOT['L'], 30)) + 0.05
 Z_CIG = Z_CARTER + MOT['SUMP_H']          # eje del cigueñal
-DROP_ANG = 0.22               # descenso del eje de salida de un reductor angular (down-angle) respecto del cigueñal [EST 0,20-0,30 m; confirmar ZF/fabricante]
+DROP_ANG = 0.30               # A3-59 (A4-42): 0,22 -> 0,30 m; descenso del eje de salida de un reductor angular (down-angle) respecto del cigueñal [EST 0,20-0,30 m; confirmar ZF/fabricante]
 def eps_de(z_fl): return math.degrees(math.atan2(z_fl - Z_PR, X_FL - X_PR))
 EPS_DIRECTO = eps_de(Z_CIG); EPS_ANG = eps_de(Z_CIG - DROP_ANG)
 REDUCTOR = 'angular'          # base del arreglo C0.4.6: reductor angular (down-angle); 'directo' = ejes a ~11 grados
@@ -142,13 +143,13 @@ def zona_tanque(id_, nombre, x0, x1, ylo, yhi, zlo, zhi, nota, signo=+1):
     return V
 Vf = zona_tanque('TF_E', 'Tanque combustible estribor (zona)', 2.4, 5.4, 1.95, 3.2, 0.0, 1.95, 'tanque lateral, hasta la altura z=1,95; deja 0,5 m a cubierta para ventilas/tuberias', +1)
 Vf2 = zona_tanque('TF_B', 'Tanque combustible babor (zona)', 2.4, 5.4, 1.95, 3.2, 0.0, 1.95, 'idem', -1)
-zona_tanque('TAD', 'Tanque agua dulce (zona)', 11.2, 12.2, 0.9, 1.9, 0.0, 0.95, 'A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)', +1)
-zona_tanque('TAN', 'Tanque aguas negras (zona)', 10.3, 11.2, 0.9, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
-zona_tanque('TAG', 'Tanque aguas grises (zona)', 11.2, 12.2, 0.9, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor', -1)
+zona_tanque('TAD', 'Tanque agua dulce (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)', +1)
+zona_tanque('TAN', 'Tanque aguas negras (zona)', 10.3, 11.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
+zona_tanque('TAG', 'Tanque aguas grises (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor', -1)
 # C0.4.6: aceite limpio (babor) y sucio (estribor) en cajas de A4-16 (x 3,55-4.15), SIN solape con el grupo electrogeno (x 2,3-3,3); pozo de sentinas en E3
 tanques.append(dict(id='TAC_L', nombre='Aceite lubricante limpio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=-1, V_bruto_m3=0.126, cx=3.85, cy=-0.80, cz=1.03, nota='120 L utiles (A4-14); caja sobre el piso de E2'))
 tanques.append(dict(id='TAC_S', nombre='Aceite sucio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=+1, V_bruto_m3=0.126, cx=3.85, cy=0.80, cz=1.03, nota='recoleccion de cambios; descarga a tierra'))
-tanques.append(dict(id='TSL', nombre='Sentinas y lodos (pozo central de E3, A4-16)', x0=8.8, x1=9.4, y_interior=0.0, y_exterior_max=0.40, z0=0.0, z1=0.33, signo_banda=+1, V_bruto_m3=0.105, cx=9.1, cy=0.0, cz=0.21, nota='bajo el piso z=0,70; no interfiere con ESC_SM (sobre el piso)'))
+tanques.append(dict(id='TSL', nombre='Sentinas y lodos (pozo central de E3, A4-16)', x0=7.2, x1=7.8, y_interior=0.0, y_exterior_max=0.40, z0=0.0, z1=0.33, signo_banda=+1, V_bruto_m3=0.105, cx=7.5, cy=0.0, cz=0.21, nota='A3-60: movido de x 8,8-9,4 a 7,2-7,8: ya no queda bajo la escala ESC_SM (pie x 8,15) y se limpia desde el pasillo libre (registro de piso 0,60 x 0,60 m)'))
 p('--- Tanques ---')
 for t in tanques: p('  %s: V bruto %.2f m3, centroide (%.2f, %.2f, %.2f)' % (t['id'], t['V_bruto_m3'], t['cx'], t['cy'], t['cz']))
 Vfuel = Vf + Vf2
@@ -240,7 +241,6 @@ panol_cab = None
 # ALOJAMIENTO: 2 cuchetas bajo cubierta en E4 (x 10,2-12,2), una por banda; acceso por escalera desde la cabina; escotilla de escape a cubierta
 H_VIGA = 0.09             # alto de la viga de cubierta [EST] (aluminio, bulárcama/long.)
 Z_PISO_E4 = 0.36          # A3-48 (obs. 2 de A7): piso central rebajado del alojamiento (|y| <= 0,55); antes 0,38 (h libre minima 1,981 m en x 10,0); ahora >= 2,00 m
-Y_PAS = 0.55              # semi-ancho del pasillo central rebajado
 CUCH_L, CUCH_B = 2.00, 0.75           # colchon (>= 1,90 x 0,70, criterio de Ana)
 Z_BASE_CUCH, ESP_COLCHON = 1.00, 0.10
 X_C0 = 10.2; X_C1 = X_C0 + CUCH_L
@@ -264,7 +264,7 @@ ALOJ['ventilacion'] = dict(ACH=ACH, caudal_extractor_m3h=r2(ACH * 0.80 * V_ALOJ)
 AP_SM = dict(piso=(7.95, 9.95), cub=(7.70, 9.95))        # abertura del piso de cabina / trunk-abertura de cubierta de la sala de maquinas
 AP_AL = dict(piso=(10.40, 12.00), cub=(10.40, 12.30))    # idem alojamiento
 ESC_SM = escalera_incl('ESC_SM', 'Escala inclinada cabina -> sala de maquinas E3 (tapa abisagrada en el pasillo central de cabina)', Z_CAB, 0.70, 10, 0.18, 9.95, -1, -0.35, 0.35, 0.60, AP_SM,
-    'escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,0-8,5; |y| >= 0,55) con el pasillo de E3 libre a popa; '
+    'escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; '
     'la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). '
     'Rellano superior: 0,45 m (x 9,95-10,40) compartido con ESC_ALOJ.', pasam_h=0.95)
 ESC_AL = escalera_incl('ESC_ALOJ', 'Escala inclinada cabina -> alojamiento E4 (tapa abisagrada en el piso de cabina, pasillo transversal y delante de T2)', Z_CAB, Z_PISO_E4, 11, 0.14, 10.40, +1, -0.45, 0.25, 0.60, AP_AL,
@@ -275,11 +275,11 @@ ESC_EM = escala_vert('ESC_EMERG', 'Salida de emergencia del alojamiento a cubier
     'A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada %.2f m del pie de ESC_ALOJ. ' % (13.80 - ESC_AL['x_pie']) + HATCH_NOTA)
 ESC_E3 = escala_vert('ESC_E3', 'Segunda salida de la sala de maquinas E3: escotilla de escape 0,70 x 0,70 m a la cubierta de popa y escala vertical (contra BH2)', 5.70, 0.0, 0.70, zd(5.8), 0.50, 0.30,
     dict(x0=5.55, x1=6.25, y0=-0.35, y1=0.35, area_m2=0.49),
-    'E3 queda con 2 vias independientes: ESC_SM (x 8,15, hacia cabina) y ESC_E3 (x 5,70, hacia cubierta de popa, separadas %.2f m). Hueco en el pasillo central |y|<0.35 entre motores (x 6,0-8,5; |y|>=0,55). ' % (8.15 - 5.70) + HATCH_NOTA)
+    'E3 queda con 2 vias independientes: ESC_SM (x 8,15, hacia cabina) y ESC_E3 (x 5,70, hacia cubierta de popa, separadas %.2f m). Hueco en el pasillo central |y|<0.35 entre motores (x 6,5-9,0; |y|>=0,55). ' % (8.15 - 5.70) + HATCH_NOTA)
 ESC_AUX = escala_vert('ESC_AUX', 'Escotilla a local de auxiliares E2 (cubierta de popa): via 1', 4.35, 0.0, 0.90, zd(4.2), 0.50, 0.30, dict(x0=3.85, x1=4.55, y0=-0.35, y1=0.35, area_m2=0.49),
     'E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 4,35) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). Acceso a bocas de hombre de tanques. ' + HATCH_NOTA)
 ESC_AUX2 = escala_vert('ESC_AUX2', 'Escotilla a local de auxiliares E2: via 2 (escape, contra BH1)', 2.15, 0.0, 0.90, zd(2.4), 0.50, 0.30, dict(x0=2.05, x1=2.75, y0=-0.35, y1=0.35, area_m2=0.49),
-    'separada %.2f m de ESC_AUX; libre de GEN/TAB (|y| >= 0,55). ' % (4.35 - 2.15) + HATCH_NOTA)
+    'separada %.2f m de ESC_AUX; libre de TAB (|y| >= 0,55) y CO2 (|y| >= 0,65). ' % (4.35 - 2.15) + HATCH_NOTA)
 ESCALERAS = [ESC_SM, ESC_AL] + ESCALERAS[:1] + [ESC_AUX, ESC_AUX2, ESC_E3] + ESCALERAS[1:] + [ESC_EM]
 # escala exterior al techo y acceso interior (S_TECHO)
 ESC_TECHO_EXT = escala_vert('ESC_TECHO_EXT', 'Escala exterior de cubierta a cubierta de senales (a babor, en el mamparo de popa de cabina)', 7.50, -1.25, zd(7.4), Z_ROOF, 0.45, 0.30, dict(),
@@ -365,9 +365,8 @@ ROOF = dict(x0=XC0 + 0.3, x1=XC1 - 0.2, ymax=1.60, z=Z_ROOF, nota='cubierta de s
 EQUIPOS = [
     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
-    dict(id='GEN', nombre='Grupo electrogeno auxiliar', x0=2.3, x1=3.4, y0=-1.45, y1=-0.55, z0=0.90, z1=1.50, esp='E2'),
     dict(id='TAB', nombre='Tableros electricos', x0=2.3, x1=3.2, y0=0.55, y1=1.15, z0=0.90, z1=1.80, esp='E2'),
-    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=4.6, x1=5.3, y0=-0.4, y1=0.4, z0=0.90, z1=1.90, esp='E2'),
+    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.6, x1=3.4, y0=-1.35, y1=-0.65, z0=0.90, z1=1.90, esp='E2'),
     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=1.5, y1=2.3, z0=1.00, z1=1.60, esp='E1'),
     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-2.3, y1=-1.5, z0=1.00, z1=1.60, esp='E1'),
     dict(id='PANOL_E5', nombre='Panol de proa (estachas, defensas)', x0=14.2, x1=17.8, y0=-1.0, y1=1.0, z0=1.00, z1=1.80, esp='E5'),
@@ -380,9 +379,9 @@ for s_, nm in ((+1, 'E'), (-1, 'B')):
     MOTORES.append(dict(id='ME_' + nm, nombre='Motor %s + reductor (clase DI13/D16, ~520 kW)' % ('estribor' if s_ > 0 else 'babor'),
                         x0=eng_x[0], x1=eng_x[1], y0=s_ * (Y_FL - MOT['W'] / 2) if s_ > 0 else -(Y_FL + MOT['W'] / 2), y1=(Y_FL + MOT['W'] / 2) if s_ > 0 else -(Y_FL - MOT['W'] / 2),
                         z0=Z_CARTER, z1=Z_CARTER + MOT['H'], eje=dict(brida=(X_FL, s_ * Y_FL, Z_FL), helice=(X_PR, s_ * Y_PR, Z_PR), inclinacion_deg=EPS, diam_helice=DPROP)))
-HATCH_MOT = [dict(id='ESC_MOT_%s' % n, nombre='Escotilla de extraccion de motor %s (enrasada, estanca)' % n, x0=5.6, x1=XC0 - 0.1, y0=a, y1=b, z=zd(6.5),
-                  nota='tapa enrasada estanca (4.5); permite izar el motor (~1,3 t) con aparejo desde la cubierta de popa: abertura de 1,9 m para un conjunto de 2,5 m instalado a ~9 grados: extraccion inclinada [verificar con el fabricante; alternativa: panel desmontable del mamparo de popa de la cabina]')
-                 for n, a, b in (('E', 0.55, 1.65), ('B', -1.65, -0.55))]
+HATCH_MOT = [dict(id='ESC_MOT_%s' % n, nombre='Escotilla de extraccion de motor %s (enrasada, estanca)' % n, x0=5.6, x1=XC0 - 0.05, y0=a, y1=b, z=zd(6.5),
+                  nota='tapa enrasada estanca (4.5); A3-60: abertura 1,85 x 1,30 m (antes 1,8 x 1,10 = ancho del motor, sin margen). El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py); se extrae POR PARTES: 1) reductor angular, 2) motor solo (L ~1,70 m [EST]) corrido hacia popa hasta BH2 y izado en vertical con aparejo fijo sobre la escotilla [verificar longitud/masa por pieza con el fabricante]')
+                 for n, a, b in (('E', 0.45, 1.75), ('B', -1.75, -0.45))]
 
 # ---------------------------------------------------------------- 8. VERIFICACIONES y LCG
 chk = []
@@ -417,13 +416,25 @@ ver('Alojamiento: ventilacion', '%.0f m3/h (%.0f ren./h sobre %.1f m3 netos; min
 ver('Toilette: inodoro marino + lavamanos', '%.2f x %.2f m con puerta 0,60 m' % (bano['x1'] - bano['x0'], bano['y1'] - bano['y0']), '4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]', (bano['x1'] - bano['x0']) >= 0.80 and (bano['y1'] - bano['y0']) >= 0.90)
 ver('Cocina: anafe electrico + pileta + heladera', 'mesada %.2f m de fondo, %.2f m de largo' % (cocina['fondo'], cocina['x1'] - cocina['x0']), 'sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]', True)
 ver('Cocina: no invade el pasillo central ni las puertas', 'mesada en y %.2f-%.2f; pasillo central |y|<=0,35; puerta popa |y|<=0,35' % (cocina['y0'], cocina['y1']), 'pasillo 0,70 m libre (4.6.2.4)', cocina['y0'] >= PAS_C / 2 + 0.05)
+# ---- A3-59: huelgo punta-casco 3D (Gerr F19) y angulos eps/psi (definiciones de A4-40/41)
+_hub = np.array([X_PR, Y_PR, Z_PR]); _fl = np.array([X_FL, Y_FL, Z_FL]); _d = _fl - _hub; _L3 = float(np.linalg.norm(_d)); _u = _d / _L3
+EPS3 = math.degrees(math.asin(_d[2] / _L3)); PLAN = math.degrees(math.atan2(abs(_d[1]), _d[0])); TAU = 4.10   # TAU = trimado a 21 kn (A4-36)
+PSI = math.degrees(math.acos(math.cos(math.radians(EPS3 + TAU)) * math.cos(math.radians(PLAN))))
+_e1 = np.cross(_u, [0, 1, 0]); _e1 /= np.linalg.norm(_e1); _e2 = np.cross(_u, _e1)
+_gx_, _gy_ = np.meshgrid(np.arange(0.0, 3.2, 0.02), np.arange(0.0, 2.6, 0.01), indexing='ij')
+_gz_ = np.array([[zh(a, b) for b in _gy_[0]] for a in _gx_[:, 0]])
+_pts = [_hub + (DPROP / 2) * (math.cos(t) * _e1 + math.sin(t) * _e2) for t in np.linspace(0, 2 * math.pi, 90, endpoint=False)]
+CLEAR_3D = min(float(np.sqrt((_gx_ - p_[0]) ** 2 + (_gy_ - p_[1]) ** 2 + (_gz_ - p_[2]) ** 2).min()) for p_ in _pts)
+p('A3-59: eps(3D) %.2f grados (proyectado x-z %.2f); planta %.2f; psi = %.2f grados (tau %.2f); huelgo punta-casco 3D %.3f m = %.3f D (vertical %.3f m); cobertura %.2f D' % (EPS3, EPS, PLAN, PSI, TAU, CLEAR_3D, CLEAR_3D / DPROP, CLEAR_HEL, cover / DPROP))
+ver('Huelgo punta de pala - casco (Gerr, F19), medido 3D al fondo en V', '%.3f m = %.3f D (hub z %.3f; v7: 0,123 m = 0,137 D)' % (CLEAR_3D, CLEAR_3D / DPROP, Z_PR), '0,15-0,20 D = 0,135-0,18 m (Gerr F19 via A4-40; figura leida por A4, texto no verificado)', CLEAR_3D >= 0.15 * DPROP - 1e-3)
+ver('Inclinacion del eje eps (definicion A4-41: hub-brida vs horizontal) y psi (eje-flujo)', 'eps %.2f grados (3D) / %.2f (x-z); psi %.2f grados (tau 4,10, planta %.2f); v7: 8,9 / 15,2' % (EPS3, EPS, PSI, PLAN), 'eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia, A4-30)', EPS3 <= 10.0)
 def _box(q): return (q['x0'], q['x1'], q['y0'], q['y1'], q['z0'], q['z1'])
 def _ovl(a, b): return all(a[2 * i] < b[2 * i + 1] - 1e-9 and b[2 * i] < a[2 * i + 1] - 1e-9 for i in range(3))
 _tk = [(t['id'], (t['x0'], t['x1'], (-t['y_exterior_max'] if t['signo_banda'] < 0 else t['y_interior']) if t['id'][:2] != 'TS' else -t['y_exterior_max'],
                   (-t['y_interior'] if t['signo_banda'] < 0 else t['y_exterior_max']) if t['id'][:2] != 'TS' else t['y_exterior_max'], t['z0'], t['z1'])) for t in tanques if t['id'] not in ('TF_E', 'TF_B', 'TAD', 'TAN', 'TAG')]
 _eq = [(q['id'], _box(q)) for q in EQUIPOS if q['esp'] in ('E2', 'E3', 'E4')] + [('ME_' + k, (m['x0'], m['x1'], m['y0'], m['y1'], m['z0'], m['z1'])) for k, m in (('E', MOTORES[0]), ('B', MOTORES[1]))]
 _sol = [(a, b) for a, ba in _tk for b, bb in _eq if _ovl(ba, bb)]
-ver('Sin solapes tanques de aceite / sentinas vs equipos (GEN, TAB, BAT, CO2, motores)', 'solapes: %s' % (_sol or 'ninguno'), 'sin interferencia (A4 observo solape TAC-GEN)', not _sol)
+ver('Sin solapes tanques de aceite / sentinas vs equipos (TAB, BAT, CO2, motores)', 'solapes: %s' % (_sol or 'ninguno'), 'sin interferencia (A4 observo solape TAC-GEN; GEN eliminado en A3-60: C0-15 sin grupo electrogeno)', not _sol)
 _ov2 = [(a[0], b[0]) for i, a in enumerate(_eq) for b in _eq[i + 1:] if _ovl(a[1], b[1])]
 ver('Sin solapes entre equipos de E2/E3/E4', 'solapes: %s' % (_ov2 or 'ninguno'), 'sin interferencia', not _ov2)
 ver('Carter del motor dentro del casco', 'carter z=%.2f; forro en el borde exterior del carter z=%.2f (luz %.2f m)' % (Z_CARTER, zh_eng, Z_CARTER - zh_eng), 'fondo del carter >= forro + 0,05 m', Z_CARTER - zh_eng >= 0.049)
@@ -448,7 +459,7 @@ for e in (ESC_SM, ESC_AL):
     ver('%s: pasamanos' % e['id'], 'ambos lados, %.2f m normal a la linea de peldanos, diam. 32 mm, prolongado 0,30 m sobre el piso desde el borde superior' % e['pasamanos']['altura_normal_m'], '[EST] 0,90-1,10 m (ISO 14122-3 [NV])', True)
 ver('ESC_SM: segunda via de E3 y separacion', 'ESC_SM pie x %.2f / ESC_E3 x %.2f: %.2f m (E3 x 5,5-10,0)' % (ESC_SM['x_pie'], ESC_E3['x_tope'], ESC_SM['x_pie'] - ESC_E3['x_tope']), '2 medios de escape en espacios de maquinas (HSC 4.7.17 / SOLAS II-2/13.4, F11-F12, V-extracto, solo analogia; con E3 de 4,5 m < 5 m y sin entrada de rutina bastaria 1: se adopta 2 por conservadurismo); 4-17 sin requisito', ESC_SM['x_pie'] - ESC_E3['x_tope'] >= 2.0)
 ver('ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas', 'abertura SM hasta x %.2f; ALOJ desde x %.2f: %.2f m de piso fijo (rellano) entre ambas' % (AP_SM['piso'][1], AP_AL['piso'][0], AP_AL['piso'][0] - AP_SM['piso'][1]), '>= 0,40 m de rellano, no abrir ambas a la vez (procedimiento)', AP_AL['piso'][0] - AP_SM['piso'][1] >= 0.40)
-ver('ESC_SM vs pozo de sentinas (TSL) y motores', 'pie x %.2f entre motores (x %.1f-%.1f, |y|>=0,55; escala |y|<=0,35); TSL x 8,8-9,4 bajo el piso z 0,70, bajo la escala' % (ESC_SM['x_pie'], eng_x[0], eng_x[1]), 'sin interferencia', True)
+ver('ESC_SM vs pozo de sentinas (TSL) y motores', 'pie x %.2f entre motores (x %.1f-%.1f, |y|>=0,55; escala |y|<=0,35); TSL x 7,2-7,8 bajo el piso z 0,70, a popa de la escala (A3-60)' % (ESC_SM['x_pie'], eng_x[0], eng_x[1]), 'sin interferencia', True)
 for e in (ESC_EM, ESC_E3, ESC_AUX, ESC_AUX2):
     ab = e['abertura']
     ver('%s: escotilla y escala vertical' % e['id'], 'abertura %.2f x %.2f m (%.2f m2); escala %d peldanos cada %.3f m, ancho %.2f, libre detras 0,15 m' % (ab['x1'] - ab['x0'], ab['y1'] - ab['y0'], ab['area_m2'], e['peldanos_n'], e['separacion_peldanos_m'], e['ancho']),
@@ -488,13 +499,129 @@ with open(os.path.join(OUT, 'evacuacion_c04.csv'), 'w', newline='') as f_:
 for k_, v_ in _res.items(): p('evacuacion [EST] %s: %.0f s (<= 180 s; margen %.0f s)' % (k_, v_['t_max_s'], v_['margen_s']))
 ver('Tiempo de evacuacion estimado [EST] (Agregado 4 pto 6: <= 180 s)', ' ; '.join('%s %.0f s' % (k_, v_['t_max_s']) for k_, v_ in _res.items()), '<= 180 s desde zafarrancho (con chalecos) hasta el puesto de reunion; metodo distancias/velocidades/flujo (MSC.1/Circ.1533 simplificado [NV]); prueba real ante la Prefectura (4.6.2.11)', all(v_['cumple'] for v_ in _res.values()))
 
+# =============== A3-60: MANTENIMIENTO Y LIMPIEZA (huelgos libres MEDIDOS de las cajas del propio modelo) ===============
+# Estado de cada fila: True = cumple, False = no cumple, 'falta dato'.  Requisito [EST] de servicio de motor: 0,6-0,8 m en el lado de servicio (manual del fabricante, no en fuentes/);
+# tanques: bocas de hombre >= 0,45 m (circular) o 0,38 x 0,50 m, pasaje 0,6 m, hueco 0,5 m sobre el tanque para tuberias (ABS / ISO 10088 segun el pedido de la alumna; no verificado en fuentes/).
+import c04_extraccion as XT
+SERV, SERV_FRENTE, HUECO_TQ, BOCA_MIN = 0.60, 0.80, 0.50, (0.38, 0.50)
+def ver3(item, val, req, est): chk.append(dict(item=item, valor=val, requisito=req, cumple=est if est == 'falta dato' else bool(est)))
+def _bx(q): return (q['x0'], q['x1'], q['y0'], q['y1'], q['z0'], q['z1'])
+def _tb(t):
+    y0, y1 = (-t['y_exterior_max'], t['y_exterior_max']) if t['id'][:2] == 'TS' else ((t['y_interior'], t['y_exterior_max']) if t['signo_banda'] > 0 else (-t['y_exterior_max'], -t['y_interior']))
+    return (t['x0'], t['x1'], y0, y1, t['z0'], t['z1'])
+def gx(a, b): return max(a[0] - b[1], b[0] - a[1])        # separacion en x (<0 si se solapan)
+def gy(a, b): return max(a[2] - b[3], b[2] - a[3])        # separacion en y
+EQ = {q['id']: _bx(q) for q in EQUIPOS}
+TK = {t['id']: _tb(t) for t in tanques}
+TK['TF_E'] = (2.50, 5.05, 1.95, 3.20, 0.0, 1.949); TK['TF_B'] = (2.50, 5.05, -3.20, -1.95, 0.0, 1.949)   # tanque FINAL de A4-38 (la zona de A3 es x 2,4-5,4, z 1,95)
+ME_E, ME_B = _bx(MOTORES[0]), _bx(MOTORES[1])
+X_BH = {m[0]: m[2] for m in MAMP}
+viga = H_VIGA
+def hueco_cub(b): return min(zd(x) for x in np.linspace(b[0], b[1], 25)) - viga - b[5]
+M = {}      # valores medidos para el JSON
+# ---- E3: sala de maquinas
+M['motor_motor'] = r2(gy(ME_E, ME_B)); M['motor_BH2'] = r2(ME_E[0] - X_BH['BH2']); M['motor_BH3'] = r2(X_BH['BH3'] - ME_E[1])
+ver3('MANT E3: motor-motor (pasillo central entre motores)', '%.2f m (y +-%.2f)' % (M['motor_motor'], ME_E[2]), '>= 0,6 m en el lado de servicio (manual del fabricante 0,6-0,8 m [EST]); ESC_SM ocupa |y|<=0,30 en x 8,15-9,95', M['motor_motor'] >= SERV)
+ver3('MANT E3: motor-BH2 (popa: brida, acople, prensaestopas de ejes)', '%.2f m' % M['motor_BH2'], '>= 0,6 m para acoplar/desacoplar brida y mover el eje [EST]', M['motor_BH2'] >= SERV)
+ver3('MANT E3: motor-BH3 (frente: correas, alternador, bomba de agua, polea)', '%.2f m (BH3 x %.1f; con P7 de A4 quedaban 0,50 m)' % (M['motor_BH3'], X_BH['BH3']), '>= 0,8 m frente al motor para correas/alternadores/bomba de agua [EST, 0,6-0,8 m del manual]', M['motor_BH3'] >= SERV_FRENTE)
+_x_pie = ESC_SM['x_pie']; _lat = ME_E[2] - ESC_SM['ancho'] / 2
+_tr_ok = max(0.0, min(_x_pie, ME_E[1]) - ME_E[0]); _tr_obs = max(0.0, ME_E[1] - max(_x_pie, ME_E[0]))
+M['pasillo_junto_escala'] = r2(_lat); M['tramo_pasillo_libre'] = r2(_tr_ok); M['tramo_obstruido_escala'] = r2(_tr_obs)
+ver3('MANT E3: lado interior del motor, tramo libre (x %.2f-%.2f)' % (ME_E[0], _x_pie), 'pasillo libre %.2f m x %.2f m de largo' % (M['motor_motor'], _tr_ok), '>= 0,6 m de pasaje en el lado de servicio', M['motor_motor'] >= SERV)
+ver3('MANT E3: lado interior del motor, tramo junto a ESC_SM (x %.2f-%.2f)' % (_x_pie, ME_E[1]), '%.2f m entre escala (|y|<=%.2f) y motor, %.2f m de largo (%.0f %% del motor)' % (_lat, ESC_SM['ancho'] / 2, _tr_obs, 100 * _tr_obs / MOT['L']),
+     '>= 0,6 m; la escala (pie x %.2f) obstruye el flanco interior del motor en su parte de proa. Mitigacion: filtros/varilla en el tramo de popa (pedir al fabricante) y servicio por el frente (1,00 m)' % _x_pie, _lat >= SERV)
+_zs = Z_CARTER + MOT['SUMP_H'] - 0.15
+M['motor_casco_serv'] = r2(min(min(hy(x, Z_CARTER + 0.40, 0), hy(x, Z_CARTER + MOT['H'], 0)) for x in np.linspace(eng_x[0], eng_x[1], 25)) - ME_E[3])
+M['piso_exterior_motor'] = r2(min(hy(x, 0.70, 0) for x in np.linspace(eng_x[0], eng_x[1], 25)) - ME_E[3])
+ver3('MANT E3: motor-casco (lado exterior)', 'aire %.2f m a z=%.2f y a la tapa; pero el casco a piso z 0,70 llega a y=%.2f (motor hasta %.2f): ancho de piso exterior %.2f m' % (M['motor_casco_serv'], Z_CARTER + 0.40, ME_E[3] + M['piso_exterior_motor'], ME_E[3], M['piso_exterior_motor']),
+     'servicio por el lado interior/frente; el flanco exterior NO es transitable (no se exige), solo vision/inspeccion desde arriba [EST]; lado de filtros del fabricante', 'falta dato')
+M['tapa_cubierta'] = r2(hueco_cub(ME_E))
+ver3('MANT E3: tapa del motor - cara inferior de viga de cubierta', '%.2f m (tapa z %.2f; cubierta %.2f-%.2f; viga %.2f)' % (M['tapa_cubierta'], ME_E[5], min(zd(x) for x in np.linspace(eng_x[0], eng_x[1], 25)), max(zd(x) for x in np.linspace(eng_x[0], eng_x[1], 25)), viga),
+     '>= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por la escotilla ESC_MOT de cubierta (tapa de motor sobre el motor solo en x 5,6-7,45)', 'falta dato')
+# extraccion por la escotilla
+HM = HATCH_MOT[0]; ventana = (HM['x0'], HM['x1']); anch_h = HM['y1'] - HM['y0']
+_ok_mono = XT.extraer(eng_x[0], MOT['L'], MOT['H'], X_BH['BH2'], X_BH['BH3'], Z_CARTER, zd, viga, ventana)
+L_MOT_SOLO = 1.70            # [EST] motor 6 cil. de 13 L sin reductor ~1,6-1,8 m (catalogo, sin ficha en fuentes/)
+_ok_part = XT.extraer(eng_x[0] + (MOT['L'] - L_MOT_SOLO), L_MOT_SOLO, MOT['H'], X_BH['BH2'], X_BH['BH3'], Z_CARTER, zd, viga, ventana)
+M['extraccion'] = dict(ventana_x=ventana, ancho_escotilla=r2(anch_h), monobloc_pasa=bool(_ok_mono[0]), por_partes_pasa=bool(_ok_part[0]), L_motor_solo=L_MOT_SOLO, estados=(_ok_mono[1], _ok_part[1]))
+ver3('MANT E3: extraccion del conjunto motor+reductor (2,5 m) por ESC_MOT', 'ventana x %.2f-%.2f (%.2f m) x %.2f m de ancho; busqueda de trayectoria (c04_extraccion.py): %s' % (ventana[0], ventana[1], ventana[1] - ventana[0], anch_h, 'PASA' if _ok_mono[0] else 'no existe trayectoria (el espacio libre es 1,75 m de alto: no se puede girar)'),
+     'ruta de extraccion de motor/reductor por escotilla (pedido de la alumna); cuerpo 2,5 x 1,45 x 1,10 m [EST]', _ok_mono[0])
+ver3('MANT E3: extraccion POR PARTES (reductor aparte + motor L %.2f m [EST])' % L_MOT_SOLO, 'ventana %.2f m vs motor %.2f m (margen %.2f m c/lado); ancho %.2f vs %.2f (margen %.2f m c/lado); trayectoria: %s (corrimiento hacia popa hasta x %.2f + izado vertical)' % (ventana[1] - ventana[0], L_MOT_SOLO, (ventana[1] - ventana[0] - L_MOT_SOLO) / 2, anch_h, MOT['W'], (anch_h - MOT['W']) / 2, 'PASA' if _ok_part[0] else 'no pasa', _ok_part[4]),
+     'motor solo pasa con margen >= 0,05 m por lado; longitud real sin reductor y masas por pieza: ficha del fabricante (no esta en fuentes/); aparejo fijo (viga/ojo) sobre la escotilla', 'falta dato' if _ok_part[0] else False)
+# prensaestopas y ejes
+def _ze(x): return eje_z(x)
+z_bh2 = _ze(X_BH['BH2']); y_bh2 = eje_y(X_BH['BH2']); M['eje_BH2'] = dict(y=r2(y_bh2), z=r2(z_bh2), sobre_piso_E3=r2(z_bh2 - 0.70), bajo_piso_E2=r2(0.90 - z_bh2))
+_bat = EQ['BAT_E']; M['presaestopa_BH2_lateral_E2'] = r2(TK['TF_E'][2] - y_bh2)
+ver3('MANT E3: prensaestopas de BH2 (lado E3)', 'eje en BH2: y %.2f, z %.2f = %.2f m sobre el piso de E3 (z 0,70); libre a popa del motor %.2f m (BH2-motor), hasta el eje %.2f m' % (y_bh2, z_bh2, z_bh2 - 0.70, M['motor_BH2'], y_bh2 - ME_E[2]),
+     '>= 0,6 m de acceso a la prensa y al acople [EST]; sin trampa de agua bajo el piso', M['motor_BH2'] >= SERV and (z_bh2 - 0.70) >= 0.0)
+ver3('MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x %.2f)' % x_exit, 'en E2 el eje va %.2f m BAJO el piso (z %.2f vs 0,90); corredor exterior libre y %.2f..%.2f = %.2f m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]' % (0.90 - z_bh2, z_bh2, EQ['BAT_E'][3], TK['TF_E'][2], TK['TF_E'][2] - EQ['BAT_E'][3]),
+     'acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica', (TK['TF_E'][2] - EQ['BAT_E'][3]) >= SERV)
+ver3('MANT E3: chumaceras / apoyos intermedios de la linea de ejes', 'eje de %.2f m (brida x %.2f -> helice x %.2f) con soporte solo en x 2,4 (P-bracket); no hay chumacera intermedia modelada' % (math.hypot(X_FL - X_PR, Y_FL - Y_PR) / math.cos(math.radians(EPS)), X_FL, X_PR),
+     'verificar vano maximo de la linea de ejes (C2) y ubicar chumacera accesible (>= 0,6 m)', 'falta dato')
+# sentinas (E3)
+sent = [(x, 0.70 - zk(x)) for x in np.linspace(5.5, 10.0, 10)]
+M['sentina_E3_prof_min'] = r2(min(s_[1] for s_ in sent)); M['sentina_E3_prof_max'] = r2(max(s_[1] for s_ in sent))
+_tsl = TK['TSL']; M['TSL'] = dict(x0=_tsl[0], x1=_tsl[1], dist_pie_escala=r2(_x_pie - _tsl[1]), pasillo_libre=M['motor_motor'], dist_motor_y=r2(ME_E[2] - _tsl[3]))
+ver3('MANT E3: sentinas (limpieza, achique): pozo TSL', 'pozo x %.1f-%.1f, |y|<=%.2f, bajo piso 0,70: libre en pasillo %.2f m, %.2f m al pie de ESC_SM (antes x 8,8-9,4 debajo de la escala); profundidad de sentina bajo piso en crujia %.2f-%.2f m' % (_tsl[0], _tsl[1], _tsl[3], M['motor_motor'], M['TSL']['dist_pie_escala'], M['sentina_E3_prof_min'], M['sentina_E3_prof_max']),
+     'pozo accesible por registro de piso 0,60 x 0,60 m desde pasillo >= 0,6 m; sin escalas ni equipos encima; sentina >= 0,10 m para limpiar [EST]', M['motor_motor'] >= SERV and _tsl[1] <= _x_pie - 0.30 and M['sentina_E3_prof_min'] >= 0.10)
+ver3('MANT E3: tuberias, valvulas y equipos fuera del pasillo central', 'sin plano de tuberias/valvulas (C5); reserva: corredor |y|<=0,35 libre entre BH2 y BH3 para escalas ESC_SM/ESC_E3; filtros Racor y valvulas de fondo en los costados del casco/sobre las cuadernas, no en el pasillo',
+     'pasillo 0,6 m libre de tuberias, valvulas, equipos (criterio de la alumna)', 'falta dato')
+# ---- E2: tanques de combustible y auxiliares
+M['TF_TF'] = r2(gy(TK['TF_E'], TK['TF_B']))
+ver3('MANT E2: tanque-tanque (TF_E / TF_B)', '%.2f m (crujia libre)' % M['TF_TF'], '>= 0,6 m entre tanques', M['TF_TF'] >= SERV)
+M['TF_BH1'] = r2(TK['TF_E'][0] - X_BH['BH1']); M['TF_BH2'] = r2(X_BH['BH2'] - TK['TF_E'][1])
+ver3('MANT E2: tanque de combustible-mamparos (BH1 / BH2: cofferdam)', '%.2f m a BH1 / %.2f m a BH2 (A4-38: cofferdam 0,45 m)' % (M['TF_BH1'], M['TF_BH2']),
+     'vacio (cofferdam) sin pasaje: inspeccion visual por registro; criterio de ancho minimo de cofferdam no esta en fuentes/ (SOLAS II-2 pide 0,6 m en buques grandes)', 'falta dato')
+M['TF_casco'] = 0.0
+ver3('MANT E2: tanque-casco (TF integral de aluminio, A4-13)', 'integral: cara exterior = forro del casco (0,00 m por diseno)', 'no requiere pasaje si es integral; inspeccion del forro desde el interior del tanque por boca de hombre (ABS) y del exterior en varada', True)
+_bocas = [dict(id='BH_TF_E', tanque='TF_E', cara='interior (y 1,95), vertical', x=3.80, y=1.95, z0=1.15, z1=1.70, ancho=0.40, alto=0.55),
+          dict(id='BH_TF_B', tanque='TF_B', cara='interior (y -1,95), vertical', x=3.80, y=-1.95, z0=1.15, z1=1.70, ancho=0.40, alto=0.55)]
+M['bocas_hombre'] = list(_bocas)
+for b_ in _bocas:
+    _lado = ('BAT_E', 'TAB', 'TAC_S') if b_['tanque'] == 'TF_E' else ('BAT_B', 'TAC_L', 'CO2')      # bloques de E2 que enfrentan la cara de pasillo del tanque
+    cor = min(gy(EQ[k] if k in EQ else TK[k], TK[b_['tanque']]) for k in _lado)
+    b_['pasaje_frente'] = r2(cor)
+    ver3('MANT E2: boca de hombre %s en la cara de pasillo del %s' % (b_['id'], b_['tanque']), 'boca %.2f x %.2f m a z %.2f-%.2f (%.2f-%.2f m sobre el piso z 0,90); corredor frente a la boca %.2f m' % (b_['ancho'], b_['alto'], b_['z0'], b_['z1'], b_['z0'] - 0.90, b_['z1'] - 0.90, cor),
+         'boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a %.2f m de la viga de cubierta' % hueco_cub(TK[b_['tanque']]),
+         b_['ancho'] >= BOCA_MIN[0] and b_['alto'] >= BOCA_MIN[1] and cor >= SERV - 1e-9)
+M['TF_hueco_cubierta'] = r2(hueco_cub(TK['TF_E']))
+ver3('MANT E2: hueco sobre el tanque de combustible (tapa z %.3f - viga de cubierta)' % TK['TF_E'][5], '%.2f m (cubierta %.2f-%.2f, viga %.2f)' % (M['TF_hueco_cubierta'], min(zd(x) for x in np.linspace(2.5, 5.05, 20)), max(zd(x) for x in np.linspace(2.5, 5.05, 20)), viga),
+     '>= 0,5 m para tuberias de venteo/sonda/retorno (pedido de la alumna; la nota de A3 "0,5 m a cubierta" no descontaba la viga de 0,09 m)', M['TF_hueco_cubierta'] >= HUECO_TQ)
+_cor = {nm: r2(gy(EQ[nm] if nm in EQ else TK[nm], TK[k])) for nm, k in (('BAT_E', 'TF_E'), ('BAT_B', 'TF_B'), ('TAC_S', 'TF_E'), ('TAC_L', 'TF_B'), ('TAB', 'TF_E'), ('CO2', 'TF_B'))}
+M['corredor_exterior_E2'] = _cor
+ver3('MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2', ' ; '.join('%s %.2f' % (k, v) for k, v in _cor.items()) + ' m', '>= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno', min(_cor.values()) >= SERV - 1e-9)
+_aceite = [('TAC_L', 'TAC_S')]
+ver3('MANT E2: cajas de aceite TAC_L/TAC_S: cara libre y hueco', 'corredor exterior %.2f / %.2f m; hueco sobre la caja a viga %.2f m; entre ellas %.2f m' % (_cor['TAC_L'], _cor['TAC_S'], hueco_cub(TK['TAC_S']), gy(TK['TAC_L'], TK['TAC_S'])), 'cara de servicio >= 0,6 m; acceso para vaciar/limpiar por arriba', min(_cor['TAC_L'], _cor['TAC_S']) >= SERV - 1e-9 and hueco_cub(TK['TAC_S']) >= 0.30)
+_bb = r2(gy(EQ['BAT_E'], EQ['BAT_B']))
+ver3('MANT E2: baterias (BAT_E/BAT_B): entre ellas, al mamparo y hueco', 'entre bancos %.2f m; a BH2 %.2f m; hueco sobre la bateria %.2f m' % (_bb, X_BH['BH2'] - EQ['BAT_E'][1], hueco_cub(EQ['BAT_E'])), 'cara de servicio (corredor exterior %.2f m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST]' % _cor['BAT_E'], _cor['BAT_E'] >= SERV and hueco_cub(EQ['BAT_E']) >= 0.30)
+_co2 = EQ['CO2']
+ver3('MANT E2: botellas de CO2 (reubicadas a x %.1f-%.1f, babor): cara libre y mamparo' % (_co2[0], _co2[1]), 'a BH1 %.2f m; al tanque %.2f m; cara interior libre %.2f m (hasta TAB), ESC_AUX2 a %.2f m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX' % (_co2[0] - X_BH['BH1'], _cor['CO2'], EQ['TAB'][2] - _co2[3], abs(_co2[3]) - 0.35),
+     '>= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)', (_co2[0] - X_BH['BH1']) >= SERV - 1e-9 and (EQ['TAB'][2] - _co2[3]) >= SERV)
+# ---- E4: tanques de agua/aguas servidas bajo cuchetas
+_tp = {k: TK[k] for k in ('TAD', 'TAN', 'TAG')}
+M['E4_tanques'] = {k: dict(face_pasillo=r2(abs(v[2]) if v[2] > 0 else abs(v[3])), hueco_sobre=r2(Z_BASE_CUCH - v[5])) for k, v in _tp.items()}
+M['E4_pasillo'] = r2(2 * Y_PAS)
+ver3('MANT E4: tanques TAD/TAN/TAG: cara al pasillo y pasaje', 'cara a y = +-%.2f (pasillo rebajado: %.2f m libres entre las caras de los tanques; antes la cara estaba en y 0,9: pasillo a 0,35 m del tanque)' % (Y_PAS, 2 * Y_PAS), 'pasaje >= 0,6 m frente a las bocas de hombre/limpieza (boca >= 0,38 x 0,50 m) en el lado del pasillo', 2 * Y_PAS >= SERV)
+ver3('MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00)', '%.2f m' % (Z_BASE_CUCH - 0.95), '>= 0,5 m para tuberias y tapa superior (criterio de la alumna): NO se cumple; correccion: bocas de hombre, venteos y conexiones por la cara del pasillo (vertical) y base de cucheta fija sin acceso; el tope del tanque no se usa', False)
+_tag = TK['TAG']; _tan = TK['TAN']; _tad = TK['TAD']
+ver3('MANT E4: TAN-TAG (misma banda) y TAD-TAN (agua potable frente a aguas negras)', 'TAN x %.1f-%.1f / TAG x %.1f-%.1f: %.2f m entre ellos (pared comun); TAD (estribor) a %.2f m de TAN (pasillo)' % (_tan[0], _tan[1], _tag[0], _tag[1], gx(_tan, _tag), gy(_tad, _tan)),
+     'cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]', gy(_tad, _tan) >= SERV and gx(_tan, _tag) >= -1e-9)
+ver3('MANT E4: tanque-BH3 y tanque-casco (TAN x %.1f / hull)' % _tan[0], 'TAN a %.2f m de BH3; cara exterior = casco (0,00 m)' % (_tan[0] - X_BH['BH3']), 'aislacion de BH3 e inspeccion por el pasillo; sin pasaje exterior', True)
+ver3('MANT E4: extraccion de tanques de agua/servidas', 'zona 1,00-1,00 x %.2f x 0,95 m; abertura de ESC_ALOJ %.2f x %.2f m y escape 0,70 x 0,70 m' % (1.9 - Y_PAS, AP_AL['piso'][1] - AP_AL['piso'][0], 0.70), 'si son independientes (200/120/100 L) deben poder salir por la abertura 1,6 x 0,7 m; tipo y forma del tanque no estan definidos (A4)', 'falta dato')
+# ---- E1: servomotores
+for sid in ('SERVO_E', 'SERVO_B'):
+    sb = EQ[sid]; hull_gap = min(hy(x, sb[4] + 0.1, 0) for x in np.linspace(sb[0], sb[1], 10)) - max(abs(sb[2]), abs(sb[3]))
+    M[sid] = dict(casco=r2(hull_gap), BH1=r2(X_BH['BH1'] - sb[1]), entre_servos=r2(gy(EQ['SERVO_E'], EQ['SERVO_B'])))
+ver3('MANT E1: servos de timon: entre ellos, a BH1 y al casco', 'entre servos %.2f m; a BH1 %.2f m; al casco %.2f / %.2f m' % (M['SERVO_E']['entre_servos'], M['SERVO_E']['BH1'], M['SERVO_E']['casco'], M['SERVO_B']['casco']), '>= 0,6 m en el lado de servicio (central y BH1) [EST]; E1 sin presencia en navegacion', M['SERVO_E']['entre_servos'] >= SERV and M['SERVO_E']['BH1'] >= SERV)
+
 # centro de gravedad estimado con la tabla de pesos de A4 y las nuevas ubicaciones
 filas = list(csv.reader(open('../agente4/salida/tabla_pesos_centros_final.csv')))[1:-1]
 W = {r[1]: (float(r[2]), float(r[3]), float(r[5])) for r in filas}
 nuevo = dict(W)
 cab_c = 0.5 * (XC0 + XC1)
 nuevo['maquinaria_motores_y_reductores'] = (W['maquinaria_motores_y_reductores'][0], 0.5 * (eng_x[0] + eng_x[1]), Z_CARTER + 0.6)
-nuevo['maquinaria_lineas_helices_timones'] = (W['maquinaria_lineas_helices_timones'][0], 3.0, 0.40)
+DM_EJE = 0.06 * (X_FL - 6.0)      # A3-59: +0,06 t por metro de linea de ejes adicional (A4-42, [EST]); se descuenta del margen de diseno de A4 (propuesta)
+nuevo['maquinaria_lineas_helices_timones'] = (W['maquinaria_lineas_helices_timones'][0] + DM_EJE, 3.0 + 0.5 * (X_FL - 6.0), 0.40)
 nuevo['sistemas_electricos'] = (W['sistemas_electricos'][0], 3.8, 1.2)
 nuevo['sistemas_tuberias_y_fluidos'] = (W['sistemas_tuberias_y_fluidos'][0], 7.0, 0.9)
 nuevo['sistemas_gobierno_y_contra_incendio'] = (W['sistemas_gobierno_y_contra_incendio'][0], 1.6, 1.2)
@@ -533,7 +660,7 @@ NUEVOS = [  # id, nombre, masa t, x, y, z, nota
 ]
 M_NUEVA = sum(n[2] for n in NUEVOS)
 Wm = nuevo['margen_de_diseno']
-nuevo['margen_de_diseno'] = (Wm[0] - M_NUEVA, Wm[1], Wm[2])
+nuevo['margen_de_diseno'] = (Wm[0] - M_NUEVA - DM_EJE, Wm[1], Wm[2])
 nuevo['alojamiento_cocina_toilette'] = (M_NUEVA, sum(n[2] * n[3] for n in NUEVOS) / M_NUEVA, sum(n[2] * n[5] for n in NUEVOS) / M_NUEVA)
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w
@@ -576,7 +703,7 @@ J = dict(
     tanques=tanques, equipos=EQUIPOS, escaleras=ESCALERAS, salidas=SALIDAS,
     efecto_LCG=dict(A4_previo=dict(Delta=r2(w0), LCG=r2(x0_), LCG_Lw=r2(x0_ / LW), KG=r2(z0_)), arreglo=dict(Delta=r2(w1), LCG=r2(x1_), LCG_Lw=r2(x1_ / LW), KG=r2(z1_)), LCB_hidro=LCB),
     centros_propuestos_t={k: dict(peso_t=v[0], x=r2(v[1]), z=r2(v[2])) for k, v in nuevo.items()},
-    verificaciones=chk)
+    mantenimiento=M, verificaciones=chk)
 json.dump(J, open(os.path.join(OUT, 'arreglo_general.json'), 'w'), indent=1, ensure_ascii=False, default=float)
 with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['tipo', 'id', 'nombre', 'x_inicio_m', 'x_fin_m', 'cuaderna_ini', 'cuaderna_fin', 'z_piso_m', 'uso/funcion'])

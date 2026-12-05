@@ -837,3 +837,64 @@ Sensibilidad (refit de x_ks, m_k, rocker a Δ 34,88 t y LCB 0,430; T 0,98): β_m
 
 ## Debate con Agente 4 (A3-54…58)
 A3 → A4: propongo mantener CP 0,71, LCB 0,430 (7,0 % a popa de Lw/2) y A_T/A_X 0,58; Fung se usa solo de contraste (A3-54). Pregunta: ¿ves ventaja en pedir P5 (β_mid 18°) por reducción de R en Savitsky? Estado: **propuesta, pendiente de A4**.
+
+---
+# A3-59…A3-62 – Recomendación P7 de A4-40…43 y verificación de mantenimiento/limpieza (Agente 3, 2026-12-05)
+Reproducir: `cd calculos/agente3 && python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c04_valores_finales.py` (sin `-I`: importa `casco.py`; `c04_extraccion.py` nuevo). Salidas regeneradas: `salida_c04/*` (`salida_c03` no cambia: el casco no se toca). `c04_eje_psi.py` NO se regeneró (usa las hipótesis históricas A3-25: x 6,0, descenso 0,22, huelgo 0,136).
+
+## A3-59 | C2 / C0.4 | Eje: hub z 0,152 m, motores 0,5 m a proa, descenso 0,30 m (variante "P6,5" de P7) — estado: propuesta (aplicada en el arreglo; pendiente de A4)
+| Variable | v7 | P7 de A4-42 | **Adoptado (A3-59)** |
+|---|---|---|---|
+| Brida x / BH3-motor | 6,0 / 1,50 m | 7,0 / **0,50 m** | **6,5 / 1,00 m** |
+| Descenso reductor angular [EST, sin fuente] | 0,22 | 0,30 | 0,30 |
+| Hub z (D 0,90; y 1,75; x 1,30) | 0,215 | 0,152 | **0,152** |
+| ε hub-brida (3D) / proyectado x-z | 8,9° / 9,0° | 7,0° | **7,79° / 7,85°** (A3 modela cárter a 0,05 m del forro: z cárter 0,619) |
+| ψ (τ 4,10°, planta 7,13°) | 15,2° | 12,9° | **13,8°** |
+| Huelgo punta–casco 3D (Gerr F19) | 0,123 m = 0,137 D ✗ | 0,18 m | **0,181 m = 0,201 D** (vertical 0,199 m) |
+| Cobertura estática / trimada | 0,35 D / 0,39 D | 0,46 D (trimada) | **0,42 D / ≈ 0,46 D**; calado navegacional 1,316 m < 1,4 m BWB |
+- **Por qué no x 7,0 (P7 literal)**: a x 7,0 el motor (x 7,0–9,5) deja **0,50 m a BH3**, menos que los 0,6–0,8 m de servicio del frente (correas, alternador, bomba de agua, polea): **no cumple** el pedido de mantenimiento (A3-60). Mover BH3 (A4 propone) arrastra alojamiento, cuchetas y escaleras. Con 0,5 m de avance el frente queda a 1,00 m (cumple) y ε baja 1,1° (la alumna pidió bajarlo: queda 7,2° bajo 15°). Si A4/alumna prefieren 7,0° se puede subir a x 7,0 y BH3 a 10,5 (costo: cuchetas, ESC_ALOJ, tanques E4 y LCG; no evaluado).
+- **Qué cabe (medido, `c04_arreglo.py`)**: carter ≥ forro + 0,05 m (cumple); semimanga libre exterior 0,87 m a z cigüeñal; tapa–viga 0,29 m (v7: 0,28); motores x 6,5–9,0 con 1,00 m a BH2 y a BH3; ESC_E3 (x 5,55–6,25, |y| < 0,35) libre; ESC_SM (pie x 8,15, |y| ≤ 0,30) no pisa motores (y ≥ 0,55) pero queda a **0,25 m** de cada uno en x 8,15–9,0 (ver A3-60); cabina/toilette/cocina (x 7,5–8,5) quedan sobre el cuarto de popa de los motores: sin interferencia vertical (tapa z 2,07 < cubierta 2,46); BH2/BH3 sin cambio; eje sale por el fondo en x 4,50 (v7 3,87), tramo expuesto 3,2 m, apoyo en x 2,4. Soporte/skeg: punta inferior z −0,298 (revisar voladizo, ver Para A4).
+- **Riesgo**: descenso 0,30 m y ángulo máximo del reductor **no están en `fuentes/`** (pedido a A2 vigente). Si el fabricante da solo 0,22 m: ε ≈ 8,7° (huelgo 0,20 D se mantiene, hub no depende del descenso) y ψ ≈ 14,6° (v7: 15,2°). ε < 15° (límite de Gerr atribuido por la alumna, **sin verificar en texto**).
+- Fuentes/cálculo: A4-40…43; F19 (Gerr, vía A4); `c04_arreglo.py` (sección "Huelgo punta–casco 3D" con la definición de A4-40/41) → `salida_c04/arreglo_general.json`, `verificaciones_c04.csv`.
+
+## A3-60 | C0.4 / C5 | Verificación dedicada de mantenimiento y limpieza (sala de máquinas y tanques) — estado: propuesta (19 cumple · 4 no cumple · 7 falta dato)
+Sí debe quedar espacio. Filas `MANT …` en `verificaciones_c04.csv` (valores medidos de las cajas del modelo; `arreglo_general.json → mantenimiento`). Referencias del pedido: manual del fabricante 0,6–0,8 m en el lado de servicio [EST], ABS/ISO 10088 (bocas ≥ 0,38×0,50 / 0,45 m; pasaje 0,6 m; hueco 0,5 m sobre tanque): **ninguno está en `fuentes/`** (pedido a A2).
+| Huelgo libre | Medido | Estado |
+|---|---|---|
+| motor–motor | 1,10 m | cumple |
+| motor–BH2 (acople, prensaestopas) / motor–BH3 (correas, alternador, bomba) | 1,00 / 1,00 m | cumple (≥ 0,8 frente) |
+| motor–escala ESC_SM (flanco interior, x 8,15–9,0 = 34 % del motor) | **0,25 m** | **no cumple** |
+| motor–casco | 0,87 m a z 1,02 pero piso exterior 0,14 m (no transitable) | falta dato (lado de filtros del fabricante) |
+| tapa–viga de cubierta | 0,29 m | falta dato (0,5 m del manual) |
+| tanque–tanque combustible / E4 TAD–TAN | 3,90 / 1,10 m | cumple |
+| TAN–TAG (misma banda, pared común, bocas propias) | 0,00 m | cumple (cada uno con boca) |
+| tanque combustible–mamparos BH1/BH2 | 0,50 / 0,45 m | falta dato (ancho mínimo de cofferdam) |
+| tanque–casco | 0 (integral Al 5083, A4-13) | cumple |
+| corredores tanque–BAT/TAB/TAC/CO2 (E2) | 0,60–0,80 m | cumple |
+| servos–BH1 / entre servos / al casco (E1) | 0,70 / 3,00 / 0,25 m | cumple |
+| hueco sobre tanque de combustible (tapa 1,949 − viga) | **0,43 m** (< 0,50) | **no cumple** |
+| hueco sobre TAD/TAN/TAG (tapa 0,95 − base de cucheta 1,00) | **0,05 m** | **no cumple** (se sirve por la cara del pasillo) |
+| extracción motor+reductor monobloc (2,5 m) por ESC_MOT (BFS, `c04_extraccion.py`) | no hay trayectoria (alto libre 1,75 m impide girar) | **no cumple** |
+| extracción por partes (reductor + motor 1,70 m [EST]) | ventana 1,85 × 1,30 m: margen 0,08/0,10 m | falta dato (longitud/masa reales) |
+- Bocas de hombre de TF (0,40 × 0,55 m en la cara de pasillo y = ±1,95, z 1,15–1,70 = 0,25–0,80 m sobre el piso) con corredor ≥ 0,60 m delante: cumple. Prensaestopas de BH2 (z eje 0,73 m = 0,03 m sobre el piso de E3; 0,17 m bajo el piso de E2) y pasacasco x 4,50: accesibles desde el corredor (0,80 m) con registros de piso 0,60 × 0,60 m [EST]: cumple como reserva geométrica. Sentinas: profundidad 0,57–0,67 m bajo el piso de E3, pozo TSL con registro: cumple. Chumaceras (vano de ejes 5,3 m) y tuberías/válvulas/Racor fuera del pasillo: **falta dato** (sin plano de tuberías/C2).
+- **Pendientes que no puedo corregir sin A4/C5**: (i) hueco 0,43 m sobre TF: exige bajar el tope a 1,85 m y ensanchar 0,08 m hacia crujía (corredor a BAT 0,72 m) — tanque de A4 (A4-38, margen de 1 mm); (ii) ESC_SM 0,25 m: pedir al fabricante lado de filtros/varilla hacia el tramo de popa (x 6,5–8,15, pasillo 1,10 m) o escala 60°/9 peldaños (huella más corta, requiere rehacer cabeza/aberturas); (iii) extracción por partes: confirmar piezas y aparejo fijo.
+
+## A3-61 | C0.4 | Correcciones aplicadas al arreglo por la verificación — estado: propuesta
+1. **Grupo electrógeno GEN eliminado** de E2 (C0-15/A4-29 = "sin grupo electrógeno"; estaba a 0,50 m del tanque y a 0,15 m de TAC). 2. **CO2** de x 4,6–5,3 (0,05 m de BAT y de ESC_AUX: sin cara libre) a **x 2,6–3,4, y −1,35…−0,65** (0,60 m a BH1 y al tanque; cara libre 1,20 m). 3. **TSL** (pozo de sentinas) de x 8,8–9,4 (bajo ESC_SM) a **x 7,2–7,8** (pasillo libre 1,10 m, 0,35 m del pie de la escala). 4. **TAD/TAN/TAG** de y 0,9 a **y 0,55** (cara pegada al pasillo; bocas 0,40×0,55 m; antes el pasillo quedaba a 0,35 m del tanque); volúmenes brutos suben (TAD 0,60 m³ ≥ 200 L). 5. **ESC_MOT**: 1,80 × 1,10 m (= ancho del motor, sin margen) → **1,85 × 1,30 m** (x 5,6–7,45; y 0,45–1,75) y extracción por partes. 6. Línea de ejes +0,5 m: +0,03 t [EST] (A4-42, 0,06 t/m), x 3,0 → 3,25, descontados del margen de A4.
+
+## A3-62 | C0.4 | Para el Agente 4: masas, centros, LCG y trimado con el arreglo A3-59/61 — estado: propuesta
+Medido con la tabla de pesos vieja de A3 (Δ 35,29 t plena carga; **A4 debe rehacer cierre v7/Savitsky con 36,08 t**): `c04_cierre_trim.py`, plena carga:
+| | v7 (antes) | A3-59 |
+|---|---|---|
+| LCG / KG | 8,190 m / 1,824 m | **8,233 m / 1,822 m** |
+| LCG − LCB | −0,197 m (−1,01 % Lw) | **−0,152 m (−0,78 % Lw)** |
+| Asiento (T 0,98) | 7,7 cm por popa | **5,9 cm por popa** (A4 estimó 4,6 cm con +1,0 m) |
+| GMt sólido | 2,98 m | 2,96 m |
+Centros nuevos (`centros_propuestos_t`): motores+reductores 2,958 t en **x 7,75, z 1,219** (antes 7,25 / 1,228); líneas de ejes **0,904 t, x 3,25** (antes 0,874 / 3,0); margen 3,445 t (−0,03 t); sin cambio de masas netas. Asiento 4,6 cm de A4 con 1,0 m: lineal da 5,3 cm con 0,5 m; el valor A3 incluye la mezcla de pesos. Salida a 21 kn: R, potencia, consumo: sin cambio esperado (ε baja ψ ~1,4°: ≈ +0,4 % de η_o [EST], no incluido).
+**Pedidos a A4**: (1) rehacer cierre v7/Savitsky con LCG +0,043 m; (2) decidir sobre el tanque (hueco 0,43 m: tope 1,85 m + y_int 1,87 m) y la forma/tipo de los tanques de E4; (3) confirmar eliminación de GEN en la tabla de pesos; (4) timón: cuerda y compensación (huelgo punta–timón); (5) soporte/skeg: punta z −0,298, plano de hélice a 1,1 m del soporte.
+
+## Debate con Agente 4 (A3-59…62)
+A3 → A4: aplico P7 **parcialmente** (hub 0,152 y descenso 0,30 sí; motores +0,5 m en lugar de +1,0 m) porque x 7,0 deja 0,50 m a BH3 (frente de motor sin acceso para correas/alternadores) y ε/ψ resultan 7,8°/13,8° en vez de 7,0°/12,9°. Si A4 prefiere P7 literal, la alternativa es mover BH3 a 10,5 m y comprimir el alojamiento (cuchetas x 10,7–12,7); lo evalúo si lo pedís. Estado: **propuesta A3, pendiente de A4**.
+
+## Pedidos al Agente 2 (A3-59…62)
+(1) Descenso del eje y ángulo máximo del reductor angular (ZF 665/similares) y longitud del motor sin reductor (DI13/D16MH); espacio de servicio recomendado por el fabricante (lados y frente). (2) ABS/ISO 10088/ISO 15083: bocas de hombre, hueco sobre tanques, ancho mínimo de cofferdam. (3) Límite de 15° de Gerr (texto). (4) Distancia mínima entre prensaestopas/chumaceras y vano máximo de líneas de ejes.

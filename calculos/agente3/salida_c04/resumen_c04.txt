@@ -1,20 +1,20 @@
---- Motores/ejes (C0.4.6) --- y_motor 1.10, carter (0,60 m) con fondo z=0.628 sobre el forro (0.578 en y=1.40); cigueñal z=1.178
-helice (1.30, +-1.75, 0.215) D=0.90, luz casco-pala 0.14 m; brida a x=6.00
-inclinacion del eje: reductor directo 11.6 grados | reductor angular (descenso 0.22 m) 9.0 grados | adoptado: angular -> 9.0 grados (A4-13 uso 6 grados + 1,2 de rocker)
+--- Motores/ejes (C0.4.6) --- y_motor 1.10, carter (0,60 m) con fondo z=0.619 sobre el forro (0.569 en y=1.40); cigueñal z=1.169
+helice (1.30, +-1.75, 0.152) D=0.90, luz casco-pala 0.20 m; brida a x=6.50
+inclinacion del eje: reductor directo 11.1 grados | reductor angular (descenso 0.30 m) 7.8 grados | adoptado: angular -> 7.8 grados (A4-13 uso 6 grados + 1,2 de rocker)
 verificacion del arreglo C0.4.1 (A3-25): brida z=1,00, carter z=0.45 vs forro z=0.68 en y=1,75 (motor y=1,45): el carter quedaba FUERA del casco (error corregido)
-salida del eje por el fondo en x = 3.87 m (eje z=0.62); tramo expuesto 2.57 m (soporte P-bracket/botella en x=2.4)
-helice: punta inferior z=-0.235 (calado total 1.22 m vs 1,58 supuesto en A3-16); luz casco-pala 0.14 m; cobertura sobre la pala (flotacion-punta superior) 0.32 m = 0.35 D
-carter motor z=0.63 vs forro bajo el borde exterior del carter z=0.58: luz 0.05 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.08 vs cubierta 2.46
-pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libre a proa del motor: 1.50 m (BH3 x=10,0)
+salida del eje por el fondo en x = 4.50 m (eje z=0.59); tramo expuesto 3.20 m (soporte P-bracket/botella en x=2.4)
+helice: punta inferior z=-0.298 (calado total 1.28 m vs 1,58 supuesto en A3-16); luz casco-pala 0.20 m; cobertura sobre la pala (flotacion-punta superior) 0.38 m = 0.42 D
+carter motor z=0.62 vs forro bajo el borde exterior del carter z=0.57: luz 0.05 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.07 vs cubierta 2.46
+pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libre a proa del motor: 1.00 m (BH3 x=10,0)
 --- Tanques ---
   TF_E: V bruto 2.55 m3, centroide (3.92, 2.35, 1.46)
   TF_B: V bruto 2.55 m3, centroide (3.92, -2.35, 1.46)
-  TAD: V bruto 0.37 m3, centroide (11.69, 1.31, 0.75)
-  TAN: V bruto 0.35 m3, centroide (10.75, -1.32, 0.74)
-  TAG: V bruto 0.37 m3, centroide (11.69, -1.31, 0.75)
+  TAD: V bruto 0.60 m3, centroide (11.70, 1.09, 0.71)
+  TAN: V bruto 0.56 m3, centroide (10.75, -1.10, 0.70)
+  TAG: V bruto 0.60 m3, centroide (11.70, -1.09, 0.71)
   TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
   TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
-  TSL: V bruto 0.10 m3, centroide (9.10, 0.00, 0.21)
+  TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
 combustible: zonas laterales E2 = 5.10 m3 brutos (2 x 2.55) -> con 5 % de estructura/expansion 4.85 m3 vs 4,30 m3 (4 298 L) de A4-11: cabe
 --- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
 paso entre filas 1.020 m = 620 (ocupacion) + 400 mm (entre personas) >= 120 mm al respaldo siguiente: OK
@@ -29,11 +29,12 @@ salidas: puertas popa (crujia) y laterales x=10.55 (0,70 x 1.95 m, abren hacia a
 --- Cubierta --- anchos libres de pasillo lateral (de cabina a pasamanos/trancanil): [(3.5, 2.898), (6.0, 2.9), (7.5, 1.3), (10.0, 1.3), (12.0, 1.275), (13.0, 1.226)]
 minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
 area libre de embarco de popa x=0..7.0: 39.4 m2 ; de proa x=13.5..20,0: 25.3 m2
-puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.5 m
+puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.0 m
+A3-59: eps(3D) 7.79 grados (proyectado x-z 7.85); planta 7.13; psi = 13.83 grados (tau 4.10); huelgo punta-casco 3D 0.181 m = 0.201 D (vertical 0.199 m); cobertura 0.42 D
 evacuacion [EST] central: 71 s (<= 180 s; margen 109 s)
 evacuacion [EST] pesimista: 123 s (<= 180 s; margen 57 s)
 evacuacion [EST] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
 evacuacion [EST] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 34.88 t  LCG 8.20 m (0.420 Lw)  KG 1.84 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.19 m (-1.0 % Lw)
+con este arreglo       : Delta 34.88 t  LCG 8.24 m (0.423 Lw)  KG 1.84 m ; LCB hidrostatico 8.385 m (0.430 Lw) -> LCG-LCB = -0.14 m (-0.7 % Lw)
