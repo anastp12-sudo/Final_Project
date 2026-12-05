@@ -1224,3 +1224,29 @@ Un plano por nivel, escala 1:50 (cubierta y cabina en 1:25 en detalle), con las 
 - **N4 techo**: escala exterior, S_TECHO, mástil a x 8,30 (AJ_MAST), techo desde x 7,50 (AJ_TECHO).
 - **Evacuación**: `circulacion_evacuacion.png` (cabina → salidas → puesto de reunión y balsa) con tiempos de `circulacion_c06_evac.csv`.
 Marcar "propuesta (AJ) hasta ratificación de A4"; v10 sigue vigente en todo lo demás. Sin commit ni push.
+
+---
+# C0.6b – CORRECCIONES DE CIRCULACIÓN v11 (pedido de la alumna, 2026-12-05) – A3-96…A3-99 (estado: **propuesta**, A4 ratifica)
+Código: `calculos/agente3/c04_arreglo.py` (v11, JSON regenerado), `c06_circulacion.py` (evalúa el JSON; base v10 en `salida_c04/circulacion_c06_v10_base.csv`), `c06_efecto_masas.py`. Salidas: `salida_c04/circulacion_c06.csv` (col. `clase`, `estado_v11`), `circulacion_*.png`, `verificaciones_c04.csv` (128 filas), `efecto_masas_circulacion_A3-96.txt`.
+
+## Debate con Agente 7 (conciliación)
+Coinciden A3 y A7 en butacas exteriores, tapas abiertas, rellano, frente de motores, paneles TAN/TAG/TAD, E2 estribor, cocina. Diferencias: (a) A7 mide 0,28/0,31 m en la franja exterior del motor (yo 0,13 m): adopto "<0,50 en ambos", no es ruta necesaria. (b) A7 solo ve cuello de 0,40 m en butacas; yo agrego que P5/P8 entran por delante (pasillo 0,71). (c) Solo A3: caja de cadenas, escala del pañol E5, techo/mástil, WC, servo B. (d) Rellano: A7 0,48 m; v11 da 0,60 m de rellano, pero el cuello de esquina butaca-abertura (0,42–0,50 m) persiste → traba mutua de tapas. Recalculé (A*, celda 0,025 m) y coincido con A7 en ancho 0,70 de pasillo y 1,95 de puerta.
+
+## A3-96 | Cambios geométricos v11 (propuesta)
+1. Fila 1 de butacas 0,10 m a popa (XR1 = 8,40; fila 2 fija): huelgo 0,50 m (P1/P4 entran con 0,51 m). Butaca 450×620 y pasillo 0,70 intactos.
+2. Vestíbulo 0,85 m: toilette tabique y −0,40, inodoro y −1,22 (frente 0,54 m), lavamanos x 8,20; cocina en L sin solapes (anafe 7,60–8,10×0,45–1,00; pileta; heladera 45 L [EST] 8,00–8,40).
+3. ESC_ALOJ 0,15 m a proa (abertura 10,55–12,15; pie 12,09): rellano compartido con ESC_SM 0,60 m. Peldaño abatible 0,30 m en cabeceras de cuchetas.
+4. ESC_SM rebatible hacia proa contra el trunk (modo servicio en puerto) → frente de motores con 1,04–1,11 m; en navegación bajada y trabada (2.ª salida de E3).
+5. E2: TAB x 2,64–3,54 / y 0,65–1,25; CO2 +0,10; ESC_AUX a x 5,30 (abertura 4,80–5,50). Bocas de hombre y baterías alcanzables (0,61–0,64 m). ESC_POP a x 1,20 (servo B 0,70 m).
+6. Pañol E5 en 3 módulos con pozo bajo ESC_PP (0,62 m); escotilla ESC_CAD 0,60×0,60 (x 18,35–18,95) a la caja de cadenas; techo desde x 7,50; mástil a x 8,30.
+7. TAN y TAG intercambiados (TAN 11,2–12,2; TAG 10,3–11,2); bocas en el extremo de proa de la cara de pasillo (A4-62 se mantiene: boca en cara de pasillo).
+
+## A3-97 | Resultado (79 rutas): todas cumplen salvo 9 filas aceptadas con justificación
+Operación frecuente (R1–R5, R7, R9, R10b, R11a-S_POP, R12 cabeceras): cumplen. Mantenimiento ocasional (R6c–e, R10a/c/d/e, R11b, R12 TAD/TAN): cumplen con ≥0,60 m. Evacuación c06: 120/162 s (≤180); c04_evacuacion: 71/123 s. Sin pérdida de cumplimientos previos (diff de verificaciones vs HEAD: solo cambian valores).
+Sin solución mínima (aceptadas): (i) cara exterior de motores (0,13–0,31 m): no es ruta necesaria, [NV manual]; alternativa: ninguna mínima. (ii) R11c ambas tapas abiertas a la vez: cuello 0,42 m → traba mutua; alternativa: correr ESC_ALOJ ≥0,30 m (choca con consola) o chaflanar tapa. (iii) R11a desde S_LAT_E/B (0,42–0,50): ingresar por S_POP. (iv) TAG: franja 0,15 m; alternativa: TAG a estribor o escala 0,50 m. Con ESC_SM abierta la cabina queda partida: tapa solo sin pasajeros (traba + cartel). Salto 0,49 m de puertas: se mantiene; alternativa: estribo abatible 0,25 m.
+
+## A3-98 | Para el Agente 4 (revisar y ratificar)
+Δmasa +0,077 t [EST], LCG +0,010 m, KG +0,0035 m (`efecto_masas_circulacion_A3-96.txt`). Centros que cambian: mástil (x 8,70→8,30), TAB (+0,34 m), CO2 (+0,10), ESC_AUX (+0,95), ESC_ALOJ (+0,15), butacas P1–P4 y prácticos (−0,10), cocina/toilette (≤0,10), TAN↔TAG (±0,95; líquidos), pañol E5 (módulos), ESC_CAD +0,02 t, techo +0,02 t, peldaños +0,012 t, asideros +0,02 t, herraje ESC_SM +0,01 t. Baterías no se mueven. Pido: reemplazar mis masas [EST], confirmar volúmenes TAN (1,0 m) y TAG (0,9 m).
+
+## A3-99 | Para el Agente 5 (plano de circulación)
+Un plano por nivel con `circulacion_N0_cubierta/_N0_cabina/_N1_alojamiento/_N2_maquinas/_N3_panol/_N4_techo/_evacuacion.png` y `circulacion_c06.csv`. Cotas de ancho libre: pasillo lateral 1,19; pasillo central 0,70; huelgo 0,50 (P1/P4); transversal 0,71; rellano 0,60; E3 pasillo 1,10 (servicio, ESC_SM rebatida); E2 corredores 0,61–0,64; pañol 0,62; franjas E4 0,35/0,15. Rutas: flechas por clase (operación frecuente / mantenimiento ocasional / emergencia); N2 en dos paneles (navegación / servicio); marcar en rojo cara exterior de motores y bolsillo TAG; escalas humanas (P50 0,50×0,30; P60 0,60×0,35; camilla 0,60×2,00). Sin commit ni push.

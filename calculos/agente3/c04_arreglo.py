@@ -148,8 +148,8 @@ TF_X0, TF_X1, TF_YI, TF_Z1 = 2.50, 5.15, 1.87, 1.857     # A3-77/A4-53 (ronda 2)
 Vf = zona_tanque('TF_E', 'Tanque combustible estribor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'A3-77: tanque lateral integral; tapa z 1,857 deja >= 0,50 m a la viga de cubierta; 4 315 L utiles (ambos) segun A4-53; corredor a BAT 0,72 m', +1)
 Vf2 = zona_tanque('TF_B', 'Tanque combustible babor (final v9: x 2,5-5,15; y_int 1,87; z2 1,857)', TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, 'idem', -1)
 zona_tanque('TAD', 'Tanque agua dulce (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)', +1)
-zona_tanque('TAN', 'Tanque aguas negras (zona)', 10.3, 11.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
-zona_tanque('TAG', 'Tanque aguas grises (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor', -1)
+zona_tanque('TAN', 'Tanque aguas negras (zona)', 11.2, 12.2, Y_PAS, 1.9, 0.0, 0.95, 'A4: 120 L; bajo la cucheta de babor (A3-96: INTERCAMBIADO con TAG: ahora en x 11,2-12,2, con la boca de inspeccion en el extremo de proa de la cara de pasillo, alcanzable desde x >= 12,2); cerrado y venteado a cubierta; tuberia de descarga por cubierta', -1)
+zona_tanque('TAG', 'Tanque aguas grises (zona)', 10.3, 11.2, Y_PAS, 1.9, 0.0, 0.95, 'lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor (A3-96: intercambiado con TAN: x 10,3-11,2, bolsillo de popa de E4: sin valvulas ni equipos, vaciado por bomba; ver A3-96 sobre su inspeccion)', -1)
 # C0.4.6: aceite limpio (babor) y sucio (estribor) en cajas de A4-16 (x 3,55-4.15), SIN solape con el grupo electrogeno (x 2,3-3,3); pozo de sentinas en E3
 tanques.append(dict(id='TAC_L', nombre='Aceite lubricante limpio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=-1, V_bruto_m3=0.126, cx=3.85, cy=-0.80, cz=1.03, nota='120 L utiles (A4-14); caja sobre el piso de E2'))
 tanques.append(dict(id='TAC_S', nombre='Aceite sucio (caja, A4-16)', x0=3.55, x1=4.15, y_interior=0.40, y_exterior_max=1.20, z0=0.90, z1=1.163, signo_banda=+1, V_bruto_m3=0.126, cx=3.85, cy=0.80, cz=1.03, nota='recoleccion de cambios; descarga a tierra'))
@@ -161,11 +161,13 @@ p('combustible: zonas laterales E2 = %.2f m3 brutos (2 x %.2f) -> con 5 %% de es
 
 # ---------------------------------------------------------------- 4. CABINA, BUTACAS, SALIDAS
 SEAT_W, SEAT_D = 0.45, 0.62
-PITCH = SEAT_D + 0.40     # 1,02 m: 620 de ocupacion + 400 entre personas; entre persona y respaldo siguiente: 0,40 >= 0,12
+GAP_FILAS = 0.50          # A3-96 (circulacion): huelgo entre filas 0,50 m (antes 0,40) para que P1/P4 (exteriores de fila 1) entren con paso >= 0,50 m
+PITCH = SEAT_D + GAP_FILAS     # 1,12 m: 620 de ocupacion + 500 entre personas; entre persona y respaldo siguiente: 0,50 >= 0,12
 butacas = []
 def seat(id_, x_back, yc, rol):   # x_back = posicion del respaldo, el asiento ocupa hacia proa 0,62 m
     butacas.append(dict(id=id_, rol=rol, x_respaldo=r2(x_back), x_frente=r2(x_back + SEAT_D), yc=r2(yc), ancho=SEAT_W, prof=SEAT_D))
-XR1, XR2 = XC0 + 1.00, XC0 + 1.00 + PITCH
+XR2 = XC0 + 2.02          # fila 2 NO se mueve (v10: XC0+1,00+1,02)
+XR1 = XR2 - PITCH         # A3-96: fila 1 a x = XC0+0,90 (v10 XC0+1,00): el vestibulo de popa se reduce 0,10 m (toilette y cocina 0,85 m de fondo)
 PAS_C = 0.70            # pasillo central = ancho de las puertas de acceso (Ord. 4.6.2.4: igual al de las puertas, minimo 500 mm; 4.5: puertas >= 600 mm)
 YI_SEAT = PAS_C / 2 + SEAT_W / 2        # eje de butacas interiores
 YO_SEAT = PAS_C / 2 + SEAT_W * 1.5      # eje de butacas exteriores (butacas contiguas)
@@ -177,7 +179,7 @@ seat('T1', XC_SEAT, +1.175, 'tripulante - patron (puesto de gobierno)')
 seat('T2', XC_SEAT, -0.70, 'tripulante - navegacion/radar')
 seat('T3', XC_SEAT, -1.15, 'tripulante - proel/popel')
 p('--- Cabina --- %d butacas (%d practicos + %d tripulantes)' % (len(butacas), sum(b['rol'] == 'practico' for b in butacas), sum(b['rol'] != 'practico' for b in butacas)))
-p('paso entre filas %.3f m = %.0f (ocupacion) + %.0f mm (entre personas) >= 120 mm al respaldo siguiente: OK' % (PITCH, SEAT_D * 1000, 400))
+p('paso entre filas %.3f m = %.0f (ocupacion) + %.0f mm (entre personas) >= 120 mm al respaldo siguiente: OK' % (PITCH, SEAT_D * 1000, GAP_FILAS * 1000))
 cab_len = XC1 - XC0
 anchos = dict(pasillo_central=PAS_C, pasillo_transversal=XC_SEAT - (XR2 + SEAT_D), pasillo_entre_tripulantes_cerrada=round((1.175 - SEAT_W / 2) - (-0.70 + SEAT_W / 2), 3), pasillo_entre_tripulantes_abierta=round((1.175 - SEAT_W / 2) - 0.25, 3), frente_consola=round(XC1 - 0.8 - (XC_SEAT + SEAT_D), 3), vestibulo_popa=XR1 - XC0, puerta_popa=PAS_C, puertas_laterales=PAS_C)
 p('pasillos internos (>=0,50 m): central %.2f = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal %.2f, entre tripulantes %.2f (escotilla abierta) / %.2f (cerrada), frente a consola %.2f (todos >= 0,70): OK' % (anchos['pasillo_central'], anchos['pasillo_transversal'], anchos['pasillo_entre_tripulantes_abierta'], anchos['pasillo_entre_tripulantes_cerrada'], anchos['frente_consola']))
@@ -222,7 +224,7 @@ def escala_vert(id_, nombre, x, y, z_bot, z_top, ancho, sep_max, hatch, nota, ti
 
 HATCH_NOTA = 'tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)'
 ESCALERAS = [
-    escala_vert('ESC_POP', 'Escotilla de acceso al local de servomotor E1 (cubierta de popa)', 1.3, 0.0, 1.00, zd(1.3), 0.50, 0.30, dict(x0=1.0, x1=1.6, y0=-0.30, y1=0.30, area_m2=0.36),
+    escala_vert('ESC_POP', 'Escotilla de acceso al local de servomotor E1 (cubierta de popa)', 1.2, 0.0, 1.00, zd(1.2), 0.50, 0.30, dict(x0=0.9, x1=1.5, y0=-0.30, y1=0.30, area_m2=0.36),
                 'E1: local sin presencia permanente, acceso solo en puerto; una sola via (justificada en A3-41). ' + HATCH_NOTA),
     escala_vert('ESC_PP', 'Escotilla al panol de proa y pique (E5/E6)', 15.6, -0.70, 1.00, zd(15.6), 0.50, 0.30, dict(x0=15.3, x1=15.9, y0=-1.00, y1=-0.40, area_m2=0.36),
                 'y -0,70 (A3-41: fuera de la cuna de la balsa, y >= -0,35). Pañol sin presencia permanente. ' + HATCH_NOTA),
@@ -230,17 +232,18 @@ ESCALERAS = [
 # cuarto de bano
 # ---- A3-35: toilette, cocina y alojamiento (decision de Ana) ------------------------------------------------------------
 # TOILETTE (vestibulo de cabina, babor): inodoro marino electrico con trituradora + lavamanos; puerta plegable 0,60 m hacia el pasillo
-bano = dict(x0=XC0 + 0.05, x1=XC0 + 1.0, y0=-1.45, y1=-0.45, puerta_m=0.60, tipo_puerta='plegable/corrediza (no invade el pasillo central de 0,70 m)',
-            inodoro=dict(x=XC0 + 0.45, y=-1.15, ancho=0.37, prof=0.46, desc='inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)'),
-            lavamanos=dict(x=XC0 + 0.85, y=-0.80, ancho=0.30, prof=0.25, desc='lavamanos con grifo de agua dulce a presion, desague a TAG'),
-            nota='toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,95 x 1,00 m')
+bano = dict(x0=XC0 + 0.05, x1=XC0 + 0.90, y0=-1.45, y1=-0.40, puerta_m=0.60, tipo_puerta='plegable/corrediza (no invade el pasillo central de 0,70 m)',
+            inodoro=dict(x=XC0 + 0.45, y=-1.22, ancho=0.37, prof=0.46, desc='inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)'),
+            lavamanos=dict(x=XC0 + 0.70, y=-0.80, ancho=0.30, prof=0.25, desc='lavamanos con grifo de agua dulce a presion, desague a TAG'),
+            nota='toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)')
 # COCINA (vestibulo de cabina, estribor; reemplaza el panol): mesada 0,60 m de fondo contra el mamparo de popa + costado
-cocina = dict(x0=XC0 + 0.05, x1=XC0 + 1.0, y0=0.45, y1=1.45, h_mesada=0.90, fondo=0.60,
-              anafe=dict(x=XC0 + 0.30, y=1.15, ancho=0.55, prof=0.50, desc='anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas'),
-              pileta=dict(x=XC0 + 0.30, y=0.72, ancho=0.40, prof=0.34, desc='pileta de acero inox con grifo de agua dulce, desague a TAG'),
-              heladera=dict(x=XC0 + 0.78, y=1.15, ancho=0.50, prof=0.50, alto=0.85, desc='heladera bajo mesada 12/24 V, ~60 L (compresor, bajo consumo ~60 W medio)'),
+cocina = dict(x0=XC0 + 0.05, x1=XC0 + 0.90, y0=0.45, y1=1.45, h_mesada=0.90, fondo=0.50,
+              anafe=dict(x=7.85, y=0.725, ancho=0.55, prof=0.50, desc='anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)'),
+              pileta=dict(x=7.80, y=1.225, ancho=0.40, prof=0.45, desc='pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)'),
+              heladera=dict(x=8.20, y=1.225, ancho=0.40, prof=0.45, alto=0.85, desc='heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)'),
+              bloques=dict(anafe=(7.60, 8.10, 0.45, 1.00), pileta=(7.60, 8.00, 1.00, 1.45), heladera=(8.00, 8.40, 1.00, 1.45)),
               extractor=dict(desc='campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)'),
-              nota='cocina/kitchenette en el vestibulo de cabina (estribor): mesada + pileta + anafe + heladera; ventilacion natural por las puertas de popa/laterales y por extractor; sin gas')
+              nota='A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas')
 panol_cab = None
 # ALOJAMIENTO: 2 cuchetas bajo cubierta en E4 (x 10,2-12,2), una por banda; acceso por escalera desde la cabina; escotilla de escape a cubierta
 H_VIGA = 0.09             # alto de la viga de cubierta [EST] (aluminio, bulárcama/long.)
@@ -266,24 +269,24 @@ ALOJ['ventilacion'] = dict(ACH=ACH, caudal_extractor_m3h=r2(ACH * 0.80 * V_ALOJ)
                            hongos=[dict(id='HONGO_E', x=12.4, y=+1.30, z_base=Z_ROOF, brazola_m=0.30), dict(id='HONGO_B', x=12.4, y=-1.30, z_base=Z_ROOF, brazola_m=0.30)])
 # escaleras y escapes (A3-41)
 AP_SM = dict(piso=(7.95, 9.95), cub=(7.70, 9.95))        # abertura del piso de cabina / trunk-abertura de cubierta de la sala de maquinas
-AP_AL = dict(piso=(10.40, 12.00), cub=(10.40, 12.30))    # idem alojamiento
+AP_AL = dict(piso=(10.55, 12.15), cub=(10.55, 12.45))     # A3-96: 0,15 m a proa (v10: 10,40-12,00): rellano compartido con ESC_SM = 10,55 - 9,95 = 0,60 m    # idem alojamiento
 ESC_SM = escalera_incl('ESC_SM', 'Escala inclinada cabina -> sala de maquinas E3 (tapa abisagrada en el pasillo central de cabina)', Z_CAB, 0.70, 10, 0.18, 9.95, -1, -0.35, 0.35, 0.60, AP_SM,
     'escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; '
     'la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). '
-    'Rellano superior: 0,45 m (x 9,95-10,40) compartido con ESC_ALOJ.', pasam_h=0.95)
-ESC_AL = escalera_incl('ESC_ALOJ', 'Escala inclinada cabina -> alojamiento E4 (tapa abisagrada en el piso de cabina, pasillo transversal y delante de T2)', Z_CAB, Z_PISO_E4, 11, 0.14, 10.40, +1, -0.45, 0.25, 0.60, AP_AL,
-    'escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,40-12,00 (1,60 x 0,70 m, 2 hojas), trunk bajo el piso hasta x 12,30; pie en x 11,94 (pasillo rebajado hacia el escape). '
-    'No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,26 m (x 10,14-10,40) + pasillo lateral. Ancho libre 0,60 m (>= 0,60).', pasam_h=0.95)
+    'Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3).', pasam_h=0.95)
+ESC_AL = escalera_incl('ESC_ALOJ', 'Escala inclinada cabina -> alojamiento E4 (tapa abisagrada en el piso de cabina, pasillo transversal y delante de T2)', Z_CAB, Z_PISO_E4, 11, 0.14, 10.55, +1, -0.45, 0.25, 0.60, AP_AL,
+    'escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,55-12,15 (1,60 x 0,70 m, 2 hojas; A3-96: 0,15 m a proa de v10), trunk bajo el piso hasta x 12,45; pie en x 12,09 (pasillo rebajado hacia el escape). '
+    'No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,41 m (x 10,14-10,55) + rellano compartido con ESC_SM 0,60 m (x 9,95-10,55, A3-96). Ancho libre 0,60 m (>= 0,60).', pasam_h=0.95)
 ESC_EM = escala_vert('ESC_EMERG', 'Salida de emergencia del alojamiento a cubierta de proa (escotilla 0,70 x 0,70 m, escala vertical)', 13.80, 0.0, Z_PISO_E4, zd(13.80), 0.50, 0.30,
     dict(x0=13.25, x1=13.95, y0=-0.35, y1=0.35, area_m2=0.49),
     'A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada %.2f m del pie de ESC_ALOJ. ' % (13.80 - ESC_AL['x_pie']) + HATCH_NOTA)
 ESC_E3 = escala_vert('ESC_E3', 'Segunda salida de la sala de maquinas E3: escotilla de escape 0,70 x 0,70 m a la cubierta de popa y escala vertical (contra BH2)', 5.70, 0.0, 0.70, zd(5.8), 0.50, 0.30,
     dict(x0=5.55, x1=6.25, y0=-0.35, y1=0.35, area_m2=0.49),
     'E3 queda con 2 vias independientes: ESC_SM (x 8,15, hacia cabina) y ESC_E3 (x 5,70, hacia cubierta de popa, separadas %.2f m). Hueco en el pasillo central |y|<0.35 entre motores (x 6,5-9,0; |y|>=0,55). ' % (8.15 - 5.70) + HATCH_NOTA)
-ESC_AUX = escala_vert('ESC_AUX', 'Escotilla a local de auxiliares E2 (cubierta de popa): via 1', 4.35, 0.0, 0.90, zd(4.2), 0.50, 0.30, dict(x0=3.85, x1=4.55, y0=-0.35, y1=0.35, area_m2=0.49),
-    'E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 4,35) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). Acceso a bocas de hombre de tanques. ' + HATCH_NOTA)
+ESC_AUX = escala_vert('ESC_AUX', 'Escotilla a local de auxiliares E2 (cubierta de popa): via 1', 5.30, 0.0, 0.90, zd(5.1), 0.50, 0.30, dict(x0=4.80, x1=5.50, y0=-0.35, y1=0.35, area_m2=0.49),
+    'E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 5,30) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). A3-96: ESC_AUX movida de x 4,35 a 5,30 (contra BH2) para liberar el pasillo central y los corredores a las bocas de hombre de los tanques y a las baterias. ' + HATCH_NOTA)
 ESC_AUX2 = escala_vert('ESC_AUX2', 'Escotilla a local de auxiliares E2: via 2 (escape, contra BH1)', 2.15, 0.0, 0.90, zd(2.4), 0.50, 0.30, dict(x0=2.05, x1=2.75, y0=-0.35, y1=0.35, area_m2=0.49),
-    'separada %.2f m de ESC_AUX; libre de TAB (|y| >= 0,55) y CO2 (|y| >= 0,65). ' % (4.35 - 2.15) + HATCH_NOTA)
+    'separada %.2f m de ESC_AUX; libre de TAB (|y| >= 0,65) y CO2 (|y| >= 0,55). ' % (5.30 - 2.15) + HATCH_NOTA)
 ESCALERAS = [ESC_SM, ESC_AL] + ESCALERAS[:1] + [ESC_AUX, ESC_AUX2, ESC_E3] + ESCALERAS[1:] + [ESC_EM]
 # escala exterior al techo y acceso interior (S_TECHO)
 ESC_TECHO_EXT = escala_vert('ESC_TECHO_EXT', 'Escala exterior de cubierta a cubierta de senales (a babor, en el mamparo de popa de cabina)', 7.50, -1.25, zd(7.4), Z_ROOF, 0.45, 0.30, dict(),
@@ -362,22 +365,33 @@ CINTON = dict(nombre='Cinton perimetral (defensa D de goma/aluminio) + medias ca
               nota='BOA = 6,00 + 2 x 0,275 = 6,55 m; continuo de popa a proa a lo largo del trancanil; doble defensa en proa y popa (zonas de embarco)')
 RAIL = dict(altura=0.90, y_off_trancanil=0.10, tramos=[(0.30, 1.0), (2.2, 17.0)], nota='A3-41 (N-23): pasamanos continuo a ambas bandas desde x 0,30 (arranque en el extremo de popa) hasta x 17,0, con aberturas de embarco de 1,2 m en x 1,0-2,2 y a proa de x 17; <= 1,5 m del trancanil y >= 0,90 m (4.4.3); los tramos coinciden con la nota')
 REGALA = 0.10
-MAST = dict(x=XC0 + 1.2, y=0.0, z_base=Z_ROOF, altura=3.0, z_tope=Z_ROOF + 3.0, altura_sobre_flotacion=r2(Z_ROOF + 3.0 - 0.98), abatible_a_deg=90, nota='mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = %.2f' % (Z_ROOF + 3.0))
-ROOF = dict(x0=XC0 + 0.3, x1=XC1 + PB_VISERA - 0.05, ymax=1.60, z=Z_ROOF, nota='cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)')
+MAST = dict(x=XC0 + 0.80, y=0.0, z_base=Z_ROOF, altura=3.0, z_tope=Z_ROOF + 3.0, altura_sobre_flotacion=r2(Z_ROOF + 3.0 - 0.98), abatible_a_deg=90, nota='mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = %.2f' % (Z_ROOF + 3.0))
+ROOF = dict(x0=XC0, x1=XC1 + PB_VISERA - 0.05, ymax=1.60, z=Z_ROOF, nota='cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)')
 
 # ---------------------------------------------------------------- 7. PAÑOLES / BATERIAS / CADENAS
 EQUIPOS = [
     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
-    dict(id='TAB', nombre='Tableros electricos', x0=2.3, x1=3.2, y0=0.55, y1=1.15, z0=0.90, z1=1.80, esp='E2'),
-    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.6, x1=3.4, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),
+    dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.54, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15)
+    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.70, x1=3.50, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=1.5, y1=2.3, z0=1.00, z1=1.60, esp='E1'),
     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-2.3, y1=-1.5, z0=1.00, z1=1.60, esp='E1'),
-    dict(id='PANOL_E5', nombre='Panol de proa (estachas, defensas)', x0=14.2, x1=17.8, y0=-1.0, y1=1.0, z0=1.00, z1=1.80, esp='E5'),
+    # A3-96: estiba en 3 modulos con pasillo central 0,90 m y pozo 0,90 x 0,60 bajo ESC_PP (v10: una caja y -1,0...1,0 sobre la escala)
+    dict(id='PANOL_E5_E', nombre='Panol de proa (estachas, defensas) - modulo estribor', x0=14.2, x1=17.8, y0=0.45, y1=1.0, z0=1.00, z1=1.80, esp='E5'),
+    dict(id='PANOL_E5_B1', nombre='Panol de proa - modulo babor, a popa del pozo de ESC_PP', x0=14.2, x1=15.0, y0=-1.0, y1=-0.45, z0=1.00, z1=1.80, esp='E5'),
+    dict(id='PANOL_E5_B2', nombre='Panol de proa - modulo babor, a proa del pozo de ESC_PP', x0=15.9, x1=17.8, y0=-1.0, y1=-0.45, z0=1.00, z1=1.80, esp='E5'),
     dict(id='CAJA_CAD', nombre='Caja de cadenas', x0=18.2, x1=19.8, y0=-0.5, y1=0.5, z0=1.40, z1=2.80, esp='E6'),
     dict(id='MOLINETE', nombre='Molinete/ancla (cubierta de proa)', x0=19.0, x1=19.6, y0=-0.3, y1=0.3, z0=zd(19.3), z1=zd(19.3) + 0.35, esp='cubierta'),
 ]
 EQUIPOS += PAN_E4
+# A3-96: escotilla de servicio de la caja de cadenas (BH5 sin aberturas bajo cubierta): enrasada, estanca, sin brazola
+ESC_CAD = dict(id='ESC_CAD', nombre='Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)', x0=18.35, x1=18.95, y0=-0.30, y1=0.30, area_m2=0.36, z=zd(18.65),
+               nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]')
+# A3-96: paneles de inspeccion de tanques de E4 en el extremo de proa de la cara de pasillo (A4-62: boca 0,40 x 0,55 en la cara de pasillo, ninguna en la tapa)
+PANELES_E4 = [dict(id='BOCA_TAD', tanque='TAD', x0=11.80, x1=12.20, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(12.40, +0.40)),
+              dict(id='BOCA_TAN', tanque='TAN', x0=11.80, x1=12.20, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(12.40, -0.40)),
+              dict(id='BOCA_TAG', tanque='TAG', x0=10.30, x1=10.70, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(10.50, -0.40))]
+PELDANO_CUCHETA = dict(descripcion='peldano abatible de 0,30 m en el faldon de cada cucheta (alto 0,30; ancho 0,40), en la cabecera x 12,00-12,20; salto piso (z 0,36)-colchon (z 1,10) = 0,74 m queda en 0,44 + 0,30', x0=12.00, x1=12.20, masa_t=0.006)
 MOTORES = []
 for s_, nm in ((+1, 'E'), (-1, 'B')):
     MOTORES.append(dict(id='ME_' + nm, nombre='Motor %s + reductor (clase DI13/D16, ~520 kW)' % ('estribor' if s_ > 0 else 'babor'),
@@ -394,7 +408,7 @@ HATCH_MOT = [dict(id='ESC_MOT_%s' % n, nombre='Parche de cubierta abulonado / es
 chk = []
 def ver(item, val, req, ok): chk.append(dict(item=item, valor=val, requisito=req, cumple=bool(ok)))
 ver('Butaca (ancho x prof.)', '450 x 620 mm', '>= 450 x 620 (4.6.2.1)', True)
-ver('Paso entre filas', '%.0f mm (620 + 400)' % (PITCH * 1000), 'persona-respaldo siguiente >= 120 mm', PITCH - SEAT_D >= 0.12)
+ver('Paso entre filas', '%.0f mm (620 + 500; A3-96: huelgo 0,50 m para butacas exteriores)' % (PITCH * 1000), 'persona-respaldo siguiente >= 120 mm', PITCH - SEAT_D >= 0.12)
 ver('Pasillo central cabina = puertas', '%.2f m = puertas %.2f m (popa y laterales)' % (PAS_C, PAS_C), '4.6.2.4: pasillos = ancho de puertas, >= 500 mm; 4.5: puertas >= 600 mm', abs(PAS_C - 0.70) < 1e-9 and PAS_C >= 0.60 and all(abs(q['ancho'] - PAS_C) < 1e-9 for q in SALIDAS[:3]))
 ver('Pasillo transversal / entre tripulantes / frente a consola', '%.2f / %.2f (abierta ESC_ALOJ) - %.2f (cerrada) / %.2f m' % (anchos['pasillo_transversal'], anchos['pasillo_entre_tripulantes_abierta'], anchos['pasillo_entre_tripulantes_cerrada'], anchos['frente_consola']), '>= ancho de puertas 0,70 m (4.6.2.4) en todos (N-15, N-16, N-17)', min(anchos['pasillo_transversal'], anchos['pasillo_entre_tripulantes_abierta'], anchos['pasillo_entre_tripulantes_cerrada'], anchos['frente_consola']) >= PAS_C - 1e-9)
 ver('Altura NETA de cabina (cielorraso terminado - piso terminado)', '%.2f m = techo %.2f - viga %.2f - revest. %.2f - piso %.2f (margen %.0f mm); ductos HVAC solo en rincones |y|>1,2, luminarias embutidas' % (H_LIBRE, Z_ROOF, H_VIGA, H_REV, Z_CAB, 1000 * (H_LIBRE - 1.98)), '>= 1,98 m donde transiten personas (4.6.2.8)', H_LIBRE >= 1.98)
@@ -732,10 +746,10 @@ J = dict(
                       cubierta_principal='z_cub(x): 2,45 (x=9,75) a 2,55 (espejo) y 3,05 (Ppr)', piso_cabina_timonera=Z_CAB, cielorraso_cabina=Z_TECHO_INT, techo_senales=Z_ROOF, tope_mastil=Z_ROOF + 3.0,
                       flotacion_diseno=0.98),
     mamparos=mamparos, espacios=espacios, cubierta=dict(agarraderas_puertas=AGARRADERAS, perfil=cubierta_pts, regala_m=REGALA, sin_borda=True, areas_embarco=dict(popa=dict(x0=0.0, x1=XC0 - 0.5, area_m2=r2(A_pop)), proa=dict(x0=XC1 + 0.5, x1=20.0, area_m2=r2(A_pro))),
-                    pasillos_laterales=pas, pasamanos=RAIL, cinton=CINTON, puesto_reunion=REUNION, balsa=RAFT, mastil=MAST, techo=ROOF, escotillas_motores=HATCH_MOT,
+                    pasillos_laterales=pas, pasamanos=RAIL, cinton=CINTON, puesto_reunion=REUNION, balsa=RAFT, mastil=MAST, techo=ROOF, escotillas_motores=HATCH_MOT, escotillas_servicio=[ESC_CAD],
                     puertas_embarco=[dict(id='PE_POP_E', x0=1.0, x1=2.2, y=+1, nota='abertura de pasamanos popa estribor'), dict(id='PE_POP_B', x0=1.0, x1=2.2, y=-1, nota='popa babor'),
                                      dict(id='PE_PROA', x0=17.0, x1=20.9, y=0, nota='zona de embarco de proa (escala de practico por la roda/amuras)')]),
-    alojamiento=ALOJ, toilette=bano, cocina=cocina,
+    alojamiento=dict(ALOJ, paneles_tanques=PANELES_E4, peldano_cucheta=PELDANO_CUCHETA), toilette=bano, cocina=cocina,
     nuevos_items_A3_41_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=n[3], y=n[4], z=n[5], nota=n[6]) for n in EXTRAS_41],
     locales_alturas_netas=nb, evacuacion=dict(metodo='c04_evacuacion.py [EST]', escenarios=_res, detalle_csv='salida_c04/evacuacion_c04.csv'),
     nuevos_items_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=r2(n[3]), y=r2(n[4]), z=r2(n[5]), nota=n[6]) for n in NUEVOS],

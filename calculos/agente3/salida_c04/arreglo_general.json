@@ -533,7 +533,7 @@
    "nota": "sobre cubierta de proa, centrada; masa ~140 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)"
   },
   "mastil": {
-   "x": 8.7,
+   "x": 8.3,
    "y": 0.0,
    "z_base": 5.05,
    "altura": 3.0,
@@ -543,7 +543,7 @@
    "nota": "mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = 8.05"
   },
   "techo": {
-   "x0": 7.8,
+   "x0": 7.5,
    "x1": 13.25814157129579,
    "ymax": 1.6,
    "z": 5.05,
@@ -593,6 +593,19 @@
      "nota": "[EST]; viga de cubierta con hueco 0,29 m (ver verificaciones); masa del motor DI13 1,3 t (F04)"
     },
     "nota": "A3-83 (A4-60.3): parche de cubierta abulonado y sellado 2,20 x 1,30 m (x 5,30-7,50; el limite de popa pasa 0,20 m a popa de BH2 sobre el cofferdam/BAT a x >= 5,20: el cuaderno/viga de BH2 debe ser DESMONTABLE en el parche [C3, NV]; limite de proa = mamparo de popa de cabina x 7,50); antes ventana 1,85 x 1,30. El conjunto monobloc de 2,5 m NO pasa (c04_extraccion.py; inevitable, aceptado en A4-60.3): se extrae POR PARTES: 1) desconectar eje en BH2, 2) reductor angular, 3) motor solo (L ~1,70 m [NV: plano del fabricante]) corrido hacia popa hasta BH2 y izado en vertical con aparejo sobre los 2 cancamos SWL >= 2 t; dos pasadas (C5)"
+   }
+  ],
+  "escotillas_servicio": [
+   {
+    "id": "ESC_CAD",
+    "nombre": "Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)",
+    "x0": 18.35,
+    "x1": 18.95,
+    "y0": -0.3,
+    "y1": 0.3,
+    "area_m2": 0.36,
+    "z": 2.942971145123648,
+    "nota": "A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]"
    }
   ],
   "puertas_embarco": [
@@ -679,64 +692,131 @@
      "brazola_m": 0.3
     }
    ]
+  },
+  "paneles_tanques": [
+   {
+    "id": "BOCA_TAD",
+    "tanque": "TAD",
+    "x0": 11.8,
+    "x1": 12.2,
+    "y": 0.55,
+    "z0": 0.25,
+    "z1": 0.8,
+    "punto_servicio": [
+     12.4,
+     0.4
+    ]
+   },
+   {
+    "id": "BOCA_TAN",
+    "tanque": "TAN",
+    "x0": 11.8,
+    "x1": 12.2,
+    "y": -0.55,
+    "z0": 0.25,
+    "z1": 0.8,
+    "punto_servicio": [
+     12.4,
+     -0.4
+    ]
+   },
+   {
+    "id": "BOCA_TAG",
+    "tanque": "TAG",
+    "x0": 10.3,
+    "x1": 10.7,
+    "y": -0.55,
+    "z0": 0.25,
+    "z1": 0.8,
+    "punto_servicio": [
+     10.5,
+     -0.4
+    ]
+   }
+  ],
+  "peldano_cucheta": {
+   "descripcion": "peldano abatible de 0,30 m en el faldon de cada cucheta (alto 0,30; ancho 0,40), en la cabecera x 12,00-12,20; salto piso (z 0,36)-colchon (z 1,10) = 0,74 m queda en 0,44 + 0,30",
+   "x0": 12.0,
+   "x1": 12.2,
+   "masa_t": 0.006
   }
  },
  "toilette": {
   "x0": 7.55,
-  "x1": 8.5,
+  "x1": 8.4,
   "y0": -1.45,
-  "y1": -0.45,
+  "y1": -0.4,
   "puerta_m": 0.6,
   "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
   "inodoro": {
    "x": 7.95,
-   "y": -1.15,
+   "y": -1.22,
    "ancho": 0.37,
    "prof": 0.46,
    "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
   },
   "lavamanos": {
-   "x": 8.35,
+   "x": 8.2,
    "y": -0.8,
    "ancho": 0.3,
    "prof": 0.25,
    "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
   },
-  "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,95 x 1,00 m"
+  "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)"
  },
  "cocina": {
   "x0": 7.55,
-  "x1": 8.5,
+  "x1": 8.4,
   "y0": 0.45,
   "y1": 1.45,
   "h_mesada": 0.9,
-  "fondo": 0.6,
+  "fondo": 0.5,
   "anafe": {
-   "x": 7.8,
-   "y": 1.15,
+   "x": 7.85,
+   "y": 0.725,
    "ancho": 0.55,
    "prof": 0.5,
-   "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas"
+   "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)"
   },
   "pileta": {
    "x": 7.8,
-   "y": 0.72,
+   "y": 1.225,
    "ancho": 0.4,
-   "prof": 0.34,
-   "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG"
+   "prof": 0.45,
+   "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)"
   },
   "heladera": {
-   "x": 8.28,
-   "y": 1.15,
-   "ancho": 0.5,
-   "prof": 0.5,
+   "x": 8.2,
+   "y": 1.225,
+   "ancho": 0.4,
+   "prof": 0.45,
    "alto": 0.85,
-   "desc": "heladera bajo mesada 12/24 V, ~60 L (compresor, bajo consumo ~60 W medio)"
+   "desc": "heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)"
+  },
+  "bloques": {
+   "anafe": [
+    7.6,
+    8.1,
+    0.45,
+    1.0
+   ],
+   "pileta": [
+    7.6,
+    8.0,
+    1.0,
+    1.45
+   ],
+   "heladera": [
+    8.0,
+    8.4,
+    1.0,
+    1.45
+   ]
   },
   "extractor": {
    "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
   },
-  "nota": "cocina/kitchenette en el vestibulo de cabina (estribor): mesada + pileta + anafe + heladera; ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
+  "nota": "A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
  },
  "nuevos_items_A3_41_para_A4": [
   {
@@ -853,8 +933,8 @@
   "metodo": "c04_evacuacion.py [EST]",
   "escenarios": {
    "central": {
-    "t_max_s": 70.6,
-    "margen_s": 109.4,
+    "t_max_s": 70.7,
+    "margen_s": 109.3,
     "cumple": true,
     "t_reac": 10.0,
     "t_chaleco": 30.0,
@@ -867,8 +947,8 @@
     "bloqueo": null
    },
    "pesimista": {
-    "t_max_s": 123.3,
-    "margen_s": 56.7,
+    "t_max_s": 123.4,
+    "margen_s": 56.6,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -881,8 +961,8 @@
     "bloqueo": null
    },
    "pesim_bloqueo_babor": {
-    "t_max_s": 123.3,
-    "margen_s": 56.7,
+    "t_max_s": 123.4,
+    "margen_s": 56.6,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1047,8 +1127,8 @@
    {
     "id": "P1",
     "rol": "practico",
-    "x_respaldo": 8.5,
-    "x_frente": 9.12,
+    "x_respaldo": 8.4,
+    "x_frente": 9.02,
     "yc": -1.025,
     "ancho": 0.45,
     "prof": 0.62
@@ -1056,8 +1136,8 @@
    {
     "id": "P2",
     "rol": "practico",
-    "x_respaldo": 8.5,
-    "x_frente": 9.12,
+    "x_respaldo": 8.4,
+    "x_frente": 9.02,
     "yc": -0.575,
     "ancho": 0.45,
     "prof": 0.62
@@ -1065,8 +1145,8 @@
    {
     "id": "P3",
     "rol": "practico",
-    "x_respaldo": 8.5,
-    "x_frente": 9.12,
+    "x_respaldo": 8.4,
+    "x_frente": 9.02,
     "yc": 0.575,
     "ancho": 0.45,
     "prof": 0.62
@@ -1074,8 +1154,8 @@
    {
     "id": "P4",
     "rol": "practico",
-    "x_respaldo": 8.5,
-    "x_frente": 9.12,
+    "x_respaldo": 8.4,
+    "x_frente": 9.02,
     "yc": 1.025,
     "ancho": 0.45,
     "prof": 0.62
@@ -1146,60 +1226,80 @@
   ],
   "bano": {
    "x0": 7.55,
-   "x1": 8.5,
+   "x1": 8.4,
    "y0": -1.45,
-   "y1": -0.45,
+   "y1": -0.4,
    "puerta_m": 0.6,
    "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
    "inodoro": {
     "x": 7.95,
-    "y": -1.15,
+    "y": -1.22,
     "ancho": 0.37,
     "prof": 0.46,
     "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
    },
    "lavamanos": {
-    "x": 8.35,
+    "x": 8.2,
     "y": -0.8,
     "ancho": 0.3,
     "prof": 0.25,
     "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
    },
-   "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,95 x 1,00 m"
+   "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)"
   },
   "cocina": {
    "x0": 7.55,
-   "x1": 8.5,
+   "x1": 8.4,
    "y0": 0.45,
    "y1": 1.45,
    "h_mesada": 0.9,
-   "fondo": 0.6,
+   "fondo": 0.5,
    "anafe": {
-    "x": 7.8,
-    "y": 1.15,
+    "x": 7.85,
+    "y": 0.725,
     "ancho": 0.55,
     "prof": 0.5,
-    "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas"
+    "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)"
    },
    "pileta": {
     "x": 7.8,
-    "y": 0.72,
+    "y": 1.225,
     "ancho": 0.4,
-    "prof": 0.34,
-    "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG"
+    "prof": 0.45,
+    "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)"
    },
    "heladera": {
-    "x": 8.28,
-    "y": 1.15,
-    "ancho": 0.5,
-    "prof": 0.5,
+    "x": 8.2,
+    "y": 1.225,
+    "ancho": 0.4,
+    "prof": 0.45,
     "alto": 0.85,
-    "desc": "heladera bajo mesada 12/24 V, ~60 L (compresor, bajo consumo ~60 W medio)"
+    "desc": "heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)"
+   },
+   "bloques": {
+    "anafe": [
+     7.6,
+     8.1,
+     0.45,
+     1.0
+    ],
+    "pileta": [
+     7.6,
+     8.0,
+     1.0,
+     1.45
+    ],
+    "heladera": [
+     8.0,
+     8.4,
+     1.0,
+     1.45
+    ]
    },
    "extractor": {
     "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
    },
-   "nota": "cocina/kitchenette en el vestibulo de cabina (estribor): mesada + pileta + anafe + heladera; ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
+   "nota": "A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
   },
   "escaleras": [
    {
@@ -1297,14 +1397,14 @@
      "prolongacion_sobre_piso_m": 0.3,
      "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
     },
-    "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,45 m (x 9,95-10,40) compartido con ESC_ALOJ."
+    "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3)."
    },
    {
     "id": "ESC_ALOJ",
     "nombre": "Escala inclinada cabina -> alojamiento E4 (tapa abisagrada en el piso de cabina, pasillo transversal y delante de T2)",
     "tipo": "escala inclinada de peldanos (stepladder)",
-    "x_tope": 10.4,
-    "x_pie": 11.94,
+    "x_tope": 10.55,
+    "x_pie": 12.09,
     "y": -0.1,
     "ancho": 0.6,
     "z_tope": 2.95,
@@ -1318,62 +1418,62 @@
     "peldanos": [
      {
       "k": 0,
-      "x": 11.94,
+      "x": 12.09,
       "z": 0.36
      },
      {
       "k": 1,
-      "x": 11.8,
+      "x": 11.95,
       "z": 0.595
      },
      {
       "k": 2,
-      "x": 11.66,
+      "x": 11.81,
       "z": 0.831
      },
      {
       "k": 3,
-      "x": 11.52,
+      "x": 11.67,
       "z": 1.066
      },
      {
       "k": 4,
-      "x": 11.38,
+      "x": 11.53,
       "z": 1.302
      },
      {
       "k": 5,
-      "x": 11.24,
+      "x": 11.39,
       "z": 1.537
      },
      {
       "k": 6,
-      "x": 11.1,
+      "x": 11.25,
       "z": 1.773
      },
      {
       "k": 7,
-      "x": 10.96,
+      "x": 11.11,
       "z": 2.008
      },
      {
       "k": 8,
-      "x": 10.82,
+      "x": 10.97,
       "z": 2.244
      },
      {
       "k": 9,
-      "x": 10.68,
+      "x": 10.83,
       "z": 2.479
      },
      {
       "k": 10,
-      "x": 10.54,
+      "x": 10.69,
       "z": 2.715
      },
      {
       "k": 11,
-      "x": 10.4,
+      "x": 10.55,
       "z": 2.95
      }
     ],
@@ -1381,14 +1481,14 @@
     "margen_cabeza_h_min": 0.142,
     "holgura_cabeza_v_min": 0.054,
     "abertura_piso": {
-     "x0": 10.4,
-     "x1": 12.0,
+     "x0": 10.55,
+     "x1": 12.15,
      "y0": -0.45,
      "y1": 0.25
     },
     "abertura_cubierta_trunk": {
-     "x0": 10.4,
-     "x1": 12.3,
+     "x0": 10.55,
+     "x1": 12.45,
      "y0": -0.45,
      "y1": 0.25
     },
@@ -1399,25 +1499,25 @@
      "prolongacion_sobre_piso_m": 0.3,
      "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
     },
-    "nota": "escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,40-12,00 (1,60 x 0,70 m, 2 hojas), trunk bajo el piso hasta x 12,30; pie en x 11,94 (pasillo rebajado hacia el escape). No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,26 m (x 10,14-10,40) + pasillo lateral. Ancho libre 0,60 m (>= 0,60)."
+    "nota": "escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,55-12,15 (1,60 x 0,70 m, 2 hojas; A3-96: 0,15 m a proa de v10), trunk bajo el piso hasta x 12,45; pie en x 12,09 (pasillo rebajado hacia el escape). No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,41 m (x 10,14-10,55) + rellano compartido con ESC_SM 0,60 m (x 9,95-10,55, A3-96). Ancho libre 0,60 m (>= 0,60)."
    },
    {
     "id": "ESC_POP",
     "nombre": "Escotilla de acceso al local de servomotor E1 (cubierta de popa)",
     "tipo": "escala vertical",
-    "x_tope": 1.3,
-    "x_pie": 1.3,
+    "x_tope": 1.2,
+    "x_pie": 1.2,
     "y": 0.0,
     "ancho": 0.5,
-    "z_tope": 2.523,
+    "z_tope": 2.525,
     "z_pie": 1.0,
     "pendiente_deg": 90.0,
     "peldanos_n": 6,
     "separacion_peldanos_m": 0.254,
     "libre_detras_m": 0.15,
     "abertura": {
-     "x0": 1.0,
-     "x1": 1.6,
+     "x0": 0.9,
+     "x1": 1.5,
      "y0": -0.3,
      "y1": 0.3,
      "area_m2": 0.36
@@ -1428,24 +1528,24 @@
     "id": "ESC_AUX",
     "nombre": "Escotilla a local de auxiliares E2 (cubierta de popa): via 1",
     "tipo": "escala vertical",
-    "x_tope": 4.35,
-    "x_pie": 4.35,
+    "x_tope": 5.3,
+    "x_pie": 5.3,
     "y": 0.0,
     "ancho": 0.5,
-    "z_tope": 2.477,
+    "z_tope": 2.469,
     "z_pie": 0.9,
     "pendiente_deg": 90.0,
     "peldanos_n": 6,
-    "separacion_peldanos_m": 0.263,
+    "separacion_peldanos_m": 0.262,
     "libre_detras_m": 0.15,
     "abertura": {
-     "x0": 3.85,
-     "x1": 4.55,
+     "x0": 4.8,
+     "x1": 5.5,
      "y0": -0.35,
      "y1": 0.35,
      "area_m2": 0.49
     },
-    "nota": "E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 4,35) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). Acceso a bocas de hombre de tanques. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+    "nota": "E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 5,30) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). A3-96: ESC_AUX movida de x 4,35 a 5,30 (contra BH2) para liberar el pasillo central y los corredores a las bocas de hombre de los tanques y a las baterias. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
    },
    {
     "id": "ESC_AUX2",
@@ -1468,7 +1568,7 @@
      "y1": 0.35,
      "area_m2": 0.49
     },
-    "nota": "separada 2.20 m de ESC_AUX; libre de TAB (|y| >= 0,55) y CO2 (|y| >= 0,65). tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+    "nota": "separada 3.15 m de ESC_AUX; libre de TAB (|y| >= 0,65) y CO2 (|y| >= 0,55). tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
    },
    {
     "id": "ESC_E3",
@@ -1537,7 +1637,7 @@
      "y1": 0.35,
      "area_m2": 0.49
     },
-    "nota": "A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada 1.86 m del pie de ESC_ALOJ. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+    "nota": "A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada 1.71 m del pie de ESC_ALOJ. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
    },
    {
     "id": "ESC_TECHO_INT",
@@ -1665,11 +1765,11 @@
    "pasillo_entre_tripulantes_cerrada": 1.425,
    "pasillo_entre_tripulantes_abierta": 0.7,
    "frente_consola": 0.73,
-   "vestibulo_popa": 1.0,
+   "vestibulo_popa": 0.8999999999999986,
    "puerta_popa": 0.7,
    "puertas_laterales": 0.7
   },
-  "pitch_butacas": 1.02,
+  "pitch_butacas": 1.12,
   "ojos_patron": {
    "x": 11.1,
    "y": 0.95,
@@ -1685,11 +1785,11 @@
     "19.5": -1.817
    },
    "popa": {
-    "0.5": -0.078,
-    "1.5": 0.135,
-    "3.0": 0.45,
-    "5.0": 0.857,
-    "7.0": 1.254
+    "0.5": -0.002,
+    "1.5": 0.204,
+    "3.0": 0.508,
+    "5.0": 0.9,
+    "7.0": 1.283
    }
   },
   "alfeizar_popa": 3.5500000000000003,
@@ -1818,22 +1918,6 @@
   {
    "id": "TAN",
    "nombre": "Tanque aguas negras (zona)",
-   "x0": 10.3,
-   "x1": 11.2,
-   "y_interior": 0.55,
-   "y_exterior_max": 1.9,
-   "z0": 0.0,
-   "z1": 0.95,
-   "signo_banda": -1,
-   "V_bruto_m3": 0.554,
-   "cx": 10.748,
-   "cy": -1.098,
-   "cz": 0.699,
-   "nota": "A4: 120 L; bajo la cucheta de babor (extremo de popa, junto al BH3); cerrado y venteado a cubierta; tuberia de descarga por cubierta"
-  },
-  {
-   "id": "TAG",
-   "nombre": "Tanque aguas grises (zona)",
    "x0": 11.2,
    "x1": 12.2,
    "y_interior": 0.55,
@@ -1845,7 +1929,23 @@
    "cx": 11.695,
    "cy": -1.086,
    "cz": 0.705,
-   "nota": "lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor"
+   "nota": "A4: 120 L; bajo la cucheta de babor (A3-96: INTERCAMBIADO con TAG: ahora en x 11,2-12,2, con la boca de inspeccion en el extremo de proa de la cara de pasillo, alcanzable desde x >= 12,2); cerrado y venteado a cubierta; tuberia de descarga por cubierta"
+  },
+  {
+   "id": "TAG",
+   "nombre": "Tanque aguas grises (zona)",
+   "x0": 10.3,
+   "x1": 11.2,
+   "y_interior": 0.55,
+   "y_exterior_max": 1.9,
+   "z0": 0.0,
+   "z1": 0.95,
+   "signo_banda": -1,
+   "V_bruto_m3": 0.554,
+   "cx": 10.748,
+   "cy": -1.098,
+   "cz": 0.699,
+   "nota": "lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor (A3-96: intercambiado con TAN: x 10,3-11,2, bolsillo de popa de E4: sin valvulas ni equipos, vaciado por bomba; ver A3-96 sobre su inspeccion)"
   },
   {
    "id": "TAC_L",
@@ -1922,10 +2022,10 @@
   {
    "id": "TAB",
    "nombre": "Tableros electricos",
-   "x0": 2.3,
-   "x1": 3.2,
-   "y0": 0.55,
-   "y1": 1.15,
+   "x0": 2.64,
+   "x1": 3.54,
+   "y0": 0.65,
+   "y1": 1.25,
    "z0": 0.9,
    "z1": 1.8,
    "esp": "E2"
@@ -1933,8 +2033,8 @@
   {
    "id": "CO2",
    "nombre": "Botellas de extincion fija (sala de maquinas)",
-   "x0": 2.6,
-   "x1": 3.4,
+   "x0": 2.7,
+   "x1": 3.5,
    "y0": -1.25,
    "y1": -0.55,
    "z0": 0.9,
@@ -1964,12 +2064,34 @@
    "esp": "E1"
   },
   {
-   "id": "PANOL_E5",
-   "nombre": "Panol de proa (estachas, defensas)",
+   "id": "PANOL_E5_E",
+   "nombre": "Panol de proa (estachas, defensas) - modulo estribor",
    "x0": 14.2,
    "x1": 17.8,
-   "y0": -1.0,
+   "y0": 0.45,
    "y1": 1.0,
+   "z0": 1.0,
+   "z1": 1.8,
+   "esp": "E5"
+  },
+  {
+   "id": "PANOL_E5_B1",
+   "nombre": "Panol de proa - modulo babor, a popa del pozo de ESC_PP",
+   "x0": 14.2,
+   "x1": 15.0,
+   "y0": -1.0,
+   "y1": -0.45,
+   "z0": 1.0,
+   "z1": 1.8,
+   "esp": "E5"
+  },
+  {
+   "id": "PANOL_E5_B2",
+   "nombre": "Panol de proa - modulo babor, a proa del pozo de ESC_PP",
+   "x0": 15.9,
+   "x1": 17.8,
+   "y0": -1.0,
+   "y1": -0.45,
    "z0": 1.0,
    "z1": 1.8,
    "esp": "E5"
@@ -2115,14 +2237,14 @@
     "prolongacion_sobre_piso_m": 0.3,
     "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
    },
-   "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,45 m (x 9,95-10,40) compartido con ESC_ALOJ."
+   "nota": "escala de peldanos (stepladder 45-75 grados), NO escalera (<45): peldanos antideslizantes ranurados; baja hacia popa; el pie (x 8,15) queda entre los motores (x 6,5-9,0; |y| >= 0,55; A3-60: la escala deja solo 0,25 m a cada motor en x 8,15-9,0) con el pasillo de E3 libre a popa; la abertura de cubierta (trunk, x 7,70-9,95) llega 0,15 m a popa de la cabeza de quien esta en el pie: se puede estar erguido en el pie (E3 solo 1,67 m neto fuera del trunk). Tapa del piso de cabina: traba, cerrada en navegacion, solo se abre en puerto (A3-41). Rellano superior: 0,60 m (x 9,95-10,55; A3-96) compartido con ESC_ALOJ. SERVICIO (A3-96, propuesta): para atender el frente de los motores en puerto la escala se REBATE hacia proa contra el trunk (articulada en el tope, x 9,95; ocupa x 9,70-9,95) y se traba; en navegacion queda bajada y trabada (2a salida de E3)."
   },
   {
    "id": "ESC_ALOJ",
    "nombre": "Escala inclinada cabina -> alojamiento E4 (tapa abisagrada en el piso de cabina, pasillo transversal y delante de T2)",
    "tipo": "escala inclinada de peldanos (stepladder)",
-   "x_tope": 10.4,
-   "x_pie": 11.94,
+   "x_tope": 10.55,
+   "x_pie": 12.09,
    "y": -0.1,
    "ancho": 0.6,
    "z_tope": 2.95,
@@ -2136,62 +2258,62 @@
    "peldanos": [
     {
      "k": 0,
-     "x": 11.94,
+     "x": 12.09,
      "z": 0.36
     },
     {
      "k": 1,
-     "x": 11.8,
+     "x": 11.95,
      "z": 0.595
     },
     {
      "k": 2,
-     "x": 11.66,
+     "x": 11.81,
      "z": 0.831
     },
     {
      "k": 3,
-     "x": 11.52,
+     "x": 11.67,
      "z": 1.066
     },
     {
      "k": 4,
-     "x": 11.38,
+     "x": 11.53,
      "z": 1.302
     },
     {
      "k": 5,
-     "x": 11.24,
+     "x": 11.39,
      "z": 1.537
     },
     {
      "k": 6,
-     "x": 11.1,
+     "x": 11.25,
      "z": 1.773
     },
     {
      "k": 7,
-     "x": 10.96,
+     "x": 11.11,
      "z": 2.008
     },
     {
      "k": 8,
-     "x": 10.82,
+     "x": 10.97,
      "z": 2.244
     },
     {
      "k": 9,
-     "x": 10.68,
+     "x": 10.83,
      "z": 2.479
     },
     {
      "k": 10,
-     "x": 10.54,
+     "x": 10.69,
      "z": 2.715
     },
     {
      "k": 11,
-     "x": 10.4,
+     "x": 10.55,
      "z": 2.95
     }
    ],
@@ -2199,14 +2321,14 @@
    "margen_cabeza_h_min": 0.142,
    "holgura_cabeza_v_min": 0.054,
    "abertura_piso": {
-    "x0": 10.4,
-    "x1": 12.0,
+    "x0": 10.55,
+    "x1": 12.15,
     "y0": -0.45,
     "y1": 0.25
    },
    "abertura_cubierta_trunk": {
-    "x0": 10.4,
-    "x1": 12.3,
+    "x0": 10.55,
+    "x1": 12.45,
     "y0": -0.45,
     "y1": 0.25
    },
@@ -2217,25 +2339,25 @@
     "prolongacion_sobre_piso_m": 0.3,
     "extremo": "arranque en el borde superior (piso de cabina) y prolongacion 0,30 m sobre el piso; sin interrupcion hasta el pie"
    },
-   "nota": "escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,40-12,00 (1,60 x 0,70 m, 2 hojas), trunk bajo el piso hasta x 12,30; pie en x 11,94 (pasillo rebajado hacia el escape). No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,26 m (x 10,14-10,40) + pasillo lateral. Ancho libre 0,60 m (>= 0,60)."
+   "nota": "escala de peldanos (stepladder) antideslizante; baja hacia proa; abertura de piso x 10,55-12,15 (1,60 x 0,70 m, 2 hojas; A3-96: 0,15 m a proa de v10), trunk bajo el piso hasta x 12,45; pie en x 12,09 (pasillo rebajado hacia el escape). No pisa T2 (T2 en y -0,925...-0,475, abertura y -0,45...+0,25). Tapa con traba, cerrada en navegacion. Rellano superior 0,41 m (x 10,14-10,55) + rellano compartido con ESC_SM 0,60 m (x 9,95-10,55, A3-96). Ancho libre 0,60 m (>= 0,60)."
   },
   {
    "id": "ESC_POP",
    "nombre": "Escotilla de acceso al local de servomotor E1 (cubierta de popa)",
    "tipo": "escala vertical",
-   "x_tope": 1.3,
-   "x_pie": 1.3,
+   "x_tope": 1.2,
+   "x_pie": 1.2,
    "y": 0.0,
    "ancho": 0.5,
-   "z_tope": 2.523,
+   "z_tope": 2.525,
    "z_pie": 1.0,
    "pendiente_deg": 90.0,
    "peldanos_n": 6,
    "separacion_peldanos_m": 0.254,
    "libre_detras_m": 0.15,
    "abertura": {
-    "x0": 1.0,
-    "x1": 1.6,
+    "x0": 0.9,
+    "x1": 1.5,
     "y0": -0.3,
     "y1": 0.3,
     "area_m2": 0.36
@@ -2246,24 +2368,24 @@
    "id": "ESC_AUX",
    "nombre": "Escotilla a local de auxiliares E2 (cubierta de popa): via 1",
    "tipo": "escala vertical",
-   "x_tope": 4.35,
-   "x_pie": 4.35,
+   "x_tope": 5.3,
+   "x_pie": 5.3,
    "y": 0.0,
    "ancho": 0.5,
-   "z_tope": 2.477,
+   "z_tope": 2.469,
    "z_pie": 0.9,
    "pendiente_deg": 90.0,
    "peldanos_n": 6,
-   "separacion_peldanos_m": 0.263,
+   "separacion_peldanos_m": 0.262,
    "libre_detras_m": 0.15,
    "abertura": {
-    "x0": 3.85,
-    "x1": 4.55,
+    "x0": 4.8,
+    "x1": 5.5,
     "y0": -0.35,
     "y1": 0.35,
     "area_m2": 0.49
    },
-   "nota": "E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 4,35) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). Acceso a bocas de hombre de tanques. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+   "nota": "E2 (con CO2 fijo): 2 vias independientes ESC_AUX (x 5,30) y ESC_AUX2 (x 2,15). A3-41: 0,70 x 0,70 m (antes 0,60). A3-96: ESC_AUX movida de x 4,35 a 5,30 (contra BH2) para liberar el pasillo central y los corredores a las bocas de hombre de los tanques y a las baterias. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
   },
   {
    "id": "ESC_AUX2",
@@ -2286,7 +2408,7 @@
     "y1": 0.35,
     "area_m2": 0.49
    },
-   "nota": "separada 2.20 m de ESC_AUX; libre de TAB (|y| >= 0,55) y CO2 (|y| >= 0,65). tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+   "nota": "separada 3.15 m de ESC_AUX; libre de TAB (|y| >= 0,65) y CO2 (|y| >= 0,55). tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
   },
   {
    "id": "ESC_E3",
@@ -2355,7 +2477,7 @@
     "y1": 0.35,
     "area_m2": 0.49
    },
-   "nota": "A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada 1.86 m del pie de ESC_ALOJ. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
+   "nota": "A3-41: 0,70 x 0,70 m = 0,49 m2 (>= 0,25 m2 de 4.6.2.5; >= 500 x 700 mm de 4.6.2.6 por analogia). Escala contra BH4 (0,20 m del mamparo; libre detras 0,15 m); separada 1.71 m del pie de ESC_ALOJ. tapa enrasada estanca, SIN brazola (R-12; 4.4.1/4.4.2.1), abre desde ambos lados con traba en abierto, antideslizante portante, senal y luz de emergencia (4.6.2.7)"
   },
   {
    "id": "ESC_TECHO_INT",
@@ -2679,7 +2801,7 @@
     "z1": 1.7,
     "ancho": 0.4,
     "alto": 0.55,
-    "pasaje_frente": 0.67
+    "pasaje_frente": 0.62
    },
    {
     "id": "BH_TF_B",
@@ -2700,7 +2822,7 @@
    "BAT_B": 0.72,
    "TAC_S": 0.67,
    "TAC_L": 0.67,
-   "TAB": 0.72,
+   "TAB": 0.62,
    "CO2": 0.62
   },
   "E4_tanques": {
@@ -2751,8 +2873,8 @@
     "tanque": "TAN",
     "panel_base_cucheta": {
      "x": [
-      10.45,
-      11.05
+      11.4,
+      12.0
      ],
      "y": [
       -0.65,
@@ -2761,8 +2883,8 @@
      "z": 1.0
     },
     "zona_tanque_x": [
-     10.3,
-     11.2
+     11.2,
+     12.2
     ],
     "zona_tanque_y": [
      -1.9,
@@ -2779,8 +2901,8 @@
     "tanque": "TAG",
     "panel_base_cucheta": {
      "x": [
-      11.4,
-      12.0
+      10.45,
+      11.05
      ],
      "y": [
       -0.65,
@@ -2789,8 +2911,8 @@
      "z": 1.0
     },
     "zona_tanque_x": [
-     11.2,
-     12.2
+     10.3,
+     11.2
     ],
     "zona_tanque_y": [
      -1.9,
@@ -2824,7 +2946,7 @@
   },
   {
    "item": "Paso entre filas",
-   "valor": "1020 mm (620 + 400)",
+   "valor": "1120 mm (620 + 500; A3-96: huelgo 0,50 m para butacas exteriores)",
    "requisito": "persona-respaldo siguiente >= 120 mm",
    "cumple": true
   },
@@ -2878,7 +3000,7 @@
   },
   {
    "item": "Visibilidad de embarco (4.6.1)",
-   "valor": "proa: h_min 0.77 m en x=14; popa: 1.25 m en x=7",
+   "valor": "proa: h_min 0.77 m en x=14; popa: 1.28 m en x=7",
    "requisito": "ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",
    "cumple": true
   },
@@ -2974,7 +3096,7 @@
   },
   {
    "item": "Alojamiento: 2 vias de salida",
-   "valor": "escala inclinada ESC_ALOJ (pie x 11.94) + escotilla de escape 0,70 x 0,70 (0,49 m2) en x 13,25-13,95, escala vertical x 13,80 (separacion 1.86 m)",
+   "valor": "escala inclinada ESC_ALOJ (pie x 12.09) + escotilla de escape 0,70 x 0,70 (0,49 m2) en x 13,25-13,95, escala vertical x 13,80 (separacion 1.71 m)",
    "requisito": ">= 2 salidas independientes (analogia 4.6.2.5-6: >= 500 x 700 y >= 0,25 m2; SOLAS II-2/13 y HSC 4.7.12 (F11-F12, V-extracto))",
    "cumple": true
   },
@@ -2998,13 +3120,13 @@
   },
   {
    "item": "Toilette: inodoro marino + lavamanos",
-   "valor": "0.95 x 1.00 m con puerta 0,60 m",
+   "valor": "0.85 x 1.05 m con puerta 0,60 m",
    "requisito": "4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]",
    "cumple": true
   },
   {
    "item": "Cocina: anafe electrico + pileta + heladera",
-   "valor": "mesada 0.60 m de fondo, 0.95 m de largo",
+   "valor": "mesada 0.50 m de fondo, 0.85 m de largo",
    "requisito": "sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]",
    "cumple": true
   },
@@ -3094,7 +3216,7 @@
   },
   {
    "item": "ESC_ALOJ: abertura del piso de cabina sin pisar butacas/consola/cocina/toilette",
-   "valor": "abertura x 10.40-12.00, y -0.45...0.25 (1.60 x 0.70 m); choques: ninguno",
+   "valor": "abertura x 10.55-12.15, y -0.45...0.25 (1.60 x 0.70 m); choques: ninguno",
    "requisito": "sin interferencia (N-04, N-07)",
    "cumple": true
   },
@@ -3130,7 +3252,7 @@
   },
   {
    "item": "ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas",
-   "valor": "abertura SM hasta x 9.95; ALOJ desde x 10.40: 0.45 m de piso fijo (rellano) entre ambas",
+   "valor": "abertura SM hasta x 9.95; ALOJ desde x 10.55: 0.60 m de piso fijo (rellano) entre ambas",
    "requisito": ">= 0,40 m de rellano, no abrir ambas a la vez (procedimiento)",
    "cumple": true
   },
@@ -3154,7 +3276,7 @@
   },
   {
    "item": "ESC_AUX: escotilla y escala vertical",
-   "valor": "abertura 0.70 x 0.70 m (0.49 m2); escala 6 peldanos cada 0.263 m, ancho 0.50, libre detras 0,15 m",
+   "valor": "abertura 0.70 x 0.70 m (0.49 m2); escala 6 peldanos cada 0.262 m, ancho 0.50, libre detras 0,15 m",
    "requisito": ">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",
    "cumple": true
   },
@@ -3166,7 +3288,7 @@
   },
   {
    "item": "E2 con CO2: dos vias",
-   "valor": "ESC_AUX x 4.35 y ESC_AUX2 x 2.15 (2.20 m)",
+   "valor": "ESC_AUX x 5.30 y ESC_AUX2 x 2.15 (3.15 m)",
    "requisito": "2 medios (HSC 4.7.17 / SOLAS II-2/13.4.2.3, F11-F12, V-extracto: 1 basta si el local mide < 5 m y no se entra de rutina; E2 mide 3,5 m pero tiene CO2 fijo: se adopta 2); 4.8.2.1",
    "cumple": true
   },
@@ -3346,7 +3468,7 @@
   },
   {
    "item": "MANT E2: boca de hombre BH_TF_E en la cara de pasillo del TF_E",
-   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.67 m",
+   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.62 m",
    "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.52 m de la viga de cubierta",
    "cumple": true
   },
@@ -3364,7 +3486,7 @@
   },
   {
    "item": "MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2",
-   "valor": "BAT_E 0.72 ; BAT_B 0.72 ; TAC_S 0.67 ; TAC_L 0.67 ; TAB 0.72 ; CO2 0.62 m",
+   "valor": "BAT_E 0.72 ; BAT_B 0.72 ; TAC_S 0.67 ; TAC_L 0.67 ; TAB 0.62 ; CO2 0.62 m",
    "requisito": ">= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno",
    "cumple": true
   },
@@ -3381,8 +3503,8 @@
    "cumple": true
   },
   {
-   "item": "MANT E2: botellas de CO2 (reubicadas a x 2.6-3.4, babor): cara libre y mamparo",
-   "valor": "a BH1 0.60 m; al tanque 0.62 m; cara interior libre 1.10 m (hasta TAB), ESC_AUX2 a 0.20 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX",
+   "item": "MANT E2: botellas de CO2 (reubicadas a x 2.7-3.5, babor): cara libre y mamparo",
+   "valor": "a BH1 0.70 m; al tanque 0.62 m; cara interior libre 1.20 m (hasta TAB), ESC_AUX2 a 0.20 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX",
    "requisito": ">= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)",
    "cumple": true
   },
@@ -3394,19 +3516,19 @@
   },
   {
    "item": "MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00)",
-   "valor": "0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 11.2-12.2), TAN (x 10.3-11.2), TAG (x 11.2-12.2); conexiones y boca en la cara del pasillo (y = +-0.55)",
+   "valor": "0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 11.2-12.2), TAN (x 11.2-12.2), TAG (x 10.3-11.2); conexiones y boca en la cara del pasillo (y = +-0.55)",
    "requisito": "ACORDADO A3-83/A4-60.2 (hueco 0,05 m aceptado solo con): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m)",
    "cumple": true
   },
   {
    "item": "MANT E4: TAN-TAG (misma banda) y TAD-TAN (agua potable frente a aguas negras)",
-   "valor": "TAN x 10.3-11.2 / TAG x 11.2-12.2: 0.00 m entre ellos (pared comun); TAD (estribor) a 1.10 m de TAN (pasillo)",
+   "valor": "TAN x 11.2-12.2 / TAG x 10.3-11.2: 0.00 m entre ellos (pared comun); TAD (estribor) a 1.10 m de TAN (pasillo)",
    "requisito": "cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]",
    "cumple": true
   },
   {
-   "item": "MANT E4: tanque-BH3 y tanque-casco (TAN x 10.3 / hull)",
-   "valor": "TAN a 0.30 m de BH3; cara exterior = casco (0,00 m)",
+   "item": "MANT E4: tanque-BH3 y tanque-casco (TAN x 11.2 / hull)",
+   "valor": "TAN a 1.20 m de BH3; cara exterior = casco (0,00 m)",
    "requisito": "aislacion de BH3 e inspeccion por el pasillo; sin pasaje exterior",
    "cumple": true
   },

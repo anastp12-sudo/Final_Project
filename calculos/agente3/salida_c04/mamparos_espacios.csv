@@ -12,6 +12,6 @@ espacio,E4,Alojamiento (2 cuchetas) y local de servicios (bajo cabina),10.0,14.0
 espacio,E5,Panol de proa,14.0,18.0,28,36,1.0,"panol (estachas, defensas, repuestos), acceso por escotilla de cubierta"
 espacio,E6,Pique de proa y caja de cadenas,18.0,20.89,36,42,1.4,"caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio"
 alojamiento,ALOJ,"Alojamiento: 2 cuchetas 2,00 x 0,75 m (ER/BR) bajo cubierta en E4; pasillo rebajado z=0,36",10.2,12.2,20,24,1.0,cuchetas con tanques de agua dulce/negras/grises debajo; escalera a cabina y escotilla de escape
-local,TOILETTE,"Toilette (inodoro marino + lavamanos), vestibulo de cabina babor",7.55,8.5,,,2.95,"Ord. 4.6.3; puerta plegable 0,60 m; descarga a TAN"
-local,COCINA,"Cocina (anafe electrico, pileta, heladera), vestibulo de cabina estribor",7.55,8.5,,,2.95,"sin gas; mesada 0,60 x 0,95 m"
+local,TOILETTE,"Toilette (inodoro marino + lavamanos), vestibulo de cabina babor",7.55,8.4,,,2.95,"Ord. 4.6.3; puerta plegable 0,60 m; descarga a TAN"
+local,COCINA,"Cocina (anafe electrico, pileta, heladera), vestibulo de cabina estribor",7.55,8.4,,,2.95,"sin gas; mesada 0,60 x 0,95 m"
 cabina,CAB,Cabina/timonera,7.5,13.0,15,26,2.95,"piso unico a z=2,95; cielorraso 4,95; techo 5,05; vestibulo x 7,55-8,5 con toilette (babor) y cocina (estribor); escalera a alojamiento en pasillo transversal delante de las filas (abertura x 10,40-12,00, y -0,45...+0,25); escala a sala de maquinas en el pasillo central (abertura x 7,95-9,95); tripulantes T1 y T2-T3 a ambos lados de la abertura"

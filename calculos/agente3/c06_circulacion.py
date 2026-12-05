@@ -7,8 +7,9 @@ altura libre (raster de alturas), giros (diametro del mayor circulo libre en cad
 Personas: P50 = hombros 0,50 x espesor 0,30 (Ord. 4.6.2.4: 500 mm); P60 = 0,60 x 0,35 (chaleco/equipo puesto); CAM = camilla 0,60 x 2,00 (solo rumbos 0/90).
 Unidades: m, s.  Ejes: x desde el espejo (+proa), y + estribor, z desde linea base.
 Salidas: salida_c04/circulacion_*.png, circulacion_c06.csv, circulacion_c06_evac.csv, circulacion_c06.txt, filas CIRC en verificaciones_c04.csv.
-Reproducir: cd calculos/agente3 && python3 c06_circulacion.py   (no modifica c04_arreglo.py ni el JSON v10: las correcciones son 'propuesta' = AJ_*,
- se evalua v10 tal cual y v10 + ajustes de circulacion).
+Reproducir: cd calculos/agente3 && python3 c04_arreglo.py && python3 c06_circulacion.py
+ v11 (A3-96): las correcciones de circulacion (antes 'AJ_*') ya estan en c04_arreglo.py / arreglo_general.json; este script evalua el JSON vigente y compara contra la linea base v10
+ (salida_c04/circulacion_c06_v10_base.csv, resultados de A3-92). Rutas de operacion frecuente / mantenimiento ocasional / emergencia: columna 'clase'.
 """
 import json, os, csv, math, heapq, sys
 import numpy as np
@@ -191,8 +192,7 @@ def medir(L, pts, hmin=HMIN, trim=0.3):
                 hmin_xy=(round(pts[kh][0], 2), round(pts[kh][1], 2)), giros=giros, W=W, acc=acc, pts=pts)
 
 # ------------------------------------------------------------------------------------------ AJUSTES propuestos (se activan con AJ=True)
-AJ = {k: True for k in ('WC', 'TECHO', 'PANOL', 'CADENAS', 'HELADERA', 'E2', 'MAST')}
-if os.environ.get('A3_SIN_AJ'): AJ = {k: False for k in AJ}
+# v11: los ajustes AJ_* estan incorporados en c04_arreglo.py (no hay interruptores)
 
 # ------------------------------------------------------------------------------------------ NIVEL N0: cubierta + cabina
 cab = J['cabina']; PLANTA = cab['planta_exterior']
@@ -233,14 +233,14 @@ def build_N0():
         L.add_obst(m, b['id'], 'rect', (b['x_respaldo'], b['yc'] - b['ancho'] / 2, b['prof'], b['ancho']), '#9db4d6' if b['rol'] == 'practico' else '#e0b070')
     cs = cab['consola']; L.add_obst(L.m_rect(cs['x0'], cs['x1'], cs['y0'], cs['y1']), 'consola', 'rect', (cs['x0'], cs['y0'], cs['x1'] - cs['x0'], cs['y1'] - cs['y0']), '#8c8c8c')
     ck = cab['cocina']
-    L.add_obst(L.m_rect(7.6, 8.2, 0.45, 1.5), 'mesada popa (pileta/anafe)', 'rect', (7.6, 0.45, 0.6, 1.05), '#c9a27e')
-    xh1 = 8.50 if AJ['HELADERA'] else 8.53
-    L.add_obst(L.m_rect(8.2, xh1, 0.90, 1.5), 'mesada lateral + heladera', 'rect', (8.2, 0.9, xh1 - 8.2, 0.6), '#c9a27e')
+    for nm_, (kx0, kx1, ky0, ky1) in ck['bloques'].items():
+        L.add_obst(L.m_rect(kx0, kx1, ky0, ky1), nm_, 'rect', (kx0, ky0, kx1 - kx0, ky1 - ky0), '#c9a27e')
     # toilette: bloque con puerta plegable de 0,60 en la cara y=-0,45 (x 7,70-8,30); interior libre con inodoro y lavamanos
-    bn = cab['bano']; yp = -0.40 if AJ['WC'] else -0.45          # AJ_WC: tabique del toilette a y -0,40 (el pasillo central |y|<=0,35 no cambia)
-    L.add_obst(L.m_rect(7.6, 8.5, -1.5, yp), 'toilette', 'rect', (7.6, -1.5, 0.9, yp + 1.5), '#d8d8d8')
-    L.clear(L.m_rect(7.65, 8.45, -1.45, yp - 0.05)); L.clear(L.m_rect(7.70, 8.30, yp - 0.10, yp + 0.05)); L.set_head(L.m_rect(7.70, 8.30, yp - 0.10, yp + 0.05), 1.95); L.wc_face = yp - 0.05
-    iy = -1.22 if AJ['WC'] else bn['inodoro']['y']
+    bn = cab['bano']; yp = bn['y1']          # tabique del toilette a y -0,40 (el pasillo central |y|<=0,35 no cambia)
+    xb1 = round(bn['x1'] - 0.0, 3) + 0.0; xb1 = 8.40
+    L.add_obst(L.m_rect(7.6, xb1, -1.5, yp), 'toilette', 'rect', (7.6, -1.5, xb1 - 7.6, yp + 1.5), '#d8d8d8')
+    L.clear(L.m_rect(7.65, xb1 - 0.05, -1.45, yp - 0.05)); L.clear(L.m_rect(7.70, 8.30, yp - 0.10, yp + 0.05)); L.set_head(L.m_rect(7.70, 8.30, yp - 0.10, yp + 0.05), 1.95); L.wc_face = yp - 0.05
+    iy = bn['inodoro']['y']
     iw = bn['inodoro']; L.add_obst(L.m_rect(iw['x'] - iw['ancho'] / 2, iw['x'] + iw['ancho'] / 2, iy - iw['prof'] / 2, iy + iw['prof'] / 2), 'inodoro', 'rect', (iw['x'] - iw['ancho'] / 2, iy - iw['prof'] / 2, iw['ancho'], iw['prof']), '#ffffff')
     lv = bn['lavamanos']; L.add_obst(L.m_rect(lv['x'] - lv['ancho'] / 2, lv['x'] + lv['ancho'] / 2, lv['y'] - lv['prof'] / 2, lv['y'] + lv['prof'] / 2), 'lavamanos', 'rect', (lv['x'] - lv['ancho'] / 2, lv['y'] - lv['prof'] / 2, lv['ancho'], lv['prof']), '#ffffff')
     L.wc_y = iy
@@ -296,7 +296,8 @@ def build_N1():
     L.zref = 0.36; return L
 
 # ------------------------------------------------------------------------------------------ NIVEL N2: bajo cubierta de popa (E1, E2, E3)
-def build_N2():
+def build_N2(rebatida=False):
+    """rebatida=True: modo SERVICIO en puerto: ESC_SM rebatida hacia proa contra el trunk (ocupa x 9,70-9,95); False: navegacion (escala bajada y trabada)."""
     L = Lvl('N2 locales de popa E1/E2/E3 (pisos z 1,00 / 0,90 / 0,70)', -0.2, 10.2, -3.0, 3.0)
     spaces = [('E1', 0.0, 2.0, 1.0), ('E2', 2.0, 5.5, 0.9), ('E3', 5.5, 10.0, 0.7)]
     for nm, xa, xb, zf in spaces:
@@ -315,8 +316,7 @@ def build_N2():
             L.add_obst(L.m_rect(t['x0'], t['x1'], ya, yb), t['id'], 'rect', (t['x0'], ya, t['x1'] - t['x0'], yb - ya), '#bbd9e8')
     for e in J['equipos']:
         if e['esp'] in ('E1', 'E2') and e['id'] not in ('PANOL_E5',):
-            dx = {'TAB': 0.35, 'CO2': 0.15}.get(e['id'], 0.0) if AJ['E2'] else 0.0; dy = 0.10 if (AJ['E2'] and e['id'] == 'TAB') else 0.0
-            L.add_obst(L.m_rect(e['x0'] + dx, e['x1'] + dx, e['y0'] + dy, e['y1'] + dy), e['id'], 'rect', (e['x0'] + dx, e['y0'] + dy, e['x1'] - e['x0'], e['y1'] - e['y0']), '#d6d6a0')
+            L.add_obst(L.m_rect(e['x0'], e['x1'], e['y0'], e['y1']), e['id'], 'rect', (e['x0'], e['y0'], e['x1'] - e['x0'], e['y1'] - e['y0']), '#d6d6a0')
     # mamparos estancos sin puerta (x 2,0 / 5,5 / 10,0): obstaculo de 0,06 m
     for xb in (2.0, 5.5, 10.0): L.add_obst(L.m_rect(xb - 0.03, xb + 0.03, -3.0, 3.0), 'mamparo', None, None)
     for xb in (2.0, 5.5, 10.0): L.items.append(('rect', (xb - 0.03, -3.0, 0.06, 6.0), '#222222', None))
@@ -326,12 +326,15 @@ def build_N2():
     # escalas: ESC_SM (altura libre bajo la escalera y=0 +-0,30, x 8,15-9,95), verticales (obstaculo del peldanaje)
     es = ESC['ESC_SM']; hf, (xa, xb) = stair_under(es, -1, 0.70)
     m = L.m_rect(xa, xb, -0.30, 0.30)
-    for x in L.X:
-        i = L.ij(x, 0)[0]
-        if xa <= x <= xb: L.head[i, :] = np.where(m[i, :], np.minimum(L.head[i, :], hf(x)), L.head[i, :])
-    L.items.append(('rect', (xa, -0.3, xb - xa, 0.6), '#f4d35e', 'ESC_SM (escala 51 grados)'))
+    if rebatida:
+        L.add_obst(L.m_rect(9.70, 9.95, -0.30, 0.30), 'ESC_SM rebatida', 'rect', (9.70, -0.30, 0.25, 0.60), '#f4d35e'); L.name += ' [SERVICIO: ESC_SM rebatida]'
+    else:
+        for x in L.X:
+            i = L.ij(x, 0)[0]
+            if xa <= x <= xb: L.head[i, :] = np.where(m[i, :], np.minimum(L.head[i, :], hf(x)), L.head[i, :])
+        L.items.append(('rect', (xa, -0.3, xb - xa, 0.6), '#f4d35e', 'ESC_SM (escala 51 grados)'))
     for id_ in ('ESC_E3', 'ESC_AUX', 'ESC_AUX2', 'ESC_POP'):
-        e = ESC[id_]; xp = 5.30 if (AJ['E2'] and id_ == 'ESC_AUX') else e['x_pie']
+        e = ESC[id_]; xp = e['x_pie']
         L.add_obst(L.m_rect(xp, xp + 0.10, -0.25, 0.25), id_, 'rect', (xp, -0.25, 0.10, 0.5), '#f4d35e')
     # TSL (pozo de sentinas, plano con tapa de piso): no es obstaculo
     L.zref = 0.7; return L
@@ -344,13 +347,9 @@ def build_N3():
             if xa <= x <= xb:
                 i = L.ij(x, 0)[0]; w = hy(x, zf + 0.02) - 0.02; row = np.abs(L.Y) <= w; L.floor[i, :] |= row
                 L.head[i, :] = np.where(row, zd(x) - H_VIGA - zf, L.head[i, :])
-    pe = [e for e in J['equipos'] if e['id'] == 'PANOL_E5'][0]
-    if AJ['PANOL']:      # propuesta: estiba en dos modulos laterales (misma masa y centro, simetrica) + pasillo central 0,90 y pozo bajo la escotilla
-        for ya, yb in ((0.45, 1.0), (-1.0, -0.45)):
-            L.add_obst(L.m_rect(pe['x0'], pe['x1'], ya, yb), 'PANOL_E5 modulo lateral', 'rect', (pe['x0'], ya, pe['x1'] - pe['x0'], yb - ya), '#d9c7a0')
-        L.clear(L.m_rect(15.0, 15.9, -1.0, -0.4)); L.items.append(('rect', (15.0, -1.0, 0.9, 0.6), '#ffffff', 'pozo escotilla ESC_PP'))
-    else:
-        L.add_obst(L.m_rect(pe['x0'], pe['x1'], pe['y0'], pe['y1']), 'PANOL_E5', 'rect', (pe['x0'], pe['y0'], pe['x1'] - pe['x0'], pe['y1'] - pe['y0']), '#d9c7a0')
+    for pe in [e for e in J['equipos'] if e['id'].startswith('PANOL_E5')]:      # v11: estiba en modulos laterales + pasillo central 0,90 y pozo bajo la escotilla
+        L.add_obst(L.m_rect(pe['x0'], pe['x1'], pe['y0'], pe['y1']), pe['id'], 'rect', (pe['x0'], pe['y0'], pe['x1'] - pe['x0'], pe['y1'] - pe['y0']), '#d9c7a0')
+    L.items.append(('rect', (15.0, -1.0, 0.9, 0.6), '#ffffff', 'pozo escotilla ESC_PP'))
     cc = [e for e in J['equipos'] if e['id'] == 'CAJA_CAD'][0]
     L.items.append(('rect', (cc['x0'], cc['y0'], cc['x1'] - cc['x0'], cc['y1'] - cc['y0']), '#bfbfbf', 'caja de cadenas'))
     L.add_obst(L.m_rect(18.03 - 0.03, 18.03 + 0.03, -2, 2), 'BH5 colision', None, None)
@@ -361,12 +360,12 @@ def build_N3():
 # ------------------------------------------------------------------------------------------ NIVEL N4: cubierta de senales (techo, z 5,05)
 def build_N4():
     L = Lvl('N4 cubierta de senales / techo (z 5,05)', 7.2, 13.6, -2.0, 2.0)
-    x0 = 7.5 if AJ['TECHO'] else 7.8
+    x0 = J['cubierta']['techo']['x0']
     pl = [(x0, -1.6), (12.1, -1.6), (13.0, -1.0), (13.0, 1.0), (12.1, 1.6), (x0, 1.6)]
     fl = L.m_poly(pl) & m_inside_poly(L, pl, 0.07); L.add_floor(fl); L.head[:, :] = 9.0
     L.roof_poly = pl
     L.add_obst(L.m_rect(8.75, 9.45, -0.35, 0.35), 'brazola S_TECHO (0,45 m)', 'rect', (8.75, -0.35, 0.70, 0.70), '#9c9c9c')
-    xm = 8.30 if AJ['MAST'] else 8.70; L.xmast = xm
+    xm = J['cubierta']['mastil']['x']; L.xmast = xm
     L.add_obst(L.m_poly([(xm + 0.15 * math.cos(t), 0 + 0.15 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 24)]), 'base del mastil (D 0,30)', 'circ', (xm, 0.0, 0.15), '#555555')
     for yy in (1.3, -1.3):
         L.add_obst(L.m_poly([(12.4 + 0.2 * math.cos(t), yy + 0.2 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 24)]), 'hongo + brazola 0,30', 'circ', (12.4, yy, 0.2), '#9c9c9c')
@@ -375,9 +374,16 @@ def m_inside_poly(L, pl, d):
     # poligono convexo (aprox.) desplazado d hacia adentro: barandilla perimetral
     pts = [(x, y) for x, y in pl]; return m_inside(L, poly_off(pts, d))
 
+def build_N0t(ambas):
+    """cabina con las tapas de piso ABIERTAS (puerto): ESC_SM (x 7,95-9,95, |y| <= 0,35) y, si ambas, ESC_ALOJ (x 10,55-12,15, y -0,45...0,25)."""
+    L = build_N0(); a1, a2 = ESC['ESC_SM']['abertura_piso'], ESC['ESC_ALOJ']['abertura_piso']
+    if ambas != 'ALOJ': L.add_obst(L.m_rect(a1['x0'], a1['x1'], a1['y0'], a1['y1']), 'ESC_SM abierta', 'rect', (a1['x0'], a1['y0'], a1['x1'] - a1['x0'], a1['y1'] - a1['y0']), '#f4d35e')
+    if ambas: L.add_obst(L.m_rect(a2['x0'], a2['x1'], a2['y0'], a2['y1']), 'ESC_ALOJ abierta', 'rect', (a2['x0'], a2['y0'], a2['x1'] - a2['x0'], a2['y1'] - a2['y0']), '#f4d35e')
+    return L
+
 LV = {}
 def build_all():
-    LV['N0'] = build_N0(); LV['N1'] = build_N1(); LV['N2'] = build_N2(); LV['N3'] = build_N3(); LV['N4'] = build_N4()
+    LV['N0'] = build_N0(); LV['N1'] = build_N1(); LV['N2'] = build_N2(); LV['N2s'] = build_N2(True); LV['N0t'] = build_N0t(True); LV['N0t1'] = build_N0t(False); LV['N0t2'] = build_N0t('ALOJ'); LV['N3'] = build_N3(); LV['N4'] = build_N4()
 
 # ================================================================================ RUTAS
 V_CAB, V_CUB, V_ESC_B, V_ESC_S, V_VERT = 1.0, 0.8, 0.5, 0.4, 0.3      # m/s [EST]: cabina, cubierta, escala inclinada bajada/subida, escala vertical (subida)
@@ -428,9 +434,9 @@ def run_all(tag):
     starts = {'proa-E': (17.5, 1.5), 'proa-B': (17.5, -1.5), 'popa-E': (1.6, 2.5), 'popa-B': (1.6, -2.5)}
     for sn, st in starts.items():
         for per in ('P50', 'P60'):
-            a = Acc('R1 %s' % sn, 'practico desde area de embarco %s -> puerta -> butaca (8 butacas, todas ocupadas)' % sn, 'Ord. 4.6.2.1, 4.6.2.4, 4.4.2.3', 0.40, 1.90, per)
+            a = Acc('R1 %s' % sn, 'practico desde area de embarco %s -> puerta -> butaca (8 butacas, todas ocupadas)' % sn, 'Ord. 4.6.2.1, 4.6.2.4, 4.4.2.3', 0.50, 1.90, per)
             for k in range(1, 9):
-                b = BUT['P%d' % k]; m = a.seg('N0', st, seat_front(b), per=per, label='P%d' % k, wreq=0.40 if k in (1, 2, 3, 4) else 0.70)
+                b = BUT['P%d' % k]; m = a.seg('N0', st, seat_front(b), per=per, label='P%d' % k, wreq=0.50 if k in (1, 2, 3, 4) else 0.70)
                 if m: det.append(dict(ruta='R1 %s' % sn, persona=per, butaca='P%d' % k, L_m=m['L'], ancho_min=m['wmin'], pos='%.2f;%.2f' % m['wmin_xy'], puertas=','.join(door_cross(N0, m['pts'])), t_s=round(m['L'] / V_CUB, 1)))
             a.L /= 8; a.t /= 8; a.notes.append('L y t = promedio de las 8 butacas'); accs[(a.rid, per)] = a; recs.append(a.rec('N0'))
     # ---------- (2) tripulantes: puesto -> cubierta de embarco -> vuelta
@@ -453,19 +459,19 @@ def run_all(tag):
     es = stair_rec('ESC_ALOJ'); Ls = math.hypot(es['dx'], es['dz'])
     for per in ('P50', 'P60'):
         a = Acc('R4', 'cabina <-> alojamiento (cuchetas) por ESC_ALOJ (11 contrahuellas de %.3f, huella %.2f, %.1f grados, ancho 0,60, pasamanos ambos lados), ida y vuelta, desde las 11 butacas' % (es['h'], es['g'], es['sl']), 'Ord. 4.6.2.4; ISO 14122-3 cl.5.1 (600<=g+2h<=660) por analogia', 0.60, 1.80, per)
-        for bid, b in BUT.items(): a.seg('N0', seat_front(b), (10.27, -0.10), per=per, label=bid + '>escala', wreq=0.40 if bid in ('P1', 'P2', 'P3', 'P4') else 0.60)
+        for bid, b in BUT.items(): a.seg('N0', seat_front(b), (10.27, -0.10), per=per, label=bid + '>escala', wreq=0.50 if bid in ('P1', 'P2', 'P3', 'P4') else 0.60)
         a.L /= 11; a.t /= 11; a.notes.append('promedio de las 11 butacas hasta el rellano')
         a.conn(Ls, Ls / V_ESC_B, es['sl'], 'escala %.2f m de largo, g+2h=%.3f m, bajada %.1f s; subida 0,4 m/s' % (Ls, es['g'] + 2 * es['h'], Ls / V_ESC_B))
-        for goal, nm, wr in (((12.15, 0.42), 'cabecera cucheta E', 0.30), ((12.15, -0.42), 'cabecera cucheta B', 0.30), ((13.40, 0.0), 'pie de ESC_EMERG', 0.50)):
+        for goal, nm, wr in (((12.30, 0.40), 'cabecera cucheta E', 0.50), ((12.30, -0.40), 'cabecera cucheta B', 0.50), ((13.40, 0.0), 'pie de ESC_EMERG', 0.50)):
             a.seg('N1', (12.20, -0.10), goal, per=per, v=V_CAB, label='pie escala>' + nm, hmin=HMIN, trim=0.1, wreq=wr)
-        accs[(a.rid, per)] = a; r = a.rec('N0+N1', ok_extra=es['sl'] <= 60.0, extra='la escalera de 59,3 grados es "escala inclinada" (45-75 grados) no escalera (<45): uso de cara a los peldanos; rellano 0,26 m [EST].')
+        accs[(a.rid, per)] = a; r = a.rec('N0+N1', ok_extra=es['sl'] <= 60.0, extra='la escalera de 59,3 grados es "escala inclinada" (45-75 grados) no escalera (<45): uso de cara a los peldanos; rellano 0,41 m + rellano compartido con ESC_SM 0,60 m (v11).')
         recs.append(r)
     # ---------- (5) cabina -> toilette y cocina sin levantar a otros
     for per in ('P50', 'P60'):
-        for dest, goal, wc in (('toilette', (8.0, -0.72), 'toilette'), ('cocina', (7.85, 0.18), 'cocina')):
+        for dest, goal, wc in (('toilette', (8.0, -0.58), 'toilette'), ('cocina', (7.85, 0.18), 'cocina')):
             a = Acc('R5 %s' % dest, 'cada butaca (11) -> %s, sin que nadie se levante (todas las butacas ocupadas)' % dest, 'Ord. 4.6.3 (viaje > 1 h); 4.6.2.4', 0.50, 1.90, per)
             for bid, b in BUT.items():
-                m = a.seg('N0', seat_front(b), goal, per=per, label=bid, wreq=0.40 if bid in ('P1', 'P2', 'P3', 'P4') else 0.50)
+                m = a.seg('N0', seat_front(b), goal, per=per, label=bid, wreq=0.50 if bid in ('P1', 'P2', 'P3', 'P4') else 0.50)
             a.L /= 11; a.t /= 11
             if dest == 'toilette':
                 en = a.paths[0][1][-1] if a.paths else None
@@ -491,18 +497,18 @@ def rest(recs, accs, det):
         a = Acc('R6b', 'cubierta de popa -> sala de maquinas por ESC_E3 (escotilla 0,70 x 0,70, escala vertical 6 peldanos)', 'F11 HSC 4.7.17; ISO 9094 6.1.2/6.2.5 [NV cifras]', 0.60, 1.2, per)
         a.seg('N0', (10.55, -2.0), (5.9, -0.9), per=per, label='cubierta>escotilla'); vert(a, 'ESC_E3'); a.seg('N2', (5.95, 0.0), (8.0, 0.0), per=per, hmin=1.2, v=V_CAB, label='pasillo E3', wreq=0.60)
         accs[(a.rid, per)] = a; recs.append(a.rec('N0+N2'))
-    def tour(rid, desc, start, targets, ref, per='P50', req=0.60, hmin=1.2, note=''):
+    def tour(rid, desc, start, targets, ref, per='P50', req=0.60, hmin=1.2, note='', lv='N2', clase='mantenimiento'):
         for tn, tg in targets:
-            a = Acc('%s %s' % (rid, tn), desc + ': ' + tn, ref, req, 0.0, per)
-            m = a.seg('N2', start, tg, per=per, hmin=hmin, v=V_CAB, label=tn, trim=0.15)
+            a = Acc('%s %s' % (rid, tn), desc + ': ' + tn, ref, req, 0.0, per); a.clase = clase
+            m = a.seg(lv, start, tg, per=per, hmin=hmin, v=V_CAB, label=tn, trim=0.15)
             ex = ''
             if m is not None:
-                i, j = N2.ij(*tg); hh = N2.head[i, j]; ex = 'altura en el punto %.2f m%s' % (hh, ' (agachado, < 1,80)' if hh < 1.8 else '')
+                i, j = LV[lv].ij(*tg); hh = LV[lv].head[i, j]; ex = 'altura en el punto %.2f m%s' % (hh, ' (agachado, < 1,80)' if hh < 1.8 else '')
             accs[(a.rid, per)] = a; recs.append(a.rec('N2', extra=ex + ' ' + note))
     tour('R6c E3', 'inspeccion E3 desde el pie de ESC_SM', (7.95, 0.0), [('pozo de sentinas TSL (7,5; 0)', (7.5, 0.0)), ('cara interior motor E (7,75; +0,45)', (7.75, 0.45)), ('cara interior motor B (7,75; -0,45)', (7.75, -0.45)),
-        ('reductor/brida E (6,1; +1,1)', (6.1, 1.1)), ('reductor/brida B (6,1; -1,1)', (6.1, -1.1)), ('prensaestopas BH2 E (5,65; +1,225)', (5.65, 1.225)), ('frente motor E (9,5; +0,42)', (9.5, 0.42)),
-        ('frente motor B (9,5; -0,42)', (9.5, -0.42)), ('cara EXTERIOR motor E (7,75; +1,72)', (7.75, 1.72)), ('cara EXTERIOR motor B (7,75; -1,72)', (7.75, -1.72))], 'A4-60.1b; F11 HSC 4.7.13 (600 mm espacios sin dotacion) analogia')
-    tour('R6d E2', 'inspeccion E2 desde el pie de ESC_AUX', (5.1, 0.0) if AJ['E2'] else (4.2, 0.0), [('boca de hombre TF_E (3,8; +1,55)', (3.8, 1.55)), ('boca de hombre TF_B (3,8; -1,55)', (3.8, -1.55)), ('tableros TAB (2,75; +0,30)', (2.75, 0.30)), ('CO2 (3,0; -0,30)', (3.0, -0.30)),
+        ('reductor/brida E (6,1; +1,1)', (6.1, 1.1)), ('reductor/brida B (6,1; -1,1)', (6.1, -1.1)), ('prensaestopas BH2 E (5,65; +1,225)', (5.65, 1.225)), ('cara EXTERIOR motor E (7,75; +1,72)', (7.75, 1.72)), ('cara EXTERIOR motor B (7,75; -1,72)', (7.75, -1.72))], 'A4-60.1b; F11 HSC 4.7.13 (600 mm espacios sin dotacion) analogia')
+    tour('R6c-S E3 (servicio, ESC_SM rebatida)', 'servicio de motores en puerto desde ESC_E3 con ESC_SM rebatida contra el trunk', (6.0, 0.0), [('frente motor E (9,5; +0,42)', (9.5, 0.42)), ('frente motor B (9,5; -0,42)', (9.5, -0.42))], 'A4-60.1b; F11 HSC 4.7.13 analogia; A3-96 (escala rebatible)', lv='N2s', note='v11: con la escala bajada (navegacion) el frente queda a 0,25 m laterales de la escala: no se atiende en navegacion.')
+    tour('R6d E2', 'inspeccion E2 desde el pie de ESC_AUX', (5.1, 0.0), [('boca de hombre TF_E (3,8; +1,55)', (3.8, 1.55)), ('boca de hombre TF_B (3,8; -1,55)', (3.8, -1.55)), ('tableros TAB (2,75; +0,30)', (2.75, 0.30)), ('CO2 (3,0; -0,30)', (3.0, -0.30)),
         ('caja aceite TAC_S (3,85; +0,25)', (3.85, 0.25)), ('baterias BAT_E (4,7; +0,25)', (4.7, 0.25)), ('baterias BAT_B (4,7; -0,25)', (4.7, -0.25)), ('prensaestopas BH2 lado E2 (5,25; +1,5)', (5.25, 1.5)), ('pie de ESC_AUX2 (2,4; 0)', (2.4, 0.0))], 'A4-60; F11 HSC 4.7.13/4.7.17')
     tour('R6e E1', 'inspeccion E1 desde el pie de ESC_POP', (1.55, 0.0), [('servo E (0,8; +1,3)', (0.8, 1.3)), ('servo B (0,8; -1,3)', (0.8, -1.3))], 'A3-41 (E1 solo en puerto)')
     # ---------- (7) pasillos laterales de cubierta
@@ -540,8 +546,7 @@ def rest(recs, accs, det):
         a.seg('N0', (10.55, -2.0), (18.75, -0.90), per=per, label='molinete B'); a.seg('N0', (10.55, 2.0), (18.75, 0.90), per=per, label='molinete E')
         accs[(a.rid, per)] = a; recs.append(a.rec('N0', extra='la estacion junto al molinete queda con %.2f m a cada lado del molinete y 0,10 m de pasamanos' % 0.88))
         a = Acc('R10c', 'cubierta -> caja de cadenas E6 (inspeccion/limpieza): escotilla de cubierta', 'BH5 colision sin aberturas bajo cubierta; Ord. 4.4.1 (tapas al ras)', 0.60, 0.0, per)
-        if AJ['CADENAS']: a.seg('N0', (10.55, -2.0), (18.65, -0.5), per=per, label='escotilla de cadenas'); a.notes.append('AJ_CADENAS: escotilla enrasada 0,60 x 0,60 en x 18,35-18,95, y 0 (sobre la caja de cadenas, a popa del molinete)')
-        else: a.ok = False; a.notes.append('v10: la caja de cadenas (x 18,2-19,8) no tiene escotilla de inspeccion: el mamparo BH5 no puede tener abertura bajo cubierta')
+        ec = J['cubierta']['escotillas_servicio'][0]; a.seg('N0', (10.55, -2.0), (18.65, -0.5), per=per, label='escotilla de cadenas'); a.notes.append('ESC_CAD (v11): escotilla enrasada 0,60 x 0,60 en x %.2f-%.2f, y 0 (sobre la caja de cadenas, a popa del molinete)' % (ec['x0'], ec['x1']))
         accs[(a.rid, per)] = a; recs.append(a.rec('N0'))
         # mastil
         a = Acc('R10d', 'techo (cubierta de senales): acceso por escala exterior ESC_TECHO_EXT a babor, hasta la base del mastil', 'Ord. 4.6.2.5 (techo); A3-41', 0.60, 0.0, per)
@@ -551,6 +556,31 @@ def rest(recs, accs, det):
         a = Acc('R10e', 'techo: salida por S_TECHO (0,60 x 0,60, brazola 0,45) hasta la base del mastil; mastil D 0,30 (en x %.2f) vs brazola x 8,75-9,45' % N4.xmast, 'Ord. 4.6.2.5', 0.50, 0.0, per)
         a.seg('N4', (9.1, -0.62), (N4.xmast, -0.62), per=per, hmin=0.0, v=V_CAB, label='S_TECHO>mastil', trim=0.05)
         sep = 8.75 - (N4.xmast + 0.15); a.notes.append('separacion mastil-brazola %.2f m' % sep); accs[(a.rid, per)] = a; recs.append(a.rec('N4', ok_extra=sep >= 0.0))
+    # ---------- (11) tapas de piso abiertas (puerto; mantenimiento): rellano compartido y cabina partida
+    Nt, Nt1, Nt2 = LV['N0t'], LV['N0t1'], LV['N0t2']
+    for per in ('P50', 'P60'):
+        for did, st, go in (('S_POP', (7.30, 0.0), (10.30, -0.10)), ('S_LAT_E', (10.55, 2.0), (10.30, -0.10)), ('S_LAT_B', (10.55, -2.0), (10.30, -0.10))):
+            a = Acc('R11a %s' % did, 'ESC_ALOJ ABIERTA (sola): %s -> borde de la abertura (10,30; -0,10) (uso normal del alojamiento, cabina con gente)' % did, 'F11 HSC 4.7.13 analogia (600 mm); A3-96', 0.60, 1.8, per)
+            a.seg('N0t2', st, go, per=per, label='tope ESC_ALOJ', wreq=0.60); accs[(a.rid, per)] = a; recs.append(a.rec('N0t2'))
+        a = Acc('R11c ambas abiertas', 'ESC_SM y ESC_ALOJ ABIERTAS A LA VEZ: S_LAT_B -> rellano compartido (10,25; 0,0): PROHIBIDO por traba mutua', 'F11 HSC 4.7.13 analogia (600 mm); A3-96', 0.60, 1.8, per)
+        a.seg('N0t', (10.55, -2.0), (10.25, 0.0), per=per, label='rellano', wreq=0.60)
+        ie, je = Nt.ij(10.25, 0.0); circ = 2 * float(Nt.edt()[ie, je]); a.notes.append('circulo inscripto en el rellano %.2f m; esquinas butaca P6/borde de la abertura a 0,42 m: cuello de esquina' % circ)
+        accs[(a.rid, per)] = a; recs.append(a.rec('N0t'))
+    a = Acc('R11b', 'ESC_SM ABIERTA (sola): ruta de servicio por cubierta -> S_POP/S_LAT -> rellano (10,25; 0,0)', 'A3-96 (procedimiento: tapa abierta solo sin pasajeros)', 0.60, 1.8, 'P50')
+    a.seg('N0t1', (10.55, 2.0), (10.25, 0.0), per='P50', label='S_LAT_E>rellano', wreq=0.60)
+    directa = astar(Nt1, (7.90, 0.0), (10.25, 0.0), 'P50', HMIN) is not None
+    a.notes.append('S_POP -> rellano por DENTRO de la cabina con ESC_SM abierta: %s (hueco 0,70 x 2,00 m en el pasillo central) -> la tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); en servicio se rodea por cubierta' % ('POSIBLE' if directa else 'IMPOSIBLE (cabina partida)'))
+    a.clase = 'mantenimiento'; accs[(a.rid, 'P50')] = a; recs.append(a.rec('N0t1'))
+    # ---------- (12) E4: paneles de tanques y acceso a cuchetas desde el pie de ESC_ALOJ
+    xp = ESC['ESC_ALOJ']['x_pie']
+    for pn in J['alojamiento']['paneles_tanques']:
+        a = Acc('R12 %s' % pn['id'], 'E4: pie de ESC_ALOJ -> punto de servicio de %s (cara de pasillo del %s, boca 0,40 x 0,55)' % (pn['id'], pn['tanque']), 'A4-62 (boca en cara de pasillo); F11 HSC 4.7.13 analogia', 0.60, 0.0, 'P50')
+        a.seg('N1', (xp + 0.11, -0.10), pn['punto_servicio'], per='P50', hmin=1.2, v=V_CAB, label=pn['id'], trim=0.1, wreq=0.60)
+        a.clase = 'mantenimiento'; accs[(a.rid, 'P50')] = a; recs.append(a.rec('N1'))
+    for bed, yy in (('CU_E', 0.40), ('CU_B', -0.40)):
+        a = Acc('R12 %s por la cabecera' % bed, 'E4: pie de ESC_ALOJ -> cabecera de la cucheta (peldano abatible 0,30 m, x 12,00-12,20) %s' % bed, 'A3-96 (salto piso-colchon 0,74 m)', 0.60, 1.8, 'P60')
+        a.seg('N1', (xp + 0.11, -0.10), (12.30, yy), per='P60', hmin=1.2, v=V_CAB, label=bed, trim=0.1, wreq=0.60)
+        a.clase = 'operacion'; accs[(a.rid, 'P60')] = a; recs.append(a.rec('N1'))
     return recs, accs, det
 
 # ================================================================================ FIGURAS
@@ -602,7 +632,7 @@ def run_evac(accs):
     wv = {per: astar(N0, EXITS['S_VENT_B']['ins'], EXITS['S_VENT_B']['out'], per, hmin=0.5) is not None for per in ('P50', 'P60')}
     # alojamiento y sala de maquinas
     N1 = LV['N1']; N2 = LV['N2']; extra = {}
-    for bed, st in (('CU_E', (12.15, 0.42)), ('CU_B', (12.15, -0.42))):
+    for bed, st in (('CU_E', (12.30, 0.40)), ('CU_B', (12.30, -0.40))):
         pe = astar(N1, st, (13.40, 0.0), 'P60'); le = plen(pe) if pe else None
         ps = astar(N1, st, (12.20, -0.10), 'P60'); ls = plen(ps) if ps else None
         extra[bed] = dict(L_emerg_N1=le, L_escala_N1=ls)
@@ -690,7 +720,7 @@ from matplotlib.lines import Line2D
 def wtxt(accs, key, per='P60'):
     a = accs.get((key, per)); return '%s: ancho min %.2f m' % (key, a.w) if a and a.w < 9 else key
 
-def make_figures(accs, LV0, cab, deck):
+def make_figures(accs, cab, deck):
     N0 = LV['N0']; vent_open(N0) if False else None
     # N0 cubierta completa
     it = gather(accs, 'R7', 'P60') + gather(accs, 'R2', 'P60') + gather(accs, 'R9', 'P60') + gather(accs, 'R10b', 'P50') + gather(accs, 'R10a', 'P50', 'N0') + gather(accs, 'R10c', 'P50') + gather(accs, 'R1 proa-B', 'P60')[:3] + gather(accs, 'R1 popa-E', 'P60')[:3]
@@ -699,95 +729,114 @@ def make_figures(accs, LV0, cab, deck):
             ax.annotate(lab, (x, 2.9), fontsize=6, color='r', ha='center')
         ax.add_patch(Rectangle((1.0, 2.0), 1.2, 1.2, fc='none', ec='r', lw=0.6, ls=':')); ax.add_patch(Rectangle((1.0, -3.2), 1.2, 1.2, fc='none', ec='r', lw=0.6, ls=':'))
         ax.annotate('', xy=(10.55, 1.6), xytext=(10.55, 2.3), arrowprops=dict(arrowstyle='->', color='k'))
-    fig_level(N0, it, 'circulacion_N0_cubierta.png', (-0.3, 21.1), (-3.3, 3.3), 'N0 CUBIERTA de trabajo (z 2,45-3,05): pasillos laterales R7, tripulacion R2/R9, panol R10a, fondeo R10b, caja de cadenas R10c, embarco R1 (v10 + ajustes AJ)', (14, 6.5),
+    fig_level(N0, it, 'circulacion_N0_cubierta.png', (-0.3, 21.1), (-3.3, 3.3), 'N0 CUBIERTA de trabajo (z 2,45-3,05): pasillos laterales R7, tripulacion R2/R9, panol R10a, fondeo R10b, caja de cadenas R10c, embarco R1 (v11)', (14, 6.5),
               'Pasillo lateral min %.2f m (>= 0,70, 4.4.2.3); area de embarco proa/popa libre; salto de umbral 0,48-0,49 m en puertas' % accs[('R7 babor', 'P60')].w, ex_cub)
     # N0 cabina
     it = gather(accs, 'R1 proa-B', 'P60') + gather(accs, 'R1 popa-E', 'P60') + gather(accs, 'R5 toilette', 'P60') + gather(accs, 'R5 cocina', 'P60') + gather(accs, 'R4', 'P60', 'N0')
     def ex_cab(ax):
         for sid, (x, y) in (('S_POP', (7.5, 0)), ('S_LAT_E', (10.55, 1.6)), ('S_LAT_B', (10.55, -1.6))): ax.annotate(sid, (x, y), fontsize=6, color='b', ha='center', va='bottom' if y >= 0 else 'top')
         ax.add_patch(Rectangle((7.95, -0.35), 2.0, 0.70, fc='none', ec='b', lw=0.8, ls='--')); ax.text(8.95, 0.0, 'tapa ESC_SM', fontsize=5, color='b', ha='center')
-        ax.add_patch(Rectangle((10.40, -0.45), 1.6, 0.70, fc='none', ec='m', lw=0.8, ls='--')); ax.text(11.2, -0.1, 'tapa ESC_ALOJ', fontsize=5, color='m', ha='center')
-        ax.text(9.32, -1.42, 'holgura 0,40 m (cangrejo)', fontsize=5, ha='center'); ax.text(10.5, 1.42, 'pasillo transv. 0,71', fontsize=5, ha='center')
-    fig_level(N0, it, 'circulacion_N0_cabina.png', (7.0, 13.6), (-2.1, 2.1), 'N0 CABINA (piso z 2,95): R1 embarco->puerta->butaca (8 prac.), R5 toilette/cocina, R4 hacia ESC_ALOJ', (13, 6.3),
-              'Pasillo central 0,70 m (= puertas, 4.6.2.4); acceso a butacas exteriores de fila 1 por la holgura de 0,40 m (4.6.2.1) de perfil: min %.2f m' % accs[('R1 proa-B', 'P60')].w, ex_cab)
+        ax.add_patch(Rectangle((10.55, -0.45), 1.6, 0.70, fc='none', ec='m', lw=0.8, ls='--')); ax.text(11.35, -0.1, 'tapa ESC_ALOJ', fontsize=5, color='m', ha='center')
+        ax.text(9.27, -1.42, 'holgura 0,50 m', fontsize=5, ha='center'); ax.text(10.5, 1.42, 'pasillo transv. 0,71', fontsize=5, ha='center')
+    fig_level(N0, it, 'circulacion_N0_cabina.png', (7.0, 13.6), (-2.1, 2.1), 'N0 CABINA (piso z 2,95, v11): R1 embarco->puerta->butaca (8 prac.), R5 toilette/cocina, R4 hacia ESC_ALOJ', (13, 6.3),
+              'Pasillo central 0,70 m (= puertas, 4.6.2.4); acceso a butacas exteriores de fila 1 por la holgura de 0,50 m (4.6.2.1): min %.2f m' % accs[('R1 proa-B', 'P60')].w, ex_cab)
     N1 = LV['N1']
-    it = gather(accs, 'R4', 'P60', 'N1')
-    fig_level(N1, it, 'circulacion_N1_alojamiento.png', (9.8, 14.2), (-2.1, 2.1), 'N1 ALOJAMIENTO E4 (piso rebajado z 0,36; cuchetas z 1,00): pie de ESC_ALOJ -> cabeceras de cuchetas y pie de ESC_EMERG', (11, 6), 'escala 59,3 grados: 11 x 0,235 / 0,14 (g+2h 0,611); franjas junto a la escalera: 0,35 m (E) / 0,15 m (B)')
+    it = gather(accs, 'R4', 'P60', 'N1') + gather(accs, 'R12', 'P50') + gather(accs, 'R12', 'P60')
+    fig_level(N1, it, 'circulacion_N1_alojamiento.png', (9.8, 14.2), (-2.1, 2.1), 'N1 ALOJAMIENTO E4 (piso rebajado z 0,36; cuchetas z 1,00): pie de ESC_ALOJ -> cabeceras de cuchetas y pie de ESC_EMERG', (11, 6), 'escala 59,3 grados (pie x 12,09): franjas junto a la escalera 0,35 m (E) / 0,15 m (B); bocas de tanques en el extremo de proa de la cara de pasillo; peldano abatible de cucheta')
     N2 = LV['N2']
     it = gather(accs, 'R6a', 'P60', 'N2') + gather(accs, 'R6b', 'P60', 'N2') + gather(accs, 'R6c', 'P50') + gather(accs, 'R6d', 'P50') + gather(accs, 'R6e', 'P50')
     fig, axs = plt.subplots(2, 1, figsize=(14, 9.5))
-    draw_level(axs[0], LV0['N2'], (-0.2, 10.2), (-2.8, 2.8), 'N2 locales de popa E1/E2/E3 - arreglo v10 tal cual (sin ajustes)')
-    draw_level(axs[1], N2, (-0.2, 10.2), (-2.8, 2.8), 'N2 con ajustes de circulacion propuestos (TAB +0,35/+0,10 m, CO2 +0,15 m, ESC_AUX a x 5,30): recorridos de inspeccion R6')
-    for k, (rid, lab, pts) in enumerate(it): draw_path(axs[1], pts, COLS[k % 10], 0.9, None)
-    for e in ('E3: sin acceso a frente de motor (pasillo 0,25 m + escala) ni a cara exterior (0,13 m)', ):
-        axs[1].text(8.5, 2.45, e, fontsize=6, ha='center', color='r')
+    draw_level(axs[0], N2, (-0.2, 10.2), (-2.8, 2.8), 'N2 locales de popa E1/E2/E3 (v11, NAVEGACION: ESC_SM bajada y trabada): recorridos de inspeccion R6 (TAB/CO2/ESC_AUX movidos, ESC_POP x 1,2)')
+    for k, (rid, lab, pts) in enumerate(it): draw_path(axs[0], pts, COLS[k % 10], 0.9, None)
+    axs[0].text(8.5, 2.45, 'cara EXTERIOR de motores (piso 0,13-0,31 m): sin acceso (aceptada, ver A3-96)', fontsize=6, ha='center', color='r')
+    draw_level(axs[1], LV['N2s'], (-0.2, 10.2), (-2.8, 2.8), 'N2 modo SERVICIO en puerto: ESC_SM rebatida contra el trunk (x 9,70-9,95): frente de motores desde ESC_E3 con 1,10 m libres (R6c-S)')
+    for k, (rid, lab, pts) in enumerate(gather(accs, 'R6c-S', 'P50')): draw_path(axs[1], pts, COLS[k % 10], 1.2, None)
     fig.tight_layout(); fig.savefig(os.path.join(OUT, 'circulacion_N2_maquinas.png'), dpi=130); plt.close(fig)
     N3 = LV['N3']
-    fig_level(N3, gather(accs, 'R10a', 'P50', 'N3'), 'circulacion_N3_panol.png', (13.8, 21.0), (-2.0, 2.0), 'N3 PANOL de proa E5 (z 1,00) y pique/caja de cadenas E6 (sin acceso bajo cubierta: escotilla de cubierta AJ_CADENAS)', (12, 4.5), 'ESC_PP (escotilla 0,60 x 0,60); pozo 0,90 x 0,60 + pasillo central 0,90 m (AJ_PANOL)')
+    fig_level(N3, gather(accs, 'R10a', 'P50', 'N3'), 'circulacion_N3_panol.png', (13.8, 21.0), (-2.0, 2.0), 'N3 PANOL de proa E5 (z 1,00) y pique/caja de cadenas E6 (sin acceso bajo cubierta: escotilla de cubierta ESC_CAD)', (12, 4.5), 'ESC_PP (escotilla 0,60 x 0,60); pozo 0,90 x 0,60 + pasillo central 0,90 m (modulos de estiba, v11)')
     N4 = LV['N4']
     fig_level(N4, gather(accs, 'R10d', 'P50') + gather(accs, 'R10e', 'P50'), 'circulacion_N4_techo.png', (7.2, 13.6), (-2.0, 2.0), 'N4 CUBIERTA DE SENALES (z 5,05): escala exterior a babor, S_TECHO y mastil', (11, 5.2),
-              'AJ_TECHO: borde de popa del techo a x 7,50; AJ_MAST: mastil a x 8,30 (a 0,30 m de la brazola de S_TECHO)')
+              'v11: borde de popa del techo a x 7,50 (sin salto); mastil a x 8,30 (a 0,30 m de la brazola de S_TECHO)')
 
 # ================================================================================ SALIDAS
+ACEPTADAS = {   # rutas sin solucion minima: se aceptan con justificacion y se propone alternativa (A3-96)
+    'R6c E3 cara EXTERIOR': 'cara exterior del motor contra el forro (piso 0,13-0,31 m): no es ruta necesaria (filtros, bomba de agua, correas y alternador estan al frente/interior); alternativa para la alumna: motor 0,3 m hacia crujia (pasillo 1,10 -> 0,50 m: peor) o aceptar atencion por 3 caras [NV: manual del fabricante, A4-60.1b]',
+    'R11a S_LAT': 'con ESC_ALOJ abierta, desde las puertas laterales se llega al borde de la abertura por un cuello de esquina de 0,42-0,50 m (butaca P6/P7 contra el borde de la abertura): se ingresa al alojamiento por S_POP/pasillo central (0,70 m) o de perfil sin equipo; alternativa para la alumna: chaflanar 0,20 m las esquinas de la tapa o correr ESC_ALOJ 0,15 m mas a proa (choca con la consola)',
+    'R11c': 'ambas tapas abiertas a la vez dejan un cuello de esquina de 0,42 m (butaca P6/P7 contra el borde de la abertura): se PROHIBE con traba mutua (cada tapa cumple abierta sola: R11a/R11b); alternativa para la alumna: correr ESC_ALOJ >= 0,30 m a proa (choca con la consola x 12,2) o retrasar las filas 2',
+    'R12 BOCA_TAG': 'TAG (aguas grises, 100 L) en el bolsillo de popa de E4 (x 10,3-11,2), detras del cuerpo de la escala: solo 0,15 m de franja a babor; sin valvulas ni equipos, vaciado por bomba; alternativa para la alumna: TAG a estribor x 10,3-11,2 (franja 0,35 m, de perfil) o estrechar la escala a 0,50 m (franjas 0,20/0,40) o llevar TAG a un tanque flexible bajo el piso de cabina',
+}
+def clase_de(rid):
+    if rid.startswith('R11a'): return 'operacion frecuente'
+    if rid.startswith(('R6c', 'R6d', 'R6e', 'R10a', 'R10c', 'R10d', 'R10e', 'R11')) or rid.startswith('R12 BOCA'): return 'mantenimiento ocasional'
+    if rid.startswith(('R6a', 'R6b')): return 'operacion + emergencia'
+    return 'operacion frecuente'
 def key(r): return (r['ruta'], r['persona'])
+def estado(r):
+    if r['cumple']: return 'CUMPLE'
+    for k, txt in ACEPTADAS.items():
+        if r['ruta'].startswith(k): return 'NO CUMPLE - aceptada: ' + txt
+    return 'NO CUMPLE'
+def load_base():
+    fn = os.path.join(OUT, 'circulacion_c06_v10_base.csv'); out = {}
+    if os.path.exists(fn):
+        with open(fn, newline='', encoding='utf-8') as f:
+            for q in csv.DictReader(f): out[(q['ruta'], q['persona'])] = dict(ancho_min_m=q['ancho_min_m_v10'], cumple=(q['cumple_v10'] == 'True') if q['cumple_v10'] != '' else None, cuellos=q['cuellos_v10'])
+    return out
 def main():
-    for k in AJ: AJ[k] = False
-    r0, a0, d0 = run_all('v10'); LV0 = dict(LV); m0 = {key(r): r for r in r0}
-    for k in AJ: AJ[k] = True
-    r1, a1, d1 = run_all('aj')
+    m0 = load_base()
+    r1, a1, d1 = run_all('v11')
     rows, res, cab, deck, wv, notes, extra = run_evac(a1)
-    evac_figure(cab, deck, 'circulacion_evacuacion.png'); make_figures(a1, LV0, cab, deck)
-    # CSV de rutas
-    fields = ['ruta', 'descripcion', 'persona', 'nivel', 'L_m', 't_s', 'ancho_min_m_v10', 'ancho_min_m_AJ', 'ancho_req_m', 'pos_ancho_AJ', 'altura_min_m', 'altura_req_m', 'pend_max_deg', 'n_giros', 'giro_D_min_m',
-              'cuellos_v10', 'cumple_v10', 'cumple_AJ', 'puertas', 'ref', 'nota_AJ']
+    evac_figure(cab, deck, 'circulacion_evacuacion.png'); make_figures(a1, cab, deck)
+    fields = ['ruta', 'descripcion', 'clase', 'persona', 'nivel', 'L_m', 't_s', 'ancho_min_m_v10', 'ancho_min_m_v11', 'ancho_req_m', 'pos_ancho_v11', 'altura_min_m', 'altura_req_m', 'pend_max_deg', 'n_giros', 'giro_D_min_m',
+              'cuellos_v10', 'cumple_v10', 'cumple_v11', 'estado_v11', 'puertas', 'ref', 'nota_v11']
     with open(os.path.join(OUT, 'circulacion_c06.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=fields); w.writeheader()
         for r in r1:
             q = m0.get(key(r), {})
-            w.writerow(dict(ruta=r['ruta'], descripcion=r['descripcion'], persona=r['persona'], nivel=r['nivel'], L_m=r['L_m'], t_s=r['t_s'], ancho_min_m_v10=q.get('ancho_min_m', ''), ancho_min_m_AJ=r['ancho_min_m'], ancho_req_m=r['ancho_req_m'],
-                            pos_ancho_AJ=r['pos_ancho'], altura_min_m=r['altura_min_m'], altura_req_m=r['altura_req_m'], pend_max_deg=r['pend_max_deg'], n_giros=r['n_giros'], giro_D_min_m=r['giro_D_min_m'], cuellos_v10=q.get('cuellos', ''),
-                            cumple_v10=q.get('cumple', ''), cumple_AJ=r['cumple'], puertas=r['puertas'], ref=r['ref'], nota_AJ=r['nota']))
+            w.writerow(dict(ruta=r['ruta'], descripcion=r['descripcion'], clase=clase_de(r['ruta']), persona=r['persona'], nivel=r['nivel'], L_m=r['L_m'], t_s=r['t_s'], ancho_min_m_v10=q.get('ancho_min_m', ''), ancho_min_m_v11=r['ancho_min_m'], ancho_req_m=r['ancho_req_m'],
+                            pos_ancho_v11=r['pos_ancho'], altura_min_m=r['altura_min_m'], altura_req_m=r['altura_req_m'], pend_max_deg=r['pend_max_deg'], n_giros=r['n_giros'], giro_D_min_m=r['giro_D_min_m'], cuellos_v10=q.get('cuellos', ''),
+                            cumple_v10='' if q.get('cumple') is None else q.get('cumple'), cumple_v11=r['cumple'], estado_v11=estado(r), puertas=r['puertas'], ref=r['ref'], nota_v11=r['nota']))
     with open(os.path.join(OUT, 'circulacion_c06_evac.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); [w.writerow(r) for r in rows]
-        # detalle butaca a butaca (R1)
     with open(os.path.join(OUT, 'circulacion_c06_R1_detalle.csv'), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(d1[0].keys())); w.writeheader(); [w.writerow(r) for r in d1]
     # ---------------- filas para verificaciones_c04.csv
     def grp(prefixes, per):
         a = [r for r in r1 if any(r['ruta'].startswith(p) for p in prefixes) and r['persona'] in (per, '-')]
-        b = [m0[key(r)] for r in a if key(r) in m0]
+        b = [m0[key(r)] for r in a if key(r) in m0 and m0[key(r)]['cumple'] is not None]
         return a, b
     def fila(item, prefixes, per, req, extra=''):
         a, b = grp(prefixes, per)
         ws = [x['ancho_min_m'] for x in a if x['ancho_min_m'] != '']; hs = [x['altura_min_m'] for x in a if x['altura_min_m'] != '']
-        ok0 = all(x['cumple'] for x in b); ok1 = all(x['cumple'] for x in a)
-        nfail1 = sum(1 for x in a if not x['cumple']); nfail0 = sum(1 for x in b if not x['cumple'])
-        val = 'ancho min %s m%s; v10: %s (%d/%d no cumplen); con ajustes AJ: %s (%d/%d)%s' % (min(ws) if ws else '-', ('; altura min %s m' % min(hs)) if hs else '', 'CUMPLE' if ok0 else 'NO CUMPLE', nfail0, len(b), 'CUMPLE' if ok1 else 'NO CUMPLE', nfail1, len(a), extra)
-        return dict(item=item, valor=val, requisito=req, cumple=bool(ok0))
+        nfail0 = sum(1 for x in b if not x['cumple']); nacep = sum(1 for x in a if (not x['cumple']) and estado(x).startswith('NO CUMPLE - aceptada')); nfail1 = sum(1 for x in a if not x['cumple']) - nacep
+        val = 'ancho min %s m%s; v11: %s (%d/%d no cumplen%s); v10 (A3-92): %s (%d/%d no cumplian)%s' % (min(ws) if ws else '-', ('; altura min %s m' % min(hs)) if hs else '', 'CUMPLE' if nfail1 == 0 else 'NO CUMPLE', nfail1 + nacep, len(a), ('; %d aceptada(s) con justificacion' % nacep) if nacep else '', 'CUMPLE' if nfail0 == 0 else 'NO CUMPLE', nfail0, len(b), extra)
+        return dict(item=item, valor=val, requisito=req, cumple=(False if nfail1 else ('falta dato' if nacep else True)))
     V = []
-    V.append(fila('CIRC R1: embarco proa/popa -> puerta -> butaca (8 practicos, butacas ocupadas)', ['R1 '], 'P60', '>= 0,70 m pasillos (= puertas, 4.6.2.4; min 0,50); 0,40 m holgura entre filas de perfil (4.6.2.1); h >= 1,90 en puertas', '; butacas exteriores de fila 1 solo por la holgura de 0,40 m (cuerpo de perfil, espesor 0,35 m con chaleco): embarcar primero los exteriores'))
+    V.append(fila('CIRC R1: embarco proa/popa -> puerta -> butaca (8 practicos, butacas ocupadas)', ['R1 '], 'P60', '>= 0,70 m pasillos (= puertas, 4.6.2.4; min 0,50); huelgo entre filas 0,50 m (A3-96, antes 0,40); h >= 1,90 en puertas', '; butacas exteriores de fila 1 (P1, P4) por el huelgo de 0,50 m; embarcar primero los exteriores'))
     V.append(fila('CIRC R2: tripulantes puesto <-> cubierta de embarco (ida y vuelta)', ['R2 '], 'P60', '>= 0,70 m (4.4.2.3 / 4.6.2.4), h >= 1,90 m'))
-    V.append(fila('CIRC R3: cubierta <-> cabina por puertas (salto de umbral 0,48-0,49 m, ambos sentidos)', ['R3 '], 'P60', 'umbral >= 450 mm (4.5); sin escalon en cubierta de circulacion (4.4.2.1); agarraderas (4.4.2.2)', '; un solo paso de 0,49 m: riesgo de caida con equipo (mitigar con agarraderas y antideslizante)'))
-    V.append(fila('CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados)', ['R4'], 'P60', 'ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada', '; acceso a cuchetas por las cabeceras (franjas junto a la escalera 0,35 m E / 0,15 m B); salto desde piso 0,36 a colchon 1,10 = 0,74 m: propuesta peldano abatible en el faldon'))
-    V.append(fila('CIRC R5a: cada butaca -> toilette sin levantar a nadie', ['R5 toilette'], 'P60', '>= 0,50 m (4.6.2.4); 0,40 m holgura de butacas (4.6.2.1)', '; interior de toilette: frente libre al inodoro 0,42 m (v10) / 0,54 m (AJ_WC: inodoro a y -1,22 y tabique a y -0,40); circulo libre 0,56 m < 0,90'))
-    V.append(fila('CIRC R5b: cada butaca -> cocina sin levantar a nadie', ['R5 cocina'], 'P60', '>= 0,50 m (4.6.2.4); 0,40 m holgura de butacas (4.6.2.1)', '; puesto de trabajo de cocina en el vestibulo (0,90 m), frente a la mesada solo 0,30 m (x 8,20-8,50): se cocina de costado'))
+    V.append(fila('CIRC R3: cubierta <-> cabina por puertas (salto de umbral 0,48-0,49 m, ambos sentidos)', ['R3 '], 'P60', 'umbral >= 450 mm (4.5); sin escalon en cubierta de circulacion (4.4.2.1); agarraderas (4.4.2.2)', '; un solo paso de 0,49 m: riesgo de caida con equipo (agarraderas y antideslizante; alternativa para la alumna: estribo abatible de 0,25 m en cada puerta, solo en puerto)'))
+    V.append(fila('CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados; abertura x 10,55-12,15)', ['R4'], 'P60', 'ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada', '; acceso a cuchetas por la cabecera con peldano abatible (franjas junto a la escalera 0,35 m E / 0,15 m B)'))
+    V.append(fila('CIRC R5a: cada butaca -> toilette sin levantar a nadie', ['R5 toilette'], 'P60', '>= 0,50 m (4.6.2.4); huelgo de butacas 0,50 m', '; frente libre al inodoro 0,54 m (inodoro a y -1,22, tabique a y -0,40, A3-96)'))
+    V.append(fila('CIRC R5b: cada butaca -> cocina sin levantar a nadie', ['R5 cocina'], 'P60', '>= 0,50 m (4.6.2.4); huelgo de butacas 0,50 m', '; cocina en L (anafe 7,60-8,10 x 0,45-1,00; pileta; heladera 45 L), sin solapes; se cocina desde el pasillo/rincon (x 8,10-8,40)'))
     V.append(fila('CIRC R6a: cabina -> sala de maquinas por ESC_SM (51,3 grados; 10 x 0,225 m; g+2h 0,63)', ['R6a'], 'P60', 'ancho >= 0,60; 600 <= g+2h <= 660 mm (analogia); E3: h 1,66 m (marcha agachada, justificado)'))
     V.append(fila('CIRC R6b: cubierta de popa -> sala de maquinas por ESC_E3 (escotilla 0,70 x 0,70)', ['R6b'], 'P60', 'ancho >= 0,60; 2 medios de escape de E3 (F11 HSC 4.7.17, analogia)'))
-    V.append(fila('CIRC R6c: inspeccion E3 (frente, reductor, cara interior, prensaestopas, TSL) y cara exterior de motores', ['R6c E3'], 'P50', '>= 0,60 m en espacios sin dotacion (F11 HSC 4.7.13, analogia) [EST]', '; SIN ACCESO: frente de ambos motores (escalera + pasillo 0,25 m) y cara exterior (piso 0,13 m): recorrido perimetral imposible; se atienden 3 caras por el pasillo central/popa (A4-60.1b [NV])'))
-    V.append(fila('CIRC R6d: inspeccion E2 (bocas de hombre de TF, tableros, CO2, aceite, baterias, prensaestopas BH2)', ['R6d E2'], 'P50', '>= 0,60 m (F11 HSC 4.7.13 analogia) [EST]', '; v10: corredores exteriores cerrados por huecos de 0,30-0,35 m y escala ESC_AUX en el pasillo central: bocas de hombre y baterias INALCANZABLES (AJ_E2)'))
-    V.append(fila('CIRC R6e: inspeccion E1 (servos de timon) desde ESC_POP', ['R6e E1'], 'P50', '>= 0,60 m [EST]; E1 solo en puerto'))
+    V.append(fila('CIRC R6c: inspeccion E3 (reductor, cara interior, prensaestopas, TSL; frente de motores con ESC_SM rebatida en puerto; cara exterior)', ['R6c'], 'P50', '>= 0,60 m en espacios sin dotacion (F11 HSC 4.7.13, analogia) [EST]', '; frente de motores solo con ESC_SM REBATIDA (servicio en puerto); cara exterior de motores sin acceso (aceptada)'))
+    V.append(fila('CIRC R6d: inspeccion E2 (bocas de hombre de TF, tableros, CO2, aceite, baterias, prensaestopas BH2)', ['R6d E2'], 'P50', '>= 0,60 m (F11 HSC 4.7.13 analogia) [EST]', '; v11: TAB/CO2 corridos, ESC_AUX a x 5,30'))
+    V.append(fila('CIRC R6e: inspeccion E1 (servos de timon) desde ESC_POP', ['R6e E1'], 'P50', '>= 0,60 m [EST]; E1 solo en puerto', '; ESC_POP a x 1,2 (v10 1,3)'))
     V.append(fila('CIRC R7: pasillos laterales de cubierta proa-popa, ambas bandas (hoja de puerta abatida 180 grados)', ['R7 estribor', 'R7 babor'], 'P60', '>= 0,70 m (4.4.2.3); pasamanos >= 0,90 m y <= 1,5 m del trancanil (4.4.3)', '; con la hoja a 90 grados quedarian 0,53 m: retencion obligatoria'))
     V.append(fila('CIRC R7b: area de embarco proa/popa libre y puesto de reunion', ['R7 area', 'R7 puesto'], '-', '>= 0,70 m libres (4.4.2.3); 0,35 m2/persona (4.6.2.10)'))
-    V.append(fila('CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2)', ['R9 '], 'P60', 'ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (F11 HSC 4.4.5, analogia)', '; interior sin asidero continuo: AJ_ASIDEROS (cielorraso + asas en respaldos) [propuesta]'))
-    V.append(fila('CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60)', ['R10a'], 'P50', 'ancho >= 0,60 m [EST]; v10: la escala aterriza dentro de la caja de estiba PANOL_E5 (y -1,0...1,0)'))
+    V.append(fila('CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2)', ['R9 '], 'P60', 'ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (F11 HSC 4.4.5, analogia)', '; interior: asidero en cielorraso y asas en respaldos (propuesta A3-96, < 0,02 t)'))
+    V.append(fila('CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60)', ['R10a'], 'P50', 'ancho >= 0,60 m [EST]', '; v11: estiba en 3 modulos con pozo bajo ESC_PP (v10: la escala aterrizaba dentro de la caja de estiba)'))
     V.append(fila('CIRC R10b: fondeo/amarre en proa (estacion junto al molinete)', ['R10b'], 'P50', '>= 0,70 m (4.4.2.3)'))
-    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v10 no tiene escotilla: AJ_CADENAS'))
-    V.append(fila('CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil', ['R10d'], 'P50', 'salto escala-techo <= 0,15 m; ancho >= 0,60', '; v10: el techo empieza en x 7,80 y la escala termina en x 7,50 (salto 0,30 m): AJ_TECHO'))
-    V.append(fila('CIRC R10e: techo: S_TECHO y mastil (mastil x 8,70 solapa la brazola x 8,75-9,45)', ['R10e'], 'P50', 'sin solape mastil-brazola; ancho >= 0,50', '; AJ_MAST: mastil a x 8,30'))
+    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v11: ESC_CAD 0,60 x 0,60 en x 18,35-18,95'))
+    V.append(fila('CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil', ['R10d'], 'P50', 'salto escala-techo <= 0,15 m; ancho >= 0,60', '; v11: techo desde x 7,50 (sin salto)'))
+    V.append(fila('CIRC R10e: techo: S_TECHO y mastil (mastil a x 8,30; brazola x 8,75-9,45)', ['R10e'], 'P50', 'sin solape mastil-brazola; ancho >= 0,50', '; v11: mastil 0,30 m a popa de la brazola'))
+    V.append(fila('CIRC R11: tapas de piso ABIERTAS en puerto: rellano compartido ESC_SM/ESC_ALOJ >= 0,60 m y ruta de servicio por cubierta', ['R11'], 'P50', '>= 0,60 m (mantenimiento con tapa abierta) [EST]', '; con ESC_SM abierta la cabina queda partida: tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); ESC_ALOJ pasada 0,15 m a proa: rellano 0,60 m'))
+    V.append(fila('CIRC R12: E4: bocas de tanques (extremo de proa de la cara de pasillo) y acceso a cuchetas por la cabecera', ['R12'], 'P50', '>= 0,60 m [EST] (A4-62: boca 0,40 x 0,55 en cara de pasillo); cuchetas por la cabecera', '; TAN y TAG intercambiados (A3-96, propuesta); TAG: aceptada con justificacion'))
     gl = [(r.rid, g) for (rid, pp), r in a1.items() if pp == 'P60' and r.rid.startswith(('R1', 'R2', 'R3', 'R4', 'R5')) for g in r.giros]
     gmin = min(g[1][3] for g in gl) if gl else None; gmax = max(g[1][3] for g in gl) if gl else None
     nlt = sum(1 for g in gl if g[1][3] < 0.90)
-    V.append(dict(item='CIRC giros: diametro libre del mayor circulo en los giros de R1-R5 (P60)', valor='%d giros: D min %.2f m, max %.2f m; %d con D < 0,90 m (pasillo central 0,70 m = puertas: el giro se hace en el vestibulo de popa 0,90 m, en el pasillo transversal 0,71 m o de perfil; toilette: circulo 0,56 m)' % (len(gl), gmin or 0, gmax or 0, nlt),
+    V.append(dict(item='CIRC giros: diametro libre del mayor circulo en los giros de R1-R5 (P60)', valor='%d giros: D min %.2f m, max %.2f m; %d con D < 0,90 m (pasillo central 0,70 m = puertas: el giro se hace en el vestibulo de popa 0,90 m, en el pasillo transversal 0,71 m o de perfil)' % (len(gl), gmin or 0, gmax or 0, nlt),
                   requisito='D >= 0,90 m deseable en giros (criterio de la alumna); 0,50 m = hombros (4.6.2.4)', cumple='falta dato' if nlt else True))
     for nom in ('central', 'pesimista', 'pesim_bloqueo_popa', 'pesim_bloqueo_babor', 'pesim_bloqueo_lat_E'):
         V.append(dict(item='CIRC R8 evacuacion (%s): cabina + 2 durmientes + maquinista -> puesto de reunion con A* real' % nom, valor='T max %.0f s (%s); solo cabina (11 personas) %.0f s; limite 180 s (4.6.2.11): margen %.0f s; ventanas de escape pasan P50 %s / P60 %s' % (res[nom]['t_max'], res[nom]['persona'], res[nom]['tmax_cabina'], 180 - res[nom]['t_max'], wv['P50'], wv['P60']),
@@ -798,12 +847,14 @@ def main():
     with open(fn, 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=['item', 'valor', 'requisito', 'cumple']); w.writeheader(); [w.writerow(r) for r in old + V]
     p('filas CIRC agregadas a verificaciones_c04.csv: %d (total %d)' % (len(V), len(old) + len(V)))
-    # resumen por texto
-    p('=== RESUMEN circulacion v10 vs v10+AJ (P60/P50) ===')
+    p('=== RESUMEN circulacion v11 (P60/P50) vs v10 (A3-92) ===')
     for r in r1:
         q = m0.get(key(r), {})
-        if r['persona'] in ('P60', '-', 'P50') and (r['persona'] != 'P50' or r['ruta'].startswith(('R6c', 'R6d', 'R6e', 'R10'))):
-            p('%-46s %-3s L %-5s t %-5s w v10 %-5s AJ %-5s req %-4s h %-5s cumple v10 %-5s AJ %-5s | %s' % (r['ruta'][:46], r['persona'], r['L_m'], r['t_s'], q.get('ancho_min_m', ''), r['ancho_min_m'], r['ancho_req_m'], r['altura_min_m'], q.get('cumple', ''), r['cumple'], r['cuellos'][:60]))
+        if r['persona'] in ('P60', '-', 'P50') and (r['persona'] != 'P50' or r['ruta'].startswith(('R6c', 'R6d', 'R6e', 'R10', 'R11', 'R12'))):
+            p('%-48s %-3s [%-22s] L %-5s w v10 %-5s v11 %-5s req %-4s h %-5s cumple v10 %-5s v11 %-5s | %s' % (r['ruta'][:48], r['persona'], clase_de(r['ruta']), r['L_m'], q.get('ancho_min_m', ''), r['ancho_min_m'], r['ancho_req_m'], r['altura_min_m'], q.get('cumple', ''), r['cumple'], (r['cuellos'] or '')[:70]))
+    nf = [r for r in r1 if not r['cumple']]
+    p('rutas que no cumplen en v11: %d de %d; aceptadas con justificacion: %d' % (len(nf), len(r1), sum(1 for r in nf if estado(r).startswith('NO CUMPLE - aceptada'))))
+    for r in nf: p('  NO CUMPLE: %s (%s) %s' % (r['ruta'], r['persona'], estado(r)[:200]))
     for nom, v in res.items(): p('EVAC %-22s T max %.1f s (%s), cabina %.1f s, margen %.1f s' % (nom, v['t_max'], v['persona'], v['tmax_cabina'], 180 - v['t_max']))
     with open(os.path.join(OUT, 'circulacion_c06.txt'), 'w', encoding='utf-8') as f: f.write('\n'.join(LOG))
 

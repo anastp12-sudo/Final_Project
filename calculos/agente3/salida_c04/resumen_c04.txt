@@ -10,21 +10,21 @@ pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libr
   TF_E: V bruto 2.23 m3, centroide (3.84, 2.30, 1.40)
   TF_B: V bruto 2.23 m3, centroide (3.84, -2.30, 1.40)
   TAD: V bruto 0.59 m3, centroide (11.70, 1.09, 0.70)
-  TAN: V bruto 0.55 m3, centroide (10.75, -1.10, 0.70)
-  TAG: V bruto 0.59 m3, centroide (11.70, -1.09, 0.70)
+  TAN: V bruto 0.59 m3, centroide (11.70, -1.09, 0.70)
+  TAG: V bruto 0.55 m3, centroide (10.75, -1.10, 0.70)
   TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
   TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
   TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
 combustible: zonas laterales E2 = 4.45 m3 brutos (2 x 2.23) -> con 5 % de estructura/expansion 4.23 m3 vs 4,30 m3 (A4-11, informativo: zona bruta completa; el tanque final v9 de 4 315 L utiles x 2,5-5,15 con cofferdam se verifica en la fila Combustible cabe en E2): zona completa insuficiente: se usa el tanque final con cofferdam (no es defecto)
 --- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
-paso entre filas 1.020 m = 620 (ocupacion) + 400 mm (entre personas) >= 120 mm al respaldo siguiente: OK
+paso entre filas 1.120 m = 620 (ocupacion) + 500 mm (entre personas) >= 120 mm al respaldo siguiente: OK
 pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.71, entre tripulantes 0.70 (escotilla abierta) / 1.43 (cerrada), frente a consola 0.73 (todos >= 0,70): OK
 altura libre interior: 2.00 m (piso 2.95 -> cielorraso 4.95) >= 1,98: OK
 umbral de puertas exteriores (piso de cabina - cubierta) en puertas (x=7,5 y 10,55) 0.492 m >= 0,45 m (Ord. 4.5, Rio de la Plata exterior); puerta de popa 0,50 m (reduccion permitida 50 mm en mamparo popel)
 salidas: puertas popa (crujia) y laterales x=10.55 (0,70 x 1.95 m, abren hacia afuera), ventanas de escape a proa x 11,50-12,10 (0,60 x 0,80), techo 0,36 m2: OK
 --- Visibilidad desde el puesto del patron (ojos x=11.10 z=4.50): altura minima visible sobre cubierta [m]
   hacia proa: {'14.0': 0.772, '15.0': 0.332, '16.0': -0.116, '17.0': -0.578, '18.0': -1.057, '19.5': -1.817}
-  hacia popa: {'0.5': -0.078, '1.5': 0.135, '3.0': 0.45, '5.0': 0.857, '7.0': 1.254}
+  hacia popa: {'0.5': -0.002, '1.5': 0.204, '3.0': 0.508, '5.0': 0.9, '7.0': 1.283}
   => cabeza y torso de personas de pie (altura 1,0-1,7 m) visibles en toda el area de proa (x>=14) y de popa (x<=7); los pies quedan ocultos en los primeros metros: refuerzo con camara de popa y ventanas laterales bajas
 --- Cubierta --- anchos libres de pasillo lateral (de cabina a pasamanos/trancanil): [(3.5, 2.898), (6.0, 2.9), (7.5, 1.3), (10.0, 1.3), (12.0, 1.275), (13.0, 1.226)]
 minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
