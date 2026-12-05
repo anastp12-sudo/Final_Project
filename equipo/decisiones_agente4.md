@@ -537,7 +537,7 @@ Lectura: de 11,2 a 9,75 L/MN (−13 %) es **política de diseño** (margen 15 % 
 - Sensibilidades abiertas: η_o real (C2: diagrama de hélice), curva de consumo específico del motor elegido a 50–100 % (pedido), Δ y Lw del BWB (pedido). Si C2 da η_o ≥ 0,65 el MCR requerido bajaría ≈ 11 %, pero se decide recién con hélice diseñada.
 - Estado: **propuesta**.
 
-## Valores canónicos C0 **v3** (= v2 sin cambios + 2 filas informativas; el Agente 5 usa estos)
+## [SUPERADA por v7 FINAL] Valores canónicos C0 **v3** (= v2 sin cambios + 2 filas informativas; el Agente 5 usa estos)
 Todas las filas C0-01…C0-15 de la tabla v2 **se mantienen** (incluida C0-08 = 11,2 L/MN de diseño). Se agregan:
 | ID | Variable | Valor | Condición / definición | Fuente |
 |---|---|---|---|---|
@@ -618,7 +618,7 @@ Total **+0,509 t**. Posible solapamiento: la habilitación vigente ya lleva un g
 Efecto: Δ +1,4 %, T +6–7 mm, LCG +0,015 m (+0,08 % Lw), KG +0,014 m: todo menor que los umbrales de A3 (±5 %); no hay que rehacer el casco. Calado del BWB: 1,4 m "máximo" vs nuestro 1,15 m con apéndices (+0,007 m): lo ve A3 (R-07/C1). Pendiente: coordenadas finales de A3 ("Para el Agente 4"); si las cuchetas reemplazan butacas, descontar ≈ 0,05 t.
 - Estado: **propuesta**.
 
-## Valores canónicos C0 **v4-prov** (cambian respecto de v3; confirma A3 con coordenadas)
+## [SUPERADA por v7 FINAL] Valores canónicos C0 **v4-prov** (cambian respecto de v3; confirma A3 con coordenadas)
 | ID | Variable | Valor | Nota |
 |---|---|---|---|
 | C0-01 | Δ plena carga / salida / llegada | 35,74 / 35,29 / 32,18 t | A4-26 |
@@ -665,7 +665,7 @@ Cargas [EST] en `cierre_v5.py` (tabla completa en la salida). Sistema 24 V CC + 
 - **Cocina**: 2,4 kW pico exigen **inversor/cargador 3 kVA** (el de 2 kVA de A4-26 era corto) y banco de servicio 24 V 200 Ah (4,8 kWh nominales; 3,8 útiles al 80 %: 1 comida + ≈ 7 h de hotel de 0,36 kW con motores parados). Regla de uso: dos zonas solo con motores en marcha (a ralentí ≈ 35 % de corriente: 1,4 kW, **no alcanza** para 2,3 kW sostenidos: una zona + banco) o con toma de muelle 230 V/16 A (3,7 kW). Ord. 4.9.2 permite usar una de las baterías de arranque para servicios; **se prefiere banco de servicio independiente** (ya incluido en los 0,100 t) para no comprometer el arranque (4.9.1) ni la reserva exclusiva de radio (4.9.2). Baterías fuera de E3 y de espacios de acomodación (4.9.7): ubicación a fijar por A3 (pendiente).
 - **Si el armador exige cocina + climatización prolongadas con motores parados**: ≈ 2,3 kW medios (pico 4,0 kW) ⇒ grupo de 6 kW (7,5 kVA), 250–300 kg [EST], **no incluido** en peso ni arreglo. Fuente: ninguna en `fuentes/` (pedido a A2); son estimaciones de C0, no dimensionamiento.
 
-## Valores canónicos C0 **v5 (FINAL)** (tabla única para el informe; reemplaza v1–v4; en conflicto con cualquier valor previo prima esta)
+## [SUPERADA por v7 FINAL] Valores canónicos C0 **v5 (FINAL)** (tabla única para el informe; reemplaza v1–v4; en conflicto con cualquier valor previo prima esta)
 | ID | Variable | Valor | Origen |
 |---|---|---|---|
 | C0-01 | Δ plena carga / salida / llegada (10 %) | **35,80 / 35,38 / 32,31 t** | A4-27/28 |
@@ -766,3 +766,61 @@ Propongo no tunelar; A3 (A3-30) ya había anticipado "reduce aún más la cobert
 
 ## Pedidos al Agente 2
 Verificar Adkins & Liebeck 1994 y la fórmula de Keller; curvas Burrill y Gawn/B-series; Gerr Tabla 7-1 (huelgos); efecto del ángulo de eje sobre η_o (Gutsche/Boswell); ratios y alturas de reductor ZF 665 (directo/angular) y rpm nominales del DI13/D16MH.
+
+---
+# A4-37…A4-39 – Confirmación de A3-48/49/50, tanque de 4 150 L y "cierre v7 (FINAL C0)" (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/tanques && python3 -I run_tanques.py && python3 -I cierre_tanques.py`; luego `cd ../cierre_v7 && python3 -I cierre_v7.py` (salida `cierre_v7/salida/cierre_v7.txt`; deriva de `cierre_v6.py` sin editarlo). `layout_A4.py`: `LUTIL_COMB` 4 083 → **4 150 L** y tanque `x 2,5–5,05 m`.
+
+## A4-37 | C2 / C0.4 | Confirmo A3-48 (ψ ≈ 15° [EST] provisional) y A3-49 (sin túnel ni pocket) (estado: **acordada con Agente 3**, revisión en C2)
+- **A3-48 confirmada**: motores en y 1,10 m, reductor angular, ψ ≈ 15° (R de A4-32: 15,1–15,2°). Coincido con el hallazgo (elevación + trimado dominan; la planta suma en cuadratura; ninguna reubicación gana > 0,4°). Condiciones: (1) pérdida 0,25 %/° = **[EST] de A4 sin fuente** (F16 no accesible; pedido a A2 vigente): ≈ 3,7 % de η_o, contenida en el rango 0,58–0,62 con el que se dimensiona (se diseña con 0,58 = extremo conservador, y 0,62 solo se usa para el consumo esperado); (2) la métrica es la de `helice_tunel.inclinacion`, no hay otra aceptable en `fuentes/`; (3) **revisión en C2** con hélice real y confirmación del fabricante (descenso 0,30 m: −0,8°, [EST 0,20–0,30]); no pasar de ψ ≈ 15° sin esa verificación. El criterio "≤ 10°" queda reducido a la elevación (8,9–9,0°).
+- **A3-49 confirmada**: sin túnel y **pocket descartado** (cobertura 0,17 D a cambio de −2° de ψ, +0,5 % de η_o [EST] y +0,8–2 % de R [EST]). La reserva geométrica T20 (A4-32) y el pocket de A3-49 quedan solo como espacio reservado, no modelado.
+- **A3-50 confirmada**: D 0,90 m, hub (1,30; ±1,75; 0,215), eje 9,0° (A3) vs 8,9° (A4): diferencia por redondeo de z de brida, sin efecto. Calado navegacional 1,215 m estático / 1,253 m con flotación trimada. Cobertura 0,35 D (estática) – 0,39 D (trimada) queda como excepción justificada.
+- A3-51/52: sin objeción; las masas y x/y/z de motores no cambian (cierre v6 reproducido por v7, ver A4-38).
+
+## A4-38 | C0.4.3 / C0.4.6 | Tanque de combustible 4 150 L y cierre v7 (FINAL C0) (estado: **acordada con Agente 3** en lo geométrico)
+- **Tanques**: COMB_ES/BR x 2,50–5,05 m (cofferdam a BH2 0,45 m), y 1,95–3,20, z 0–**1,949** m (zona A3: z ≤ 1,95: cumple por 1 mm), V geométrico 2 216,8 L, **útil 2 075,0 L c/u = 4 150,0 L**, 1,791 t c/u (a 98 %), centroide x 3,79, y ±2,36, z 1,44 (v6 suponía x 3,76: efecto < 0,001 m en LCG). En v7 el combustible extra ya está en el tanque (se elimina `COMB_extra_v6` para no duplicar). `tanques_c04_A3.csv` de A3 pasa a 4 150 L al regenerarse (A3 debe volver a correr `c04_cierre_trim.py`).
+- **Cierre v7 = v6** (diferencias ≤ 0,001 t, ≤ 3 mm, ≤ 0,004 m): plena carga Δ **36,075 t**, LCG 8,183 m (0,4196 Lw), KG 1,826 m; T(Lw/2) 0,988 m. Modo SUMA (A4-27/36).
+- **Definición de T** (A4-33): **T de diseño = calado a Lw/2 con asiento (media de Tpp y Tpr)** = 0,988 m; Tpp 1,028 / Tpr 0,949 m (asiento 7,9 cm por popa). Referencia hidrostática sin asiento 0,98 m (solo KMt/curvas). Calado navegacional 1,253 m.
+- **Potencia**: R 42,3 kN; P_E 457 kW; P_B 830 (calma) / 954 kW (+15 %); MCR req. 1 060 kW (+2,1 % vs 1 038; con η_o 0,62: 992 kW, −4,5 %) ⇒ **se mantiene 2 × 519 kW**; V al 90 % MCR 22,8 kn calma / 20,7 con mar. **Consumo de diseño 11,49 L/MN = 241 L/h**; esperado 8,91 L/MN = 187 L/h.
+- **Autonomía 21 kn**: 4 150 L ⇒ **361 MN**; con reserva 20 % **301 MN ≥ 300 MN**; reserva real sobre 300 MN **20,4 %** (4 150 vs 3 447 L). Margen de 1 mm en altura del tanque y de 0,4 pt en reserva: sin holgura para nuevos aumentos de consumo; si el MCR requerido sube, hay que ampliar el tanque (la zona A3 admite hasta x 5,4 m).
+
+## A4-39 | C0.4.6 | Autonomía vs velocidad recalculada (reemplaza la escalada [aprox.] de A3) (estado: **propuesta**)
+Δ/LCG/KG v7 plena carga, Savitsky acotado, η_o 0,58, +15 % de mar, sfoc 0,215 kg/kWh (×1,05 bajo 60 % MCR: **[EST] heredado de A3, sin curva de fabricante**), 4 150 L:
+| V kn | R kN | P_B serv kW | % MCR | L/MN | autonomía MN | con reserva 20 % MN | reserva en 350 MN |
+|---|---|---|---|---|---|---|---|
+| 21,0 | 42,3 | 954 | 92 | 11,49 | 361 | 301 | 3 % |
+| 17,0 | 39,4 | 718 | 69 | 10,68 | 389 | 324 | 11 % |
+| **15,5** | 38,4 | 638 | 62 | **10,42** | **398** | **332** | **14 %** |
+| 15,0 | 38,1 | 613 | 59 | 10,85 | 382 | 319 | 9 % |
+- **A 15,5 kn: 398 MN (332 MN con reserva 20 %)** (A3 escalado: ≈ 396 / 325). El escalón a 15,0 kn es artefacto de la penalidad de sfoc 5 % bajo 60 % MCR [EST]. Savitsky con Cv < 1,2 (V < 16,5 kn) está en el borde de validez y no capta la "joroba" de resistencia: **esta fila es orientativa (±20–30 %)**. Un tramo de 350 MN en un solo tramo queda con 3–14 % de reserva: requiere escala de reabastecimiento (nota de A3 vigente).
+
+## Valores canónicos C0 **v7 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v6**; en conflicto con cualquier valor previo prima esta)
+| ID | Variable | Valor | Origen |
+|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada (10 %) | **36,08 / 35,65 / 32,53 t** | A4-38 |
+| C0-02 | Rosca (margen 15 % = 3,968 t) / porte bruto | 30,42 t / 5,65 t (36,08 − 30,42) | A4-36/38 |
+| C0-03 | T de diseño = calado a Lw/2 con asiento (plena carga) | **0,988 m** (Tpp 1,028 / Tpr 0,949); T hidrostático sin asiento 0,98 m (∇ 34,03 m³); calado navegacional 1,253 m | A4-33/38 |
+| C0-04 | LCG (plena / salida / llegada) | 8,183 / 8,175 / 8,613 m = 0,420 / 0,419 / 0,442 Lw | A4-38 |
+| C0-05 | LCG − LCB | −0,194 / −0,207 / +0,206 m (−1,00 / −1,06 / +1,05 % Lw) | A4-38 |
+| C0-06 | Asiento | 7,9 / 8,3 cm por popa / 6,9 cm por proa | A4-38 |
+| C0-07 | KG | 1,826 / 1,840 / 1,865 m | A4-38 |
+| C0-08 | KMt (casco P1, T 0,98 m) | 4,668 m | A3-35 |
+| C0-09 | GMt sólido sin / con asiento (plena / salida / llegada) | 2,85 / 2,99 · 2,83 / 2,98 · 2,76 / 2,64 m (con SL ≈ igual) | A4-38 |
+| C0-10 | Resistencia y potencia a 21 kn | R 42,3 kN; P_E 457 kW; P_B 830 kW (calma) / 954 kW (+15 %); MCR req. 1 060 kW | A4-38 |
+| C0-11 | Potencia instalada | **2 × 519 kW = 1 038 kW** (MCR req. +2,1 %; con η_o 0,62: −4,5 %); V al 90 % MCR 22,8 kn calma / 20,7 kn con +15 % | A4-36/38 |
+| C0-12 | Consumo de diseño / esperado | 11,49 L/MN = 241 L/h / 8,91 L/MN = 187 L/h | A4-38 |
+| C0-13 | Combustible útil / autonomía a 21 kn | **4 150 L** (2 × 2 075) / **361 MN (301 MN con reserva 20 %; reserva real 20,4 % sobre 300 MN)** | A4-38 |
+| C0-13b | Autonomía a 15,5 kn | 398 MN (332 con reserva 20 %), 10,42 L/MN; orientativa | A4-39 |
+| C0-14 | Habilitación nueva + electricidad | 0,581 t + 0,100 t, sumadas a rosca | A4-36 |
+| C0-15 | Eléctrico | media 1,9 kW navegando; cocina 2,4 kW pico; 2 alternadores 24 V 100 A; inversor 3 kVA; banco 24 V 200 Ah; sin grupo electrógeno | A4-29 |
+| C0-16 | Tanques de agua | dulce 200 L / negras 120 L / grises 100 L | A3-37 |
+| C0-17 | Hélice / eje | sin túnel; D 0,90 m, 5 palas, ≈ 850 rpm (i ≈ 2,5), hub (1,30; ±1,75; 0,215); motores y 1,10; eje 9,0° (elevación); **ψ ≈ 15° [EST] provisional, verificar en C2** | A4-30/32/37 |
+
+## Puntos NO cerrados (v7)
+1. Masas [EST] de habilitación/electricidad (sin fuente; cubiertas por el margen 15 %). 2. ψ ≈ 15° y pérdida 0,25 %/° [EST]; η_o 0,58–0,62 (C2). 3. sfoc a carga parcial ×1,05 [EST] y Savitsky bajo Cv 1,2 (fila 15,5 kn). 4. Altura del tanque 1,949 m vs 1,95 m (1 mm). 5. Ubicación de baterías (4.9.7), interpretación PNA de "alojamiento" (4.8.3), alternadores y HVAC [EST] (A4-29).
+
+## Debate con Agente 3 (A3-48…52)
+A4 → A3: confirmo A3-48/49/50 (A4-37); aplicado `LUTIL_COMB` 4 150 L y x 2,5–5,05 m (z2 1,949 m); A3 debe regenerar `tanques_c04_A3.csv`, `c04_cierre_trim.py`, `c04_autonomia.py` (que aún usa 4 083 L y la escalada) y `c04_valores_finales.py` leyendo `cierre_v7/salida/cierre_v7.txt` (hoy lee v6). Estado: **acordada A4; pendiente de que A3 regenere sus salidas**.
+
+## Pedidos al Agente 2 (v7)
+Sin nuevos; siguen vigentes: descenso del eje de reductores angulares y ángulo máximo del fabricante, efecto ψ → η_o (Gutsche/Boswell), curva de sfoc a carga parcial del DI13/D16MH.

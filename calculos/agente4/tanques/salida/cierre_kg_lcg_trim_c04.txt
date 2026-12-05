@@ -1,61 +1,61 @@
 Centros de rosca y de porte bruto no liquido: propuestos por A3 en arreglo_general.json (centros_propuestos_t)
-Rosca con los centros usados: 29.639 t; LCG 8.566 m = 0.4393 Lw; KG 1.831 m  (A4-08: 8,19 m = 0,420 Lw; KG 1,72 m)
+Rosca con los centros usados: 29.248 t; LCG 8.563 m = 0.4391 Lw; KG 1.814 m  (A4-08: 8,19 m = 0,420 Lw; KG 1,72 m)
 Grupo de maquinaria/electricidad (5.50 t): mover 1,0 m a popa cambia el LCG en -0.81 % Lw (referido a 35 t)
 === Alternativa de reparto de combustible (opcion B): fraccion f en un tanque central bajo el piso del pasillo de la sala de maquinas (E3) ===
 f central LCG sal. /Lw dif sal. %Lw LCG lleg. /Lw dif lleg. %Lw asiento lleg. cm (+ proa) V centro L x centro
-     0.00       0.4190        -1.10        0.4418         +1.05                       7.1          0      nan
-     0.25       0.4229        -0.71        0.4422         +1.09                       7.4       1037     6.75
-     0.40       0.4262        -0.38        0.4426         +1.13                       7.6       1659     7.19
-     0.50       0.4287        -0.13        0.4429         +1.15                       7.8       2073     7.47
+     0.00       0.4184        -1.16        0.4416         +0.99                       6.9          0      nan
+     0.25       0.4224        -0.76        0.4421         +1.03                       7.2       1054     6.77
+     0.40       0.4258        -0.42        0.4425         +1.07                       7.5       1686     7.21
+     0.50       0.4283        -0.17        0.4428         +1.10                       7.7       2107     7.50
 
 === Cierre de KG / LCG / trimado con posiciones reales de tanques (ejes A3: x desde espejo + proa; z desde linea base) ===
 Fuente de geometria de tanques: A3. LCB de diseno A3-19: 8,096 m (0,4152 Lw) a T 0,98 m, asiento 0.
 
 Plena carga de diseno (consumibles 100 %, residuos 100 %)
-  Delta 35.234 t | LCG 8.179 m = 0.4195 Lw | TCG -0.000 m | KG 1.838 m | sum(rho*I_T) 0.000 t m (corr. GM 0.0 cm)
-  equilibrio: T(x=Lw/2) 0.978 m; asiento +0.235 gr = +8.0 cm (+ por popa; negativo = por proa); Tpp 1.018 / Tpr 0.938 m; LCB a T sin asiento 8.386 m -> LCG-LCB -0.207 m = -1.06 % Lw; trim por MTC -7.7 cm (+ por proa)
-  KMt 4.834 m; GMt solido 2.996 m; con superficie libre 2.996 m; escora por TCG -0.01 gr (+ estribor)
+  Delta 34.901 t | LCG 8.167 m = 0.4188 Lw | TCG -0.000 m | KG 1.820 m | sum(rho*I_T) 0.000 t m (corr. GM 0.0 cm)
+  equilibrio: T(x=Lw/2) 0.973 m; asiento +0.262 gr = +8.9 cm (+ por popa; negativo = por proa); Tpp 1.017 / Tpr 0.928 m; LCB a T sin asiento 8.392 m -> LCG-LCB -0.225 m = -1.15 % Lw; trim por MTC -8.7 cm (+ por proa)
+  KMt 4.815 m; GMt solido 2.995 m; con superficie libre 2.995 m; escora por TCG -0.01 gr (+ estribor)
   FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.4 cm de GM [no adoptado; ver nota]
 
 Salida (consumibles 100 %, residuos 0 %)
-  Delta 34.810 t | LCG 8.171 m = 0.4190 Lw | TCG +0.005 m | KG 1.853 m | sum(rho*I_T) 0.000 t m (corr. GM 0.0 cm)
-  equilibrio: T(x=Lw/2) 0.972 m; asiento +0.247 gr = +8.4 cm (+ por popa; negativo = por proa); Tpp 1.014 / Tpr 0.930 m; LCB a T sin asiento 8.391 m -> LCG-LCB -0.219 m = -1.13 % Lw; trim por MTC -8.1 cm (+ por proa)
-  KMt 4.834 m; GMt solido 2.982 m; con superficie libre 2.982 m; escora por TCG +0.09 gr (+ estribor)
+  Delta 34.477 t | LCG 8.160 m = 0.4184 Lw | TCG +0.005 m | KG 1.835 m | sum(rho*I_T) 0.000 t m (corr. GM 0.0 cm)
+  equilibrio: T(x=Lw/2) 0.967 m; asiento +0.275 gr = +9.4 cm (+ por popa; negativo = por proa); Tpp 1.014 / Tpr 0.920 m; LCB a T sin asiento 8.398 m -> LCG-LCB -0.238 m = -1.22 % Lw; trim por MTC -9.2 cm (+ por proa)
+  KMt 4.815 m; GMt solido 2.980 m; con superficie libre 2.980 m; escora por TCG +0.09 gr (+ estribor)
   FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.4 cm de GM [no adoptado; ver nota]
 
 Media carga (consumibles 50 %, residuos 50 %)
-  Delta 33.082 t | LCG 8.408 m = 0.4312 Lw | TCG -0.000 m | KG 1.856 m | sum(rho*I_T) 0.351 t m (corr. GM 1.1 cm)
-  equilibrio: T(x=Lw/2) 0.958 m; asiento +0.009 gr = +0.3 cm (+ por popa; negativo = por proa); Tpp 0.959 / Tpr 0.956 m; LCB a T sin asiento 8.402 m -> LCG-LCB +0.006 m = +0.03 % Lw; trim por MTC +0.2 cm (+ por proa)
-  KMt 4.663 m; GMt solido 2.807 m; con superficie libre 2.796 m; escora por TCG -0.00 gr (+ estribor)
+  Delta 32.720 t | LCG 8.400 m = 0.4308 Lw | TCG -0.000 m | KG 1.837 m | sum(rho*I_T) 0.356 t m (corr. GM 1.1 cm)
+  equilibrio: T(x=Lw/2) 0.952 m; asiento +0.028 gr = +1.0 cm (+ por popa; negativo = por proa); Tpp 0.957 / Tpr 0.947 m; LCB a T sin asiento 8.412 m -> LCG-LCB -0.012 m = -0.06 % Lw; trim por MTC -0.4 cm (+ por proa)
+  KMt 4.636 m; GMt solido 2.798 m; con superficie libre 2.787 m; escora por TCG -0.00 gr (+ estribor)
   FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.5 cm de GM [no adoptado; ver nota]
 
 Llegada (consumibles 10 %, residuos 100 %)
-  Delta 31.741 t | LCG 8.615 m = 0.4418 Lw | TCG -0.005 m | KG 1.878 m | sum(rho*I_T) 0.167 t m (corr. GM 0.5 cm)
-  equilibrio: T(x=Lw/2) 0.946 m; asiento -0.194 gr = -6.6 cm (+ por popa; negativo = por proa); Tpp 0.913 / Tpr 0.979 m; LCB a T sin asiento 8.410 m -> LCG-LCB +0.205 m = +1.05 % Lw; trim por MTC +7.1 cm (+ por proa)
-  KMt 4.517 m; GMt solido 2.638 m; con superficie libre 2.633 m; escora por TCG -0.11 gr (+ estribor)
-  FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.5 cm de GM [no adoptado; ver nota]
+  Delta 31.356 t | LCG 8.612 m = 0.4416 Lw | TCG -0.005 m | KG 1.860 m | sum(rho*I_T) 0.169 t m (corr. GM 0.5 cm)
+  equilibrio: T(x=Lw/2) 0.940 m; asiento -0.183 gr = -6.2 cm (+ por popa; negativo = por proa); Tpp 0.909 / Tpr 0.971 m; LCB a T sin asiento 8.423 m -> LCG-LCB +0.189 m = +0.97 % Lw; trim por MTC +6.8 cm (+ por proa)
+  KMt 4.484 m; GMt solido 2.625 m; con superficie libre 2.619 m; escora por TCG -0.11 gr (+ estribor)
+  FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.6 cm de GM [no adoptado; ver nota]
 
 Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)
-  Delta 32.324 t | LCG 8.536 m = 0.4378 Lw | TCG -0.004 m | KG 1.864 m | sum(rho*I_T) 0.216 t m (corr. GM 0.7 cm)
-  equilibrio: T(x=Lw/2) 0.951 m; asiento -0.118 gr = -4.0 cm (+ por popa; negativo = por proa); Tpp 0.931 / Tpr 0.971 m; LCB a T sin asiento 8.406 m -> LCG-LCB +0.130 m = +0.67 % Lw; trim por MTC +4.6 cm (+ por proa)
-  KMt 4.573 m; GMt solido 2.709 m; con superficie libre 2.702 m; escora por TCG -0.09 gr (+ estribor)
+  Delta 31.947 t | LCG 8.531 m = 0.4375 Lw | TCG -0.004 m | KG 1.846 m | sum(rho*I_T) 0.220 t m (corr. GM 0.7 cm)
+  equilibrio: T(x=Lw/2) 0.946 m; asiento -0.105 gr = -3.6 cm (+ por popa; negativo = por proa); Tpp 0.928 / Tpr 0.964 m; LCB a T sin asiento 8.418 m -> LCG-LCB +0.113 m = +0.58 % Lw; trim por MTC +4.2 cm (+ por proa)
+  KMt 4.543 m; GMt solido 2.697 m; con superficie libre 2.690 m; escora por TCG -0.10 gr (+ estribor)
   FSM conservador (tanques al 98 % con la superficie libre de la camara de expansion): 1.5 cm de GM [no adoptado; ver nota]
 
 --- Potencia con LCG/KG/Delta de la condicion de plena carga (Savitsky acotado, geometria real b 5,15; beta 19,1; rocker) ---
-  MCR requerida 1039 kW vs 1 038 kW adoptada (A4-10): +0.1 % ; trimado Savitsky 4.06 gr; Lk/Lw 1.00; Delta 35.23 t
+  MCR requerida 1029 kW vs 1 038 kW adoptada (A4-10): -0.9 % ; trimado Savitsky 4.03 gr; Lk/Lw 1.00; Delta 34.90 t
 
 --- Consumo asimetrico del combustible (salida; un tanque 100 %, otro 50 %) ---
   ES 100 % / BR 100 %: TCG +0.005 m -> escora +0.09 gr (GM con SL 2.98 m) -> operar con consumo alternado/crossfeed
-  ES 100 % / BR  50 %: TCG +0.067 m -> escora +1.29 gr (GM con SL 2.98 m) -> operar con consumo alternado/crossfeed
-  ES 100 % / BR  10 %: TCG +0.119 m -> escora +2.28 gr (GM con SL 2.98 m) -> operar con consumo alternado/crossfeed
+  ES 100 % / BR  50 %: TCG +0.069 m -> escora +1.32 gr (GM con SL 2.98 m) -> operar con consumo alternado/crossfeed
+  ES 100 % / BR  10 %: TCG +0.122 m -> escora +2.34 gr (GM con SL 2.98 m) -> operar con consumo alternado/crossfeed
 
 --- Superficie libre maxima de cada tanque (barrido de nivel, vertical) ---
-  COMB_ES          max rho*I_T = 0.146 t m a 97 % de llenado
-  COMB_BR          max rho*I_T = 0.146 t m a 97 % de llenado
+  COMB_ES          max rho*I_T = 0.149 t m a 97 % de llenado
+  COMB_BR          max rho*I_T = 0.149 t m a 97 % de llenado
   ACEITE_LIMPIO    max rho*I_T = 0.023 t m a 2 % de llenado
   ACEITE_SUCIO     max rho*I_T = 0.023 t m a 2 % de llenado
   SENTINAS_LODOS   max rho*I_T = 0.024 t m a 36 % de llenado
-  AGUA_DULCE       max rho*I_T = 0.049 t m a 71 % de llenado
+  AGUA_DULCE       max rho*I_T = 0.049 t m a 67 % de llenado
   AGUAS_NEGRAS     max rho*I_T = 0.047 t m a 95 % de llenado
-  AGUAS_GRISES     max rho*I_T = 0.032 t m a 95 % de llenado
-  Ambos tanques de combustible a su maximo: 0.292 t m -> d(GM) = 0.8 cm (Delta 34.8 t)
+  AGUAS_GRISES     max rho*I_T = 0.033 t m a 95 % de llenado
+  Ambos tanques de combustible a su maximo: 0.298 t m -> d(GM) = 0.9 cm (Delta 34.5 t)

@@ -12,7 +12,7 @@ RUTA_A3 = os.path.join(HERE, "..", "..", "agente3", "salida_c04", "arreglo_gener
 
 # ---- Requisitos de volumen (ver decisiones_agente4.md A4-13) ---------------------------------------
 RHO_GASOIL, RHO_ACEITE, RHO_AGUA = 0.85, 0.89, 1.000
-LUTIL_COMB = 4083.0            # L aprovechables (A4-11: 300 MN a 21 kn, P_B servicio 934 kW, sfoc 0,215 kg/kWh de fichas, reserva 20 %)
+LUTIL_COMB = 4150.0            # L aprovechables (A4-35/A4-37: 300 MN a 21 kn, 11,49 L/MN diseno, reserva >= 20 %; antes 4 083 L)
 F_ESTR, LLEN, INUTIL = 0.97, 0.98, 0.015
 V_GEOM_COMB = LUTIL_COMB / 1000 / (F_ESTR * (LLEN - INUTIL))        # m3 geometricos totales (ambos tanques)
 
@@ -77,7 +77,7 @@ def construir_A3(D, f_central=0.0):
     zonas = {z["id"]: z for z in D["tanques"]}
     T, S = [], []
     kf = dict(fluido="gasoil", rho=RHO_GASOIL, material="Al 5083-H116 integral (chapa del casco/mamparos)")
-    zf = zonas["TF_E"]; x1f, x2f = 2.5, 5.0
+    zf = zonas["TF_E"]; x1f, x2f = 2.5, 5.05
     z2 = _dimensionar("COMB_ES", "z2", (0.95, 2.2), V_GEOM_COMB * (1 - f_central) / 2, x1=x1f, x2=x2f, y1=zf["y_interior"], y2=zf["y_exterior_max"], z1=0.0, **kf)
     T.append(Espacio("COMB_ES", x1f, x2f, zf["y_interior"], zf["y_exterior_max"], 0.0, z2, **kf, nota="zona TF_E de A3 recortada a x 2,5-5,0 (cofferdam al BH2); lateral contra el costado"))
     T.append(Espacio("COMB_BR", x1f, x2f, -zf["y_exterior_max"], -zf["y_interior"], 0.0, z2, **kf, nota="zona TF_B de A3"))
