@@ -67,7 +67,7 @@ ESP = [  # id, nombre, x0, x1, z_piso (plan), uso
     ('E1', 'Local de servomotor y timones', 0.0, 2.0, 1.00, 'servo hidraulico x2 (circuitos independientes), vastagos de timon, bomba de emergencia, luz y salida por escotilla de cubierta de popa'),
     ('E2', 'Local de auxiliares y tanques de combustible', 2.0, 5.5, 0.90, 'tanques laterales de combustible (zona), grupo electrogeno, 4 baterias (2 por motor, Ord. 4.9), tableros, tanque de aceite, CO2/extincion fija'),
     ('E3', 'Sala de maquinas', 5.5, 10.0, 0.70, '2 motores clase DI13/D16 + reductores, ventilacion, filtros Racor; pasillo central 1,1 m entre motores'),
-    ('E4', 'Alojamiento (2 cuchetas) y local de servicios (bajo cabina)', 10.0, 14.0, 0.38, '2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,38 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique'),
+    ('E4', 'Alojamiento (2 cuchetas) y local de servicios (bajo cabina)', 10.0, 14.0, 0.36, '2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique'),
     ('E5', 'Panol de proa', 14.0, 18.0, 1.00, 'panol (estachas, defensas, repuestos), acceso por escotilla de cubierta'),
     ('E6', 'Pique de proa y caja de cadenas', 18.0, 20.89, 1.40, 'caja de cadenas (ancla, 40 m de cadena [EST]), pique de colision; vacio'),
 ]
@@ -90,8 +90,8 @@ def zh(x, y):
     """cota z del fondo del casco (forro) a la distancia y de crujia en la seccion x"""
     return zk(x) + (zc(x) - zk(x)) * min(abs(y), hc(x)) / hc(x)
 X_PR, Y_PR = 1.30, 1.75       # centro de helice (y reducido de 1,90 a 1,75: menor toe-out y fondo mas bajo => helice mas sumergida)
-DPROP = 0.85                  # [EST] tentativo C2 (A4: 0,85 m, Z=5)
-CLEAR_HEL = 0.12              # luz minima casco-pala (>= 0,14 D) [EST, C2 la verifica]
+DPROP = 0.90                  # A3-48 / A4-30,32: D 0,90 m, Z=5, ~850 rpm (antes 0,85 m); [EST] C2 lo fija con el diagrama del fabricante
+CLEAR_HEL = 0.136             # A3-48 / A4-32: luz casco-pala 0,136 m = 15 % D (orientativo 15-20 % D, F18 sin verificar); hub z = 0,215 (antes 0,256 con D 0,85 y 0,12)
 Z_PR = zh(X_PR, Y_PR) - CLEAR_HEL - DPROP / 2
 X_FL, Y_FL = 6.0, 1.10        # brida de salida del reductor (extremo de popa del conjunto), y del eje de cada motor
 MOT = dict(L=2.5, W=1.10, H=1.45, dx0=X_FL, kw=520, SUMP_W=0.60, SUMP_H=0.55)   # clase Scania DI13 / Volvo D16 + ZF 665 [EST: 2,3-2,6 m con reductor]; SUMP_H = eje cigueñal sobre fondo del carter [EST]
@@ -239,7 +239,7 @@ cocina = dict(x0=XC0 + 0.05, x1=XC0 + 1.0, y0=0.45, y1=1.45, h_mesada=0.90, fond
 panol_cab = None
 # ALOJAMIENTO: 2 cuchetas bajo cubierta en E4 (x 10,2-12,2), una por banda; acceso por escalera desde la cabina; escotilla de escape a cubierta
 H_VIGA = 0.09             # alto de la viga de cubierta [EST] (aluminio, bulárcama/long.)
-Z_PISO_E4 = 0.38          # piso central rebajado del alojamiento (|y| <= 0,55)
+Z_PISO_E4 = 0.36          # A3-48 (obs. 2 de A7): piso central rebajado del alojamiento (|y| <= 0,55); antes 0,38 (h libre minima 1,981 m en x 10,0); ahora >= 2,00 m
 Y_PAS = 0.55              # semi-ancho del pasillo central rebajado
 CUCH_L, CUCH_B = 2.00, 0.75           # colchon (>= 1,90 x 0,70, criterio de Ana)
 Z_BASE_CUCH, ESP_COLCHON = 1.00, 0.10
@@ -250,7 +250,7 @@ for q in cuchetas:
     xm = 0.5 * (q['x0'] + q['x1']); q['libre_sobre_colchon'] = r2(min(zd(x) for x in np.linspace(q['x0'], q['x1'], 9)) - H_VIGA - q['z_colchon'])
     q['semimanga_casco_a_z_colchon'] = r2(min(hy(x, q['z_colchon']) for x in np.linspace(q['x0'], q['x1'], 9)))
 ALOJ = dict(cuchetas=cuchetas, x0=10.0, x1=14.0, piso_central=Z_PISO_E4, ancho_pasillo=2 * Y_PAS, nota='alojamiento bajo cubierta en E4, entre BH3 (x=10,0) y BH4 (x=14,0)')
-hs_pas = [zd(x) - H_VIGA - Z_PISO_E4 for x in np.linspace(10.9, 13.9, 16)]
+hs_pas = [zd(x) - H_VIGA - Z_PISO_E4 for x in np.linspace(10.0, 13.9, 40)]   # A3-48: desde BH3 (x 10,0), el punto mas bajo de la cubierta (A7 C0-N11)
 ALOJ['altura_libre_pasillo_min'] = r2(min(hs_pas)); ALOJ['altura_libre_pasillo_max'] = r2(max(hs_pas))
 ALOJ['tope_tanques_bajo_cuchetas'] = None
 # volumen del local y ventilacion
@@ -408,7 +408,7 @@ for q in cuchetas:
     ver('Cucheta %s: dimensiones' % q['id'], '%.2f x %.2f m (colchon)' % (q['x1'] - q['x0'], q['y1'] - q['y0'] if q['y1'] > q['y0'] else q['y1'] - q['y0']), '>= 1,90 x 0,70 m (criterio de Ana; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable)', (q['x1'] - q['x0']) >= 1.90 and abs(q['y1'] - q['y0']) >= 0.70)
     ver('Cucheta %s: altura libre sobre el colchon' % q['id'], '%.2f m' % q['libre_sobre_colchon'], '>= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA]', q['libre_sobre_colchon'] >= 0.75)
     ver('Cucheta %s: cabe en el casco' % q['id'], 'semimanga interior a z=%.2f: %.2f m >= y_ext %.2f m' % (q['z_colchon'], q['semimanga_casco_a_z_colchon'], abs(q['y1']) if abs(q['y1']) > abs(q['y0']) else abs(q['y0'])), 'semimanga interior >= borde exterior del colchon + 0,05', q['semimanga_casco_a_z_colchon'] >= max(abs(q['y0']), abs(q['y1'])) + 0.05)
-ver('Alojamiento: altura libre del pasillo central (x 10,9-13,9)', '%.2f - %.2f m' % (ALOJ['altura_libre_pasillo_min'], ALOJ['altura_libre_pasillo_max']), '>= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento)', ALOJ['altura_libre_pasillo_min'] >= 1.98)
+ver('Alojamiento: altura libre del pasillo central (x 10,0-13,9)', '%.3f - %.3f m' % (ALOJ['altura_libre_pasillo_min'], ALOJ['altura_libre_pasillo_max']), '>= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento)', ALOJ['altura_libre_pasillo_min'] >= 1.98)
 ver('Alojamiento: ancho del pasillo central', '%.2f m' % ALOJ['ancho_pasillo'], '>= 0,70 m (= puertas 4.6.2.4) y >= 0,50', ALOJ['ancho_pasillo'] >= 0.70)
 ver('Alojamiento: 2 vias de salida', 'escala inclinada ESC_ALOJ (pie x %.2f) + escotilla de escape 0,70 x 0,70 (0,49 m2) en x 13,25-13,95, escala vertical x 13,80 (separacion %.2f m)' % (ESC_AL['x_pie'], ESC_EM['x_tope'] - ESC_AL['x_pie']), '>= 2 salidas independientes (analogia 4.6.2.5-6: >= 500 x 700 y >= 0,25 m2; SOLAS II-2/13 y HSC 4.7.12 (F11-F12, V-extracto))', ESC_EM['abertura']['area_m2'] >= 0.25 and min(ESC_EM['abertura']['x1'] - ESC_EM['abertura']['x0'], ESC_EM['abertura']['y1'] - ESC_EM['abertura']['y0']) >= 0.70 - 1e-9)
 ver('Alojamiento: sin motores ni tanques de combustible debajo (Ord. 4.8.3)', 'motores x %.1f-%.1f, combustible x 2,5-5,0; cuchetas x %.1f-%.1f; BH3 (x=10,0) entre ellos' % (eng_x[0], eng_x[1], X_C0, X_C1), '4.8.3: no instalar motores/tanques de combustible debajo de espacios de alojamiento', eng_x[1] < 10.0 and X_C0 >= 10.0)
@@ -582,7 +582,7 @@ with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['tipo', 'id', 'nombre', 'x_inicio_m', 'x_fin_m', 'cuaderna_ini', 'cuaderna_fin', 'z_piso_m', 'uso/funcion'])
     for m in mamparos: w.writerow(['mamparo', m['id'], m['nombre'], m['x'], m['x'], m['cuaderna'], m['cuaderna'], '', m['funcion']])
     for e in espacios: w.writerow(['espacio', e['id'], e['nombre'], e['x0'], e['x1'], e['cuaderna0'], e['cuaderna1'], e['z_piso'], e['uso']])
-    w.writerow(['alojamiento', 'ALOJ', 'Alojamiento: 2 cuchetas 2,00 x 0,75 m (ER/BR) bajo cubierta en E4; pasillo rebajado z=0,38', X_C0, X_C1, int(X_C0 / .5), int(X_C1 / .5) , Z_BASE_CUCH, 'cuchetas con tanques de agua dulce/negras/grises debajo; escalera a cabina y escotilla de escape'])
+    w.writerow(['alojamiento', 'ALOJ', 'Alojamiento: 2 cuchetas 2,00 x 0,75 m (ER/BR) bajo cubierta en E4; pasillo rebajado z=0,36', X_C0, X_C1, int(X_C0 / .5), int(X_C1 / .5) , Z_BASE_CUCH, 'cuchetas con tanques de agua dulce/negras/grises debajo; escalera a cabina y escotilla de escape'])
     w.writerow(['local', 'TOILETTE', 'Toilette (inodoro marino + lavamanos), vestibulo de cabina babor', bano['x0'], bano['x1'], '', '', Z_CAB, 'Ord. 4.6.3; puerta plegable 0,60 m; descarga a TAN'])
     w.writerow(['local', 'COCINA', 'Cocina (anafe electrico, pileta, heladera), vestibulo de cabina estribor', cocina['x0'], cocina['x1'], '', '', Z_CAB, 'sin gas; mesada 0,60 x 0,95 m'])
     w.writerow(['cabina', 'CAB', 'Cabina/timonera', XC0, XC1, int(XC0 / .5), int(XC1 / .5), Z_CAB, 'piso unico a z=2,95; cielorraso 4,95; techo 5,05; vestibulo x 7,55-8,5 con toilette (babor) y cocina (estribor); escalera a alojamiento en pasillo transversal delante de las filas (abertura x 10,40-12,00, y -0,45...+0,25); escala a sala de maquinas en el pasillo central (abertura x 7,95-9,95); tripulantes T1 y T2-T3 a ambos lados de la abertura'])

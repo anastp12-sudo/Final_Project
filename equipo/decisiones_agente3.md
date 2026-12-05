@@ -734,3 +734,51 @@ N-01 agarraderas (A3-41) · N-02/N-03 unificado 51,3° y peldaños (A3-41) · N-
 
 ## Debate con Agente 4
 - A4: (a) ¿acepta el cambio de butacas de tripulantes (T2–T3 contiguos a babor, T1 a estribor, x −0,05 m) y la visión del patrón (ojos x 11,10, antes 11,15; altura mínima visible a proa en x = 14 m: 0,55 m)? (b) ¿absorbe los +0,19 t o los suma? (c) ¿Prefiere un solo medio en E2 (HSC 4.7.17 lo aceptaría) para ahorrar 0,03 t? Propuesta de A3: mantener 2 por el CO₂.
+
+### Respuesta a A4-27…A4-36 y "Para el Agente 3" (túnel, ángulo eje–flujo, cierre v6) — 2026-12-05
+Reproducir: `cd calculos/agente3 && python3 c04_eje_psi.py` (salida `salida_c04/eje_psi.txt`); luego `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c04_valores_finales.py`. Método de ψ = el de A4 (`helice_tunel.inclinacion`: arccos(cos(elev+τ)·cos(planta)), τ 4,10°); pérdida 0,25 %/° = [EST] de A4, sin fuente (F16 Gerr no accesible).
+
+**A3-48 | C2 / C0.4 | Ángulo eje–flujo ψ ≈ 15°: no se puede bajar con el arreglo; se acepta como [EST] provisional — estado: propuesta (pendiente de A4)**
+- Hallazgo: cuando los motores se corren hacia afuera, la divergencia en planta baja (7,9° → 0°) pero el cárter sube con la astilla muerta (z 0,63 → 0,78 m a y 1,60) y la elevación sube (8,9° → 11,5°): el ψ casi no cambia. Elevación + trimado (13°) domina; la planta suma poco (en cuadratura).
+| Opción (D 0,90; hub (1,30; yp; z)) | yf / yp m | elev / planta ° | ψ ° | Δη_o [EST] | pasillo entre motores m | tapa–cubierta libre m | ΔKG m | ΔLCG m | cobertura hélice |
+|---|---|---|---|---|---|---|---|---|---|
+| R (A4-32, base) | 1,10 / 1,75 | 8,9 / 7,9 | 15,2 | 0 | 1,10 | 0,28 | 0 | 0 | 0,39 D |
+| M1 motores a y 1,25 | 1,25 / 1,75 | 9,5 / 6,1 | 14,9 | +0,1 % | 1,40 | 0,23 | +0,004 | 0 | 0,39 D |
+| M2 motores a y 1,40 | 1,40 / 1,75 | 10,1 / 4,3 | 14,8 | +0,1 % | 1,70 | 0,18 | +0,008 | 0 | 0,39 D |
+| M3 paralelos a crujía (y 1,60 / hélice 1,60) | 1,60 / 1,60 | 11,5 / 0 | 15,6 | −0,1 % | 2,10 | 0,12 | +0,014 | 0 | 0,44 D (calado nav. +4,5 cm) |
+| H1 hélice a y 1,60 | 1,10 / 1,60 | 9,5 / 6,1 | 14,8 | +0,1 % | 1,10 | 0,28 | 0 | 0 | 0,44 D |
+| Reductor angular con descenso 0,30 m (en vez de 0,22) | 1,10 / 1,75 | 8,0 / 7,9 | 14,4 | +0,2 % | 1,10 | 0,28 | 0 | 0 | 0,39 D |
+| Reductor en V (brida x 4,0) | 1,40 / 1,60 | 18,9 / 4,2 | 23,3 | −2,0 % | — | — | +0,011 | −0,164 | — (LCG−LCB −1,8 % Lw: descartada) |
+| Pocket 10 % D (0,09 m) | 1,10 / 1,75 | 6,5 / 7,9 | 13,2 | +0,5 % | 1,10 | 0,28 | 0 | 0 | **0,17 D** |
+| Pocket 20 % D (= T20 de A4) | 1,10 / 1,75 | 5,5 / 7,9 | 12,4 | +0,6 % | 1,10 | 0,28 | 0 | 0 | **0,07 D** |
+- Cabe todo en sala de máquinas (semimanga interior ≥ yf + 0,55 con ≥ 0,43 m de holgura hasta yf 1,60; hold1 en `eje_psi.txt`), accesos, escapes (ESC_E3/ESC_SM en |y| < 0,35) y tanques (eje a y ≤ 1,75 < tanques 1,95) no se ven afectados; LCG no cambia (x iguales); KG +0,004 a +0,014 m. Pero ninguna reubicación lateral gana más de 0,4° (0,1 % de η_o) y cada 0,1 m hacia afuera quita 0,05 m de espacio sobre la tapa.
+- **Decisión**: **motores se quedan a y 1,10** (no se justifica mover). **ψ ≈ 15° se acepta provisionalmente** con pérdida estimada 3,7 % de η_o ya contenida en el rango 0,58–0,62 [EST]; verificar en C2 con hélice real (Gawn/B-series o CFD) y confirmar con el fabricante que el reductor angular admite el descenso 0,30 m (−0,8°; [EST 0,20–0,30]; pedido a A2). Recomiendo no pasar de ψ ≈ 15° sin esa verificación; **tampoco 14,7° es de fuente**: el criterio "≤ 10°" del arreglo era práctica sin fuente y se refería solo a la elevación.
+- Estado: propuesta.
+
+**A3-49 | C2 | "No túnel": coincido; pocket descartado — estado: propuesta (a ratificar por A4)**
+- Coincido con A4-32. El pocket no es gratis: cada 0,1 m de profundidad sube el hub 0,10 m y quita 0,10 m de cobertura (pocket 10 % D: cobertura 0,154 m = 0,17 D; 20 %: 0,07 D) a cambio de −2° de ψ (+0,5 % η_o [EST]), +0,8–2 % de R [EST]. Con cobertura 0,35–0,39 D ya baja, la hélice de una lancha que embarca prácticos a 6–8 kn quedaría a ras. La alumna pidió túnel: la respuesta técnica es que **el túnel sirve para calado/ángulo de eje (no restrictivos aquí: 1,25 m < 1,4 m; 9°) y no para inmersión**.
+- Si A4 o la alumna insisten en pocket, geometría con Blount (F17): sección circular concéntrica, d/D 3 % = 0,027 m (D túnel 0,927 m), ancho 0,93 m, centro y ±1,75; profundidad 10 % D = 0,09 m sobre el fondo local (techo z 0,89); **techo de entrada ≤ 15° (Fn∇ 1,92 ≤ 2,5)**: con 12° la rampa mide 0,09/tan 12° = 0,42 m, inicio en x = 2,2 m; sección completa desde **X = 0,5–0,6 D = 0,45–0,54 m delante del plano de la hélice (x 1,75–1,84 m)** hasta el espejo; hub z 0,414 (eje 6,5°, ψ 13,2°). Pedir a A4: recalcular cobertura/Keller/η_o, ΔR (≈ +0,8 % [EST] por la mitad de volumen que T20) y ΔLCB (≈ +0,04 m). **No se modela**, solo se reserva el espacio ya pedido (x 0–2,62; y ±1,75).
+- Estado: propuesta.
+
+**A3-50 | C0.4.6 | Cambio de arreglo aplicado en `c04_arreglo.py` (R de A4-32) — estado: propuesta (acordada con A4 en lo geométrico, pendiente de su confirmación)**
+- `DPROP` 0,85 → **0,90 m**; `CLEAR_HEL` 0,12 → **0,136 m** (15 % D); hub z 0,256 → **0,215 m** (hub (1,30; ±1,75; 0,215)); eje **9,0°** (A4: 8,9°; diferencia por el redondeo de z de brida), directo 11,6°; salida del casco x 3,87 m (tramo expuesto 2,57 m, soporte x 2,4); punta inferior z −0,235; calado total estático 1,215 m (A4, flotación trimada: 1,253 m). Motores, brida (6,0; ±1,10), LCG de masas: sin cambio (cierre v6 de A4 sigue válido). Cobertura estática (T 0,98): 0,315 m = 0,35 D (0,39 D con flotación trimada); queda `False` en `verificaciones_c04.csv` el requisito "≥ 0,5 D deseable": se mantiene como excepción justificada (A4-32: cavitación casi independiente de la inmersión; 0,5 D exigiría calado 1,275 m y ψ +0,9°).
+- Todas las demás verificaciones de c04 siguen en `True`; `c04_cierre_trim`, `c04_autonomia`, `c04_evacuacion` regenerados (A3 sigue en modo ABSORBE: **superado por el cierre v6 de A4**, solo se usa para tanques/centros).
+
+**A3-51 | A7 C0-N11 | Altura neta del alojamiento con margen — estado: propuesta**
+- Piso central rebajado de **0,38 → 0,36 m**; la verificación se extiende de x 10,9–13,9 a **x 10,0–13,9** (punto más bajo: cubierta 2,451 m en x 10,0). Altura neta mínima = 2,451 − 0,09 − 0,36 = **2,001 m** (≥ 1,98 m: **margen +21 mm**, antes +1 mm). Efectos: +0,02 m de escalón a la escala (pendiente 63° → casi igual), tanques de aguas bajo cuchetas no cambian (y ≥ 0,9), el fondo de casco en |y| ≤ 0,55 está en z ≈ 0,0–0,15: libre. Texto de `valores_finales_C0.md` y de la tabla E4 actualizados.
+
+**A3-52 | A7 C0-V01 | `valores_finales_C0.md` alineado con "cierre v6" de A4 — estado: propuesta**
+- `c04_valores_finales.py` ahora **lee** `calculos/agente4/cierre_v6/salida/cierre_v6.txt` (modo SUMA): Δ 36,08 / 35,65 / 32,53 t; rosca 30,42 t; LCG 8,180 / 8,173 / 8,613 m; KG 1,826 / 1,840 / 1,865 m; T(Lw/2) 0,988 m; GMt 2,85–2,99 / 2,83–2,98 / 2,76–2,64 m; R 42,3 kN, P_E 457 kW, P_B 830/954 kW, MCR req. 1 060 kW (se mantienen 2 × 519 kW); 11,49 L/MN = 241 L/h; 4 150 L, 361 MN (301 con reserva 20 %); eje 9,0°, D 0,90; alojamiento 2,001 m. Única cifra no actualizada a v6: autonomía a 15,5 kn (escalada ×4 150/4 083, rotulada [aprox.]).
+
+## Pedidos al Agente 4 (A3-48…52)
+1. Confirmar R (D 0,90, hub 0,215, motores y 1,10) y la aceptación provisional de ψ ≈ 15° [EST]; si hay otra métrica de ψ aceptable, indicarla.
+2. **Tanques de combustible +1,6 %**: `layout_A4.py` (de A4) fija `LUTIL_COMB = 4083`; subirlo a 4 150 L. Por la altura del tanque (z2 ya 1,953 vs zona 1,95) el ajuste debe ser en largo: **x 2,5–5,05 m** (zona de A3 hasta 5,4 m; cofferdam a BH2 0,45 m, aceptable). Hasta entonces `tanques_c04_A3.csv` sigue en 4 083 L.
+3. Recalcular `cierre_v6` con el `arreglo_general.json` regenerado (masas y x/y/z de motores sin cambio: debería reproducir v6; solo cambian eje/hélice y piso de E4).
+4. Si se quiere pocket 10 % D (A3-49): recalcular cobertura, ΔR, ΔLCB.
+## Pedidos al Agente 2 (A3-48…52)
+Descenso del eje de salida de reductores angulares ZF 665 / equivalentes (0,22 vs 0,30 m) y ángulo de eje máximo recomendado por el fabricante (A3-48); fuente del efecto ψ → η_o (Gutsche/Boswell, ya pedido por A4).
+
+## Debate con Agente 4 (túnel / ψ / cierre v6)
+- A3 → A4: **coincido con "sin túnel"** (A4-32) y con R. Divergencia resuelta: no prefiero T20 con reductor directo (A3-30 lo anticipaba, pero con D 0,90 y hub 0,215 el directo da 11,6° y la cobertura de T20 es 0,07 D).
+- ψ: ningún arreglo lateral lo baja más de 0,4° porque el cárter sube con la astilla (A3-48); la palanca útil es el descenso del reductor angular (−0,8° por +0,08 m, a confirmar con fabricante) o el pocket (con pérdida de cobertura). Pregunta a A4: ¿acepta 15° como [EST] provisional con verificación en C2, o prefiere pocket 10 % D?
+- Estado: **A3 aplicó R en el arreglo (A3-50); acuerdo geométrico pendiente de la confirmación de A4 sobre A3-48/49 y sus pedidos 1–4**.

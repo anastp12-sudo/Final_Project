@@ -17,7 +17,7 @@
  "niveles_piso": {
   "linea_base": 0.0,
   "sala_maquinas": 0.7,
-  "alojamiento_E4_pasillo": 0.38,
+  "alojamiento_E4_pasillo": 0.36,
   "base_cuchetas": 1.0,
   "tope_colchon": 1.1,
   "local_auxiliares": 0.9,
@@ -114,9 +114,9 @@
    "nombre": "Alojamiento (2 cuchetas) y local de servicios (bajo cabina)",
    "x0": 10.0,
    "x1": 14.0,
-   "z_piso": 0.38,
+   "z_piso": 0.36,
    "z_cubierta_prom": 2.513,
-   "uso": "2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,38 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique",
+   "uso": "2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique",
    "cuaderna0": 20,
    "cuaderna1": 28
   },
@@ -626,17 +626,17 @@
   ],
   "x0": 10.0,
   "x1": 14.0,
-  "piso_central": 0.38,
+  "piso_central": 0.36,
   "ancho_pasillo": 1.1,
   "nota": "alojamiento bajo cubierta en E4, entre BH3 (x=10,0) y BH4 (x=14,0)",
-  "altura_libre_pasillo_min": 1.996,
-  "altura_libre_pasillo_max": 2.125,
+  "altura_libre_pasillo_min": 2.001,
+  "altura_libre_pasillo_max": 2.145,
   "tope_tanques_bajo_cuchetas": null,
-  "volumen_bruto_m3": 34.798,
-  "volumen_neto_m3": 27.839,
+  "volumen_bruto_m3": 34.929,
+  "volumen_neto_m3": 27.943,
   "ventilacion": {
    "ACH": 8.0,
-   "caudal_extractor_m3h": 222.71,
+   "caudal_extractor_m3h": 223.547,
    "caudal_minimo_2_durmientes_m3h": 60.0,
    "desc": "extractor de 12/24 V en la escotilla de escape + toma de aire por conducto del HVAC de cabina con rejillas a nivel de cucheta; 2 hongos de ventilacion en el TECHO de cabina (cubierta de senales z 5,05; x 12,4, y +-1,30; brazola 0,30 m [EST]) con ductos verticales de 125 mm por los montantes laterales de la consola (x 12,3-12,6, |y| 1,30-1,45) desde el cielo de E4: NINGUNA abertura de ventilacion en la cubierta de trabajo (R-12, 4.4.1) [EST]",
    "hongos": [
@@ -803,11 +803,11 @@
    "justificacion": "sala de máquinas: sin guardia permanente en navegación; 4.6.2.8 no aplica; mantenimiento por escotillas de extracción (ESC_MOT) y de pie dentro del trunk de ESC_SM (2,15 m); alternativa documentada: casillaje sobre E3 hasta el piso de cabina (+0,48 m)"
   },
   "E4": {
-   "z_piso": 0.38,
+   "z_piso": 0.36,
    "z_cubierta_min": 2.451,
-   "h_estructural": 2.071,
-   "h_neta": 1.981,
-   "h_neta_pasillo_min": 1.996,
+   "h_estructural": 2.091,
+   "h_neta": 2.001,
+   "h_neta_pasillo_min": 2.001,
    "justificacion": "alojamiento: pasillo >= 1,98 m netos (criterio extendido); cuchetas 1,26 m libres"
   },
   "E5": {
@@ -1271,68 +1271,68 @@
     "y": -0.1,
     "ancho": 0.6,
     "z_tope": 2.95,
-    "z_pie": 0.38,
-    "pendiente_deg": 59.069,
+    "z_pie": 0.36,
+    "pendiente_deg": 59.265,
     "contrahuellas": 11,
-    "contrahuella_h": 0.234,
+    "contrahuella_h": 0.235,
     "huella_g": 0.14,
-    "g_mas_2h": 0.607,
+    "g_mas_2h": 0.611,
     "sentido_descenso": "proa",
     "peldanos": [
      {
       "k": 0,
       "x": 11.94,
-      "z": 0.38
+      "z": 0.36
      },
      {
       "k": 1,
       "x": 11.8,
-      "z": 0.614
+      "z": 0.595
      },
      {
       "k": 2,
       "x": 11.66,
-      "z": 0.847
+      "z": 0.831
      },
      {
       "k": 3,
       "x": 11.52,
-      "z": 1.081
+      "z": 1.066
      },
      {
       "k": 4,
       "x": 11.38,
-      "z": 1.315
+      "z": 1.302
      },
      {
       "k": 5,
       "x": 11.24,
-      "z": 1.548
+      "z": 1.537
      },
      {
       "k": 6,
       "x": 11.1,
-      "z": 1.782
+      "z": 1.773
      },
      {
       "k": 7,
       "x": 10.96,
-      "z": 2.015
+      "z": 2.008
      },
      {
       "k": 8,
       "x": 10.82,
-      "z": 2.249
+      "z": 2.244
      },
      {
       "k": 9,
       "x": 10.68,
-      "z": 2.483
+      "z": 2.479
      },
      {
       "k": 10,
       "x": 10.54,
-      "z": 2.716
+      "z": 2.715
      },
      {
       "k": 11,
@@ -1340,9 +1340,9 @@
       "z": 2.95
      }
     ],
-    "libre_vertical_min_sobre_peldano": 2.234,
-    "margen_cabeza_h_min": 0.134,
-    "holgura_cabeza_v_min": 0.052,
+    "libre_vertical_min_sobre_peldano": 2.235,
+    "margen_cabeza_h_min": 0.142,
+    "holgura_cabeza_v_min": 0.054,
     "abertura_piso": {
      "x0": 10.4,
      "x1": 12.0,
@@ -1488,10 +1488,10 @@
     "y": 0.0,
     "ancho": 0.5,
     "z_tope": 2.59,
-    "z_pie": 0.38,
+    "z_pie": 0.36,
     "pendiente_deg": 90.0,
     "peldanos_n": 8,
-    "separacion_peldanos_m": 0.276,
+    "separacion_peldanos_m": 0.279,
     "libre_detras_m": 0.15,
     "abertura": {
      "x0": 13.25,
@@ -1680,10 +1680,10 @@
      "helice": [
       1.3,
       1.75,
-      0.2558265786163228
+      0.21482657861632276
      ],
-     "inclinacion_deg": 8.494569973109073,
-     "diam_helice": 0.85
+     "inclinacion_deg": 8.982844196496398,
+     "diam_helice": 0.9
     }
    },
    {
@@ -1704,21 +1704,21 @@
      "helice": [
       1.3,
       -1.75,
-      0.2558265786163228
+      0.21482657861632276
      ],
-     "inclinacion_deg": 8.494569973109073,
-     "diam_helice": 0.85
+     "inclinacion_deg": 8.982844196496398,
+     "diam_helice": 0.9
     }
    }
   ],
   "pasillo_central_m": 1.1,
   "eje": {
-   "inclinacion_deg": 8.494569973109073,
-   "salida_casco_x": 3.787,
+   "inclinacion_deg": 8.982844196496398,
+   "salida_casco_x": 3.871,
    "soporte_popa_x": 2.4,
-   "diam_helice": 0.85,
-   "T_total_resultante": 1.149,
-   "cobertura_helice_m": 0.299
+   "diam_helice": 0.9,
+   "T_total_resultante": 1.215,
+   "cobertura_helice_m": 0.315
   },
   "timones": {
    "x_mecha": 0.4,
@@ -2100,68 +2100,68 @@
    "y": -0.1,
    "ancho": 0.6,
    "z_tope": 2.95,
-   "z_pie": 0.38,
-   "pendiente_deg": 59.069,
+   "z_pie": 0.36,
+   "pendiente_deg": 59.265,
    "contrahuellas": 11,
-   "contrahuella_h": 0.234,
+   "contrahuella_h": 0.235,
    "huella_g": 0.14,
-   "g_mas_2h": 0.607,
+   "g_mas_2h": 0.611,
    "sentido_descenso": "proa",
    "peldanos": [
     {
      "k": 0,
      "x": 11.94,
-     "z": 0.38
+     "z": 0.36
     },
     {
      "k": 1,
      "x": 11.8,
-     "z": 0.614
+     "z": 0.595
     },
     {
      "k": 2,
      "x": 11.66,
-     "z": 0.847
+     "z": 0.831
     },
     {
      "k": 3,
      "x": 11.52,
-     "z": 1.081
+     "z": 1.066
     },
     {
      "k": 4,
      "x": 11.38,
-     "z": 1.315
+     "z": 1.302
     },
     {
      "k": 5,
      "x": 11.24,
-     "z": 1.548
+     "z": 1.537
     },
     {
      "k": 6,
      "x": 11.1,
-     "z": 1.782
+     "z": 1.773
     },
     {
      "k": 7,
      "x": 10.96,
-     "z": 2.015
+     "z": 2.008
     },
     {
      "k": 8,
      "x": 10.82,
-     "z": 2.249
+     "z": 2.244
     },
     {
      "k": 9,
      "x": 10.68,
-     "z": 2.483
+     "z": 2.479
     },
     {
      "k": 10,
      "x": 10.54,
-     "z": 2.716
+     "z": 2.715
     },
     {
      "k": 11,
@@ -2169,9 +2169,9 @@
      "z": 2.95
     }
    ],
-   "libre_vertical_min_sobre_peldano": 2.234,
-   "margen_cabeza_h_min": 0.134,
-   "holgura_cabeza_v_min": 0.052,
+   "libre_vertical_min_sobre_peldano": 2.235,
+   "margen_cabeza_h_min": 0.142,
+   "holgura_cabeza_v_min": 0.054,
    "abertura_piso": {
     "x0": 10.4,
     "x1": 12.0,
@@ -2317,10 +2317,10 @@
    "y": 0.0,
    "ancho": 0.5,
    "z_tope": 2.59,
-   "z_pie": 0.38,
+   "z_pie": 0.36,
    "pendiente_deg": 90.0,
    "peldanos_n": 8,
-   "separacion_peldanos_m": 0.276,
+   "separacion_peldanos_m": 0.279,
    "libre_detras_m": 0.15,
    "abertura": {
     "x0": 13.25,
@@ -2702,8 +2702,8 @@
    "cumple": true
   },
   {
-   "item": "Alojamiento: altura libre del pasillo central (x 10,9-13,9)",
-   "valor": "2.00 - 2.12 m",
+   "item": "Alojamiento: altura libre del pasillo central (x 10,0-13,9)",
+   "valor": "2.001 - 2.145 m",
    "requisito": ">= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento)",
    "cumple": true
   },
@@ -2733,7 +2733,7 @@
   },
   {
    "item": "Alojamiento: ventilacion",
-   "valor": "223 m3/h (8 ren./h sobre 27.8 m3 netos; minimo 2 x 30 m3/h/persona)",
+   "valor": "224 m3/h (8 ren./h sobre 27.9 m3 netos; minimo 2 x 30 m3/h/persona)",
    "requisito": ">= 60 m3/h (2 durmientes x 30) [EST]",
    "cumple": true
   },
@@ -2775,13 +2775,13 @@
   },
   {
    "item": "Inclinacion del eje",
-   "valor": "8.5 grados (reductor angular; directo 11.1)",
+   "valor": "9.0 grados (reductor angular; directo 11.6)",
    "requisito": "<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]",
    "cumple": true
   },
   {
    "item": "Cobertura de helice (flotacion - punta superior)",
-   "valor": "0.30 m = 0.35 D",
+   "valor": "0.32 m = 0.35 D",
    "requisito": ">= 0,5 D deseable (C2); riesgo de ventilacion",
    "cumple": false
   },
@@ -2829,7 +2829,7 @@
   },
   {
    "item": "ESC_ALOJ: pendiente / peldanos / g+2h",
-   "valor": "59.1 grados (unico valor), 11 contrahuellas h=0.234 m, huella g=0.140 m, g+2h=0.607 m, ancho libre 0.60 m",
+   "valor": "59.3 grados (unico valor), 11 contrahuellas h=0.235 m, huella g=0.140 m, g+2h=0.611 m, ancho libre 0.60 m",
    "requisito": "600 <= g+2h <= 660 mm (ISO 14122-3 cl. 5.1, confirmado en muestra publica); 45-75 grados = escala de peldanos; ancho >= 0,60 m [NV]",
    "cumple": true
   },
@@ -2841,7 +2841,7 @@
   },
   {
    "item": "ESC_ALOJ: paso de la cabeza (persona 1,80 m, cuerpo 0,30 m hacia el pie)",
-   "valor": "margen horizontal a los bordes de abertura/trunk min 0.13 m; holgura vertical bajo vigas/piso min 0.05 m",
+   "valor": "margen horizontal a los bordes de abertura/trunk min 0.14 m; holgura vertical bajo vigas/piso min 0.05 m",
    "requisito": "margen >= 0.10 m y holgura >= 0.05 m (N-04, N-07: antes ~0)",
    "cumple": true
   },
@@ -2871,7 +2871,7 @@
   },
   {
    "item": "ESC_EMERG: escotilla y escala vertical",
-   "valor": "abertura 0.70 x 0.70 m (0.49 m2); escala 8 peldanos cada 0.276 m, ancho 0.50, libre detras 0,15 m",
+   "valor": "abertura 0.70 x 0.70 m (0.49 m2); escala 8 peldanos cada 0.279 m, ancho 0.50, libre detras 0,15 m",
    "requisito": ">= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV])",
    "cumple": true
   },
