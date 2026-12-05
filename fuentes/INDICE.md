@@ -29,6 +29,7 @@
 | F25 | `F25_Ellis_Alder_1977_Tunel_profundo.md`: túneles 40/65/100 % D; 100 % = +43 % potencia, +50 % resistencia | Ficha de informe DTNSRDC | A4 túnel |
 | F26 | `F26_Mercier_Savitsky_1973_preplaneo.md`: método R_T/Δ pre-planeo (Fn∇ 1,0-2,0; coeficientes ilegibles en OCR, ver F22) | Ficha de informe | A3 resistencia |
 | F27 | `F27_Damen_Stan_Pilot_1905.md` (F-1905): 19,3 x 4,8 x 2,1 m, T 1,1 m, 30 kn, 210 MN, 2 x Hamilton HJ 364 **WATERJET (no FPP)**, 1 324 kW, fuel 3,6 m³; sin GA ni desplazamiento | Ficha de buque modelo | A3, A4, C0 |
+| F28 | `F28_Grubisic_EB06_pesos_embarcaciones_rapidas.md`: Grubišić, método de pesos EB06 (n 34/143; W_S = K_S·f_SAR·f_SRV·f_MAT·E_S^1,33, E_S por áreas S1-S4, R² 0,95; W200/W300/W500/W600 con R² 0,84-0,93; σ rosca 13,22 %; márgenes Al 10 %); **sin ecuación de casillaje; ±6,6/10,3 % NO están en este paper (son IMAM 2009)**; f_MAT inferido x10^-3 | Ficha de paper (de la alumna) | A4 pesos, A3 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F27 agregadas).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F28 agregadas).
