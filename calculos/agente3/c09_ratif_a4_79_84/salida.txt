@@ -1,0 +1,19 @@
+centroide x: techo 10.17; paredes (perimetro) 10.10; mastil 8,3; (A4 supone 10,25)
+casillaje A3: 1.43 t, x_cg 10.01 m, z_cg 4.52 m (A4: 10,25 / 3,95)
+
+== 3. Trimado (MTC y LCB de casco.py) ==
+v12:  D 34.67 LCG 8.257 LCB 8.388 -> 5.0 cm popa (A4 5,5)
+A4-83: D 32.56 LCG 8.141 LCB 8.414 -> 10.1 cm popa (A4 10,7)
+A3 1,4 t (margen 15 % incluido): D 32.91 LCG 8.161 -> 9.3 cm popa
+  para asiento 0 cm popa: LCG 8.409 m (corrimiento +0.249 m = +8.2 t.m)
+  para asiento 3 cm popa: LCG 8.329 m (corrimiento +0.169 m = +5.5 t.m)
+  para asiento 5 cm popa: LCG 8.276 m (corrimiento +0.115 m = +3.8 t.m)
+(a) 0,40 t de ancla/cadena/defensas 12,5 -> 16,0: +0.043 m
+(a2) equipos de seguridad 0,275 t 15,0 -> 17,0: +0.017 m ; TAD 0,148 t 11,9 -> 14,5: +0.012 m
+(b) lastre 0.3 t en x 16,5: LCG +0.075 m, D +0.3 t, T +3.9 mm
+(b) lastre 0.6 t en x 16,5: LCG +0.149 m, D +0.6 t, T +7.8 mm
+(c) casco con LCB -0,045 m (p_c 1,3) / -0,307 m (beta 33/58, A3-113): asiento 7.6 / -2.2 cm popa
+casco 9.1 t: D 29.00 LCG 8.055 asiento 14.2 cm popa
+casco 10.9 t: D 31.07 LCG 8.114 asiento 11.6 cm popa
+casco 12.5 t: D 32.91 LCG 8.161 asiento 9.3 cm popa
+casco 14.3 t: D 34.98 LCG 8.207 asiento 6.8 cm popa

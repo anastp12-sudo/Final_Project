@@ -1,0 +1,43 @@
+== A4-85 Trimado y GMt por variante (casco.py, mar 1,025). asiento: + = por popa; LCG-LCB en % Lw (+ = CG a proa de CB = por proa) ==
+-- estado v12 (casillaje 2,935): Delta 34.673 t, LCG 8.257, KG 1.86
+base           T 0.977 LCB 8.388 (0.430 Lw) LCG-LCB -0.131 m = -0.67 % Lw -> asiento +5.0 cm | KMt 4.664 GMt 2.80 | Lw/BWL 3.70 (BWL 5.27) | Awp 76.5 S 83.5
+A p_c1,3       T 0.982 LCB 8.343 (0.428 Lw) LCG-LCB -0.086 m = -0.44 % Lw -> asiento +3.4 cm | KMt 4.444 GMt 2.58 | Lw/BWL 3.70 (BWL 5.27) | Awp 74.6 S 82.1
+C beta33/58    T 0.998 LCB 8.081 (0.414 Lw) LCG-LCB +0.176 m = +0.90 % Lw -> asiento -7.1 cm | KMt 4.779 GMt 2.92 | Lw/BWL 3.63 (BWL 5.38) | Awp 75.7 S 83.2
+D A+C          T 1.000 LCB 8.062 (0.413 Lw) LCG-LCB +0.195 m = +1.00 % Lw -> asiento -8.0 cm | KMt 4.556 GMt 2.70 | Lw/BWL 3.64 (BWL 5.37) | Awp 74.1 S 82.0
+F A+beta30/55  T 0.991 LCB 8.200 (0.421 Lw) LCG-LCB +0.057 m = +0.29 % Lw -> asiento -2.3 cm | KMt 4.502 GMt 2.64 | Lw/BWL 3.67 (BWL 5.32) | Awp 74.4 S 82.0
+-- estado A4-83 (casillaje 1,1): Delta 32.56 t, LCG 8.141, KG 1.744
+base           T 0.950 LCB 8.414 (0.431 Lw) LCG-LCB -0.273 m = -1.40 % Lw -> asiento +10.1 cm | KMt 4.614 GMt 2.87 | Lw/BWL 3.80 (BWL 5.12) | Awp 74.7 S 81.3
+A p_c1,3       T 0.954 LCB 8.374 (0.429 Lw) LCG-LCB -0.233 m = -1.20 % Lw -> asiento +8.9 cm | KMt 4.393 GMt 2.65 | Lw/BWL 3.79 (BWL 5.13) | Awp 72.9 S 79.9
+C beta33/58    T 0.970 LCB 8.103 (0.416 Lw) LCG-LCB +0.038 m = +0.20 % Lw -> asiento -1.5 cm | KMt 4.736 GMt 2.99 | Lw/BWL 3.71 (BWL 5.25) | Awp 74.0 S 81.0
+D A+C          T 0.972 LCB 8.088 (0.415 Lw) LCG-LCB +0.053 m = +0.27 % Lw -> asiento -2.1 cm | KMt 4.513 GMt 2.77 | Lw/BWL 3.72 (BWL 5.24) | Awp 72.4 S 79.8
+F A+beta30/55  T 0.963 LCB 8.228 (0.422 Lw) LCG-LCB -0.087 m = -0.45 % Lw -> asiento +3.4 cm | KMt 4.456 GMt 2.71 | Lw/BWL 3.75 (BWL 5.19) | Awp 72.7 S 79.9
+
+== A4-86 Resistencia: Savitsky (prismatico) NO ve la proa. Lo que SI cambia: LCG/Delta/KG. Ana via Savitsky solo como cota ==
+nuestro v12 (casillaje 2,935): R_tot 40.7 kN, tau 4.01, Lk/Lw 1.00, PE 439 kW  (la variante A/C/D no cambia b ni beta de popa -> mismo resultado Savitsky)
+nuestro A4-83 (casillaje 1,1): R_tot 38.1 kN, tau 3.87, Lk/Lw 1.00, PE 412 kW  (la variante A/C/D no cambia b ni beta de popa -> mismo resultado Savitsky)
+Ana (b 3.95, beta 10.0) Savitsky acotado: R_tot 32.9 kN, tau 3.04, Lk/Lw 1.00, acotado=True
+Ana (b 3.95, beta 13.0) Savitsky acotado: R_tot 34.2 kN, tau 3.27, Lk/Lw 1.00, acotado=True
+Orden de magnitud entrada/V (NO Savitsky): A3 M-S 0,935-0,884 (+-30 %, Z fuera de rango); entrada 15,5->14,5 gr: -1 a -3 % de R (Delta semiangulo ~1 gr, dRw~ ~2-3 %/gr en semiplaneo, [EST] sin fuente directa; NPL F20: parente 11 gr)
+  R 41.5 kN -> MCR req 1038 kW (aprox. 85 % de la R es hidrodinamica de casco; ref. MCR 1 038 kW cierre B)
+  R 40.3 kN -> MCR req 1012 kW (aprox. 85 % de la R es hidrodinamica de casco; ref. MCR 1 038 kW cierre B)
+  R 39.0 kN -> MCR req 985 kW (aprox. 85 % de la R es hidrodinamica de casco; ref. MCR 1 038 kW cierre B)
+
+== A4-87 Seakeeping (F08 RAO, orden de magnitud) ==
+nuestro Lw 19,49 A_ola 0.5 m: a_proa(RAO 43) 10.8 m/s2 = 1.10 g ; a_CG(RAO 17) 4.3 m/s2 = 0.44 g
+nuestro Lw 19,49 A_ola 1.0 m: a_proa(RAO 43) 21.6 m/s2 = 2.21 g ; a_CG(RAO 17) 8.6 m/s2 = 0.87 g
+Ana Lw 20,90 A_ola 0.5 m: a_proa(RAO 43) 10.1 m/s2 = 1.03 g ; a_CG(RAO 17) 4.0 m/s2 = 0.41 g
+Ana Lw 20,90 A_ola 1.0 m: a_proa(RAO 43) 20.2 m/s2 = 2.06 g ; a_CG(RAO 17) 8.0 m/s2 = 0.81 g
+Factor de impacto (Savitsky-Brown 1976, NV en fuentes): (5/3 - beta/30): beta 27 -> 0.767; 30 -> 0.667; 33 -> 0.567; 40 -> 0.333  (cociente 33/27 = 0.74)
+
+== A4-88 GMt de Ana (A3: KMt 2,78) ==
+KG 1.86 sup.libre 0.00 -> GMt_fluido 0.92 m ; T_roll = 2*0.40*B/sqrt(GM) = 3.8 s
+KG 1.86 sup.libre 0.10 -> GMt_fluido 0.82 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.0 s
+KG 1.86 sup.libre 0.20 -> GMt_fluido 0.72 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.3 s
+KG 1.95 sup.libre 0.00 -> GMt_fluido 0.83 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.0 s
+KG 1.95 sup.libre 0.10 -> GMt_fluido 0.73 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.2 s
+KG 1.95 sup.libre 0.20 -> GMt_fluido 0.63 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.6 s
+KG 2.05 sup.libre 0.00 -> GMt_fluido 0.73 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.2 s
+KG 2.05 sup.libre 0.10 -> GMt_fluido 0.63 m ; T_roll = 2*0.40*B/sqrt(GM) = 4.6 s
+KG 2.05 sup.libre 0.20 -> GMt_fluido 0.53 m ; T_roll = 2*0.40*B/sqrt(GM) = 5.0 s
+nuestro 2,80: escora por 8 personas a 1.8 m de crujia: 0.8 gr (GM_t 2.8 m, Delta 34.673 t)
+Ana 0,92: escora por 8 personas a 1.8 m de crujia: 2.5 gr (GM_t 0.92 m, Delta 34.673 t)
