@@ -1,0 +1,36 @@
+id,Nombre,Año,Fabricante,Fuentes extra,Tripulantes,Pilotos_pasajeros,Arreglo general,LOA,L_mold,LWL,BOA,B_mold,BWL,Puntal,Calado,V_servicio,V_maxima,Motor_marca,Motor_modelo,KW_instalada,Autonomia_MN,Combustible_lts,LSW,Desplazamiento,Material,Propulsion,Fn,n blades,LBT
+1,Interceptor 48,,Safeheaven,,2,7,Sí,14.9,14.3,12.2,4.4,,,,1.35,24,25,Volvo,D13,900,,2000,17500,,Fibra de vidrio,Helice p/fijo,1.0548724387388566,,74.77812228292899
+2,Vigor 56,,Vigor,,2,8,,16.9,,,5,,,,0,24,27,CAT,C18 Acert,1200,,498,,30500,Aluminio,Helice p/fijo,0.9919873467098852,,
+3,Aresa 1900 Pilot,,Aresa,,2,9,,19,,,6.5,,,,1.7,25,,,,1088,250,3000,,,Fibra de vidrio,Helice p/fijo,0.9759146873193767,,171.60180733387656
+4,Aresa 2200,,Aresa,,2,9,,22,,,6.5,,,,1.7,25,,,,1088,200,3000,,,Fibra de vidrio,Helice p/fijo,0.9085343317891759,,197.99894651684124
+5,Genesis 18.5,,Southerly Design,,2,9,,19.2,18.5,,5.4,,,,,25,29,Scania,DI 16,,,4000,,,Aluminio,Helice p/fijo,0.9709404886827935,,
+6,Interceptor 55,,Safeheaven,,2,11,,16.7,,,5,4.6,,,1.5,25,25,Volvo,D16,940,,2200,24000,,,,1.0393407935539156,,104.5934862584941
+7,Stan Pilot 2205,,Damen,,2,8,Sí,22.7,21.6,21.25,6.1,,,2.6,1.9,25,30,MTU,10V200 M72,1800,300,5000,,,Aluminio,Helice p/fijo,0.8947526494449275,,215.07581839663663
+8,Stan Pilot 1905,,Damen,,2,8,Sí,19.3,19,18.46,4.8,,,2.1,1.1,25,30,Volvo,,1324,210,3600,,,Aluminio,Waterjet,0.9684822032407552,,85.0454276844819
+9,Stan Pilot 1605,,Damen,,2,5,Sí,15.7,,,4.8,,,2,1.2,25,27,Volvo,D13,900,180,1800,,,Fibra de vidrio,Helice p/fijo,1.0711359140419343,,75.84617042388683
+10,Pilot 1720,,Kewatec,,2,8,,17.2,,,5.5,,,,1.3,24,27,,,895,,2200,,,,,0.9835058835497796,,101.94276709131539
+11,Express One,,SBF,,2,10,,17.1,,,4.8,,,,1.1,25,,Cummins,6CTA,640,,2500,,,,Helice p/fijo,1.0274046085846074,,75.57031624720534
+12,Pilot 1630,,Kewatec,,2,8,,16.3,,,5.1,,,,1.4,25,27,,,750,,2000,,19000,Aluminio,Helice p/fijo,1.051710138177913,,97.10987639743375
+,Pilot 1620,,Kewatec,,1,6,,16.2,,,5.1,,,,1.2,25,27,,,750,,2400,,,Aluminio,Helice p/fijo,1.05487326178044,,82.73859923478328
+13,Pilot crew 17m,,Lloyd,,2,10,,17,,,5,,,2.5,2.5,25,,,,1066,,3000,,,Aluminio,Helice p/fijo,1.0303494360534677,,177.3782067484262
+14,Pilot 19m,,Lloyd,,2,6,,19,,,5.2,,,2.8,1.4,18,,,,597,,3500,,,Acero,Helice p/fijo,0.7026585748699513,,114.83510181454125
+,Pilot Cutter,,PDL Marine,,2,9,Sí,16.45,16.45,16,4.5,,,,1.5,18,25,CAT,C32,,,6000,,,,Helice p/fijo,0.7538538331984751,,93.44516118773116
+,Specialities 1,,Premier Marine,,2,10,,16.8,16.5,,5.7,,,,,20,23,CAT,C18,1300,,4000,,,Acero,Helice p/fijo,0.8290537133755619,,
+,Rubani 1,,Niche Marine,,3,12,,19.5,,,5.5,,,2.8,,20,25,MAN,D2862 LE432,1764,,,,50000,Acero,Helice p/fijo,0.7708976255660734,,
+,Berkeley,,Niche Marine,,2,12,,19.2,18.5,18.2,5.4,,,,1.8,25,34,MTU,10V200 M72,1800,,4000,,,Aluminio,Helice p/fijo,0.9709404886827935,,154.49011659911594
+,NASAI P14,,,,1,7,,14.3,,,4.05,,,2.95,1.95,24,26,Volvo,D8 355 CV,,,2000,,,Fibra de vidrio,Waterjet,1.0762442845297444,,96.06733774174805
+,Kitset Pilot boat,,,,1,6,,12,11.9,11.3,4.1,3.6,,,0.6,25,36,Yanmar,6LY2ASTP,646,200,800,,,Aluminio,Waterjet,1.221246025373639,,25.195392789208537
+,Pilot boat X,,,,2,4,,16.9,,,4.9,,,1.95,1.45,26,,MAN,D2840 LE,810,,2800,,19000,Fibra de vidrio,Helice p/fijo,1.074652958935709,,100.38475892451667
+,16 m Pilot Boat,,Holyhead Marine/ Camarc,,2,6,Sí,16.6,,14.5,5.3,4.6,,,1.3,25,27,Scania,Di16,895,,2000,,24000,Fibra de vidrio,Helice p/fijo,1.0423915073358094,5,95.13611334934215
+,16 m Pilot Boat Fwd screen,,Holyhead Marine/ Camarc,,2,7,Sí,16.5,,14.5,5.3,,,,1.3,23,24,Scania,Di16,895,,2000,,24000,Fibra de vidrio,Helice p/fijo,0.9618321152568438,5,94.57671833291406
+,Pilot 1500 WP,,Baltic Workboats,,1,4,,14.95,,,4.5,,,,0.85,21,31,Volvo,D13,895,300,1600,22900,,Aluminio,Helice p/fijo,0.921505635282218,SFOC 21 kn: 115 l/h,48.2343430207303
+,HD 230 C,,,,2,10,,23.4,,,6.8,,,3.19,1.535,,,Weichai,12M26,1616,405,,,,Fibra de vidrio,Helice p/fijo,0,,198.0142045346651
+,HD 200 F,,,,2,10,,20,,17.07,4.85,,,,1.25,16,,Weichai,WP13,745,260,,,,Acero,Helice p/fijo,0.6091453698496748,,101.03110562443968
+,HD 180C,,,,2,9,,18,,,5.4,,,2.41,1.43,24,26,Scania,,1491,327,,,,Fibra de vidrio,Helice p/fijo,0.9619264394932502,,115.2413133496462
+,HD 160 C,,,,2,9,,16.48,,13.915,4.35,,,1.89,0.665,22,,Cummins,QSB6,900,207,,,,Aluminio,Helice p/fijo,0.9205580207248435,,40.213038406591245
+,ORC 156,,Hart Marine,,2,7,,16,15.47,14.94,5.39,4.75,,2.11,1.42,25,30,,,824,,2500,,,Fibra de vidrio,Helice p/fijo,1.0612875262658483,,101.83263909225509
+,15 m pilot,,Van Loon,,2,8,Sí,15.4,,,4.8,,,,1.25,15,20,CAT,3406C,694,,2500,,,Aluminio,Helice p/fijo,0.6487610230370227,,77.53264272771452
+,ORC 181 Pilot,,Hart Marine,,3,8,Sí,18.55,18,17.4,6.14,5.5,,2.3,1.55,27,30,,,1070,,3000,,28000,Fibra de vidrio,Helice p/fijo,1.0663887059303554,,144.95458047607409
+,15 M Pilot launch,,Cheoy Lee,Link Seaboats,2,8,,15,,13.65,,4.4,,2.33,1.35,,25,CAT,C18 Acert,714,,1500,,,,,,,83.49327833631534
+,Megalodon 16.5,,Es un workboat pero aplica,Buscar captura,2,8,Sí,18.75,,,4.845,4.845,,2.41,1.5,,,Doosan,V222TIL,,,2698,,,,Helice p/fijo,,,127.00893722199204
+,Cantidad de datos,,,2,34,34,10,34,10,13,33,7,0,15,31,31,24,25,23,30,11,29,3,7,28,31,,,
