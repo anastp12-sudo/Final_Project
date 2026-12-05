@@ -1141,3 +1141,86 @@ A3 → A4: (1) ratifico A4-69/70/71 con A3-88/89; (2) T: convención T(Lw/2) con
 - `calculos/agente3/salida_c04/valores_finales_C0.md` (**tabla única v10**), `verificaciones_c04.csv`, `cierre_v10_A3.txt`, `condiciones_carga_c04_A3.csv`, `arreglo_general.json`, `croquis_arreglo_c04.png`, `resumen_c04.txt`, `mamparos_espacios.csv`, `evacuacion_c04.csv`, `tanques_c04_A3.csv`, `autonomia_c04.csv/.txt`, `cierre_trim_c04.txt/.json`.
 - `calculos/agente3/salida_c03/` (planos de líneas, offsets, hidrostáticas, DXF); `calculos/agente4/cierre_v10/salida/` (cierre, condiciones, sensibilidades, motor_forro_v10).
 - Texto: "La caja motor–reductor se eleva 0,08 m (base z 0,70 m) para librar el forro del fondo en V (huelgo 0,14 m en la esquina externa); el reductor angular desciende 0,38 m [NV] para mantener el eje a 7,8°; la luz tapa–viga queda en 0,21 m, resuelta con el parche de cubierta." Superadas v1–v9; mencionar [NV] y la cobertura de hélice (C2).
+
+
+---
+# C0.6 – PRUEBA DE CIRCULACIÓN (pedido de la alumna, 2026-12-05) – A3-91…A3-95
+Script: `calculos/agente3/c06_circulacion.py` (no toca `c04_arreglo.py` ni el JSON v10; evalúa **v10 tal cual** y **v10 + ajustes AJ propuestos**). Salidas en `calculos/agente3/salida_c04/`: `circulacion_c06.csv` (rutas; columnas v10 y AJ), `circulacion_c06_evac.csv`, `circulacion_c06_R1_detalle.csv`, `circulacion_c06.txt`, figuras `circulacion_N0_cubierta.png`, `_N0_cabina.png`, `_N1_alojamiento.png`, `_N2_maquinas.png`, `_N3_panol.png`, `_N4_techo.png`, `_evacuacion.png`, y 25 filas `CIRC …` en `verificaciones_c04.csv` (total 126; el script las reemplaza si se vuelve a correr; si se regenera `c04_arreglo.py` hay que volver a correr c06).
+
+## A3-91 | Método y criterios de la prueba de circulación — estado: propuesta (A4 revisa criterios)
+- Mapa de ocupación 2D (celda 0,025 m) por nivel: N0 cubierta+cabina, N1 alojamiento E4, N2 E1/E2/E3, N3 pañol E5/E6, N4 techo. Obstáculos reales del JSON v10: 11 butacas, consola, mesada/heladera, toilette (inodoro, lavamanos), casillaje (paredes 0,10 m), puertas con hoja abatida, balsa (cuna), molinete, escala exterior, tanques TF/TAD/TAN/TAG, baterías, tableros, CO2, cajas de aceite, servos, motores, mamparos sin puerta, escalas (altura libre bajo la escalera), brazola S_TECHO, mástil, hongos.
+- Persona = elipse orientada según el rumbo: P50 (hombros 0,50 × espesor 0,30; Ord. 4.6.2.4), P60 (0,60 × 0,35 con chaleco/equipo), CAM (camilla 0,60 × 2,00, solo rumbos 0/90). **Se admite paso de perfil** (hombros en la dirección de marcha, costo ×2,5): es lo que ocurre en la holgura de 0,40 m entre filas. Ruta = A* de 8 vecinos sobre el mapa erosionado. Ancho libre = rayo perpendicular a la ruta sobre el mapa sin erosionar; altura = raster de alturas (cielorraso 2,00; puertas 1,95; E4 2,00–2,15; E3 1,66; E2 1,48–1,57; E1 1,43; bajo escalera = peldaño − 0,10); giros = diámetro del mayor círculo libre en cada cambio de rumbo ≥ 60°.
+- Criterios: pasillos cabina ≥ 0,70 m (= puertas, mín. 0,50; 4.6.2.4); holgura entre filas 0,40 m (4.6.2.1); cubierta ≥ 0,70 m (4.4.2.3); servicio ≥ 0,60 m [EST] (F11 HSC 4.7.13 por analogía, 600 mm en espacios sin dotación); altura ≥ 1,90 en puertas, 1,98 en cabina (4.6.2.8), E1–E3 agachado (justificado en A3-41); escalera: 45–75° = escala inclinada, 600 ≤ g+2h ≤ 660 mm (ISO 14122-3 cl. 5.1, analogía, F13). Velocidades [EST]: cabina 1,0 / cubierta 0,8 / escala inclinada 0,5 (baja) y 0,4 (sube) / escala vertical 0,3 m/s (como c04_evacuacion para cabina y cubierta).
+
+## A3-92 | Resultados por ruta (P60 gobierna; v10 → con AJ) — estado: propuesta
+| Ruta | Ancho mín. (m) | Altura mín. | v10 | con AJ |
+|---|---|---|---|---|
+| R1 embarco proa/popa (4 puntos, 8 prácticos, butacas ocupadas) → puerta → butaca | 0,41 (holgura de 0,40 m de las butacas exteriores de fila 1, de perfil; pasillos 0,70) | 1,95 (puerta) | CUMPLE (L ≈ 9,8 m, ≈ 12 s) | igual |
+| R2 tripulantes puesto ↔ cubierta (T1, T2, T3; ida y vuelta) | 0,70 | 1,95 | CUMPLE (10–11,5 m) | igual |
+| R3 cubierta ↔ cabina por puertas (no hay escalera exterior: salto de umbral 0,494 / 0,484 m en 1 paso; agarraderas) | 0,72 | 1,95 | CUMPLE el umbral ≥ 0,45 (4.5), pero 1 paso de 0,49 m ≫ contrahuella ergonómica 0,15–0,25 m: riesgo (observación) | igual |
+| R4 cabina ↔ alojamiento (ESC_ALOJ 59,3°; 11 × 0,235 m; g 0,14; g+2h 0,611; ancho 0,60; rellano 0,26 m) | 0,60 escala; 0,41 gap | 2,00 | CUMPLE; escala inclinada (no escalera); cabeceras alcanzables | igual; franjas junto a la escalera 0,35 m (E) / 0,15 m (B): cucheta B solo por la cabecera; salto 0,74 m piso→colchón |
+| R5 butaca → toilette / cocina sin levantar a nadie | 0,41 (gap) – 0,70 | 1,95 | cocina CUMPLE; toilette: ingreso OK pero frente libre al inodoro 0,42 m < 0,50 (no rota el cuerpo) → NO CUMPLE | AJ_WC: inodoro a y −1,22 y tabique a y −0,40 → frente 0,54 m: CUMPLE (círculo libre interior 0,60 m < 0,90) |
+| R6a cabina → E3 por ESC_SM (51,3°; 10 × 0,225; g+2h 0,63) | 0,80 | 1,66 (agachado) | CUMPLE | igual |
+| R6b popa → E3 por ESC_E3 (6 peldaños) | 1,11 | 1,66 | CUMPLE | igual |
+| R6c inspección E3 | pasillo 1,10; reductor/brida/prensaestopas 0,85–0,88 | 1,66 | NO CUMPLE 4/10: **sin acceso al frente de ambos motores** (escalera ESC_SM sobre el pasillo + 0,25 m laterales) **ni a la cara exterior** (piso 0,13 m): no hay recorrido perimetral | igual (**abierto**, ver A3-94) |
+| R6d inspección E2 | v10: 0,36 / 0,49 m | 1,48 | **NO CUMPLE 5/9**: bocas de hombre de TF_E/TF_B, prensaestopas BH2 y baterías **inalcanzables** (huecos TAB–BH1 0,30 m, TAB–TAC 0,35, BAT–BH2 0,30, escala ESC_AUX de 0,50 m en el pasillo central de 0,80 m) | AJ_E2 → 0,64 m: CUMPLE 9/9 |
+| R6e inspección E1 | 0,57 (servo B) / 0,60 (E) | 1,43 | marginal (0,57 < 0,60 [EST]); E1 solo en puerto | igual (aceptado, ver A3-94) |
+| R7 pasillos laterales proa→popa, ambas bandas | 1,19 (min. en x 10,0, hoja de puerta abatida 180°) | – | CUMPLE (≥ 0,70); con la hoja a 90° quedarían 0,53 m → retén obligatorio | igual |
+| R7b área de embarco popa (x 1–7) / proa (x 13,5–19) / puesto de reunión | franja libre continua 3,18 / 1,95 m; reunión libre 99,9 % de 3,90 m² | – | CUMPLE | igual |
+| R9 tripulación con mar (T3 a molinete, T2 a popa) | 0,70 (= 0,50 + 2 × 0,10 de balanceo) | 1,95 | CUMPLE; interior sin asidero continuo | AJ_ASIDEROS (propuesta) |
+| R10a pañol E5 por ESC_PP | v10: la escala cae **dentro de la caja de estiba PANOL_E5** (y −1…1) | 1,53 | NO CUMPLE | AJ_PANOL: 0,62 m CUMPLE |
+| R10b fondeo/amarre en proa (molinete) | 1,21 (0,88 a cada lado del molinete) | – | CUMPLE | igual |
+| R10c caja de cadenas E6 | **no hay acceso** (BH5 sin aberturas bajo cubierta) | – | NO CUMPLE | AJ_CADENAS: escotilla enrasada 0,60 × 0,60 en x 18,35–18,95: CUMPLE |
+| R10d techo por ESC_TECHO_EXT | v10: techo empieza en x 7,80, la escala termina en x 7,50: salto 0,30 m | – | NO CUMPLE | AJ_TECHO: techo desde x 7,50: CUMPLE |
+| R10e techo: S_TECHO y mástil | mástil D 0,30 en x 8,70 **solapa** la brazola (x 8,75–9,45) | – | NO CUMPLE | AJ_MAST: mástil a x 8,30 (0,30 m libres): CUMPLE |
+Giros (R1–R5, P60): 104 giros, D libre mín. 0,50 m, máx. 1,59 m; 35 con D < 0,90 m (pasillo central 0,70 m = puertas: los giros se hacen en el vestíbulo de popa 0,90 m, el pasillo transversal 0,71 m o de perfil) → "falta dato / observación": 0,90 m solo se cumple en vestíbulo y cubierta.
+Camilla 0,60 × 2,00 (A* con rectángulo, rumbos 0/90; prueba ad hoc, no incluida en el CSV): pasa en línea recta por el pasillo central hacia S_POP (4,3 m) y por la cubierta de popa a lo largo de la banda (7,6 m); **no** sale por las puertas laterales (giro de 2,0 m en corredor de ≈ 1,2 m) ni encuentra ruta de la banda a la cubierta de proa; alojamiento: no hay forma de subir una camilla por ESC_ALOJ (59°) ni por ESC_EMERG (vertical) → izado/arrastre con cabo [NV, procedimiento C4]. Evacuación asistida: solo por S_POP.
+
+## A3-93 | Ajustes de circulación propuestos (AJ) — estado: **propuesta**; los que mueven equipos/pesos/centros requieren revisión de A4
+| ID | Cambio mínimo | Peso / centro | Ratifica |
+|---|---|---|---|
+| AJ_E2 | TAB x 2,30–3,20 → 2,65–3,55 (y +0,10); CO2 x +0,15 (2,75–3,55); ESC_AUX (escotilla 0,70 × 0,70 + escala) de x 4,35 → 5,30 (contra BH2, hueco x 4,75–5,45, hoja a 0,10 m de ESC_E3). Abre el hueco BH1–TAB de 0,30 → 0,65 m, deja el pasillo central libre y el corredor TAB–tanque en 0,62 m | movimientos de 0,10–0,95 m de equipos de E2: centros de TAB/CO2 y escotilla; **A4 recalcula** | A4 |
+| AJ_PANOL | PANOL_E5 en 2 módulos laterales (|y| 0,45–1,00) con pasillo central 0,90 m y pozo 0,90 × 0,60 bajo ESC_PP | misma masa, simétrico: sin efecto | A4 (informativo) |
+| AJ_CADENAS | escotilla enrasada 0,60 × 0,60, x 18,35–18,95, sobre la caja de cadenas (+0,02 t [EST]) | despreciable | A4 (informativo) |
+| AJ_TECHO | techo (cubierta de señales) desde x 7,50 (antes 7,80): +0,3 × 3,2 m² ≈ +0,02 t [EST] | despreciable | A4 (informativo) |
+| AJ_MAST | mástil abatible de x 8,70 → 8,30 (libre 0,30 m a la brazola de S_TECHO) | 0,4 m × masa del mástil/antenas [EST]; **A4 cuantifica** | A4 |
+| AJ_WC | inodoro y = −1,15 → −1,22; tabique del toilette y −0,45 → −0,40 (pasillo central ±0,35 intacto; vestíbulo 0,85/0,90 m) | trivial | A3 (sencilla) |
+| AJ_HELADERA | heladera x 8,03–8,53 → 8,00–8,50 (no invadir la butaca P4, solapaba 0,03 m) | trivial | A3 (sencilla) |
+| AJ_ASIDEROS | asidero longitudinal en cielorraso sobre el pasillo central + asas en respaldos y pasamanos continuo en el casillaje (z 1,0–1,2) | < 0,02 t | A4 (informativo) |
+| AJ_ALOJ (observación) | peldaño abatible 0,30 m en el faldón de las cuchetas (salto 0,74 m) | < 0,01 t | A4 (informativo) |
+No se modificó `c04_arreglo.py` ni el JSON: al ratificar A4 se incorporan en v11 (c04_arreglo.py) y se regeneran todos los productos.
+
+## A3-94 | Hallazgos abiertos (sin solución mínima) — estado: propuesta / a decidir con A4
+1. **Frente y cara exterior de los motores (E3)**: ESC_SM (y ±0,30) sobre el pasillo de 1,10 m deja 0,25 m a cada lado; el frente (x 9,0–10,0) queda bajo la escalera. Cara exterior: piso de 0,13 m. Opciones: (a) escala ESC_SM abatible/peldaños desmontables para servicio en puerto; (b) aceptar atención por 3 caras si el fabricante da el lado de servicio en crujía (A4-60.1b, [NV]); (c) estrechar la escala a 0,50 m (franjas 0,30 m: sigue < 0,60). **Pido a A4 que decida (a)/(b)** con datos del fabricante.
+2. **E1 servo B**: 0,57 m < 0,60 [EST]; E1 solo en puerto: se acepta como marginal (corrimiento de 0,05 m de ESC_POP lo resolvería, no hace falta ahora).
+3. **Cuchetas**: la escalera descentrada (y −0,10) deja franjas de 0,35 / 0,15 m; salto de 0,74 m. Entrada por cabecera. Propuesta AJ_ALOJ. 
+4. **Cocina**: frente libre a la mesada 0,30 m (x 8,20–8,50): se trabaja de costado desde el vestíbulo; no hay solución sin mover las butacas P3/P4 (pierden 0,10 m de paso): se deja como observación.
+5. **Salto de 0,49 m en puertas** (R3): norma pide umbral ≥ 0,45 (4.5) y prohíbe escalones en cubierta (4.4.2.1): no hay alternativa que cumpla ambas; se mantiene con agarraderas.
+6. **Salida del techo**: S_TECHO se abre sobre el pasillo central; su escala rebatible cierra el pasillo si se despliega (solo emergencia).
+
+## A3-95 | R8 Evacuación con A* real (cabina + 2 durmientes + maquinista) — estado: propuesta
+Mismos parámetros que `c04_evacuacion.py` (PAR central/pesimista/bloqueos). Longitudes por A* (P60; ventanas P50 y P60 pasan: 0,60 = hombros con chaleco, justo). Durmientes: t_reacción +60 s [EST]; escape por ESC_EMERG (escala vertical 2,23 m, 0,3 m/s + 5 s de tapa) o ESC_ALOJ + puerta (el mejor).
+| Escenario | T máx. (s) | quién | solo cabina (s) | margen a 180 s |
+|---|---|---|---|---|
+| central | 120,6 | CU_E | 69,6 | 59 |
+| pesimista | 161,8 | CU_E | 121,8 | 18 |
+| pesimista, bloqueo popa | 161,8 | CU_E | 122,6 | 18 |
+| pesimista, bloqueo lateral babor / estribor | 161,8 | CU_E | 121,8 | 18 |
+Todos ≤ 180 s (4.6.2.11); la balsa (cuna x 14,6–16,0) se alcanza 3–11 s antes que el puesto de reunión (t_balsa en el CSV). El margen lo gobiernan los durmientes (hipótesis [EST], el Agregado 4 prueba con personas sentadas); sin ellos el máximo es 123 s. Las butacas exteriores de fila 1 (P1, P4) salen por la holgura de 0,40 m: no se modela el cruce con P2/P3 aún sentados (se asume que salen primero los interiores); por eso P1 es el último de la cabina (69,6 s).
+
+## Pedidos al Agente 2
+(1) Texto de ISO 14122-3 (ángulos de escalera/escala inclinada y ancho mínimo), ISO 15085, y ficha HSC/SOLAS de ancho de pasillos de servicio en cámaras de máquinas; (2) dimensiones recomendadas del compartimento de retrete en embarcaciones menores (frente libre, giro); (3) manual de servicio del motor (lado de servicio, frente) para A3-94.1.
+
+## Debate con Agente 4 (circulación)
+A3 → A4: (1) revisá AJ_E2 (mueve TAB, CO2 y ESC_AUX: centros del E2) y AJ_MAST (centro del mástil), y confirmá que el pasillo TAB–tanque de 0,62 m y los 0,65 m BH1–TAB no afectan tu A4-60 (bocas de hombre BH_TF a x 3,8: ahora alcanzables con 0,64 m); (2) decidí A3-94.1 (frente de motor): (a) escala abatible o (b) aceptar con dato del fabricante; (3) ¿aceptás el escenario de durmientes (+60 s) como hipótesis de C4? (4) recalculá el efecto en KG/LCG de los AJ (esperado < 0,005 m). Estado: **propuesta, pendiente de ratificación de A4**. Si no hay acuerdo en dos rondas se registran posturas y se eleva a la alumna.
+
+## Para el Agente 5 (plano de circulación a dibujar)
+Un plano por nivel, escala 1:50 (cubierta y cabina en 1:25 en detalle), con las rutas como flechas gruesas y el ancho libre mínimo rotulado; usar `salida_c04/circulacion_*.png` como base y `circulacion_c06.csv` como tabla (columnas: ruta, nivel, L, ancho mín. v10/AJ, altura, cumple).
+- **N0 cubierta**: pasillos laterales ambas bandas de proa a popa (flecha doble, **1,19 m**, mín. en x 10,0 por la hoja de puerta abatida 180°, 0,06 m); áreas de embarco popa (x 1–7) y proa (x 13,5–19) (≥ 3,18 / 1,95 m); puesto de reunión (x 14–16, y −2,35…−0,40, 3,9 m²); rutas de tripulación (T3 proa, T2 popa) y a molinete (0,88 m a cada lado); escotilla de cadenas (AJ), ESC_PP, ESC_E3, ESC_AUX (x 5,30 AJ), ESC_EMERG; saltos de umbral 0,484 / 0,494 m con agarraderas en S_POP, S_LAT_E/B.
+- **N0 cabina**: pasillo central 0,70 m (flecha), vestíbulo 0,90 m, pasillo transversal 0,71 m, holgura de 0,40 m de las butacas exteriores de fila 1 (cota "0,40, paso de perfil"), rutas de las 8 butacas desde S_POP y S_LAT, toilette y cocina, tapas ESC_SM (x 7,95–9,95) y ESC_ALOJ (x 10,40–12,00), ventanas de escape, giros (círculos de 0,90 m en vestíbulo y cubierta).
+- **N1 alojamiento (z 0,36)**: ESC_ALOJ (59,3°), pie x 11,94, pasillo 1,10 m, franjas 0,35/0,15 m, cabeceras de cuchetas, ESC_EMERG a x 13,8, altura libre 2,00 m, peldaño abatible AJ_ALOJ.
+- **N2 popa (E1/E2/E3)**: recorridos de inspección (flechas), pasillo E3 1,10 m, ESC_SM/ESC_E3, ESC_AUX/ESC_AUX2, corredores de E2 0,62–0,72 m (AJ_E2), **zonas sin acceso en rojo** (frente y cara exterior de motores), alturas 1,66 / 1,48 / 1,43 m.
+- **N3 proa**: pañol E5 con pasillo 0,90 m y pozo bajo ESC_PP (AJ_PANOL), caja de cadenas con su escotilla de cubierta.
+- **N4 techo**: escala exterior, S_TECHO, mástil a x 8,30 (AJ_MAST), techo desde x 7,50 (AJ_TECHO).
+- **Evacuación**: `circulacion_evacuacion.png` (cabina → salidas → puesto de reunión y balsa) con tiempos de `circulacion_c06_evac.csv`.
+Marcar "propuesta (AJ) hasta ratificación de A4"; v10 sigue vigente en todo lo demás. Sin commit ni push.
