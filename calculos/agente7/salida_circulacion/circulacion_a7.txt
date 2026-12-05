@@ -31,21 +31,21 @@ Pasillo lateral estribor por x (ancho libre = semimanga - 0,10 - y_casillaje; co
   S_LAT_E: umbral 0.484 m en un solo paso (cubierta 2.458, piso cabina 2.95) -> paso unico 0.492 m
 === NIVEL CABINA (z 2,95) ===
 Ruta embarco (puerta de popa / puerta lateral) -> butaca (borde de la butaca; tapas de piso cerradas):
-  CAB S_POP -> P1: ancho libre 0.520 m (cuello x=9.25 y=-0.27); L=1.6 m; 50:OK 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> P2: ancho libre 0.777 m (cuello x=8.09 y=-0.03); L=0.1 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> P3: ancho libre 0.894 m (cuello x=8.09 y=0.03); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> P4: ancho libre 0.520 m (cuello x=9.25 y=0.27); L=1.6 m; 50:OK 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> P5: ancho libre 0.640 m (cuello x=10.45 y=-0.37); L=2.8 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> P6: ancho libre 0.720 m (cuello x=8.41 y=0.01); L=1.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> P7: ancho libre 0.720 m (cuello x=8.41 y=0.01); L=1.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> P8: ancho libre 0.640 m (cuello x=10.03 y=0.05); L=2.7 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> T1: ancho libre 0.720 m (cuello x=8.41 y=0.01); L=3.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_POP -> T2: ancho libre 0.720 m (cuello x=8.41 y=0.01); L=2.6 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P1: ancho libre 0.640 m (cuello x=8.09 y=-0.37); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P2: ancho libre 0.934 m (cuello x=8.09 y=-0.03); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P3: ancho libre 0.934 m (cuello x=8.09 y=0.03); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P4: ancho libre 0.640 m (cuello x=8.09 y=0.37); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P5: ancho libre 0.640 m (cuello x=10.45 y=-0.37); L=2.7 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P6: ancho libre 0.720 m (cuello x=8.41 y=-0.01); L=1.1 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P7: ancho libre 0.720 m (cuello x=8.41 y=-0.01); L=1.1 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> P8: ancho libre 0.640 m (cuello x=10.05 y=0.05); L=2.7 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> T1: ancho libre 0.720 m (cuello x=8.41 y=-0.01); L=2.9 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  CAB S_POP -> T2: ancho libre 0.720 m (cuello x=8.41 y=-0.01); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_POP -> T3: ancho libre 0.640 m (cuello x=10.45 y=-0.37); L=2.9 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_LAT_E -> P1: ancho libre 0.520 m (cuello x=10.23 y=0.13); L=2.3 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  CAB S_LAT_E -> P1: ancho libre 0.640 m (cuello x=10.13 y=0.05); L=3.6 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> P2: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=2.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> P3: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=2.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_LAT_E -> P4: ancho libre 0.520 m (cuello x=10.23 y=0.13); L=2.2 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  CAB S_LAT_E -> P4: ancho libre 0.640 m (cuello x=10.13 y=0.05); L=3.5 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> P5: ancho libre 0.640 m (cuello x=10.45 y=-0.49); L=1.5 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> P6: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=1.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> P7: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.00
@@ -53,10 +53,10 @@ Ruta embarco (puerta de popa / puerta lateral) -> butaca (borde de la butaca; ta
   CAB S_LAT_E -> T1: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=0.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> T2: ancho libre 0.720 m (cuello x=10.49 y=0.97); L=1.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_E -> T3: ancho libre 0.640 m (cuello x=10.53 y=-0.61); L=1.6 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_LAT_B -> P1: ancho libre 0.520 m (cuello x=10.23 y=-0.13); L=2.4 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  CAB S_LAT_B -> P1: ancho libre 0.640 m (cuello x=10.13 y=-0.05); L=3.7 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_B -> P2: ancho libre 0.720 m (cuello x=10.49 y=-1.15); L=2.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_B -> P3: ancho libre 0.720 m (cuello x=10.49 y=-1.15); L=2.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  CAB S_LAT_B -> P4: ancho libre 0.520 m (cuello x=10.23 y=-0.13); L=2.5 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  CAB S_LAT_B -> P4: ancho libre 0.640 m (cuello x=10.13 y=-0.05); L=3.7 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_B -> P5: ancho libre 0.640 m (cuello x=10.45 y=-1.15); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_B -> P6: ancho libre 0.720 m (cuello x=10.49 y=-1.15); L=1.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
   CAB S_LAT_B -> P7: ancho libre 0.720 m (cuello x=10.49 y=-1.15); L=1.2 m; 50:OK 60:OK; altura libre min en ruta 2.00
@@ -69,20 +69,15 @@ Ancho libre del paso en el interior (maximo circulo inscripto en celdas de pasil
   transversal entre fila 2 y tripulacion (x 10,14-10,85): 1.428 m
   frente a consola (x 11,47-12,2): 1.440 m; entre T2 y T1 (y -0,475..0,95): 1.425 m
   entre filas de butacas: huelgo 0.500 m (JSON v11) [A7 v10 0,40 m] -> paso a las butacas exteriores P1,P4,P5,P8 (y +-0,8..1,25)
-  vestibulo entre toilette y cocina (x 7,6-8,5): 0.912 m
-  TOILETTE interior: max circulo inscripto = 0.573 m de diametro (<0,50: no se puede girar/estar de pie con buffer 0,50 m) ; puerta 0,60 m
-  COCINA (huella segun JSON: anafe/pileta/heladera): max circulo inscripto dentro de x 7,55-8,5 y 0,45-1,45 = 0.283 m; se opera desde el vestibulo
-  CAB aisle -> toilette (interior): ancho libre 0.561 m (cuello x=7.89 y=-0.39); L=0.5 m; 50:OK 60:NO; altura libre min en ruta 2.00
-  CAB aisle -> cocina (puesto de trabajo, celdas libres): ancho libre 0.283 m (cuello x=8.21 y=0.39); L=0.5 m; 50:NO 60:NO; altura libre min en ruta 2.00
 Con tapas de piso ABIERTAS (puerto):
-  CAB S_POP -> S_LAT_E (tapas abiertas): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=5.3 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> P1 (tapas abiertas): ancho libre 0.288 m (cuello x=8.09 y=-0.53); L=0.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> T1 (tapas abiertas): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=5.0 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> T3 (tapas abiertas): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=3.3 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  CAB S_POP -> ESC_ALOJ borde (ambas abiertas): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=4.2 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  CAB S_POP -> S_LAT_E (tapas abiertas): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=4.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  CAB S_POP -> P1 (tapas abiertas): ancho libre 0.360 m (cuello x=7.77 y=-0.43); L=0.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  CAB S_POP -> T1 (tapas abiertas): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=4.2 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  CAB S_POP -> T3 (tapas abiertas): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=6.0 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  CAB S_POP -> ESC_ALOJ borde (ambas abiertas): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=5.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
 R11 v11 (A7): ESC_ALOJ abierta SOLA / ESC_SM abierta SOLA / ambas, desde cada puerta al borde de la abertura (ancho libre)
-  R11a S_POP -> borde ESC_ALOJ (solo ALOJ abierta): ancho libre 0.720 m (cuello x=8.41 y=0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 2.00
-  R11b S_POP -> borde ESC_SM (solo SM abierta): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=4.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R11a S_POP -> borde ESC_ALOJ (solo ALOJ abierta): ancho libre 0.720 m (cuello x=8.41 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R11b S_POP -> borde ESC_SM (solo SM abierta): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=5.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
   R11a S_LAT_E -> borde ESC_ALOJ (solo ALOJ abierta): ancho libre 0.418 m (cuello x=10.35 y=0.31); L=1.1 m; 50:NO 60:NO; altura libre min en ruta 2.00
   R11b S_LAT_E -> borde ESC_SM (solo SM abierta): ancho libre 0.720 m (cuello x=10.49 y=0.97); L=1.0 m; 50:OK 60:OK; altura libre min en ruta 2.00
   R11a S_LAT_B -> borde ESC_ALOJ (solo ALOJ abierta): ancho libre 0.400 m (cuello x=10.39 y=-0.57); L=1.3 m; 50:NO 60:NO; altura libre min en ruta 2.00
@@ -90,8 +85,19 @@ R11 v11 (A7): ESC_ALOJ abierta SOLA / ESC_SM abierta SOLA / ambas, desde cada pu
   R11c ESC_SM borde <-> ESC_ALOJ borde (ambas abiertas): ancho libre 0.600 m (cuello x=10.23 y=-0.07); L=0.0 m; 50:OK 60:NO; altura libre min en ruta 2.00
   R11c S_LAT_E -> borde ESC_ALOJ (ambas abiertas): ancho libre 0.418 m (cuello x=10.35 y=0.31); L=1.1 m; 50:NO 60:NO; altura libre min en ruta 2.00
   R11c S_LAT_B -> borde ESC_ALOJ (ambas abiertas): ancho libre 0.400 m (cuello x=10.39 y=-0.57); L=1.2 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  R11d S_POP -> P1 (solo SM abierta): ancho libre 0.288 m (cuello x=8.09 y=-0.53); L=0.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
-  R11d S_POP -> S_LAT_E (solo SM abierta): ancho libre 0.080 m (cuello x=8.03 y=-0.95); L=5.3 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P1 (tapa ESC_ALOJ abierta): ancho libre 0.640 m (cuello x=8.09 y=-0.37); L=2.4 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P2 (tapa ESC_ALOJ abierta): ancho libre 0.720 m (cuello x=10.13 y=-0.01); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P3 (tapa ESC_ALOJ abierta): ancho libre 0.720 m (cuello x=10.13 y=-0.01); L=0.9 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P4 (tapa ESC_ALOJ abierta): ancho libre 0.640 m (cuello x=8.09 y=0.37); L=2.4 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P5 (tapa ESC_ALOJ abierta): ancho libre 0.520 m (cuello x=9.29 y=-0.27); L=1.2 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P6 (tapa ESC_ALOJ abierta): ancho libre 0.720 m (cuello x=10.13 y=-0.01); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P7 (tapa ESC_ALOJ abierta): ancho libre 0.720 m (cuello x=10.13 y=-0.01); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> P8 (tapa ESC_ALOJ abierta): ancho libre 0.520 m (cuello x=9.29 y=0.27); L=1.2 m; 50:OK 60:NO; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> T1 (tapa ESC_ALOJ abierta): ancho libre 0.418 m (cuello x=10.33 y=0.31); L=0.8 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> T2 (tapa ESC_ALOJ abierta): ancho libre 0.400 m (cuello x=10.29 y=-0.25); L=0.8 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R4 rellano ESC_ALOJ -> T3 (tapa ESC_ALOJ abierta): ancho libre 0.400 m (cuello x=10.29 y=-0.25); L=0.8 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R11d S_POP -> P1 (solo SM abierta): ancho libre 0.360 m (cuello x=7.77 y=-0.43); L=0.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
+  R11d S_POP -> S_LAT_E (solo SM abierta): ancho libre 0.280 m (cuello x=8.35 y=1.37); L=4.4 m; 50:NO 60:NO; altura libre min en ruta 2.00
 Rellanos al tope de las escalas (tapas abiertas):
   rellano ESC_SM (tope x 9,95): max circulo inscripto a <= 0.45 m del borde de la abertura = 0.600 m en (10.23, -0.07)
   rellano rellano compartido ESC_SM/ESC_ALOJ (x 9,95-10,55): max circulo inscripto a <= 0.45 m del borde de la abertura = 0.600 m en (10.23, -0.07)
@@ -102,22 +108,38 @@ Rellanos al tope de las escalas (tapas abiertas):
   ESC_ALOJ: subida 2.590 m, avance 1.540, 11 contrahuellas h=235.5 mm, huella g=140.0 mm, g+2h=610.9 mm (ISO 14122-3: 600-660 OK), pendiente 59.26 deg (stepladder 45-75 OK; escalera <45 no); ancho 0.6
   Altura libre en la subida (cabeza de persona 1,80 m sobre el peldano):
    ESC_SM: margen horizontal minimo cabeza-borde de abertura de piso 0.030 m (A3 informa 0.144)
-   ESC_ALOJ: margen horizontal minimo cabeza-borde de abertura de piso 0.010 m (A3 informa 0.142)
+   ESC_ALOJ: margen horizontal minimo cabeza-borde de abertura de piso 0.010 m (A3 informa 0.191)
   ESC_SM pie x 8.15 entre motores: huelgo lateral escala-motor 0.25 m por lado (ancho escala 0,60, |y|motor 0,55)
   ESC_ALOJ: ancho libre pasillo E4 1.1 m con escala 0,60 en y -0,40..+0,20 -> huelgos laterales babor 0.15 / estribor 0.35 m a lo largo de x 10,4-11,94
   Espacio de maniobra: ESC_ALOJ pie en x 11,94 -> pasillo E4 libre hasta x 14,0 (2,06 m x 1,10): OK; tope: rellano segun mapa de cabina (ver arriba)
 === E4 ALOJAMIENTO / SERVICIOS (piso z 0,36; cubierta ~2,45) ===
+  Altura libre E4 por x (zc - 0,09 - 0,36): x=10.0: 2.001, x=11.0: 2.019, x=12.0: 2.054, x=12.5: 2.077, x=13.0: 2.101, x=13.3: 2.115, x=13.6: 2.130, x=13.9: 2.145
+  A3: pasillo >= 2.001 / toilette 1.917 (1,92-1,99 en x<13,3); cocina cielo 1.23
   Pasillo E4 (de pie, 1,80 m de altura libre):
-   con altura libre >= 1.80 m: max circulo inscripto 1.200 m; zona bajo escala con h>=1.8: x hasta 
-   con altura libre >= 1.50 m: max circulo inscripto 1.200 m; zona bajo escala con h>=1.5: x hasta 
-  E4 pie ESC_ALOJ -> escape (x 13,6) h>=1,80: ancho libre 1.200 m (cuello x=12.69 y=-0.01); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 2.09
-  E4 pie ESC_ALOJ -> escape h>=1,50: ancho libre 1.200 m (cuello x=12.69 y=-0.01); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 2.09
-  E4 pie -> BOCA_TAN punto serv. (12,4;-0,4) h>=1,20 (agachado): ancho libre 1.120 m (cuello x=12.65 y=-0.05); L=0.1 m; 50:OK 60:OK; altura libre min en ruta 2.08
-  E4 pie -> BOCA_TAD punto serv. (12,4;+0,4) h>=1,20 (agachado): ancho libre 1.120 m (cuello x=12.65 y=0.03); L=0.1 m; 50:OK 60:OK; altura libre min en ruta 2.08
-  E4 pie -> BOCA_TAG punto serv. (10,5;-0,4) h>=1,20 (agachado): ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.5 m; 50:NO 60:NO; altura libre min en ruta 1.70
-  E4 pie -> panel TAG faldon (10,75;-0,475) h>=1,20 (agachado): ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.3 m; 50:NO 60:NO; altura libre min en ruta 1.70
-  E4 pie -> panel TAN faldon (11,7;-0,475) h>=1,20 (agachado): ancho libre 0.200 m (cuello x=12.17 y=0.25); L=2.3 m; 50:NO 60:NO; altura libre min en ruta 1.36
-  E4 pie -> panel TAD faldon (11,7;+0,375) h>=1,20 (agachado): ancho libre 0.360 m (cuello x=12.17 y=0.37); L=1.6 m; 50:NO 60:NO; altura libre min en ruta 2.03
+   con altura libre >= 1.80 m: max circulo inscripto 1.187 m
+   con altura libre >= 1.50 m: max circulo inscripto 1.187 m
+  E4 pie ESC_ALOJ -> escotilla de escape pie (x 13,5) h>=1,80: ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.4 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> escotilla de escape h>=1,50: ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.4 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> toilette interior (puerta 12,65-13,25): ancho libre 0.640 m (cuello x=12.95 y=-0.55); L=0.7 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> toilette interior h>=1,80: ancho libre 0.640 m (cuello x=12.95 y=-0.55); L=0.7 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  TOILETTE (A7, local completo x 12.5-13.9, y -1.45..-0.55, casco a z solado+0,90, menos inodoro y lavamanos): max circulo inscripto 0.684 m en (13.11, -0.89); A3 interior libre 0.79 x 0.40 m; v11 (cabina): 0,573 m
+  TOILETTE frente libre al inodoro: A3 0,79 m (largo x) pero ancho libre 0.40 m (<0,50); puerta 0.6 m: ancho de puerta 0.60 m
+  COCINA: anafe [[13.35, 13.9, 0.55, 1.05]] heladera [[12.55, 12.95, 0.55, 1.0]]: separacion anafe-heladera 0.400 m (A3 0.4); anafe a BH4 (x 14,0) 0.100 m; anafe a cucheta proa (x 12,2) 1.150 m (A3 1.15)
+  COCINA: casco a z mesada 1,26 en x 13,6: semimanga 2.008 m -> anafe (y max 1.05) a casco 0.958 m; mesada deja el pasillo 1,10; anafe a borde de escotilla de escape (y 0,35): 0.200 m (A3 distancias 0.2; nota R5 0,30 m); anafe a escala ESC_EMERG (|y| 0,25): 0.300 m
+  COCINA: cielo sobre anafe: 1.230 m (A3 1.23); campana z 1,91-2,11 (altura libre sobre la mesada 0,65 m: [EST] >= 0,65-0,75 recomendado para induccion)
+  E4 pie ESC_ALOJ -> cocina frente a anafe (y 0,55): ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> cocina frente a pileta (y 0,55): ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.4 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> cocina frente a heladera (y 0,55): ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.2 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 con cocinero en el anafe: pie ESC_ALOJ -> escotilla escape (13,5;0) h>=1,50: ancho libre 0.841 m (cuello x=13.03 y=-0.13); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 con cocinero: toilette interior: ancho libre 0.640 m (cuello x=12.95 y=-0.55); L=0.7 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> cabecera CU_E (12,1; 0,45): ancho libre 0.720 m (cuello x=12.45 y=0.17); L=0.3 m; 50:OK 60:OK; altura libre min en ruta 2.07
+  E4 pie ESC_ALOJ -> cabecera CU_B (12,1; -0,45): ancho libre 0.720 m (cuello x=12.45 y=-0.19); L=0.3 m; 50:OK 60:OK; altura libre min en ruta 2.07
+  E4 pie ESC_ALOJ -> BOCA_TAD punto serv. (10.5, 0.4): ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.4 m; 50:NO 60:NO; altura libre min en ruta 1.67
+  E4 pie ESC_ALOJ -> BOCA_TAN punto serv. (12.4, -0.4): ancho libre 1.041 m (cuello x=12.65 y=-0.03); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> BOCA_TAG punto serv. (12.4, 0.4): ancho libre 1.040 m (cuello x=12.61 y=0.01); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie -> panel TAD faldon (10,75;+0,475) h>=1,20: ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.67
+  E4 pie -> panel TAG faldon (11,7;+0,475) h>=1,20: ancho libre 0.360 m (cuello x=12.17 y=0.37); L=1.5 m; 50:NO 60:NO; altura libre min en ruta 2.03
+  E4 pie -> panel TAN faldon (11,7;-0,475) h>=1,20: ancho libre 0.200 m (cuello x=12.17 y=0.25); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.36
   Tiempo de ascenso (E4->cubierta): vertical 1,95-2,10 m de escala vertical @0,3 m/s = ~7 s/persona; 2 personas en serie = ~14 s (+ reaccion)
 === E3 SALA DE MAQUINAS (piso 0,70) y E2 AUXILIARES (piso 0,90) ===
   E3: altura libre neta fuera del trunk: 1.663 m (A3: 1,66)
@@ -147,16 +169,25 @@ Rellanos al tope de las escalas (tapas abiertas):
   E2 pie ESC_AUX (4,65;0) -> BAT_E (4,7, 1,45): ancho libre 0.600 m (cuello x=2.41 y=0.49); L=5.8 m; 50:OK 60:NO; altura libre min en ruta 1.48
 === EVACUACION (cabina, 11 personas) ===
   Supuestos: v 1,0 / 1,3 m/s sin demoras; flujo de puerta F=1,3 p/(m*s) x (0,70-0,30)=0,52 p/s (1,9 s/persona; SFPE); ventana: 5 s/persona; +2 s para butacas exteriores (paso por huelgo 0,40 m).
-  todas las salidas                                v=1.0: t_cabina_vacia =   7.8 s (+reaccion/chaleco aparte); uso {'S_POP': 4, 'S_LAT_B': 3, 'S_LAT_E': 3, 'S_VENT_E': 1}
-  todas las salidas                                v=1.3: t_cabina_vacia =   7.7 s (+reaccion/chaleco aparte); uso {'S_POP': 4, 'S_LAT_B': 3, 'S_LAT_E': 3, 'S_VENT_E': 1}
+  todas las salidas                                v=1.0: t_cabina_vacia =   8.7 s (+reaccion/chaleco aparte); uso {'S_POP': 4, 'S_LAT_B': 4, 'S_LAT_E': 3}
+  todas las salidas                                v=1.3: t_cabina_vacia =   7.8 s (+reaccion/chaleco aparte); uso {'S_POP': 4, 'S_LAT_B': 3, 'S_LAT_E': 3, 'S_VENT_E': 1}
   sin S_LAT_B                                      v=1.0: t_cabina_vacia =   9.7 s (+reaccion/chaleco aparte); uso {'S_POP': 5, 'S_LAT_E': 4, 'S_VENT_E': 1, 'S_VENT_B': 1}
   sin S_LAT_B                                      v=1.3: t_cabina_vacia =   9.7 s (+reaccion/chaleco aparte); uso {'S_POP': 5, 'S_LAT_E': 4, 'S_VENT_E': 1, 'S_VENT_B': 1}
   sin S_POP                                        v=1.0: t_cabina_vacia =  10.6 s (+reaccion/chaleco aparte); uso {'S_LAT_B': 5, 'S_LAT_E': 4, 'S_VENT_E': 1, 'S_VENT_B': 1}
   sin S_POP                                        v=1.3: t_cabina_vacia =  10.4 s (+reaccion/chaleco aparte); uso {'S_LAT_B': 5, 'S_LAT_E': 4, 'S_VENT_E': 1, 'S_VENT_B': 1}
-  sin S_LAT_E ni S_LAT_B (solo popa + ventanas)    v=1.0: t_cabina_vacia =  13.5 s (+reaccion/chaleco aparte); uso {'S_POP': 7, 'S_VENT_E': 2, 'S_VENT_B': 2}
+  sin S_LAT_E ni S_LAT_B (solo popa + ventanas)    v=1.0: t_cabina_vacia =  13.6 s (+reaccion/chaleco aparte); uso {'S_POP': 7, 'S_VENT_E': 2, 'S_VENT_B': 2}
   sin S_LAT_E ni S_LAT_B (solo popa + ventanas)    v=1.3: t_cabina_vacia =  13.5 s (+reaccion/chaleco aparte); uso {'S_POP': 7, 'S_VENT_E': 2, 'S_VENT_B': 2}
-  solo S_POP                                       v=1.0: t_cabina_vacia =  21.2 s (+reaccion/chaleco aparte); uso {'S_POP': 11}
+  solo S_POP                                       v=1.0: t_cabina_vacia =  21.3 s (+reaccion/chaleco aparte); uso {'S_POP': 11}
   solo S_POP                                       v=1.3: t_cabina_vacia =  21.2 s (+reaccion/chaleco aparte); uso {'S_POP': 11}
+  E4 (A7 independiente): parametros A3 central / pesimista: t_reac 10/15 s, chaleco 30/60 s, durmiente +60 s [EST], v_cab 1,0/0,7, v_cub 0,8/0,6, escala inclinada subida 0,4 m/s, vertical 0,3 m/s, tapa 5/10 s, bajar de cucheta 0,74 m: +4 s (A7 agrega)
+   ESC_EMERG: vertical 2.23 m, 8 peldanos cada 0.279 m (<=0,30); ESC_ALOJ: largo 3.01 m, pendiente 59.3 deg
+   central    A7 base (= supuestos A3)            : CU_B/ESC_EMERG  120.6 s | CU_E/ESC_ALOJ+puerta  122.9 s | max  122.9 s -> margen a 180 s:   57.1 s
+   central    A7 + bajar de cucheta 4 s           : CU_B/ESC_EMERG  124.6 s | CU_E/ESC_ALOJ+puerta  126.9 s | max  126.9 s -> margen a 180 s:   53.1 s
+   central    sensib.: bajar 4 s + tapas 10 s     : CU_B/ESC_EMERG  129.6 s | CU_E/ESC_ALOJ+puerta  132.9 s | max  132.9 s -> margen a 180 s:   47.1 s
+   pesimista  A7 base (= supuestos A3)            : CU_B/ESC_EMERG  161.7 s | CU_E/ESC_ALOJ+puerta  165.2 s | max  165.2 s -> margen a 180 s:   14.8 s
+   pesimista  A7 + bajar de cucheta 4 s           : CU_B/ESC_EMERG  165.7 s | CU_E/ESC_ALOJ+puerta  169.2 s | max  169.2 s -> margen a 180 s:   10.8 s
+   pesimista  sensib.: bajar 4 s + tapas 10 s     : CU_B/ESC_EMERG  170.7 s | CU_E/ESC_ALOJ+puerta  175.2 s | max  175.2 s -> margen a 180 s:    4.8 s
+   A3 (circulacion_c06_evac.csv): central 120,4 (CU_B) / 123,4 (CU_E); pesimista 161,4 (CU_B) / 165,9 (CU_E); cocinero 59,6/100,4; usuario toilette 64,1/106,9
   cubierta S_POP -> puesto de reunion (15,0,-1,0): 9.7 m -> 12 s a 0,8 m/s
   cubierta S_LAT_E -> puesto de reunion (15,0,-1,0): 6.0 m -> 7 s a 0,8 m/s
   cubierta S_LAT_B -> puesto de reunion (15,0,-1,0): 4.9 m -> 6 s a 0,8 m/s

@@ -73,6 +73,7 @@ def construir(x_er=6.6):
 PERM = {"E1": 0.95, "E2": 0.85, "E3": 0.85, "E4": 0.95, "E5": 0.60, "E6": 0.95}   # [EST] practica SOLAS II-1/HSC: maquinas 0,85; vacios/acomodacion 0,95; pañoles 0,60 (no verificado en fuentes/)
 
 def construir_A3(D, f_central=0.0):
+    # A4-76 (v12): banda (signo_banda) y x de TAD/TAN/TAG se toman de la zona de A3 (antes TAG fijo a babor); con el JSON v11 da el mismo resultado que antes.
     """Tanques de A4 colocados en las ZONAS reservadas por A3 (arreglo_general.json) con las conciliaciones indicadas:
        combustible: zona TF_E/TF_B (x 2,5-5,4; y 1,95-3,2; z <=1,85) -> se acorta a x 2,5-5,0 (cofferdam 0,5 m al mamparo BH2 x=5,5) y se dimensiona la altura;
        aceite limpio/sucio: cajas en E2 a babor/estribor entre generador/tablero y baterias (zona TAC de A3 se solapa con el grupo electrogeno);
@@ -103,9 +104,9 @@ def construir_A3(D, f_central=0.0):
     zd, zn, zg = zonas["TAD"], zonas["TAN"], zonas["TAG"]
     # tanques independientes de E4: x-longitud 0,8 m, y 0,9-1,8 m, base en el casco (V del fondo), se dimensiona la altura z2 (sobresale del piso z=0,7)
     for nom, fl, rho, mat, Vn, zz, xi, sg, nota in [
-        ("AGUA_DULCE", "agua dulce", RHO_AGUA, "PE rotomoldeado grado alimentario (o inox 316L), independiente", 0.200, zd, zd["x0"], 1, "zona TAD (A3 pedia 150 L; A4 propone 200 L utiles)"),
-        ("AGUAS_NEGRAS", "aguas negras", 1.010, "PE rotomoldeado, independiente", 0.120, zn, zn["x0"], -1, "zona TAN; 120 L; descarga a tierra / a mar fuera de 12 MN con bomba"),
-        ("AGUAS_GRISES", "aguas grises", 1.000, "PE rotomoldeado, independiente", 0.100, zg, (zg["x0"] if zg["x0"] < zn["x0"] else max(zg["x0"], zn["x0"] + 0.9)), -1, "zona TAG (volumen definido por A4: 100 L); lavabo")]:
+        ("AGUA_DULCE", "agua dulce", RHO_AGUA, "PE rotomoldeado grado alimentario (o inox 316L), independiente", 0.200, zd, zd["x0"], zd["signo_banda"], "zona TAD (A3 pedia 150 L; A4 propone 200 L utiles)"),
+        ("AGUAS_NEGRAS", "aguas negras", 1.010, "PE rotomoldeado, independiente", 0.120, zn, zn["x0"], zn["signo_banda"], "zona TAN; 120 L; descarga a tierra / a mar fuera de 12 MN con bomba"),
+        ("AGUAS_GRISES", "aguas grises", 1.000, "PE rotomoldeado, independiente", 0.100, zg, zg["x0"], zg["signo_banda"], "zona TAG (volumen definido por A4: 100 L); lavabo")]:
         y1, y2 = (0.90, 1.80) if sg > 0 else (-1.80, -0.90)
         z2 = _dimensionar(nom, "z2", (0.60, 1.30), Vn / (F_ESTR * LLEN), x1=xi, x2=xi + 0.8, y1=y1, y2=y2, z1=0.0, fluido=fl, rho=rho, material=mat)
         T.append(Espacio(nom, xi, xi + 0.8, y1, y2, 0.0, z2, fluido=fl, rho=rho, material=mat, nota=nota))

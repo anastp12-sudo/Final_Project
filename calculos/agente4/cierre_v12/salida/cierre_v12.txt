@@ -1,0 +1,80 @@
+[0] Control v11 (estado previo reconstruido): Delta 34.578 t (v11 34,578), LCG 8.220 (8,220), KG 1.8741 (1,874), T 0.970 (0,970), asiento 7.0 cm (7,0), TCG +0.0005 m
+    v12 - v11 (A4): dDelta +0.095 t (+0.28 %), dLCG +0.037 m, dKG -0.0138 m, dGMt +0.018 m, dT +0.26 cm | A3: +0,095 t, +0,037 m, -0,0138 m, +0,014 m, +0,12 cm
+    Masas solidas nuevas/movidas (JSON v12) 0.218 t, menos cocina/toilette viejos 0,140 t, mas viveres 0 -> neto sin margen +0.078 t; con margen 15 % +0.090 t
+
+[1] Casco y rosca (v12): Delta/KG/T/GMt y potencia (eta_o 0,58, margen servicio 15 %)
+caso                            rosca  Delta    T m ast cm  LCG m   KG m  GMt0  R kN MCRreq vs1102  L/MN res % aut MN L req
+v11 (control, estado previo)    28.78  34.58  0.970    7.0  8.220  1.874  2.78  40.5   1015  -7.9% 11.00  30.7    392  3961
+v12 DISENO casco 12,5 t         28.88  34.67  0.973    5.5  8.257  1.860  2.80  40.7   1018  -7.6% 11.03  30.3    391  3973
+casco BAJO 10,9 t               27.04  32.83  0.947    7.7  8.219  1.886  2.72  38.4    962 -12.7% 10.43  37.9    414  3756
+casco ALTO 14,3 t               30.95  36.74  1.001    3.2  8.296  1.835  2.86  43.2   1082  -1.8% 11.73  22.6    368  4224
+12,5 t + rosca +10 %            31.63  37.43  1.010    3.4  8.282  1.860  2.84  44.1   1104  +0.2% 11.97  20.1    360  4310
+14,33 t + rosca +10 %           33.95  39.75  1.040    0.8  8.321  1.833  2.86  47.1   1180  +7.1% 12.79  12.5    337  4605
+
+[2] MCR requerida [kW] segun eta_o y casco; instalada 2 x 551 = 1 102 kW
+casco                      eta 0.55 eta 0.58 eta 0.62 eta 0.65
+casco BAJO 10,9 t              1015      962      900      859
+v12 DISENO casco 12,5 t        1073     1018      952      908
+casco ALTO 14,3 t              1142     1082     1013      966
+12,5 t + rosca +10 %           1165     1104     1033      985
+
+[3] Consumo a 21 kn: P_B serv 916 kW (83 % de 1 102); diseno 11.03 L/MN = 232 L/h; esperado 8.56 L/MN = 180 L/h
+  Necesario 300 MN x 1,2 x q = 3973 L; tanque 4 315 L -> reserva real 30.3 %; autonomia 391 MN (326 con reserva 20 %). Banda casco: L/MN 10.43-11.73, reserva 38-23 %, aut. 414-368 MN
+
+[4] Velocidad al 90 % de 1 102 kW, casco 12,5 t v12
+  eta_o 0.55: 23.5 kn calma / 21.4 kn con +15 % de servicio
+  eta_o 0.58: 24.3 kn calma / 22.2 kn con +15 % de servicio
+  eta_o 0.62: 25.4 kn calma / 23.2 kn con +15 % de servicio
+
+[5] Condiciones de carga v12 (casco 12,5 t)
+Plena carga     Delta 34.673 t (rosca 28.878) | LCG 8.257 m = 0.4235 Lw | KG 1.860 | T 0.973 m, asiento +5.5 cm Tpp 1.001/Tpr 0.945 | LCG-LCB -0.134 m = -0.69 % Lw | asiento +0.16 gr | KMt 4.657 (4.755 c/asiento) | GMt 2.797 / c/asiento 2.895
+Salida          Delta 34.249 t (rosca 28.878) | LCG 8.247 m = 0.4229 Lw | KG 1.876 | T 0.967 m, asiento +6.1 cm Tpp 0.997/Tpr 0.937 | LCG-LCB -0.150 m = -0.77 % Lw | asiento +0.18 gr | KMt 4.647 (4.756 c/asiento) | GMt 2.772 / c/asiento 2.880
+Llegada (10 %)  Delta 31.000 t (rosca 28.878) | LCG 8.728 m = 0.4476 Lw | KG 1.917 | T 0.939 m, asiento -10.3 cm Tpp 0.887/Tpr 0.990 | LCG-LCB +0.303 m = +1.56 % Lw | asiento -0.30 gr | KMt 4.589 (4.413 c/asiento) | GMt 2.672 / c/asiento 2.496
+
+[6] Tanques v12 (layout_A4.construir_A3 con JSON v12; TAG corregido para x 10,3-11,1)
+tanque                x1-x2       y1..y2       z1-z2 V_geom L  util L    LCG    TCG   VCG masa t
+COMB_ES          2.50- 5.15  1.87.. 3.20 0.00-1.857   2304.9  2157.5  3.841  2.310 1.385  1.862
+COMB_BR          2.50- 5.15 -3.20..-1.87 0.00-1.857   2304.9  2157.5  3.841 -2.310 1.385  1.862
+ACEITE_LIMPIO    3.55- 4.15 -1.20..-0.40 0.90-1.163    126.2   118.2  3.850 -0.800 1.029  0.107
+ACEITE_SUCIO     3.55- 4.15  0.40.. 1.20 0.90-1.163    126.2   118.2  3.850  0.800 1.029  0.108
+SENTINAS_LODOS   8.80- 9.40 -0.40.. 0.40 0.00-0.332    105.2    98.5  9.102  0.000 0.217  0.095
+AGUA_DULCE      10.30-11.10  0.90.. 1.80 0.00-0.823    210.4   196.9 10.697  1.261 0.657  0.200
+AGUAS_NEGRAS    11.20-12.00 -1.80..-0.90 0.00-0.724    126.2   118.2 11.592 -1.194 0.604  0.121
+AGUAS_GRISES    11.20-12.00  0.90.. 1.80 0.00-0.694    105.2    98.5 11.591  1.169 0.584  0.100
+  Solapes (cajas) entre tanques y equipos de E2/E4: NINGUNO
+  Separaciones < 0,05 m: [('ACEITE_LIMPIO', 'BAT_B', 0.05), ('ACEITE_LIMPIO', 'CO2', 0.05), ('ACEITE_SUCIO', 'BAT_E', 0.05)]
+  AGUA_DULCE: dentro de su zona A3 [10.3-11.1]: True; tope z 0.823 < base cucheta 1,00 (hueco 0.177 m); largo 0.80 m (zona 0.80 m)
+  AGUAS_NEGRAS: dentro de su zona A3 [11.2-12.2]: True; tope z 0.724 < base cucheta 1,00 (hueco 0.276 m); largo 0.80 m (zona 1.00 m)
+  AGUAS_GRISES: dentro de su zona A3 [11.2-12.2]: True; tope z 0.694 < base cucheta 1,00 (hueco 0.306 m); largo 0.80 m (zona 1.00 m)
+  COMB_ES: tope z 1.857; hueco a viga de cubierta (A3: tapa 1,857 -> >= 0,50 m): +0.000 m de margen sobre la tapa; sin cambio vs v10 (E2 no cambia en z)
+  COMB_BR: tope z 1.857; hueco a viga de cubierta (A3: tapa 1,857 -> >= 0,50 m): +0.000 m de margen sobre la tapa; sin cambio vs v10 (E2 no cambia en z)
+  Hueco >= 0,50 m sobre tanques: aplica solo al combustible (E2, sin cambio: ver C0-15); TAD/TAN/TAG son de agua/sanitarios bajo cuchetas (hueco 0,16-0,32 m a la base de cucheta, inspeccion por boca de hombre en cara de pasillo, no por arriba).
+
+[7] Balance transversal v12 (casco 12,5 t). tan(escora) = TCG / GMt_corregido (GMt sin asiento; FSM de tanques parciales)
+  v11 (TAD E x 11,2-12,0; TAG B; TAN B) plena carga: TCG +0.0005 m, momento +0.02 t m, escora +0.011 gr (GMt corr. 2.779)
+  v12 (TAD E x 10,3-11,1; TAG E; TAN B) plena carga:  TCG +0.0066 m, momento +0.23 t m, escora +0.135 gr (GMt corr. 2.797) | A3: TCG +0,0074 m, +0,15 gr
+  Solidos solos (tanques de E4 vacios, combustible simetrico): TCG +0.0001 m, momento +0.00 t m, escora +0.002 gr
+  Matriz de llenados (TAD, TAN, TAG) x (combustible 100 % / 10 % simetrico; residuos 100 % / 0 %): todas las combinaciones
+   TAD TAN TAG  comb     W t    TCG m  mom t m GMt corr escora gr
+  (0.0, 0.0, 0.0)  1.00  34.049  -0.0024    -0.08    2.759    -0.050
+  (0.0, 0.0, 0.0)  0.10  30.556  -0.0002    -0.01    2.632    -0.004
+  (0.0, 1.0, 0.0)  1.00  34.373  -0.0041    -0.14    2.778    -0.085
+  (0.0, 1.0, 0.0)  0.10  30.880  -0.0021    -0.06    2.657    -0.045
+  (0.5, 0.5, 0.5)  1.00  34.463  +0.0031    +0.11    2.782    +0.065
+  (0.5, 0.5, 0.5)  0.10  30.969  +0.0060    +0.19    2.662    +0.129
+  (1.0, 0.0, 0.0)  1.00  34.249  +0.0049    +0.17    2.772    +0.102
+  (1.0, 0.0, 0.0)  0.10  30.756  +0.0080    +0.25    2.649    +0.173
+  (1.0, 0.0, 0.5)  1.00  34.299  +0.0065    +0.22    2.775    +0.135
+  (1.0, 0.0, 0.5)  0.10  30.806  +0.0098    +0.30    2.652    +0.211
+  (1.0, 0.0, 1.0)  1.00  34.349  +0.0083    +0.29    2.778    +0.172
+  (1.0, 0.0, 1.0)  0.10  30.856  +0.0118    +0.36    2.657    +0.254
+  (1.0, 1.0, 0.0)  1.00  34.573  +0.0032    +0.11    2.791    +0.066
+  (1.0, 1.0, 0.0)  0.10  31.080  +0.0060    +0.19    2.672    +0.130
+  (1.0, 1.0, 1.0)  1.00  34.673  +0.0066    +0.23    2.797    +0.135
+  (1.0, 1.0, 1.0)  0.10  31.180  +0.0098    +0.30    2.681    +0.209
+  PEOR de las 54 combinaciones: tanques (TAD,TAN,TAG) (1.0, 0.5, 1.0), combustible 0.10: TCG +0.0123 m, escora +0.263 gr, GMt corr. 2.675 m
+  Combustible desbalanceado (ES 100 %, BR 10 %) + TAD,TAG llenos, TAN vacio: TCG +0.1302 m, escora +2.72 gr (v11 mismo caso: ver [7b])
+  [7b] v11 desbalanceado (TAD E, TAN 0, TAG 0 / TAG llena en B) : escora +2.71 / +2.61 gr
+  Momentos transversales de los tanques de E4 llenos [t m]: {AGUA_DULCE +0.252, AGUAS_NEGRAS -0.145, AGUAS_GRISES +0.117}; solidos E4/otros (de la diferencia): +0.00 t m
+  Para anular el TCG de la peor combinacion (+0.38 t m) bastaria un lastre/estiba de 0.319 t a y = -1.2 m (p.ej. el pañol libre de babor x 10,3-11,2)
+  Criterio de escora estatica adoptado [EST A4]: <= 1,0 gr con carga y tanques arbitrarios (Ord. 4-17 no fija un valor para escora estatica; ver pedidos A2). Peor v12 0.26 gr -> CUMPLE

@@ -188,28 +188,9 @@ def seat_rect(b): return (b['x_respaldo'], b['x_frente'], b['yc'] - b['ancho'] /
 SEATM = {}
 for b in seats:
     xa, xb, ya, yb = seat_rect(b); SEATM[b['id']] = gc.rect(xa, xb, ya, yb)
-bn = cab['bano']; ck = D['cocina']; con = cab['consola']
+con = cab['consola']
 gc.rect(con['x0'], con['x1'], con['y0'], con['y1'])
-# toilette: caja con inodoro contra la banda (y -1,15 centro) y lavamanos; 0,95 x 1,00 m; puerta 0,60 en la cara y=-0,45
-gc.rect(bn['x0'], bn['x1'], bn['y0'], bn['y1'])
-# cocina: obstaculos individuales (mesada fondo 0,60 en mamparo)
-gc.rect(ck['x0'], ck['x1'], ck['y0'], ck['y1'])
-mask_toil_in = (gc.X >= bn['x0']) & (gc.X <= bn['x1']) & (gc.Y >= bn['y0']) & (gc.Y <= bn['y1'])
-mask_coc_in = (gc.X >= ck['x0']) & (gc.X <= ck['x1']) & (gc.Y >= ck['y0']) & (gc.Y <= ck['y1'])
-# interior de toilette: libre salvo inodoro y lavamanos (y de la caja)
-ino = bn['inodoro']; lav = bn['lavamanos']
-gc.free |= mask_toil_in; gc.free |= mask_coc_in
-gc.rect(ino['x'] - ino['ancho'] / 2, ino['x'] + ino['ancho'] / 2, ino['y'] - ino['prof'] / 2, ino['y'] + ino['prof'] / 2)
-gc.rect(lav['x'] - lav['ancho'] / 2, lav['x'] + lav['ancho'] / 2, lav['y'] - lav['prof'] / 2, lav['y'] + lav['prof'] / 2)
-# paredes de toilette y cocina: tabiques en la cara hacia el pasillo, excepto puerta 0,60 (toilette) ; cocina abierta
-# toilette: pared en y=-0,45 con puerta 0,60 en x 7,55-8,15 (supuesto; A3 no da la posicion)
-gc.rect(bn['x0'], bn['x1'], bn['y1'] - 0.01, bn['y1'] + 0.01, free=False)
-gc.rect(bn['x0'], bn['x0'] + 0.60, bn['y1'] - 0.01, bn['y1'] + 0.01, free=True)
-# cocina: items
-an = ck['anafe']; pl = ck['pileta']; he = ck['heladera']
-for it in (an, pl):
-    gc.rect(it['x'] - it['ancho'] / 2, it['x'] + it['ancho'] / 2, it['y'] - it['prof'] / 2, it['y'] + it['prof'] / 2) if it is an else gc.rect(it['x'] - it['ancho'] / 2, it['x'] + it['ancho'] / 2, it['y'] - it['prof'] / 2, it['y'] + it['prof'] / 2)
-gc.rect(he['x'] - he['ancho'] / 2, he['x'] + he['ancho'] / 2, he['y'] - he['prof'] / 2, he['y'] + he['prof'] / 2)
+# v12 (A3-104): cocina y toilette ya NO estan en cabina (bajo cubierta en E4)
 # altura libre de cabina
 gc.head[:] = ZC - ZP - BEAM + 0.09   # neta = 2,00 (cielorraso ya terminado)
 gc.head[:] = ZC - ZP
@@ -250,18 +231,6 @@ P(f'  transversal entre fila 2 y tripulacion (x 10,14-10,85): {width_band(gc, 10
 P(f'  frente a consola (x 11,47-12,2): {width_band(gc, 11.47, 12.2, -1.3, 1.3):.3f} m; entre T2 y T1 (y -0,475..0,95): {0.95 + 0.475:.3f} m')
 _hg = [b for b in seats if b['id']=='P5'][0]['x_respaldo'] - [b for b in seats if b['id']=='P1'][0]['x_frente']
 P(f'  entre filas de butacas: huelgo {_hg:.3f} m (JSON v11) [A7 v10 0,40 m] -> paso a las butacas exteriores P1,P4,P5,P8 (y +-0,8..1,25)')
-P(f'  vestibulo entre toilette y cocina (x 7,6-8,5): {width_band(gc, 7.6, 8.5, -.44, .44):.3f} m')
-# toilette
-mt = gc.rad()[mask_toil_in & gc.free]
-P(f'  TOILETTE interior: max circulo inscripto = {2 * mt.max():.3f} m de diametro (<0,50: no se puede girar/estar de pie con buffer 0,50 m) ; puerta 0,60 m')
-mk = gc.rad()[mask_coc_in & gc.free]
-P(f'  COCINA (huella segun JSON: anafe/pileta/heladera): max circulo inscripto dentro de x 7,55-8,5 y 0,45-1,45 = {2 * mk.max():.3f} m; se opera desde el vestibulo')
-for nm, tt in (('toilette', np.zeros_like(gc.free)), ):
-    pass
-tgt = np.zeros_like(gc.free); tgt[mask_toil_in & gc.free] = True
-RES.append(route(gc, 'CAB aisle -> toilette (interior)', (8.0, 0.0), None, targets=tgt))
-tgc = np.zeros_like(gc.free); tgc[mask_coc_in & gc.free & (gc.rad() > 0.05)] = True
-RES.append(route(gc, 'CAB aisle -> cocina (puesto de trabajo, celdas libres)', (8.0, 0.0), None, targets=tgc))
 # tapas abiertas
 P('Con tapas de piso ABIERTAS (puerto):')
 RES.append(route(gc_open, 'CAB S_POP -> S_LAT_E (tapas abiertas)', (7.7, 0), (10.55, 1.4)))
@@ -276,6 +245,9 @@ for nm, T, a in (('S_POP', T_POP, (7.7, 0)), ('S_LAT_E', T_LE, (10.55, 1.4)), ('
 RES.append(route(gc_open, 'R11c ESC_SM borde <-> ESC_ALOJ borde (ambas abiertas)', (E_SM['abertura_piso']['x1'] + 0.10, 0.0), (E_AL['abertura_piso']['x0'] - 0.10, -0.1)))
 for nm, a_ in (('S_LAT_E', (10.55, 1.4)), ('S_LAT_B', (10.55, -1.4))):
     RES.append(route(gc_open, f'R11c {nm} -> borde ESC_ALOJ (ambas abiertas)', a_, (E_AL['abertura_piso']['x0'] - 0.10, -0.1)))
+# borde de ESC_ALOJ abierta (rellano) -> anillo de cada butaca (tramo de cabina hacia cocina/toilette/cuchetas), tapa ESC_ALOJ abierta
+for b in seats:
+    RES.append(route(gc_AL, f'R4 rellano ESC_ALOJ -> {b["id"]} (tapa ESC_ALOJ abierta)', (E_AL['abertura_piso']['x0'] - 0.10, -0.1), None, targets=ring(gc_AL, b)))
 RES.append(route(gc_SM, 'R11d S_POP -> P1 (solo SM abierta)', (7.7, 0), None, targets=ring(gc_SM, seats[0])))
 RES.append(route(gc_SM, 'R11d S_POP -> S_LAT_E (solo SM abierta)', (7.7, 0), (10.55, 1.4)))
 # rellanos
@@ -325,31 +297,80 @@ g4 = Grid(10.0, 14.0, -1.9, 1.9)
 for i, x in enumerate(g4.xc):
     hw = hull_y(x, 0.9) - 0.05
     g4.free[i, :] = np.abs(g4.yc) <= hw
-# cuchetas y tanques/pañoles: el pasillo libre queda entre y +-0,55 (cucheta y0 0,55); en el nivel de la cabeza (z>1,0) obstaculo; paneles
-for cu in D['alojamiento']['cuchetas']:
-    g4.rect(cu['x0'], cu['x1'], cu['y0'], cu['y1'])
-for t in D['tanques']:
-    if t['id'] in ('TAD', 'TAN', 'TAG'): g4.rect(t['x0'], t['x1'], min(t['y_interior'], t['y_exterior_max']) * t['signo_banda'] if t['signo_banda'] > 0 else -t['y_exterior_max'], t['y_exterior_max'] * t['signo_banda'] if t['signo_banda'] > 0 else -t['y_interior'])
-for e_ in D['equipos']:
-    if e_['id'].startswith('PANOL_E4'): g4.rect(e_['x0'], e_['x1'], e_['y0'], e_['y1'])
-g4.head[:] = np.array([[zc(x) - 0.09 - 0.36 for y in g4.yc] for x in g4.xc]) if False else (zc(g4.X) - 0.09 - 0.36)
-# escala ESC_ALOJ: franja y -0,40..0,20, x 10,4-11,94; altura libre bajo la escala
 def under_ladder(g, e, ybounds, floor_z):
     xs_ = [p['x'] for p in e['peldanos']]; zs_ = [p['z'] for p in e['peldanos']]
     o = np.argsort(xs_); xa, za = np.array(xs_)[o], np.array(zs_)[o]
     m = (g.X >= xa.min()) & (g.X <= xa.max()) & (g.Y >= ybounds[0]) & (g.Y <= ybounds[1])
     g.head = np.where(m, np.minimum(g.head, np.interp(g.X, xa, za) - 0.05 - floor_z), g.head)
+AL = D['alojamiento']; TO = AL['toilette']; CO = AL['cocina']; EM = [e for e in EP if e['id'] == 'ESC_EMERG'][0]
+for cu in AL['cuchetas']:
+    g4.rect(cu['x0'], cu['x1'], cu['y0'], cu['y1'])
+for t in D['tanques']:
+    if t['id'] in ('TAD', 'TAN', 'TAG'):
+        sg = t['signo_banda']; ya, yb = sorted([sg * t['y_interior'], sg * t['y_exterior_max']])
+        g4.rect(t['x0'], t['x1'], ya, yb)
+# toilette (local cerrado 12,50-13,90 x -1,45..-0,55) y cocina (bloques) ocupan las bandas; interiores son celdas libres aparte
+g4.rect(TO['x0'], TO['x1'], TO['y0'], TO['y1'])
+for k_, (xa, xb, ya, yb) in CO['bloques'].items(): g4.rect(xa, xb, ya, yb)
+g4.rect(CO['x0'], CO['x1'], CO['y1'], 1.9)   # casco/forro a estribor mas alla de la cocina (sin hueco util)
+mask_ti = (g4.X >= TO['interior_libre'][0]) & (g4.X <= TO['interior_libre'][1]) & (g4.Y >= TO['interior_libre'][2]) & (g4.Y <= TO['interior_libre'][3])
+# puerta de la toilette: A3 x 12,65-13,25 sobre la cara y=-0,55 (tabique); tabique entre y -0,56..-0,54
+g4.free[mask_ti] = True
+g4.rect(TO['x0'], TO['x1'], TO['y1'] - 0.01, TO['y1'] + 0.01, free=False)
+g4.rect(TO['x_puerta'][0], TO['x_puerta'][1], TO['y1'] - 0.01, TO['y1'] + 0.01, free=True)
+g4.rect(TO['x_puerta'][0], TO['x_puerta'][1], TO['interior_libre'][3] - 0.02, TO['y1'] + 0.02, free=True)   # canal de puerta (interior->pasillo)
+ino = TO['inodoro']; g4.rect(ino['x'] - ino['dx'] / 2, ino['x'] + ino['dx'] / 2, ino['y'] - ino['dy'] / 2, ino['y'] + ino['dy'] / 2)
+lav = TO['lavamanos']; g4.rect(lav['x'] - lav['dx'] / 2, lav['x'] + lav['dx'] / 2, lav['y'] - lav['dy'] / 2, lav['y'] + lav['dy'] / 2)
+g4.head[:] = zc(g4.X) - 0.09 - 0.36
+# escotilla de escape: abertura libre en cubierta (se sube por escala vertical contra BH4 x 13,8)
+g4.head[(g4.X >= EM['abertura']['x0']) & (g4.X <= EM['abertura']['x1']) & (np.abs(g4.Y) <= 0.35)] = 4.0
+# escala vertical ESC_EMERG: peldanos 0,50 ancho a x 13,8; hueco de cuerpo delante (x 13,25-13,8)
+# escala ESC_ALOJ: franja y -0,40..0,20 (A3: abertura y -0,45..0,25), x 10,55-12,09; altura libre bajo la escala
 under_ladder(g4, E_AL, (-0.40, 0.20), 0.36)
+P('  Altura libre E4 por x (zc - 0,09 - 0,36): ' + ', '.join(f'x={x:.1f}: {zc(x)-0.09-0.36:.3f}' for x in (10.0, 11.0, 12.0, 12.5, 13.0, 13.3, 13.6, 13.9)))
+P(f'  A3: pasillo >= {AL["altura_libre_pasillo_min"]} / toilette {TO["altura_libre_min"]} (1,92-1,99 en x<13,3); cocina cielo {CO["distancias"]["anafe_a_cielo"]}')
 P('  Pasillo E4 (de pie, 1,80 m de altura libre):')
 for h_ in (1.80, 1.50):
     r4 = g4.rad(h_)
-    P(f'   con altura libre >= {h_:.2f} m: max circulo inscripto {2 * r4.max():.3f} m; zona bajo escala con h>={h_}: x hasta {g4.xc[((g4.head >= h_) & (np.abs(g4.Y) < 0.1)).any(axis=1)].min() if False else ""}')
-# rutas E4: pie escala -> escotilla de escape (13,6, 0); pie -> panel TAN; pie -> TAD
-esc_pie = (11.94 + 0.2, 0.0)
-RES.append(route(g4, 'E4 pie ESC_ALOJ -> escape (x 13,6) h>=1,80', (12.5, 0.0), (13.6, 0.0), hmin=1.80))
-RES.append(route(g4, 'E4 pie ESC_ALOJ -> escape h>=1,50', (12.5, 0.0), (13.6, 0.0), hmin=1.50))
-for nm, (xx, yy) in {'BOCA_TAN punto serv. (12,4;-0,4)': (12.4, -0.4), 'BOCA_TAD punto serv. (12,4;+0,4)': (12.4, 0.4), 'BOCA_TAG punto serv. (10,5;-0,4)': (10.5, -0.4), 'panel TAG faldon (10,75;-0,475)': (10.75, -0.475), 'panel TAN faldon (11,7;-0,475)': (11.7, -0.475), 'panel TAD faldon (11,7;+0,375)': (11.7, 0.375)}.items():
-    RES.append(route(g4, f'E4 pie -> {nm} h>=1,20 (agachado)', (12.5, 0.0), (xx, yy), hmin=1.20, exact=False))
+    P(f'   con altura libre >= {h_:.2f} m: max circulo inscripto {2 * r4.max():.3f} m')
+# rutas E4 v12
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> escotilla de escape pie (x 13,5) h>=1,80', (12.2, -0.1), (13.5, 0.0), hmin=1.80))
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> escotilla de escape h>=1,50', (12.2, -0.1), (13.5, 0.0), hmin=1.50))
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> toilette interior (puerta 12,65-13,25)', (12.2, -0.1), None, hmin=1.50, targets=mask_ti & g4.free))
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> toilette interior h>=1,80', (12.2, -0.1), None, hmin=1.80, targets=mask_ti & g4.free))
+# --- toilette: circulo inscripto en el local completo (solado 0,52; casco a z 0,52+0,90) menos inodoro y lavamanos
+gt = Grid(12.4, 14.0, -1.6, -0.4)
+for i, x in enumerate(gt.xc):
+    hw = hull_y(x, TO['z_solado'] + 0.90) - 0.02
+    gt.free[i, :] = (np.abs(gt.yc) <= hw) & (gt.yc <= TO['y1']) & (gt.yc >= TO['y0']) & (x >= TO['x0']) & (x <= TO['x1'])
+gt.rect(ino['x'] - ino['dx'] / 2, ino['x'] + ino['dx'] / 2, ino['y'] - ino['dy'] / 2, ino['y'] + ino['dy'] / 2)
+gt.rect(lav['x'] - lav['dx'] / 2, lav['x'] + lav['dx'] / 2, lav['y'] - lav['dy'] / 2, lav['y'] + lav['dy'] / 2)
+rt = gt.rad(); kt = np.unravel_index(np.argmax(rt), rt.shape)
+P(f'  TOILETTE (A7, local completo x {TO["x0"]}-{TO["x1"]}, y {TO["y0"]}..{TO["y1"]}, casco a z solado+0,90, menos inodoro y lavamanos): max circulo inscripto {2 * rt.max():.3f} m en ({gt.xc[kt[0]]:.2f}, {gt.yc[kt[1]]:.2f}); A3 interior libre {TO["interior_libre"][1]-TO["interior_libre"][0]:.2f} x {TO["interior_libre"][3]-TO["interior_libre"][2]:.2f} m; v11 (cabina): 0,573 m')
+_ci = [e for e in [TO['interior_libre']]][0]
+P(f'  TOILETTE frente libre al inodoro: A3 0,79 m (largo x) pero ancho libre {_ci[3]-_ci[2]:.2f} m (<0,50); puerta {TO["puerta_m"]} m: ancho de puerta {TO["x_puerta"][1]-TO["x_puerta"][0]:.2f} m')
+# --- distancias de la cocina (anafe)
+an = CO['anafe']; he = CO['heladera']; pl = CO['pileta']
+b_an = CO['bloques']['anafe']; b_he = CO['bloques']['heladera']
+P(f'  COCINA: anafe [{b_an}] heladera [{b_he}]: separacion anafe-heladera {b_an[0]-b_he[1]:.3f} m (A3 {CO["distancias"]["anafe_a_heladera"]}); anafe a BH4 (x 14,0) {14.0-b_an[1]:.3f} m; anafe a cucheta proa (x 12,2) {b_an[0]-12.2:.3f} m (A3 {CO["distancias"]["anafe_a_cucheta_proa"]})')
+yh = hull_y(13.6, CO['z_mesada']) - 0.0
+P(f'  COCINA: casco a z mesada 1,26 en x 13,6: semimanga {yh:.3f} m -> anafe (y max {b_an[3]}) a casco {yh-b_an[3]:.3f} m; mesada deja el pasillo 1,10; anafe a borde de escotilla de escape (y 0,35): {b_an[2]-0.35:.3f} m (A3 distancias {CO["distancias"]["anafe_a_borde_escotilla_escape"]}; nota R5 0,30 m); anafe a escala ESC_EMERG (|y| 0,25): {b_an[2]-0.25:.3f} m')
+_zc = zc(13.6); P(f'  COCINA: cielo sobre anafe: {_zc-0.09-CO["z_mesada"]:.3f} m (A3 {CO["distancias"]["anafe_a_cielo"]}); campana z 1,91-2,11 (altura libre sobre la mesada 0,65 m: [EST] >= 0,65-0,75 recomendado para induccion)')
+# cocina: puesto de trabajo = pasillo frente a la mesada (y 0,05..0,55) frente a anafe / pileta / heladera
+for nm_, xx in (('anafe', 13.625), ('pileta', 13.15), ('heladera', 12.75)):
+    RES.append(route(g4, f'E4 pie ESC_ALOJ -> cocina frente a {nm_} (y 0,55)', (12.2, -0.1), (xx, 0.40), hmin=1.50, exact=False))
+# paso con el cocinero parado frente al anafe (ocupa y 0,25-0,55, x 13,2-13,7)
+g4c = Grid(10.0, 14.0, -1.9, 1.9); g4c.free = g4.free.copy(); g4c.head = g4.head.copy(); g4c.rect(13.2, 13.7, 0.25, 0.55)
+RES.append(route(g4c, 'E4 con cocinero en el anafe: pie ESC_ALOJ -> escotilla escape (13,5;0) h>=1,50', (12.2, -0.1), (13.5, -0.0), hmin=1.50))
+RES.append(route(g4c, 'E4 con cocinero: toilette interior', (12.2, -0.1), None, hmin=1.50, targets=mask_ti & g4c.free))
+# cuchetas: cabecera (peldano abatible 12,00-12,20) desde el pie de la escala
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> cabecera CU_E (12,1; 0,45)', (12.2, -0.1), (12.1, 0.45), hmin=1.50))
+RES.append(route(g4, 'E4 pie ESC_ALOJ -> cabecera CU_B (12,1; -0,45)', (12.2, -0.1), (12.1, -0.45), hmin=1.50))
+# bocas de tanques (puntos de servicio de A3)
+for pn in AL['paneles_tanques']:
+    RES.append(route(g4, f'E4 pie ESC_ALOJ -> {pn["id"]} punto serv. {tuple(pn["punto_servicio"])}', (12.2, -0.1), tuple(pn['punto_servicio']), hmin=1.20, exact=False))
+for nm, (xx, yy) in {'panel TAD faldon (10,75;+0,475)': (10.75, 0.475), 'panel TAG faldon (11,7;+0,475)': (11.7, 0.475), 'panel TAN faldon (11,7;-0,475)': (11.7, -0.475)}.items():
+    RES.append(route(g4, f'E4 pie -> {nm} h>=1,20', (12.2, -0.1), (xx, yy), hmin=1.20, exact=False))
 # tapa abierta cuchetas -> escape: dos personas durmiendo
 P('  Tiempo de ascenso (E4->cubierta): vertical 1,95-2,10 m de escala vertical @0,3 m/s = ~7 s/persona; 2 personas en serie = ~14 s (+ reaccion)')
 
@@ -469,6 +490,26 @@ for blk_name, blk in (('todas las salidas', ()), ('sin S_LAT_B', ('S_LAT_B',)), 
         for pid, en, te in tl: use[en] = use.get(en, 0) + 1
         P(f'  {blk_name:48s} v={v}: t_cabina_vacia = {t:5.1f} s (+reaccion/chaleco aparte); uso {use}')
         EV.append((blk_name, v, t, use))
+# --- E4 (A3-104): durmientes en cucheta + cocinero + usuario de toilette; salida por ESC_EMERG (vertical) o ESC_ALOJ + cabina + puerta
+P('  E4 (A7 independiente): parametros A3 central / pesimista: t_reac 10/15 s, chaleco 30/60 s, durmiente +60 s [EST], v_cab 1,0/0,7, v_cub 0,8/0,6, escala inclinada subida 0,4 m/s, vertical 0,3 m/s, tapa 5/10 s, bajar de cucheta 0,74 m: +4 s (A7 agrega)')
+Lv = EM['z_tope'] - EM['z_pie']; Ls = math.hypot(E_AL['x_pie'] - E_AL['x_tope'], E_AL['z_tope'] - E_AL['z_pie'])
+P(f'   ESC_EMERG: vertical {Lv:.2f} m, {EM["peldanos_n"]} peldanos cada {EM["separacion_peldanos_m"]} m (<=0,30); ESC_ALOJ: largo {Ls:.2f} m, pendiente {math.degrees(math.atan2(2.59, 1.54)):.1f} deg')
+EV4 = []
+# A7: mismos parametros que A3 (t_reac, chaleco, +60 s durmiente, v) con MI geometria; tapa 5 s (vertical) / 4 s (escala); cola ESC_EMERG compartida
+# 'A7 base' = igual a A3; 'A7 + bajar cucheta 4 s' agrega el descenso 0,74 m (z 1,10 -> 0,36) que A3 no cuenta; 'sensib. tapa 10 s' = tapa y bajada pesimistas
+for nm_, (tr, tc, vc, vcu, tpos) in {'central': (10.0, 30.0, 1.0, 0.8, 5.0), 'pesimista': (15.0, 60.0, 0.7, 0.6, 10.0)}.items():
+    for var, bunk, tapaE, tapaS in (('A7 base (= supuestos A3)', 0.0, 5.0, 4.0), ('A7 + bajar de cucheta 4 s', 4.0, 5.0, 4.0), ('sensib.: bajar 4 s + tapas 10 s', 4.0, 10.0, 10.0)):
+        Lh = {'CU_B': (1.18, 'E'), 'CU_E': (0.59, 'S')}
+        tail_E = math.hypot(13.8 - 15.0, 0.0 + 1.0) / vcu + tpos
+        tail_S = 2.0 * 0.5 / vc + 3.83 / vcu + tpos   # rellano -> S_LAT_B (A7: 2,0 m cabina x 0,5) + cubierta 3,83 m
+        res_ = {}
+        for who, (L_, k_) in Lh.items():
+            t_arr = tr + 60.0 + tc + bunk + L_ / vc
+            srv = (Lv / 0.3 + tapaE) if k_ == 'E' else (Ls / 0.4 + tapaS)
+            res_[who] = t_arr + srv + (tail_E if k_ == 'E' else tail_S)
+        EV4.append((nm_, var, res_['CU_B'], res_['CU_E']))
+        P(f'   {nm_:10s} {var:36s}: CU_B/ESC_EMERG {res_["CU_B"]:6.1f} s | CU_E/ESC_ALOJ+puerta {res_["CU_E"]:6.1f} s | max {max(res_.values()):6.1f} s -> margen a 180 s: {180 - max(res_.values()):6.1f} s')
+P('   A3 (circulacion_c06_evac.csv): central 120,4 (CU_B) / 123,4 (CU_E); pesimista 161,4 (CU_B) / 165,9 (CU_E); cocinero 59,6/100,4; usuario toilette 64,1/106,9')
 # ruta hasta el puesto de reunion en cubierta desde cada puerta
 for d_, b in dst.items():
     p, L = gd.path(gd.bn(b, 0.45), (15.0, -1.0), 0.15)
