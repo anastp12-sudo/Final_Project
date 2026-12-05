@@ -4,13 +4,15 @@ import numpy as np, dataclasses
 from scipy.optimize import least_squares
 import casco as C
 
-DELTA, RHO, LCB_OBJ = 34.884, C.RHO_SW, 0.4165
+import sys
+DELTA, RHO = 34.884, C.RHO_SW
+LCB_OBJ = float(sys.argv[1]) if len(sys.argv) > 1 else 0.4300     # C0.4.6: LCB desplazado a proa (antes 0,4165) para cerrar el trimado; ver A3-30
 # parametros fijados por criterio de forma (A3-18): quilla elevada 0,30 m en el espejo (tramo 14 m), pantoque
 # con cierre de proa p_c=1,6 (tangente continua), ancho de espejo 0,92 de la manga maxima de pantoque.  Libres: x_ks, m_k, s_f.
-FIJOS = dict(rocker=0.30, x_r=14.0, hc_tr=0.92, p_c=1.6, s_a=0.20)
-names = ["x_ks", "m_k", "s_f"]
-x0 = np.array([9.0, 3.0, 0.40])
-lo = np.array([6.0, 1.5, 0.30]); hi = np.array([17.0, 6.0, 0.60])
+FIJOS = dict(x_r=14.0, hc_tr=0.92, p_c=1.6, s_a=0.20, s_f=0.30)
+names = ["x_ks", "m_k", "rocker"]      # C0.4.6: se libera el rocker (0,30-0,36 m) y s_f queda fijo en 0,30
+x0 = np.array([6.0, 4.5, 0.30])
+lo = np.array([4.0, 1.5, 0.30]); hi = np.array([17.0, 6.0, 0.36])
 
 def build(v):
     p = C.Params()

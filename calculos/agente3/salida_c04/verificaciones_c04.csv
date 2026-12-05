@@ -1,17 +1,23 @@
 item,valor,requisito,cumple
 Butaca (ancho x prof.),450 x 620 mm,>= 450 x 620 (4.6.2.1),True
 Paso entre filas,1020 mm (620 + 400),persona-respaldo siguiente >= 120 mm,True
-Pasillo central cabina,"0,60 m",">= 0,50 (4.6.2.4) e igual a puertas (0,60 min 4.5)",True
+Pasillo central cabina = puertas,0.70 m = puertas 0.70 m (popa y laterales),"4.6.2.4: pasillos = ancho de puertas, >= 500 mm; 4.5: puertas >= 600 mm",True
+Pasillo transversal / entre tripulantes,0.76 / 0.60 m,">= ancho de puertas 0,70 (transversal); entre tripulantes >= 0,50",True
 Altura libre cabina,2.00 m,">= 1,98 (4.6.2.8)",True
-Salidas,"popa (0,80), laterales proa x2 (0,70), techo 0,275 m2",>= 2: proa y popa (4.6.2.5); 500x700 (4.6.2.6),True
-Pasillo lateral de cubierta,1.19 m,">= 0,70 (4.4.2.3)",True
+Salidas,"popa (0,70), laterales proa x2 (0,70), techo 0,275 m2",>= 2: proa y popa (4.6.2.5); 500x700 (4.6.2.6),True
+Pasillo lateral de cubierta,1.23 m,">= 0,70 (4.4.2.3)",True
 Barandas,"0,90 m",">= 0,90 y <= 1,5 m del trancanil (4.4.3)",True
 Regala/borda,100 mm,"<= 150 mm, sin borda (4.4.4)",True
 Puesto de reunion,3.90 m2,">= 3,85 m2 (0,35 x 11) junto a la balsa (4.6.2.10)",True
-Visibilidad de embarco (4.6.1),proa: h_min 0.87 m en x=14; popa: 1.26 m en x=7,"ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",True
+Visibilidad de embarco (4.6.1),proa: h_min 0.62 m en x=14; popa: 1.36 m en x=7,"ver cabeza y torso (alt. >= 1,2-1,4 m) de personas en el area de embarco; estrado 0,30 m para el patron",True
 Inodoro y lavabo,si (cabina),4.6.3,True
 Baterias fuera del local del motor,E2 (auxiliares),4.9.7,True
 2 baterias por motor,4 baterias,4.9.1,True
 Mamparo de colision,"x=18,0 m = 7.7 % Lw desde Ppr: 1,5 m","0,05-0,08 Lw (0,98-1,56 m) [analogia SOLAS II-1/12, EST; sin norma PNA en esta fuente]",True
 Francobordo Ppr / cubierta continua,ver A3-20,4.3.1.2 / 4.4.4,True
-Combustible cabe en E2,"4.95 m3 neto vs 4,30",4 298 L (A4-11),True
+"Sin solapes tanques de aceite / sentinas vs equipos (GEN, TAB, BAT, CO2, motores)",solapes: ninguno,sin interferencia (A4 observo solape TAC-GEN),True
+Sin solapes entre equipos de E2/E3/E4,solapes: ninguno,sin interferencia,True
+Carter del motor dentro del casco,carter z=0.63; forro en el borde exterior del carter z=0.58 (luz 0.05 m),"fondo del carter >= forro + 0,05 m",True
+Inclinacion del eje,8.5 grados (reductor angular; directo 11.1),"<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]",True
+Cobertura de helice (flotacion - punta superior),0.30 m = 0.36 D,">= 0,5 D deseable (C2); riesgo de ventilacion",False
+Combustible cabe en E2,"4.86 m3 neto vs 4,30",4 298 L (A4-11),True
