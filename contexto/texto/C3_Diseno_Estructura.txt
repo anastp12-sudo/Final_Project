@@ -1,0 +1,63 @@
+                                                                   DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                     PROYECTO FINAL
+
+CONSIGNA C.3: “DISEÑO DE LA ESTRUCTURA”
+
+OBJETIVOS
+
+    1) Diseñar la estructura del casco.
+    2) Verificar la estructura diseñada, de conformidad con los criterios de una regla de construcción.
+    3) Confeccionar los planos de la estructura.
+
+RESULTADOS ESPERADOS
+
+1. Selección de la regla de construcción, incluyendo una explicación sobre los criterios tenidos en cuenta
+   para la selección, tales como el tipo de buque, tamaño, servicio, navegación, etc. Adjuntar archivo
+   digital conteniendo la norma seleccionada.
+2. Definición del calado de escantillonado, teniendo en cuenta el calado de diseño y el francobordo, y
+   las demás características definidas en la regla adoptada.
+3. Selección del material a utilizar (grado/s), incluyendo una explicación sobre los criterios tenidos en
+   cuenta para dicha selección.
+4. Selección del proveedor/proveedores del material, adjuntado catálogo de dimensiones estándar de
+   chapas (dimensiones y espesores) y perfiles estándar de los proveedores.
+5. Selección del método de soldadura, incluyendo una explicación sobre los criterios tenidos en cuenta
+   y tipos de electrodos a utilizar, indicando sus características.
+6. Verificar que la estructura satisface los requerimientos de la regla de construcción en aspectos tales
+   como:
+    6.1. Materiales (grado mínimo);
+    6.2. Resistencia y estabilidad de los miembros estructurales;
+    6.3. Continuidad de la estructura interna;
+    6.4. Estabilidad local (proporciones geométricas, esbeltez máxima, etc.);
+    6.5. Márgenes de corrosión (si están discriminados en la norma),
+    en al menos dos secciones típicas del buque seleccionadas de tal forma que resulten representativas
+    de su estructura (por ejemplo, una sección en el espacio de carga, en máquinas, etc.) y al menos un
+    mamparo estanco.
+7. Presentar un informe con los cálculos de verificación de la regla adoptada, indicando:
+    7.1. Esquema del plan de fondo y de cubierta con numeración de las cuadernas, detallando la
+         distribución de los miembros estructurales y la distancia transversal entre ellos (miembros
+         secundarios y principales de apoyo), puntales y mamparos.
+    7.2. Indicar en cada cálculo la referencia a la regla a verificar y la fórmula de cálculo con indicación
+         explícita de los valores de las variables utilizadas en las fórmulas. En particular, se deberá indicar
+         cuáles son los miembros que determinan la luz de carga de los miembros estructurales.
+
+
+
+                                                                                                             1
+                                                               DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                 PROYECTO FINAL
+
+8. Presentar uno o más planos en formato pdf de las secciones típicas mencionadas en el párrafo 6
+   precedente que contengan la información relevante de diseño (cotas/claras, uniones del enchapado,
+   escantillones, posiciones de puntales, etc.), incluyendo detalles estructurales de uniones (estos
+   detalles pueden presentarse en un cuaderno de detalles típicos). Indicar las cuadernas de las
+   secciones representadas y el sentido de la vista (proa o popa). En particular, el plano deberá incluir
+   todas las cotas necesarias para conocer la posición de cada miembro estructural y sus dimensiones,
+   así como las utilizadas para la verificación del escantillonado reglamentario.
+9. Presentar el cuaderno de uniones por soldadura de los miembros estructurales típicos en base a la
+   regla de construcción y a la simbología de la norma adoptados.
+
+
+
+
+                                                                                                       2
+

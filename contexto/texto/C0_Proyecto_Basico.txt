@@ -1,0 +1,140 @@
+                                                                 DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                   PROYECTO FINAL
+
+
+
+CONSIGNA Nro.0: “PROYECTO BÁSICO”
+
+RESULTADOS ESPERADOS:
+
+1. Análisis y Definición del Perfil Operacional del Buque.
+
+2. Determinación de las Características Principales del Buque.
+
+3. Definición de las Formas del Casco.
+
+4. Definición del Arreglo General Preliminar.
+
+
+
+CONSIGNAS PARA LA DEFINICIÓN DEL ANÁLISIS OPERACIONAL
+
+    1. Análisis del Perfil Operacional
+
+        Si bien los requerimientos básicos de proyecto proporcionados por la cátedra constituyen algunos
+        de los parámetros fundamentales, el desarrollo del proyecto requiere definir otros elementos,
+        comenzando por una adecuada definición del perfil operacional del buque.
+
+        En la práctica, frecuentemente gran parte de los requerimientos operacionales del buque los
+        proporciona el armador, por lo que, en este caso, se deberán establecer a partir de un análisis de
+        la operación de buques de tamaño, servicio y navegación similar. Por ejemplo, en el caso de un
+        buque pesquero, se debería examinar y definir el/los tipos de captura a la/s que se dedicará, su
+        eventual procesamiento, la forma de transporte o estiba en bodega, la maniobra de pesca que
+        realizará, el puerto de asiento, los caladeros donde operará, dotación de explotación, etc.
+
+        El resultado del análisis del perfil operacional debería incluir además un conocimiento amplio de
+        la disposición general del buque, sus equipos, normativa aplicable y demás aspectos que el
+        proyectista debiera tener en cuenta en el diseño. El análisis del perfil operacional no debería
+        limitarse a una redacción general obtenida de una bibliografía o internet, sino que debería incluir
+        además las prácticas y condiciones particulares de la zona, puertos y normativa local donde se
+        prevé que el buque operará. Para ello, se espera que se presente un informe en formato MS Word
+        que incluya al menos lo siguiente:
+
+        a) Características de los buques adoptados como modelo (incluidos planos, imágenes, etc.).
+        b) Análisis del perfil operacional de los buques adoptados como modelo y adecuación o cambios
+           para su adaptación al ámbito local.
+        c) Parámetros operacionales adoptados para el desarrollo del proyecto. Especificación técnica
+           ampliada (requerimientos de cátedra + requerimientos adicionales adoptados como
+           resultado del análisis operacional).
+        d) Aspectos de los buques modelo que se adoptarán en el proyecto y los motivos
+           correspondientes.
+
+
+                                                                                                         1
+                                                            DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                              PROYECTO FINAL
+
+2. Determinación de las Características Principales
+   La determinación preliminar de las características principales del buque se puede lograr a través
+   de los métodos tradicionales de diseño paramétrico: a) utilizar publicaciones sobre proyecto
+   básico aplicables al tipo de buque a diseñar; b) construir curvas de regresión de características en
+   base a una muestra de buques similares; y c) una combinación de ambos (método recomendado).
+
+   La determinación de dichas características debe incluir un estudio de los coeficientes de fineza y
+   de la posición del centro de carena, así como una estimación de la altura estándar del centro de
+   gravedad del buque y la potencia propulsiva.
+
+   A fin de confirmar que las características principales son adecuadas para el perfil operacional del
+   buque, en esta etapa, corresponde entre otras variables:
+
+   a) Estimar la magnitud de las masas que constituyen el peso del buque vacío.
+   b) Estimar la magnitud de las masas que constituyen el porte bruto en la condición de diseño.
+   c) Verificar si el calado obtenido es consistente con el calado de diseño previsto o es necesario
+      realizar cambios en las características principales o en los coeficientes de forma.
+   d) Estimar la posición de las masas que constituyen el peso del buque vacío y el porte bruto y
+      verificar si la posición del centro de gravedad del buque resulta compatible con las
+      estimaciones sobre la altura del centro de gravedad y posición del centro de carena.
+
+3. Definición de las Formas del Casco
+   Basado en las características principales determinadas previamente, se diseñarán las líneas del
+   casco. El diseño de las líneas del casco en esta fase de la consigna se puede lograr a partir del
+   modelado directo en 3D en el programa Maxsurf Modeler. El modelo no debería presentar
+   deficiencias que afecten los resultados, tales como bordas definidas como superficie externa,
+   línea de margen discontinua, etc.
+
+   La intersección de la roda con la flotación de diseño normalmente determina la perpendicular de
+   proa y la perpendicular de popa depende del tipo de propulsión y gobierno. Debe tenerse en
+   cuenta que diversas reglas utilizan como definición de “eslora” el 96% de la eslora en una flotación
+   trazada al 85% del puntal de trazado o la distancia entre la Ppr y la perpendicular en la mecha del
+   timón, si este valor es mayor. En cualquier caso, el diseñador debería definir las perpendiculares
+   en base al calado de diseño y configurarlas en el menú “Data<Frame Reference>” y las referencias
+   utilizadas para el cálculo de coeficientes y posiciones que se establecen en el menú
+   “Data<Coefficients” del programa.
+
+   Una vez obtenida la forma del casco, se debería verificar que los parámetros de la carena para la
+   flotación de diseño se corresponden con los esperados. A tal efecto, las referencias en el programa
+   Maxsurf Modeler, tales como la posición de las perpendiculares, la línea de base y los parámetros
+   para el cálculo de los coeficientes y las posiciones de centros geométricos (LCB, LCF, etc.) deben
+   ser compatibles con las de la C.0.
+
+
+
+
+                                                                                                     2
+                                                            DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                              PROYECTO FINAL
+
+   El archivo con el modelo 3D en el programa citado, deberá incluirse en la presentación de la
+   consigna.
+
+4. Definición del Arreglo General
+   Basado en la disposición general del buque modelo, las características principales y las formas del
+   casco del modelo 3D definido previamente, los resultados esperados en esta fase de la consigna
+   son:
+
+   a) Elaboración del Plano de Arreglo General en paralelo con la definición de los espacios debajo
+      cubierta en el modelo 3D definido previamente.
+   b) Los espacios por definir en Maxsurf Stability serán los tanques, compartimentos y espacios
+      cerrados o semiabiertos, tales como túneles, cofferdams, apéndices, recesos del casco, cajas
+      de cadenas y espacios de alojamiento o servicio debajo de la cubierta de compartimentado.
+   La representación del Arreglo General en Autocad debería seguir las orientaciones de dibujo de
+   perfil y plantas proporcionadas por la cátedra. Mientras que la definición de los tanques y espacios
+   mediante Maxsurf Stability tiene por objeto verificar que:
+
+          los volúmenes de los tanques y espacios satisfacen los valores de diseño y resultan
+           adecuados desde el punto de vista de su disposición general y su construcción;
+          que los espacios permitan el acceso del personal para el mantenimiento o reparación
+           (cuando corresponda); y
+          servir de base para los cálculos y la verificación de los servicios y la normativa en las
+           siguientes etapas de proyecto (consignas).
+   El Plano de Arreglo General será incluido en la presentación de la consigna en formato Autocad y
+   pdf. Asimismo, la presentación incluirá el archivo del modelado de tanques mediante Maxsurf
+   Stability. En particular, el plano de Arreglo General deberá indicar la escala de la persona humana
+   en los espacios de servicio y los niveles de piso para la circulación en el buque, así como una
+   adecuada representación de las escaleras.
+
+
+
+
+                                                                                                     3
+

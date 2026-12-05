@@ -1,0 +1,56 @@
+                                                                 DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                   PROYECTO FINAL
+
+CONSIGNAS C5: “SISTEMAS AUXILIARES DE MÁQUINAS”
+OBJETIVOS
+
+   1) Diseñar el esquema funcional de los siguientes servicios auxiliares de máquinas:
+            a.   Sistema de combustible de motor principal y auxiliares.
+            b.   Sistema de refrigeración de motor principal y auxiliares.
+            c.   Sistema de lubricación de motor principal y auxiliares.
+            d.   Sistemas de achique, lastre e incendio.
+   2) Verificar que dichos sistemas satisfagan los requerimientos reglamentarios, las recomendaciones
+      del fabricante y resulten adecuados para el tipo y servicio del buque.
+
+RESULTADOS ESPERADOS
+
+1. Teniendo en cuenta el tipo y potencia de motor principal seleccionado en la consigna C.2 y el arreglo
+   general del buque actualizado durante el proyecto, se deberá confeccionar un plano para cada uno
+   de los cuatro sistemas auxiliares citados, teniendo en cuenta los siguientes aspectos:
+   1.1. Servicio del buque y requerimientos del fabricante del motor.
+   1.2. Normas reglamentarias relativas a cada sistema (Ordenanzas 1/20, 3/05, 8/99 y reglas de
+        descargas bajo cubierta de francobordo y de descargas de hidrocarburos), así como las
+        disposiciones de una regla de construcción a elección.
+2. Los planos mencionados, como mínimo deberían contener la siguiente información:
+   2.1. Una vista simplificada del arreglo de tanques o espacios servidos por el sistema correspondiente
+        (ver figura de ejemplo) y un detalle de los componentes del sistema (manifold, bombas y demás
+        accesorios). El esquema debería incluir el almacenamiento, la distribución/alimentación y las
+        descargas (cuando resulta aplicable).
+
+
+
+
+                                                                                                      1
+                                                                 DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                   PROYECTO FINAL
+
+   2.2. Indicación del sentido de flujo en tuberías. El dibujo de las tuberías en planos que involucran
+        distintos servicios se deberá realizar con trazo y color distinto de acuerdo al servicio y
+        componentes del sistema, en base a la simbología provista por la cátedra.
+   2.3. Lista de símbolos de cada uno de los accesorios o componentes del sistema con indicación de sus
+        características principales (por ejemplo, material, diámetro, tipo de válvula, caudal y presión de
+        bombas, etc.).
+   2.4. Notas respecto a la instalación de las tuberías (por ejemplo, trayectoria, protección, etc.), cuando
+        proceda.
+3. Presentar una memoria técnica incluyendo las principales características reglamentarias tenidas en
+   cuenta y cómo se implementaron en el proyecto, describiendo el funcionamiento/propósito de los
+   componentes y adjuntando las especificaciones de fábrica y el cálculo de verificación de diámetros o
+   caudales (cuando lo requiera la norma).
+
+REGLAS DE PRESENTACIÓN: Ídem conjunto de consignas C.4 a C.7.
+
+
+
+
+                                                                                                          2
+

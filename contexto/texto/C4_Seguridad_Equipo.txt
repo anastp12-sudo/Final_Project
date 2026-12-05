@@ -1,0 +1,92 @@
+                                                                 DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                   PROYECTO FINAL
+
+CONSIGNA C.4 “SEGURIDAD DEL EQUIPO”
+OBJETIVOS
+
+    1) Determinar el equipo de seguridad del buque en materia de:
+            a.   Amarre y Fondeo
+            b.   Luces y Marcas
+            c.   Medios y Dispositivos de Salvamento
+            d.   Seguridad contra Incendio
+    2) Verificar que el equipo mencionado satisfaga los requerimientos reglamentarios.
+    3) Confeccionar los planos y la memoria de cálculo/especificaciones correspondientes.
+
+RESULTADOS ESPERADOS
+
+CONSIGNA C.4.1: Amarre y Fondeo
+1. Determinar las características de las anclas y cadenas, así como del sistema de amarre y remolque, de
+   conformidad con una norma de construcción o la Ordenanza Nº 7/94 de la PNA.
+2. Presentar un informe que incluya:
+    2.1. Memoria de cálculo/determinación del equipo requerido conforme a la normativa aplicable y
+         descripción de la maniobra de fondeo y amarre, indicando la función de cada elemento que
+         interviene (numerar los elementos en el plano para facilitar su referencia en la descripción de la
+         maniobra) y el trazado de las líneas de fondeo y amarre sobre cubierta en la maniobra.
+    2.2. Especificaciones del fabricante del equipo que se instalará.
+    2.3. Plano de la disposición del equipo de amarre y fondeo en el buque (formato Autocad y PDF).
+CONSIGNA C.4.2 Luces y Marcas
+3. Determinar las características de las luces y marcas de navegación, de conformidad con el Convenio
+   sobre el Reglamento Internacional para Prevenir los Abordajes.
+4. Presentar un informe donde se verifique el cumplimiento de la disposición y las características de las
+   luces requeridas, en particular, la verificación de las distancias longitudinales, verticales y
+   transversales mínimas prescriptas en el Convenio y consignadas en el plano.
+5. Presentar el plano de disposición general de las luces en el perfil del buque, así como una vista de
+   detalle de frente del mástil de luces, conteniendo las cotas de las distancias verificadas en el informe
+   mencionado en el párrafo anterior. El plano incluirá dos cuadros indicando:
+
+      Nro de Luz (referido en el plano)         Color           Alcance         Ángulo de Visión
+
+
+
+      Condición Navegación       Nros. de las luces visibles simultáneamente en dicha condición
+
+
+
+
+                                                                                                         1
+                                                                    DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                      PROYECTO FINAL
+
+CONSIGNA C.4.3 Plano de Seguridad Contra Incendios1
+6. Determinar las características de los sistemas activos y pasivos contra incendio, de conformidad con
+   el Convenio Internacional para la Seguridad de la Vida Humana en el Mar o el Protocolo al Convenio
+   de Torremolinos para buques pesqueros.
+7. Presentar un informe que incluya:
+    7.1. El análisis de la normativa aplicable y los cálculos pertinentes (si fueran necesarios) junto con una
+         descripción de la función de dichos equipos y criterio adoptado para su ubicación a bordo
+         (cuando corresponda), incluyendo el análisis de los medios de evacuación.
+    7.2. Especificaciones del fabricante del equipo que se instalará.
+    7.3. Plano de seguridad contra incendio a bordo y de evacuación, en planta y perfil (formato Autocad
+         y PDF), utilizando los símbolos estandarizados establecidos en la Resolución A.1116(30) y
+         A.952(23) de la OMI. El plano incluirá un cuadro de referencia de los elementos de seguridad
+         contra incendio:
+
+           Símbolo (dispositivo)     Cantidad            Descripción                 Ubicación a bordo
+
+
+
+CONSIGNA C.4.4 Medios y Dispositivos de Salvamento
+8. Determinar las características de los medios y dispositivos de salvamento, de conformidad con el
+   Convenio internacional para la seguridad de la vida humana en el mar o la Ordenanza Nº 3/18 de la
+   PNA, según corresponda al tipo de navegación.
+9. Presentar un informe que incluya:
+    9.1. El análisis de la normativa aplicable y los cálculos pertinentes (si fueran necesarios), junto con
+         una descripción de la función de dichos equipos y el criterio adoptado para su ubicación a bordo
+         (cuando corresponda).
+    9.2. Especificaciones del fabricante del equipo que se instalará.
+    9.3. Plano de la disposición de los medios y equipos de salvamento a bordo y de evacuación, en planta
+         y perfil (formato Autocad y PDF), utilizando los símbolos estandarizados establecidos en la
+         Resolución A.1116(30) y A.952(23) de la OMI. El plano incluirá un cuadro de referencia de los
+         medios y dispositivos indicando:
+
+           Símbolo (dispositivo)     Cantidad            Descripción                 Ubicación a bordo
+
+
+
+
+1
+  En lo posible y/o razonable en los buques que por su tamaño o navegación resulten excluidos de los instrumentos
+internacionales correspondientes.
+
+                                                                                                               2
+

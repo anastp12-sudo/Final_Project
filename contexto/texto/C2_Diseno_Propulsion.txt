@@ -1,0 +1,83 @@
+                                                                 DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                   PROYECTO FINAL
+
+
+
+CONSIGNA Nro. 2: “DISEÑO DE PROPULSIÓN”
+
+OBJETO
+
+Determinar la potencia propulsiva y las características de la hélice óptimas para satisfacer los
+requerimientos de proyecto, tanto en condición de prueba como en servicio, basado en el sistema
+propulsivo adoptado en la Consigna C.0.
+
+RESULTADOS ESPERADOS:
+
+1. Los cálculos de resistencia al avance se realizarán por al menos dos métodos, a fin de verificar que
+   resultan consistentes con el comportamiento y resultados esperados para el buque de proyecto.
+   Dichos cálculos tendrán en cuenta aspectos tales como las condiciones de carga, de mar y régimen de
+   potencia (si aplica) establecidos para la condición de prueba y en servicio, y variables tales como
+   restricción de profundidad, corriente, remolque cuando resulte aplicable.
+
+2. Los cálculos de los coeficientes de estela, deducción de empuje (en función de la velocidad), así como
+   de las eficiencias mecánica y rotativa relativa, se realizarán al menos por dos métodos aplicables al
+   tipo de buque y el sistema propulsivo adoptado.
+
+3. Determinación del máximo diámetro de hélice que puede alojarse de acuerdo con el tipo de
+   propulsión, calado en lastre, asiento y claras recomendadas (incluir esquema dimensional).
+
+4. Cálculo de la relación de áreas necesaria contra cavitación y las características (diámetro, paso y
+   revoluciones óptimas) para satisfacer los requerimientos de proyecto.
+
+5. Cálculo de la potencia propulsiva necesaria, incluidos los márgenes de potencia necesarios (cuando
+   corresponda).
+
+6. Selección del motor y de la caja reductora disponibles en el mercado, teniendo en cuenta la potencia
+   y las revoluciones determinadas en los puntos anteriores. Adjuntar especificaciones técnicas del
+   motor/caja reductora del fabricante, incluyendo curvas de funcionamiento del motor y límites de
+   par/revoluciones de la caja reductora.
+
+7. A partir de las condiciones de prueba y/o servicio requeridas o adoptadas por el proyectista, verificar
+   que la velocidad y/o el empuje satisfacen los requerimientos de proyecto a un régimen de potencia
+   óptimo, tanto en condición de prueba como en servicio. A tal efecto, se incluirán los cálculos y gráficos
+   que demuestren que la hélice opera dentro de los regímenes recomendados por el fabricante del
+   motor propulsor.
+
+8. Calcular y graficar el desempeño (performance) de la hélice en todo el rango de velocidades (entre
+   cero y la máxima velocidad en marcha libre). Véase apunte de la cátedra adjunto.
+
+
+
+
+                                                                                                          1
+                                                                       DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                         PROYECTO FINAL
+
+PRESENTACIÓN DE LA CONSIGNA
+
+El informe de los resultados esperados debería:
+    1) Confeccionarse en formato MS Word (no adjuntar archivos en Excel) con páginas numeradas y en
+       lo posible se deberían numerar los párrafos o apartados del informe con el objeto de facilitar las
+       referencias durante la presentación y la revisión.
+    2) Desarrollar los resultados esperados en la secuencia lógica que corresponda a cada caso.
+    3) Los cálculos incluidos en cada resultado esperado deberán ser auto explicativos, esto es, deberían:
+             a. Incluir las fórmulas utilizadas en cada etapa de cálculo;
+             b. Indicar el valor y la unidad1 de las variables que intervienen en las fórmulas o las tablas
+                de resultados.
+        Nota: A fin de reducir la carga editorial de la presentación, al principio del documento se puede
+        incluir un cuadro de simbología de las variables utilizadas en el informe y la correspondiente
+        unidad de medida. Asimismo, se pueden numerar las fórmulas que se utilizan, a efectos de
+        permitir su referencia en los distintos resultados esperados donde se utilicen.
+    4) En general, toda fuente utilizada en los cálculos deberá adjuntarse al informe (por ejemplo,
+       especificaciones del motor y la caja reductora, método de cálculo de resistencia, investigaciones
+       sobre las que se basan los valores adoptados, etc.).
+
+
+
+
+1
+ El uso de unidades imperiales es desaconsejable. Si se utilizan, se deberá incluir entre paréntesis la conversión a
+unidades del sistema internacional.
+
+                                                                                                                       2
+

@@ -1,0 +1,172 @@
+                                                                   DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                     PROYECTO FINAL
+
+
+
+CONSIGNA Nro.1: “CUADERNILLO DE ESTABILIDAD”
+
+OBJETO
+
+La presente Consigna tiene por objeto verificar que el buque posea adecuada estabilidad transversal y
+longitudinal al estado intacto, utilizando el programa Maxsurf Stability, en base a las estimaciones
+realizadas en la Consigna C.0.
+
+Asimismo, cuando así lo requiera la normativa, en esta Consigna se deberá verificar que el buque satisface
+las disposiciones en materia de francobordo, compartimentado y supervivencia en avería. Eventualmente,
+aun cuando no existan requerimientos reglamentarios sobre cualquiera de estos aspectos de la seguridad,
+la cátedra podrá solicitar la verificación de estos criterios, si lo considera necesario, particularmente
+cuando el proyecto muestre la necesidad de tenerlos en cuenta.
+
+Finalmente, se deberá elaborar el Cuadernillo de Estabilidad del buque de conformidad con la normativa
+aplicable/indicada.
+
+RESULTADOS ESPERADOS
+
+1.     Cálculo del Francobordo Mínimo Reglamentario
+       El francobordo mínimo reglamentario tiene por objeto proveer una reserva de flotabilidad mínima
+       para reducir el embarque de agua y proveer un comportamiento marinero adecuada, así como
+       garantizar que en los distintos calados operacionales el buque posee la estabilidad y resistencia
+       estructural suficiente.
+       El francobordo mínimo reglamentario es establecido por la normativa nacional o internacional, según
+       corresponda. Véanse Ordenanza Nº 1/19 (pesqueros) y Ordenanza Nº 5/03 (resto de los buques) de
+       la Prefectura Naval Argentina1 (PNA).
+       El cálculo del francobordo mínimo debe tener en cuenta la necesidad de definir los parámetros
+       dimensionales de conformidad con la norma (por ejemplo, eslora, puntal de trazado, coeficiente de
+       block, etc.) y en particular la cubierta de francobordo, así como satisfacer las condiciones de
+       asignación y las alturas mínimas (por ejemplo, en proa) allí establecidas.
+2.     Determinación de la Posición de las Marcas de Calado
+       Las marcas de calado proveen al Capitán de información relevante respecto de la seguridad y la
+       operación del buque. Su tamaño y ubicación se encuentra reglamentado en la Ordenanza Nº 29/71
+       de la PNA.
+       En un boceto del perfil del buque de proyecto, se indicará la posición adoptada para las marcas de
+       calado en proa, popa y al centro (si corresponde). En el Cuadernillo de Estabilidad se debería incluir
+       un croquis del perfil del buque donde se indique su posición relativa a las perpendiculares y las
+       fórmulas de transposición de los calados en las marcas a los calados en las perpendiculares.
+3.     Definición de las Condiciones de Carga y Cálculos Hidrostáticos mediante Programa
+
+
+1
+    https://www.argentina.gob.ar/prefecturanaval/reglamentacion/ordenanzas
+
+                                                                                                           1
+                                                                      DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                        PROYECTO FINAL
+
+       a)   El proyectista, basado en el perfil operacional del buque, debería incluir toda posible condición
+            de carga operacional del buque, incluidas las más desfavorables para la estabilidad del buque.
+            Asimismo, debería considerar fenómenos tales como el engelamiento, agua embarcada,
+            absorción de agua, izado de pesos, etc. Para los buques del pabellón nacional, la Ordenanza Nº
+            1/16 de la PNA establece las condiciones de carga mínimas para las que se deben verificar los
+            criterios de estabilidad al estado intacto y los criterios de estabilidad aplicables acorde el servicio
+            del buque y la navegación.
+       b)   Antes de iniciar los cálculos de esta consigna, se deberá verificar que el modelo 3D del buque
+            incluya los apéndices y aberturas importantes del casco y las superestructuras o casetas que
+            puedan incluirse en el cálculo de los brazos adrizantes.
+       c)   Los calados operacionales bajo condiciones normales de carga deberían ser aceptables y no
+            deberían requerir operaciones complejas de combinaciones de lastre o trasvase. La flotación de
+            diseño debería ser tal que no se sumerja la línea de carga del francobordo mínimo reglamentario
+            y no supere el calado de escantillonado ni el de compartimentado (si corresponde). El buque
+            deberá satisfacer los criterios de estabilidad en todos los calados operacionales posibles.
+4.     Determinación de los Parámetros del Desplazamiento en Rosca
+       Durante el proyecto básico se ha estimado tanto el peso del buque vacío como las coordenadas del
+       centro de masa. No obstante, la determinación precisa de dichos valores y la normativa vigente
+       (Ordenanza Nº 2/16) requieren la realización de una prueba de inclinación.
+       Dado que en nuestro caso no contamos con un buque real, el objetivo es reproducir los pasos
+       necesarios para asegurar que el resultado de la prueba real arroje resultados suficientemente
+       precisos. Para ello se procederá a:
+       a) Asumir que las condiciones hidrometeorológicas y de entorno se cumplen2.
+       b) Estimar la condición de carga de la prueba y calcular la masa y coordenadas de los pesos de la
+          prueba preliminar para lograr inclinaciones requeridas por la norma.
+       c) Definir una condición de carga de la prueba realista (incluir pesos extraños, peso de prueba,
+          personas, etc.), teniendo en cuenta que no se afecte la precisión de la prueba y cumpla con las
+          limitaciones de asiento y escora. Determinar cuáles serían los calados en las marcas que se
+          habrían leído en el buque real en esa condición de carga de la prueba.
+       d) Asumir la posición, longitud y ubicación de los péndulos de medición de inclinaciones de modo
+          que no se afecte la precisión de la prueba y se cumpla la normativa aplicable.
+       e) Asumir las elongaciones de los péndulos para los 8 movimientos de los pesos de prueba.
+       f)   Determinar las coordenadas del centro de masas en la condición de carga de la prueba.
+       g) Determinar las coordenadas del centro de masa en la condición de buque vacío.
+       h) Elaborar el informe de la prueba (virtual) basado en el modelo existente en la Ordenanza Nº 2/16.
+
+
+
+
+2
+    Ver recomendaciones establecidas en la Ordenanza Nº 2/16.
+
+                                                                                                                 2
+                                                              DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                                PROYECTO FINAL
+
+5. Verificación de los criterios de estabilidad mediante Programa
+   Antes de iniciar los cálculos de estabilidad inicial y a grandes ángulos, se deberá:
+   a)   Definir las coordenadas de las aberturas que puedan producir inundación descendente
+        (aberturas del casco, superestructuras o casetas que no puedan cerrarse de modo estanco a
+        la intemperie, salvo pequeñas aberturas que no generen inundación progresiva). Tales
+        coordenadas se deberán cargar en el programa Maxsurf Stability. Dichas aberturas se
+        deberán identificar en el Arreglo General y el ángulo de la flotación que alcanza la abertura
+        se debe indicar en el Cuadernillo de Estabilidad.
+   b)   El programa debería configurarse para que:
+           Los cálculos de brazos adrizantes se realicen con “libre trimado”.
+           Se verifiquen la totalidad de los criterios de estabilidad.
+           Se obtenga la curva de KG crítico o GM mínimo.
+6. Confección del Cuadernillo de Estabilidad
+   El Cuadernillo de Estabilidad es un documento obligatorio del buque, cuyo objetivo es proveer al
+   Capitán de información para la toma de decisiones relacionadas con la carga, que resulten
+   compatibles con la estabilidad y el trimado del buque. Si bien no existe un modelo reglamentario
+   o único de cuadernillo, en el párrafo 3.6.4 de la Ordenanza Nº 1/16 de la PNA se lista la
+   información que normalmente debería incluir. A los efectos de la presente consigna se solicita
+   que el cuadernillo al menos contenga la siguiente información en el orden previsto:
+   a) Carátula de identificación del documento y el buque. En general la segunda hoja del
+      cuadernillo contiene una tabla para registrar los cambios introducidos en el buque que dieron
+      origen a la versión revisada del cuadernillo actual.
+   b) Hoja con las características principales y relevantes del buque, tales como astillero
+      constructor, año de construcción, servicio, navegación, etc. Datos adicionales de interés tales
+      como:
+           Nombre, volumen y centro de volumen de los apéndices incluidos en los cálculos
+            hidrostáticos.
+           Espesor del casco considerado en los cálculos hidrostáticos (si aplica).
+           Nomenclatura utilizada y unidad de medida.
+           Referencias utilizadas para los centros de gravedad (normalmente Ppp, LB y LC).
+           Posición Ppp (normalmente, coincidente con la posición de la cuaderna #0 en el Arreglo
+            General).
+           Convención de signos utilizada (normalmente, escora Ebr y Asiento a Popa +).
+       Software de cálculo utilizado (versión).
+   c) Hoja conteniendo un Arreglo General del buque a escala del cuadernillo.
+   d) Hoja conteniendo un esquema de la distribución de tanques en planta y en perfil,
+      acompañado de un listado de dichos tanques, detallando Nº, tipo y volumen.
+
+
+
+
+                                                                                                   3
+                                                          DEPARTAMENTO DE INGENIERÍA NAVAL
+                                                                            PROYECTO FINAL
+
+e) Hoja conteniendo las cotas relativas a las dimensiones del francobordo, posición de las marcas
+   de francobordo y de las marcas de calado y fórmula para el paso de las lecturas de calado en
+   las marcas a las perpendiculares utilizadas para los cálculos hidrostáticos y viceversa.
+f)   Instrucciones al Capitán sobre medidas especiales a tener en cuenta para evitar la zozobra.
+g) Indicación de los ángulos de inundación para distintas flotaciones, detallando la abertura que
+   se consideró para la determinación de dicho ángulo.
+h) Indicación general de los criterios de estabilidad a satisfacer e instrucciones al Capitán para el
+   cálculo de la estabilidad del buque.
+i)   Una hoja con el título de la condición de carga considerada, que incluya:
+        Detalle de pesos y posición de los centros de gravedad de cada uno.
+        Parámetros hidrostáticos fundamentales para esa condición, tales como calados, GM, XB,
+         etc.
+      Para cada criterio de estabilidad a verificar incluir título, detalle de los parámetros que
+       intervienen en el cálculo de los criterios, tales como área y coordenadas de la superficie
+       lateral expuesta al viento, datos sobre brazos escorantes, etc. y gráficos/tablas con el
+       valor del criterio a verificar y el valor obtenido (se puede copiar el informe que produce
+       el programa).
+j) Hoja conteniendo la Curva de KG límite.
+k) Hojas conteniendo las Curvas Hidrostáticas o Tabla de Valores.
+l) Hojas conteniendo las Curvas Cruzadas.
+m) Informe de la Prueba de Inclinación.
+
+
+
+
+                                                                                                   4
+
