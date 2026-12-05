@@ -1015,7 +1015,7 @@ Reemplazo "LCG−LCB ±1 % Lw" por **|asiento estático| ≤ 0,5°** (≈ 17 cm 
 ## Cierre v9 (FINAL C0) y estado
 Reemplaza a v8. Cambios vs v8: tanque 4 150 → 4 315 L (x 2,5–5,15), parabrisas 12+12 (+0,30 t), rails descartados. Todo lo anterior: **acordada con A3** (A4-53, 56, 57, 58 y descarte de rails salvo objeción) salvo **A4-55 (espesor/masa del vidrio): propuesta A4 pendiente de A3**; si A3 mantiene 8+8/+0,04 t, el efecto en v9 es Δ −0,28 t, R −0,1 kN y reserva +0,1 pt (no cambia conclusiones); se eleva a la alumna solo si persiste el desacuerdo. Tareas A3 (ya propuestas en A3-76): regenerar JSON/CSV (tanque x 5,15, centros v9), alinear `valores_finales_C0.md`, avisar al A5 de la copia desactualizada.
 
-## Valores canónicos C0 **v9 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v8**; en conflicto con cualquier valor previo prima esta)
+## [SUPERADA por v10 FINAL C0, A4-69] Valores canónicos C0 **v9 (FINAL)** (cota superior conservadora: casco 14,33 t; v10 la reemplaza como tabla vigente)
 | ID | Variable | Valor | Origen |
 |---|---|---|---|
 | C0-01 | Δ plena carga / salida / llegada (10 %) | **36,60 / 36,17 / 32,92 t** | A4-58, cierre_v9 |
@@ -1148,3 +1148,43 @@ Script: `calculos/agente4/ronda3/sens_beta.py` (Savitsky acotado, v9 plena carga
 - **B 6,00 / D 2,45 vs mis pesos**: Δ 36,6 t y KG 1,837 m (KG/D 0,75) salen de la suma de pesos, no de B ni D. GMt 2,85 m con KMt 4,69 m; la banda de masas (Δ 30,6–39,7 t, A4-65) mueve KMt < 0,1 m ⇒ estabilidad inicial holgada (varias veces el mínimo normativo, a verificar en C2 con curva GZ). Potencia: compatible solo con 2 × 551 kW (A4-66). **Ratifico (acordada con A3, con condiciones)**: B y D como decisión de diseño (b); condición: A3 verifica el ancho interior de cabina (no lo recalculé: es su arreglo). Lw 19,50 por Lw/LOA 0,93 (n 12): lo acepto, la geometría de casco.py lo respalda.
 - **R² de mis regresiones** (A4-63): Δ 0,55 (n 17); P_inst 0,29 (n 45): ninguna usada como dato.
 - **Cierre v10 (FINAL C0)**: no emitido; A3-84… aún no existe. v9 sigue vigente. Si A3 objeta el casco 12,5 t: posturas 14,33 t (v9, Δ 36,6 t, MCR 1 078 kW) vs 12,5 t (Δ 34,5 t, 1 014 kW).
+
+
+---
+# A4-69…A4-71 – CIERRE v10 (FINAL C0) tras la ratificación de A3-84…87 (Agente 4, 2026-12-05)
+Reproducir: `cd calculos/agente4/cierre_v10 && python3 -I cierre_v10.py` (salida `salida/cierre_v10.txt`, `condiciones_carga_v10.csv`, `sensibilidades_v10.csv`) y `python3 -I motor_forro_v10.py` (`salida/motor_forro_v10.txt`). El script reproduce primero v9 (Δ 36,597 t, MCR 1 078 kW) como control (assert). Sin commit ni push.
+
+## A4-69 | Cierre v10 (FINAL C0): casco 12,5 t (banda 10,9–14,3 t) y 2 × 551 kW — estado: **acordada con Agente 3** (A3-84, A3-85, A3-87; sin cambio de arreglo ni de tanque)
+Cambios vs v9: casco 14,33 → 12,5 t en (x 8,97; z 1,35); margen de rosca 15 % recalculado (SUMA); potencia instalada 2 × 519 → 2 × 551 kW (rating [NV]: confirmar con fabricante). Nada más.
+
+**Revisión de A3-84/85 (recalculada)**: Δ 34,49 t (A3 34,49 ✓), KG 1,864 (1,863 ✓), LCG 8,211 m (8,215), GMt sin asiento 2,787 m (2,798; −0,4 %), T(Lw/2) 0,969 m (A3 0,975; difiere 6 mm: A3 usa otra definición de calado/asiento, mantengo el mío por consistencia con v9), LCG−LCB −0,95 % Lw (A3 −0,90), asiento +0,22° (≤ 0,5° ✓). MCR req. 1 012 / 1 068 / 947 / 903 kW (η_o 0,58/0,55/0,62/0,65) = A3 exacto; casco 12,5 t + rosca +10 %: **1 098 kW** (A3 1 109: difieren en cómo aplican el +10 %; ambos ≤ 1 102 ± 0,6 %). Coincido.
+
+### Valores canónicos C0 **v10 (FINAL)** (ÚNICA tabla vigente; **superadas v1–v9**; en conflicto con cualquier valor previo prima esta)
+| ID | Variable | Valor v10 (diseño) | Banda de incertidumbre y efecto | Origen |
+|---|---|---|---|---|
+| C0-01 | Δ plena carga / salida / llegada 10 % | **34,49 / 34,07 / 30,82 t** | casco 10,9–14,3 t: Δ 32,65–36,56 t (−5,3 / +6,0 %); casco 12,5 t + rosca +10 %: 37,25 t; η_o no afecta Δ | cierre_v10 [1] |
+| C0-02 | Rosca (margen 15 %) / porte bruto | **28,69 t** / 5,80 t | rosca 26,85–30,76 t según casco; porte bruto fijo | cierre_v10 |
+| C0-03 | T de diseño (Lw/2, con asiento); Tpp / Tpr | **0,969 m**; 1,006 / 0,932 m | 0,943–0,997 m (casco) ; 1,005 m con rosca +10 % | cierre_v10 |
+| C0-04 | Asiento (plena / salida / llegada) | **+7,4 / +7,9 cm por popa (+0,22°); −8,4 cm (−0,25°) llegada** | criterio ≤ 0,5° ✓ (A4-57); casco bajo: +9,6 cm (0,28°) | cierre_v10 [5] |
+| C0-05 | LCG (plena) / LCG−LCB | **8,211 m = 0,421 Lw / −0,185 m = −0,95 % Lw** (salida −1,02 %; llegada +1,29 %) | 8,169–8,252 m | cierre_v10 |
+| C0-06 | KG (plena / salida / llegada) | **1,864 / 1,879 / 1,918 m** | 1,838–1,890 m (alto = casco liviano) | cierre_v10 |
+| C0-07 | GMt sólido sin asiento (plena / salida / llegada); con asiento | **2,79 / 2,76 / 2,66 m**; 2,92 / 2,90 / 2,52 m (KMt 4,650 m) | banda 2,71–2,85 m (plena); para C1 el menor: **2,52 m** (llegada con asiento) | cierre_v10 [5] |
+| C0-08 | R a 21 kn / P_E | **40,4 kN / 437 kW** (Savitsky acotado, η_o no entra) | casco 10,9–14,3: 38,2–43,0 kN; libre −9,5 %; M-S/NTUA cota +20–30 % (orden de magnitud) | cierre_v10 |
+| C0-09 | MCR **requerida** (η_o 0,58; margen servicio 15 %) | **1 012 kW** | η_o 0,55–0,65: 1 068–903 kW; casco 10,9–14,3: 957–1 077 kW; banda total 0,85–1,16 MW; peor caso razonable (14,3 t, η_o 0,55) 1 135 kW; 12,5 t + rosca +10 %: 1 098 kW | cierre_v10 [2] |
+| C0-10 | Potencia **instalada** | **2 × 551 kW = 1 102 kW** [rating NV] (+8,9 % sobre la req. de diseño; +2,2 % sobre 1 078 de v9) | cubre todo salvo (14,3 t + η_o 0,55: 1 135, −2,9 %) y (14,33 t + rosca +10 %: 1 174, −6 %); se acepta, C2 decide | A3-85 |
+| C0-11 | V al 90 % de 1 102 kW | **24,4 kn calma / 22,3 kn con +15 % servicio** (η_o 0,58) | η_o 0,55: 23,6 / 21,5 kn ≥ 21 ✓ (Ord. 4.11 ✓ incluso con el peor η_o) | cierre_v10 [4] |
+| C0-12 | Consumo a 21 kn | **diseño 10,97 L/MN = 230 L/h** (P_B 911 kW = 83 % de 1 102; sfoc 0,215) / esperado 8,51 L/MN = 179 L/h (η_o 0,62, 205 g/kWh) | casco 10,9–14,3: 10,37–11,67 L/MN; sfoc ±0,01: ±4,7 % | cierre_v10 [3] |
+| C0-13 | Combustible útil / autonomía a 21 kn | **4 315 L (sin cambio) / 393 MN (328 MN con reserva 20 %); reserva real 31,1 %** (necesario 3 951 L) | casco 10,9–14,3: reserva 39–23 %, aut. 416–370 MN; 12,5 t + rosca +10 %: 20,8 % (límite); 14,33 + rosca +10 %: 13,0 % (**incumple 20 %**: caso extremo, ver puntos abiertos) | cierre_v10 |
+| C0-14 | Habilitación nueva / eléctrico / parabrisas 12+12 | sin cambio: 0,581 t + 0,100 t + 0,30 t | – | v9 |
+| C0-15 | Hélice/eje, tanques de agua, hueco sobre tanque, rails | sin cambio (C0-15…19 de v9) salvo motor/forro, ver A4-70 | – | v9 |
+**¿Cambia el tanque con 551 kW?** No: el consumo lo fija la potencia demandada (R, Δ), no la nominal; 83 % de carga ⇒ sin penalización de sfoc por carga parcial (< 60 %). 4 315 L se mantiene; la reserva sube de 23,1 a 31,1 % solo por el menor Δ.
+**Puntos NO cerrados (v10)**: (1) casco 12,5 t [EST P y omisiones; NV hasta ISO 12215-5/12216 en C3]; (2) rating 551 kW de un motor concreto, peso reductor 0,25–0,45 t, planos (A2); (3) η_o 0,55–0,65 sin fuente (C2: diagrama B-series); (4) masas [EST] habilitación/vidrio; (5) descenso 0,30 m, 15° Gerr, 0,25 %/°; (6) cofferdam 0,35 m/hueco 0,50 m sin norma; (7) LCG−LCB en salida −1,02 % Lw (marginal, el criterio vigente es el asiento ≤ 0,5°, A4-57).
+**Pedidos al Agente 2**: planos DI13/D16MH + reductor angular (L, A, H, cárter, rating 551 kW); ISO 12215-5 (presiones y σ del 5083-H116 soldado); sin otros nuevos.
+
+## A4-70 | Choque caja motor-reductor con el forro (0,03–0,10 m): propuesta de corrección a A3 — estado: **propuesta (pendiente de A3; NO aplicada en sus archivos)**
+Medición (`motor_forro_v10.py`): con la caja de A3 (|y| ext 1,65; base z 0,62; x 6,5–9,0) la semimanga mínima del casco a z 0,62 es 1,552 m ⇒ interferencia **0,098 m** (el extremo alto del rango de A3). La semimanga crece ≈ 3 m por m de z (fondo en V), por eso **subir es mucho más eficaz que trasladar**: base z 0,67 m ⇒ huelgo 0,05; z 0,70 ⇒ 0,14 m.
+Opciones: (A) **subir la caja 0,08 m (z 0,62 → 0,70)**: huelgo con forro 0,14 m (≥ 0,05 de soldadura/aislación [EST]); costo: luz a cubierta 0,385 → 0,305 m, KG +0,007 m (2,96 t × 0,08 / 34,5 t), GMt −0,007 m (irrelevante), eje: mantener ε 7,85° y subir el descenso del reductor angular 0,30 → 0,38 m [EST, NV con el reductor] (o aumentar ε ≈ 0,08/L_eje; revisar huelgo de hélice con A4). (B) trasladar hacia crujía 0,148 m por banda: **descartada**, deja el pasillo central en 0,40 m < 0,70 m (A3-60). (C) angostar la caja a |y| ≤ 1,45 por cárter: huelgo 0,10 m, pero [NV] hasta plano del fabricante: queda como alternativa de verificación, no como solución.
+**Propuesta concreta a A3**: adoptar (A), caja z 0,70–2,15, |y| 0,55–1,65, y verificar que el mantenimiento del A4-60 (parche de cubierta 2,2 × 1,3 m, extracción vertical) no pierde la luz mínima de 0,30 m sobre cabezales; si la perdiera, usar (A) con 0,05 m (huelgo 0,05) + (C) al recibir los planos. Pedido a A2: plano del cárter/colector. **A3 decide y actualiza `arreglo_general.json`**; yo recalculo KG/hueco de eje cuando lo ratifique (efecto ≤ 0,01 m).
+
+## A4-71 | Debate con Agente 3 (cierre v10)
+Pedidos a A3: (1) ratificar A4-69 (tabla v10) y A4-70 (opción A); (2) regenerar `condiciones_carga`/`valores_finales_C0.md` con la tabla v10 (Δ 34,49 t, T 0,969 m, LCG 8,211, KG 1,864, GMt 2,79) y avisar al A5 de que v9 está superada; (3) diferencia de T (0,975 A3 vs 0,969 A4): aclarar definición (A3-84), sin efecto en otras cifras; (4) A3 verifica que su arreglo no cambia con Δ −2,1 t (T −27 mm: hueco de fondo/huelgo de hélice mejoran). Estado: propuesta hasta respuesta de A3.

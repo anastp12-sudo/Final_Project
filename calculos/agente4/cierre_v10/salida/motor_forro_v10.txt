@@ -1,0 +1,17 @@
+semimanga del casco [m] (min sobre x 6,5-9,0) vs z; esquina externa caja en |y| 1,65
+  z 0.62: semimanga min 1.552 m -> interferencia de la esquina (1,65) +0.098 m ; huelgo con 0,05: -0.148
+  z 0.70: semimanga min 1.790 m -> interferencia de la esquina (1,65) -0.140 m ; huelgo con 0,05: +0.090
+  z 0.72: semimanga min 1.850 m -> interferencia de la esquina (1,65) -0.200 m ; huelgo con 0,05: +0.150
+  z 0.75: semimanga min 1.939 m -> interferencia de la esquina (1,65) -0.289 m ; huelgo con 0,05: +0.239
+  z 0.80: semimanga min 2.087 m -> interferencia de la esquina (1,65) -0.437 m ; huelgo con 0,05: +0.387
+  z 0.85: semimanga min 2.236 m -> interferencia de la esquina (1,65) -0.586 m ; huelgo con 0,05: +0.536
+  z 0.90: semimanga min 2.385 m -> interferencia de la esquina (1,65) -0.735 m ; huelgo con 0,05: +0.685
+  z 1.00: semimanga min 2.511 m -> interferencia de la esquina (1,65) -0.861 m ; huelgo con 0,05: +0.811
+
+Opcion A (subir): z de base de caja necesario para |y| ext 1,65: 0.67 -> subida 0.05 m
+Opcion B (trasladar hacia crujia, z 0,62): |y| ext maximo = sm(0,62)-0,05 = 1.502 -> traslado 0.148 m por banda
+Opcion C (angostar caja al cárter: ext 1,45 [NV]) -> huelgo 0.102 m (solo si el fabricante confirma)
+Mixta: subir 0.05 m y trasladar 0 m
+Mixta: subir 0.08 m y trasladar 0 m
+Mixta: subir 0.1 m y trasladar 0 m
+luz a cubierta vigente sobre caja 0,38-0,39 m -> [0.335, 0.285] tras subir 0,05 / 0,10 m

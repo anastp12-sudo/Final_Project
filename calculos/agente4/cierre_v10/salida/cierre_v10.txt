@@ -1,0 +1,35 @@
+[0] Reproduccion v9: casco 14.333 t -> Delta 36.597 t (v9: 36,597), KG 1.837 (1,837), T 0.998 (0,998), MCR req. 1078 kW (1 078), R 43.0 kN (43,0)
+
+[1] Casco y rosca: Delta/KG/T/GMt y potencia (eta_o 0,58, margen servicio 15 %)
+caso                                rosca  Delta    T m ast cm  LCG m   KG m  GMt0  R kN MCRreq vs1102  L/MN res % aut MN L req
+v9 (casco 14,33 t, referencia)      30.80  36.60  0.998    4.9  8.253  1.837  2.85  43.0   1078  -2.2% 11.68  23.1    369  4206
+casco BAJO 10,9 t                   26.85  32.65  0.943    9.6  8.169  1.890  2.71  38.2    957 -13.2% 10.37  38.7    416  3734
+v10 DISENO casco 12,5 t             28.69  34.49  0.969    7.4  8.211  1.864  2.79  40.4   1012  -8.1% 10.97  31.1    393  3951
+casco ALTO 14,3 t                   30.76  36.56  0.997    5.0  8.252  1.838  2.85  43.0   1077  -2.3% 11.67  23.2    370  4202
+12,5 t + rosca +10 %                31.45  37.25  1.005    5.2  8.239  1.862  2.84  43.9   1098  -0.3% 11.91  20.8    362  4287
+14,33 t + rosca +10 %               33.77  39.56  1.037    2.6  8.280  1.835  2.86  46.9   1174  +6.5% 12.72  13.0    339  4581
+
+[2] MCR requerida [kW] segun eta_o y casco (margen servicio 15 %); instalada 2 x 551 = 1 102 kW
+casco                      eta 0.55 eta 0.58 eta 0.62 eta 0.65
+casco BAJO 10,9 t              1009      957      895      854
+v10 DISENO casco 12,5 t        1068     1012      947      903
+casco ALTO 14,3 t              1135     1077     1007      961
+12,5 t + rosca +10 %           1158     1098     1028      980
+
+[3] Consumo y autonomia a 21 kn, casco 12,5 t (diseno: eta_o 0,58, margen 15 %, sfoc 0,215; esperado: eta_o 0,62, calma, sfoc 0,205)
+  P_B servicio 911 kW (83 % de 1 102 kW); consumo diseno 10.97 L/MN = 230 L/h ; esperado (eta_o 0,62) 8.51 L/MN = 179 L/h (67 % MCR inst.)
+  Combustible necesario 300 MN x 1,2 x 10.97 = 3951 L utiles ; tanque 4 315 L utiles -> reserva real 31.1 % ; autonomia 393 MN (328 MN con reserva 20 %)
+  Tanque con casco 14,33 t (v9): reserva 23.1 %; peor caso 14,33 t + rosca +10 %: 13.0 % (< 20 %: se compensa solo con tanque mayor o V menor)
+  ¿Cambia el tanque con 551 kW? NO: el consumo depende de P_B demandada (R, Delta), no de la nominal; 4 315 L se mantiene (reserva sube de 23,1 a 31.1 %). El rating solo cambia el sfoc de carga parcial si %MCR < 60 %: 83 % -> sin penalizacion.
+  Banda por casco: L/MN 10.37-11.67; reserva 39-23 %; autonomia 416-370 MN
+
+[4] Velocidad al 90 % de MCR instalada (1 102 kW), casco 12,5 t
+  eta_o 0.55: 23.6 kn calma / 21.5 kn con +15 % de servicio
+  eta_o 0.58: 24.4 kn calma / 22.3 kn con +15 % de servicio
+  eta_o 0.62: 25.5 kn calma / 23.3 kn con +15 % de servicio
+
+[5] Condiciones de carga v10 (casco 12,5 t)
+Plena carga     Delta 34.489 t (rosca 28.694) | LCG 8.211 m = 0.4211 Lw | KG 1.864 | T 0.969 m, asiento +7.4 cm (+popa) Tpp 1.006/Tpr 0.932 | LCG-LCB -0.185 m = -0.95 % Lw | asiento +0.22 gr | KMt 4.650 (con asiento 4.782) | GMt 2.787 / con asiento 2.919
+Salida          Delta 34.065 t (rosca 28.694) | LCG 8.203 m = 0.4207 Lw | KG 1.879 | T 0.963 m, asiento +7.9 cm (+popa) Tpp 1.002/Tpr 0.924 | LCG-LCB -0.198 m = -1.02 % Lw | asiento +0.23 gr | KMt 4.640 (con asiento 4.781) | GMt 2.761 / con asiento 2.901
+Llegada (10 %)  Delta 30.816 t (rosca 28.694) | LCG 8.681 m = 0.4452 Lw | KG 1.918 | T 0.935 m, asiento -8.4 cm (+popa) Tpp 0.893/Tpr 0.977 | LCG-LCB +0.252 m = +1.29 % Lw | asiento -0.25 gr | KMt 4.580 (con asiento 4.434) | GMt 2.662 / con asiento 2.517
+[6] P_E diseno 12,5 t: 437 kW, tau 4.00 gr, P_B calma 792
