@@ -41,6 +41,11 @@
 | F37 | `F37_acceso_ordenanzas_PNA_intentos_2026-12-06.md`: registro de acceso: curl bloqueado (403 proxy) a todos los hosts; WebFetch solo parafrasea; Ord. 2/16 Ag. 1 NO obtenida (errores exactos) | Registro de acceso | C1.1, C1.2, C1.4 |
 | F38 | `F38_definiciones_pasajero_buque_de_pasaje_PNA_HSC.md`: Ord. 4-17 2.3/2.4 (práctico = personal calificado, no pasajero); pasaje > 12 pasajeros en 1/16, 5/03, HSC | Normativa (V local + V-extracto) | C0, C1 |
 | F39 | `F39_modelo_cuadernillo_de_estabilidad.md`: índice del cuadernillo ejemplo "KLM Utopia" (11 secciones), instrucciones al capitán, estructura propuesta | Modelo | C1 entregable |
+| F40 | `F40_OM_5-03_PNA_francobordo_Apendice_I_texto_completo.md`: OM 5/03 verificada; Ap. I 2.3 Fb_geom = D·L/(11,247·L−72,556)·10³ mm; 2.4.2 H_B = K1·L(1+L/K2) (L<110: 0,09/−270); 5.3 L; 7.1/7.2; Ap. I 1.3/1.4 umbrales | Normativa (V, PDF) | C1.1 |
+| F41 | `F41_OM_2-16_PNA_prueba_de_inclinacion_texto_completo.md`: OM 2/16: 2.1.1 (>50 m³), 1°-4°, péndulos ≥15 cm (3 rec., 2 mín.), 8 movimientos, tanques, modelo de informe; contraste con F31 | Normativa (V, PDF) | C1.4 |
+| F42 | `F42_OM_3-79_PNA_embarcaciones_alta_velocidad.md`: OM 3/79 = solo reglas de rumbo y zonas de velocidad; sin estabilidad/francobordo/compartimentado | Normativa (V) | C4 |
+| F43 | `F43_Codigo_NGV_2000_HSC_estabilidad_compartimentado_Anexos_7_8.md`: HSC ed. 2018: defs 1.4, cap. 2 (avería también en naves de carga 2.6/2.15; 10° solo pasaje 2.11-2.12; marca 2.9; marcas de calado 2.7.8), Anexo 8 verificado | Normativa (V, solo .txt) | C1.1.2, C1.1.6 |
+| F44 | `F44_imagen_norma_marcado_nombre_numero_puerto_OM_29-71.md`: imagen = OM 29/71 Arts. 3º-6º.1; letras 0,15/0,07 m (E 20-50 m), 0,10/0,05 (10-20 m); sin marcas de calado | Normativa (transcripción de imagen) | C1.1.5 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
 Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F39 agregadas; F29–F39 para C1).

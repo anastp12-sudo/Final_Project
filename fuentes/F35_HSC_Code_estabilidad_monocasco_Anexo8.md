@@ -1,4 +1,6 @@
 # F35 – Código HSC 2000 (MSC.97(73)), cap. 2 y Anexos 7/8: estabilidad de embarcaciones de gran velocidad
+> **ACTUALIZACIÓN 2026-12-06: texto completo NGV 2000 (ed. 2018) → ver F43 (Anexo 8 verificado; numeración 2.1.6 y no 2.1.5; HSC exige avería también a naves de carga, 2.15).**
+
 Consulta: 2026-12-06 (WebFetch). **Estado: V-extracto**. Nota: el Anexo 8 leído es de la edición 2008 del HSC Code publicada por la MCA (MSIS 34); no se leyó el texto IMO original (MSC.97(73) cap. 2 solo hasta 2.7.4; los anexos no estaban en el tramo leído).
 
 ## URLs

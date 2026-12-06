@@ -1,4 +1,6 @@
 # F32 – Ordenanza PNA 5/03 (DPSN) Tomo 1 "Asignación de francobordo en buques mercantes" + francobordo mínimo de proa de la Ord. 4-17
+> **ACTUALIZACIÓN 2026-12-06: PDF completo de Ana → ver F40 (fórmula L < 24 m y 2.4.2 leídas; la fórmula NO usa espesor de chapa). Esta ficha queda superada.**
+
 Consulta: 2026-12-06 (WebFetch, extracto de https://www.ecofield.net/Legales/Navegacion/pna/TOMO1/1-2003-5.pdf ; fecha de la Ordenanza 2-7-2003; en vigor 30 días después). **Estado: V-extracto** (varias fórmulas ilegibles: 6.2, 6.3, 2.3, 2.4.2 y E del Apéndice III). Copia con actualizaciones posteriores posible (el art. 7.1 menciona calados de estabilidad y compartimentado). Copia oficial: no accesible.
 
 ## Aplicabilidad a nuestra lancha (L ~ 21 m)

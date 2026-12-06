@@ -1,4 +1,6 @@
 # F30 – Ordenanza PNA 2/16 (DPSN) Tomo 1 "Determinación de los parámetros de desplazamiento en rosca" (prueba de estabilidad/inclinación)
+> **ACTUALIZACIÓN 2026-12-06: texto completo obtenido (PDF de Ana) → ver F41. Esta ficha queda superada.**
+
 Consulta: 2026-12-06. **Estado: TEXTO DE LA ORDENANZA NO OBTENIDO.** Solo se verificó la disposición de aprobación.
 
 ## Verificado

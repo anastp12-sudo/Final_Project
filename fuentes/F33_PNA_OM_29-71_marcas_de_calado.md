@@ -1,4 +1,6 @@
 # F33 – Ordenanza Marítima PNA 29/71 (20-10-1971) nombre, matrícula y marcas de calado
+> **ACTUALIZACIÓN 2026-12-06: imagen de Ana = 29/71 Arts. 3º-6º.1 (nombre/número/puerto/letras), ver F44; el Art. 8 sigue sin copia local.**
+
 Consulta: 2026-12-06 (WebFetch). **Estado: V-extracto** (texto de 1971; posibles modificaciones posteriores NV).
 URLs: https://www.ecofield.net/Legales/Navegacion/pna/TOMO2/2-1971-29.pdf ; alternativa https://www.ecofield.net/Legales/PNA/Tomo2-regimen_admin_buque/7129.pdf (no leída).
 
