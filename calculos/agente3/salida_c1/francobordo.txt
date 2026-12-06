@@ -1,0 +1,53 @@
+== C1.1.3 L de francobordo (F32 def. 5.3: 96 % de la eslora en flotacion al 85 % D) ==
+D = 2.450 m; 0,85 D = 2.0825 m (sobre la linea base)
+x popa (espejo a 0,85 D) = -0.077 m; x roda a 0,85 D = 20.313 m; L85 = 20.390 m
+L = 0,96 L85 = 19.574 m   (C0 usaba 19,574 m)
+[NV] LL'66 Reg. 3(1) (no esta en fuentes/; F32 solo cita el 96 %): L = el MAYOR entre 0,96 L85 y la distancia roda-eje de mechas a 0,85 D:
+     roda - mecha (x 0,40) a 0,85 D = 19.913 m  -> MAYOR que 0,96 L85; L de francobordo (LL66) = 19.913 m
+     (C0 comparo 'Ppr - mecha' = 19,10 m a la flotacion de diseno, no a 0,85 D: corregir si la definicion LL66 aplica)
+
+== Cb a 0,85 D (LL66: Cb = nabla(0,85D)/(L B d1)) ==
+B de trazado = 6.000 m; nabla a d1 = 2.0825 m (casco sin apendices) = 129.91 m3; LCB = 8.28 m
+Cb85 = 0.522 (con L 19.913); 0.531 (con L = 0,96 L85). Referencia: CB de diseno a T 0,98 = 0,335 (sobre Lw y bwl)
+     [NV] el valor entra en la tabla/correcciones de 5/03 Ap. I (no legibles). Quilla elevada: nabla desde la linea base tangente (z=0).
+
+== Puntal de francobordo y cubierta de francobordo ==
+Cubierta de francobordo = cubierta principal continua, sin borda, regala 0,10 m (arreglo_general.json); 
+punto medio de L: x = 10.356 m (medido desde la roda); punto medio de L85 = 10.118 m; cota de cubierta en el costado ahi = 2.455 m
+D de francobordo = 2.455 m (+ espesor de la chapa de trancanil 6 mm [EST, no definido] = 2.461 m) ; D de trazado de C0 = 2.45 m (en x = 9,75)
+     Nota: LL'66 mide D desde el canto superior de la quilla a media eslora; aqui la quilla en x ~ 10 m esta en z = 0.023 m (0,03 m): efecto 1 % de D, [NV].
+
+== Aplicabilidad (F32 Sec. 3, 4.1, 4.2, 8.4; F33 Art. 8) ==
+Numeral cubico (L B D) = 19.91 x 6.00 x 2.45 = 293 m3 (> 50 m3: no exceptuada por Sec. 3; [NV] definicion exacta del numeral)
+Volumen total cerrado: casco hasta cubierta (con arrufo y combado) = 180.6 m3 + casilla 43.5 m3 = 224.1 m3
+Arqueo bruto GT (Convenio 1969, GT = K1 V, K1 = 0,2 + 0,02 log10 V; formula NO esta en fuentes/ -> [NV]) = 55.4; sin casilla GT = 44.3
+  => GT 44-55: INDETERMINADO respecto de 50 (Ord. 29/71 Art. 8 aplica a arqueo total >= 50, F33); se adoptan las marcas (criterio conservador y la consigna las pide)
+L >= 18 m -> 5/03 Sec. 4.1 no la exime; Sec. 4.2 (no carga ni pasajeros: exenta de MARCAS pero debe cumplir Sec. 7) -> interpretacion a confirmar con catedra [NV]
+
+== C1.1.4 Francobordo de proa Ord. 4-17 4.3.1.2 (verificable; F32 y PDF local) ==
+Costera (R. de la Plata / maritima): fb >= 75 Lw + 230 = 1692.5 mm (Lw = 19.5 m). Aguas protegidas: 52,5 Lw + 190 = 1213.8 mm
+Cubierta en Ppr: z = 3.050 m
+  Plena carga          Tpr 0.915 m -> fb Ppr =    2135 mm  (1.26 x req.) CUMPLE
+  Salida               Tpr 0.906 m -> fb Ppr =    2144 mm  (1.27 x req.) CUMPLE
+  Llegada 10 %         Tpr 0.961 m -> fb Ppr =    2089 mm  (1.23 x req.) CUMPLE
+  T media carga (C0)   Tpr 0.959 m -> fb Ppr =    2091 mm  (1.24 x req.) CUMPLE
+  Tpr maximo admitido por 4.3.1.2 = 3.050 - 1.6925 = 1.357 m (calado en Ppr)
+  -> calado medio (Lw/2) maximo por altura de proa con asiento +7,4 cm: 1.394 m (plena carga: 0,952 m; margen 0.442 m)
+     (Delta de casco sin asiento a T = 1.394 m: 68.9 t, vs 32,91 t plena carga: +109 %)
+
+== Francobordo en el medio (disco) por condicion ==
+  Plena carga          T(Lw/2) = 0.952 m -> FB en x=10.36: 1505 mm
+  Salida               T(Lw/2) = 0.946 m -> FB en x=10.36: 1512 mm
+  Llegada 10 %         T(Lw/2) = 0.916 m -> FB en x=10.36: 1535 mm
+  T media carga (C0)   T(Lw/2) = 0.959 m -> FB en x=10.36: 1496 mm
+
+== Condiciones de 5/03 Sec. 7 (F32): FB >= D - T_esc ; D - T_est ; D - T_cmp ; FB_geom ; >= 50 mm ==
+  Sec. 7.2: FB >= 50 mm: CUMPLE (FB medio ~1,5 m).
+  FB >= D - T_esc: T_esc = calado de escantillonado = dato de C3 [NV hasta C3]; condicion de diseno: T_esc >= calado maximo operativo.
+  FB >= D - T_est: T_est = calado maximo con criterios de estabilidad OK = salida de C1.3.5 (A4) [pendiente].
+  FB >= D - T_cmp: compartimentado: pendiente del Debate 5 (C1.1.6).
+  FB >= FB_geom (Ap. I 2.3, L < 24 m: formula con D, L y espesor de chapa): [NV] NO LEGIBLE en F32 -> pedir a la alumna el PDF 5/03 (Ap. I 2.3 y 2.4.2).
+  Referencia SOLO de rango (no valor de diseno; otra zona): Ap. II RdlP/lacustre tipo B L<=30 m = 285 mm (F32). FB disponible ~1 500 mm = 5x esa referencia.
+
+== Calado maximo de francobordo (provisional) = min(D - FB_geom [NV], T_esc [C3], T_est [C1.3.5], T_pr-regla de proa) ==
+  Cota verificada hoy: la regla de proa limita el calado medio a 1.39 m; el resto [NV]. Se adopta T_LL provisional 1,10 m SOLO para el croquis (T plena + 0,15 m; no normativo).

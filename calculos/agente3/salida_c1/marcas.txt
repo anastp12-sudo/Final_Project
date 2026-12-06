@@ -1,0 +1,56 @@
+== 1. Geometria del casco donde irian las marcas (z del pantoque zc, semimanga y(z) a cada calado) ==
+x [m]   zk(quilla)  zc(pantoque)  y a d=0,8   d=1,0   d=1,2   d=1,4  (semimanga sobre el casco a esa cota)
+ 0.00   0.342       1.061        1.598   2.295   2.533   2.571
+ 9.75   0.032       0.842        2.111   2.303   2.399   2.496
+14.00   0.034       0.718        1.490   1.639   1.788   1.938
+15.00   0.076       0.728        1.273   1.425   1.578   1.731
+16.00   0.151       0.816        0.976   1.143   1.298   1.453
+17.00   0.277       0.952        0.601   0.813   0.965   1.118
+18.00   0.477       1.096        0.285   0.461   0.618   0.757
+19.00   0.780       1.219        0.014   0.155   0.296   0.410
+19.50   0.980       1.280          --     0.013   0.139   0.244
+Conclusion: en Ppr (x=19,5) la quilla/roda esta a z=0,98 m y el pantoque a 1,28 m (V de 58 gr): las marcas 'en la roda' solo existen para d>=1,0 m;
+con T_pr = 0,906-0,961 m (condiciones v13) la flotacion queda por DEBAJO de la raiz de la roda -> las marcas de proa deben ir mas a popa, sobre el costado (zona de pantoque < 0,8 m).
+
+== 2. Marcas propuestas (cada banda; cifras de 0,10 m, borde inferior de la cifra = calado, 29/71 Art. 8.5.1) ==
+marca    cifra calado [m]    x [m]   y [m] z borde inf [m] dist a Ppp dist a Ppr
+POPA         8       0.80    0.013   0.900           0.800      0.013     19.487
+POPA        10       1.00   -0.001   0.900           1.000     -0.001     19.501
+POPA        12       1.20   -0.015   0.900           1.200     -0.015     19.515
+POPA        14       1.40   -0.029   0.900           1.400     -0.029     19.529
+PROA         8       0.80   16.000   0.976           0.800     16.000      3.500
+PROA        10       1.00   16.000   1.143           1.000     16.000      3.500
+PROA        12       1.20   16.000   1.298           1.200     16.000      3.500
+PROA        14       1.40   16.000   1.453           1.400     16.000      3.500
+Centro: NO se propone. 29/71 (F33) no menciona marcas a medio buque ('si corresponde': no corresponde) y ademas con esta forma no son legibles: a x = 9.75 el pantoque esta en z = 0.842 m y T(Lw/2) = 0,92-0,96 m, es decir la flotacion cae sobre el fondo en V (semimanga 2,1 m, pendiente 20 gr).
+Popa: sobre el espejo (rake 4.0 gr), x = (T - z) tan(rake) = +0.013 (d=0,8) ... -0.029 m (d=1,4): se adopta x_a = 0,00 m (error < 0,03 m).
+Fondo del espejo a |y| = 0.9 m: z = zk(0)+y tan(beta0) = 0.342+0.9*tan(16) = 0.600 m < 0,8 -> escala 0,8-1,4 apoyada sobre chapa de espejo.
+Hélices Ø0,90 con punta inferior a z = -0,298 m (hub 0,152): el 'calado a punta de helice' = lectura + 0,30 m (calado navegacional 1,30 m = A4-94). Se propone leer las marcas desde la linea base del casco (z=0) y rotular en la hoja del Capitan: 'calado a hélice = T + 0,30 m'. Alternativa 29/71 8.5.3 (linea tangente al punto mas bajo): la escala partiria de -0,30 m y las lecturas serian +0,30 m [propuesta; confirmar con catedra].
+
+== 3. Formulas de transposicion (lecturas en las marcas -> perpendiculares y viceversa) ==
+Sea d_a la lectura de popa (x_a = 0,00 m desde Ppp) y d_f la de proa (x_f = 16,00 m desde Ppp); Lw = 19,50 m; calados medidos desde la linea base (z=0).
+  m = (d_f - d_a)/(x_f - x_a) = (d_f - d_a)/16,00        [pendiente de la flotacion respecto de la linea base]
+  T_pp = d_a - m (x_a - 0)  = d_a                             (x_a = 0)
+  T_pr = d_a + m (Lw - x_a) = d_a + (d_f - d_a)*19,50/16,00 = d_a + 1,21875 (d_f - d_a)    [extrapolacion: el error de lectura de proa se amplifica 1,22 veces]
+  T_m  = T(Lw/2) = (T_pp + T_pr)/2 ;  asiento t = T_pp - T_pr (+ por popa) ; T_LCF = T_pp - t LCF/Lw
+  Inversa: d_a = T_pp ;  d_f = T_pp - t x_f/Lw = T_pp - 0,82051 t = T_pp + 0,82051 (T_pr - T_pp)
+  Correccion al calado medio para entrar a las tablas hidrostaticas (calado a Lw/2 con asiento, tablas a asiento 0): primera correccion de asiento
+     Delta = Delta_tab(T_m) + 100 t TPC (Lw/2 - LCF)/Lw   [t en m, TPC en t/cm, LCF desde Ppp; a popa de Lw/2 es +]; segunda correccion (MTC variable) despreciable (< 0,3 %).
+  Efectos: (i) quilla elevada (rocker 0,342 m en el espejo): NO modifica las formulas porque la escala se lee desde la linea base, no desde la quilla local; la quilla en el espejo esta 0,342 m sobre la base, de modo que el 'calado en el espejo' sobre el fondo real = d_a - 0,342;
+  (ii) espejo inclinado 4 gr: x_a = (0,98 - d) tan 4 gr (+0,013 m a d=0,8; -0,029 m a d=1,4): <= 0,03 m => T_pp cambia < 0,03/19,5*t = 0,01 mm por cada 0,074 m de asiento: despreciable;
+  (iii) escora: leer ambas bandas y promediar; (iv) densidad: las lecturas son calados; Delta = nabla(T) * rho_medida (1,025 mar; 1,000 dulce);
+  (v) a flote en marcha (planeo) las marcas NO sirven: solo a velocidad cero o menor que 3 kn.
+
+== 4. Comprobacion numerica con las condiciones v13 (A4, cierre_v13.txt [10]) ==
+Plena carga    Tpp 0.989 Tpr 0.915 -> d_a 0.9890, d_f(x=16) 0.9283 -> ida y vuelta Tpp 0.9890 Tpr 0.9150 T_m 0.9520 asiento +7.4 cm; (T_m A4: 0.952)
+Salida         Tpp 0.985 Tpr 0.906 -> d_a 0.9850, d_f(x=16) 0.9202 -> ida y vuelta Tpp 0.9850 Tpr 0.9060 T_m 0.9455 asiento +7.9 cm; (T_m A4: 0.946)
+Llegada 10 %   Tpp 0.872 Tpr 0.961 -> d_a 0.8720, d_f(x=16) 0.9450 -> ida y vuelta Tpp 0.8720 Tpr 0.9610 T_m 0.9165 asiento -8.9 cm; (T_m A4: 0.916)
+Plena carga: Delta_tab(T=0,952; asiento 0) = 32.44 t; TPC 0.746; LCF 7.883; correccion 100*t*TPC*(Lw/2-LCF)/Lw = +0.53 t -> 32.97 t  (A4: 32,908 t con asiento libre: diferencia +0.06 t = +0.18 %)
+  => la tabla a asiento 0 + correccion de 1er orden reproduce el Delta de A4 dentro de 0,3 %; el motor de A4 (C1.3.1, asiento libre) debe validarse contra este numero.
+
+== 5. Marca de francobordo (disco) y linea de cubierta [NV: dimensiones LL'66 estandar, no estan en fuentes/; F32 8.3 da la linea de cubierta 300 x 25 mm a mitad de eslora] ==
+Posicion longitudinal (centro del disco y de la linea de cubierta): x = 10.36 m desde Ppp (= +0.61 m respecto de Lw/2; 53.1 % de Lw) [mitad de L medida desde la roda; 'mitad de eslora' en 8.3: confirmar]
+Linea de cubierta 300 x 25 mm: borde superior en el borde de la cubierta de francobordo z = 2.455 m (+ espesor de trancanil [EST] 6 mm).
+Disco Ø300 mm con linea horizontal 450 x 25 mm: centro en z = T_LL = 1.10 m (PROVISIONAL, solo para el croquis) sobre el casco a y = 2.277 m; FB = 1.355 m.
+Estado: la cota definitiva sale de min(D - FB_geom, T_esc, T_est, T_cmp) y de la interpretacion de 5/03 Sec. 4.2 (lancha exenta de la marca; 'cumple Sec. 7'). [NV]
+A averiguar en arreglo (A4/alumna): extension vertical del cinton (0,275 m por banda): si abarca z 1,1 (disco), hay que dejar una ventana en el cinton.
