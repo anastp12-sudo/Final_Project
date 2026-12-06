@@ -1,0 +1,9 @@
+pesos (secos [NV]) y efecto sin absorber en el margen de 15 % (A4-123); dR = 0,95-1,0 x d(Delta)/Delta [EST: R ~ Delta^~1 a 21 kn, A4-123: +3,0 % Delta -> +3,1 % R]
+D16MH KC 1624 + ZF 350                : grupo  3.95 t (+0.99 t = +33 %), Delta 33.90 t (+3.0 %), dLCG -0.013 m, dKG -0.014 m, R x1.031; absorbe del margen 3,54 t: 28 %
+D16MH HE 1750 + ZF 350                : grupo  4.20 t (+1.24 t = +42 %), Delta 34.15 t (+3.8 %), dLCG -0.016 m, dKG -0.018 m, R x1.039; absorbe del margen 3,54 t: 35 %
+Cat C18 1950 + ZF 350                 : grupo  4.60 t (+1.64 t = +56 %), Delta 34.55 t (+5.0 %), dLCG -0.021 m, dKG -0.023 m, R x1.051; absorbe del margen 3,54 t: 46 %
+MAN D2676 1215 + ZF 350 [rating NV]   : grupo  3.13 t (+0.17 t = +6 %), Delta 33.08 t (+0.5 %), dLCG -0.002 m, dKG -0.003 m, R x1.005; absorbe del margen 3,54 t: 5 %
+
+MCR requerida (c2_regimen.txt, D16 MH i 2,467, caso M, eta_M 0,951): prueba P_B/0,90 = 391 kW/motor ; servicio severo P_B/0,95 = 453 kW/motor -> 906 kW total (banda N-H, eta_M 0,94-0,97: 840-952 kW). C0 v13: 965 kW (eta_o 0,58; P = 1,00). Con R x1,034 (motor +1,2 t): servicio P_B ~ +3,6 % -> ~ 940 kW total.
+Instalada 2 x 551 = 1 102 kW: reserva 17-31 % sobre la MCR requerida (banda N-H); aun con R +20 % (incertidumbre de Savitsky extrapolado) el servicio severo usa 95 % MCR; R +30 % supera (104 %).
+eta_o de servicio B5-95 (con psi 13,8 gr): 0,659-0,662 (banda 0,64-0,67) vs 0,58 de C0 (+14 %); eta_H eta_R: caso M 0,974 x 0,95 = 0,925 (C0: 1,00).

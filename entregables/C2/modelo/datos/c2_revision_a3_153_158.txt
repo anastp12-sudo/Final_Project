@@ -1,0 +1,52 @@
+== (1) Cadena A3-155: MCR = PE/(eta_o P)/eta_M x 1,15/0,90 [kW totales]; cubre si <= 1102 ==
+   PE 416 kW (A4-119) | PE 429 kW (motor real)
+eta_o 0.58 P 0.820:   1175 ( +6.6 %) |   1212 (+10.0 %)
+eta_o 0.58 P 0.850:   1134 ( +2.9 %) |   1169 ( +6.1 %)
+eta_o 0.58 P 0.880:   1095 ( -0.6 %) |   1129 ( +2.5 %)
+eta_o 0.58 P 0.925:   1042 ( -5.5 %) |   1074 ( -2.5 %)
+eta_o 0.60 P 0.820:   1136 ( +3.1 %) |   1172 ( +6.3 %)
+eta_o 0.60 P 0.850:   1096 ( -0.5 %) |   1130 ( +2.6 %)
+eta_o 0.60 P 0.880:   1059 ( -3.9 %) |   1092 ( -0.9 %)
+eta_o 0.60 P 0.925:   1007 ( -8.6 %) |   1039 ( -5.8 %)
+eta_o 0.62 P 0.820:   1099 ( -0.2 %) |   1134 ( +2.9 %)
+eta_o 0.62 P 0.850:   1061 ( -3.8 %) |   1094 ( -0.7 %)
+eta_o 0.62 P 0.880:   1024 ( -7.0 %) |   1056 ( -4.1 %)
+eta_o 0.62 P 0.925:    975 (-11.6 %) |   1005 ( -8.8 %)
+eta_o 0.64 P 0.820:   1065 ( -3.4 %) |   1098 ( -0.3 %)
+eta_o 0.64 P 0.850:   1027 ( -6.8 %) |   1060 ( -3.8 %)
+eta_o 0.64 P 0.880:    992 ( -9.9 %) |   1023 ( -7.1 %)
+eta_o 0.64 P 0.925:    944 (-14.3 %) |    974 (-11.6 %)
+eta_o 0.66 P 0.820:   1033 ( -6.3 %) |   1065 ( -3.4 %)
+eta_o 0.66 P 0.850:    996 ( -9.6 %) |   1027 ( -6.8 %)
+eta_o 0.66 P 0.880:    962 (-12.7 %) |    992 ( -9.9 %)
+eta_o 0.66 P 0.925:    916 (-16.9 %) |    944 (-14.3 %)
+
+== (2) Descomposicion de eta_o (A4-127): B5-95 D0,90 libre 0,686; x psi 0,966 [EST A4-30] = 0,662 (0,659 servicio) ==
+  libre B-series (Re 2e6, sin cavit.)       : eta_o 0.686
+  x psi 0,966                               : eta_o 0.663
+  x psi x rugosidad/espesor 0,97 [EST]      : eta_o 0.643
+  banda baja A4-125 (x0,92 s/ psi)          : eta_o 0.631
+  psi x banda baja                          : eta_o 0.610
+  Doble conteo psi (A3-154): NPL (P) ya incluye ejes 5-12,5 gr; psi 13,8 -> exceso 1,3 gr x 0,25 %/gr = 0,3 %; mantener 0,966 es conservador (-3,1 %).
+
+== (3) Ventilacion/cavitacion: penalizaciones supuestas sobre eta_o de servicio (NO hay fuente; rotulo [EST]) ==
+  eta_o 0,659 x (1-0.00) = 0.659
+  eta_o 0,659 x (1-0.03) = 0.639
+  eta_o 0,659 x (1-0.06) = 0.619
+  eta_o 0,659 x (1-0.10) = 0.593
+
+== (4) Candidatos de MCR (kW totales, PE 429 motor real, cadena A3-155) ==
+  A4-128 original (eta_o .659, P .925 M)    : eta_o*P 0.610 ->    946 kW (-14.2 % vs 1102;  -8.4 % vs 1032)
+  eta_o .659, P .85 (A3)                    : eta_o*P 0.560 ->   1029 kW ( -6.6 % vs 1102;  -0.3 % vs 1032)
+  eta_o .62 (-6 %), P .85  [PRUDENTE]       : eta_o*P 0.527 ->   1094 kW ( -0.7 % vs 1102;  +6.0 % vs 1032)
+  eta_o .62, P .82 (extremo bajo A2)        : eta_o*P 0.508 ->   1134 kW ( +2.9 % vs 1102;  +9.9 % vs 1032)
+  eta_o .58 (C0), P .85 (A3-155)            : eta_o*P 0.493 ->   1169 kW ( +6.1 % vs 1102; +13.3 % vs 1032)
+  Cadena A4-128 (separa 90 %MCR prueba / 95 % servicio severo, 906 kW) NO duplica el 1,15 con el sucio: con eta_o.P de A3 (0,493) rinde:
+  906 x (0,6096/0,527) x 1,031 = 1081 kW
+
+== (5) Eje portahelice (A3-157, F54 [NV]) chequeo de torsion ==
+  n 770 rpm Q 6.83 kN.m d 80 mm tau 68.0 MPa
+  n 770 rpm Q 6.83 kN.m d 100 mm tau 34.8 MPa
+  n 844 rpm Q 6.23 kN.m d 80 mm tau 62.0 MPa
+  n 844 rpm Q 6.23 kN.m d 100 mm tau 31.8 MPa
+  Maza: d_eje 100 mm x 1,6-1,8 = 160-180 mm vs maza B-series 0,18 D = 162 mm: justo [EST]

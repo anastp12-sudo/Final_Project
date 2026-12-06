@@ -1,0 +1,47 @@
+=== Comprobacion Keller con el ejemplo de ITU (F46): Z 5, T 22,90 kN, D 1,0 m, h 1,0 m, agua dulce/mar ===
+  rho 1000 pv 1704: K=0 -> 0.586 ; K=0,1 -> 0.686 ; K=0,2 -> 0.786  (ITU: 0,591)
+  rho 1000 pv 2339: K=0 -> 0.589 ; K=0,1 -> 0.689 ; K=0,2 -> 0.789  (ITU: 0,591)
+  rho 1025 pv 1704: K=0 -> 0.585 ; K=0,1 -> 0.685 ; K=0,2 -> 0.785  (ITU: 0,591)
+  rho 1025 pv 2339: K=0 -> 0.588 ; K=0,1 -> 0.688 ; K=0,2 -> 0.788  (ITU: 0,591)
+  => el ejemplo ITU coincide con K = 0 (no con K = 0,2): la constante K de la fuente secundaria NO esta confirmada [NV]; se usa banda K 0-0,2 y se adopta la cota K = 0,2.
+
+=== Carmichael (F46) reconstruida: tau_c = C(0,0305 s - 0,0174) + 0,523 s - 0,3064 ===
+  sigma 0.2: C=5%: -0.258  C=15%: -0.371  C=25%: -0.484
+  sigma 0.4: C=5%: -0.123  C=15%: -0.175  C=25%: -0.227
+  sigma 0.6: C=5%: +0.012  C=15%: +0.021  C=25%: +0.030
+  sigma 1.0: C=5%: +0.282  C=15%: +0.413  C=25%: +0.544
+  => negativa en casi todo el rango: la reconstruccion OCR de F46 es inutilizable; NO se usa.
+
+=== Ae/A0 minimo (Keller) por helice, D = 0.90 m; R_tot C1 plena 21 kn calma = 38.5 kN ===
+caso                                 t   T kN                h eje m (condicion)  p0-pv | Z4/K0 Z4/K0.1 Z4/K0.2 Z5/K0 Z5/K0.1 Z5/K0.2
+calma 21 kn (Ord 4.11)           0.020  19.66                  C1 estatica 0.829  107.3 |  0.565   0.665   0.765   0.633   0.733   0.833
+calma 21 kn (Ord 4.11)           0.020  19.66           C7 estatica (peor) 0.701  106.0 |  0.572   0.672   0.772   0.641   0.741   0.841
+calma 21 kn (Ord 4.11)           0.020  19.66      21 kn dinamica [EST A3] 0.656  105.6 |  0.575   0.675   0.775   0.644   0.744   0.844
+calma 21 kn (Ord 4.11)           0.032  19.90                  C1 estatica 0.829  107.3 |  0.572   0.672   0.772   0.641   0.741   0.841
+calma 21 kn (Ord 4.11)           0.032  19.90           C7 estatica (peor) 0.701  106.0 |  0.579   0.679   0.779   0.649   0.749   0.849
+calma 21 kn (Ord 4.11)           0.032  19.90      21 kn dinamica [EST A3] 0.656  105.6 |  0.582   0.682   0.782   0.652   0.752   0.852
+servicio +15 % mar               0.026  22.74                  C1 estatica 0.829  107.3 |  0.654   0.754   0.854   0.733   0.833   0.933
+servicio +15 % mar               0.026  22.74           C7 estatica (peor) 0.701  106.0 |  0.662   0.762   0.862   0.741   0.841   0.941
+servicio +15 % mar               0.026  22.74      21 kn dinamica [EST A3] 0.656  105.6 |  0.665   0.765   0.865   0.745   0.845   0.945
+servicio +15 % +sucio(+1,9 kN)   0.026  23.72                  C1 estatica 0.829  107.3 |  0.682   0.782   0.882   0.764   0.864   0.964
+servicio +15 % +sucio(+1,9 kN)   0.026  23.72           C7 estatica (peor) 0.701  106.0 |  0.690   0.790   0.890   0.773   0.873   0.973
+servicio +15 % +sucio(+1,9 kN)   0.026  23.72      21 kn dinamica [EST A3] 0.656  105.6 |  0.693   0.793   0.893   0.777   0.877   0.977
+  Lectura: 'servicio +15 %' con inmersion dinamica 21 kn [EST A3-149] es el caso gobernante.
+  Gobernante: Z4 -> Ae/A0 0.66-0.86; Z5 -> 0.74-0.94 (K 0-0,2). Sensibilidad a D: +-0,05 m => -/+ 10 % en el termino variable.
+  Sensibilidad a pv (15 C 1,70 kPa; 30 C 4,25 kPa):  pv 1704: Z5 K0,2 0.940, pv 4246: Z5 K0,2 0.958
+
+=== Burrill (solo calculo de tau_c y sigma_0,7R; limite [NV]) en el punto de servicio, D 0,90, n = 770 rpm (i 2,467) ===
+  Z4 Ae/A0 0.85 P/D 1.25: h 0.829 (C1 estatica): sigma_0,7R 0.275  Ap 0.422 m2  tau_c 0.138  V_tip 36.3 m/s  sigma_tip(h punta) 0.146
+  Z4 Ae/A0 0.85 P/D 1.25: h 0.656 (21 kn dinamica [EST A3]): sigma_0,7R 0.270  Ap 0.422 m2  tau_c 0.138  V_tip 36.3 m/s  sigma_tip(h punta) 0.144
+  Z5 Ae/A0 0.85 P/D 1.25: h 0.829 (C1 estatica): sigma_0,7R 0.275  Ap 0.422 m2  tau_c 0.138  V_tip 36.3 m/s  sigma_tip(h punta) 0.146
+  Z5 Ae/A0 0.85 P/D 1.25: h 0.656 (21 kn dinamica [EST A3]): sigma_0,7R 0.270  Ap 0.422 m2  tau_c 0.138  V_tip 36.3 m/s  sigma_tip(h punta) 0.144
+  Z5 Ae/A0 0.95 P/D 1.25: h 0.829 (C1 estatica): sigma_0,7R 0.275  Ap 0.472 m2  tau_c 0.123  V_tip 36.3 m/s  sigma_tip(h punta) 0.146
+  Z5 Ae/A0 0.95 P/D 1.25: h 0.656 (21 kn dinamica [EST A3]): sigma_0,7R 0.270  Ap 0.472 m2  tau_c 0.123  V_tip 36.3 m/s  sigma_tip(h punta) 0.144
+  Z5 Ae/A0 1.05 P/D 1.25: h 0.829 (C1 estatica): sigma_0,7R 0.275  Ap 0.522 m2  tau_c 0.112  V_tip 36.3 m/s  sigma_tip(h punta) 0.146
+  Z5 Ae/A0 1.05 P/D 1.25: h 0.656 (21 kn dinamica [EST A3]): sigma_0,7R 0.270  Ap 0.522 m2  tau_c 0.112  V_tip 36.3 m/s  sigma_tip(h punta) 0.144
+  tau_c y sigma son datos para el diagrama de Burrill [NV]: PENDIENTE (pedir a A2: diagrama/ecuaciones 5-10 % de cavitacion en dorso, Carlton cap. 9).
+
+=== Aviso de cobertura/ventilacion (A3-149: cobertura de punta 0,383 m C1 / 0,255 m C7 estatica; 0,21 m a 21 kn [EST]) ===
+  C1 estatica: cobertura de punta 0.383 m = 0.43 D ; p_punta_sup - pv = 102.8 kPa (con p = patm + rho g cov). Deseable >= 0,5 D (Gerr [NV]): NO cumple => riesgo de ventilacion en cabeceo/ola; sin criterio normativo verificado [NV].
+  C7 estatica: cobertura de punta 0.255 m = 0.28 D ; p_punta_sup - pv = 101.5 kPa (con p = patm + rho g cov). Deseable >= 0,5 D (Gerr [NV]): NO cumple => riesgo de ventilacion en cabeceo/ola; sin criterio normativo verificado [NV].
+  21 kn dinamica [EST]: cobertura de punta 0.210 m = 0.23 D ; p_punta_sup - pv = 101.1 kPa (con p = patm + rho g cov). Deseable >= 0,5 D (Gerr [NV]): NO cumple => riesgo de ventilacion en cabeceo/ola; sin criterio normativo verificado [NV].

@@ -1,0 +1,78 @@
+=== 1. PE y MCR (A4-136) ===
+R_tot canonico = 38.53 x 1.031 = 39.72 kN; PE = 429.2 kW (A4 39,7 / 429)
+Peso: dm 0,99 t / Delta 32,908 t = 3.01 %; dR ~ 0,95-1,0 x dDelta/Delta [EST A4-123] -> +2.9..3.0 % (A4 +3,1 %: coherente; es [EST], sin fuente de R ~ Delta)
+MCR central = 1094 kW (A4 1094). Instalada 1102: +0.7 %
+Banda prudente (PE 416-442, eta0 0,58-0,66, P 0,82-0,88): 962 - 1249 kW (A4 962-1249)
+  eta0 0,58  MCR 1170 kW -> cobertura 1102: -5.8 %
+  eta0 0,66  MCR 1028 kW -> cobertura 1102: +7.2 %
+  P 0,82     MCR 1134 kW -> cobertura 1102: -2.8 %
+  P 0,88     MCR 1057 kW -> cobertura 1102: +4.3 %
+  PE 442     MCR 1127 kW -> cobertura 1102: -2.2 %
+Rating continuo 2x516 = 1032 [NV]: -5.7 % vs central
+Coherencia con A3-162 (MCR 1051 con P 0,885): con P 0,85 y eta0 0,62 -> 1094; la diferencia 1051->1094 es P (0,885->0,85) y PE 429 vs 429: ratifica.
+
+=== 2. Cavitacion Keller (A4-138) ===
+  severo          T/helice 24.29 kN, h 0.656 m: Ae/A0 K0 0.790 | K0,1 0.890 | K0,2 0.990
+  servicio +15 %  T/helice 23.32 kN, h 0.656 m: Ae/A0 K0 0.759 | K0,1 0.859 | K0,2 0.959
+  calma           T/helice 20.26 kN, h 0.656 m: Ae/A0 K0 0.659 | K0,1 0.759 | K0,2 0.859
+  sensibilidad t 0.07: T 25.59 kN, K0,2 -> 1.033 (>1,05 limite serie: no supera)
+  sensibilidad t 0.12: T 27.05 kN, K0,2 -> 1.080 (>1,05 limite serie: SUPERA)
+  Ae/A0 1,00 cubre K 0,2 con 1.0 % (justo); limite de la serie 1,05. Keller es empirica sin R2/n informados -> referencia/orden de magnitud.
+  Con Z 4: (1,3+1,2)/(2,8) x -> K0,2: 0.906
+
+=== 3. Helice B5-100, i 2,467 (770 rpm) y alternativa i 2,250 (844 rpm) (A4-139) ===
+A) i 2,467 (770 rpm): P/D 1.307 (A4 1,307) J 0.951 KT 0.2192 10KQ 0.4893 eta0 libre 0.678; Vtip 36.3 m/s
+    prueba          rpm motor 1827 (96.1 % de 1900) | P_B 410 kW = 74 % de 551 | eta0 libre 0.691
+    servicio +15 %  rpm motor 1883 (99.1 % de 1900) | P_B 478 kW = 87 % de 551 | eta0 libre 0.681
+    severo          rpm motor 1900 (100.0 % de 1900) | P_B 501 kW = 91 % de 551 | eta0 libre 0.678
+B) i 2,250 (844 rpm): P/D 1.158 (A4 1,158) J 0.867 KT 0.1823 10KQ 0.3730 eta0 libre 0.675; Vtip 39.8 m/s
+    prueba          rpm motor 1830 (96.3 % de 1900) | P_B 414 kW = 75 % de 551 | eta0 libre 0.683
+    servicio +15 %  rpm motor 1883 (99.1 % de 1900) | P_B 481 kW = 87 % de 551 | eta0 libre 0.677
+    severo          rpm motor 1900 (100.0 % de 1900) | P_B 503 kW = 91 % de 551 | eta0 libre 0.675
+4.11 (21 kn, calma, limpio): P_B/motor 410 kW = 74 % MCR (<= 90 %): cumple  [A4 410 kW, 74 %]
+  Nota: 4.11 usa MCR = 551 kW (nominal). Si se tomara MCR = rating continuo 516 [NV]: 79 %.
+  severo, t 0.02: rpm motor 100.0 % (1900 rpm), P_B 501 kW (91 % MCR)
+  severo, t 0.07: rpm motor 101.2 % (1923 rpm), P_B 531 kW (96 % MCR)
+  severo, t 0.12: rpm motor 102.5 % (1948 rpm), P_B 566 kW (103 % MCR)
+  P/D 1,31 vs serie B: P/D en rango nominal (0,5-1,4) pero validada solo P/D 1,0 (n = 3): eta0 y P/D = referencia. El paso real sale de pruebas (helice de paso fijo).
+
+=== 4. Eje portahelice (A4-140) y geometria con 105 mm ===
+  sigmaB 400: d(k 1,15/1,22/1,26) = 102.9 / 109.1 / 112.7 mm
+  sigmaB 450: d(k 1,15/1,22/1,26) = 100.0 / 106.0 / 109.5 mm
+  sigmaB 500: d(k 1,15/1,22/1,26) = 97.4 / 103.3 / 106.7 mm
+  sigmaB 540: d(k 1,15/1,22/1,26) = 95.5 / 101.3 / 104.6 mm
+  sigmaB 600: d(k 1,15/1,22/1,26) = 92.9 / 98.6 / 101.8 mm
+  Q 6832 N.m (A4 6832); d 105: tau 30.1 MPa (A4 30,1); maza 162 mm = 1.54 d = 0.18 D; espesor de pared de maza (162-105)/2 = 28.5 mm = 0.27 d [EST]
+  Hub z 0,152: radio de maza 0,081 -> parte baja z 0,071 m sobre linea base (>0): sin conflicto; cono (conicidad 1:10 [NV, practica]) largo ~1,5 d = 0,16 m [EST]: cabe en maza de ~0,25 D de largo [EST]. [NV: C3]
+  Arbotante con d 105: cojinete 4 d = 0.420 m; s_c 0.580 m -> x 1.87 (A3-157: 1,86 con 100 mm: 0,57 m, +10 mm); voladizo 0.58 m = 5.5 d; vano al pasacasco 2.67 m = 25 d
+  n_crit apoyada-apoyada (sin masas): 1751 rpm = 2.27 n_op(770) / 2.07 (844); criterio 1,4 n_op [EST]: cumple. Con d 100 y vano 2,68: 1656 rpm = 2.15 n_op(770)
+  Voladizo 5,5 d: tipico guiado <=3-4 d [NV sin cita] (objecion leve de A4-134 ya registrada); barrel OD 0,20 -> 0,21 m [EST]; area frontal eje expuesto +5 %: dR ~ +0,01 kN (despreciable)
+
+=== 5. Peso, centros y C1 con el motor real (propuesta v14, NO aplicada) ===
+Motor item C0 v13: ('maquinaria_motores_y_reductores', 2.958, 7.75, 0.0, 1.299, 0.0); margen: []
+cond | v13 reproducido (A4)        | v14-a (+0,99 t)               | v14-b (+1,24 t)               | v14-c (= a: el margen NO es item en C1)
+C1   | W 32.91 KG 1.787 GM 2.733 T 0.952 ast +7.3 | W 33.90 KG 1.773 GM 2.771 T 0.965 ast +7.3 | W 34.15 KG 1.769 GM 2.780 T 0.968 ast +7.3 | W 33.90 KG 1.773 GM 2.771 T 0.965 ast +7.3   [A4: GMc 2.733 KG 1.787]
+C2   | W 32.48 KG 1.802 GM 2.717 T 0.946 ast +8.0 | W 33.47 KG 1.787 GM 2.757 T 0.959 ast +8.0 | W 33.72 KG 1.784 GM 2.766 T 0.962 ast +8.0 | W 33.47 KG 1.787 GM 2.757 T 0.959 ast +8.0   [A4: GMc 2.717 KG 1.802]
+C3   | W 31.72 KG 1.756 GM 2.764 T 0.934 ast +9.3 | W 32.71 KG 1.742 GM 2.805 T 0.947 ast +9.3 | W 32.96 KG 1.738 GM 2.815 T 0.951 ast +9.3 | W 32.71 KG 1.742 GM 2.805 T 0.947 ast +9.3   [A4: GMc 2.764 KG 1.756]
+C4   | W 30.66 KG 1.810 GM 2.499 T 0.930 ast -1.1 | W 31.65 KG 1.794 GM 2.548 T 0.943 ast -0.9 | W 31.90 KG 1.790 GM 2.560 T 0.946 ast -0.8 | W 31.65 KG 1.794 GM 2.548 T 0.943 ast -0.9   [A4: GMc 2.499 KG 1.810]
+C5   | W 29.23 KG 1.838 GM 2.316 T 0.917 ast -8.9 | W 30.22 KG 1.820 GM 2.373 T 0.930 ast -8.5 | W 30.47 KG 1.816 GM 2.386 T 0.934 ast -8.4 | W 30.22 KG 1.820 GM 2.373 T 0.930 ast -8.5   [A4: GMc 2.317 KG 1.838]
+C6   | W 28.47 KG 1.787 GM 2.357 T 0.905 ast -7.8 | W 29.46 KG 1.770 GM 2.414 T 0.919 ast -7.4 | W 29.71 KG 1.766 GM 2.428 T 0.922 ast -7.3 | W 29.46 KG 1.770 GM 2.414 T 0.919 ast -7.4   [A4: GMc 2.357 KG 1.787]
+C7   | W 27.64 KG 1.818 GM 2.281 T 0.894 ast -9.2 | W 28.63 KG 1.800 GM 2.342 T 0.908 ast -8.8 | W 28.88 KG 1.795 GM 2.356 T 0.912 ast -8.7 | W 28.63 KG 1.800 GM 2.342 T 0.908 ast -8.8   [A4: GMc 2.281 KG 1.818]
+
+Deltas v14-a - v13 (solo motor real, margen sin tocar): 
+  C1: dW +0.99 t, dLCG -0.013 m, dKG -0.014 m, dT +1.3 cm, dasiento +0.02 cm, dKMt +0.024 m, dGMc +0.038 m  (v14-b dGMc +0.047; v14-c dGMc +0.038)
+  C2: dW +0.99 t, dLCG -0.013 m, dKG -0.015 m, dT +1.3 cm, dasiento +0.02 cm, dKMt +0.025 m, dGMc +0.040 m  (v14-b dGMc +0.049; v14-c dGMc +0.040)
+  C3: dW +0.99 t, dLCG -0.012 m, dKG -0.014 m, dT +1.3 cm, dasiento +0.01 cm, dKMt +0.027 m, dGMc +0.041 m  (v14-b dGMc +0.051; v14-c dGMc +0.041)
+  C4: dW +0.99 t, dLCG -0.022 m, dKG -0.016 m, dT +1.3 cm, dasiento +0.24 cm, dKMt +0.033 m, dGMc +0.050 m  (v14-b dGMc +0.062; v14-c dGMc +0.050)
+  C5: dW +0.99 t, dLCG -0.031 m, dKG -0.018 m, dT +1.4 cm, dasiento +0.41 cm, dKMt +0.038 m, dGMc +0.056 m  (v14-b dGMc +0.070; v14-c dGMc +0.056)
+  C6: dW +0.99 t, dLCG -0.031 m, dKG -0.016 m, dT +1.4 cm, dasiento +0.41 cm, dKMt +0.040 m, dGMc +0.057 m  (v14-b dGMc +0.071; v14-c dGMc +0.057)
+  C7: dW +0.99 t, dLCG -0.034 m, dKG -0.018 m, dT +1.4 cm, dasiento +0.47 cm, dKMt +0.043 m, dGMc +0.061 m  (v14-b dGMc +0.076; v14-c dGMc +0.061)
+Menor GMc: v13 2.281 (C5) -> v14-a 2.342 / v14-b 2.356 / v14-c 2.342 m (criterio de C1 >= 0,15 m, holgura grande).
+Rosca (sin margen 23,58 t): modo SUMA con 15 % sobre el aumento: +1.14 t (v14-a: rosca 27,11 -> 28.25 t); modo ABSORBE: Delta igual, margen 3,54 -> 2.55 t (28 % consumido)
+
+=== 6. Consumo y autonomia (A4-141 (6)) ===
+P_B servicio 2 x 478 = 956 kW vs 868 kW de C0 v13: +10.1 %. sfoc 0,215 kg/kWh [C0] -> 245 L/h (C0 220 L/h)  [rho 0,84 kg/L supuesto]
+  C0 413 MN -> 375 MN con consumo +10.1 % (A4: 375/312)
+  C0 344 MN (reserva 20 %) -> 312 MN con consumo +10.1 % (A4: 375/312)
+  Requisito 300 MN: con reserva 20 %: 312 MN utiles vs 300 -> cumple con 4.1 %; reserva real = 1 - 300/375 = 20.0 % (necesario 20 %). Combustible 4 315 L: 11.7 L/MN a 21 kn = 3496 L por 300 MN (81 % del tanque)
+  Consumo 21 kn de SERVICIO con R +15 % mar (A4: 478 kW/motor); en calma limpio 410 kW/motor: autonomia en calma ~+17 %.

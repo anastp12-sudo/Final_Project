@@ -1,0 +1,50 @@
+A3-150 | Compatibilidad del arreglo C0 v13 con motor/reductor reales (F49/F50)
+
+1) Potencia y relacion (ZF 2050 A: 0,3111 kW/rpm continuo, 0,3771 medio; limite continuo 2100 rpm de entrada, F50):
+  Volvo D16 MH (rating 2, 551 kW @ 1900)   551 kW @ 1900 rpm: ZF continuo 591 kW (+7.3 %), medio 716 kW (+30.0 %); par de entrada 2769 N.m
+     rpm de helice por relacion: i 1.763 -> 1078 rpm (par de salida 4.88 kN.m); i 2.029 -> 936 rpm (par de salida 5.62 kN.m); i 2.250 -> 844 rpm (par de salida 6.23 kN.m); i 2.467 -> 770 rpm (par de salida 6.83 kN.m)
+  Cat C18 D (577 kW @ 2100)                577 kW @ 2100 rpm: ZF continuo 653 kW (+13.2 %), medio 792 kW (+37.2 %); par de entrada 2624 N.m
+     rpm de helice por relacion: i 1.763 -> 1191 rpm (par de salida 4.63 kN.m); i 2.029 -> 1035 rpm (par de salida 5.32 kN.m); i 2.250 -> 933 rpm (par de salida 5.90 kN.m); i 2.467 -> 851 rpm (par de salida 6.47 kN.m)
+
+2) Peso (kg secos; reductor ZF 2050 A 350 kg, F50) frente a lo adoptado en C0 v13 (motores y reductores 2,958 t = 2 x 1,479 t, x 7,75 m, z 1,299 m; centros_propuestos_t de arreglo_general.json):
+  Volvo D16 MH (rating 2, 551 kW @ 1900)   minimo: motor 1624 kg (2.95 kg/kW) + ZF 350 = 1974 kg/linea; 2 lineas 3.95 t: D = +0.99 t (+3.0 % de Delta; 28 % del margen de diseno 3,54 t); LCG -0.013 m, KG -0.014 m, T +1.3 cm, trim -0.03 cm
+  Volvo D16 MH (rating 2, 551 kW @ 1900)   maximo: motor 1750 kg (3.18 kg/kW) + ZF 350 = 2100 kg/linea; 2 lineas 4.20 t: D = +1.24 t (+3.8 % de Delta; 35 % del margen de diseno 3,54 t); LCG -0.016 m, KG -0.018 m, T +1.6 cm, trim -0.04 cm
+  Cat C18 D (577 kW @ 2100)                minimo: motor 1814 kg (3.14 kg/kW) + ZF 350 = 2164 kg/linea; 2 lineas 4.33 t: D = +1.37 t (+4.2 % de Delta; 39 % del margen de diseno 3,54 t); LCG -0.018 m, KG -0.020 m, T +1.8 cm, trim -0.05 cm
+  Cat C18 D (577 kW @ 2100)                maximo: motor 1950 kg (3.38 kg/kW) + ZF 350 = 2300 kg/linea; 2 lineas 4.60 t: D = +1.64 t (+5.0 % de Delta; 46 % del margen de diseno 3,54 t); LCG -0.021 m, KG -0.023 m, T +2.1 cm, trim -0.06 cm
+  Referencia C0: 2,4 kg/kW supuesto (Scania DI13 1 295 kg) y 2,958 t = 1,479 t/linea (motor + reductor). Los 'kg/kW' son cocientes de ficha, no regresiones (R2 n/a).
+  Impacto en potencia requerida (orden de magnitud): R proporcional a Delta -> +3 a +5 % de MCR (965 kW -> 995-1 015 kW) frente a 1 102 kW instalados (A4 verifica).
+
+3) Angulo de eje (hub x 1.30 |y| 1.75 z 0.152 -> brida x 6.50 |y| 1.10 z 0.8688) y angulo del reductor (ZF 2050 A: 10 gr entre eje de entrada y de salida, F50; descenso: [NV])
+  C0 v13: eps(x-z) 7.85 gr con el cigueñal a z 1.249 (descenso 0.380 m [EST A3-88]) -> inclinacion del motor (eje de cigueñal) = eps - alfa = 7.85 - 10.0 = -2.15 gr (negativo = el extremo libre/proa del motor queda mas bajo que el volante: motor 'proa abajo')
+  Si el motor va HORIZONTAL (inclinacion 0): eps = 10.0 gr; para el mismo hub y brida x 6.50 la brida subiria a z 1.069 (+0.200 m).
+  Luz tapa del motor - viga de cubierta (viga 0,09): C0 0.212 m; con motor horizontal (eje a 10 gr, caja +0.200 m): 0.012 m -> NO cabe/choca con la viga
+  Opciones de arreglo con ZF 2050 A (10 gr) [A4 revisa; no aplicadas]:
+   A  motor 2,2 gr proa abajo, eps = 7,85 (C0 v13)  inclin. motor -2.15 gr; brida +0.000 m; psi 13.71 gr (tau 3,89; limite Gerr 15 gr [NV F19]); d eta_o -0.0 % [EST 0,25 %/gr, A4 sin fuente]; luz tapa-viga 0.212 m
+   B  motor horizontal, eps = 10,0 (caja +0,20 m)   inclin. motor +0.00 gr; brida +0.200 m; psi 15.58 gr (tau 3,89; limite Gerr 15 gr [NV F19]); d eta_o -0.5 % [EST 0,25 %/gr, A4 sin fuente]; luz tapa-viga 0.012 m
+   C  motor 1 gr proa abajo, eps = 9,0              inclin. motor -1.00 gr; brida +0.107 m; psi 14.70 gr (tau 3,89; limite Gerr 15 gr [NV F19]); d eta_o -0.2 % [EST 0,25 %/gr, A4 sin fuente]; luz tapa-viga 0.105 m
+  Limite de instalacion longitudinal del motor (inclinacion permitida de D16 MH / C18): [NV] -> PEDIDO a A2 (manual de instalacion). Gerr: eps <= 15 gr (F19, no verificado en texto).
+
+  Sensibilidad del eps al DESCENSO real del ZF 2050 A (carter fijo en la base minima z 0.699; cigueñal z 1.249):
+    descenso 0.20 m -> brida z 1.049, eps 9.79 gr, motor -0.21 gr, psi 15.39 gr
+    descenso 0.25 m -> brida z 0.999, eps 9.25 gr, motor -0.75 gr, psi 14.92 gr
+    descenso 0.30 m -> brida z 0.949, eps 8.71 gr, motor -1.29 gr, psi 14.45 gr
+    descenso 0.35 m -> brida z 0.899, eps 8.17 gr, motor -1.83 gr, psi 13.98 gr
+    descenso 0.38 m -> brida z 0.869, eps 7.85 gr, motor -2.15 gr, psi 13.71 gr
+    descenso 0.42 m -> brida z 0.829, eps 7.42 gr, motor -2.58 gr, psi 13.34 gr
+
+4) Huella en sala de maquinas (E3: BH2 x 5.5, BH3 x 10.0; servicio >= 0.6 m [EST A3-83]; brida en x 6.5):
+  Longitud maxima del conjunto motor+reductor (brida a BH3 - 0,6 m): 2.90 m (C0: 2,50 m -> holgura 0.40 m). Conjunto real [NV]: ZF 2050 A 0,589 m (F50, largo de la caja) + motor [NV: dimensiones D16 MH / C18 no estan en F49 -> pedido a A2].
+  Si la brida se corre a popa para dar mas largo: limite BH2 + 0,6 m = x 6.1 (C0 6,5: 1,0 m a BH2; mover a 6,1 da +0,4 m de largo pero eps +0,4 gr aprox.)
+  Ancho disponible por banda (semimanga interior - eje del motor y = 1.10), minimo en x 6.5-9.0, forro 0,03 m [EST]:
+    esquina inferior del carter (z 0.699) con huelgo vertical 0,05 m al forro: |y| maximo 1.635 m en el peor x -> semiancho de carter maximo 0.535 m (C0: 0,30; A3-89 libra 0,13-0,14 m)
+    z 0.90: semimanga interior 2.327 m -> semiancho libre exterior 1.227 m; (C0: semiancho 0,55, carter 0,30)
+    z 1.25: semimanga interior 2.472 m -> semiancho libre exterior 1.372 m; (C0: semiancho 0,55, carter 0,30)
+    z 1.80: semimanga interior 2.700 m -> semiancho libre exterior 1.600 m; (C0: semiancho 0,55, carter 0,30)
+    z 2.15: semimanga interior 2.845 m -> semiancho libre exterior 1.745 m; (C0: semiancho 0,55, carter 0,30)
+  -> a la altura del cigueñal (z 1,25) el bloque/colectores pueden llegar a 1.372 m del eje del motor por banda exterior (C0 0,55). El limite practico es la CRUJIA: pasillo central de 1,10 m con semiancho 0,55; no se ensancha hacia adentro sin reducirlo.
+  Pasillo central entre motores: 2 x (1,10 - semiancho 0,55) = 1,10 m (>= 0,8); si el motor real mide 1,25 m de ancho: pasillo 0,95 m.
+
+5) Izado y mantenimiento (A3-83: 2 cancamos SWL >= 2 t por linea; extraccion por partes: eje en BH2, reductor, motor):
+  Volvo D16 MH (rating 2, 551 kW @ 1900)   motor solo hasta 1.75 t (x 1,25 de factor de izado [EST] = 2.19 t) vs SWL 2,0 t por linea -> NO cumple, subir SWL a >= 2,5 t; conjunto 2.10 t
+  Cat C18 D (577 kW @ 2100)                motor solo hasta 1.95 t (x 1,25 de factor de izado [EST] = 2.44 t) vs SWL 2,0 t por linea -> NO cumple, subir SWL a >= 2,5 t; conjunto 2.30 t
+  Reductor ZF 2050 A (350 kg) se extrae solo; lado de servicio (filtros, aceite, bomba) hacia crujia: [NV] en fichas -> pedido a A2.

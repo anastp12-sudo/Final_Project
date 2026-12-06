@@ -1,0 +1,17 @@
+magnitud,valor_canonico,unidad,banda,nota
+R_tot 21 kn calma limpio C1 plena (con peso real),39.7,kN,"38,5-41,0","M1 x 1,031; peso contado UNA vez (A7 V05)"
+PE 21 kn,429,kW,416-442,"idem; 416 sin peso, 442 = metodo A7 + peso"
+R_tot servicio +15 % / severo (+15 % +sucio),45.7 / 47.6,kN,,
+"P = eta_H eta_R (w -0,017, t 0,020, eta_R 0,882)","0,85",-,"0,82-0,88",NPL F20 + A2; referencia
+eta_M,"0,951",-,"0,94-0,97",[EST]
+Ae/A0,"1,00 (B5-100), Z 5",-,"Keller K 0-0,2: 0,80-1,00","cota K 0,2 en severo; 2.o criterio abierto"
+D / P/D / i / rpm helice,"0,90 m / 1.307 / 2,467 / 770",,"alt. B: P/D 1,158, i 2,250, 844 rpm",P/D ajustable en pruebas
+eta0 libre / con psi y rugosidad (prueba),0.678 / 0.648,-,"diseno 0,62 (0,58-0,66)","referencia, banda -8/+2 % [EST]"
+P_B por motor prueba / servicio / severo,410 / 478 / 501,kW,"banda P 0,82-0,88",74 / 87 / 91 % MCR
+rpm motor prueba / servicio / severo,96.1 / 99.1 / 100.0,% de 1 900,,severo = 100 % por construccion
+Vmax libre calma / +15 % / +sucio,22.2 / 21.3 / 21.0,kn,"R +-10 %: +-0,4",orden de magnitud
+MCR requerida total,1094,kW,962-1249,"instalada 2 x 551 = 1 102: cubre +0,7 %"
+"Ord. 4.11 (21 kn a <= 90 % MCR, calma)",cumple: 410 kW = 74 % MCR,,,
+Eje portahelice d (UR M68 reconstruida),105,mm,"100-110 (k 1,15-1,26; sigma_B 400-600: 93-113)",[NV] a confirmar con la clase en C3
+Eje intermedio d,85,mm,81-85,[NV]
+Peso motores + reductores (2 lineas),"3,95-4,20",t,"+0,99 a +1,24 vs 2,958",pesos secos [NV]

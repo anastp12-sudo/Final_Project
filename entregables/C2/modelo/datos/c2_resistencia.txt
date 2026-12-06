@@ -1,0 +1,141 @@
+=== C2.1 Resistencia (A4-119/120) ===
+Geometria por condicion (casco.py v13, T en Lw/2 con asiento de C1):
+  C1 plena    Delta 32.908 t (hidr. 32.930) vol 32.13 m3 T 0.952 asiento +0.197 gr S 80.4 m2 bwl 5.166 Am 2.322 A_T 1.456 AT/AX 0.627 iE 17.0 gr (rango 16.1-17.8) CDL 4.33 CB 0.335 S/vol^(2/3) 7.96
+  C5 llegada  Delta 29.235 t (hidr. 29.270) vol 28.56 m3 T 0.917 asiento -0.273 gr S 76.1 m2 bwl 4.891 Am 2.142 A_T 0.985 AT/AX 0.460 iE 16.7 gr (rango 15.9-17.5) CDL 3.85 CB 0.327 S/vol^(2/3) 8.14
+  C7 ligera   Delta 27.642 t (hidr. 27.634) vol 26.96 m3 T 0.894 asiento -0.282 gr S 74.1 m2 bwl 4.764 Am 2.039 A_T 0.896 AT/AX 0.440 iE 16.7 gr (rango 15.9-17.5) CDL 3.64 CB 0.325 S/vol^(2/3) 8.25
+
+--- C1 plena: R casco desnudo [kN] por metodo (valido solo donde se indica); R_tot = casco + apendices(12 % C0) + aire ---
+ V kn    Fn   FnV    Cv |  M1 Sav  M2 M-S  M3 NTUA | app12% app fis  aire | Rtot M1  PE M1 Rtot M3  PE M3 val1/2/3
+  4.0  0.15  0.37  0.29 |    25.5     9.9      1.5 |   3.06    0.09  0.05 |    28.6     59     1.8      4  0/0/0
+  6.0  0.22  0.55  0.43 |    26.1    10.0      3.4 |   3.14    0.19  0.11 |    29.4     91     3.9     12  0/0/1
+  8.0  0.30  0.74  0.58 |    26.8    10.2      7.3 |   3.22    0.33  0.20 |    30.2    124     8.4     35  0/0/1
+ 10.0  0.37  0.92  0.72 |    27.5    10.3     13.3 |   3.30    0.50  0.32 |    31.2    160    15.2     78  0/0/1
+ 12.0  0.45  1.11  0.87 |    28.3    15.0     20.6 |   3.40    0.70  0.46 |    32.2    199    23.6    145  0/1/1
+ 14.0  0.52  1.29  1.01 |    29.2    20.0     25.4 |   3.51    0.93  0.63 |    33.4    240    29.0    209  1/1/1
+ 16.0  0.60  1.47  1.16 |    30.2    23.7     28.2 |   3.63    1.19  0.82 |    34.7    285    32.4    266  1/1/1
+ 18.0  0.67  1.66  1.30 |    31.3    26.4     30.9 |   3.76    1.48  1.03 |    36.1    334    35.6    330  1/1/1
+ 20.0  0.74  1.84  1.45 |    32.5    29.4     33.2 |   3.90    1.80  1.28 |    37.7    388    38.4    395  1/1/1
+ 21.0  0.78  1.94  1.52 |    33.1    32.6     34.3 |   3.98    1.97  1.41 |    38.5    416    39.8    430  1/1/1
+ 22.0  0.82  2.03  1.59 |    33.8    36.7     35.5 |   4.06    2.15  1.54 |    39.4    446    41.3    467  1/0/1
+ 23.0  0.86  2.12  1.66 |    34.5    36.9     36.8 |   4.14    2.34  1.69 |    40.3    477    42.9    508  1/0/1
+ 24.0  0.89  2.21  1.74 |    35.2    37.1     38.3 |   4.23    2.53  1.84 |    41.3    510    44.7    552  1/0/1
+ 25.0  0.93  2.30  1.81 |    36.0    37.4     40.0 |   4.32    2.73  1.99 |    42.3    544    46.8    602  1/0/1
+ 26.0  0.97  2.40  1.88 |    36.8    37.6     42.1 |   4.42    2.94  2.16 |    43.4    580    49.3    660  1/0/1
+
+--- C5 llegada: R casco desnudo [kN] por metodo (valido solo donde se indica); R_tot = casco + apendices(12 % C0) + aire ---
+ V kn    Fn   FnV    Cv |  M1 Sav  M2 M-S  M3 NTUA | app12% app fis  aire | Rtot M1  PE M1 Rtot M3  PE M3 val1/2/3
+  4.0  0.15  0.38  0.29 |    21.3     9.0      1.4 |   2.56    0.09  0.05 |    23.9     49     1.6      3  0/0/0
+  6.0  0.22  0.56  0.43 |    21.9     9.1      3.1 |   2.63    0.19  0.11 |    24.7     76     3.6     11  0/0/1
+  8.0  0.30  0.75  0.58 |    22.6     9.2      6.5 |   2.71    0.33  0.20 |    25.5    105     7.5     31  0/0/1
+ 10.0  0.37  0.94  0.72 |    23.4     9.4     11.6 |   2.80    0.50  0.32 |    26.5    136    13.3     68  0/0/1
+ 12.0  0.45  1.13  0.87 |    24.2    13.9     17.2 |   2.91    0.70  0.46 |    27.6    170    19.7    121  0/1/1
+ 14.0  0.52  1.32  1.01 |    25.2    18.5     21.0 |   3.02    0.93  0.63 |    28.8    208    24.2    174  1/1/1
+ 16.0  0.60  1.50  1.16 |    26.2    22.1     23.5 |   3.15    1.19  0.82 |    30.2    249    27.2    224  1/1/1
+ 18.0  0.67  1.69  1.30 |    27.4    24.7     26.1 |   3.29    1.48  1.03 |    31.7    294    30.2    280  1/1/1
+ 20.0  0.74  1.88  1.45 |    28.7    27.3     28.3 |   3.44    1.80  1.28 |    33.4    344    33.0    340  1/1/1
+ 21.0  0.78  1.97  1.52 |    29.4    31.8     29.5 |   3.52    1.97  1.41 |    34.3    370    34.4    372  1/1/1
+ 22.0  0.82  2.07  1.59 |    30.1    33.4     30.8 |   3.61    2.15  1.54 |    35.2    399    36.0    407  1/0/1
+ 23.0  0.86  2.16  1.66 |    30.8    33.6     32.2 |   3.70    2.34  1.69 |    36.2    428    37.8    447  1/0/1
+ 24.0  0.89  2.26  1.74 |    31.6    33.8     33.8 |   3.79    2.53  1.84 |    37.2    459    39.7    490  1/0/1
+ 25.0  0.93  2.35  1.81 |    32.4    34.1     35.5 |   3.89    2.73  1.99 |    38.3    492    41.7    537  1/0/1
+ 26.0  0.97  2.44  1.88 |    33.2    34.3     37.6 |   3.98    2.94  2.16 |    39.3    526    44.3    592  1/0/1
+
+--- C7 ligera: R casco desnudo [kN] por metodo (valido solo donde se indica); R_tot = casco + apendices(12 % C0) + aire ---
+ V kn    Fn   FnV    Cv |  M1 Sav  M2 M-S  M3 NTUA | app12% app fis  aire | Rtot M1  PE M1 Rtot M3  PE M3 val1/2/3
+  4.0  0.15  0.38  0.29 |    19.6     8.3      1.3 |   2.35    0.09  0.05 |    22.0     45     1.6      3  0/0/0
+  6.0  0.22  0.57  0.43 |    20.2     8.4      3.0 |   2.42    0.19  0.11 |    22.7     70     3.5     11  0/0/1
+  8.0  0.30  0.76  0.58 |    20.9     8.5      6.2 |   2.50    0.33  0.20 |    23.6     97     7.1     29  0/0/1
+ 10.0  0.37  0.95  0.72 |    21.7     8.7     10.8 |   2.60    0.50  0.32 |    24.6    126    12.4     64  0/0/1
+ 12.0  0.45  1.14  0.87 |    22.5    13.0     15.7 |   2.70    0.70  0.46 |    25.7    159    18.0    111  0/1/1
+ 14.0  0.52  1.33  1.01 |    23.5    17.4     19.2 |   2.82    0.93  0.63 |    27.0    194    22.1    159  1/1/1
+ 16.0  0.60  1.52  1.16 |    24.6    20.9     21.6 |   2.95    1.19  0.82 |    28.4    233    25.0    206  1/1/1
+ 18.0  0.67  1.71  1.30 |    25.8    23.3     24.0 |   3.09    1.48  1.03 |    29.9    277    27.9    259  1/1/1
+ 20.0  0.74  1.90  1.45 |    27.1    25.8     26.3 |   3.25    1.80  1.28 |    31.6    325    30.7    316  1/1/1
+ 21.0  0.78  1.99  1.52 |    27.8    30.8     27.5 |   3.34    1.97  1.41 |    32.5    351    32.2    347  1/1/1
+ 22.0  0.82  2.09  1.59 |    28.5    31.4     28.7 |   3.42    2.15  1.54 |    33.5    379    33.7    382  1/0/1
+ 23.0  0.86  2.18  1.66 |    29.3    31.6     30.3 |   3.51    2.34  1.69 |    34.5    408    35.6    421  1/0/1
+ 24.0  0.89  2.28  1.74 |    30.1    31.8     31.9 |   3.61    2.53  1.84 |    35.5    438    37.6    464  1/0/1
+ 25.0  0.93  2.37  1.81 |    30.9    32.0     33.5 |   3.70    2.73  1.99 |    36.6    470    39.6    509  1/0/1
+ 26.0  0.97  2.47  1.88 |    31.7    32.2     35.7 |   3.80    2.94  2.16 |    37.7    504    42.1    563  1/0/1
+
+=== Sensibilidad a 21 kn, C1 plena (casco desnudo, kN) ===
+M1 Savitsky acotado: 33.1  (libre sin acotar: ver A4-34: -8,6 %)
+M2 M-S iE  10.0 gr (AT/AX 0.63, B 5.17): 29.5
+M2 M-S iE  12.0 gr (AT/AX 0.63, B 5.17): 30.5
+M2 M-S iE  15.0 gr (AT/AX 0.63, B 5.17): 31.8
+M2 M-S iE  17.0 gr (AT/AX 0.63, B 5.17): 32.6
+M2 M-S iE  20.0 gr (AT/AX 0.63, B 5.17): 33.7
+M2 M-S AT/AX 0.10: 35.4
+M2 M-S AT/AX 0.20: 35.5
+M2 M-S AT/AX 0.30: 35.3
+M2 M-S AT/AX 0.40: 34.9
+M2 M-S AT/AX 0.50: 34.1
+M2 M-S con B = 5,45 (pantoque): 32.3
+M2 con resist2.py (A4-09; X=L/vol^(1/3), U=iE^2, iE 10, AT/AX 0,5): 50.6 kN  <- ERRATA: definiciones distintas de F22 (ver docstring)
+M3 NTUA CDL 4.23: CR*1e3 4.66 -> R 33.6 kN
+M3 NTUA CDL 4.33: CR*1e3 4.80 -> R 34.3 kN
+Dinamica: NTUA trim ~2,2-2,3 gr a Fn 0,78 (F07) vs Savitsky tau 3.89 gr (acotado).
+
+=== Apendices [EST geometria] ===
+V 14 kn: ejes 0.41 arbotantes 0.09 timones 0.08 cubos 0.04 = 0.62 kN; x1,5 interf. = 0.93 kN = 3.2 % de R_casco(M1) vs 12 % de C0 = 3.51 kN
+V 21 kn: ejes 0.88 arbotantes 0.19 timones 0.16 cubos 0.08 = 1.32 kN; x1,5 interf. = 1.97 kN = 6.0 % de R_casco(M1) vs 12 % de C0 = 3.98 kN
+V 25 kn: ejes 1.23 arbotantes 0.27 timones 0.22 cubos 0.11 = 1.82 kN; x1,5 interf. = 2.73 kN = 7.6 % de R_casco(M1) vs 12 % de C0 = 4.32 kN
+
+=== Mar de proa: resistencia anadida (orden de magnitud; F08 Fig. 11: pico RAO ~6 a lambda/L 1,2-1,4, solo Fn 0,34; forma lognormal [EST]) ===
+Hs 4 m Tp 6.0 s: R_aw = 78.6 kN = 204 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 157.1 kN
+Hs 4 m Tp 7.5 s: R_aw = 44.9 kN = 117 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 89.8 kN
+Hs 4 m Tp 9.0 s: R_aw = 25.0 kN = 65 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 50.0 kN
+Hs 2 m Tp 4.5 s: R_aw = 26.7 kN = 69 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 53.4 kN
+Hs 2 m Tp 5.5 s: R_aw = 22.9 kN = 59 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 45.7 kN
+Hs 2 m Tp 6.5 s: R_aw = 16.5 kN = 43 % de R_tot calma (21 kn, C1); x2 si el RAO a Fn 0,78 fuese el doble: 33.0 kN
+Lectura: orden de magnitud con +-50-100 % (RAO de otra forma, Fn 0,34 vs 0,78, mar de proa pura, forma lognormal supuesta); NO es valor adoptado.
+
+=== Profundidad restringida (Schlichting-Lackenby: dV/V = 0,1242 (Ax/h^2 - 0,05)^0,5 + 1 - tanh(g h/V^2)^0,25; [NV: de memoria, no esta en fuentes/]; Fn_h < ~0,9 desplazamiento) ===
+h   30 m (h/T 32) Fn_h 0.63  dV/V  0.3 % (valido solo Fn_h < 0,9: si)
+h   20 m (h/T 21) Fn_h 0.77  dV/V  1.7 % (valido solo Fn_h < 0,9: si)
+h   15 m (h/T 16) Fn_h 0.89  dV/V  3.9 % (valido solo Fn_h < 0,9: si)
+h   12 m (h/T 13) Fn_h 1.00  dV/V  6.5 % (valido solo Fn_h < 0,9: NO, transcritico/supercritico: sin metodo)
+h   10 m (h/T 11) Fn_h 1.09  dV/V  9.0 % (valido solo Fn_h < 0,9: NO, transcritico/supercritico: sin metodo)
+h    8 m (h/T 8) Fn_h 1.22  dV/V 12.5 % (valido solo Fn_h < 0,9: NO, transcritico/supercritico: sin metodo)
+h    6 m (h/T 6) Fn_h 1.41  dV/V 18.9 % (valido solo Fn_h < 0,9: NO, transcritico/supercritico: sin metodo)
+Fn_h(21 kn) = 1,0 en h = 11,9 m; Fn_h = 0,9 en h = 14,7 m. En canales de Bahia Blanca/Rio de la Plata (profundidades de 10-14 m [NV]) la lancha pasa por Fn_h 0,9-1,1 a 21 kn: zona critica; para casco semiplaneante la literatura (Savitsky) indica que la resistencia en Fn_h > 1 puede ser MENOR que la de agua profunda; sin datos propios se reporta como riesgo y se propone limitar a 14-16 kn en canales < 15 m (coincide con el minimo de 14 kn del Agregado 2).
+
+=== Corriente (efecto sobre velocidad sobre fondo, no sobre R(V_agua)) [valor de la corriente NV: 1-3 kn de marea en Bahia Blanca] ===
+corriente -3 kn (+ = a favor): Vg 18 kn, tiempo/combustible por MN x1.17 a 21 kn de agua
+corriente -2 kn (+ = a favor): Vg 19 kn, tiempo por MN x1.11, combustible por MN x1.11 a 21 kn de agua (potencia igual); para mantener 21 kn sobre fondo contra 2 kn: V_agua 23 kn -> R_tot M1 40.3 kN (+5 %), PE x1.15
+corriente +0 kn (+ = a favor): Vg 21 kn, tiempo/combustible por MN x1.00 a 21 kn de agua
+corriente +2 kn (+ = a favor): Vg 23 kn, tiempo/combustible por MN x0.91 a 21 kn de agua
+corriente +3 kn (+ = a favor): Vg 24 kn, tiempo/combustible por MN x0.88 a 21 kn de agua
+Remolque: no aplica como requisito de proyecto (la lancha no remolca); el empuje a 0 kn (bollard) se calcula en C2.8.
+
+=== Curva de DISENO R(V), PE(V): V >= 14 kn = M1 (Savitsky acotado); V < 14 kn = M3 (NTUA, extrapolado) x [M1(14)/M3(14)] (continuidad; REFERENCIA / ORDEN DE MAGNITUD, no se usa para dimensionar) ===
+R_tot = R_casco x 1,12 (apendices C0; la estimacion fisica da ~6 % a 21 kn, ver arriba: el 12 % queda como cota hasta tener planos) + aire. Mar calmo, casco limpio (CA 0,0004).
+C1 plena: k(14 kn) = 1.153
+C5 llegada: k(14 kn) = 1.198
+C7 ligera: k(14 kn) = 1.225
+ V kn C1 plena R kN  PE kW C5 llega R kN  PE kW C7 liger R kN  PE kW
+  0.5          0.0      0          0.0      0          0.0      0
+  2.0          0.5      1          0.5      1          0.5      1
+  4.0          2.0      4          1.9      4          1.9      4
+  6.0          4.5     14          4.3     13          4.2     13
+  8.0          9.6     40          8.9     37          8.7     36
+ 10.0         17.5     90         15.8     81         15.2     78
+ 12.0         27.1    167         23.5    145         22.0    136
+ 14.0         33.4    240         28.8    208         27.0    194
+ 16.0         34.7    285         30.2    249         28.4    233
+ 18.0         36.1    334         31.7    294         29.9    277
+ 20.0         37.7    388         33.4    344         31.6    325
+ 21.0         38.5    416         34.3    370         32.5    351
+ 22.0         39.4    446         35.2    399         33.5    379
+ 23.0         40.3    477         36.2    428         34.5    408
+ 24.0         41.3    510         37.2    459         35.5    438
+ 25.0         42.3    544         38.3    492         36.6    470
+ 26.0         43.4    580         39.3    526         37.7    504
+
+Banda de incertidumbre a 21 kn, C1 (casco desnudo): M1 33.1 / M2 32.6 / M3 34.3 kN -> media 33.3, dispersion entre metodos +-2.5 %; incertidumbre ABSOLUTA +-20-30 % (A4-34: Savitsky con Lk>Lw; M2 y M3 extrapolados).
+Ensuciamiento: +0,0004 de CA adicional a 21 kn = +1.92 kN = +5.8 % de R_casco (M1): entra en el margen de servicio de 15 %.
+Hs que consume el margen de servicio (R_aw = 15 % de R_tot calma a 21 kn, C1) segun Tp (aprox. R_aw ~ Hs^2; RAO de F08: orden de magnitud):
+  Tp 4 s: Hs ~ 1.00 m consume 15 %; 25 %: Hs ~ 1.25 m (Rio de la Plata exterior: Hs 0,6-1,4 m en 80 % de los casos, perfil_operacional_local sec. 6)
+  Tp 5 s: Hs ~ 1.00 m consume 15 %; 25 %: Hs ~ 1.25 m (Rio de la Plata exterior: Hs 0,6-1,4 m en 80 % de los casos, perfil_operacional_local sec. 6)
+  Tp 6 s: Hs ~ 1.10 m consume 15 %; 25 %: Hs ~ 1.45 m (Rio de la Plata exterior: Hs 0,6-1,4 m en 80 % de los casos, perfil_operacional_local sec. 6)
+  Tp 7 s: Hs ~ 1.35 m consume 15 %; 25 %: Hs ~ 1.70 m (Rio de la Plata exterior: Hs 0,6-1,4 m en 80 % de los casos, perfil_operacional_local sec. 6)

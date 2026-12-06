@@ -1,0 +1,34 @@
+=== (1) Diametro de eje, UR M68 (F54) [NV formula reconstruida] ===
+ P rating 2 (551 kW) n0 770 rpm sigmaB 500: d(k=1,00) 84.7 | k 1,15 97.4 | k 1,22 103.3 | k 1,26 106.7 mm
+ P rating 2 (551 kW) n0 770 rpm sigmaB 600: d(k=1,00) 80.8 | k 1,15 92.9 | k 1,22 98.6 | k 1,26 101.8 mm
+ P rating 2 (551 kW) n0 844 rpm sigmaB 500: d(k=1,00) 82.1 | k 1,15 94.4 | k 1,22 100.2 | k 1,26 103.5 mm
+ P rating 2 (551 kW) n0 844 rpm sigmaB 600: d(k=1,00) 78.4 | k 1,15 90.1 | k 1,22 95.6 | k 1,26 98.7 mm
+ P rating 2 (551 kW) n0 851 rpm sigmaB 500: d(k=1,00) 81.9 | k 1,15 94.2 | k 1,22 99.9 | k 1,26 103.2 mm
+ P rating 2 (551 kW) n0 851 rpm sigmaB 600: d(k=1,00) 78.1 | k 1,15 89.9 | k 1,22 95.3 | k 1,26 98.5 mm
+ P RC (516 kW) n0 770 rpm sigmaB 500: d(k=1,00) 82.8 | k 1,15 95.3 | k 1,22 101.1 | k 1,26 104.4 mm
+ P RC (516 kW) n0 770 rpm sigmaB 600: d(k=1,00) 79.0 | k 1,15 90.9 | k 1,22 96.4 | k 1,26 99.6 mm
+ P RC (516 kW) n0 844 rpm sigmaB 500: d(k=1,00) 80.3 | k 1,15 92.4 | k 1,22 98.0 | k 1,26 101.2 mm
+ P RC (516 kW) n0 844 rpm sigmaB 600: d(k=1,00) 76.7 | k 1,15 88.2 | k 1,22 93.5 | k 1,26 96.6 mm
+ P RC (516 kW) n0 851 rpm sigmaB 500: d(k=1,00) 80.1 | k 1,15 92.1 | k 1,22 97.8 | k 1,26 101.0 mm
+ P RC (516 kW) n0 851 rpm sigmaB 600: d(k=1,00) 76.4 | k 1,15 87.9 | k 1,22 93.3 | k 1,26 96.3 mm
+ Rango eje portahelice (sigmaB 600, 551 kW, n 770-844, k 1,15-1,26): 90.1 - 101.8 mm (F54: 90-98 mm con 851 rpm). sigmaB 500: hasta 106.7 mm.
+ ACTUALIZACION de A3-151/152: el 80 mm era k = 1,0 (intermedio). Propuesta: tramo portahelice (hub -> sello de casco, 3,25 m expuestos) d = 100 mm (redondeo sobre 98,8-101,8; cubre n 770 y 844); eje intermedio (sello -> reductor) d = 80 mm a 844 rpm (78,4 mm; 80,8 mm a 770 rpm: 85 mm si se queda i 2,467) [NV]. Se debe confirmar k (mapeo de columnas incierto) y el tipo de union hélice-eje (cono con chaveta k 1,15 / sin chaveta 1,26).
+  par 6.23 kN.m @844 rpm; d 100 mm: tau nominal 31.8 MPa (sin factores de concentracion)
+  par 6.83 kN.m @770 rpm; d 100 mm: tau nominal 34.8 MPa (sin factores de concentracion)
+  par 6.23 kN.m @844 rpm; d 80 mm: tau nominal 62.0 MPa (sin factores de concentracion)
+ Tramo cojinete de popa-sello >= 2,5 d = 0.25 m (F54): cumple con holgura (vano 2,5 m).
+
+=== (2) Arbotante y apoyos (d = 100 mm) ===
+ Cojinete 4 d = 0.40 m; cara de popa a 0,3 D de la maza (s 0.37) -> centro s 0.57 m (x 1.86); voladizo hub-centro del cojinete 0.57 m = 5.7 d (A3-151 con 80 mm: 0,53 m = 6,6 d)
+  arbotante nuevo (s 0.57)         vano a pasacasco 2.68 m = 27 d; n_c (apoyada-apoyada, sin masas) 1655 rpm = 1.96 n_op(844) / 2.15 n_op(770); criterio 1,4 n_op [EST sin fuente]: cumple
+  arbotante A3-151 (s 0,53)        vano a pasacasco 2.72 m = 27 d; n_c (apoyada-apoyada, sin masas) 1607 rpm = 1.90 n_op(844) / 2.09 n_op(770); criterio 1,4 n_op [EST sin fuente]: cumple
+  arbotante C0 (x 2,40, s 1,12)    vano a pasacasco 2.13 m = 21 d; n_c (apoyada-apoyada, sin masas) 2618 rpm = 3.10 n_op(844) / 3.40 n_op(770); criterio 1,4 n_op [EST sin fuente]: cumple
+  Con 2.o apoyo (2 vanos 1.34 m): n_c 6621 rpm = 7.8 n_op. Con d 100 mm el vano de 2.68 m ya da 1.96 n_op (A3-151, d 80: 1.51 n_op): el 2.o apoyo pasa de 'recomendado' a OPCIONAL (decide analisis de vibraciones de C3/clase, no esta en fuentes).
+  Voladizo helice (55 kg [EST]) con apoyo rigido: n_c 4787 rpm = 5.7 n_op (cota alta).
+ Arbotante: barrel OD 0,20 m [EST: eje 0,10 + ~0,05 de bronce/pared por lado], largo 0,40 m; brazo, espesor 0,15 y cuerda 0,45 m [EST]. Pasa de OD 0,15 (A3-151) a 0,20. Resistencia de apendices (A4-119 uso eje 0,10 m x 2,5 m): el tramo expuesto es 3,25 m (+30 % de la componente de ejes): orden de +0,2 kN sobre 2,0 kN de A4, menor que la holgura 12 % vs 6 % de apendices; A4 revisa.
+   Chaveta/cono, sello de casco, pasacasco x 4.50 y 1.35: [NV, C3].
+
+=== (3) Timon (orden de magnitud; NO valor adoptado) ===
+ F54 (Wartsila, 'no hay reglamento'): 1,5 % de L x T = 0.29 m2 total (0.14 m2 por timon); F20: 'cerca de 1/30' (base no verificada) = 3,3 % = 0.64 m2 total (0.32 c/u); A3-151 (cuerda 0,40, envergadura 1,13 m) = 0.45 m2 c/u = 0.90 total = 4.7 % de L x T.
+  -> rango sin reglamento 1,5-3,3 % (F54/F20) = 0,29-0,64 m2 total (0,14-0,32 c/u). El esquema de A3 (0,45 c/u) esta 40 % sobre el limite alto: es COTA SUPERIOR de espacio, no area de diseno. Cuerda por timon para envergadura 1,13 m: 0.13 m (1,5 %), 0.28 m (3,3 %); AR 8.9 / 4.0.
+  Propuesta: para el esquema A5 dibujar cuerda 0,30 m (0,34 m2 c/u = 3,5 % total, +-: rotular 'orden de magnitud / sin fuente'); el area definitiva sale de requisito de maniobra (giro/IMO MSC.137) o ensayo, [NV] DNV A = (L T/100)(1+25 (B/L)^2) no verificada: con B/L 0,27 daria 0.54 m2 total.
