@@ -484,10 +484,10 @@ def tabla(x0, y0, titulo, cols, filas, rh=5.0, h=2.1):
 carac = [('Eslora total LOA', '21,00 m'), ('Eslora en flotación Lw = Lpp', '19,50 m'), ('Manga B (BOA con cintón)', '6,00 m (6,55 m)'),
          ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga (banda de casco 31,07-34,98 t)', '32,91 t'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,952 m / 1,28 m'),
          ('Condición de salida / llegada', 'Δ 32,48 t; T 0,946 m / Δ 29,24 t; T 0,917 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '27,11 t (margen 3,54 t) / 5,80 t'),
-         ('Propulsión (hélices de paso fijo)', '2 x 551 kW [NV]; 2 x 5 palas Ø 0,90 m, 850 rpm'), ('P_B con margen / V al 90 % MCR', '868 kW (MCR requerida 965 kW) / 25,1 kn calma (22,9 kn con mar)'),
-         ('Consumo de diseño a 21 kn', '220 L/h = 10,46 L/MN'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '413 MN (344 MN con 20 % de reserva)'),
+         ('Propulsión (hélices de paso fijo)', '2 x 551 kW [NV]; 2 x 5 palas Ø 0,90 m, 850 rpm'), ('P_B con margen / V al 90 % MCR', '868 kW (MCR req. 965 kW, ±30 % referencia) / 25,1 kn calma (22,9 kn mar)'),
+         ('Consumo de diseño a 21 kn', '220 L/h = 10,46 L/MN (±30 %, referencia)'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '413 MN (344 MN con 20 % de reserva)'),
          ('Personas', '11 (8 prácticos + 3 trip.)'), ('Zona / reglas', 'Bahía Blanca - Río de la Plata / Ord. 4-17 (Ag. 2)'),
-         ('KG / KMt sin asiento / GMt sólido', '1,787 m / 4,390 m / 2,60 m (con asiento 2,73 m)'), ('Asiento plena carga / LCG', '7,3 cm por popa (0,21°) / 8,193 m'),
+         ('KG / KMt plena carga / GMt sólido', '1,787 m / 4,390 m (T 0,98 m: 4,441 m) / 2,60 m (con asiento 2,73 m)'), ('Asiento plena carga / LCG', '7,3 cm por popa (0,21°) / 8,193 m'),
          ('Piso de cabina / umbral de puertas', '+2,95 m / 494 mm (popa), 484 mm (lat.)'), ('Alojamiento E4', '2 cuchetas 2,00 x 0,75 m; piso +0,36 m'),
          ('Eje / ψ / caja motor-reductor', 'ε 7,8° / ψ 13,7° / base z 0,70 m'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
 tabla(636, 572, 'CUADRO DE CARACTERÍSTICAS PRINCIPALES (valores canónicos C0)', [('Característica', 82), ('Valor', 113)], carac, 4.5, 1.9)
@@ -531,7 +531,9 @@ notas = ['NOTAS', '1. Ejes: x desde el espejo (+proa), y + estribor, z desde lí
          '4. Cubierta de embarco lisa: tapas enrasadas estancas (4.4.1, 4.5); única brazola de 450 mm en S_TECHO. Parche de cubierta abulonado 2,20 x 1,30 m sobre cada motor (extracción por partes).',
          '5. Pasillos de cabina = puertas = 700 mm (4.6.2.4, 4.5); puertas 1,95 m abren hacia afuera; escapes 0,70 x 0,70 m (E3 y E4); barandas 0,90 m (4.4.3).',
          '6. Piso de cabina z = 2,95 m: umbral 494 mm (popa) y 484 mm (laterales) >= 450 mm (4.5); un solo paso, sin peldaños exteriores.',
-         '7. Pañol E5: esquina inferior exterior cortada desde x 16,35 (chaflán, A3-118); caja de cadenas |y| ≤ 0,5 hasta x 18,6 y nicho de proa hasta x 19,0. Parabrisas 15° con tope a proa y visera; vidrio laminado 12+12; sin spray rails (a evaluar en C2). E4: panel desmontable 0,60 x 0,60 m en base de cada cucheta sobre TAD/TAN/TAG.',
+         '7. Pañol E5: esquina inferior exterior cortada desde x 16,35 (chaflán, A3-118); caja de cadenas |y| ≤ 0,5 hasta x 18,6 y nicho de proa hasta x 19,0.',
+         '    Parabrisas 15° con tope a proa y visera; vidrio laminado 12+12; sin spray rails (a evaluar en C2).',
+         '    E4: panel desmontable 0,60 x 0,60 m en base de cada cucheta sobre TAD/TAN/TAG.',
          '8. Cortes A-A, B-B, C-C: plano C0-AG-02. ESC_SM 51,3°, ESC_ALOJ 59,3°, pasamanos 0,95 m. Sin grupo electrógeno (A4-29). Fuente: A3-83...A3-103, A4-60, A4-69...97 (v13). Circulación: plano C0-CI-01.']
 for i, t in enumerate(notas): paper(msp, 478, 152 - 4.6 * i, t, 2.0 if i else 3, 'TEXTO')
 barra_escala(msp, 478, 78)

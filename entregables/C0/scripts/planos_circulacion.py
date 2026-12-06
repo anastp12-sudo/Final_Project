@@ -585,7 +585,7 @@ yy = yt2 - 5
 for t in notas:
     for ln in wrap(t, 195): paper(msp, 15, yy, ln, 2.4, 'TEXTO'); yy -= 4.0
     yy -= 1.2
-rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v13 (A3-118/120), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='5 (C0 FINAL, v13)', w=180, h=62)
+rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v13 (A3-118/120), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='v13 (C0 FINAL)', fecha='2026-12-06', w=180, h=62)
 exportar(doc, OUT, W, H, 200, recortes={
     'cubierta': (15, 654, 580, 836), 'cabina': (15, 526, 190, 655), 'tapas': (185, 526, 685, 655), 'alojamiento': (680, 526, 800, 655), 'panol': (800, 526, 990, 655), 'techo': (990, 526, 1180, 655),
     'maquinas': (15, 372, 550, 526), 'perfil': (550, 372, 760, 540), 'escaleras': (755, 372, 1180, 526), 'evacuacion_simbologia': (585, 640, 1180, 830), 'tablas': (10, 10, 1000, 378)})

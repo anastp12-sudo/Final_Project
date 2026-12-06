@@ -1,4 +1,4 @@
-CARATULA|Alumna: Ana [completar apellido y legajo]|Departamento de Ingeniería Naval – Proyecto Final [completar universidad, cátedra y docentes]|Fecha de emisión: 5 de diciembre de 2026|Etapa: C0 – Proyecto básico (perfil operacional, características principales, formas del casco y arreglo general preliminar)|Versión 5 – C0 FINAL v13 (valores canónicos v13: casco p_c 1,3, casillaje 1,4 t, habitabilidad bajo cubierta, auditoría de pesos y pruebas de circulación)
+CARATULA|Alumna: Ana [completar apellido y legajo]|Departamento de Ingeniería Naval – Proyecto Final [completar universidad, cátedra y docentes]|Fecha de emisión: 6 de diciembre de 2026|Etapa: C0 – Proyecto básico (perfil operacional, características principales, formas del casco y arreglo general preliminar)|Versión v13 – C0 FINAL (valores canónicos v13: casco p_c 1,3, casillaje 1,4 t, habitabilidad bajo cubierta, auditoría de pesos y pruebas de circulación)
 
 # Índice
 INDICE
@@ -210,10 +210,10 @@ TABLA|Valores canónicos C0 v13 (FINAL; tabla única; equipo/decisiones_agente4.
 | C0-06 | KG plena / salida / llegada | **1,787 / 1,802 / 1,838 m** (KG/D = 0,73) | 1,754–1,811 m (casillaje); 1,761–1,839 m (casco y rosca) |
 | C0-07 | GMt sólido sin asiento (plena / salida / llegada); con asiento | **2,60 / 2,58 / 2,47 m**; 2,73 / 2,72 / **2,32 m** (KMt 4,390 m con p_c 1,3) | banda 2,41 (casco 9,1 t) – 2,73 m; para C1 el menor es 2,32 m (llegada con asiento) |
 | C0-08 | Resistencia a 21 kn / PE / τ | **R 38,5 kN / PE 416 kW / τ = 3,89°** (Savitsky acotado; R = 1,12 × R_casco 33,1 kN + aire 1,4 kN; sin crédito por la entrada p_c 1,3) | casco 10,9–14,3 t: 36,4–41,0 kN; Mercier–Savitsky y NTUA como cota de +20–30 % (referencia / orden de magnitud) |
-| C0-09 | MCR **requerida** (η_o 0,58; margen de servicio 15 %) | **965 kW** (P_B calma 755 kW, de servicio 868 kW) | η_o 0,55–0,65: 1 017–861 kW; casco 10,9–14,3 t: 911–1 027 kW; casco 12,5 t y rosca +10 %: 1 043 kW; peor razonable (14,3 t, η_o 0,55): 1 083 kW; 14,33 t y rosca +10 %: 1 116 kW (η_o 0,55: 1 177 kW) |
+| C0-09 | MCR **requerida** (η_o 0,58; margen de servicio 15 %) | **965 kW** (±30 %, referencia / orden de magnitud; P_B calma 755 kW, de servicio 868 kW) | η_o 0,55–0,65: 1 017–861 kW; casco 10,9–14,3 t: 911–1 027 kW; casco 12,5 t y rosca +10 %: 1 043 kW; peor razonable (14,3 t, η_o 0,55): 1 083 kW; 14,33 t y rosca +10 %: 1 116 kW (η_o 0,55: 1 177 kW) |
 | C0-10 | Potencia **instalada** | **2 × 551 kW = 1 102 kW** [rating NV] (+14,2 % sobre la requerida; sin cambio) | cubre todo salvo 14,33 t con rosca +10 % (−1,3 %; con η_o 0,55: −6,4 %); C2 decide si se baja |
 | C0-11 | V al 90 % de 1 102 kW | **25,1 kn en calma / 22,9 kn con +15 % de servicio** (η_o 0,58) | η_o 0,55: 24,3 / 22,2 kn ≥ 21 kn (4.11 cumple) |
-| C0-12 | Consumo a 21 kn: diseño / esperado | **10,46 L/MN = 220 L/h** (P_B 868 kW = 79 % de 1 102 kW; sfoc 0,215 kg/kWh) / 8,11 L/MN = 170 L/h (solo con η_o 0,62 [objetivo de C2], sfoc 0,205 y sin margen de servicio; con η_o 0,58 daría 8,67 L/MN: orden de magnitud) | casco 10,9–14,3 t: 9,87–11,14 L/MN |
+| C0-12 | Consumo a 21 kn: diseño / esperado | **10,46 L/MN = 220 L/h** (±30 %, referencia / orden de magnitud; P_B 868 kW = 79 % de 1 102 kW; sfoc 0,215 kg/kWh) / 8,11 L/MN = 170 L/h (solo con η_o 0,62 [objetivo de C2], sfoc 0,205 y sin margen de servicio; con η_o 0,58 daría 8,67 L/MN: orden de magnitud) | casco 10,9–14,3 t: 9,87–11,14 L/MN |
 | C0-13 | Combustible útil / autonomía a 21 kn | **4 315 L (sin cambio) / 413 MN (344 MN con reserva del 20 %); reserva real 37,6 %** (necesarios 3 764 L) | casco 12,5 t y rosca +10 %: 27,2 %; rosca +13,2 %: 24,1 %; 14,33 t y rosca +10 %: 18,8 % (**< 20 %**, caso extremo); casco 10,9–14,3 t: 45,7–29,2 % |
 | C0-14 | Casillaje / habilitación / electricidad / parabrisas 12+12 | **casillaje 1,4 t en (x 10,0; z 4,5) con vidrios laterales** (antes 2,935 t); habilitación, electricidad y parabrisas sin cambio (0,581 t + 0,100 t + 0,30 t, más 15 ajustes de circulación +0,077 t y cocina/toilette/cuchetas bajo cubierta +0,078 t, sin margen) | casillaje 1,0–1,7 t [NV: espesores, ISO 12215-5/-8 ausente de `fuentes/`] |
 | C0-15 | Tanques de agua, combustible, hélice/eje, rails | TAD x 10,3–11,1 m (197 L útiles), TAN x 11,2–12,0 m (118 L), TAG x 11,2–12,0 m (98,5 L), **sin recorte con p_c 1,3**; combustible x 2,5–5,15 m sin cambio; fondeo/defensas 0,4 t movidos a x 16,0 (grupo de 0,65 t con centro en x 14,65) | pañol E5 2,64 m³ (−1 %) con la esquina exterior cortada desde x 16,35 |
@@ -465,11 +465,11 @@ TABLA|Resumen de características principales finales (valores canónicos C0 v13
 | Casco de aluminio | 12,5 t (banda 10,9–14,3 t [EST]) | A3-84, A4-64 |
 | CB / CP / CM / CWP (T = 0,98 m) | 0,335 / 0,712 / 0,471 / 0,726 | A3-30, A3-118 |
 | LCB / LCF (T = 0,98 m) | 8,345 m (0,428 Lw) / 7,846 m (0,402 Lw) | A3-30, A3-118 |
-| KB / BMt / KMt sin asiento (con asiento) / KG / GMt | 0,686 / 3,755 / 4,390 (4,520) / 1,787 / 2,60 (2,73) m | A3-30, A4-95 |
+| KB / BMt / KMt plena carga (con asiento; a T 0,98 m sin asiento: 4,441) / KG / GMt | 0,686 / 3,755 / 4,390 (4,520) / 1,787 / 2,60 (2,73) m | A3-30, A4-95 |
 | R / PE a 21 kn | 38,5 kN / 416 kW | A4-95 |
-| PB,serv / MCR requerida / MCR instalada / V al 90 % MCR | 868 kW / 965 kW (banda 0,86–1,12 MW) / 2 × 551 kW = 1 102 kW [NV] / 25,1 kn | A4-95, A3-85 |
+| PB,serv / MCR requerida / MCR instalada / V al 90 % MCR | 868 kW / 965 kW (banda 0,86–1,12 MW; ±30 %, referencia / orden de magnitud) / 2 × 551 kW = 1 102 kW [NV] / 25,1 kn | A4-95, A3-85 |
 | Hélice y eje | Ø 0,90 m, 5 palas, ≈ 850 rpm, sin túnel; ε 7,79°; ψ 13,66°; huelgo 0,20 D; cobertura 0,42 D (0,30 D en llegada); caja motor-reductor con base z 0,70 m | A3-59, A3-89, A4-30/32/42 |
-| Combustible útil / consumo / autonomía | 4 315 L (3,67 t) / 220 L/h = 10,46 L/MN / 413 MN (344 MN con reserva del 20 %; reserva real 37,6 %) | A4-35/53/95 |
+| Combustible útil / consumo / autonomía | 4 315 L (3,67 t) / 220 L/h = 10,46 L/MN (±30 %, referencia / orden de magnitud) / 413 MN (344 MN con reserva del 20 %; reserva real 37,6 %) | A4-35/53/95 |
 | TPC / MTC | 0,764 t/cm / 0,882 t·m/cm | A3-30 |
 
 # 3. Formas del casco

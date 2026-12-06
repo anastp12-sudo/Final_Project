@@ -122,18 +122,18 @@ bv.line(-3.2, 0, 3.2, 0, 'EJES'); bv.text(3.25, -0.05, 'LB', 1.8, 'TEXTO', 'L')
 for z in ZLEV + [T]:
     dw = abs(z - T) < 1e-9
     bv.line(-3.15, z, 3.15, z, 'LINEAS_AGUA' if not dw else 'COTAS', lt='DASHDOT' if dw else 'DASHED', lw=25 if dw else 9)
-    bv.text(3.2, z - 0.05, 'DWL' if dw else '%.1f' % z, 1.5, 'TEXTO', 'L')
+    bv.text(3.2 + (0.45 if dw else 0), z - 0.05, 'DWL' if dw else '%.1f' % z, 1.5, 'TEXTO', 'L')
 for y in YBUT:
-    for sg in (-1, 1): bv.line(sg * y, 0, sg * y, 3.3, 'BUTTOCKS', lw=9, lt='DASHED')
-    bv.text(y + (0.12 if y == 0.5 else 0), 3.35, 'B%.1f' % y, 1.4, 'TEXTO', 'C')
+    for sg in (-1, 1): bv.line(sg * y, 0, sg * y, 3.6, 'BUTTOCKS', lw=9, lt='DASHED')
+    bv.text(y, 3.7, 'B%.1f' % y, 1.4, 'TEXTO', 'C')
 for x in list(range(0, 21)):
     sec = c.seccion(float(x)); sg = -1 if x < 10 else 1
     pts = [(sg * sec[0][0], sec[0][1]), (sg * sec[1][0], sec[1][1]), (sg * sec[2][0], sec[2][1]), (0, sec[3][1])]
     bv.poly(pts, 'CASCO' if x % 2 == 0 else 'CUADERNAS', lw=25 if x % 2 == 0 else 13)
     if x % 4 == 0:
         bv.text(sg * (sec[2][0] + 0.05), sec[2][1] + 0.05 + 0.2 * ((x // 4) % 2) + (0.22 if x >= 36 else 0), '#%d' % (2 * x), 1.5, 'TEXTO', 'C')
-bv.text(-1.6, 3.55, 'ESTACIONES #0 a #18 (popa)', 1.8, 'TEXTO', 'C')
-bv.text(1.6, 3.55, '#20 a #40 (proa)', 1.8, 'TEXTO', 'C')
+bv.text(-1.6, 4.0, 'ESTACIONES #0 a #18 (popa)', 1.8, 'TEXTO', 'C')
+bv.text(1.6, 4.0, '#20 a #40 (proa)', 1.8, 'TEXTO', 'C')
 cota_h(bv, -3.0, 3.0, 0, 'B = 6 000', -0.55)
 
 # ---------------------------------------------------------------- TABLA DE OFFSETS
@@ -166,21 +166,23 @@ paper(msp, tx, ty - 6 * len(sel) - 13, "'-' : la sección no corta esa altura (b
 
 # ---------------------------------------------------------------- Datos hidrostáticos y notas
 dx, dy = 245, 100
-paper_rect(msp, dx, dy, dx + 185, dy + 49, 'TABLA', 25)
-paper(msp, dx + 3, dy + 43, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)', 2.6, 'TEXTO')
+paper_rect(msp, dx, dy, dx + 196, dy + 54, 'TABLA', 25)
+paper(msp, dx + 3, dy + 48, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)', 2.6, 'TEXTO')
 datos = ['LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m',
          'Hidrostática de referencia T 0,980 m: 34,55 t (33,71 m3)  CB 0,335  CP 0,712  CM 0,471  CWP 0,726',
          'LCB 8,345 m (0,428 Lw)  LCF 7,846 m  KB 0,686  BMt 3,755  KMt 4,441 m (sin asiento)',
-         'Condición de diseño (plena carga v13): 32,91 t, T 0,952 m en Lw/2 (asiento 7,3 cm por popa); KMt 4,39 m (con asiento 4,52 m)',
+         'Condición de diseño (plena carga v13): 32,91 t, T 0,952 m en Lw/2 (asiento 7,3 cm por popa)',
+         'KMt de plena carga 4,39 m (4,52 m con asiento); KMt a T 0,98 m sin asiento: 4,441 m',
          'TPC 0,764 t/cm   MTC 0,882 t·m/cm   Awp 74,5 m2   S mojada 82,0 m2',
          'Deadrise 16 grados (espejo) / 20 (media nave); astilla de proa P1: 52 grados a 0,95 Lw y 62 en la roda; p_c 1,3 (A3-118)',
          'Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
 for i, t in enumerate(datos):
-    paper(msp, dx + 3, dy + 37 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
-paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03 y valores_finales_C0.md; A3-35 (casco P1), valores canónicos C0 FINAL v13).', 2.0, 'TEXTO')
+    paper(msp, dx + 3, dy + 42 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
+paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03, valores_finales_C0.md; A3-35, valores C0 FINAL v13).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 10, 'Casco de forma preliminar C0: a refinar con Maxsurf (C1). Todas las cotas de líneas en m.', 2.0, 'TEXTO')
-paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil). Tabla completa de offsets (cada 0,5 m): offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')
-barra_escala(msp, dx, dy - 28)
+paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil).', 2.0, 'TEXTO')
+paper(msp, dx, dy - 18, 'Offsets cada 0,5 m: offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')
+barra_escala(msp, dx, dy - 32)
 
 # Leyenda de capas
 for i, (n, (col, lw, lt)) in enumerate(list(CAPAS.items())[:12]):
@@ -195,5 +197,5 @@ for i, (ly_, tx_) in enumerate(leg):
     yy = 140 - 4.6 * i
     paper_line(msp, 447, yy + 1, 460, yy + 1, ly_, lw=35)
     paper(msp, 462, yy, tx_, 2.0, 'TEXTO')
-exportar(doc, OUT, W, H, recortes={'perfil_planta': (10, 180, 440, 410), 'cuadernas': (462, 268, 594, 412), 'offsets_datos': (10, 20, 440, 200)})
+exportar(doc, OUT, W, H, recortes={'perfil_planta': (10, 180, 440, 410), 'cuadernas': (456, 268, 594, 412), 'offsets_datos': (10, 20, 440, 200)})
 print('ok')
