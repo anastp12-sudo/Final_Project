@@ -1722,6 +1722,36 @@ Scripts: `calculos/agente3/c2_149_diametro_max.py`, `c2_150_motor_reductor.py`, 
 
 ## A3-152 | Esquema dimensional (insumo C2.3.3, A5) — propuesta
 Archivos en `calculos/agente3/salida_c2/`; unidades mm en el DXF, capas CASCO/FLOTACION/HELICE/EJE/ARBOTANTE/TIMON/COTAS/TEXTO.
+**ACTUALIZADO por A3-157/158 (C2 ronda 2): v1 (`esq_helice_*`, `C2_esquema_dimensional.dxf`) SUPERADO por `C2_esquema_dimensional_v2.dxf`, `esq_v2_perfil.png`, `esq_v2_popa.png` (cotas numeradas 1-11 con leyenda, sin superposiciones); eje 100 mm, arbotante x 1,86, timón cuerda 0,30 m.**
 
 ## Debate con Agente 4 (C2 ronda 1) — pedidos
 (1) Ratificar o objetar D 0,90/hub 0,152 y el criterio de cobertura peor caso C7 0,28 D (<0,30 D de A7); (2) aviso de ventilación/cavitación con cobertura dinámica ≈ 0,23 D; (3) recalcular pesos/MCR con motor+ZF (+1,0…1,6 t) y decidir si se reabre C0 (A4-95); (4) objetar o aceptar arbotante a x 1,82 + apoyo intermedio (resistencia de apéndices); (5) tau 3,89° y límite ψ 15° (Gerr, no verificado). Estado: esperando revisión.
+
+## A3-153 | C2.1 | Revisión de A4-119 (resistencia, 3 métodos) — propuesta: RATIFICO con rótulos
+`calculos/agente3/c2_153_revision_a4.py` -> `salida_c2/revision_a4_153.txt`. Implementación propia (Savitsky libre/acotado, Mercier-Savitsky F22 Tabla 4, Froude+C_R NTUA con tabla transcripta por A4), C1 plena. Regresiones: ninguna (M2 R² no informado por la fuente, n 1 285).
+- A 21 kn: Savitsky acotado **33,1** kN (τ 3,94° vs 3,89° de A4), M-S **32,6**, NTUA **34,2** (A4 34,3): diferencias +0,1 / 0,0 / −0,2 %. Reproduce R_tot C0 38,5 kN (33,1 + 3,98 + 1,41). Sensibilidades M-S: iE 15–19° 31,8–33,4; A_T/A_X 0,3–0,9: 35,4–27,8 kN (**la dependencia de A_T/A_X es mayor que la de A4 (35,4–34,1)**: A4 verifique su rango).
+- Errata de A4-09: CONFIRMO; A3-56 ya usaba X=∇^(1/3)/L, Z=∇/B³, U=√(2iE). Retiro mi objeción previa al método M-S.
+- M-S a 25 kn: Fn_∇ 2,30 fuera de 1,0–2,0: cota. Savitsky libre da Lk/Lw 1,19 a 21 kn (29,9 kN): el acotado es conservador (+11 %). Todo ±20–30 %: **orden de magnitud**; el acuerdo entre métodos no es validación. Apéndices 6 % vs 12 %: acepto mantener 12 % (A3-157: el eje expuesto de 100 mm y 3,25 m suma ≈ +0,2 kN, dentro de la holgura). Estado: acuerdo numérico con A4-119.
+
+## A3-154 | C2.2 | Revisión de A4-121 (propulsivos NPL) — propuesta: OBJECIÓN PARCIAL (banda de P)
+- Aritmética de A4 correcta (η_H = 0,964; η_R implícita 0,916). **Pero** el resumen de A2 de F20 (§4.3) da t 0,05–0,15 (M≈6, Fn 0,7–0,9: 0,07–0,12) y η_H·η_R **0,82–0,88**; A4 lee t = 0,02 y P = 0,883 = extremo SUPERIOR del rango de A2. Lecturas gráficas ±0,03, sin R² (no son regresiones).
+- Propuesta: P de diseño = **0,85 (banda 0,82–0,88)** [referencia/orden de magnitud], no 0,88–0,93. P 0,93 (Holtrop, buques de desplazamiento, ~±10 %) queda como cota optimista no adoptable. Pido a A4 releer Figs. 43–45 de F20 y reconciliar con A2.
+- Doble conteo: A4-30 resta 0,25 %/° de η_o por inclinación de eje y la P del NPL ya incluye ejes de 5–12,5°: declarar cuál se usa (efecto 2–3 %). Estado: propuesta, esperando A4.
+
+## A3-155 | C2.5/2.6 | Revisión de A4-123 (impacto motor real y MCR) — propuesta: RATIFICO cadena, OBJETO conclusión
+- Mi cadena MCR = PE/(η_o·P)/(η_Sη_G)·1,15/0,90 reproduce A4: 1 096 kW (P 0,88, η_o 0,58, Δ 32,9). Pesos D16 MH + ZF: 3,95–4,20 t (+0,99…+1,24 t) coinciden con A3-150.
+- Con motor real (R +3,5 %, PE 429 kW) y P 0,85 (A3-154): η_o 0,58 → **1 174 kW (+7 % sobre 1 102: NO cubre)**; η_o 0,62 → 1 098 kW (cubre justo, 0 %). Con rating continuo 2×516 = 1 032 kW: no cubre salvo P ≥ 0,93 y η_o ≥ 0,62. **La potencia instalada solo cubre con η_o ≥ 0,62 y P ≥ 0,85: depende de C2.4; el margen 15 %/0,90 se agota.** Recomiendo que A4 trate la reapertura C0 v13→v14 como probable (peso +1,0–1,2 t, izado ≥ 2,5 t, ψ, MCR).
+- Ratifico el resto de A4-123 (ZF 10°, 770 vs 844 rpm). Estado: propuesta.
+
+## A3-156 | Debate con Agente 4 (C2 ronda 2) — pedidos
+(1) Reconciliar P 0,883 vs banda 0,82–0,88 de A2 (A3-154); (2) rango A_T/A_X de M-S; (3) decidir rating 551 vs 516 y reapertura C0 (A3-155); (4) objetar o aceptar eje 100 mm, arbotante x 1,86, apoyo intermedio opcional, apéndices +0,2 kN (A3-157); (5) η_o de C2.4 gobierna la cobertura de potencia. Estado: esperando revisión.
+
+## A3-157 | C2.3 | Eje, arbotante, apoyos y timón con F54/F53 (actualiza A3-151/152) — propuesta
+`calculos/agente3/c2_154_eje_f54.py` -> `salida_c2/eje_f54_154.txt`. Fórmula UR M68 **reconstruida** por A2 en F54 **[NV: mapeo de columnas k incierto]**; no es regresión.
+- **Diámetro:** el 80 mm de A3-151 correspondía a k = 1,0 (eje intermedio). Con 551 kW, 770–844 rpm, σ_B 600, k 1,15–1,26 (portahélice): **90–102 mm** (σ_B 500: hasta 107 mm; F54: 90–98 mm). **Propuesta: tramo portahélice d = 100 mm [NV]; intermedio 80 mm a 844 rpm (85 mm si 770 rpm) [NV]**. Falta confirmar k (cono con chaveta 1,15 / sin chaveta 1,26).
+- **Arbotante [EST]:** cojinete 4 d = 0,40 m, cara de popa a 0,3 D de la maza, centro x 1,86 (voladizo 0,57 m = 5,7 d); barrel OD 0,20 m, brazo 0,15 × 0,45 m [EST]. Vano al pasacasco 2,68 m (27 d): n_crít. 1 655 rpm = 1,96 n_op (844) ≥ 1,4 [EST, sin fuente] cumple (cota superior, sin masas). **Apoyo intermedio: pasa de recomendado a OPCIONAL** (decide vibraciones torsionales/laterales de C3 o clase) [NV]. Cojinete–sello ≥ 2,5 d (F54): cumple.
+- **Timón [orden de magnitud, NO valor adoptado]:** F54 (1,5 % L·T) 0,29 m² total; F20 (~1/30) 0,64 m²; rango **0,29–0,64 m² total (0,14–0,32 c/u)**; A3-151 (0,45 c/u) queda como cota superior de espacio. Esquema A5: cuerda 0,30 m (0,34 m² c/u). DNV (0,54 m² total) no verificada [NV]. El área sale de maniobra (IMO MSC.137) o ensayo.
+- **Apéndices:** eje expuesto 3,25 m × 0,10 m: ≈ +0,2 kN sobre 2,0 kN de A4-119 (< holgura 12 % vs 6 %); A4 revisa. Estado: propuesta.
+
+## A3-158 | Esquema dimensional limpio para A5 — propuesta
+`calculos/agente3/c2_155_esquema_limpio.py` -> `salida_c2/C2_esquema_dimensional_v2.dxf` (mm, 1:1, capas CASCO/FLOTACION/HELICE/EJE/ARBOTANTE/TIMON/COTAS/TEXTO), `esq_v2_perfil.png`, `esq_v2_popa.png`. Cotas numeradas 1–11 con leyenda en el cuadro (sin superposición); valores: calado nav. C1 1,274 m; cobertura C1 0,383 m = 0,43 D; C7 0,255 m = 0,28 D; huelgo punta-casco 3D 0,180 m = 0,20 D; timón–pala 0,89 m; entre hélices 2,60 m = 2,9 D; arbotante x 1,86; salida de eje x 4,50. Cotas con [NV]/[EST] según A3-157. Estado: propuesta.

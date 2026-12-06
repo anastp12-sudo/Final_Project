@@ -52,6 +52,10 @@
 | F48 | `F48_Estela_deduccion_empuje_eta_R_Holtrop_Rana.md`: w, t, ηR de Holtrop-Mennen 1982 (bihélice), copiados por Rana 1992 para semiplaneadora; **sin R², n ni rango**: solo orden de magnitud; Harvald/Taylor NV | Ficha de paper | C2.2 |
 | F49 | `F49_Motores_marinos_alta_velocidad_500-650kW.md`: Cat C18 (D 577 kW @ 2100), Volvo D16 MH (551 kW @ 1900 rpm), MTU 8V/10V 2000 M72 (720/900 kW @ 2250), MAN D2676, Cummins QSM11, Scania DI16 (parcial), Cat C32; comparación con C0 | Catálogo (hojas de fabricante) | C2.6 |
 | F50 | `F50_Reductores_con_angulo_ZF_TwinDisc_Reintjes.md`: ZF 2050 A (10°, 2,467), ZF 3055 A (10°), ZF 3050/5050, Twin Disc MGX-5114 (7°/14°), Reintjes WVSA (8°); capacidad por kW/rpm | Catálogo | C2.6 |
+| F51 | `F51_Wageningen_B_coeficientes_KT_KQ.md` + `.csv`: 39 coef. KT y 47 KQ transcriptos (2 fuentes de código concordantes); reproduce MIT B5-75 (J 0,64/η 0,61; J 0,74/η 0,67); B4-55 P/D 1,0 J 0,5: KT 0,265 (no 0,2) | Tabla de coeficientes (V por contraste) | C2.4, C2.8 |
+| F52 | `F52_Cavitacion_Keller_Gawn-Burrill_estado.md`: Keller (K 0,20 monohélice, fuente secundaria); Gawn-Burrill NO obtenido [NV] | Ficha | C2.4 |
+| F53 | `F53_Motores_reductores_dimensiones_inclinacion_estado.md`: ZF 2050 A (dimensiones, 350 kg, 10°), D16 MH (par, sfoc); inclinación máx., descenso, dimensiones motores, peso húmedo [NV] | Catálogo/estado | C2.6 |
+| F54 | `F54_Reglas_eje_IACS_UR_M68_y_area_timon.md`: fórmula UR M68 (F, k), k hélice 1,15-1,26 ⇒ eje de hélice ≈ 90-98 mm; timón ≈ 1,5 % L·T (orden de magnitud); ABS/Lloyd's/ISO 22090 [NV] | Normativa (reconstruida) | C2.3, C2.7 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
 Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F50 agregadas; F45–F50 para C2).

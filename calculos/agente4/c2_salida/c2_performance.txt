@@ -1,0 +1,45 @@
+Helice: Z 5, Ae/A0 0.95, D 0.9 m, P/D 1.279; n_nom 770 rpm; J0 (T=0) 1.330; KT(0) 0.640, 10KQ(0) 1.207
+eta0 max (aguas abiertas) 0.711 a J 1.064; punto de servicio J 0.935 (eta0 0.682 sin psi); validez J: la serie se ensayo hasta J0; ok.
+
+=== Performance libre, motor a plena admision (100 % rpm o par maximo), UN casco C1 plena, 2 helices; Tn = 2 T (1 - t) [t(V=0) = 0,08 [NV]] ===
+ V kn  n_hel  n_mot     J     KT   10KQ T/hel kN   Tn kN  Q_mot  P_B kW  %MCR R calma  R+15% limite
+  0.0    588   1449  0.00  0.640  1.207     41.3    75.9   3090     469    85     0.0    0.0 par (envolvente)
+  0.5    578   1425  0.03  0.631  1.193     39.3    65.6   3108     464    84     0.0    0.0 par (envolvente)
+  1.0    581   1433  0.06  0.623  1.178     39.2    65.4   3102     465    84     0.2    0.2 par (envolvente)
+  2.0    587   1449  0.12  0.604  1.147     38.9    64.9   3090     469    85     0.5    0.6 par (envolvente)
+  3.0    595   1468  0.17  0.584  1.113     38.6    64.4   3077     473    86     1.3    1.5 par (envolvente)
+  4.0    603   1488  0.23  0.564  1.078     38.3    63.9   3063     477    87     2.0    2.3 par (envolvente)
+  5.0    612   1510  0.28  0.543  1.042     38.0    63.3   3047     482    87     3.3    3.7 par (envolvente)
+  6.0    621   1533  0.33  0.521  1.005     37.6    62.7   3031     486    88     4.5    5.2 par (envolvente)
+  7.0    631   1558  0.38  0.500  0.968     37.2    62.0   3013     491    89     7.1    8.1 par (envolvente)
+  8.0    642   1584  0.43  0.478  0.931     36.8    61.3   2995     497    90     9.6   11.1 par (envolvente)
+  9.0    653   1611  0.47  0.457  0.894     36.4    62.1   2975     502    91    13.6   15.6 par (envolvente)
+ 10.0    664   1639  0.52  0.436  0.857     35.9    62.7   2955     507    92    17.5   20.1 par (envolvente)
+ 11.0    676   1669  0.56  0.415  0.821     35.5    63.4   2934     513    93    22.3   25.6 par (envolvente)
+ 12.0    689   1699  0.60  0.395  0.786     35.0    64.0   2912     518    94    27.1   31.2 par (envolvente)
+ 13.0    702   1731  0.64  0.376  0.752     34.5    63.8   2890     524    95    30.2   34.8 par (envolvente)
+ 14.0    715   1763  0.67  0.357  0.719     34.0    63.6   2867     529    96    33.4   38.4 par (envolvente)
+ 15.0    728   1796  0.71  0.338  0.687     33.5    63.3   2843     535    97    34.0   39.1 par (envolvente)
+ 16.0    742   1831  0.74  0.321  0.656     33.0    63.0   2819     540    98    34.7   39.9 par (envolvente)
+ 17.0    756   1865  0.77  0.304  0.626     32.4    62.3   2794     546    99    35.4   40.7 par (envolvente)
+ 18.0    770   1900  0.80  0.287  0.597     31.8    61.3   2764     550   100    36.1   41.5 rpm (100 %)
+ 19.0    770   1900  0.85  0.263  0.554     29.1    56.4   2565     510    93    36.9   42.4 rpm (100 %)
+ 20.0    770   1900  0.89  0.239  0.511     26.4    51.3   2365     471    85    37.7   43.3 rpm (100 %)
+ 21.0    770   1900  0.94  0.214  0.467     23.7    46.2   2163     430    78    38.5   44.3 rpm (100 %)
+ 22.0    770   1900  0.98  0.189  0.423     21.0    41.0   1961     390    71    39.4   45.3 rpm (100 %)
+ 23.0    770   1900  1.02  0.165  0.380     18.3    35.7   1758     350    63    40.3   46.4 rpm (100 %)
+ 24.0    770   1900  1.07  0.140  0.336     15.6    30.4   1556     310    56    41.3   47.5 rpm (100 %)
+ 25.0    770   1900  1.11  0.116  0.292     12.8    25.2   1354     269    49    42.3   48.7 rpm (100 %)
+ 26.0    770   1900  1.16  0.092  0.249     10.2    19.9   1152     229    42    43.4   49.9 rpm (100 %)
+
+Vmax libre (Tn = R): calma/limpio 22.24 kn ; +15 % mar 21.30 kn ; +15 % +sucio 20.99 kn   (interpolacion lineal en pasos de 1 kn: +-0,05 kn)
+BOLLARD (V=0): n_hel 588 rpm (par (envolvente)), n_mot 1449, Q_mot 3090 N.m, P_B 469 kW, T por helice 41.3 kN; empuje neto (2 hel) con t0 0-0,16 [NV]: 69-83 kN = 7.1-8.4 tf. [orden de magnitud: extrapolacion de la serie B a J=0, Re 2e6, sin cavitacion/ventilacion; los 2 motores a par maximo]
+   Referencia ITU (F47): ~130 N/bhp en remolcador P/D bajo; aqui 66 N/bhp (P/D 1.28 alto, helice de crucero: cae el bollard).
+Aceleracion 0->21 kn (T_neto - R+15 %, masa +10 % [EST], a plena admision): 10 kn 3 s, 14 kn 6 s, 18 kn 9 s, 20 kn 12 s [COTA OPTIMISTA / orden de magnitud: R(V<14 kn) es 'referencia', sin joroba ni trimado ni retardo de motor/turbo; tiempos reales mayores]
+
+=== Regimen (helice fija): n_motor [rpm], P_B [kW] y par a 21 kn; limites caja ZF 2050 A (0,3111 kW/rpm cont; 0,3771 medio) ===
+  prueba: calma, limpio, C1       : 21 kn -> n_mot 1826 rpm (96 %), P_B 352 kW (64 % MCR; 62 % de la caja cont.), Q 1840 N.m (caja cont. 2 971, medio 3 601; motor rated 2 769) dentro del rpm nominal
+  servicio +15 %                  : 21 kn -> n_mot 1882 rpm (99 %), P_B 411 kW (75 % MCR; 70 % de la caja cont.), Q 2083 N.m (caja cont. 2 971, medio 3 601; motor rated 2 769) dentro del rpm nominal
+  servicio severo +15 % +sucio    : 21 kn -> n_mot 1900 rpm (100 %), P_B 430 kW (78 % MCR; 73 % de la caja cont.), Q 2163 N.m (caja cont. 2 971, medio 3 601; motor rated 2 769) dentro del rpm nominal
+  R +20 % (incertidumbre)         : 21 kn -> n_mot 1980 rpm (104 %), P_B 526 kW (95 % MCR; 85 % de la caja cont.), Q 2536 N.m (caja cont. 2 971, medio 3 601; motor rated 2 769) FUERA: n > 100 %
+  Margenes (servicio +15 %): rpm hasta 100 % = 0.9 % ; potencia hasta MCR = 140 kW (+34 %).

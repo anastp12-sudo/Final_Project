@@ -1,0 +1,41 @@
+=== (1) Savitsky propio, C1 plena, casco desnudo (b 5,15; beta 19,14; VCG 1,787; LCG 8,193) ===
+ V 14.0 kn: libre R 20.1 kN tau 2.32 Lk/Lw 1.47 | ACOTADO R 29.6 kN tau 4.33 (Cv 1.01)
+ V 17.0 kn: libre R 24.2 kN tau 2.61 Lk/Lw 1.35 | ACOTADO R 30.9 kN tau 4.17 (Cv 1.23)
+ V 21.0 kn: libre R 29.9 kN tau 3.05 Lk/Lw 1.19 | ACOTADO R 33.1 kN tau 3.94 (Cv 1.52)
+ V 25.0 kn: libre R 35.0 kN tau 3.40 Lk/Lw 1.06 | ACOTADO R 35.8 kN tau 3.68 (Cv 1.81)
+  Referencia A4-119 (M1 acotado, 21 kn): 33,1 kN, tau 3,89 gr. Barrido de LCG (sensibilidad) a 21 kn:
+   LCG 7.79: R 33.1 kN tau 3.94 acot.
+   LCG 7.99: R 33.1 kN tau 3.94 acot.
+   LCG 8.19: R 33.1 kN tau 3.94 acot.
+   LCG 8.39: R 33.1 kN tau 3.94 acot.
+
+=== (2) Mercier-Savitsky propio (F22 Tabla 4; X=vol^(1/3)/L, Z=vol/B^3, U=sqrt(2 iE)) ===
+ V 14.0 kn: Fn_vol 1.29 R/Delta 0.0619 R 20.0 kN (dentro de 1,0-2,0)
+ V 17.0 kn: Fn_vol 1.57 R/Delta 0.0773 R 24.9 kN (dentro de 1,0-2,0)
+ V 21.0 kn: Fn_vol 1.94 R/Delta 0.1011 R 32.6 kN (dentro de 1,0-2,0)
+ V 25.0 kn: Fn_vol 2.30 R/Delta 0.1158 R 37.4 kN (FUERA)
+  Sensibilidad 21 kn: iE 15/17/19 gr: 31.8 / 32.6 / 33.4 kN ; AT/AX 0,3/0,63/0,9: 35.4 / 32.6 / 27.8 kN
+  Nota: el primer ensayo de A3 (A3-56, c03_mercier_savitsky.py) usaba ya X=vol^(1/3)/L, Z=vol/B^3, U=sqrt(2 iE): coincide con la errata de A4 (el 64,8 kN de A4-09 era de las definiciones erradas).
+
+=== (3) Froude/NTUA (C_R de A4 por CDL 3,62 y 4,23, extrapolado a CDL 4,33; R sobre S) ===
+ 21 kn: Fn 0.781 C_R*1e3 4.80 R 34.2 kN (A4: 34,3) ; C_R 4,23 sin extrapolar: 33.6 kN ; Cf ITTC57 0.00192
+
+=== (4) Comparacion a 21 kn, C1, casco desnudo [kN] ===
+ A3 propio: Savitsky acotado 33.1 | M-S 32.6 | NTUA 34.2 | media 33.3 ; A4: 33,1 / 32,6 / 34,3 (media 33,3). Dispersion A3-A4: +0.1 % / +0.0 % / -0.2 %
+ R_tot C0 = casco(A4 M1 33,1) + 12 % apend (3,98) + aire (1,41) = 38.5 kN (C0 38,5 OK); con apendices fisicos 1,97: 36.5 kN (-5.2 %)
+
+=== (5) Propulsivos NPL (A4-121) ===
+ eta_H = (1-t)/(1-w) con w -0.017 t 0.020 -> 0.964 ; P=0,883 -> eta_R implicita 0.916 (A4: 0,964 / 0,92) OK aritmetica
+ CONTRASTE con F20 resumen de A2 (fuentes/F20, Sec. 4.3): t 0,05-0,15 (tipico 0,10; M~6: 0,07-0,12 a Fn 0,7-0,9) y eta_H*eta_R 0,82-0,88 (M~6, Fn 0,5-1,0); A4 lee t = 0,020 y P = 0,883 a Fn 0,78.
+  -> t de A4 (0,02) es 3-6 veces menor que el rango de A2 (0,07-0,12); P 0,883 es el extremo SUPERIOR del rango 0,82-0,88, no su centro. Banda honesta de P: 0,82-0,88 (centro 0,85) [lectura de grafico, sin R2; dispersion de puntos +-0,04-0,05].
+  Doble conteo: A4-30 resta 0,25 %/gr de eta_o por inclinacion del eje; la P del NPL ya incluye ejes inclinados 5-12,5 gr (via eta_R/estela): aplicar ambos penaliza dos veces (efecto de 2-3 % de potencia): declararlo.
+
+=== (6) Cadena MCR (A4-123) ===
+ C0 (PE 416 kW, R 38,5 kN)                        eta_o 0.58: P 1.00 -> 964 kW  P 0.93 -> 1037 kW  P 0.88 -> 1096 kW  P 0.85 -> 1134 kW  P 0.82 -> 1176 kW
+ C0 (PE 416 kW, R 38,5 kN)                        eta_o 0.62: P 1.00 -> 902 kW  P 0.93 -> 970 kW  P 0.88 -> 1025 kW  P 0.85 -> 1061 kW  P 0.82 -> 1100 kW
+ motor real Delta 34,0 (R +3,1..3,9 %: PE 429 kW) eta_o 0.58: P 1.00 -> 998 kW  P 0.93 -> 1073 kW  P 0.88 -> 1134 kW  P 0.85 -> 1174 kW  P 0.82 -> 1217 kW
+ motor real Delta 34,0 (R +3,1..3,9 %: PE 429 kW) eta_o 0.62: P 1.00 -> 933 kW  P 0.93 -> 1004 kW  P 0.88 -> 1061 kW  P 0.85 -> 1098 kW  P 0.82 -> 1138 kW
+  A4 (P 0,88; Delta 32,9; eta_o 0,58): 1 096 kW. Mi cadena: 1096 kW (diferencia -0.0 % por eta_S eta_G 0,951 y margen 15 % / 0,90).
+  Con la banda P 0,82-0,85: (Delta 34,0, eta_o 0,58) 1174-1217 kW vs 1 102 instalados: NO cubre (+7 % a +10 %); con eta_o 0,62: 1098-1138 kW (cubre solo con P>=0,85).
+  Motor real: 2 x 551 kW es rating 2 (servicio medio, 1 900 rpm): para servicio continuo 516 kW (F53/F49 'RC') queda 1 032 kW.
+  D16 MH: peso 2 x (1 624..1 750 + 350) = 3,95-4,20 t (+0,99..+1,24 t): coincide con A3-150 (reviso: 3,948 / 4,200). OK.
