@@ -59,7 +59,7 @@ for base, fc, fr in (("C1", 1.0, 1.0), ("C5", 0.10, 1.0)):
     phi, ok = escora_estatica(r["W"], r["LCG"], r["TCG"], KGv, r["T"])
     thc = float([x for x in inu[base] if x["id"].startswith("BORDE")][0]["phi_inund"])
     P(f"  {base}+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG {r['TCG']:+.4f} m, GMc {r['GMc']:.3f} m, escora lineal {r['escora_deg']:.2f} gr, escora por GZ completo (motor) {phi:.2f} gr; borde de cubierta se sumerge a {thc:.1f} gr")
-P("  Criterio de aglomeracion: HSC Anexo 8 (F35) NO trae criterio de pasajeros en intacto; IS Code/1/16 3.3.3 NO leidos [NV]; el ejemplo F39 usa 10 gr (75 kg/persona). Referencia usada: <= 10 gr [NV] y borde de cubierta sin sumergir. Ademas: 95 kg por practico (con equipo) > 75 kg de pasajero tipico: conservador.")
+P("  Criterio de aglomeracion: HSC Anexo 8 (monocasco; F43 VERIFICADO) NO trae criterio de aglomeracion; el limite de 10 gr es de la Parte B del cap. 2 (2.10-2.12: naves de pasaje de MAS de 12 pasajeros: no aplica) y se usa solo como referencia; 1/16 3.3.3 (IS Code) NO leido [NV]. Referencia usada: <= 10 gr y borde de cubierta sin sumergir (K9 5 gr = criterio propio A4 [EST]). Ademas: 95 kg por practico (con equipo) > 75 kg de pasajero tipico (HSC 2.10: 75 kg): conservador.")
 # ---------- C. GM minimo / KG limite ----------
 P("\n== C. CURVA KG LIMITE y GM MINIMO (criterio que rige: K7 meteorologico; a partir de kg_critico.csv, A4-104) ==")
 P(f"{'Delta t':>8s} {'KMt m':>7s} {'KGv max (K7) m':>15s} {'GM min m':>9s} {'GM min -10 cm de resguardo':>27s} {'KGv max K1-K6':>14s}")
@@ -79,7 +79,7 @@ P(f"  Consumo desparejo (I1: ES 100 %, BR 10 %): escora permanente {float(res['I
 I1 = res["I1"]; e_I1 = float(I1["escora_deg"]); dfrac = 0.90
 P(f"  Escora ~ lineal con la diferencia de llenado: {e_I1/dfrac:.2f} gr por cada 100 % de diferencia ES-BR -> para escora permanente <= 1 gr: diferencia <= {100*1.0/(e_I1/dfrac):.0f} % de la capacidad de un tanque; para <= 0,5 gr: {100*0.5/(e_I1/dfrac):.0f} %.")
 # ---------- E. angulos de inundacion ----------
-P("\n== E. ANGULOS DE INUNDACION (motor, trim libre; AG v13): minimo por abertura entre las 17 condiciones de operacion ==")
+P("\n== E. ANGULOS DE INUNDACION (motor, asiento libre; aberturas_c1.csv de A3-134: llenado/venteo vigentes): minimo por abertura entre las 17 condiciones de operacion ==")
 mn = {}
 for cid, rows in inu.items():
     if cid in ("L0", "I1"): continue

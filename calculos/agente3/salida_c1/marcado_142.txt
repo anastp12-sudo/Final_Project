@@ -1,0 +1,114 @@
+== 1. Marcas de calado: HSC 2.7.8 (escalas en proa y popa; indicador de calados si no se leen bien) y 29/71 Art. 8 [NV: Art. 8 incompleto, F33/F44] ==
+HSC 2.7.8: 'toda nave llevara escalas de calados marcadas claramente en la proa y en la popa'; si estan en lugar de lectura dificil, indicador de calados fiable. 2.7.9: precision demostrada a la Administracion antes de la prueba de estabilidad.
+Verificado (V, 29/71 via F33/F44 extracto web; el Art. 8 no esta completo): >= 50 GT; roda y codaste, ambas bandas; decimetros pares, cifra 1 dm y separacion 1 dm; borde inferior de la cifra = calado; desde la cara inferior de la quilla (apendices: linea tangente al punto mas bajo). [NV] resto del Art. 8.
+Posiciones adoptadas (A3-123, vigentes): POPA espejo |y| 0,90, x_a 0,00 (z 0,8-1,4: digitos 8,10,12,14); PROA costado x_f 16,00 (3,50 m a popa de Ppr; la roda arranca a z 0,98 > calados: no se puede leer en la roda).
+Legibilidad de la escala de proa a x 16: pantoque zc = 0.816 m: el borde inferior de la cifra 8 (z 0,80) queda 16 mm BAJO el pantoque (sobre el fondo, marginal: corrige A3-123 que decia 'ok'); la flotacion de plena carga en x 16 = 0.928 m y el calado minimo operativo en proa (llegada, Tpr 0,961) da T(16) >= 0,94 m => la cifra 8 no se usa: PROPUESTA escala de proa 10-12-14 (la de popa 8-14 se mantiene; Tpp min 0,872).
+Lectura con mar: oleaje y estela hacen dudosa la lectura a +/- 0,03-0,05 m [EST]: HSC 2.7.8 -> proponer indicador de calados (sensor de presion/ecosonda) como respaldo; no es obligatorio si la escala se lee facilmente.
+
+== 2. Marca de francobordo (disco): donde cabe el anillo (Ø 300 mm) sobre el costado y no sobre el fondo ==
+Anillo radio 0,150 m centrado en la flotacion de plena carga T(x) = 0.989 + (0.915-0.989) x/19.5; el borde inferior (T - 0,15) debe quedar sobre el pantoque zc(x):
+   x [m]   T(x)    borde inf anillo   pantoque zc   holgura [mm]
+    6.00   0.966      0.816          1.017         -200
+    6.50   0.964      0.814          0.998         -184
+    7.00   0.962      0.812          0.976         -164
+    7.50   0.961      0.811          0.952         -142
+    8.00   0.959      0.809          0.928         -119
+    8.50   0.957      0.807          0.903          -96
+    9.00   0.955      0.805          0.878          -74
+    9.50   0.953      0.803          0.854          -51
+   10.00   0.951      0.801          0.831          -30
+   10.50   0.949      0.799          0.809          -10
+   11.00   0.947      0.797          0.789           +8
+   11.50   0.945      0.795          0.771          +24
+   12.00   0.943      0.793          0.755          +38
+   12.50   0.942      0.792          0.741          +50
+   13.00   0.940      0.790          0.730          +59
+   13.50   0.938      0.788          0.722          +65
+   14.00   0.936      0.786          0.718          +68
+=> El anillo queda libre del pantoque solo para x >= 11.0 m. En el centro de flotacion (HSC 2.9: x = 7.78) la flotacion esta a 21 mm sobre el pantoque: el anillo caeria casi entero sobre el fondo en V; en el centro de L (5/03: x = 10.36) hay -15 mm.
+PROPUESTA (A3-142.2): UNA marca de francobordo (anillo + linea 450 x 25) a cada banda en x = 10,36 m (centro de L, 5/03 8.3-8.4 y Anexo 1) con barra/linea de cubierta 300 x 25 en el mismo x; el anillo rozaria el pantoque (15 mm del trazo de 25 mm, tolerable; o subir 20 mm la linea de calado asignada = no). Justificar ante la Administracion el apartamiento de HSC 2.9.2.1 (abscisa del LCF 7,78 m): el 'centro de flotacion' de una lancha planeante con pantoque duro cae donde la flotacion toca el pantoque; con asiento/escora se reconoce el FB igual (T(x) conocido). [NV: aceptacion de Prefectura]. Alternativa literal HSC: anillo en x 7,78 con chapa de marca plana soldada de 0,50 x 0,60 m (no recomendada: deforma el pantoque).
+Datos: ver francobordo_141.txt (5): anillo z centro = 0.950 m (plena carga en x_c); barra de cubierta borde sup. z = 2.455 m; marca de Autoridad: <= 4 iniciales 115 x 75 mm sobre la linea horizontal (HSC 2.9.2.4; en 5/03 'R-A' 8.4.2).
+
+== 3. Nombre, numero de matricula y puerto (OM 29/71 Arts. 3o-5o, imagen F44) ==
+Altura minima segun eslora E (Art. 5.2): >100 m 0,30/0,15; 50-100 m 0,20/0,10; 20-50 m 0,15/0,07; 10-20 m 0,10/0,05; <10 m 0,07/0,05 (letras/numeros). E no esta definida en la imagen:
+   E = LOA 21.0 m -> banda 20-50 m: letras >= 0,15 m, numeros >= 0,07 m.   E = L de francobordo 19.91 m / Lw 19.5 m -> banda 10-20 m: 0,10/0,05.
+   ADOPTADO: letras 0,15 m y numeros 0,07 m (cubre ambas lecturas de E). Puerto de matricula: la H no rige (Art. 5.2 ult. parr.), 'adecuada a la popa': 0,12 m [EST].
+   Color (5.1): blanco si el casco es oscuro, negro si es claro [color del casco: definir con el armador/C4]. Letras de imprenta mayuscula, inclinacion 90 o 75 gr, proporciones IRAM Oficial 4503-NIO [NV: no esta en fuentes].
+   Ubicacion (3o.2: numero en ambas aletas; 4o: puerto en la popa debajo del nombre; nombre: popa y ambas amuras segun el extracto web de Art. 2o [V-extracto, no en la imagen]):
+   NOMBRE_POPA            espejo (x ~ 0)  y -0.36..+0.36  z 1.88-2.03  H 0.15  (cinton del espejo desde z 2.10: huelgo 0.07 m; escala de calados en |y| 0,90 z 0,8-1,5: sin superposicion)
+   PUERTO_POPA            espejo (x ~ 0)  y -0.62..+0.62  z 1.66-1.78  H 0.12  (cinton del espejo desde z 2.10: huelgo 0.32 m; escala de calados en |y| 0,90 z 0,8-1,5: sin superposicion)
+   MATRICULA_ESTRIBOR     x 1.20-1.48  z 1.70-1.77  H 0.07  angulo del costado +4.2 gr  huelgo al cinton 0.30 m  sobre flotacion 0.72 m
+   NOMBRE_AMURA_ESTRIBOR  x 15.20-15.92  z 1.80-1.95  H 0.15  angulo del costado -15.5 gr  huelgo al cinton 0.28 m  sobre flotacion 0.87 m
+   MATRICULA_BABOR        x 1.20-1.48  z 1.70-1.77  H 0.07  angulo del costado +4.2 gr  huelgo al cinton 0.30 m  sobre flotacion 0.72 m
+   NOMBRE_AMURA_BABOR     x 15.20-15.92  z 1.80-1.95  H 0.15  angulo del costado -15.5 gr  huelgo al cinton 0.28 m  sobre flotacion 0.87 m
+   Sin conflicto con: escalas de calado (|y| 0,90 en el espejo, z 0,8-1,5; x 16,0 z 0,8-1,5 en proa), anillo de francobordo (x 10,36, z 0,80-1,10), cinton (z desde cubierta-0,45), salida de gases (reservar |y| 1,2-2,0, z >= 1,5 del espejo: A3-125 FALTA). Ver croquis esq_marcado_perfil.png / esq_marcado_popa.png.
+   Si el nombre real tiene > 8 letras, en la amura hay espacio hasta x 17,8 (angulo del costado < 23 gr); la altura 0,15 no se reduce.
+   Nota: la imagen F44 no trae Art. 2o (nombre) ni Art. 8o: [NV] pedir 29/71 completa; el nombre/matricula/puerto no tienen efecto en pesos (pintura ~ 2 kg).
+
+== 4. HSC 2.2.7.6: portillos fijos con borde inferior >= 1 m sobre la flotacion de proyecto (HSC 1.4.21: peso operacional maximo) ==
+Flotacion de proyecto = plena carga (Tpp 0.989, Tpr 0.915); requerida z_inf >= T(x) + 1,000 m; los 'portillos fijos' del arreglo: vidrios fijos laterales (VENT_FIJA), parabrisas; ventanas de escape S_VENT (no fijas, tambien se verifican). Casco bajo cubierta: SIN portillos (E1-E6 sin ventanas; E4 alojamiento ventila por hongos).
+ID             tipo      x_med  z_inf   T(x)    req  margen  verificacion
+S_VENT_E       abrible   11.50  3.350  0.945  1.945  +1.405  CUMPLE (2.2.7.6)
+S_VENT_B       abrible   11.50  3.350  0.945  1.945  +1.405  CUMPLE (2.2.7.6)
+VENT_FIJA_E    fijo       7.50  3.550  0.961  1.961  +1.589  CUMPLE (2.2.7.6)
+VENT_FIJA_B    fijo       7.50  3.550  0.961  1.961  +1.589  CUMPLE (2.2.7.6)
+PARABRISAS     fijo      13.00  3.800  0.940  1.940  +1.860  CUMPLE (2.2.7.6)
+Ademas: (a) 2.2.7.4 ventanas hacia proa o que puedan sumergirse en fases de inundacion: con tapas ciegas si el Permiso lo exige: las ventanas laterales/parabrisas se mojan a 80-85 gr (> 52 gr de A4-110; no se sumergen en averia: flotacion final < z 1,0 m salvo hipotesis de A4) -> no requeridas; [NV Permiso de explotacion]. (b) 5/03 Ap. I 1.4.6 (referencia, rada < 18 m): ventanas al costado >= 500 mm sobre la flotacion: cumple (>= 2,4 m); ventanas frontales <= 500 x 710 mm con espesor segun area: el parabrisas es de 3 panos 12+12 mm laminado (A3-115): [NV] verificar tamano de pano (area > 0,45 m2 exige >= 6-12 mm: ok).
+
+== 5. Resto de aberturas contra HSC 2.2.7-2.2.11 y 4-17 4.4.1/4.5 ==
+ [2.2.7.3 / 2.2.8.3.4] umbrales de puertas S_POP, S_LAT_E/B
+     valor: 0,484-0,494 m (4-17 4.5: >= 0,450)
+     requisito: >= 100 mm (sobre plano de referencia) / 250 mm (otros); reducible L <= 30 m
+     => CUMPLE (x1,9 el de 250)
+ [2.2.7.1/.2] puertas y ventanas estancas a la intemperie, prueba con manguera
+     valor: clase W (puerta con maniguetas; ventana S_VENT 0,60 x 0,80)
+     requisito: estanca a la intemperie; ensayo con manguera (5/03 5.19: lanza 16 mm, 200 kPa, 2,5-3 m)
+     => CUMPLE por diseno; ENSAYO en C4/obra [NV]
+ [2.2.7.6] portillos fijos >= 1 m sobre la flotacion de proyecto
+     valor: z_inf >= 3,35 (min), requerido <= 1,96
+     requisito: >= T + 1,0 m
+     => CUMPLE (margen >= 1,39 m; tabla 4)
+ [2.2.8.1.1] escotillas ESC_* (tapas al ras, sin brazola)
+     valor: brazola 0 (4-17 4.5 1er parr.: al ras con junta)
+     requisito: >= 250 mm en cubierta expuesta sobre/en el plano de referencia; reducible L <= 30 m 'lo maximo compatible' (.1) o suprimible si la Administracion lo acepta (.2); 2.2.8.3.1-.2: registros a ras con tapas abulonadas y cerradas en la mar y barandillas portatiles
+     => OBSERVACION: cumplir por .2/2.2.8.3.2 (tapas abulonadas/trincadas en la mar, juntas); justificar: tripulacion circula por la cubierta (tropiezo). Ninguna se abre en navegacion salvo emergencia [NV acepta Prefectura]
+ [2.2.8.1 / 4-17 4.5] S_TECHO 0,6 x 0,6
+     valor: brazola 0,45
+     requisito: >= 100 mm (techo)
+     => CUMPLE
+ [2.2.8.4.1 / 2.2.8.4.4] tomas de aire de E3 (casing 0,80 x 0,35, rejilla a 1,10 m sobre cubierta, lateral)
+     valor: 1,10 m sobre cubierta; mira al traves
+     requisito: ventiladores de espacios bajo el plano de referencia: brazola >= 380 mm 'otros lugares'; no necesitan cierre si > 1 m sobre cubierta salvo hacia proa; orientadas a popa o al traves
+     => CUMPLE (1,10 > 1,0 m; orientacion al traves); se mantiene el cierre por 4-17/E3 CO2
+ [2.2.8.4.1] hongos HONGO_E/B/COC/WC (techo)
+     valor: brazola 0,45 (techo, sobre plano de referencia)
+     requisito: >= 100 mm
+     => CUMPLE
+ [2.2.10.2] llenado/venteo de combustible (x 3,5/4,2; |y| 1,95)
+     valor: brazola 0,45 / cuello de ganso 0,60 sobre cubierta; cubierta a 1.51 m sobre la flotacion (> 0,05 L = 0.98 m)
+     requisito: >= 150 mm (cubierta a mas de 0,05 L sobre la flotacion), 300 mm si menos
+     => CUMPLE (>= 3,9x); 2.2.10.4: cierre automatico estanco en cada venteo [propuesta: valvula de flotador con cuello de ganso; NV catalogo]
+ [2.2.10.3] venteos de TAD/TAN/TAG por hongos del techo
+     valor: salen a z >= 5,5
+     requisito: >= 0,02 L (0,39 m) sobre cualquier flotacion a 15 gr de escora
+     => CUMPLE
+ [2.2.9.1] descargas por el forro (grises/negras/sentinas)
+     valor: FALTA cota (A3-125 (6))
+     requisito: con valvula automatica de retencion + cierre directo desde sobre el plano de referencia; si la distancia vertical desde la flotacion al extremo interior supera 0,01 L (0,195 m): 2 valvulas automaticas; 0,02 L (0,39 m): 1 valvula automatica sin cierre directo
+     => PROPUESTA: salida unica por banda en el costado a x 11,5, boca a z 1,70 (0,76 m sobre la flotacion de plena carga = 0,039 L > 0,02 L) con 1 valvula antirretorno de bronce/ductil (2.2.9.5) + valvula de cierre accesible; bombeo (no por gravedad). A4/C5 confirman
+ [2.2.9.3] tomas de mar de E3 (refrigeracion)
+     valor: no definidas (C5)
+     requisito: mandos accesibles con indicador de posicion; sala con dotacion
+     => [NV C5]; A3 pide cota: tomas en el fondo, valvulas de cierre a mano desde E3
+ [2.2.11] portas de desagüe
+     valor: sin amurada ni pozos (4-17 4.4.1: sin borda; regala 0,10 m; barandas abiertas)
+     requisito: area A = 0,7 + 0,035 l por pozo (l <= 20 m)
+     => NO APLICA (no hay pozos); si C3/C4 agregan regala > 0,10 m, calcular
+ [5/03 Ap. I 1.4.4-1.4.5 (ref.)] ventilaciones no sumergidas a escora < 70 gr; venteos con cuello de cisne >= 450 mm
+     valor: llenado 69,0/70,9 gr (A3-134, preliminar)
+     requisito: aberturas no se sumergen antes de 70 gr (rada < 18 m, solo referencia)
+     => NO CUMPLE por ~1 gr si se aplicara (llenado E 69,0 gr < 70; solo referencia: 1.4 es para L < 18 m y esta lancha tiene 19,6 m): acercar el llenado a crujia (|y| 1,95 -> 1,5) o subir la brazola sube el angulo; A4 lo calcula con el motor (A3-140)
+
+== 6. Revision de C0 (arreglo general, plano de lineas): ¿debe incluir el marcado? ==
+La consigna C0 (contexto/texto/C0_Proyecto_Basico.txt) NO pide marcas ni francobordo: lo pide C1 (puntos 1 y 2; hoja e). Los entregables C0 (C0_arreglo_general, C0_plano_lineas) no las traen.
+PROPUESTA (no edito entregables): (i) NO reabrir C0 (es documento cerrado y el marcado no cambia pesos ni formas); (ii) la hoja C1.e del cuadernillo (A5) incluye esq_marcado_perfil.png y esq_marcado_popa.png; (iii) OPCIONAL para el AG de C0 en una futura revision: agregar al perfil las escalas de calado (popa |y| 0,90 y proa x 16,0), la marca de francobordo (x 10,36) y el nombre/matricula/puerto; (iv) en el plano de lineas: indicar la linea de flotacion de proyecto y las posiciones x de las marcas (16,0 y 0,0) en la vista de perfil, y la cubierta de francobordo. Ninguno exige modificar el casco: el unico cruce es el pantoque en x 7-10 (aviso: el anillo cae bajo el pantoque en x < 10,5 m).

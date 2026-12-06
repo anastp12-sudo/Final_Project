@@ -1,0 +1,57 @@
+== 1. L de francobordo (OM 5/03 5.3) con el casco v13 (casco.py) ==
+Puntal minimo de trazado D_min = 2.450 m (en x = 9.75); 0,85 D = 2.0825 m sobre la linea base
+Flotacion al 85 % D: popa (espejo inclinado 4 gr) x = -0.077 m; cara proel de la roda x = 20.313 m  ->  L85 = 20.390 m
+  (a) 0,96 L85 = 19.574 m (es lo que uso C0: 19,574)
+  (b) roda - eje de mecha (x 0.40, AG) = 20.313 - 0.40 = 19.913 m
+  L = max(a, b) = 19.913 m  (rige (b), 5.3: "si esta fuese mayor"); +1.73 % sobre C0
+  Perpendicular de proa (5.4) = cara proel de la roda a 0,85 D: x = 20.313 m; de popa x = 0.400 (= eje de mecha); centro (5.5): x = 10.356 m  (53.1 % de Lw)
+  NOTA: con L = Lw = 19,50 (L de la 4-17) o 19,574 (C0) el resultado cambia < 2 mm; ver tabla de sensibilidad.
+D de francobordo (5.7-5.8): puntal de trazado en el centro = cubierta en el costado x 10.36: 2.455 m + trancanil 6 mm [EST] = 2.461 m
+  5.7 mide D desde el canto alto de la QUILLA PLANA: aqui la quilla es de fondo en V con rocker; la linea base es la tangente (z=0) y a x = 10.36 la quilla esta en z = 0.023 m (sin plancha de quilla definida: +/- 0,01 m en D = +/- 1.3 mm en Fb).
+
+== 2. Francobordo geometrico minimo (Ap. I 2.3, L < 24 m): Fb = D L /(11,247 L - 72,556) * 10^3 mm ==
+  D = 2.461 m, L = 19.913 m  ->  denominador 11,247 L - 72,556 = 151.405;  Fb_geom = 323.6 mm
+  Sensibilidad (mm):
+    D 2,455 / L 19,913 (sin trancanil)       Fb =  322.9 mm
+    D 2,461 / L 19,574 (0,96 L85, C0)        Fb =  326.3 mm
+    D 2,461 / L 19,500 (Lw)                  Fb =  327.0 mm
+    D 2,461 / L 20,390 (L85 completo)        Fb =  320.0 mm
+    D 2,471 (+10 mm) / L 19,913              Fb =  324.9 mm
+  No hay tabla ni correcciones en Ap. I para L < 24 m (F40): el resultado es la formula. Orden: Fb_geom = 13.2 % de D.
+
+== 3. Altura minima de proa (Ap. I 2.4.2): H_B = K1 L (1 + L/K2), K1 = 0,09, K2 = -270 (L < 110 m) ==
+  H_B = 0,09 x 19.913 x (1 - 19.913/270) = 1.660 m   (con L 19,574: 1.634 m)
+  Altura medida en la perpendicular de proa (x 20.313) desde la maxima flotacion hasta la cubierta en el costado: cubierta z = 3.232 m
+  condicion            T(FP) [m]  altura proa [m]  / H_B     Fb centro (x 10.36) [mm]  / Fb_geom   Fb Ppr [mm] (4-17: 1692,5)
+  Plena carga (C1)        0.912       2.320    1.40x        1511     4.67x         2135 (1.26x)
+  Salida (C2)             0.903       2.329    1.40x        1518     4.69x         2144 (1.27x)
+  Llegada 10 % (C5)       0.965       2.267    1.37x        1541     4.76x         2089 (1.23x)
+  Media carga (C0)        0.959       2.273    1.37x        1502     4.64x         2091 (1.24x)
+
+== 4. Contraste: normativa vs lancha ==
+  Fb_geom OM 5/03 Ap. I 2.3                 =   323.6 mm
+  4-17 4.3.1.2 (costera) 75 Lw + 230       =  1692.5 mm  (fb de proa, Ppr)  -> RIGE la 4-17 (x5.2 la de 5/03)
+  Real (plena carga, centro x 10.36)        =    1511 mm  = 4.7 x Fb_geom ; (Ppr) 2135 mm = 1.26 x 4-17
+  7.2: Fb >= 50 mm: cumple
+
+  Calado medio maximo (a Lw/2, con el asiento +7,4 cm de plena carga) que permite cada criterio:
+    Fb_geom 5/03 (D - Fb) en el centro         T_m,max = 2.139 m
+    Altura de proa 2.4.2 (deck FP - H_B)       T_m,max = 1.612 m
+    4-17 4.3.1.2 en Ppr (zd(Ppr) - 1,6925)     T_m,max = 1.394 m
+  -> limita: 4-17 4.3.1.2 en Ppr (zd(Ppr) - 1,6925): 1.394 m. Calado de plena carga 0,952 m: margen 0.442 m (46 %); en Delta de casco desnudo sin asiento: 68.9 t vs 32,9 t.
+  Sec. 7.1 de 5/03: FB >= D - T_esc ; D - T_est ; D - T_cmp ; Fb_geom: el calado maximo de francobordo es el MENOR de {D - Fb_geom = 2.137 m (en el centro), T_esc [C3], T_est [C1.3.5, A4], T_cmp [avería, C1.1.6], regla de proa}.
+  Hoy son numericos solo (D - Fb_geom) y las reglas de proa; T_est/T_cmp/T_esc dependen de A4/C3. Condicion de diseno: T_proyecto (0,952 m) <= min(T_est, T_cmp, T_esc).
+  Aplicabilidad (F40 4.1, 4.2, 4.4.2): L >= 18 m no exenta; 4.2 (sin carga ni pasajeros) = exenta de MARCAS, no de Sec. 7; 4.4.2: naves de gran velocidad: criterio de la Prefectura 'en lugar del geometrico' [NV: lo decide la Prefectura]. => Se verifica el geometrico (conservador) y se adoptan marcas (A3-123/133).
+
+== 5. Marca de francobordo: OM 5/03 (centro de L) vs HSC 2.9 (centro de flotacion) ==
+Plena carga (flotacion de proyecto HSC 1.4.21 = peso operacional maximo, Delta 32,908 t; Tpp 0.989, Tpr 0.915, asiento 0.217 gr por popa): LCF = 7.776 m desde Ppp (upright a T 0,952: 7.883)
+  HSC 2.9.2.1: anillo Ø ext 300 mm, ancho 25 mm, cortado por linea horizontal 450 x 25 mm con borde superior por el centro del anillo; centro en la abscisa del centro de flotacion y a la altura de la flotacion de proyecto. 2.9.2.2: barra de referencia 300 x 25 mm en el mismo x; 2.9.2.3: relacionada con la cubierta mas alta en el costado; 2.9.2.4: marca de la Autoridad <= 4 iniciales 115 x 75 mm junto al anillo; 2.9.2.5: blanco/amarillo s/ fondo oscuro, negro s/ claro.
+  (A) HSC 2.9: x = 7.78 m; centro del anillo z = T(x) = 0.959 m; barra de referencia (cubierta en el costado) borde superior z = 2.454 m (+ trancanil); franco entre ambas = 1495 mm
+  (B) OM 5/03 8.3-8.4.1 + Anexo 1: x = 10.36 m (centro de L); linea de cubierta 300 x 25 mm con borde superior en z = 2.455 m (cubierta en el costado; 8.3: 'en el centro del buque, a cada banda'); disco Ø 300 con trazo 25, linea horizontal 450 x 25, lineas de carga 230 x 25 a 350 mm del centro del disco (Anexo 1, cotas en cm); centro del disco en z = T_LL.
+      T_LL propuesto = calado de proyecto en x_c = 0.950 m (plena carga, A4) => FB asignado = 1511 mm (borde sup. de la linea de cubierta incl. trancanil a centro del disco) >= Fb_geom 324 mm; 5/03 9.1: el FB va al CNSN / Documento de asignacion.
+      OJO: asignar el FB MINIMO Fb_geom pondria el disco en z = 2.137 m: ABSURDO operativo para una lancha de planeo (casi a nivel de cubierta); el limite real es T_est/T_cmp (A4). Se asigna el de proyecto, y se declara que no se debe superar.
+  Chine (pantoque) en x_lcf = 0.939 m; en x_c = 0.815 m. El anillo (radio 0,150) cubre z 0.809-1.109 (A) / 0.800-1.100 (B):
+    A: borde inferior del anillo BAJO el pantoque en 129 mm  -> el anillo se corta con la arista del pantoque
+    B: borde inferior del anillo BAJO el pantoque en 15 mm  -> el anillo se corta con la arista del pantoque
+  Distancia entre (A) y (B) = 2.58 m: dos juegos de marcas solo si la Prefectura exige ambos; recomendacion: UNA marca de francobordo (disco) en x_lcf (HSC 2.9, nave de gran velocidad) y, si 5/03 se exige literal, la linea de cubierta 300 x 25 en x_c; confirmar con la catedra [NV].
+  Cinton perimetral: z desde (cubierta - 0,45) hasta (cubierta + 0,05) => en x_lcf z 2.00-2.50, en x_c z 2.00-2.50: NO interfiere con el disco (z ~0,95) pero la linea de cubierta/barra de referencia en el borde de cubierta SI cae sobre el cinton: dejar una ventana de 0,30 m o pintarla sobre el cinton (A3-123 R3).

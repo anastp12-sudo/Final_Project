@@ -638,11 +638,16 @@
  "marca_francobordo": {
   "x": 10.356,
   "z_linea_cubierta": 2.455,
-  "z_centro_disco_provisorio": 1.1,
+  "z_centro_disco": 0.95,
+  "x_LCF_HSC": 7.776,
+  "Fb_geom_mm": 323.6,
+  "L_fb": 19.913,
+  "D_fb": 2.461,
+  "H_B_proa": 1.66,
   "disco_mm": 300,
   "linea_mm": "450 x 25",
   "linea_cubierta_mm": "300 x 25",
-  "nota": "T_LL provisorio y dimensiones LL66 [NV]; F32 8.3"
+  "nota": "A3-141/142: formula 5/03 Ap.I 2.3 verificada (F40); T_LL = calado de proyecto plena carga; anillo HSC 2.9 en LCF cae bajo el pantoque"
  },
  "transposicion": {
   "x_a": 0.0,
@@ -682,6 +687,12 @@
   "esq_marcas_transposicion.png",
   "tanques_listado.csv",
   "aberturas_c1.csv",
-  "marcas_tabla.csv"
+  "marcas_tabla.csv",
+  "esq_marcado_perfil.png",
+  "esq_marcado_popa.png",
+  "compartimentos_143.csv",
+  "averias_143.csv",
+  "aberturas_hsc_142.csv",
+  "francobordo_141.json"
  ]
 }

@@ -61,7 +61,7 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, "kn_cruzadas.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rowsk[0].keys())); w.writeheader(); w.writerows(rowsk)
     # ---------- KG critico ----------
-    aber, _ = G.aberturas(); noest = [a for a in aber if a["clase"] in ("N", "FALTA") and not a["id"].startswith("E3_TOMA")]
+    aber, _ = G.aberturas(); noest = [a for a in aber if a["clase"] in ("N", "FALTA") and not a["id"].startswith("E3_ESCAPE")]; gas = [a for a in aber if a["id"].startswith("E3_ESCAPE")]       # A4-112: la salida de gases (cota 1,5 m, solo propuesta de A3) se informa aparte: ERA la causa de theta_f 40/12,9/5,5 gr a 55/60/69 t (no el llenado)
     xs_b = np.linspace(0.0, c.x_top, 85); borde = [(float(x), float(c.hd(x)), float(c.zd(x))) for x in xs_b]
     P("\n[4] KG critico por desplazamiento (KG virtual = KG + SL/Delta, incluye superficie libre); cada criterio por biseccion sobre KGv con KN de [3] (Pchip a 0,25 gr)")
     P(f"{'Delta t':>8s} {'T m':>6s} {'thcub':>6s} {'thf':>6s} {'lw1':>6s} | " + " ".join(f"{k:>7s}" for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7")) + " | KGv max  rige")
@@ -75,6 +75,7 @@ if __name__ == "__main__":
             ang = [a for a in R.angulo_inundacion(M, cv, [(ab["x0"], ab["ymax"], ab["z"]), (ab["x1"], ab["ymax"], ab["z"])]) if a is not None]
             if ang: fl.append(min(ang))
         th_f = min(fl) if fl else None
+        ag = [a_ for ab in gas for a_ in R.angulo_inundacion(M, cv, [(ab["x0"], ab["ymax"], ab["z"])]) if a_ is not None]; th_gas = min(ag) if ag else None
         e0 = M.equilibrio(D/RHO, lcg, 0.0, guess=(T0, 0.0)); h = M.hidro(e0["T"], e0["th"]); KMt = h["KMt"]
         Aw, zc, Zw, _ = G.viento(c, e0["T"], e0["th"]); lw1 = 504.0*Aw*Zw/(9810.0*D)
         def crit(KGv):
@@ -85,21 +86,24 @@ if __name__ == "__main__":
         for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7"):
             lo, hi = 1.0, 6.0
             if crit(hi)[k]: lim[k] = None; continue
+            if not crit(lo)[k]: lim[k] = float("nan"); continue      # A4-112: no cumple ni con KGv = 1,0 m (p. ej. theta_f < 30 gr trunca las areas): antes devolvia el piso 1,0 (fila anomala)
             for _ in range(40):
                 mid = 0.5*(lo+hi)
                 if crit(mid)[k]: lo = mid
                 else: hi = mid
             lim[k] = lo
-        gov = min((k for k in lim if lim[k] is not None), key=lambda k: lim[k]); kgm = lim[gov]
-        P(f"{D:8.1f} {e0['T']:6.3f} {th_deck:6.1f} {th_f:6.1f} {lw1:6.3f} | " + " ".join(f"{lim[k]:7.3f}" if lim[k] else "    >6 " for k in lim) + f" | {kgm:6.3f}   {gov}")
-        rowsg.append(dict(Delta_t=D, LCG_ref=round(lcg, 3), T_m=round(e0["T"], 4), KMt=round(KMt, 3), theta_cubierta=round(th_deck, 1), theta_f=round(th_f, 1), lw1=round(lw1, 4), **{f"KGv_max_{k}": (round(v, 3) if v else None) for k, v in lim.items()}, KGv_max=round(kgm, 3), rige=gov))
+        gov = min((k for k in lim if lim[k] is not None and lim[k] == lim[k]), key=lambda k: lim[k], default=None)
+        kgm = lim[gov] if gov else float("nan")
+        if any(v_ is not None and v_ != v_ for v_ in lim.values()): gov = (gov or "") + " [n/c por theta_f]"
+        P(f"{D:8.1f} {e0['T']:6.3f} {th_deck:6.1f} {th_f:6.1f} {lw1:6.3f} | " + " ".join(f"{lim[k]:7.3f}" if lim[k] and lim[k] == lim[k] else ("   n/c " if lim[k] is not None else "    >6 ") for k in lim) + f" | {kgm:6.3f}   {gov}")
+        rowsg.append(dict(Delta_t=D, LCG_ref=round(lcg, 3), T_m=round(e0["T"], 4), KMt=round(KMt, 3), theta_cubierta=round(th_deck, 1), theta_f=round(th_f, 1), theta_escape_gases_z1p5=(round(th_gas, 1) if th_gas else ">90"), lw1=round(lw1, 4), **{f"KGv_max_{k}": (round(v, 3) if v and v == v else ("n/c" if v is not None else None)) for k, v in lim.items()}, KGv_max=round(kgm, 3), rige=gov))
     with open(os.path.join(OUT, "kg_critico.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rowsg[0].keys())); w.writeheader(); w.writerows(rowsg)
     # Delta en que KGv max = 1,85 m (KG maximo de las condiciones operativas): estabilidad no limita el calado hasta ese Delta (T_est de C1.3.5, supuesto: KG ~ 1,85 m a mayor carga)
-    Dd = np.array([r["Delta_t"] for r in rowsg]); Kk = np.array([r["KGv_max"] for r in rowsg]); Tt = np.array([r["T_m"] for r in rowsg]); thf = np.array([r["theta_f"] for r in rowsg])
+    Dd = np.array([r["Delta_t"] for r in rowsg]); Kk = np.array([r["KGv_max"] if isinstance(r["KGv_max"], float) and r["KGv_max"] == r["KGv_max"] else 0.0 for r in rowsg]); Tt = np.array([r["T_m"] for r in rowsg]); thf = np.array([r["theta_f"] for r in rowsg])
     bad = np.where(Kk < 1.85)[0]
     if len(bad):
-        i0 = bad[0]; P(f"  T_est (C1.3.5, propuesta): con KG 1,85 m todos los criterios se cumplen hasta Delta {Dd[i0-1]:.0f} t (T {Tt[i0-1]:.3f} m; theta_f {thf[i0-1]:.1f} gr, K7 KGmax {Kk[i0-1]:.2f}); a {Dd[i0]:.0f} t (T {Tt[i0]:.3f} m) theta_f cae a {thf[i0]:.1f} gr: LIMITA el llenado/venteo propuesto de combustible (y 2,7; z 2,93) y no la estabilidad de forma. Con theta_f >= 40 gr el limite pasa a ~55 t (T ~1,23 m)")
+        i0 = bad[0]; P(f"  T_est (C1.3.5, propuesta): con KG 1,85 m todos los criterios se cumplen hasta Delta {Dd[i0-1]:.0f} t (T {Tt[i0-1]:.3f} m; theta_f {thf[i0-1]:.1f} gr, K7 KGmax {Kk[i0-1]:.2f}); a {Dd[i0]:.0f} t (T {Tt[i0]:.3f} m) theta_f cae a {thf[i0]:.1f} gr: LIMITA la abertura no estanca mas baja (llenado/venteo de A3-134: x 3,5/4,2, |y| 1,95, z 2,935/3,077) o el KG critico (ver filas con n/c) [A4-112]")
     P("  KG de las condiciones operativas (A4-99; virtual con SL): L0 1,788 | C1 1,787 | C2 1,802 | C3 1,756 | C4 1,824 | C5 1,844 | C6 1,793 | C7 1,818 | C8 1,815 | H1 1,850; maximo 1,850 m")
     # ---------- sensibilidad del balance phi1 (K7) en C5 (menor GM) y C1 ----------
     P("\n[5] K7: sensibilidad al angulo de balance phi1 (HSC A8 1.1 da 15 gr; IS 2.3 fuera de rango): b/a y phi1 limite (b = a)")

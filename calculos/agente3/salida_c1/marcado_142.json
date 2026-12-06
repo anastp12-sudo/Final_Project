@@ -1,0 +1,145 @@
+{
+ "placas": [
+  {
+   "id": "NOMBRE_POPA",
+   "texto": "NOMBRE (n letras = 6, ancho ~ 0.72 m)",
+   "vista": "popa/espejo",
+   "x": 0.0,
+   "y0": -0.36,
+   "y1": 0.36,
+   "z0": 1.88,
+   "z1": 2.03,
+   "H": 0.15
+  },
+  {
+   "id": "PUERTO_POPA",
+   "texto": "BAHIA BLANCA [EST; puerto a definir]",
+   "vista": "popa/espejo",
+   "x": 0.0,
+   "y0": -0.6240000000000001,
+   "y1": 0.6240000000000001,
+   "z0": 1.66,
+   "z1": 1.78,
+   "H": 0.12
+  },
+  {
+   "id": "MATRICULA_ESTRIBOR",
+   "texto": "N\u00b0 matricula (5 cifras, ancho ~ 0.28 m)",
+   "vista": "costado estribor",
+   "x0": 1.2,
+   "x1": 1.48,
+   "z0": 1.7,
+   "z1": 1.77,
+   "H": 0.07,
+   "banda": 1,
+   "angulo_costado_gr": 4.2,
+   "y_costado": 2.76,
+   "huelgo_cinton_m": 0.302,
+   "sobre_flotacion_m": 0.716
+  },
+  {
+   "id": "NOMBRE_AMURA_ESTRIBOR",
+   "texto": "NOMBRE",
+   "vista": "costado estribor",
+   "x0": 15.2,
+   "x1": 15.92,
+   "z0": 1.8,
+   "z1": 1.95,
+   "H": 0.15,
+   "banda": 1,
+   "angulo_costado_gr": -15.5,
+   "y_costado": 1.95,
+   "huelgo_cinton_m": 0.283,
+   "sobre_flotacion_m": 0.87
+  },
+  {
+   "id": "MATRICULA_BABOR",
+   "texto": "N\u00b0 matricula (5 cifras, ancho ~ 0.28 m)",
+   "vista": "costado babor",
+   "x0": 1.2,
+   "x1": 1.48,
+   "z0": 1.7,
+   "z1": 1.77,
+   "H": 0.07,
+   "banda": -1,
+   "angulo_costado_gr": 4.2,
+   "y_costado": 2.76,
+   "huelgo_cinton_m": 0.302,
+   "sobre_flotacion_m": 0.716
+  },
+  {
+   "id": "NOMBRE_AMURA_BABOR",
+   "texto": "NOMBRE",
+   "vista": "costado babor",
+   "x0": 15.2,
+   "x1": 15.92,
+   "z0": 1.8,
+   "z1": 1.95,
+   "H": 0.15,
+   "banda": -1,
+   "angulo_costado_gr": -15.5,
+   "y_costado": 1.95,
+   "huelgo_cinton_m": 0.283,
+   "sobre_flotacion_m": 0.87
+  }
+ ],
+ "aberturas_portillos": [
+  {
+   "id": "S_VENT_E",
+   "tipo": "abrible",
+   "x": 11.5,
+   "z_inf": 3.35,
+   "T": 0.9453589743589744,
+   "requerido": 1.9453589743589745,
+   "margen": 1.4046410256410256,
+   "cumple": true
+  },
+  {
+   "id": "S_VENT_B",
+   "tipo": "abrible",
+   "x": 11.5,
+   "z_inf": 3.35,
+   "T": 0.9453589743589744,
+   "requerido": 1.9453589743589745,
+   "margen": 1.4046410256410256,
+   "cumple": true
+  },
+  {
+   "id": "VENT_FIJA_E",
+   "tipo": "fijo",
+   "x": 7.5,
+   "z_inf": 3.55,
+   "T": 0.9605384615384616,
+   "requerido": 1.9605384615384616,
+   "margen": 1.5894615384615383,
+   "cumple": true
+  },
+  {
+   "id": "VENT_FIJA_B",
+   "tipo": "fijo",
+   "x": 7.5,
+   "z_inf": 3.55,
+   "T": 0.9605384615384616,
+   "requerido": 1.9605384615384616,
+   "margen": 1.5894615384615383,
+   "cumple": true
+  },
+  {
+   "id": "PARABRISAS",
+   "tipo": "fijo",
+   "x": 13.0,
+   "z_inf": 3.8,
+   "T": 0.9396666666666667,
+   "requerido": 1.9396666666666667,
+   "margen": 1.8603333333333332,
+   "cumple": true
+  }
+ ],
+ "x_anillo_libre_pantoque": 11.0,
+ "letras": {
+  "eslora_LOA": 21.0,
+  "letras_m": 0.15,
+  "numeros_m": 0.07,
+  "puerto_m": 0.12
+ }
+}

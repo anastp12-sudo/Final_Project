@@ -32,8 +32,8 @@ def viento(c, T, th=0.0, Lw=19.5, A_casilla=None, mastil=(1.0, 6.2)):
     A = Ah + Ac + Am; zc = (Ah*zh + Ac*zcas + Am*zm)/A
     return A, zc, zc - T/2, dict(A_casco=Ah, z_casco=zh, A_casilla=Ac, z_casilla=zcas, A_mastil=Am, z_mastil=zm)
 
-def aberturas(path=os.path.join(A3, "salida_c1", "aberturas.csv")):
-    """Lee aberturas.csv (A3-125). Devuelve lista de dict(id, clase, x0, x1, ymax, z, estado) para las filas con coordenadas; agrega la salida de gases (propuesta A3: x 0, |y| 1,1, z >= 1,5)."""
+def aberturas(path=os.path.join(A3, "salida_c1", "aberturas_c1.csv")):
+    """Lee aberturas_c1.csv (A3-134, posiciones vigentes de C1 ronda 3; antes aberturas.csv de A3-125, con la boca de llenado provisoria y 52,5-59 gr [A4-112 corrige]). Devuelve lista de dict(id, clase, x0, x1, ymax, z, estado) para las filas con coordenadas; agrega la salida de gases (propuesta A3: x 0, |y| 1,1, z >= 1,5)."""
     out = []; sin = []
     for r in csv.DictReader(open(path, encoding="utf-8")):
         try:

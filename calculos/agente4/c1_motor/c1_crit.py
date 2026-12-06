@@ -47,22 +47,22 @@ def meteorologico(phi, gz, lw1, theta_f, theta_deck, phi1=15.0, tope=50.0):
 def evaluar(phi, gz, GM, theta_f, theta_deck, wind=None, tcg=0.0):
     """Devuelve lista de (K, descripcion, exigido (str), obtenido (str), margen, cumple) y dict de valores."""
     R = []; v = {}
-    R.append(("K1", "GM corregida por SL", ">= 0,15 m", f"{GM:.3f} m", GM-0.15, GM >= 0.15)); v["GM"] = GM
+    R.append(("K1", "GM corregida por SL [HSC A8 1.6 V]", ">= 0,15 m", f"{GM:.3f} m", GM-0.15, GM >= 0.15)); v["GM"] = GM
     g30 = float(np.interp(30.0, phi, gz)); v["GZ30"] = g30
-    R.append(("K2", "GZ a 30 gr", ">= 0,20 m", f"{g30:.3f} m", g30-0.20, g30 >= 0.20))
+    R.append(("K2", "GZ a 30 gr [HSC A8 1.4 V]", ">= 0,20 m", f"{g30:.3f} m", g30-0.20, g30 >= 0.20))
     pm, gm_ = gzmax(phi, gz); v["phi_GZmax"], v["GZmax"] = pm, gm_
-    R.append(("K3", "Angulo de GZmax", ">= 25 gr (1/16-IS; HSC 15 gr)", f"{pm:.0f} gr (GZmax {gm_:.3f} m)", pm-25.0, pm >= 25.0))
+    R.append(("K3", "Angulo de GZmax [HSC A8 1.5 V]", ">= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo)", f"{pm:.0f} gr (GZmax {gm_:.3f} m; IS 25 gr: {'cumple' if pm >= 25 else 'NO'})", pm-15.0, pm >= 15.0))
     th_lim = min(40.0, theta_f) if theta_f is not None else 40.0
     A30 = area(phi, gz, 0, 30); ex4 = 0.055 if pm >= 30 else 0.055 + 0.001*(30-pm)
-    v["A0_30"] = A30; R.append(("K4", "Area GZ 0-30 gr", f">= {ex4:.3f} m.rad", f"{A30:.4f} m.rad", A30-ex4, A30 >= ex4))
+    v["A0_30"] = A30; R.append(("K4", "Area GZ 0-30 gr [HSC A8 1.2 V]", f">= {ex4:.3f} m.rad", f"{A30:.4f} m.rad", A30-ex4, A30 >= ex4))
     A3040 = area(phi, gz, 30, th_lim); v["A30_40"] = A3040
-    R.append(("K5", "Area GZ 30-40 gr" + ("" if th_lim >= 40 else f" (hasta thf {th_lim:.1f})"), ">= 0,030 m.rad", f"{A3040:.4f} m.rad", A3040-0.03, A3040 >= 0.03))
+    R.append(("K5", "Area GZ 30-40 gr [HSC A8 1.3 V]" + ("" if th_lim >= 40 else f" (hasta thf {th_lim:.1f})"), ">= 0,030 m.rad", f"{A3040:.4f} m.rad", A3040-0.03, A3040 >= 0.03))
     A040 = area(phi, gz, 0, th_lim); v["A0_40"] = A040
-    R.append(("K6", "Area GZ 0-40 gr" + ("" if th_lim >= 40 else f" (hasta thf {th_lim:.1f})"), ">= 0,090 m.rad", f"{A040:.4f} m.rad", A040-0.09, A040 >= 0.09))
+    R.append(("K6", "Area GZ 0-40 gr [IS Code 2008, NO HSC]" + ("" if th_lim >= 40 else f" (hasta thf {th_lim:.1f})"), ">= 0,090 m.rad", f"{A040:.4f} m.rad", A040-0.09, A040 >= 0.09))
     if wind is not None:
         w = meteorologico(phi, gz - abs(tcg)*np.cos(np.radians(phi)) + 0*phi, wind["lw1"], theta_f, theta_deck); v["K7"] = w
         if w.get("phi0") is None or "phi_c1" not in w:
             R.append(("K7", "Meteorologico", "b >= a; phi0 <= min(16, 0,8 thcub)", w.get("motivo", ""), -1, False))
         else:
-            R.append(("K7", "Meteorologico (HSC A8 1.1; balance 15 gr; 504 Pa)", f"phi0 <= {w['lim0']:.1f} gr y b >= a", f"phi0 {w['phi0']:.1f} gr; a {w['a']:.4f}, b {w['b']:.4f} m.rad (b/a {w['b']/w['a']:.2f})", w["b"]-w["a"], w["ok"]))
+            R.append(("K7", "Meteorologico [HSC A8 1.1 V; balance 15 gr; 504 Pa]", f"phi0 <= {w['lim0']:.1f} gr y b >= a", f"phi0 {w['phi0']:.1f} gr; a {w['a']:.4f}, b {w['b']:.4f} m.rad (b/a {w['b']/w['a']:.2f})", w["b"]-w["a"], w["ok"]))
     return R, v

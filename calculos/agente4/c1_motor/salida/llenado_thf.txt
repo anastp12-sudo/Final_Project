@@ -1,0 +1,25 @@
+Angulo de inundacion [gr] de la boca de llenado y del venteo de combustible, por condicion y tratamiento del asiento
+cond  tratamiento                       llenado   venteo  asiento a ese angulo (gr, + popa)
+C1    asiento LIBRE (adoptado)             76.4     76.7  -2.04
+C1    asiento fijo adrizado +0.215         68.4     70.3  +0.21
+C1    asiento fijo 0                       69.1     70.9  +0.00
+C2    asiento LIBRE (adoptado)             76.8     77.1  -2.03
+C2    asiento fijo adrizado +0.234         68.8     70.7  +0.23
+C2    asiento fijo 0                       69.5     71.3  +0.00
+C3    asiento LIBRE (adoptado)             77.6     77.8  -2.01
+C3    asiento fijo adrizado +0.273         69.4     71.4  +0.27
+C3    asiento fijo 0                       70.3     72.1  +0.00
+C4    asiento LIBRE (adoptado)             81.2     80.8  -2.59
+C4    asiento fijo adrizado -0.033         71.6     73.2  -0.03
+C4    asiento fijo 0                       71.5     73.2  +0.00
+C5    asiento LIBRE (adoptado)             84.8     83.9  -3.04
+C5    asiento fijo adrizado -0.262         74.0     75.4  -0.26
+C5    asiento fijo 0                       73.1     74.7  +0.00
+C6    asiento LIBRE (adoptado)             85.7     84.7  -3.03
+C6    asiento fijo adrizado -0.229         74.8     76.1  -0.23
+C6    asiento fijo 0                       74.0     75.5  +0.00
+C7    asiento LIBRE (adoptado)             87.3     86.1  -3.13
+C7    asiento fijo adrizado -0.271         76.0     77.2  -0.27
+C7    asiento fijo 0                       75.1     76.5  +0.00
+
+Conclusion: el asiento libre es el correcto (equilibrio V y LCB = LCG a cada escora; a ~75 gr la lancha trimea por proa ~2 gr, que sumerge MENOS la boca de popa x 3,5). El valor de A3 (69,0/70,9 gr) es con asiento fijo adrizado y subestima el angulo ~7 gr; A7 (76,9) coincide con el motor a +-0,5 gr (paso 1 gr). El angulo vigente para el cuadernillo es el del motor (inundacion.csv).

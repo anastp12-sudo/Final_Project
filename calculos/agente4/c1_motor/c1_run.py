@@ -64,7 +64,7 @@ if __name__ == "__main__":
             ang = [a for a in angulo_inundacion(Ma, cA, pts) if a is not None]; fl[ab["id"]] = (min(ang) if ang else None, ab["clase"])
             INU.append(dict(cond=cid, id=ab["id"], clase=ab["clase"], estado=ab["estado"], phi_inund=(round(min(ang), 1) if ang else ">90")))
         INU.append(dict(cond=cid, id="BORDE_CUBIERTA (trancanil)", clase="-", estado="casco", phi_inund=round(th_deck, 1)))
-        noest = [v[0] for k, v in fl.items() if v[1] in ("N", "FALTA") and v[0] is not None and not k.startswith("E3_TOMA")]
+        noest = [v[0] for k, v in fl.items() if v[1] in ("N", "FALTA") and v[0] is not None]
         th_f = min(noest) if noest else None                        # aberturas no estancas (incl. propuestas FALTA): llenado/venteo de combustible, escape
         th_f_N = min([v[0] for k, v in fl.items() if v[1] == "N" and v[0] is not None], default=None)    # solo las del AG v13 (hongos)
         th_f_W = min([v[0] for k, v in fl.items() if v[1] in ("W",) and v[0] is not None], default=None)
@@ -85,7 +85,7 @@ if __name__ == "__main__":
                 # GZ con TCG>0 empieza negativo en 0: primer cruce ascendente
                 pe = K.cruce_asc(phi, gzt, -1.0)
                 ok9 = (pe is not None) and pe <= 5.0 and pe < th_deck
-                Rk.append(("K9", "Escora estatica por personas/izado", "<= 5 gr y borde de cubierta fuera del agua", f"{pe:.2f} gr (borde se sumerge a {th_deck:.1f} gr)", 5.0-(pe or 99), ok9)); v["escora_K9"] = pe
+                Rk.append(("K9", "Escora estatica por personas/izado [CRITERIO PROPIO A4, no normativo]", "<= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica)", f"{pe:.2f} gr (borde se sumerge a {th_deck:.1f} gr)", 5.0-(pe or 99), ok9)); v["escora_K9"] = pe
             for k, desc, ex, ob, mg, ok in Rk:
                 CR.append(dict(cond=cid, var=var, K=k, criterio=desc, exigido=ex, obtenido=ob, margen=round(float(mg), 4), cumple="SI" if ok else "NO"))
             if var == "A": cd["res_A"] = (Rk, v)
@@ -94,7 +94,7 @@ if __name__ == "__main__":
         tf = f"{th_f:.1f}" if th_f else ">90"
         K8ok = (th_f is None) or th_f >= 40.0
         for var in ("A", "B"):
-            CR.append(dict(cond=cid, var=var, K="K8", criterio="Angulo de inundacion thf (aberturas no estancas)", exigido=">= 40 gr (si no, K5/K6/K7 se acotan a thf)", obtenido=f"thf {tf} gr (hongos AG v13: {th_f_N if th_f_N else '>90'}; puertas/ventanas W: {th_f_W:.1f}; borde cubierta {th_deck:.1f})", margen=round((th_f or 90)-40, 2), cumple="SI" if K8ok else "NO"))
+            CR.append(dict(cond=cid, var=var, K="K8", criterio="Angulo de inundacion thf (aberturas no estancas) [margen propio A4; HSC A8 1.3 solo acota areas]", exigido=">= 40 gr (propio; si no, K5/K6/K7 se acotan a thf)", obtenido=f"thf {tf} gr (hongos AG v13: {th_f_N if th_f_N else '>90'}; puertas/ventanas W: {th_f_W:.1f}; borde cubierta {th_deck:.1f})", margen=round((th_f or 90)-40, 2), cumple="SI" if K8ok else "NO"))
         P(f"{cid:7s} W {cd['W']:7.3f} KGv {KGv:.3f} GMc {GM:.3f} (KMt motor {h['KMt']:.3f} vs C0 {cd['KMt']:.3f}) T {e0['T']:.4f} (C0 {cd['T']:.4f}) trim {e0['th']:+.3f} (C0 {cd['th']:+.3f}) | thcub {th_deck:.1f} thf {tf} | A_viento {Aw:.1f} Z {Zw:.2f} lw1 {lw1:.3f}")
     # tablas
     def wcsv(name, rows_):

@@ -144,7 +144,9 @@ P("\nCoherencia de personas: centro de las 11 en butacas (x, y) vs agregado v13 
 mx = sum((M_PRAC if p in PRAC else M_TRIP)*BUT[p][0] for p in PRAC+TRIP)/1.015; my = sum((M_PRAC if p in PRAC else M_TRIP)*BUT[p][1] for p in PRAC+TRIP)/1.015
 P(f"  butacas: x {mx:.3f} m (dif {mx-9.9:+.3f} m = {1.015*(mx-9.9)/32.9*100:.2f} cm de LCG), y {my:+.4f} m (T1 estribor 1,175; T2/T3 babor)")
 P("Puestos en el borde (x, y, z): proa " + "; ".join(f"({a:.1f},{b:.2f},{c:.2f})" for a, b, c in B_PROA[:4]) + " ... popa " + "; ".join(f"({a:.1f},{b:.2f},{c:.2f})" for a, b, c in B_POP[:2]))
-P("Momento escorante de 1 practico en el borde de proa: %.3f t.m; 4: %.3f; 8+1: %.3f" % (M_PRAC*B_PROA[0][1], M_PRAC*sum(b[1] for b in B_PROA[:4]), sum((M_PRAC if i < 8 else M_TRIP)*b[1] for i, b in enumerate(B_PROA))))
+# A4-112 (errata A7 C1-V15): el momento escorante de mover un practico de su butaca al borde es m*(y_borde - y_butaca); antes 1 practico = m*y_borde = 0,226 (omitia la butaca P1 en y -1,025 -> 0,324)
+mom = lambda n: sum(M_PRAC*(B_PROA[i][1] - BUT[PRAC[i]][1]) for i in range(n))
+P("Momento escorante (de la butaca al borde de proa, m*(y_borde - y_butaca)): 1 practico %.3f t.m; 4: %.3f; 8: %.3f (E3 mueve solo 8 puestos B_PROA: el 9.o, T3, no se mueve, ver A4-112)  [A4-99 decia 0,226 para 1 (errata, solo m*y_borde)]" % (mom(1), mom(4), mom(8)))
 open(os.path.join(OUT, "c1_condiciones.txt"), "w", encoding="utf-8").write("\n".join(L))
 with open(os.path.join(OUT, "c1_condiciones_items.csv"), "w", newline="", encoding="utf-8") as f:
     w_ = csv.DictWriter(f, fieldnames=list(items_csv[0].keys())); w_.writeheader(); w_.writerows(items_csv)

@@ -102,10 +102,10 @@ for m in MK:
     xm, d = f(m['x']), f(m['z'])
     ax.plot([xm - 0.12, xm + 0.12], [d, d], 'g', lw=3); ax.text(xm + 0.18, d - 0.05, m['cifra'], fontsize=6, color='g')
 ax.text(0.2, 1.65, 'MARCAS POPA\n(espejo, |y| 0,90,\nx_a = 0,00)', fontsize=7, color='g'); ax.text(16.2, 1.65, 'MARCAS PROA\n(costado, x_f = 16,00;\n3,50 m a popa de Ppr)', fontsize=7, color='g')
-Lfb = 19.913; xmid = float(c.x_stem(0.85 * 2.45)) - Lfb / 2; zdk = float(c.zd(xmid))
-ax.add_patch(Circle((xmid, 1.10), 0.15, fill=False, ec='darkorange', lw=1.5)); ax.plot([xmid - 0.225, xmid + 0.225], [1.10, 1.10], 'darkorange', lw=1.5)
+FBJ = json.load(open(os.path.join(OUT, 'francobordo_141.json'))); xmid = FBJ['x_c']; zdk = FBJ['zd_centro']; TLL = FBJ['z_wl_centro']
+ax.add_patch(Circle((xmid, TLL), 0.15, fill=False, ec='darkorange', lw=1.5)); ax.plot([xmid - 0.225, xmid + 0.225], [TLL, TLL], 'darkorange', lw=1.5)
 ax.plot([xmid - 0.15, xmid + 0.15], [zdk, zdk], 'darkorange', lw=3)
-ax.annotate(f'marca de francobordo (disco Ø300 + linea 450x25; T_LL 1,10 PROVISORIO [NV]) x = {xmid:.2f}', (xmid, 1.10), (xmid + 0.6, 0.15), arrowprops=dict(arrowstyle='->', lw=0.6), fontsize=7, color='darkorange')
+ax.annotate(f'marca de francobordo 5/03 (A3-141/142): disco Ø300 + linea 450x25, T_LL = calado de proyecto {TLL:.3f}; x = {xmid:.2f}', (xmid, TLL), (xmid + 0.6, 0.15), arrowprops=dict(arrowstyle='->', lw=0.6), fontsize=7, color='darkorange')
 ax.annotate('linea de cubierta 300x25 (borde sup. en z cubierta)', (xmid, zdk), (xmid + 0.6, zdk + 0.8), arrowprops=dict(arrowstyle='->', lw=0.6), fontsize=7, color='darkorange')
 ax.annotate('hélice: punta z = -0,298 -> calado a hélice = lectura + 0,30', (1.3, -0.298), (3.0, -0.5), arrowprops=dict(arrowstyle='->', lw=0.6), fontsize=7)
 ax.text(0.0, 5.2, 'Ppp', color='r', fontsize=8); ax.text(Lw, 5.2, 'Ppr', color='r', fontsize=8)
@@ -116,15 +116,15 @@ form = ("TRANSPOSICION (calados medidos desde la linea base, asiento + por popa)
         "  entrada a tablas:  Delta = Delta_tab(T_m) + 100 t TPC (Lw/2 - LCF)/Lw   (o tabla Delta-LCG de A4)")
 ax.text(-0.6, 5.85, form, fontsize=7, family='monospace', va='top', bbox=dict(fc='white', ec='gray'))
 ax.set_xlim(-0.8, 21.5); ax.set_ylim(-0.8, 6.0); ax.set_aspect('equal'); ax.grid(alpha=0.2); ax.legend(fontsize=7, loc='lower right')
-ax.set_xlabel('x desde Ppp [m]'); ax.set_ylabel('z desde linea base [m]'); ax.set_title('C1.1.5 PERFIL: marcas de calado (29/71: aplicabilidad indeterminada, se adoptan), francobordo (provisorio) y croquis de transposicion. Esc. 1:50 [A5]')
+ax.set_xlabel('x desde Ppp [m]'); ax.set_ylabel('z desde linea base [m]'); ax.set_title('C1.1.5 PERFIL: marcas de calado (29/71 + HSC 2.7.8), francobordo (A3-141) y croquis de transposicion. Esc. 1:50 [A5]')
 fig.tight_layout(); fig.savefig(os.path.join(OUT, "esq_marcas_transposicion.png"), dpi=140); plt.close(fig)
 # ---------------- spec para A5
 spec = dict(descripcion='A3-135: datos de los esquemas de arreglo del cuadernillo C1 (para A5). Escala sugerida 1:50 en A3 apaisado.', ejes='x desde Ppp (+proa), y + estribor, z desde linea base [m]',
             aberturas=[{k: r[k] for k in ('id', 'clase', 'x0', 'x1', 'y0', 'y1', 'z_inf', 'brazola_m', 'phi_E', 'phi_B')} for r in AB],
             tanques=rows, marcas_calado=MK,
-            marca_francobordo=dict(x=round(xmid, 3), z_linea_cubierta=round(zdk, 3), z_centro_disco_provisorio=1.10, disco_mm=300, linea_mm='450 x 25', linea_cubierta_mm='300 x 25', nota='T_LL provisorio y dimensiones LL66 [NV]; F32 8.3'),
+            marca_francobordo=dict(x=round(xmid, 3), z_linea_cubierta=round(zdk, 3), z_centro_disco=round(TLL,3), x_LCF_HSC=round(FBJ['x_LCF'],3), Fb_geom_mm=round(FBJ['Fb_geom_mm'],1), L_fb=round(FBJ['L'],3), D_fb=round(FBJ['D_fb'],3), H_B_proa=round(FBJ['H_B'],3), disco_mm=300, linea_mm='450 x 25', linea_cubierta_mm='300 x 25', nota='A3-141/142: formula 5/03 Ap.I 2.3 verificada (F40); T_LL = calado de proyecto plena carga; anillo HSC 2.9 en LCF cae bajo el pantoque'),
             transposicion=dict(x_a=0.0, x_f=16.0, Lw=Lw, T_pp='d_a', T_pr='d_a + 1.21875*(d_f - d_a)', d_f='T_pp - 0.82051*t', delta_tab='Delta_tab(T_m) + 100*t*TPC*(Lw/2 - LCF)/Lw'),
             casing_tomas_E3=[dict(id=t['id'], **t['casing']) for t in J['c1_cambios']['tomas_aire_E3']],
-            archivos=['esq_planta_aberturas.png', 'esq_perfil_aberturas.png', 'esq_tanques.png', 'esq_marcas_transposicion.png', 'tanques_listado.csv', 'aberturas_c1.csv', 'marcas_tabla.csv'])
+            archivos=['esq_planta_aberturas.png', 'esq_perfil_aberturas.png', 'esq_tanques.png', 'esq_marcas_transposicion.png', 'tanques_listado.csv', 'aberturas_c1.csv', 'marcas_tabla.csv', 'esq_marcado_perfil.png', 'esq_marcado_popa.png', 'compartimentos_143.csv', 'averias_143.csv', 'aberturas_hsc_142.csv', 'francobordo_141.json'])
 json.dump(spec, open(os.path.join(OUT, "esquemas_c1_spec.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("OK", xmid, zdk)

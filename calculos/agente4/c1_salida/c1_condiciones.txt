@@ -38,4 +38,4 @@ C5 con KG +0.20 m (incertidumbre del peso en rosca, margen): GMc 2.116 m
 Coherencia de personas: centro de las 11 en butacas (x, y) vs agregado v13 (9,9; 0,0)
   butacas: x 9.745 m (dif -0.155 m = -0.48 cm de LCG), y -0.0565 m (T1 estribor 1,175; T2/T3 babor)
 Puestos en el borde (x, y, z): proa (14.0,2.38,3.50); (14.6,2.30,3.53); (15.2,2.20,3.56); (15.8,2.07,3.60) ... popa (1.2,2.45,3.42); (1.6,2.48,3.42)
-Momento escorante de 1 practico en el borde de proa: 0.226 t.m; 4: 0.850; 8+1: 1.671
+Momento escorante (de la butaca al borde de proa, m*(y_borde - y_butaca)): 1 practico 0.324 t.m; 4: 0.850; 8: 1.671 (E3 mueve solo 8 puestos B_PROA: el 9.o, T3, no se mueve, ver A4-112)  [A4-99 decia 0,226 para 1 (errata, solo m*y_borde)]

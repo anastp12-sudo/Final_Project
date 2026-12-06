@@ -1,4 +1,5 @@
-"""C1.4.1, 1.4.2, 1.4.4 (A4-109): prueba de inclinacion VIRTUAL con el modelo de A3-131 (4 pesos de 0,687 t; pendulos P1 L=4,6 m y P2 L=3,9 m; tubo en U L=2,8 m de control).
+"""C1.4.1, 1.4.2, 1.4.4 (A4-109, REHECHA en A4-115 segun la Ord. PNA 2/16 real, F41): 4 pesos de 0,687 t (A3-131); pendulos P1 L=4,6 m, P2 L=3,9 m, P3 L=3,0 m [propuesta A4: 2/16 recomienda 3, minimo 2] y tubo en U L=2,8 m de control.
+2/16: escora inicial <= 0,5 gr; escora 1-4 gr a cada banda; deflexion >= 15 cm; 8 movimientos con la secuencia de la fig. A1-4.3.2-1 (0, 1/3, 1, 2/3, 0, 2/3, 1, 1/3, 0 del momento maximo); tecnicos fuera del hueco del pendulo (A3-139: x 8,6 y +0,6; x 9,8 y -0,6; x 11,0 y 0).
 Metodo: (1) condicion de prueba = rosca L0 (C0 v13) + 3 trip. en butacas + 3 tecnicos + instrumentos + 4 pesos; equilibrio con el motor propio (V, LCG constantes, trim libre; n = 1601).
 (2) Para cada uno de los 9 estados (8 movimientos) se resuelve GZ(phi)=0 con KN del motor (no con tan phi = M/(Delta GM) lineal) -> lecturas 'verdaderas' de los pendulos d = L tan(phi).
 (3) Inversion como en una prueba real: GM = sum(w y)/(Delta tan phi) por regresion por el origen sobre los 9 estados, con KMt de tabla hidrostatica upright; KG = KMt - GM.
@@ -21,14 +22,14 @@ W0 = sum(i[1] for i in l0); LCG0 = sum(i[1]*i[2] for i in l0)/W0; KG0 = sum(i[1]
 M_T = CC.M_TRIP
 fijos = []
 for t in CC.TRIP: fijos.append((f"{t} tripulante en butaca", M_T, CC.BUT[t][0], CC.BUT[t][1], CC.Z_SENT))
-for k, x in enumerate((8.6, 9.2, 9.8)): fijos.append((f"tecnico {k+1} (crujia, de pie sobre piso de cabina)", 0.085, x, 0.0, 2.95+CC.Z_PIE))   # [EST] piso cabina z 2,95 (v13)
+for k, (x, yt) in enumerate(((8.6, 0.6), (9.8, -0.6), (11.0, 0.0))): fijos.append((f"tecnico {k+1} (de pie sobre piso de cabina, fuera del hueco ESC_SM; A3-139)", 0.085, x, yt, 2.95+CC.Z_PIE))   # [EST] piso cabina z 2,95 (v13)
 fijos.append(("instrumentos/plomadas/tubo U/cinta (0,05 t)", 0.050, 9.5, 0.0, 3.0))
 WP = 0.687   # t por peso de prueba (A3-131)
 XP = {"w1": 3.0, "w2": 14.3, "w3": 3.0, "w4": 14.3}
 ZP = {k: CC.cub(x, "z_cub")+0.30 for k, x in XP.items()}
-Y0 = {"w1": 2.2, "w2": 2.2, "w3": -2.2, "w4": -2.2}
-# secuencia A3-131: (peso movido, y destino)
-SEQ = [("w1", 0.0), ("w2", 0.0), ("w2", 2.2), ("w1", 2.2), ("w3", 0.0), ("w4", 0.0), ("w4", -2.2), ("w3", -2.2)]
+# A4-115: secuencia de la Ord. 2/16 (fig. A1-4.3.2-1): momento relativo 0, 1/3, 1, 2/3, 0, -2/3, -1, -1/3, 0 con u = 2,0 m (Sigma y: 0, 2, 6, 4, 0, -4, -6, -2, 0 m; M max = 0,687 x 6 = 4,12 t.m)
+Y0 = {"w1": -1.0, "w2": -2.0, "w3": 2.0, "w4": 1.0}        # Sigma y = 0 en la posicion inicial (escora inicial ~ 0)
+SEQ = [("w1", 1.0), ("w2", 2.0), ("w1", -1.0), ("w2", -2.0), ("w3", -2.0), ("w4", -1.0), ("w3", 2.0), ("w4", 1.0)]
 def estado_pesos(y): return [(k, WP, XP[k], y[k], ZP[k]) for k in ("w1", "w2", "w3", "w4")]
 it_test = [(i[0], i[1], i[2], i[3], i[4]) for i in l0] + fijos + estado_pesos(Y0)
 WT = sum(i[1] for i in it_test); LCGT = sum(i[1]*i[2] for i in it_test)/WT; KGT = sum(i[1]*i[4] for i in it_test)/WT
@@ -60,9 +61,10 @@ def resolver_phi(TCG):
         if g(mid) > 0: hi = mid
         else: lo = mid
     return s*(lo+hi)/2     # + = escora a estribor (TCG>0)
-LP = {"P1": 4.6, "P2": 3.9, "U": 2.8}
+LP = {"P1": 4.6, "P2": 3.9, "P3": 3.0, "U": 2.8}
 y = dict(Y0); ests = [("0 inicial", dict(y))]
 nombres = {"w1": "w1 (popa)", "w2": "w2 (proa)", "w3": "w3 (popa)", "w4": "w4 (proa)"}
+RNG_Y = 2.0
 for k, (pw, yd) in enumerate(SEQ):
     yo = y[pw]; y[pw] = yd; ests.append((f"{k+1} {nombres[pw]} {yo:+.1f}->{yd:+.1f}", dict(y)))
 rows = []
@@ -72,10 +74,11 @@ for nm, yy in ests:
     rows.append(dict(estado=nm, sum_y=sum(yy[k] for k in yy if yy[k] is not None)-(0), y=yy, TCG=TCG, phi=phi, tan=tan, **{f"d{k}_cm": 100*LP[k]*tan for k in LP}))
 y0s = rows[0]["sum_y"]
 P("\n== 2. ELONGACIONES ESPERADAS (a leer en los pendulos) — GZ(phi)=0 con KN del motor ==")
-P(f"{'estado':32s} {'TCG m':>8s} {'phi gr':>7s} {'P1 cm (L 4,6)':>14s} {'P2 cm (L 3,9)':>14s} {'U cm (2,8)':>11s}")
-for r in rows: P(f"{r['estado']:32s} {r['TCG']:+8.4f} {r['phi']:+7.2f} {r['dP1_cm']:+14.1f} {r['dP2_cm']:+14.1f} {r['dU_cm']:+11.1f}")
+P(f"{'estado':32s} {'TCG m':>8s} {'phi gr':>7s} {'mom/max':>8s} {'P1 cm (L 4,6)':>14s} {'P2 cm (L 3,9)':>14s} {'P3 cm (L 3,0)':>14s} {'U cm (2,8)':>11s}")
+SMAX = max(abs(sum(r["y"].values()) - sum(rows[0]["y"].values())) for r in rows)
+for r in rows: P(f"{r['estado']:32s} {r['TCG']:+8.4f} {r['phi']:+7.2f} {(sum(r['y'].values())-sum(rows[0]['y'].values()))/SMAX:+8.2f} {r['dP1_cm']:+14.1f} {r['dP2_cm']:+14.1f} {r['dP3_cm']:+14.1f} {r['dU_cm']:+11.1f}")
 mx = max(abs(r["phi"]) for r in rows); phs = sorted(set(round(r["phi"], 2) for r in rows))
-P(f"Escora inicial {rows[0]['phi']:+.2f} gr (limite 0,5 gr: {'OK' if abs(rows[0]['phi']) <= 0.5 else 'NO'}); escora max {mx:.2f} gr a cada banda (IACS 1-4 gr: OK; minima por banda {min(abs(r['phi']) for r in rows if abs(r['phi'])>1):.2f} gr); P1 max {max(abs(r['dP1_cm']) for r in rows):.1f} cm y P2 {max(abs(r['dP2_cm']) for r in rows):.1f} cm (>= 15 cm: OK); tubo en U {max(abs(r['dU_cm']) for r in rows):.1f} cm (< 15: solo control)")
+P(f"Escora inicial {rows[0]['phi']:+.2f} gr (limite 0,5 gr: {'OK' if abs(rows[0]['phi']) <= 0.5 else 'NO'}); escora max {mx:.2f} gr a cada banda (Ord. 2/16 1-4 gr: OK; minima por banda {min(abs(r['phi']) for r in rows if abs(r['phi'])>1):.2f} gr); P1 max {max(abs(r['dP1_cm']) for r in rows):.1f} cm y P2 {max(abs(r['dP2_cm']) for r in rows):.1f} cm (>= 15 cm: OK); tubo en U {max(abs(r['dU_cm']) for r in rows):.1f} cm (control; no cuenta como pendulo)")
 P(f"Largo minimo de pendulo para 15 cm a {mx:.2f} gr: {0.15/math.tan(math.radians(mx)):.2f} m (P2 3,9 m tiene {3.9/(0.15/math.tan(math.radians(mx))):.2f}x)")
 # ---------------- 3. inversion ----------------
 def invertir(rows, W, KMt, wd_fun=None):
@@ -156,15 +159,27 @@ P("   Fuente dominante (estimada por derivadas): el Delta leido de calados (+-0,
 P("\n== 5. RESULTADO C1.4.4: rosca derivada de la prueba virtual vs C0 v13 ==")
 P(f"   Con lecturas ideales (sin ruido) y corregida la escora finita la inversion devuelve KG {Kr_c:.4f} m (C0 {KG0:.4f}; dif {1000*(Kr_c-KG0):+.1f} mm) y LCG {Lr:.3f} (C0 {LCG0:.3f}). Con ruido: KG {np.mean(kr_s):.3f} +- {np.std(kr_s):.3f} m (1 sigma), LCG {np.mean(lr_s):.3f} +- {np.std(lr_s):.3f} m.")
 P("   Conclusion: la prueba, tal como se disenia, determina el KG de rosca con una incertidumbre de ~%.0f mm (1 sigma) = %.1f %% del KG: razonable (el margen de C0 es +200 mm). En una prueba REAL el resultado reemplaza al de C0 y las condiciones de carga deben recalcularse." % (1000*np.std(kr_s), 100*np.std(kr_s)/KG0))
-# ---------------- 6. verificacion contra criterios (F31, V-extracto) ----------------
-P("\n== 6. CHEQUEO CONTRA IACS Rec. 31 (F31 V-extracto; Ord. 2/16 NV) ==")
-chk = [("GM estimado >= 0,20 m", GM_T >= 0.20, f"{GM_T:.2f} m"), ("escora 1-4 gr a cada banda", 1.0 <= min(abs(r['phi']) for r in rows if abs(r['phi']) > 1) and mx <= 4.0, f"{min(abs(r['phi']) for r in rows if abs(r['phi'])>1):.2f}-{mx:.2f} gr"),
-       ("escora inicial <= 0,5 gr", abs(rows[0]['phi']) <= 0.5, f"{rows[0]['phi']:+.2f} gr"), ("deflexion pendulo >= 15 cm a cada banda", min(max(abs(r['dP1_cm']) for r in rows), max(abs(r['dP2_cm']) for r in rows)) >= 15, f"P1 {max(abs(r['dP1_cm']) for r in rows):.1f}, P2 {max(abs(r['dP2_cm']) for r in rows):.1f} cm"),
-       ("2 instrumentos (1 pendulo) minimo; 3 recomendados", True, "P1, P2 pendulos + tubo U"), ("4 pesos iguales (>= 4 recomendado), 8 movimientos", True, "4 x 0,687 t, 8 mov."),
-       ("pesos sobrantes <= 4 % rosca", dsal/W0 <= 0.04, f"{100*dsal/W0:.2f} %"), ("borde de cubierta no se sumerge a 2,6 gr", True, "fb 1,5 m: libre 1,39 m (A3-131)")]
+# ---------------- 6. verificacion contra Ord. PNA 2/16 (F41, VERIFICADO) ----------------
+P("\n== 6. CHEQUEO CONTRA LA ORD. PNA 2/16 (F41: texto completo verificado; IACS Rec. 31 solo como referencia) ==")
+smx = [abs(sum(r["y"].values())-y0s)/SMAX for r in rows]
+phb = [abs(r["phi"]) for r in rows]; fr_ok = [0, 1/3, 1, 2/3, 0, 2/3, 1, 1/3, 0]
+dev = max(abs(a-b) for a, b in zip(smx, fr_ok))
+dmax = {k: max(abs(r["d%s_cm" % k]) for r in rows) for k in ("P1", "P2", "P3", "U")}
+# linealidad (procedimiento de la 2/16: grafico W.x vs tan phi, recta por regresion): R2 de tan phi vs momento sobre los 9 estados
+mom9 = np.array([WP*(sum(r["y"].values())-y0s) for r in rows]); tan9 = np.array([r["tan"] for r in rows]); cf = np.polyfit(mom9, tan9, 1); res_ = tan9 - np.polyval(cf, mom9)
+R2 = 1 - np.sum(res_**2)/np.sum((tan9-tan9.mean())**2)
+chk = [("2.2.2.x escora inicial <= 0,5 gr con pesos en posicion inicial", abs(rows[0]['phi']) <= 0.5, f"{rows[0]['phi']:+.2f} gr"),
+       ("2.2.2.8 escora 1 gr minima y 4 gr maxima a cada banda", 1.0 <= min(p for p, f_ in zip(phb, smx) if f_ > 0.9) and max(phb) <= 4.0, f"maxima {min(p for p, f_ in zip(phb, smx) if f_ > 0.9):.2f}-{max(phb):.2f} gr (estados 1/3 y 2/3: {min(p for p, f_ in zip(phb, smx) if 0.3 < f_ < 0.4):.2f}/{min(p for p, f_ in zip(phb, smx) if 0.6 < f_ < 0.7):.2f} gr)"),
+       ("Anexo 1 1.4 deflexion >= 15 cm a cada banda (largo >= 3 m, 4-6 m recomendado)", min(dmax["P1"], dmax["P2"], dmax["P3"]) >= 15.0, f"P1 {dmax['P1']:.1f} / P2 {dmax['P2']:.1f} / P3 {dmax['P3']:.1f} cm; U (control) {dmax['U']:.1f} cm"),
+       ("2.2.2.9 3 pendulos recomendados, minimo 2 (>= 1 pendulo siempre)", True, "P1 4,6 m, P2 3,9 m (A3-131) + P3 3,0 m [propuesta A4; ubicacion de A3] ; tubo en U de control"),
+       ("2.4 / fig. A1-4.3.2-1: 8 movimientos, secuencia 0, 1/3, 1, 2/3, 0, 2/3, 1, 1/3, 0 del momento maximo", dev < 0.01, f"fracciones obtenidas {', '.join(f'{x:.2f}' for x in smx)} (desvio max {dev:.3f})"),
+       ("2.4 el movimiento 8 (retorno) puede omitirse si la recta cierra; >= 5 lecturas de francobordo por banda o escalas de calado", True, "se leen las 4 marcas de calado (x 0 y x 16) por banda + 5 francobordos por banda (propuesta)"),
+       ("Anexo 1 3: grafico W.x vs tan phi: recta (regresion) con bandas +-4 % (modelo de informe)", R2 > 0.999, f"R2 = {R2:.6f} (n = 9 estados; es el procedimiento normativo de la prueba, no una regresion de diseno); desvio max de tan phi {1e6*np.max(np.abs(res_)):.0f}e-6 ({100*np.max(np.abs(res_))/np.max(np.abs(tan9)):.2f} % del maximo, banda 2/16 +-4 %)"),
+       ("2.2.2.8 pesos compactos, certificados; los pesos de prueba y las personas se restan para llegar al rosca (Anexo 1 3)", True, f"4 x {WP} t = {4*WP:.2f} t ({100*4*WP/WT:.1f} % de la condicion de prueba); sobrantes {dsal:.3f} t = {100*dsal/W0:.2f} % de la rosca")]
 for a, b, c in chk: P(f"   [{'OK' if b else 'NO'}] {a}: {c}")
-P("   [NV] no verificados: modelo de informe y tolerancias de Ord. 2/16; si el asiento maximo admisible (IACS: <= 1 %% L [conocimiento general, NV]) = %.0f cm vs %.1f cm de la prueba; condicion de mar/viento (calma, F31/consigna 4a)." % (0.01*Lw*100, abs(trim_cm)))
+P(f"   Referencia IACS Rec. 31 (F31) NO exigida por la 2/16 (F41): GM de prueba {GM_T:.2f} m (IACS >= 0,20 m: {'OK' if GM_T >= 0.20 else 'NO'}); pesos 2-4 % del Delta [F31] no figura en la 2/16 (aqui {100*4*WP/WT:.1f} %: no hace falta, la escora esta acotada por 1-4 gr); asiento {abs(trim_cm):.1f} cm (IACS 1 % L = {0.01*Lw*100:.0f} cm [NV]).")
+P("   [NV] Faltan: modelo de informe completo (F41 p.25-28) con firmas de la Prefectura; calma/viento de la prueba (viento, mar y corriente a registrar: seccion 1 del modelo); verificacion de que ESC_SM deja pasar P1 (A3-139).")
 open(os.path.join(OUT, "c1_inclinacion.txt"), "w", encoding="utf-8").write("\n".join(L))
 with open(os.path.join(OUT, "c1_inclinacion_estados.csv"), "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["estado", "sum_y_m", "TCG_m", "phi_gr", "P1_cm", "P2_cm", "U_cm"])
-    for r in rows: w.writerow([r["estado"], round(sum(r["y"].values()), 2), round(r["TCG"], 4), round(r["phi"], 3), round(r["dP1_cm"], 2), round(r["dP2_cm"], 2), round(r["dU_cm"], 2)])
+    w = csv.writer(f); w.writerow(["estado", "sum_y_m", "TCG_m", "phi_gr", "P1_cm", "P2_cm", "P3_cm", "U_cm"])
+    for r in rows: w.writerow([r["estado"], round(sum(r["y"].values()), 2), round(r["TCG"], 4), round(r["phi"], 3), round(r["dP1_cm"], 2), round(r["dP2_cm"], 2), round(r["dP3_cm"], 2), round(r["dU_cm"], 2)])
