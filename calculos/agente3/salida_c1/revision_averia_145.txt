@@ -1,0 +1,23 @@
+== A3-145: flotacion final con averia, recalculo independiente (casco A3, flotabilidad perdida; mu HSC 2.6.2) ==
+Condicion C1: W 32,908 t, LCG 8,1927 m (A4 condiciones_motor.json); 'th' + por popa; Tpp = T + Lw/2 tan(th); franco del espejo z = Tpp
+
+grupo       T[m]   asiento[gr]  Tpp[m]  Tpr[m]   | A4-113: T / asiento / Tpp
+E1+E2       1.102    +4.41      1.853   0.351   | 1.075 / +3.75 / 1.715   (dT +0.027, dTpp +0.138 m)
+E3          1.095    +0.20      1.128   1.061   | 1.102 / +0.19 / 1.135   (dT -0.007, dTpp -0.007 m)
+E4+E5+E6    1.367    -3.71      0.735   1.998   | 1.398 / -4.03 / 0.711   (dT -0.031, dTpp +0.024 m)
+E3+E4       1.382    -1.47      1.132   1.633   | 1.404 / -1.52 / 1.144   (dT -0.022, dTpp -0.012 m)
+E2+E3       1.253    +1.86      1.569   0.937   | 1.235 / +1.57 / 1.502   (dT +0.018, dTpp +0.067 m)
+E1          0.970    +1.10      1.157   0.783   | 0.971 / +1.13 / 1.163   (dT -0.001, dTpp -0.006 m)
+E1+E2 con 0 % del tanque (4,70 m3) excluido de la perdida: T 1.102 asiento +4.41 Tpp 1.853 (A4 1,715)
+E1+E2 con 50 % del tanque (4,70 m3) excluido de la perdida: T 1.037 asiento +2.68 Tpp 1.493 (A4 1,715)
+E1+E2 con 100 % del tanque (4,70 m3) excluido de la perdida: T 0.997 asiento +1.70 Tpp 1.286 (A4 1,715)
+
+Nota: A3 usa flotabilidad perdida con volumen de la seccion completa (E2 con el tanque inundado = 0,85 de todo el volumen bajo la flotacion; los tanques llenos tienen perm 0, A4) -> A3 es ligeramente mas severo en E2.
+
+== Salida de gases del espejo (A3-125/A4-113 e1): cota del borde inferior vs flotacion final en el espejo (Tpp) ==
+  E1+E2: Tpp = 1.853 m -> z=1,50 m SUMERGIDA; margen con z=2,55 m = +0.697 m (con balanceo/oleaje: Hs_adm = 2 x margen = 1.39 m)
+  E2+E3: Tpp = 1.569 m -> z=1,50 m SUMERGIDA; margen con z=2,55 m = +0.981 m (con balanceo/oleaje: Hs_adm = 2 x margen = 1.96 m)
+  La salida con z >= 2,55 m = nivel de cubierta de popa (z cubierta 2,525 en ESC_POP; 2,55 es el borde superior de A4): ver A3-145 (b) para arreglo.
+
+== Llenado de combustible (A3-134 R2c: x 3,50, |y| 1,95, z 2,935): theta_f con asiento libre vs fijo (C1, W 32,908 t, LCG 8,1927) ==
+  asiento libre       : theta_f = 76.1 gr (asiento a ese angulo -8.78 gr)   | A4-112: 76,4 (libre) / 69,1 (fijo 0) / 68,4 (fijo +0,215); A3-140 69,0
