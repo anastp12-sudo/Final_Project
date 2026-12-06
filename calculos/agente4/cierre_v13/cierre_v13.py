@@ -16,6 +16,7 @@ import potencia, normativa
 from params import OPCION_B_21M
 Lw = T3.c.p.Lw; RHO = 1.025; RHO_G = 0.85
 D, TK, S = T3.cargar(); cp0 = D["centros_propuestos_t"]
+X_FIJO = 12.5   # x original del grupo fondeo/defensas (0,65 t) antes del corrimiento A3-116/A4-92
 ROSCA_SIN_MARGEN = [k for k in T3.ROSCA_KEYS if k not in ("margen_de_diseno", "alojamiento_cocina_toilette")]
 NUEVOS = D["nuevos_items_para_A4"] + D["nuevos_items_A3_41_para_A4"] + [dict(id="PARABRISAS_VISERA_12+12", masa_t=0.30, x=12.9, y=0.0, z=4.4)]
 ELEC = dict(id="ELEC_HOTEL", masa_t=0.100, x=3.8, y=0.0, z=1.2)
@@ -50,8 +51,8 @@ def cierre(m_casco=12.5, cas=CAS_V12, hull="base", fc=1.0, fr=1.0, rosca_extra=0
     cc = casco_var(hull); T3.c = cc
     cp = copy.deepcopy(cp0)
     cp["superestructura"] = dict(peso_t=cas[0], x=cas[1], z=cas[2])
-    if ancla_x is not None:
-        f = cp["equipo_cubierta_fondeo_defensas"]; m = f["peso_t"]; f["x"] = ((m-0.4)*f["x"] + 0.4*ancla_x)/m
+    # CORRECCION (C1 ronda 2): arreglo_general.json ya trae el grupo en x 14,654 (A3-118: 0,4 t a x 16,0 + 0,25 t de defensas fijas a x 12,5). Se parte SIEMPRE de la posicion original (0,4 t moviles a x 12,5 = X_FIJO) para no aplicar el corrimiento dos veces.
+    f = cp["equipo_cubierta_fondeo_defensas"]; m = f["peso_t"]; f["x"] = X_FIJO if ancla_x is None else ((m-0.4)*X_FIJO + 0.4*ancla_x)/m
     if seg_x is not None: cp["equipos de seguridad removibles"]["x"] = seg_x
     base = {k: cp[k]["peso_t"] for k in ROSCA_SIN_MARGEN}; base["casco"] = m_casco
     it = [(k, base[k]*(1+rosca_extra), cp[k]["x"], 0.0, cp[k]["z"]) for k in ROSCA_SIN_MARGEN]
@@ -224,7 +225,7 @@ open(os.path.join(OUT, "cierre_v13.txt"), "w", encoding="utf-8").write("\n".join
 import itertools
 def carga_trans(fc, fr, sani, comb_BR_frac=None):
     cp = copy.deepcopy(cp0); cp["superestructura"] = dict(peso_t=CAS[0], x=CAS[1], z=CAS[2])
-    f = cp["equipo_cubierta_fondeo_defensas"]; m = f["peso_t"]; f["x"] = ((m-0.4)*f["x"] + 0.4*16.0)/m
+    f = cp["equipo_cubierta_fondeo_defensas"]; m = f["peso_t"]; f["x"] = ((m-0.4)*X_FIJO + 0.4*16.0)/m
     base = {k: cp[k]["peso_t"] for k in ROSCA_SIN_MARGEN}; base["casco"] = 12.5
     it = [(k, base[k], cp[k]["x"], 0.0, cp[k]["z"]) for k in ROSCA_SIN_MARGEN]
     it += [(i["id"], i["masa_t"], i["x"], i["y"], i["z"]) for i in NUEVOS] + [(ELEC["id"], ELEC["masa_t"], ELEC["x"], ELEC["y"], ELEC["z"])] + AJ11

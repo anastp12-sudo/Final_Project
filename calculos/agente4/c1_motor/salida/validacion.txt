@@ -1,0 +1,64 @@
+[a] Hidrostaticas upright: motor propio (n=1601) vs casco.hidrostaticas de A3 (analitico por segmentos)
+    T asiento |        V      LCB       KB      Awp      LCF      KMt      KMl
+0.500  +0.000 |  +0.000%  -0.000%  +0.000%  -0.083%  +0.083%  -0.018%  -0.312%
+0.800  +0.000 |  +0.004%  -0.004%  +0.001%  -0.088%  +0.088%  -0.058%  -0.271%
+0.980  +0.000 |  +0.002%  -0.002%  +0.001%  +0.002%  -0.002%  +0.001%  +0.005%
+1.300  +0.000 |  +0.031%  -0.031%  +0.011%  +0.164%  -0.164%  +0.116%  +0.392%
+0.952  +0.215 |  +0.002%  -0.002%  +0.001%  +0.003%  -0.003%  +0.001%  +0.005%
+0.920  -0.260 |  -0.004%  +0.004%  -0.002%  +0.002%  -0.002%  +0.005%  +0.011%
+1.000  +0.500 |  +0.007%  -0.007%  +0.003%  +0.060%  -0.060%  +0.051%  +0.146%
+0.900  -0.500 |  +0.002%  -0.002%  +0.000%  -0.084%  +0.084%  -0.049%  -0.255%
+  max |dif| = 0.392 % (el motor integra tambien x < 0: el trancanil de popa llega a x = -0,11 m; sobre T no mojado; dif <= 0,01 % esperada)
+
+[b] Convergencia de malla (T 0,9517, asiento 0,215 gr): V, LCB
+  n =   121: V 32.24664 m3  LCB 8.15292 m
+  n =   241: V 32.11907 m3  LCB 8.18529 m
+  n =   481: V 32.16043 m3  LCB 8.17476 m
+  n =   961: V 32.14563 m3  LCB 8.17853 m
+  n =  1601: V 32.15113 m3  LCB 8.17713 m
+  n =  3201: V 32.15050 m3  LCB 8.17729 m
+  casco.volumen(n=121) [usado por T3.equilibrio en C0 v13]: V 32.08921 LCB 8.19290 -> LCB +1.6 cm sobre el valor convergido (n=1601), V -0.19 %: explica la diferencia de asiento (6,7 vs 7,3 cm) con C0 v13
+
+[c1] CAJA 10 x 4 x 3 m (seccion rectangular), T = 1,0 m (V = 40 m3), KG = 1,4 m: GZ del motor vs formula de costados verticales GZ = sin(phi) [GM + 1/2 BM tan^2(phi)], BM = B^2/(12 T)
+  Validez de costados verticales: phi < min(angulo de cubierta 45.0, fondo emerge 26.6) = 26.6 gr
+  phi    0: GZ motor 0.00000  analitico 0.00000  dif +2.47e-18 m
+  phi    5: GZ motor 0.03821  analitico 0.03821  dif +6.59e-16 m
+  phi   10: GZ motor 0.07885  analitico 0.07885  dif +2.53e-15 m
+  phi   15: GZ motor 0.12454  analitico 0.12454  dif +2.50e-16 m
+  phi   20: GZ motor 0.17841  analitico 0.17841  dif +1.91e-14 m
+  phi   25: GZ motor 0.24440  analitico 0.24440  dif +5.00e-14 m
+  phi   30: GZ motor 0.31567  analitico 0.32778  dif -1.21e-02 m
+  max dif (phi <= 25) = 5.00e-14 m
+  Mas alla del limite (cubierta / fondo): comparacion con el metodo independiente de area por trama de puntos (raster 4000 x 4000) del mismo rectangulo
+  phi  35: KN motor 1.1679  raster 1.1685  dif -0.0006 m (resolucion de la trama ~ 1,7e-3 m)
+  phi  45: KN motor 1.4142  raster 1.4148  dif -0.0005 m (resolucion de la trama ~ 1,7e-3 m)
+  phi  60: KN motor 1.6376  raster 1.6380  dif -0.0004 m (resolucion de la trama ~ 1,7e-3 m)
+  phi  75: KN motor 1.6432  raster 1.6434  dif -0.0002 m (resolucion de la trama ~ 1,7e-3 m)
+  phi  90: KN motor 1.5000  raster 1.5000  dif +0.0000 m (resolucion de la trama ~ 1,7e-3 m)
+
+[c2] CUNA (prisma en V, apice abajo, semiangulo: semimanga 2,0 m a 3,0 m de altura -> k = 1,5), eslora 10 m, T_crujia 1,0: KN analitico del triangulo sumergido
+  phi   0: KN motor -0.00000 analitico 0.00000 dif -3.70e-17  (lado estribor dentro de la seccion: True)
+  phi   5: KN motor 0.08407 analitico 0.08407 dif +3.87e-15  (lado estribor dentro de la seccion: True)
+  phi  10: KN motor 0.16838 analitico 0.16838 dif +3.77e-13  (lado estribor dentro de la seccion: True)
+  phi  20: KN motor 0.33950 analitico 0.33950 dif +1.10e-14  (lado estribor dentro de la seccion: True)
+  phi  30: KN motor 0.52167 analitico 0.52167 dif +2.23e-12  (lado estribor dentro de la seccion: True)
+  phi  40: KN motor 0.74675 analitico 0.74675 dif +4.43e-13  (lado estribor dentro de la seccion: True)
+  phi  50: KN motor 1.21475 analitico 1.21475 dif +2.59e-13  (lado estribor dentro de la seccion: True)
+  max dif = 2.23e-12 m
+
+[c3] Trimado libre: caja 10 x 4 x 3, T 1,0, LCG desplazado delta del centro: |tan(theta)| = 12 T delta / L^2 (trapecio de calados, sin emergencia)
+  delta 0.05 m: theta motor -0.34377 gr  analitico -0.34377 gr (LCG a proa => por la proa, signo negativo); T 1.00000
+  delta 0.10 m: theta motor -0.68752 gr  analitico -0.68752 gr (LCG a proa => por la proa, signo negativo); T 1.00000
+  delta 0.20 m: theta motor -1.37483 gr  analitico -1.37483 gr (LCG a proa => por la proa, signo negativo); T 1.00000
+
+[e] Casco A3: simetria (KN(phi) = -KN(-phi)) y volumen constante en la curva de KN (C1 plena, 32,908 t, LCG 8,193)
+  KN(+20) 1.20228  KN(-20) -1.20228 (suma -2.22e-16)  yB +0.9785 / -0.9785
+
+[f] Escora: motor propio vs casco.volumen (A3: Sutherland-Hodgman por estacion en Python, n = 801), mismo plano (T_mio = Tcl cos phi; tan th_mio = tan th_A3 cos phi)
+  (la columna 'x>=0' integra desde x = 0 como casco.volumen; la otra incluye el voladizo de popa x in [-0,11; 0], que con escora aporta volumen)
+  phi 10 Tcl 0.90 th +0.215: V(x>=0) 31.8383 vs 31.8394 (-0.003 %), LCB 7.9603 vs 7.9600; con voladizo V 31.8427 (+0.010 %) | LCB 7.9592 vs 7.9600 | TCB 0.5813 vs 0.5811 | VCB 0.7186 vs 0.7185
+  phi 10 Tcl 0.75 th -0.300: V(x>=0) 21.5688 vs 21.5685 (+0.002 %), LCB 8.5284 vs 8.5286; con voladizo V 21.5692 (+0.003 %) | LCB 8.5283 vs 8.5286 | TCB 0.5748 vs 0.5749 | VCB 0.6182 vs 0.6182
+  phi 30 Tcl 0.90 th +0.215: V(x>=0) 51.0015 vs 51.0013 (+0.000 %), LCB 7.6870 vs 7.6870; con voladizo V 51.0706 (+0.136 %) | LCB 7.6765 vs 7.6870 | TCB 1.2429 vs 1.2419 | VCB 1.1305 vs 1.1296
+  phi 30 Tcl 0.75 th -0.300: V(x>=0) 41.2902 vs 41.2899 (+0.001 %), LCB 7.8190 vs 7.8191; con voladizo V 41.3296 (+0.096 %) | LCB 7.8115 vs 7.8191 | TCB 1.2950 vs 1.2943 | VCB 1.0638 vs 1.0633
+  phi 50 Tcl 0.90 th +0.215: V(x>=0) 69.4122 vs 69.4120 (+0.000 %), LCB 8.0659 vs 8.0659; con voladizo V 69.5674 (+0.224 %) | LCB 8.0478 vs 8.0659 | TCB 1.3306 vs 1.3296 | VCB 1.4019 vs 1.4006
+  phi 50 Tcl 0.75 th -0.300: V(x>=0) 64.0277 vs 64.0276 (+0.000 %), LCB 8.0932 vs 8.0932; con voladizo V 64.1651 (+0.215 %) | LCB 8.0758 vs 8.0932 | TCB 1.3998 vs 1.3988 | VCB 1.3996 vs 1.3984

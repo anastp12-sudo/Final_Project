@@ -1,0 +1,69 @@
+== 1. HSC por definicion (F29 Ag.1 2.8 / HSC 1.4.30): V >= 3,7 Vol^0,1667 ==
+  C1: Vol 32.11 m3 -> V_lim 6.60 m/s = 12.82 kn ; 21 kn = 10.80 m/s -> x1.64  => HSC (coincide con A4-98)
+  C5: Vol 28.52 m3 -> V_lim 6.47 m/s = 12.57 kn ; 21 kn = 10.80 m/s -> x1.67  => HSC (coincide con A4-98)
+  L0+3: Vol 26.70 m3 -> V_lim 6.40 m/s = 12.44 kn ; 21 kn = 10.80 m/s -> x1.69  => HSC (coincide con A4-98)
+  3,7*32^(1/6) = 6.59 m/s: el '11,7 m/s' de lista_de_tareas no es reproducible (coincido con A4).
+  GT (Convenio 1969, formula [NV] en fuentes): V cerrado 224.1 m3 -> K1 0.2470 -> GT = 55.4 (sin casilla 44.3). A4-98 dice GT ~100 [EST]: NO reproducible (haria falta V = 397 m3 aprox.). Rige 44-55.
+
+== 2. Recalculo (suma de items de A4 + equilibrio libre de A3 con casco.py) vs resumen de A4 ==
+cond          W    LCG     TCG     KG      T ast cm    GMc esc gr | dif vs A4: W / KG / GMc / esc
+L0       27.112  8.633 +0.0001  1.788  0.884   -5.6  2.342  +0.00 | +0.0000 -0.0000 -0.0000 +0.000
+C1       32.908  8.193 +0.0069  1.787  0.952   +7.3  2.733  +0.15 | +0.0000 +0.0000 +0.0000 +0.000
+C2       32.484  8.181 +0.0052  1.802  0.946   +8.0  2.717  +0.11 | +0.0000 -0.0000 +0.0000 +0.000
+C3       31.724  8.155 +0.0053  1.756  0.934   +9.3  2.764  +0.11 | +0.0000 -0.0000 -0.0000 +0.000
+C4       30.655  8.447 +0.0035  1.810  0.930   -1.1  2.499  +0.08 | +0.0000 -0.0000 +0.0000 +0.000
+C5       29.235  8.684 +0.0025  1.838  0.917   -8.9  2.316  +0.06 | -0.0001 -0.0000 -0.0001 +0.000
+C6       28.475  8.668 +0.0026  1.787  0.905   -7.8  2.357  +0.06 | -0.0001 +0.0000 +0.0000 +0.000
+C7       27.642  8.726 +0.0001  1.818  0.894   -9.2  2.281  +0.00 | +0.0000 -0.0000 +0.0000 -0.000
+C8       32.372  8.237 +0.0040  1.797  0.946   +5.9  2.669  +0.09 | +0.0000 -0.0001 +0.0001 -0.000
+E1-C1    32.908  8.208 +0.0168  1.786  0.953   +6.7  2.724  +0.35 | +0.0000 +0.0000 +0.0000 +0.000
+E2-C1    32.908  8.264 +0.0328  1.785  0.955   +4.6  2.691  +0.70 | +0.0000 -0.0000 -0.0000 +0.000
+E3-C1    32.908  8.327 +0.0577  1.783  0.957   +2.1  2.655  +1.25 | +0.0000 +0.0000 +0.0000 +0.000
+E1-C5    29.235  8.701 +0.0136  1.837  0.917   -9.5  2.308  +0.34 | -0.0001 -0.0000 -0.0000 +0.000
+E2-C5    29.235  8.764 +0.0316  1.835  0.919  -11.8  2.277  +0.79 | -0.0001 +0.0001 +0.0000 +0.000
+E3-C5    29.235  8.835 +0.0597  1.833  0.921  -14.4  2.243  +1.52 | -0.0001 +0.0000 +0.0000 +0.000
+E4-C5    29.235  8.591 +0.0346  1.833  0.914   -5.5  2.370  +0.84 | -0.0001 -0.0000 -0.0001 +0.000
+H1-C5    29.355  8.661 +0.0156  1.844  0.918   -8.2  2.326  +0.38 | -0.0001 -0.0000 -0.0000 +0.000
+I1       31.232  8.427 +0.1324  1.806  0.937   -0.7  2.538  +2.99 | +0.0000 -0.0000 +0.0000 +0.000
+  max |dGMc| = 0.0001 m  (reproduce A4: mismo casco.py; verificacion de aritmetica y de items, no de modelo hidrostatico independiente)
+  Personas: 8x0,095 + 3x0,085 = 1.015 t (item v13 1,015) OK
+
+== 3. Posiciones de los items vs arreglo_general.json (v13) ==
+  [OK] motores+reductores x 7,75: cajas x 6.5-9.0 (E3 5,5-10): centro de caja 7,75 OK
+  [OK] lineas de ejes/helices x 3,25 z 0,40: eje de brida (6,5; 1,1; 0,87) a helice (1,3; 1,75; 0,15); centro de masa del conjunto ~x 3,25 coherente (promedio ejes+timones+helices)
+  [OK] butacas: centro de las 11: A4: x 9,745 y -0,0565 (calculado de x_respaldo/x_frente/yc del JSON; lo repito abajo)
+     recalculo: x 9.745, y -0.0565, Wp 1.015; agregado v13 (9,9; 0): dLCG -0.48 cm, dTCG -0.17 cm -> despreciable
+     butacas dentro de la cabina (|y|+ancho/2 <= y_int 1,5): max 1.400 OK; filas x 8,4-10,14 / T 10,85-11,47 (piso 2,95 + 0,80 = 3,75 de z de CG: OK, [EST])
+  Tanques (A4 usa su modelo volumetrico; JSON = centro geometrico del recinto bruto):
+     TF_E: A4 (x 3.841, y +2.310, z 1.385) vs JSON (3.841, +2.298, 1.399); masa A4 1.8624 t; dentro del recinto: x True, |y| True
+     TAD: A4 (x 10.697, y +1.261, z 0.657) vs JSON (10.699, +1.099, 0.699); masa A4 0.2000 t; dentro del recinto: x True, |y| True
+     TAN: A4 (x 11.592, y -1.194, z 0.604) vs JSON (11.693, -1.082, 0.704); masa A4 0.1212 t; dentro del recinto: x True, |y| True
+     TAG: A4 (x 11.591, y +1.169, z 0.584) vs JSON (11.693, +1.082, 0.704); masa A4 0.1000 t; dentro del recinto: x True, |y| True
+     Diferencias <= 0,12 m en y/z con masas de 0,1-0,2 t (TAD/TAN/TAG): efecto <= 0,001 m en KG y 0,0004 m en TCG: aceptable. TF: masa 1,8624 t = 2,162 m3 x 0,861 (97,2 % del recinto bruto 2,225: 4 315 L utiles de A4-53) OK.
+  'equipos de seguridad removibles' 0,275 t en (15,0; 0; 2,951): incluye el dispositivo de hombre al agua (A4 Ag.3). Si se ubica a x 8,5 y 3,0: mover ~0,05 t [EST] de x 15 a 8,5 = -0,3 t.m = -0,9 cm de LCG: despreciable (ver 6).
+
+== 4. Area lateral de viento (A3-124 p.5) recalculo con el perfil v13 ==
+  casco sobre flotacion (T 0.952) 33.5 m2 @ z 1.81 ; casilla 14.3 m2 @ 3.75 (A3: 14,2 @3,76: yo cuento la caja 5,5x2,6 sin chaflan; parabrisas inclinado y pasamanos de techo no incluidos) ; mastil/radar/baranda 1.0 @ 6.2 [EST]
+  TOTAL 48.8 m2, centroide z 2.47 m s/base = 1.51 m sobre flotacion  (A3-124: 48,7 m2, 2,46 / 1,51; A4 usa 48,7): diferencia +0.1 %
+  C5: brazo de viento l = (zA - T) + T/2 = 2.01 m ; Mw = 504 Pa x 48,7 m2 x 2.01 = 49.3 kN.m = 5.02 t.m ; phi0 ~ Mw/(D GMc) = 4.3 gr (< 16 gr, angulo chico: orientativo; el definitivo es de C1.3.3 con GZ)
+  C1: brazo de viento l = (zA - T) + T/2 = 1.99 m ; Mw = 504 Pa x 48,7 m2 x 1.99 = 48.8 kN.m = 4.98 t.m ; phi0 ~ Mw/(D GMc) = 3.2 gr (< 16 gr, angulo chico: orientativo; el definitivo es de C1.3.3 con GZ)
+  [NV] K7 con 504 Pa y brazo hasta T/2: formulas del IS 2.3 / F29; si 1/16 mide el brazo a otro punto, cambia 10-15 %. Sin porosidad (conservador).
+
+== 5. Embarco: zonas y momentos (K9) ==
+  Zonas reales del arreglo: PE_POP x 1,0-2,2 (aberturas de pasamanos, E y B) ; PE_PROA x 17,0-20,9 (pasamanos abierto, 'escala de practico por la roda/amuras'). Pasamanos CONTINUO x 2,2-17,0 (y 0,1 del trancanil).
+  A4 coloca los 8 puestos en x 14,0-16,4 (detras del pasamanos continuo) a 0,3 m de paso longitudinal (<< 0,5 m de ancho de persona): es conservador en y (mayor brazo) pero no es la zona de embarco real. Recalculo en las zonas reales + el pasillo de la puerta lateral:
+  A4 (x 14-16,4, 4 prac.)                                 M = 0.850 t.m  -> phi ~ 0.72 gr (GMc C5 2,316 -0,03) ; borde de cubierta libre: fb - (B/2) tan(phi) = 1.50 m > 0
+  PE_PROA x 17,5-19,0 (4 prac., 0,5 m de paso)            M = 0.456 t.m  -> phi ~ 0.39 gr (GMc C5 2,316 -0,03) ; borde de cubierta libre: fb - (B/2) tan(phi) = 1.51 m > 0
+  PE_POP x 1,0-2,2 (4 prac., 0,4 m)                       M = 0.940 t.m  -> phi ~ 0.80 gr (GMc C5 2,316 -0,03) ; borde de cubierta libre: fb - (B/2) tan(phi) = 1.49 m > 0
+  Pasillo de S_LAT_E x 9,5-11,5, y 2,3-2,8 (4 prac.)      M = 0.969 t.m  -> phi ~ 0.82 gr (GMc C5 2,316 -0,03) ; borde de cubierta libre: fb - (B/2) tan(phi) = 1.49 m > 0
+  Extremo: 4 prac. en trancanil x 4-7 (y = semimanga-0,2) M = 1.064 t.m  -> phi ~ 0.90 gr (GMc C5 2,316 -0,03) ; borde de cubierta libre: fb - (B/2) tan(phi) = 1.49 m > 0
+  => todas << 5 gr (K9) con GM ~2,3 m: coincido con A4: el criterio K9 no es dimensionante. Los 5 gr siguen siendo [EST A4]. Mi 'peor caso' (4 prac. en el trancanil) es ~+10-25 % de A4: no cambia la conclusion.
+  Personas por zona (cuenta): cabina 11 sentados (8 P + 3 T) en 11 butacas de 0,45 x 0,62 [ok]; puesto de reunion (14-16; -2,35..-0,4) 3,9 m2 = 0,35 m2/pers x 11 [ok]; borde: <= 4 prac. por banda; 8+1 (E3) es limite no operativo: 9 personas x 0,5 m = 4,5 m de borde (no entran en x 14-16,4 (2,4 m): solo en x 14-19).
+
+== 6. Hombre al agua: ubicacion propuesta (responde A4-99 (8) y A4-100 (3)) ==
+  Requisitos 4-17 6.1: dispositivo articulado (6.1.1); comunicacion directa con timonera desde el puesto de control (6.1.2); reflector articulado >= 25 m y luz propia en el sector (6.1.3).
+  Criterios: (i) franco bajo y plano, lejos de helices (x 1,30; y +-1,75) y toma de vista del patron (T1 estribor, y +1,175); (ii) pasillo lateral libre (1,3 m a x 7,5-10); (iii) sin tapas ni aberturas de pasamanos; (iv) cerca de la puerta lateral S_LAT_E.
+  PROPUESTA: pedestal en el pasillo de ESTRIBOR a x = 8,5 m (a popa de la hoja abatida de S_LAT_E, x 9,5-10,2; frente a la cabina x 7,5-13), y pedestal = 2.55 m (0,45 m del borde), base z = 2.45 m; brazo articulado de alcance horizontal >= 1,0 m desde el pedestal: punta (izado) a y = 3,50 m (>= cinton 3,0+0,275 = 3,275 m + 0,2 m), z de punta 3,3 m [EST]; x de punta 8,5. Franco = 1.50 m sobre la flotacion (minimo del casco: x 8,5-10).
+  Interferencias: el pasamanos (x 2,2-17) se interrumpe 1,2 m en x 7,9-9,1 (nueva abertura de pasamanos, igual que PE_POP: [pedido]); S_VENT/S_LAT no estan a x 8,5; helices a 7 m (hay 7 m de distancia al disco): OK; visual desde T1: y +1,175, x 10,85-11,47 (mira por la ventana lateral): ~2-3 m: OK [EST].
+  Efecto en H1 de A4: posicion corregida de (x 3,0; y 3,2; z 3,3) a (x 8,5; y 3,5; z 3,3): M_y = 0,12 x 3,5 = 0,42 t.m (vs 0,384): escora de H1-C5 ~0,41 gr (A4 0,38) y el asiento mejora (el peso queda en el LCG, 8,66). A4 recalcula H1 (propuesta, afecta peso/centros: requiere su revision).
+  Reflector articulado + luz de recupero en el mismo pedestal (z ~ 3,6 m) y pulsador/voz a timonera (6.1.2): C4/C5.
