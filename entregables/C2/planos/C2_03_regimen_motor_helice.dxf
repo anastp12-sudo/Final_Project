@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461381.9442592594
+2461381.9569907407
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461381.9442592594
+2461381.9569907407
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-FC
+FB
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{5E2E3145-4BA7-40F5-AF7A-863A0CDC7CC4}
+{768AE225-8171-4F2C-87CA-11D1EF5741F2}
   9
 $VERSIONGUID
   2
-{F9CA447D-D90B-482E-90B5-01096DB8090A}
+{3A38FD03-00B8-4395-9FC8-ED4C9C666788}
   9
 $EXTNAMES
 290
@@ -1371,9 +1371,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1387,9 +1387,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3575,7 +3575,7 @@ ACAD
   0
 APPID
   5
-F9
+F8
 330
 3
 100
@@ -3589,7 +3589,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-FA
+F9
 330
 3
 100
@@ -8213,38 +8213,6 @@ TEXTO
 100
 AcDbText
  10
-348.0
- 20
-18.0
- 30
-0.0
- 40
-2.2
-  1
-Fecha: [completar]
- 11
-348.0
- 21
-18.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-ED
-330
-17
-100
-AcDbEntity
-  8
-TEXTO
-100
-AcDbText
- 10
 378.0
  20
 18.0
@@ -8267,7 +8235,7 @@ AcDbText
   0
 TEXT
   5
-EE
+ED
 330
 17
 100
@@ -8299,7 +8267,7 @@ AcDbText
   0
 TEXT
   5
-EF
+EE
 330
 17
 100
@@ -8317,7 +8285,7 @@ AcDbText
  40
 2.0
   1
-Dibujo: Agente 5 (ezdxf)
+Dibujo: [completar]
  11
 348.0
  21
@@ -8331,7 +8299,7 @@ AcDbText
   0
 TEXT
   5
-F0
+EF
 330
 17
 100
@@ -8349,7 +8317,7 @@ AcDbText
  40
 1.8
   1
-Unidades: mm salvo indicacion. [NV] no verificado en fuente, [EST] estimado. Propuesta preliminar.
+Unidades: mm. [NV] no verificado, [EST] estimado. Preliminar; base C0 v13 (v14 no aplicada).
  11
 228.0
  21
@@ -8363,7 +8331,7 @@ AcDbText
   0
 IMAGE
   5
-F4
+F3
 330
 17
 100
@@ -8397,7 +8365,7 @@ AcDbRasterImage
  23
 624.0
 340
-F3
+F2
  70
 3
 280
@@ -8409,7 +8377,7 @@ F3
 283
 0
 360
-F5
+F4
  71
 1
  91
@@ -8427,7 +8395,7 @@ F5
   0
 IMAGE
   5
-F7
+F6
 330
 17
 100
@@ -8461,7 +8429,7 @@ AcDbRasterImage
  23
 676.0
 340
-F6
+F5
  70
 3
 280
@@ -8473,7 +8441,7 @@ F6
 283
 0
 360
-F8
+F7
  71
 1
  91
@@ -8555,11 +8523,11 @@ EZDXF_META
   3
 ACAD_IMAGE_VARS
 350
-F1
+F0
   3
 ACAD_IMAGE_DICT
 350
-F2
+F1
   0
 DICTIONARY
   5
@@ -9587,7 +9555,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-FB
+FA
   0
 DICTIONARYVAR
   5
@@ -9599,7 +9567,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-06T22:39:44.686787+00:00
+1.4.5 @ 2026-12-06T22:58:04.474753+00:00
   0
 VISUALSTYLE
   5
@@ -10303,7 +10271,7 @@ X-Ray
   0
 RASTERVARIABLES
   5
-F1
+F0
 102
 {ACAD_REACTORS
 330
@@ -10325,7 +10293,7 @@ AcDbRasterVariables
   0
 DICTIONARY
   5
-F2
+F1
 330
 A
 100
@@ -10335,25 +10303,25 @@ AcDbDictionary
   3
 img/c2_grafico_regimen.png
 350
-F3
+F2
   3
 img/c2_grafico_envolvente.png
 350
-F6
+F5
   0
 IMAGEDEF
   5
-F3
+F2
 102
 {ACAD_REACTORS
 330
-F2
+F1
 330
-F5
+F4
 102
 }
 330
-F2
+F1
 100
 AcDbRasterImageDef
  90
@@ -10375,29 +10343,29 @@ img/c2_grafico_regimen.png
   0
 IMAGEDEF_REACTOR
   5
-F5
-330
 F4
+330
+F3
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-F4
+F3
   0
 IMAGEDEF
   5
-F6
+F5
 102
 {ACAD_REACTORS
 330
-F2
+F1
 330
-F8
+F7
 102
 }
 330
-F2
+F1
 100
 AcDbRasterImageDef
  90
@@ -10419,19 +10387,19 @@ img/c2_grafico_envolvente.png
   0
 IMAGEDEF_REACTOR
   5
-F8
-330
 F7
+330
+F6
 100
 AcDbRasterImageDefReactor
  90
 2
 330
-F7
+F6
   0
 DICTIONARYVAR
   5
-FB
+FA
 330
 2D
 100
@@ -10439,7 +10407,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-06T22:39:44.691684+00:00
+1.4.5 @ 2026-12-06T22:58:04.480219+00:00
   0
 ENDSEC
   0

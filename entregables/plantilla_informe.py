@@ -245,7 +245,7 @@ def vista_local(figdir, src):
 
 
 # ------------------------------------------------------------------ preproceso: numeracion y referencias
-ESPECIAL = re.compile(r'^(#|-\s|TABLA|FIG|EQ\||NOTA\||PLANOS\||VISTA\||VISTA3\||APAISADO|A3APAISADO|VERTICAL|PAGEBREAK|INDICE|\||CARATULA)')
+ESPECIAL = re.compile(r'^(#|-\s|TABLA|FIG|EQ\||NOTA\||PLANOS\||VISTA\||VISTA3\||PLANOREAL\||APAISADO|A3APAISADO|VERTICAL|PAGEBREAK|INDICE|\||CARATULA)')
 
 
 def prefijo_capitulo(titulo, cfg):
@@ -275,7 +275,7 @@ def preprocesa(lines, cfg):
             ct[cap] = ct.get(cap, 0) + 1; num = f'{cap}.{ct[cap]}'
             items.append((k, 'Tabla', num))
             if t.group(1): ids[t.group(1)] = f'Tabla {num}'
-        elif l.startswith(('FIG|', 'FIG2|', 'VISTA|', 'VISTA3|')):
+        elif l.startswith(('FIG|', 'FIG2|', 'VISTA|', 'VISTA3|', 'PLANOREAL|')):
             cf[cap] = cf.get(cap, 0) + 1; num = f'{cap}.{cf[cap]}'
             items.append((k, 'Figura', num))
             fid = None
@@ -289,7 +289,7 @@ def preprocesa(lines, cfg):
     pend = {}
     for k, tipo, num in items:
         j = k - 1
-        while j >= 0 and (not out[j].strip() or out[j].startswith(('APAISADO', 'A3APAISADO', 'VERTICAL', 'VISTA|', 'VISTA3|', 'FIG|', 'FIG2|'))
+        while j >= 0 and (not out[j].strip() or out[j].startswith(('APAISADO', 'A3APAISADO', 'VERTICAL', 'VISTA|', 'VISTA3|', 'PLANOREAL|', 'FIG|', 'FIG2|'))
                           and tipo == 'Figura'):
             j -= 1
         # saltar encabezados de la misma pagina apaisada
@@ -348,7 +348,7 @@ def caratula(doc, cfg, partes):
 
 
 # ------------------------------------------------------------------ tabla
-def tabla(doc, rows, fs_hint=None):
+def tabla(doc, rows, fs_hint=None, izq=False):
     nc = max(len(r) for r in rows)
     t = doc.add_table(rows=len(rows), cols=nc); t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.autofit = False; borde_tabla(t)
@@ -381,7 +381,7 @@ def tabla(doc, rows, fs_hint=None):
             if ri == 0:
                 for rr in p.runs: rr.bold = True; rr.font.color.rgb = AZUL
                 shade(c, SOMBRA_ENC); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            elif numcol[ci] or (es_numerica(txt) and len(txt) < 12):
+            elif not izq and (numcol[ci] or (es_numerica(txt) and len(txt) < 12)):
                 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     fila_enc_repetida(t.rows[0])
     return t
@@ -430,14 +430,23 @@ def construir(cfg, pages=None):
                 ns.left_margin = ns.right_margin = ns.top_margin = ns.bottom_margin = Cm(2.5)
             ns.different_first_page_header_footer = False
             apais = ap; en_a3 = a3; i += 1; continue
-        if l.startswith(('VISTA|', 'VISTA3|')):
+        if l.startswith(('VISTA|', 'VISTA3|', 'PLANOREAL|')):
             _, ruta, tit = l.split('|', 2)
             src = os.path.join(cfg.raiz, ruta); n = nueva_num('Figura')
+            if l.startswith('PLANOREAL|') and os.path.exists(src):
+                # hoja a medida del plano (sin reduccion): ancho = ancho real del plano; alto = plano + franja de pie/numero de pagina
+                _im = Image.open(src); _dpi = float(_im.info.get('dpi', (250, 250))[0])
+                _w, _h = _im.size[0] / _dpi * 2.54, _im.size[1] / _dpi * 2.54
+                ns = doc.add_section(WD_SECTION.NEW_PAGE); ns.orientation = WD_ORIENT.LANDSCAPE
+                ns.page_width, ns.page_height = Cm(_w), Cm(_h + 5.0)
+                ns.left_margin = ns.right_margin = Cm(0); ns.top_margin = Cm(0.9); ns.bottom_margin = Cm(2.4)
+                ns.header_distance = Cm(0.3); ns.footer_distance = Cm(0.5); ns.different_first_page_header_footer = False
+                apais = True; en_a3 = True
             wmax, hmax = ((38.4, 25.0) if en_a3 else (26.0, 14.2)) if apais else (ANCHO_UTIL, 21.0)
             if os.path.exists(src):
                 dst = vista_local(figdir, src); w0, h0 = Image.open(dst).size
                 wd = min(wmax, hmax * w0 / h0)
-                if l.startswith('VISTA3|'):   # plano A3 a tamano real: ancho = pixeles / dpi del PNG (sin reduccion)
+                if l.startswith(('VISTA3|', 'PLANOREAL|')):   # plano A3 a tamano real: ancho = pixeles / dpi del PNG (sin reduccion)
                     _im = Image.open(src); wd = _im.size[0] / float(_im.info.get('dpi', (250, 250))[0]) * 2.54
                 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
@@ -468,12 +477,12 @@ def construir(cfg, pages=None):
             i += 1; continue
         if l.startswith('TABLA'):
             mt = re.match(r'^TABLA(?:#\w+)?\|(.*)$', l)
-            n = nueva_num('Tabla')
-            c = epigrafe(f'Tabla {n} – {mt.group(1)}'); c.paragraph_format.keep_with_next = True
+            n = nueva_num('Tabla'); izq = mt.group(1).startswith('~')
+            c = epigrafe(f'Tabla {n} – {mt.group(1).lstrip("~")}'); c.paragraph_format.keep_with_next = True
             i += 1; blk = []
             while i < len(lines) and lines[i].strip().startswith('|'):
                 blk.append(lines[i]); i += 1
-            tabla(doc, parse_table(blk))
+            tabla(doc, parse_table(blk), izq=izq)
             sp = doc.add_paragraph(); sp.paragraph_format.space_after = Pt(6); sp.paragraph_format.line_spacing = 0.6
             continue
         if l.startswith('FIG|') or l.startswith('FIG2|'):

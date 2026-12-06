@@ -1,0 +1,64 @@
+== A. Helice B5-100 P/D 1,307: abierta ==
+J0 1.354 (inf 1,35); eta0 max 0.705 a J 1.07 (inf 0,705 a 1,08); KT0 0.6633 10KQ0 1.2792 (inf 0,664 / 1,280)
+== B. Regimen 21 kn (canonico w -0,017 t 0,020 etaR 0,882) ==
+prueba: T 20.26 kN; n_hel 740; n_mot 1827 (96.1 %); J 0.989; eta0 0.6912; con psi*rug 0.648; PB 409.8 kW = 74.4 % MCR; Q 2142 N.m = 72 % limite caja; P_E/P_B total 0.523
+servicio: T 23.32 kN; n_hel 763; n_mot 1883 (99.1 %); J 0.960; eta0 0.6813; con psi*rug 0.638; PB 478.6 kW = 86.9 % MCR; Q 2427 N.m = 82 % limite caja; P_E/P_B total 0.448
+severo: T 24.29 kN; n_hel 770; n_mot 1900 (100.0 %); J 0.951; eta0 0.6780; con psi*rug 0.635; PB 500.9 kW = 90.9 % MCR; Q 2517 N.m = 85 % limite caja; P_E/P_B total 0.428
+banda P 0,82-0,88 (etaR=P/etaH, mismo rpm):
+  prueba: 396-425 kW = 72-77 % MCR
+  servicio: 462-496 kW = 84-90 % MCR
+  severo: 484-519 kW = 88-94 % MCR
+== C. Sensibilidad severo (tabla 9.3.1) ==
+  canon: 1900 rpm (100.0 %), PB 501 kW = 91 %
+  caso M w0 t.026: 1885 rpm (99.2 %), PB 498 kW = 90 %
+  Holtrop w.019 t.032: 1869 rpm (98.4 %), PB 495 kW = 90 %
+  t .07 w0: 1906 rpm (100.3 %), PB 525 kW = 95 %
+  t .12 w0: 1931 rpm (101.6 %), PB 559 kW = 101 %
+  R x0,9: 1857 rpm (97.7 %), PB 445 kW = 81 %
+  R x1,1: 1942 rpm (102.2 %), PB 558 kW = 101 %
+  R x1,2: 1983 rpm (104.4 %), PB 616 kW = 112 %
+== D. Vmax a 100 % rpm (canonico: w,t(V) NPL, etaR .882, psi, rug .97); R(V) mi curva escalada a 39,70 ==
+  calma limpio: Vmax 22.20 kn; PB 442 kW = 80 % MCR  (inf 22,24 / 21,30 / 21,00; 69 % calma)
+  +15 %: Vmax 21.29 kn; PB 486 kW = 88 % MCR  (inf 22,24 / 21,30 / 21,00; 69 % calma)
+  +15 % + sucio: Vmax 21.00 kn; PB 501 kW = 91 % MCR  (inf 22,24 / 21,30 / 21,00; 69 % calma)
+== E. Performance (par maximo [EST]; t,w NPL aproximados, etaR .882, psi, rug) ==
+  V 0: n_hel 535; J 0.00; T 35.5; Tn 65.4; Qm 3181; PB 440 = 80 % MCR; Rcalma 0.0
+  V 1: n_hel 541; J 0.06; T 35.3; Tn 64.9; Qm 3171; PB 443 = 80 % MCR; Rcalma 28.6
+  V 2: n_hel 548; J 0.13; T 35.0; Tn 64.4; Qm 3159; PB 447 = 81 % MCR; Rcalma 28.9
+  V 4: n_hel 564; J 0.24; T 34.4; Tn 63.3; Qm 3130; PB 456 = 83 % MCR; Rcalma 29.6
+  V 6: n_hel 583; J 0.35; T 33.7; Tn 62.1; Qm 3097; PB 467 = 85 % MCR; Rcalma 30.4
+  V 8: n_hel 604; J 0.46; T 33.0; Tn 60.7; Qm 3060; PB 478 = 87 % MCR; Rcalma 31.3
+  V 10: n_hel 628; J 0.55; T 32.2; Tn 59.3; Qm 3019; PB 490 = 89 % MCR; Rcalma 32.2
+  V 12: n_hel 653; J 0.63; T 31.4; Tn 57.7; Qm 2975; PB 502 = 91 % MCR; Rcalma 33.3
+  V 14: n_hel 680; J 0.71; T 30.4; Tn 57.3; Qm 2928; PB 514 = 93 % MCR; Rcalma 34.5
+  V 16: n_hel 708; J 0.78; T 29.5; Tn 56.7; Qm 2879; PB 526 = 96 % MCR; Rcalma 35.8
+  V 18: n_hel 738; J 0.84; T 28.4; Tn 55.1; Qm 2825; PB 539 = 98 % MCR; Rcalma 37.2
+  V 20: n_hel 770; J 0.90; T 27.2; Tn 53.1; Qm 2761; PB 549 = 100 % MCR; Rcalma 38.8
+  V 21: n_hel 770; J 0.95; T 24.3; Tn 47.6; Qm 2516; PB 501 = 91 % MCR; Rcalma 39.7
+  V 22: n_hel 770; J 1.00; T 21.3; Tn 41.9; Qm 2270; PB 452 = 82 % MCR; Rcalma 40.6
+  V 24: n_hel 770; J 1.09; T 15.5; Tn 30.6; Qm 1781; PB 354 = 64 % MCR; Rcalma 42.5
+  V 26: n_hel 770; J 1.18; T 10.0; Tn 19.7; Qm 1314; PB 261 = 47 % MCR; Rcalma 44.6
+== F. Bollard B5-100 ==
+  divisor 1.000: n 582; T 41.9; neto 83.8/70.4; PB/motor 466 kW; N/bhp 67
+  divisor 0.937: n 565; T 39.6; neto 79.2/66.6; PB/motor 457 kW; N/bhp 65
+  divisor 0.826: n 535; T 35.5; neto 71.0/59.7; PB/motor 440 kW; N/bhp 60
+== G. MCR tabla 7.2.1 ==
+  central 1094; PE416 1061; PE442 1127; e0 .58 1169; .66 1027; .648 1046 (informe 1 068); P .82 1134; P .88 1056; etaM .94 1107; .97 1072
+  banda 962/1249: 962 / 1249; control 410*2*1.15/.9 = 1048; cobertura 1102/1046.5: 5.3 %; 1102/1068 3.2 %
+  tabla cobertura: 0.7; 3.9; -2.2; -5.8; 7.2; 3.2; -2.8; 4.3; -0.5; 2.7
+== H. Autonomia ==
+  956/868 = 1.1014; 413/1.101 = 375; 344/1.101 = 312
+== I. Candidatos B (i 2,250, P/D 1,158) y C (i 2,029, P/D 1,015), severo ==
+  A: P/D resuelto 1.307 (inf 1.307); eta0 prueba c/psi,rug 0.648; %rpm 96.1 / 99.1 / 100.0; PB 410 / 479 / 501; %MCR 74 / 87 / 91
+  B: P/D resuelto 1.158 (inf 1.158); eta0 prueba c/psi,rug 0.640; %rpm 96.3 / 99.1 / 100.0; PB 414 / 481 / 503; %MCR 75 / 87 / 91
+  C: P/D resuelto 1.014 (inf 1.015); eta0 prueba c/psi,rug 0.616; %rpm 96.5 / 99.2 / 100.0; PB 431 / 497 / 518; %MCR 78 / 90 / 94
+== J. M1 a otras V (tabla 3.1) ==
+  14: M1 30.2 kN
+  16: M1 31.2 kN
+  18: M1 32.3 kN
+  20: M1 33.5 kN
+  22: M1 34.9 kN
+  24: M1 36.3 kN
+  26: M1 37.9 kN
+== K. 10.4.1/9.3.2 ==
+  dV por 1 % rpm: ver C; R x1,05 Vmax libre

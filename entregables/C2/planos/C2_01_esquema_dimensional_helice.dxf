@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461381.941875
+2461381.956944444
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461381.941875
+2461381.956944444
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1AC
+1B2
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{6C6F3ACC-D3F3-4533-929E-6B37F6387AB0}
+{D9AB36CB-93B1-4420-B53C-40F18CA8396F}
   9
 $VERSIONGUID
   2
-{26F01929-40DE-465F-AAEA-565AA2A0B201}
+{E3C4155B-0972-4693-B90E-A360B8508640}
   9
 $EXTNAMES
 290
@@ -3527,7 +3527,7 @@ ACAD
   0
 APPID
   5
-1A9
+1AF
 330
 3
 100
@@ -3541,7 +3541,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-1AA
+1B0
 330
 3
 100
@@ -15291,9 +15291,173 @@ AcDbText
  73
 2
   0
-TEXT
+LINE
   5
 1A4
+330
+17
+100
+AcDbEntity
+  8
+TABLA
+100
+AcDbLine
+ 10
+16770.0
+ 20
+930.0
+ 30
+0.0
+ 11
+17370.0
+ 21
+930.0
+ 31
+0.0
+  0
+LINE
+  5
+1A5
+330
+17
+100
+AcDbEntity
+  8
+TABLA
+100
+AcDbLine
+ 10
+16770.0
+ 20
+930.0
+ 30
+0.0
+ 11
+16770.0
+ 21
+990.0
+ 31
+0.0
+  0
+LINE
+  5
+1A6
+330
+17
+100
+AcDbEntity
+  8
+TABLA
+100
+AcDbLine
+ 10
+17070.0
+ 20
+930.0
+ 30
+0.0
+ 11
+17070.0
+ 21
+990.0
+ 31
+0.0
+  0
+LINE
+  5
+1A7
+330
+17
+100
+AcDbEntity
+  8
+TABLA
+100
+AcDbLine
+ 10
+17370.0
+ 20
+930.0
+ 30
+0.0
+ 11
+17370.0
+ 21
+990.0
+ 31
+0.0
+  0
+TEXT
+  5
+1A8
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+16770.0
+ 20
+1050.0
+ 30
+0.0
+ 40
+48.0
+  1
+0
+ 72
+1
+ 11
+16770.0
+ 21
+1050.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1A9
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+17370.0
+ 20
+1050.0
+ 30
+0.0
+ 40
+48.0
+  1
+0,6 m
+ 72
+1
+ 11
+17370.0
+ 21
+1050.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1AA
 330
 17
 100
@@ -15325,7 +15489,7 @@ AcDbText
   0
 TEXT
   5
-1A5
+1AB
 330
 17
 100
@@ -15357,7 +15521,7 @@ AcDbText
   0
 TEXT
   5
-1A6
+1AC
 330
 17
 100
@@ -15389,7 +15553,7 @@ AcDbText
   0
 TEXT
   5
-1A7
+1AD
 330
 17
 100
@@ -15407,7 +15571,7 @@ AcDbText
  40
 60.0
   1
-Dibujo: Agente 5 (ezdxf)
+Dibujo: [completar]
  11
 15660.0
  21
@@ -15421,7 +15585,7 @@ AcDbText
   0
 TEXT
   5
-1A8
+1AE
 330
 17
 100
@@ -15439,7 +15603,7 @@ AcDbText
  40
 54.0
   1
-Unidades: mm salvo indicacion. [NV] no verificado en fuente, [EST] estimado. Propuesta preliminar.
+Unidades: mm. [NV] no verificado, [EST] estimado. Preliminar; base C0 v13 (v14 no aplicada).
  11
 12060.0
  21
@@ -16541,7 +16705,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-1AB
+1B1
   0
 DICTIONARYVAR
   5
@@ -16553,7 +16717,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-06T22:36:18.659048+00:00
+1.4.5 @ 2026-12-06T22:58:00.130864+00:00
   0
 VISUALSTYLE
   5
@@ -17257,7 +17421,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-1AB
+1B1
 330
 2D
 100
@@ -17265,7 +17429,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-06T22:36:18.668156+00:00
+1.4.5 @ 2026-12-06T22:58:00.139874+00:00
   0
 ENDSEC
   0

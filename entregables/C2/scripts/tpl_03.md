@@ -94,9 +94,7 @@ TABLA|Peso del grupo motor y reductor frente a C0 v13 (pesos secos [NV]; dos lí
 
 8.6.1 C0 usaba 2,4 kg/kW (tomado del Scania DI13), optimista frente al D16 MH (2,95-3,18 kg/kW, RC 3,53) y al C18 (3,14-3,38). Los cocientes son de ficha, no regresiones.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_02_linea_ejes_sala_maquinas.png|Plano C2_02 - Disposición de la línea de ejes y de la sala de máquinas con el motor y el reductor reales, A3 1:50.
+PLANOREAL|entregables/C2/planos/C2_02_linea_ejes_sala_maquinas.png|Plano C2_02 - Disposición de la línea de ejes y de la sala de máquinas con el motor y el reductor reales, A3 1:50. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL
 
@@ -129,7 +127,7 @@ TABLA#regimen|Régimen a 21 kn de la hélice B5-100, P/D 1,307 con D16 MH + ZF 2
 | Banda P 0,82-0,88: potencia por motor [kW] | 396-425 | 462-496 | 484-520 |
 | Banda P 0,82-0,88: porcentaje de MCR | 72-77 | 84-90 | 88-94 |
 
-9.2.1 Condición de prueba y punto 4.11 de la Ordenanza. A 21 kn, con carga completa y mar calmo, el motor absorbe 410 kW = 74 % de la MCR (≤ 90 % = 496 kW) a 96 % de las rpm: la lancha CUMPLE el punto 4.11 con 21 % de margen de potencia hasta el 90 % (banda de P: 396-425 kW). Como la hélice es "liviana" respecto del motor, a 100 % de rpm absorbe solo 69 % de MCR y la lancha haría 22,2 kn: el 90 % de MCR no se alcanza (el motor no puede dar 90 % con esta hélice). La Ordenanza 4.11 se cumple por tope de rpm y no por margen de potencia en servicio (observación de A3-163, ratificada).
+9.2.1 Condición de prueba y punto 4.11 de la Ordenanza. A 21 kn, con carga completa y mar calmo, el motor absorbe 410 kW = 74 % de la MCR (≤ 90 % = 496 kW) a 96 % de las rpm: la lancha CUMPLE el punto 4.11 con 21 % de margen de potencia hasta el 90 % (banda de P: 396-425 kW). Como la hélice es "liviana" respecto del motor, a 100 % de rpm en calma absorbe solo ≈ 80 % de MCR (442 kW por motor, A7 C2-V30; la tabla 10.1 da 454 kW = 82 % a 22 kn) y la lancha haría 22,2 kn: el 90 % de MCR no se alcanza en calma (el motor no puede dar 90 % con esta hélice). Procedimiento de prueba propuesto (a consultar a la Prefectura): correr a 100 % de rpm (tope) y registrar V ≥ 21 kn y las rpm, ya que la prueba literal al 90 % de la potencia no es reproducible con esta hélice. El par del motor excede el límite continuo de la caja solo de 0 a ≈ 12 kn (rating medio [NV], tabla 10.1); a 21 kn es 85 % del continuo (A7 C2-V23). La Ordenanza 4.11 se cumple por tope de rpm y no por margen de potencia en servicio (observación de A3-163, ratificada).
 
 9.2.2 Condición de servicio y servicio severo. En servicio (+15 %) el motor trabaja a 99,1 % rpm y 87 % MCR; en el severo, a 100 % de rpm por construcción (la hélice se diseñó para que a 100 % rpm se alcancen los 21 kn en esa condición) y 91 % de MCR (94 % con P = 0,82). El rpm depende de w, t y R y no de η_{R}: la banda de P mueve la potencia, no el rpm.
 
@@ -208,7 +206,7 @@ TABLA#c0|Cambios propuestos para C0 v14 (A3-170, A4-141; sin aplicar)
 | Consumo y autonomía | 413 / 344 MN (20 % de reserva) | ≈ 375 / 312 MN | +10 % de P_{B} de servicio; 300 MN queda justo |
 | Cobertura de hélice | 0,23-0,43 D | sin cambio | aviso de ventilación |
 
-11.1.2 Consumo y autonomía. La potencia al freno de servicio a 21 kn pasa de 868 kW (C0) a 2 × 478 = 956 kW (+10,1 %, servicio +15 %); en calma y limpio el consumo baja 14 % (autonomía +17 %). Con sfoc de 0,215 kg/kWh constante [EST; las fichas dan 198-215 g/kWh] la autonomía de C0 (413 / 344 MN) bajaría a unos 375 / 312 MN con 20 % de reserva: los 4 315 L de C0 cubren las 300 MN con reserva de 20,0 %, justo en el límite. El requisito de 300 MN queda sin margen: alerta. Es orden de magnitud; A3 y A4 recalculan con la curva real del D16 MH.
+11.1.2 Consumo y autonomía. La potencia al freno de servicio a 21 kn pasa de 868 kW (C0) a 2 × 478 = 956 kW (+10,1 %, servicio +15 %); en calma y limpio el consumo baja 14 % respecto del servicio de C2 (autonomía +17 %; respecto de los 868 kW de C0: −5,5 % y +5,9 %). Con sfoc de 0,215 kg/kWh constante [EST; las fichas dan 198-215 g/kWh] la autonomía de C0 (413 / 344 MN) bajaría a unos 375 / 312 MN con 20 % de reserva: 375 / 312 MN ya incluyen la reserva de 20 % y superan las 300 MN en +4 % (300 × 1,2 × 10,46 L/MN × 1,101 = 4 146 L < 4 315 L): margen +4 % sobre 300 MN, sin holgura frente a la incertidumbre del sfoc (±8 %). Es orden de magnitud; A3 y A4 recalculan con la curva real del D16 MH.
 
 11.1.3 Estabilidad (A3-170, modo SUMA con 3,948 t): el motor real mejora el GM (KG baja y KM sube por mayor calado): GM_{c} de C1 pasa de 2,733 a 2,771 m; el menor GM (C5 llegada) de 2,316 a 2,373 m; trimado ≤ 0,5 cm. Los criterios de C1 (GM ≥ 0,15 m) conservan holgura. Lo que SÍ cambia es calado (+1,3 a 1,4 cm: a verificar con el francobordo mínimo de C1), consumo e izado. Las curvas de brazo adrizante y las condiciones con embarco deben recalcularse en C1 (no se hizo). El "modo ABSORBE" (el margen de 3,54 t baja a 2,30-2,55 t y Δ no cambia) es una alternativa; se recomienda SUMA.
 
@@ -228,7 +226,7 @@ TABLA#c0|Cambios propuestos para C0 v14 (A3-170, A4-141; sin aplicar)
 - η_{0} de diseño 0,62 incluye un −4 % [EST] sin fuente; P/D 1,31 está fuera de los puntos de control de la serie B (P/D 1,0, n = 3).
 - La envolvente del motor es [EST] (dos datos de la ficha); la curva real no está.
 - Los coeficientes w y t son lecturas gráficas del NPL (±0,03; no son regresiones).
-- La resistencia a menos de 14 kn, la resistencia en mar y la profundidad restringida son orden de magnitud o sin método; la corrección de Schlichting-Lackenby es [NV].
+- La resistencia a menos de 14 kn, la resistencia en mar y la profundidad restringida son orden de magnitud o sin método; la corrección de Schlichting-Lackenby es [NV] y solo orden de magnitud (exponente 1/4 frente a 1/2 sin resolver; 0,3-8 % de pérdida de velocidad a h = 30-15 m).
 - El factor ½ de la Eq. 19 de F22 es [NV] (leído de imagen); el área frontal y el factor 2,0 del aire son [EST].
 - Las fuentes se leyeron como resúmenes; no se descargaron los PDF originales.
 - Una versión previa de resist2.py usaba definiciones de M-S equivocadas (X, Z, U) y daba 64,8 kN: es errata corregida (A4-119); el dictamen que de ahí se derivó fue retirado.
@@ -252,8 +250,6 @@ TABLA|Material que debe aportar la alumna y qué cierra
 
 12.3.2 Las planillas de cálculo son programas de Python: no se adjuntan archivos de Excel.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_03_regimen_motor_helice.png|Plano C2_03 - Régimen motor-hélice (gráficos de régimen y puntos de operación), A3.
+PLANOREAL|entregables/C2/planos/C2_03_regimen_motor_helice.png|Plano C2_03 - Régimen motor-hélice (gráficos de régimen y puntos de operación), A3. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL

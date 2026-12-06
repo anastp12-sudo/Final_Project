@@ -1,4 +1,4 @@
-CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Elaboración: Agente 5 (Entregables) a partir de los cálculos del Agente 3 (arreglo y geometría), el Agente 4 (hidrodinámica y propulsión) y la verificación del Agente 7|Base de proyecto: C0 v13 y C1 (casco y condiciones de carga canónicas)|Estado: propuesta preliminar para revisión de la alumna; la propuesta v14 de C0 NO está aplicada
+CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Autoría: [completar: nombre de la alumna]|Versión: C2 v1 sobre la base C0 v13 y C1 (casco y condiciones de carga canónicas); la propuesta v14 de C0 (+0,99 t de grupo motor-reductor) NO está aplicada|Estado: propuesta preliminar para revisión de la alumna; las cifras que dependen del motor real se leen como referencia (ver apartado 1.5)
 
 # Índice
 
@@ -12,6 +12,19 @@ TABLA|Simbología utilizada en el informe
 | Símbolo | Descripción | Unidad |
 |---|---|---|
 | A_{E}/A_{0} | relación de áreas expandida (hélice) | - |
+| A_{P}/A_{E} | relación de área proyectada / expandida (Ec. 29) | - |
+| A_{f}, C_{D} | área frontal sobre la flotación / coeficiente de arrastre del aire | m^{2}, - |
+| k_{app} | factor de apéndices sobre R_{casco} | - |
+| R_{aire} | resistencia del aire | kN |
+| f_{rug} | factor de rugosidad de la hélice (0,97 [EST]) | - |
+| η_{S}, η_{G} | rendimiento de la línea de ejes / de la caja reductora (η_{M} = η_{S}·η_{G}) | - |
+| V_{tip} | velocidad de punta de pala, π·n·D | m/s |
+| ν | viscosidad cinemática del agua | m^{2}/s |
+| L_{k} | eslora mojada media de planeo (Savitsky) | m |
+| V_{g}, V_{c} | velocidad sobre el fondo / velocidad de la corriente | kn |
+| p_{atm} | presión atmosférica | Pa |
+| n_{0}, F, k | rpm del eje y factores F y k de la regla UR M68 (Ec. 39) | rpm, -, - |
+| q | presión dinámica ½·ρ·V^{2} | Pa |
 | A_{T}/A_{X} | relación de áreas espejo mojado / sección maestra | - |
 | b, b_{wl} | manga de planeo (Savitsky) / manga en la flotación | m |
 | B | manga del casco | m |
@@ -65,22 +78,22 @@ NOTA|Rótulos: [NV] = dato o fórmula no verificado contra su fuente original; [
 
 Este informe desarrolla el diseño de la propulsión de la lancha de prácticos de 21 m (8 prácticos más 3 tripulantes, 21 kn de servicio, 300 MN de autonomía, hélice de paso fijo, Ordenanza PNA 4-17) siguiendo los ocho resultados esperados de la Consigna C2. Todo el cálculo es propio, en Python, sobre el casco y las condiciones de carga de C0 v13 y C1; no se usó software comercial. Los valores centrales, con su banda de incertidumbre, son los de la Tabla R.1.
 
-TABLA|Valores canónicos de C2 (propuesta; referencia donde se indica)
+TABLA#r1|~Valores canónicos de C2 (propuesta; referencia / orden de magnitud donde se indica; base C0 v13 + propuesta v14 no aplicada, apartado 1.5)
 | Magnitud | Valor | Banda / nota |
 |---|---|---|
-| Resistencia total a 21 kn, calma, casco limpio, C1 plena (con peso real) | 39,7 kN | 38,5-41,0 kN; ±20-30 % absoluto (referencia) |
-| Potencia efectiva P_{E} a 21 kn | 429 kW | 416-442 kW |
+| Resistencia total a 21 kn, calma, casco limpio, C1 plena (con peso real) | 39,7 kN [referencia] | 38,5-41,0 kN; ±20-30 % absoluto (referencia) |
+| Potencia efectiva P_{E} a 21 kn | 429 kW [referencia] | 416-442 kW |
 | Resistencia de servicio (+15 % mar) / severo (+15 % y sucio) | 45,7 / 47,6 kN | orden de magnitud |
-| Factor propulsivo P = η_{H}·η_{R} (w −0,017; t 0,020; η_{R} 0,882) | 0,85 | 0,82-0,88 (referencia) |
+| Factor propulsivo P = η_{H}·η_{R} (w −0,017; t 0,020; η_{R} 0,882) | 0,85 [referencia] | 0,82-0,88 (referencia) |
 | Rendimiento mecánico η_{M} | 0,951 | 0,94-0,97 [EST] |
 | Diámetro máximo alojable / adoptado | 0,93 m (cota) / 0,90 m | cobertura de punta 0,23-0,43 D |
 | Hélice | B5-100, Z 5, D 0,90 m, P/D 1,31, 770 rpm | alternativa B: P/D 1,16, i 2,250, 844 rpm |
-| η_{0} de diseño (referencia) | 0,62 | 0,58-0,66 (−8/+2 % [EST]) |
-| MCR requerida total | 1 094 kW | 962-1 249 kW; instalada 2 × 551 = 1 102 kW (+0,7 %) |
-| Motor y reductor | 2 × Volvo Penta D16 MH (551 kW a 1 900 rpm) + 2 × ZF 2050 A, 10°, i 2,467 | pesos secos [NV] |
+| η_{0} de diseño (referencia / orden de magnitud) | 0,62 | 0,58-0,66 (−8/+2 % [EST]) |
+| MCR requerida total (referencia / orden de magnitud) | 1 094 kW [referencia] | 962-1 249 kW; instalada 2 × 551 = 1 102 kW (+0,7 %) |
+| Motor y reductor (selección provisoria, envolvente [EST]) | 2 × Volvo Penta D16 MH (551 kW a 1 900 rpm) + 2 × ZF 2050 A, 10°, i 2,467 | pesos secos [NV]; curvas del fabricante pendientes |
 | Potencia al freno por motor a 21 kn (prueba / servicio / severo) | 410 / 478 / 501 kW | 74 / 87 / 91 % MCR |
 | rpm del motor (prueba / servicio / severo) | 96,1 / 99,1 / 100,0 % de 1 900 | severo = 100 % por construcción |
-| Velocidad máxima libre (calma / +15 % / +15 % y sucio) | 22,2 / 21,3 / 21,0 kn | ±0,4 kn (orden de magnitud) |
+| Velocidad máxima libre (calma / +15 % / +15 % y sucio) | 22,2 / 21,3 / 21,0 kn [referencia] | ±0,4 kn (orden de magnitud) |
 | Ordenanza 4-17, punto 4.11 (21 kn con ≤ 90 % MCR, calma) | cumple: 410 kW = 74 % MCR | margen 21 % hasta el 90 % |
 | Eje portahélice / intermedio | 105 / 85 mm | [NV] a confirmar con la clase en C3 |
 | Empuje estático (bollard pull), 2 hélices | 67-79 kN (6,8-8,1 tf) | orden de magnitud |
@@ -92,7 +105,7 @@ Mensajes principales:
 - La hélice de paso fijo queda "justa" en revoluciones en el servicio severo (100 % rpm por construcción); si la deducción de empuje real fuera t ≥ 0,07 ese caso no se sostendría a 21 kn. Se resuelve con ensayo de autopropulsión o CFD y ajustando el paso en pruebas.
 - La cavitación se evaluó con Keller (cota K = 0,2) que exige A_{E}/A_{0} = 1,00; el segundo criterio (Burrill/Gawn) queda ABIERTO por falta del diagrama en las fuentes.
 - La cobertura de la punta de pala (0,23-0,43 D) es menor que el 0,5 D deseable: aviso de riesgo de ventilación, sin criterio verificable.
-- El motor y el reductor reales cambian C0: peso +0,99 a +1,24 t, eje 105 mm, izado de al menos 2,5 t, consumo +10 % y autonomía 375/312 MN (límite). Esa propuesta v14 NO está aplicada.
+- El motor y el reductor reales cambian C0: peso +0,99 a +1,24 t, eje 105 mm, izado de al menos 2,5 t, consumo +10 % y autonomía 375/312 MN (+4 % sobre 300 MN con 20 % de reserva, sin holgura). Esa propuesta v14 NO está aplicada.
 
 # 1. Introducción, alcance y declaración de método
 
@@ -100,7 +113,7 @@ Mensajes principales:
 
 1.1.1 La Consigna C2 pide determinar la potencia propulsiva y las características de la hélice óptimas para cumplir los requerimientos de proyecto, en condición de prueba y de servicio, a partir del sistema propulsivo adoptado en C0 (dos líneas de ejes con hélices de paso fijo). Este informe responde a los ocho resultados esperados en el mismo orden de la consigna (capítulos 3 a 10) y agrega el impacto sobre C0 (capítulo 11) y los pendientes (capítulo 12).
 
-1.1.2 El informe es independiente de los de C0 y C1: reproduce los datos de partida que necesita (capítulo 2) y cita las decisiones del equipo (Agente 3: A3-149 a A3-170; Agente 4: A4-119 a A4-141) y la verificación independiente del Agente 7 (C2-V01 a C2-V21) que respaldan cada valor.
+1.1.2 El informe es independiente de los de C0 y C1: reproduce los datos de partida que necesita (capítulo 2) y cita las decisiones del equipo (Agente 3: A3-149 a A3-170; Agente 4: A4-119 a A4-141) y la verificación independiente del Agente 7 (C2-V01 a C2-V36) que respaldan cada valor.
 
 TABLA#mapa|Correspondencia entre los resultados esperados de la consigna y este informe
 | Resultado esperado | Contenido | Capítulo |
@@ -132,7 +145,15 @@ TABLA#mapa|Correspondencia entre los resultados esperados de la consigna y este 
 
 1.4.1 Por indicación de la alumna no se usa como dato de diseño ninguna regresión con R^{2} < 0,8, ni ningún resultado con 30 % de error o más: esos casos se rotulan "referencia / orden de magnitud" y solo acotan rangos. Toda regresión citada informa R^{2}, n y rango de validez; el Anexo E resume el estado de cada una. En particular, las fuentes de este informe (serie B, Keller, Mercier-Savitsky, NPL, Holtrop) no informan R^{2}; por lo tanto los valores derivados se adoptan con banda y se rotulan como referencia.
 
-1.4.2 Las decisiones de diseño no triviales siguieron el protocolo de debate entre los Agentes 3 y 4: ambas posturas, cifras y rondas están en `equipo/decisiones_agente3.md` y `equipo/decisiones_agente4.md`. Al cierre de C2 las decisiones que se citan están "acordadas con Agente 4" (A3-165 a A3-169) sin desacuerdo abierto; el Agente 7 las verificó (C2-V01 a C2-V21, Anexo F).
+1.4.2 Las decisiones de diseño no triviales siguieron el protocolo de debate entre los Agentes 3 y 4: ambas posturas, cifras y rondas están en `equipo/decisiones_agente3.md` y `equipo/decisiones_agente4.md`. Al cierre de C2 las decisiones que se citan están "acordadas con Agente 4" (A3-165 a A3-169) sin desacuerdo abierto; el Agente 7 las verificó (C2-V01 a C2-V36, Anexo F).
+
+## 1.5 Base de proyecto y lectura de las cifras que dependen del motor real
+
+1.5.1 Base: C0 v13 y C1 entregados (casco, condiciones de carga, desplazamiento C1 plena 32,908 t, MCR 965 kW, η_{0} 0,58, η_{H} = η_{R} = 1, 850 rpm, P_{B} 868 kW, autonomía 413 / 344 MN). La propuesta v14 de C0 (grupo motor-reductor real, +0,99 a +1,24 t; capítulo 11) NO está aplicada: la decide la alumna con el procedimiento A4-95.
+
+1.5.2 Lectura de las cifras: la tabla 2.1, Fn_{∇} y la geometría son v13. En cambio, la resistencia canónica (39,7 kN, P_{E} 429 kW), la MCR de 1 094 kW y las potencias por motor incluyen el peso real del motor elegido (+0,99 t, +3,1 % de R), es decir, mezclan base v13 con la propuesta v14. Esas cifras se leen como referencia / orden de magnitud (±20-30 %) y no como valores adoptados; el lector que compare con C0 v13 y C1 debe tener presente que C0/C1 dan MCR 965 kW y P_{B} 868 kW con otros supuestos.
+
+1.5.3 Pendientes que NO resuelve este informe (datos de la alumna o decisiones de los Agentes 3 y 4): curvas de potencia, par y consumo del D16 MH y del rating continuo, dimensiones L×A×H e inclinación máxima del motor, rendimiento y descenso del ZF 2050 A (manual 47708488 y hoja tds/197 originales); mientras tanto el régimen de los capítulos 8.3 y 9.2.3 es una verificación preliminar contra una envolvente de plena carga [EST] lineal entre dos puntos de par, y la conclusión de que la hélice opera dentro de los regímenes del fabricante queda condicionada a esa curva. También quedan pendientes la decisión v14 y el cierre del segundo criterio de cavitación.
 
 # 2. Datos de partida: casco y condiciones de carga
 
@@ -165,7 +186,7 @@ EQ|2|Fn_{∇} = V / √(g·∇^{1/3})
 
 EQ|3|C_{v} = V / √(g·b)
 
-3.1.2 A 21 kn (V = 10,80 m/s), con L_{w} = 19,5 m, ∇ = 32,13 m^{3} y b = 5,166 m (C1 plena), resulta Fn = 0,78 (Ec. 1), Fn_{∇} = 1,94 (Ec. 2) y C_{v} = 1,52 (Ec. 3). Es régimen semiplaneante, en el borde superior del rango de Mercier-Savitsky (Fn_{∇} de 1,0 a 2,0).
+3.1.2 A 21 kn (V = 10,80 m/s), con L_{w} = 19,5 m, ∇ = 32,11 m^{3} (Δ/ρ = 32,908/1,025) y b = 5,166 m (C1 plena), resulta Fn = 0,78 (Ec. 1), Fn_{∇} = 1,94 (Ec. 2) y C_{v} = 1,52 (Ec. 3). Es régimen semiplaneante, en el borde superior del rango de Mercier-Savitsky (Fn_{∇} de 1,0 a 2,0).
 
 ## 3.2 Método 1: Savitsky (1964) acotado a la eslora de flotación
 
@@ -217,7 +238,7 @@ FIG|entregables/C2/informe/figuras/c2_f_R_3metodos.png|14.5|Resistencia de casco
 
 3.6.1 Se suman a la resistencia de casco desnudo los apéndices y la resistencia del aire:
 
-EQ|9|R_{tot} = R_{casco}·(1 + k_{app}) + R_{aire} ,  R_{aire} = ½·ρ_{a}·V^{2}·C_{D}·A_{f}
+EQ|9|R_{tot} = R_{casco}·(1 + k_{app}) + R_{aire} ,  R_{aire} = ½·ρ_{a}·V^{2}·C_{D}·A_{f}   [kN; R_{tot} y R_{casco} en kN, V en m/s, A_{f} en m^{2}]
 
 con k_{app} = 0,12 (cota de C0), ρ_{a} = 1,225 kg/m^{3}, C_{D} = 0,8 y A_{f} = 24,6 m^{2} (área frontal sobre la flotación, [EST]; el factor 2,0 de la fórmula de C0 es supuesto sin fuente y su efecto es menor de 1 % de R_{tot}, C2-V06). A 21 kn: R_{aire} = 1,41 kN y apéndices = 0,12·33,14 = 3,98 kN, de modo que R_{tot} = 33,14 + 3,98 + 1,41 = 38,53 kN (sin peso real).
 
@@ -265,7 +286,7 @@ EQ|11|P_{E} = R_{tot}·V_{ms} ,  V_{ms} = V·0,5144
 - Servicio (+15 % de mar): 45,7 kN. El margen de 15 % de C0 es el margen de mar de servicio.
 - Severo (+15 % de mar y casco sucio): 47,6 kN. El ensuciamiento es un aumento de la correlación C_{A} de +0,0004, equivalente a +1,9 kN (+5,8 % de R_{casco}) a 21 kn.
 
-3.8.2 Régimen de potencia: el punto 4.11 limita a 90 % de la potencia máxima continua para la prueba; para el servicio se usa un tope de 95 % MCR en el dimensionado de la MCR (capítulo 7), de modo que la potencia de servicio (a 21 kn con +15 %) y el 5 % de tolerancia del motor [EST] quedan cubiertos.
+3.8.2 Régimen de potencia: el punto 4.11 limita a 90 % de la potencia máxima continua para la prueba; el 90 % es solo el límite de la prueba 4.11 y no del servicio. En el dimensionado de la MCR (capítulo 7, Ec. 33) el 90 % entra como divisor, y además se explicita un tope de servicio de 95 % MCR con 5 % de tolerancia del motor [EST, sin ficha]: con el tope de 95 % la MCR requerida sería 1 037 kW (1 094 × 0,90/0,95), que no es el valor central (ver 7.1.2). El servicio severo a 21 kn llega a 91 % MCR (> 90 %): no es la prueba de la Ordenanza.
 
 ## 3.9 Mar: resistencia añadida (orden de magnitud)
 
@@ -279,9 +300,9 @@ EQ|11|P_{E} = R_{tot}·V_{ms} ,  V_{ms} = V·0,5144
 
 EQ|12|ΔV/V = 0,1242·(A_{X}/h^{2} − 0,05)^{1/2} + 1 − [tanh(g·h/V^{2})]^{1/4}
 
-con A_{X} = 2,32 m^{2}, válida para Fn_{h} = V/√(g·h) < 0,9. La fórmula fue citada de memoria y no está en `fuentes/`: [NV, pedido a A2].
+con A_{X} = 2,32 m^{2}, válida para Fn_{h} = V/√(g·h) < 0,9. La forma escrita arriba es la de memoria del Agente 4 y NO está en `fuentes/` [NV, pedido a A2]. La verificación independiente (A6 C2-R04) indica que la forma usual (Molland et al., Ship Resistance and Propulsion) lleva el último término con exponente 1/2, [tanh(g·h/V^{2})]^{1/2}, y no 1/4; el informe no puede resolverlo sin la fuente, de modo que el resultado se reclasifica como cota inferior / orden de magnitud. Además, con A_{X} = 2,32 m^{2} y h ≥ 15 m el término A_{X}/h^{2} − 0,05 es negativo: el primer término se anula (se toma 0 si A_{X}/h^{2} < 0,05).
 
-3.10.2 Resultado a 21 kn: h = 30, 20 y 15 m dan pérdidas de velocidad de 0,3; 1,7 y 3,9 %. Con h < 14,7 m a 21 kn, Fn_{h} supera 0,9 (crítico en h = 11,9 m, Fn_{h} = 1) y no hay método aplicable: se reporta el riesgo sin cuantificarlo. Las profundidades de los canales de Bahía Blanca y del Río de la Plata (10-14 m en tramos) son [NV, pedir a A2]. Propuesta operativa: limitar a 14-16 kn en canales de menos de 15 m. Para un casco semiplaneante la resistencia en Fn_{h} > 1 puede ser menor que en aguas profundas, pero sin datos propios no se aprovecha.
+3.10.2 Resultado a 21 kn: h = 30, 20 y 15 m dan, con el exponente 1/4 escrito, 0,3; 1,7 y 3,9 % (cota inferior); con el exponente 1/2 serían ≈ 0,65; 3,4 y 7,8 % (A7/A6). Se informa el rango 0,3-8 % como orden de magnitud, no como resultado. Con h < 14,7 m a 21 kn, Fn_{h} supera 0,9 (crítico en h = 11,9 m, Fn_{h} = 1) y no hay método aplicable: se reporta el riesgo sin cuantificarlo. Las profundidades de los canales de Bahía Blanca y del Río de la Plata (10-14 m en tramos) son [NV, pedir a A2]. Propuesta operativa: limitar a 14-16 kn en canales de menos de 15 m. Para un casco semiplaneante la resistencia en Fn_{h} > 1 puede ser menor que en aguas profundas, pero sin datos propios no se aprovecha.
 
 ## 3.11 Corriente y remolque
 
@@ -358,7 +379,7 @@ FIG|entregables/C2/informe/figuras/c2_f_estela_deduccion.png|16|Estela, deducci�
 
 4.4.1 C0 supuso η_{H} = η_{R} = 1,00 (P = 1,00). Holtrop da 0,99 (compatible con C0) pero NPL, el único dato medido de bihélice con ejes inclinados y M ≈ 6 del repositorio, da 0,88 ± 0,03. El resumen de las fuentes (A2) da t entre 0,05 y 0,15 y P entre 0,82 y 0,88 para M ≈ 6 y Fn 0,7-0,9; la lectura de t = 0,02 del Agente 4 está en el extremo superior de P.
 
-4.4.2 Decisión acordada entre los Agentes 3 y 4 (A3-154, A4-133): P de diseño = 0,85 con banda de 0,82 a 0,88, "referencia / orden de magnitud"; el valor 0,93 de Holtrop queda como cota optimista no adoptable. Con P = 0,85 el η_{R} efectivo es 0,882 (0,85/0,964) para los coeficientes canónicos w = −0,017 y t = 0,020. Se conserva el factor de inclinación de eje ψ = 13,8° (η_{0} × 0,966) aunque el NPL ya incluye ejes de hasta 12,5°; el exceso de 1,3° vale 0,3 % y no 3,4 %, de modo que el 0,966 es prudente (−3,1 % de más), declarado.
+4.4.2 Decisión acordada entre los Agentes 3 y 4 (A3-154, A4-133): P de diseño = 0,85 con banda de 0,82 a 0,88, "referencia / orden de magnitud"; el valor de Holtrop (P = 0,985 = η_{H} 0,987 × η_{R} 0,998, tabla 4.2) queda como cota optimista no adoptable. Con P = 0,85 el η_{R} efectivo es 0,882 (0,85/0,964) para los coeficientes canónicos w = −0,017 y t = 0,020. Se conserva el factor de inclinación de eje ψ = 13,8° (η_{0} × 0,966) aunque el NPL ya incluye ejes de hasta 12,5°; el exceso de 1,3° vale 0,3 % y no 3,4 %, de modo que el 0,966 es prudente (−3,1 % de más), declarado.
 
 TABLA|Resumen de los métodos de estela, deducción y rendimiento rotativo a 21 kn
 | Método | w | t | η_{H} | η_{R} | P = η_{H}·η_{R} | Estado |
@@ -381,7 +402,7 @@ TABLA|Resumen de los métodos de estela, deducción y rendimiento rotativo a 21 
 
 5.1.2 Claras recomendadas (Gerr, F19, captura aportada por la alumna; fuente primaria exacta no verificada [NV]): punta-casco 0,15-0,20 D; punta-timón 0,15 D; entre hélices ≥ 0,5 D. La cobertura de la punta superior de la pala bajo la flotación (inmersión) es:
 
-EQ|22|cobertura = z_{flotación,local} − z_{punta superior} ;  z_{flotación,local} = T_{m} + (L_{w}/2 − x)·tan(asiento)
+EQ|22|cobertura = z_{flotación,local} − z_{punta superior} ;  z_{flotación,local} = T_{m} + (L_{w}/2 − x)·tan(asiento)   [cobertura y z en m]
 
 5.1.3 La flotación local en x = 1,30 m vale: C1 0,981 m; C5 0,876 m; C7 0,853 m (peor); L0 0,858 m. La cobertura del disco (hub z 0,152; D 0,90 m) vale: C1 0,383 m = 0,43 D; C5 0,31 D; C7 0,255 m = 0,28 D (peor caso real; el 0,30 D de verificaciones previas correspondía a llegada); L0 0,29 D; dinámica a 21 kn ≈ 0,21 m = 0,23 D [EST A3].
 
@@ -414,9 +435,7 @@ TABLA|Claras y cobertura de la hélice (D = 0,90 m)
 
 5.4.1 La cobertura de punta (0,23-0,43 D) es menor que el 0,5 D deseable: hay riesgo de ventilación con cabeceo u ola a 21 kn. No existe criterio normativo verificable en las fuentes [NV]; bajar el hub da más cobertura pero aumenta ε, ψ y calado, y D ≥ 0,93 m no lo resuelve (A3-149). Se informa como aviso de diseño; la estabilidad del empuje en olas debe verificarse con el astillero o en ensayo.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_01_esquema_dimensional_helice.png|Plano C2_01 - Esquema dimensional del alojamiento de la hélice (perfil y popa), A2 1:30.
+PLANOREAL|entregables/C2/planos/C2_01_esquema_dimensional_helice.png|Plano C2_01 - Esquema dimensional del alojamiento de la hélice (perfil y popa), A2 1:30. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL
 
@@ -461,11 +480,11 @@ FIG|entregables/C2/informe/figuras/c2_f_keller.png|13|Relación de áreas mínim
 
 6.2.4 Criterio 2 (Burrill / Gawn-Burrill): ABIERTO. Se calcularon los parámetros de entrada, pero el diagrama de Burrill y los coeficientes de Gawn no están en las fuentes ([NV]); la correlación de Carmichael de F46 (reconstruida por OCR) da τ_{c} < 0 en casi todo el rango y no se usa. Parámetros calculados:
 
-EQ|28|σ_{0,7R} = (p_{0} + ρ·g·h − p_{v}) / (½·ρ·(V_{A}^{2} + (0,7·π·n·D)^{2}))
+EQ|28|σ_{0,7R} = (p_{0} − p_{v}) / (½·ρ·(V_{A}^{2} + (0,7·π·n·D)^{2})) [Pa/Pa; p_{0} ya incluye ρ·g·h_{eje}, Ec. 27]
 
-EQ|29|τ_{c} = T / (A_{P}·½·ρ·V_{R}^{2}) ,  A_{P}/A_{D} = 1,067 − 0,229·P/D ,  V_{tip} = π·n·D
+EQ|29|τ_{c} = T / (A_{P}·½·ρ·V_{R}^{2}) ,  A_{P}/A_{E} = 1,067 − 0,229·P/D ,  V_{tip} = π·n·D
 
-A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s (límite habitual 40-45 m/s: orden de magnitud sin fuente); σ_{0,7R} = 0,270 (h = 0,656 m); σ de punta = 0,144. τ_{c} = 0,123 con A_{E}/A_{0} = 0,95 y 0,112 con 1,05 (P/D 1,25). Solo con el diagrama de Burrill (τ_{c} contra σ_{0,7R}, 5-10 % de cavitación en el dorso) se podría cerrar el segundo criterio: es el primer pendiente de la alumna (apartado 12.3).
+A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s (límite habitual 40-45 m/s: orden de magnitud sin fuente); σ_{0,7R} = 0,270 (h = 0,656 m); σ de punta = 0,144. τ_{c} ≈ 0,127 para la hélice adoptada (B5-100, A_{E}/A_{0} 1,00, P/D 1,307, T severo 24,3 kN, 770 rpm; verificado por A7 C2-V29) y 0,119 con A_{E}/A_{0} 1,05; los 0,123 / 0,112 de una versión previa eran de la B5-95 (P/D 1,25) y están superados. Solo con el diagrama de Burrill (τ_{c} contra σ_{0,7R}, 5-10 % de cavitación en el dorso) se podría cerrar el segundo criterio: es el primer pendiente de la alumna (apartado 12.3).
 
 ## 6.3 Hélice óptima: diámetro, paso y revoluciones
 
@@ -473,9 +492,9 @@ A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s
 
 EQ|30|T = R_{tot} / (2·(1 − t)) = K_{T}·ρ·n^{2}·D^{4}
 
-EQ|31|Q_{0} = K_{Q}·ρ·n^{2}·D^{5} ;  P_{D} = 2π·n·Q_{0} / (f_{ψ}·η_{R}) ;  P_{B} = P_{D}/η_{M}
+EQ|31|Q_{0} = K_{Q}·ρ·n^{2}·D^{5} ;  P_{D} = 2π·n·Q_{0} / (f_{ψ}·η_{R}·f_{rug}) ;  P_{B} = P_{D}/η_{M}   [kW, con Q_{0} en kN·m y n en rps]
 
-Aquí Q_{0} es el par de la hélice en aguas abiertas, f_{ψ} = 0,966 el factor de inclinación de eje de η_{0} (ψ = 13,8°, 0,25 % por grado [EST A4-30]), η_{R} = 0,882 (Ec. 17) y P_{B} la potencia del motor (Ec. 18).
+Aquí Q_{0} es el par de la hélice en aguas abiertas, f_{ψ} = 0,966 el factor de inclinación de eje de η_{0} (ψ = 13,8°, 0,25 % por grado [EST A4-30]), f_{rug} = 0,97 el factor de rugosidad de la hélice real [EST, sin fuente; incluido en las cifras 410 / 478 / 501 kW y sin el cual darían 398 / 464 / 486 kW, −3 %, A7 C2-V24], η_{R} = 0,882 (= P/η_{H} = 0,85/0,964; no sale de K_{Q0}/K_{Q} de la Ec. 17) y P_{B} la potencia del motor (Ec. 18).
 
 6.3.2 Óptimo libre en rpm (servicio, caso intermedio, Z 5): D = 0,90 m da n ≈ 770 rpm, P/D 1,26 y η_{0} 0,686 (0,662 con ψ); D = 0,93 m da 730 rpm, P/D 1,27, η_{0} 0,691. El efecto de D = 0,90 → 0,93 m es menor que 1 % de P_{B} (396,6 → 393,8 kW): se mantiene 0,90 m. El óptimo en rpm cae justo en 770 rpm (reductor estándar de 2,467 con motor a 1 900 rpm): la pérdida de revoluciones frente a las 850 rpm de C0 no cuesta rendimiento; con i = 2,029 (936 rpm) el óptimo sería P/D 0,99 y η_{0} 0,639 (−3 puntos).
 
@@ -494,7 +513,7 @@ TABLA#cand|Candidatos de motor y reductor con hélice B5-100 (D 0,90 m, Z 5) dis
 
 FIG|entregables/C2/informe/figuras/c2_f_aguas_abiertas.png|12.5|Curvas de aguas abiertas K_{T}, 10·K_{Q} y η_{0} de la hélice B5-100 con P/D 1,307 (serie B, F51), con el punto de 21 kn en servicio severo.
 
-6.3.5 Datos de la hélice adoptada: J_{0} (K_{T} = 0) = 1,35; η_{0} máximo en aguas abiertas 0,705 a J = 1,08; punto de servicio severo J = 0,951, η_{0} libre 0,678 (B5-100). Para la prueba de velocidad η_{0} con ψ y rugosidad es 0,648 (η_{0}·0,966·0,97). El η_{0} de diseño adoptado es 0,62 (banda 0,58-0,66), que incluye un −4 % [EST] adicional sin fuente por escala, cavitación y ventilación (A4-133). Hay un desacuerdo resuelto entre A3 (0,58, valor de C0) y A4 (0,66): se acordó 0,62 como referencia.
+6.3.5 Datos de la hélice adoptada: J_{0} (K_{T} = 0) = 1,35; η_{0} máximo en aguas abiertas 0,705 a J = 1,08; punto de servicio severo J = 0,951, η_{0} libre 0,678 (B5-100). Para la prueba de velocidad η_{0} con ψ y rugosidad es 0,648 (η_{0}·0,966·0,97). El η_{0} de diseño adoptado es 0,62 (banda 0,58-0,66), que incluye un −4 % [EST] adicional sin fuente por escala, cavitación y ventilación (A4-133). Hay un desacuerdo resuelto entre A3 (0,58, valor de C0) y A4 (0,66): se acordó 0,62 como referencia. Resumen de dónde se usa cada η_{0}: régimen y prueba (cálculo directo, con ψ y rugosidad) 0,635-0,648; MCR requerida (Ec. 32-33) 0,62; óptimo libre analítico (6.3.2, no es la hélice adoptada) 0,678-0,691.
 
 # 7. Resultado esperado 5: potencia propulsiva y márgenes
 
@@ -506,13 +525,15 @@ EQ|32|P_{B,total} = P_{E} / (η_{0}·P·η_{M}) = 429 kW / (0,62 × 0,85 × 0,95
 
 7.1.2 La potencia máxima continua requerida (MCR) se obtiene con el margen de servicio del 15 % y el límite del 90 % de la Ordenanza (una sola cuenta, acordada A3-155/A3-162/A4-133/A4-136):
 
-EQ|33|MCR_{total} = P_{E}·1,15 / (0,90·η_{0}·P·η_{M}) = 429 × 1,15 / (0,90 × 0,62 × 0,85 × 0,951) = 1 094 kW
+EQ|33|MCR_{total} = P_{E}·1,15 / (0,90·η_{0}·P·η_{M}) = 429 × 1,15 / (0,90 × 0,62 × 0,85 × 0,951) = 1 094 kW   [referencia / orden de magnitud]
+
+NOTA|En la Ec. 33 el 0,90 es el límite de la Ordenanza 4.11 (divisor). El tope de servicio de 95 % MCR y la tolerancia de 5 % del motor [EST] NO entran en esta cuenta: aplicarlos (0,95 en lugar de 0,90) daría 1 037 kW; se informan como sensibilidad, no como valor adoptado. La MCR de 1 094 kW es un valor de verificación de referencia (cadena de valores con ±20-30 %: R, P de lecturas gráficas ±0,03, η_{0} con −4 % [EST]); con R +20 % la MCR requerida es ≈ 1,3 MW, mayor que los 1 102 kW instalados.
 
 La potencia instalada es 2 × 551 = 1 102 kW: cubre con +0,7 % en el caso central. No hay "sobra del 20 %" (valor retirado de una versión previa, como el de 906 kW que usaba η_{0} 0,659 y P 0,925).
 
 ## 7.2 Márgenes y banda
 
-7.2.1 Márgenes incluidos: mar de servicio +15 % (cubre H_{s} ≈ 1,0-1,35 m); ensuciamiento (+1,9 kN, solo en el servicio severo); 5 % de tolerancia y reserva del motor [EST, no hay ficha] y el 90 % de MCR de la Ordenanza 4.11. A MCR = 551 kW por motor, el 90 % es 496 kW.
+7.2.1 Márgenes incluidos: mar de servicio +15 % (cubre H_{s} ≈ 1,0-1,35 m); ensuciamiento (+1,9 kN, solo en el servicio severo); el 90 % de MCR de la Ordenanza 4.11. A MCR = 551 kW por motor, el 90 % es 496 kW.
 
 TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los demás en el valor central), comparada con 1 102 kW instalados
 | Parámetro variado | MCR requerida [kW] | Cobertura de 1 102 kW |
@@ -522,7 +543,7 @@ TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los d
 | P_{E} 442 (método A7 más peso) | 1 127 | −2,2 % |
 | η_{0} 0,58 (valor de C0) | 1 170 | −5,8 % |
 | η_{0} 0,66 | 1 028 | +7,2 % |
-| η_{0} 0,648 (cálculo directo, sin el −4 % [EST]) | 1 068 | +3,2 % |
+| η_{0} 0,648 (cálculo directo, sin el −4 % [EST]) | 1 046 | +5,3 % |
 | P 0,82 | 1 134 | −2,8 % |
 | P 0,88 | 1 057 | +4,3 % |
 | η_{M} 0,94 | 1 107 | −0,4 % |
@@ -530,7 +551,7 @@ TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los d
 
 7.2.2 La banda prudente (η_{0} 0,58-0,66; P 0,82-0,88; P_{E} 416-442 kW) es de 962 a 1 249 kW (extremos combinados 944-1 263 kW, no probables a la vez). Con el rating continuo de 516 kW por motor que anota F49 ("RC: 516", significado [NV]) la instalada sería 1 032 kW y faltaría 5,7 %. Cálculo directo de control: la potencia al freno de prueba es 410 kW por motor, que da 1 047 kW total con 1,15/0,90 sin el −4 % [EST]; en servicio severo cada motor entrega 501 kW = 91 % de MCR.
 
-7.2.3 Conclusión de potencia: la potencia instalada cubre la MCR requerida central y la mayor parte de la banda, pero no cubre η_{0} = 0,58, P = 0,82 ni P_{E} = 442 kW. Por la regla de regresiones, la banda es un cálculo de verificación y no un valor adoptado: la MCR de diseño es 1 094 kW y la decisión de aceptar 1 102 kW instalados queda condicionada a ensayo de autopropulsión o CFD.
+7.2.3 Conclusión de potencia: la potencia instalada cubre la MCR requerida central y la mayor parte de la banda, pero no cubre η_{0} = 0,58, P = 0,82 ni P_{E} = 442 kW. Por la regla de regresiones, la banda es un cálculo de verificación y no un valor adoptado: la MCR de 1 094 kW es un valor de referencia (no una MCR adoptada con fundamento físico propio) y la decisión de aceptar 1 102 kW instalados queda condicionada a ensayo de autopropulsión o CFD.
 
 
 # 8. Resultado esperado 6: selección de motor y reductor
@@ -636,9 +657,7 @@ TABLA|Peso del grupo motor y reductor frente a C0 v13 (pesos secos [NV]; dos lí
 
 8.6.1 C0 usaba 2,4 kg/kW (tomado del Scania DI13), optimista frente al D16 MH (2,95-3,18 kg/kW, RC 3,53) y al C18 (3,14-3,38). Los cocientes son de ficha, no regresiones.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_02_linea_ejes_sala_maquinas.png|Plano C2_02 - Disposición de la línea de ejes y de la sala de máquinas con el motor y el reductor reales, A3 1:50.
+PLANOREAL|entregables/C2/planos/C2_02_linea_ejes_sala_maquinas.png|Plano C2_02 - Disposición de la línea de ejes y de la sala de máquinas con el motor y el reductor reales, A3 1:50. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL
 
@@ -671,7 +690,7 @@ TABLA#regimen|Régimen a 21 kn de la hélice B5-100, P/D 1,307 con D16 MH + ZF 2
 | Banda P 0,82-0,88: potencia por motor [kW] | 396-425 | 462-496 | 484-520 |
 | Banda P 0,82-0,88: porcentaje de MCR | 72-77 | 84-90 | 88-94 |
 
-9.2.1 Condición de prueba y punto 4.11 de la Ordenanza. A 21 kn, con carga completa y mar calmo, el motor absorbe 410 kW = 74 % de la MCR (≤ 90 % = 496 kW) a 96 % de las rpm: la lancha CUMPLE el punto 4.11 con 21 % de margen de potencia hasta el 90 % (banda de P: 396-425 kW). Como la hélice es "liviana" respecto del motor, a 100 % de rpm absorbe solo 69 % de MCR y la lancha haría 22,2 kn: el 90 % de MCR no se alcanza (el motor no puede dar 90 % con esta hélice). La Ordenanza 4.11 se cumple por tope de rpm y no por margen de potencia en servicio (observación de A3-163, ratificada).
+9.2.1 Condición de prueba y punto 4.11 de la Ordenanza. A 21 kn, con carga completa y mar calmo, el motor absorbe 410 kW = 74 % de la MCR (≤ 90 % = 496 kW) a 96 % de las rpm: la lancha CUMPLE el punto 4.11 con 21 % de margen de potencia hasta el 90 % (banda de P: 396-425 kW). Como la hélice es "liviana" respecto del motor, a 100 % de rpm en calma absorbe solo ≈ 80 % de MCR (442 kW por motor, A7 C2-V30; la tabla 10.1 da 454 kW = 82 % a 22 kn) y la lancha haría 22,2 kn: el 90 % de MCR no se alcanza en calma (el motor no puede dar 90 % con esta hélice). Procedimiento de prueba propuesto (a consultar a la Prefectura): correr a 100 % de rpm (tope) y registrar V ≥ 21 kn y las rpm, ya que la prueba literal al 90 % de la potencia no es reproducible con esta hélice. El par del motor excede el límite continuo de la caja solo de 0 a ≈ 12 kn (rating medio [NV], tabla 10.1); a 21 kn es 85 % del continuo (A7 C2-V23). La Ordenanza 4.11 se cumple por tope de rpm y no por margen de potencia en servicio (observación de A3-163, ratificada).
 
 9.2.2 Condición de servicio y servicio severo. En servicio (+15 %) el motor trabaja a 99,1 % rpm y 87 % MCR; en el severo, a 100 % de rpm por construcción (la hélice se diseñó para que a 100 % rpm se alcancen los 21 kn en esa condición) y 91 % de MCR (94 % con P = 0,82). El rpm depende de w, t y R y no de η_{R}: la banda de P mueve la potencia, no el rpm.
 
@@ -768,7 +787,7 @@ TABLA#c0|Cambios propuestos para C0 v14 (A3-170, A4-141; sin aplicar)
 | Consumo y autonomía | 413 / 344 MN (20 % de reserva) | ≈ 375 / 312 MN | +10 % de P_{B} de servicio; 300 MN queda justo |
 | Cobertura de hélice | 0,23-0,43 D | sin cambio | aviso de ventilación |
 
-11.1.2 Consumo y autonomía. La potencia al freno de servicio a 21 kn pasa de 868 kW (C0) a 2 × 478 = 956 kW (+10,1 %, servicio +15 %); en calma y limpio el consumo baja 14 % (autonomía +17 %). Con sfoc de 0,215 kg/kWh constante [EST; las fichas dan 198-215 g/kWh] la autonomía de C0 (413 / 344 MN) bajaría a unos 375 / 312 MN con 20 % de reserva: los 4 315 L de C0 cubren las 300 MN con reserva de 20,0 %, justo en el límite. El requisito de 300 MN queda sin margen: alerta. Es orden de magnitud; A3 y A4 recalculan con la curva real del D16 MH.
+11.1.2 Consumo y autonomía. La potencia al freno de servicio a 21 kn pasa de 868 kW (C0) a 2 × 478 = 956 kW (+10,1 %, servicio +15 %); en calma y limpio el consumo baja 14 % respecto del servicio de C2 (autonomía +17 %; respecto de los 868 kW de C0: −5,5 % y +5,9 %). Con sfoc de 0,215 kg/kWh constante [EST; las fichas dan 198-215 g/kWh] la autonomía de C0 (413 / 344 MN) bajaría a unos 375 / 312 MN con 20 % de reserva: 375 / 312 MN ya incluyen la reserva de 20 % y superan las 300 MN en +4 % (300 × 1,2 × 10,46 L/MN × 1,101 = 4 146 L < 4 315 L): margen +4 % sobre 300 MN, sin holgura frente a la incertidumbre del sfoc (±8 %). Es orden de magnitud; A3 y A4 recalculan con la curva real del D16 MH.
 
 11.1.3 Estabilidad (A3-170, modo SUMA con 3,948 t): el motor real mejora el GM (KG baja y KM sube por mayor calado): GM_{c} de C1 pasa de 2,733 a 2,771 m; el menor GM (C5 llegada) de 2,316 a 2,373 m; trimado ≤ 0,5 cm. Los criterios de C1 (GM ≥ 0,15 m) conservan holgura. Lo que SÍ cambia es calado (+1,3 a 1,4 cm: a verificar con el francobordo mínimo de C1), consumo e izado. Las curvas de brazo adrizante y las condiciones con embarco deben recalcularse en C1 (no se hizo). El "modo ABSORBE" (el margen de 3,54 t baja a 2,30-2,55 t y Δ no cambia) es una alternativa; se recomienda SUMA.
 
@@ -788,7 +807,7 @@ TABLA#c0|Cambios propuestos para C0 v14 (A3-170, A4-141; sin aplicar)
 - η_{0} de diseño 0,62 incluye un −4 % [EST] sin fuente; P/D 1,31 está fuera de los puntos de control de la serie B (P/D 1,0, n = 3).
 - La envolvente del motor es [EST] (dos datos de la ficha); la curva real no está.
 - Los coeficientes w y t son lecturas gráficas del NPL (±0,03; no son regresiones).
-- La resistencia a menos de 14 kn, la resistencia en mar y la profundidad restringida son orden de magnitud o sin método; la corrección de Schlichting-Lackenby es [NV].
+- La resistencia a menos de 14 kn, la resistencia en mar y la profundidad restringida son orden de magnitud o sin método; la corrección de Schlichting-Lackenby es [NV] y solo orden de magnitud (exponente 1/4 frente a 1/2 sin resolver; 0,3-8 % de pérdida de velocidad a h = 30-15 m).
 - El factor ½ de la Eq. 19 de F22 es [NV] (leído de imagen); el área frontal y el factor 2,0 del aire son [EST].
 - Las fuentes se leyeron como resúmenes; no se descargaron los PDF originales.
 - Una versión previa de resist2.py usaba definiciones de M-S equivocadas (X, Z, U) y daba 64,8 kN: es errata corregida (A4-119); el dictamen que de ahí se derivó fue retirado.
@@ -812,9 +831,7 @@ TABLA|Material que debe aportar la alumna y qué cierra
 
 12.3.2 Las planillas de cálculo son programas de Python: no se adjuntan archivos de Excel.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_03_regimen_motor_helice.png|Plano C2_03 - Régimen motor-hélice (gráficos de régimen y puntos de operación), A3.
+PLANOREAL|entregables/C2/planos/C2_03_regimen_motor_helice.png|Plano C2_03 - Régimen motor-hélice (gráficos de régimen y puntos de operación), A3. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL
 
@@ -826,6 +843,7 @@ Todas las fichas están copiadas sin modificar en `entregables/C2/modelo/fuentes
 TABLA|Fuentes usadas en C2
 | Ficha | Referencia | Uso en el informe | Limitación |
 |---|---|---|---|
+| - | Savitsky, D. (1964), "Hydrodynamic design of planing hulls", Marine Technology 1(1), SNAME, 71-95; ITTC (1957), línea de fricción ITTC-57 | Método 1 de resistencia (apartado 3.2); coeficiente de fricción | fuente bibliográfica; ficha NO adjunta en `fuentes/` (verificada por A7 con su propio M1, ±3,3 %) |
 | F45 | Oosterveld, M.W.C.; van Oossanen, P. (1975), Further computer-analyzed data of the Wageningen B-screw series, Int. Shipbuilding Progress 22; coeficientes en Roddy, Hess y Faller (2006), NSWCCD-50-TR-2006/004 (DTIC ADA455497) | serie B (resultados 4, 6, 8) | solo resumen; sin R^{2} informado |
 | F51 | Coeficientes C(s,t,u,v) de K_{T} (39) y K_{Q} (47) de la serie B (Carlton 2007, Tabla 6.6; contraste con propy y Bernitsas 1981) | implementación propia de la serie B | validada solo en 3 puntos (P/D 1,0) |
 | F46, F52 | MIT OCW 2.611 Cavitation; ITU Takinaci Week 07; Keller (A_{E}/A_{0})_{min} (vía docstring de kcs-resistance-propulsion) | Keller y σ_{0,7R}, V_{tip} | K de bihélice [NV]; Burrill y Gawn no obtenidos |
@@ -845,7 +863,7 @@ TABLA|Fuentes usadas en C2
 
 B.1 Las hojas originales del fabricante no están en el repositorio (solo resúmenes de ficha). Se transcriben los datos usados; para el D16 MH, las únicas curvas disponibles son los dos puntos de par (3 267 N·m a 1 200 rpm y 2 769 N·m a 1 900 rpm) y cuatro valores de consumo específico; la envolvente de la Figura 8.1 es [EST]. Fuentes de las hojas: Volvo Penta, manual de instalación 47708488 (https://pubs.volvopenta.com/publications/47708488) y ZF Marine, TDS (https://marine.zf.com/Matran_WS/data/file/tds/197).
 
-EQ|39|d = F·k·[(P/n_{0})·560/(σ_{B} + 160)]^{1/3}·[1/(1 − (d_{i}/d_{o})^{4})]^{1/3} ;  τ = 16·Q / (π·d^{3})
+EQ|39|d = F·k·[(P/n_{0})·560/(σ_{B} + 160)]^{1/3}·[1/(1 − (d_{i}/d_{o})^{4})]^{1/3} ;  τ = 16·Q / (π·d^{3})   [d en mm; P en kW; n_{0} en rpm; τ en MPa con Q en N·m y d en m]
 
 TABLA|Reductores revisados (F50). Capacidad a otro régimen = kW/rpm × rpm de entrada
 | Modelo | Ángulo | Relaciones (* especial) | kW/rpm medio / continuo | rpm máx. entrada | Peso [kg] | Conclusión |
@@ -909,12 +927,12 @@ TABLA|Estado de cada regresión o curva empírica usada
 | NPL Bailey (F20): w, t, P | no son regresiones (lecturas gráficas ±0,03) | 10-15 puntos por curva | Fn 0,3-1,1; casco redondo C_{B} 0,397 | referencia: P 0,85 (0,82-0,88) |
 | Holtrop-Mennen (F48): w, t, η_{R} | no informado | no informado | buques de desplazamiento | orden de magnitud |
 | NTUA C_{R} (F07) | datos medidos (no regresión) | 3 CDL × L/B 4,00 | Fn 0,22-1,14; L/B ≥ 4,00; CDL ≤ 4,23 | extrapolado: orden de magnitud |
-| Savitsky 1964 | método físico (no regresión) | - | C_{v} ≥ 1 | método de dimensionado, ±20-30 % |
-| Schlichting-Lackenby | de memoria [NV] | - | Fn_{h} < 0,9 | orden de magnitud |
+| Savitsky 1964 (fuente bibliográfica: Savitsky, D., "Hydrodynamic design of planing hulls", Marine Technology 1(1), SNAME, 1964, pp. 71-95; no está adjunta en `fuentes/`) | método semi-empírico: no se informa R^{2}; no se usa como regresión | - | C_{v} ≥ 1 | método de dimensionado, ±20-30 %: orden de magnitud |
+| Schlichting-Lackenby (Molland et al.: forma usual con exponente 1/2; la usada, 1/4, de memoria) | no es regresión; fuente no adjunta [NV] | - | Fn_{h} < 0,9 | cota inferior / orden de magnitud (0,3-8 %) |
 
-NOTA|Ninguna regresión con R^{2} < 0,8 se usó como dato de diseño: todas las magnitudes derivadas de las tablas anteriores se adoptan con banda y se rotulan como referencia / orden de magnitud.
+NOTA|Las fuentes no informan R^{2} para las regresiones indicadas como "no informado": un R^{2} desconocido no equivale a R^{2} ≥ 0,8. Por eso ninguna de ellas se usa como dato de diseño adoptado: se usan solo como referencia con banda, y todas las magnitudes derivadas (resistencia, P, η_{0}, MCR, selección del motor) se rotulan referencia / orden de magnitud. Ajustes de n y rango informados: Mercier-Savitsky n = 1 285 puntos; serie B n = 3 puntos de control propios, rango en la tabla; para el resto, n y R^{2} no disponibles.
 
-# Anexo F. Verificación independiente del Agente 7 (C2-V01 a C2-V21)
+# Anexo F. Verificación independiente del Agente 7 (C2-V01 a C2-V36)
 
 TABLA|Resumen de la verificación de C2 por el Agente 7 (tolerancias propias de cada ítem)
 | Ítem | Tema | Resultado | Acción |
@@ -938,6 +956,21 @@ TABLA|Resumen de la verificación de C2 por el Agente 7 (tolerancias propias de 
 | V19 | Peso del grupo | 3,948-4,200 t (+0,99 / +1,24 t) | ninguna |
 | V20 | Eje portahélice | fórmula reconstruida [NV]; 100 mm corto para k 1,26 | eje 105 mm |
 | V21 | Consistencia aritmética de decisiones | reproducidas | ninguna |
+| V22 | Hélice B5-100 en aguas abiertas | J_{0} 1,354; η_{0} máx 0,705; 39,6 kN: OK (≤ 0,2) | ninguna |
+| V23 | Régimen a 21 kn | OK; reproduce solo con rugosidad 0,97 | Ec. 31 con f_{rug} (hecho) |
+| V24 | Ec. 31 escrita frente a usada | −3 % sin la rugosidad | f_{rug} agregado; η_{R} = P/η_{H} (hecho) |
+| V25 | Sensibilidad del servicio severo | OK (≤ 2 %) | ninguna |
+| V26 | Candidatos A/B/C | OK; D/E (C18) no verificados | rotulado |
+| V27 | Cadena MCR y banda | OK salvo fila η_{0} 0,648: 1 046 kW, +5,3 % | tabla 7.2.1 corregida |
+| V28 | Keller con B5-100 | OK | ninguna |
+| V29 | τ_{c} de Burrill | 0,127 (B5-100); 0,123 superado | corregido |
+| V30 | V_{max} libre y punto 4.11 | 22,20 / 21,29 / 21,00 kn; 442 kW = 80 % MCR (no 69 %) | corregido |
+| V31 | Performance 0-26 kn y bollard | OK ±0,5 % a 21 kn; bollard orden de magnitud | rotulado |
+| V32 | Resistencia (tabla 3.7, Ec. 9-11) | OK; ∇ 32,11 m^{3} | corregido |
+| V33 | Estela, deducción y rendimientos | OK; C_{V} de la Ec. 19 sin definir | pendiente (A4) |
+| V34 | Eje portahélice 105 mm | OK (16 celdas ≤ 0,1 mm) | [NV] clase |
+| V35 | Consumo y autonomía | OK; ambigüedad de base | base aclarada |
+| V36 | Consistencia con el CSV canónico y barrido de superados | τ_{c} y 69 % superados (corregidos); resto OK | hecho |
 
 # Anexo G. Reproducción y archivos
 

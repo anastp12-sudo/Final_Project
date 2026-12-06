@@ -6,6 +6,7 @@ Todas las fichas están copiadas sin modificar en `entregables/C2/modelo/fuentes
 TABLA|Fuentes usadas en C2
 | Ficha | Referencia | Uso en el informe | Limitación |
 |---|---|---|---|
+| - | Savitsky, D. (1964), "Hydrodynamic design of planing hulls", Marine Technology 1(1), SNAME, 71-95; ITTC (1957), línea de fricción ITTC-57 | Método 1 de resistencia (apartado 3.2); coeficiente de fricción | fuente bibliográfica; ficha NO adjunta en `fuentes/` (verificada por A7 con su propio M1, ±3,3 %) |
 | F45 | Oosterveld, M.W.C.; van Oossanen, P. (1975), Further computer-analyzed data of the Wageningen B-screw series, Int. Shipbuilding Progress 22; coeficientes en Roddy, Hess y Faller (2006), NSWCCD-50-TR-2006/004 (DTIC ADA455497) | serie B (resultados 4, 6, 8) | solo resumen; sin R^{2} informado |
 | F51 | Coeficientes C(s,t,u,v) de K_{T} (39) y K_{Q} (47) de la serie B (Carlton 2007, Tabla 6.6; contraste con propy y Bernitsas 1981) | implementación propia de la serie B | validada solo en 3 puntos (P/D 1,0) |
 | F46, F52 | MIT OCW 2.611 Cavitation; ITU Takinaci Week 07; Keller (A_{E}/A_{0})_{min} (vía docstring de kcs-resistance-propulsion) | Keller y σ_{0,7R}, V_{tip} | K de bihélice [NV]; Burrill y Gawn no obtenidos |
@@ -25,7 +26,7 @@ TABLA|Fuentes usadas en C2
 
 B.1 Las hojas originales del fabricante no están en el repositorio (solo resúmenes de ficha). Se transcriben los datos usados; para el D16 MH, las únicas curvas disponibles son los dos puntos de par (3 267 N·m a 1 200 rpm y 2 769 N·m a 1 900 rpm) y cuatro valores de consumo específico; la envolvente de la Figura 8.1 es [EST]. Fuentes de las hojas: Volvo Penta, manual de instalación 47708488 (https://pubs.volvopenta.com/publications/47708488) y ZF Marine, TDS (https://marine.zf.com/Matran_WS/data/file/tds/197).
 
-EQ|39|d = F·k·[(P/n_{0})·560/(σ_{B} + 160)]^{1/3}·[1/(1 − (d_{i}/d_{o})^{4})]^{1/3} ;  τ = 16·Q / (π·d^{3})
+EQ|39|d = F·k·[(P/n_{0})·560/(σ_{B} + 160)]^{1/3}·[1/(1 − (d_{i}/d_{o})^{4})]^{1/3} ;  τ = 16·Q / (π·d^{3})   [d en mm; P en kW; n_{0} en rpm; τ en MPa con Q en N·m y d en m]
 
 TABLA|Reductores revisados (F50). Capacidad a otro régimen = kW/rpm × rpm de entrada
 | Modelo | Ángulo | Relaciones (* especial) | kW/rpm medio / continuo | rpm máx. entrada | Peso [kg] | Conclusión |
@@ -81,12 +82,12 @@ TABLA|Estado de cada regresión o curva empírica usada
 | NPL Bailey (F20): w, t, P | no son regresiones (lecturas gráficas ±0,03) | 10-15 puntos por curva | Fn 0,3-1,1; casco redondo C_{B} 0,397 | referencia: P 0,85 (0,82-0,88) |
 | Holtrop-Mennen (F48): w, t, η_{R} | no informado | no informado | buques de desplazamiento | orden de magnitud |
 | NTUA C_{R} (F07) | datos medidos (no regresión) | 3 CDL × L/B 4,00 | Fn 0,22-1,14; L/B ≥ 4,00; CDL ≤ 4,23 | extrapolado: orden de magnitud |
-| Savitsky 1964 | método físico (no regresión) | - | C_{v} ≥ 1 | método de dimensionado, ±20-30 % |
-| Schlichting-Lackenby | de memoria [NV] | - | Fn_{h} < 0,9 | orden de magnitud |
+| Savitsky 1964 (fuente bibliográfica: Savitsky, D., "Hydrodynamic design of planing hulls", Marine Technology 1(1), SNAME, 1964, pp. 71-95; no está adjunta en `fuentes/`) | método semi-empírico: no se informa R^{2}; no se usa como regresión | - | C_{v} ≥ 1 | método de dimensionado, ±20-30 %: orden de magnitud |
+| Schlichting-Lackenby (Molland et al.: forma usual con exponente 1/2; la usada, 1/4, de memoria) | no es regresión; fuente no adjunta [NV] | - | Fn_{h} < 0,9 | cota inferior / orden de magnitud (0,3-8 %) |
 
-NOTA|Ninguna regresión con R^{2} < 0,8 se usó como dato de diseño: todas las magnitudes derivadas de las tablas anteriores se adoptan con banda y se rotulan como referencia / orden de magnitud.
+NOTA|Las fuentes no informan R^{2} para las regresiones indicadas como "no informado": un R^{2} desconocido no equivale a R^{2} ≥ 0,8. Por eso ninguna de ellas se usa como dato de diseño adoptado: se usan solo como referencia con banda, y todas las magnitudes derivadas (resistencia, P, η_{0}, MCR, selección del motor) se rotulan referencia / orden de magnitud. Ajustes de n y rango informados: Mercier-Savitsky n = 1 285 puntos; serie B n = 3 puntos de control propios, rango en la tabla; para el resto, n y R^{2} no disponibles.
 
-# Anexo F. Verificación independiente del Agente 7 (C2-V01 a C2-V21)
+# Anexo F. Verificación independiente del Agente 7 (C2-V01 a C2-V36)
 
 TABLA|Resumen de la verificación de C2 por el Agente 7 (tolerancias propias de cada ítem)
 | Ítem | Tema | Resultado | Acción |
@@ -110,6 +111,21 @@ TABLA|Resumen de la verificación de C2 por el Agente 7 (tolerancias propias de 
 | V19 | Peso del grupo | 3,948-4,200 t (+0,99 / +1,24 t) | ninguna |
 | V20 | Eje portahélice | fórmula reconstruida [NV]; 100 mm corto para k 1,26 | eje 105 mm |
 | V21 | Consistencia aritmética de decisiones | reproducidas | ninguna |
+| V22 | Hélice B5-100 en aguas abiertas | J_{0} 1,354; η_{0} máx 0,705; 39,6 kN: OK (≤ 0,2) | ninguna |
+| V23 | Régimen a 21 kn | OK; reproduce solo con rugosidad 0,97 | Ec. 31 con f_{rug} (hecho) |
+| V24 | Ec. 31 escrita frente a usada | −3 % sin la rugosidad | f_{rug} agregado; η_{R} = P/η_{H} (hecho) |
+| V25 | Sensibilidad del servicio severo | OK (≤ 2 %) | ninguna |
+| V26 | Candidatos A/B/C | OK; D/E (C18) no verificados | rotulado |
+| V27 | Cadena MCR y banda | OK salvo fila η_{0} 0,648: 1 046 kW, +5,3 % | tabla 7.2.1 corregida |
+| V28 | Keller con B5-100 | OK | ninguna |
+| V29 | τ_{c} de Burrill | 0,127 (B5-100); 0,123 superado | corregido |
+| V30 | V_{max} libre y punto 4.11 | 22,20 / 21,29 / 21,00 kn; 442 kW = 80 % MCR (no 69 %) | corregido |
+| V31 | Performance 0-26 kn y bollard | OK ±0,5 % a 21 kn; bollard orden de magnitud | rotulado |
+| V32 | Resistencia (tabla 3.7, Ec. 9-11) | OK; ∇ 32,11 m^{3} | corregido |
+| V33 | Estela, deducción y rendimientos | OK; C_{V} de la Ec. 19 sin definir | pendiente (A4) |
+| V34 | Eje portahélice 105 mm | OK (16 celdas ≤ 0,1 mm) | [NV] clase |
+| V35 | Consumo y autonomía | OK; ambigüedad de base | base aclarada |
+| V36 | Consistencia con el CSV canónico y barrido de superados | τ_{c} y 69 % superados (corregidos); resto OK | hecho |
 
 # Anexo G. Reproducción y archivos
 

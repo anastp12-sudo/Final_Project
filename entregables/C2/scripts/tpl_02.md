@@ -47,7 +47,7 @@ FIG|entregables/C2/informe/figuras/c2_f_estela_deduccion.png|16|Estela, deducci�
 
 4.4.1 C0 supuso η_{H} = η_{R} = 1,00 (P = 1,00). Holtrop da 0,99 (compatible con C0) pero NPL, el único dato medido de bihélice con ejes inclinados y M ≈ 6 del repositorio, da 0,88 ± 0,03. El resumen de las fuentes (A2) da t entre 0,05 y 0,15 y P entre 0,82 y 0,88 para M ≈ 6 y Fn 0,7-0,9; la lectura de t = 0,02 del Agente 4 está en el extremo superior de P.
 
-4.4.2 Decisión acordada entre los Agentes 3 y 4 (A3-154, A4-133): P de diseño = 0,85 con banda de 0,82 a 0,88, "referencia / orden de magnitud"; el valor 0,93 de Holtrop queda como cota optimista no adoptable. Con P = 0,85 el η_{R} efectivo es 0,882 (0,85/0,964) para los coeficientes canónicos w = −0,017 y t = 0,020. Se conserva el factor de inclinación de eje ψ = 13,8° (η_{0} × 0,966) aunque el NPL ya incluye ejes de hasta 12,5°; el exceso de 1,3° vale 0,3 % y no 3,4 %, de modo que el 0,966 es prudente (−3,1 % de más), declarado.
+4.4.2 Decisión acordada entre los Agentes 3 y 4 (A3-154, A4-133): P de diseño = 0,85 con banda de 0,82 a 0,88, "referencia / orden de magnitud"; el valor de Holtrop (P = 0,985 = η_{H} 0,987 × η_{R} 0,998, tabla 4.2) queda como cota optimista no adoptable. Con P = 0,85 el η_{R} efectivo es 0,882 (0,85/0,964) para los coeficientes canónicos w = −0,017 y t = 0,020. Se conserva el factor de inclinación de eje ψ = 13,8° (η_{0} × 0,966) aunque el NPL ya incluye ejes de hasta 12,5°; el exceso de 1,3° vale 0,3 % y no 3,4 %, de modo que el 0,966 es prudente (−3,1 % de más), declarado.
 
 TABLA|Resumen de los métodos de estela, deducción y rendimiento rotativo a 21 kn
 | Método | w | t | η_{H} | η_{R} | P = η_{H}·η_{R} | Estado |
@@ -70,7 +70,7 @@ TABLA|Resumen de los métodos de estela, deducción y rendimiento rotativo a 21 
 
 5.1.2 Claras recomendadas (Gerr, F19, captura aportada por la alumna; fuente primaria exacta no verificada [NV]): punta-casco 0,15-0,20 D; punta-timón 0,15 D; entre hélices ≥ 0,5 D. La cobertura de la punta superior de la pala bajo la flotación (inmersión) es:
 
-EQ|22|cobertura = z_{flotación,local} − z_{punta superior} ;  z_{flotación,local} = T_{m} + (L_{w}/2 − x)·tan(asiento)
+EQ|22|cobertura = z_{flotación,local} − z_{punta superior} ;  z_{flotación,local} = T_{m} + (L_{w}/2 − x)·tan(asiento)   [cobertura y z en m]
 
 5.1.3 La flotación local en x = 1,30 m vale: C1 0,981 m; C5 0,876 m; C7 0,853 m (peor); L0 0,858 m. La cobertura del disco (hub z 0,152; D 0,90 m) vale: C1 0,383 m = 0,43 D; C5 0,31 D; C7 0,255 m = 0,28 D (peor caso real; el 0,30 D de verificaciones previas correspondía a llegada); L0 0,29 D; dinámica a 21 kn ≈ 0,21 m = 0,23 D [EST A3].
 
@@ -103,9 +103,7 @@ TABLA|Claras y cobertura de la hélice (D = 0,90 m)
 
 5.4.1 La cobertura de punta (0,23-0,43 D) es menor que el 0,5 D deseable: hay riesgo de ventilación con cabeceo u ola a 21 kn. No existe criterio normativo verificable en las fuentes [NV]; bajar el hub da más cobertura pero aumenta ε, ψ y calado, y D ≥ 0,93 m no lo resuelve (A3-149). Se informa como aviso de diseño; la estabilidad del empuje en olas debe verificarse con el astillero o en ensayo.
 
-A3APAISADO
-
-VISTA|entregables/C2/planos/C2_01_esquema_dimensional_helice.png|Plano C2_01 - Esquema dimensional del alojamiento de la hélice (perfil y popa), A2 1:30.
+PLANOREAL|entregables/C2/planos/C2_01_esquema_dimensional_helice.png|Plano C2_01 - Esquema dimensional del alojamiento de la hélice (perfil y popa), A2 1:30. Hoja real del plano a tamaño 1:1 (imprimir al 100 %, sin reducción); escala gráfica en el rótulo.
 
 VERTICAL
 
@@ -150,11 +148,11 @@ FIG|entregables/C2/informe/figuras/c2_f_keller.png|13|Relación de áreas mínim
 
 6.2.4 Criterio 2 (Burrill / Gawn-Burrill): ABIERTO. Se calcularon los parámetros de entrada, pero el diagrama de Burrill y los coeficientes de Gawn no están en las fuentes ([NV]); la correlación de Carmichael de F46 (reconstruida por OCR) da τ_{c} < 0 en casi todo el rango y no se usa. Parámetros calculados:
 
-EQ|28|σ_{0,7R} = (p_{0} + ρ·g·h − p_{v}) / (½·ρ·(V_{A}^{2} + (0,7·π·n·D)^{2}))
+EQ|28|σ_{0,7R} = (p_{0} − p_{v}) / (½·ρ·(V_{A}^{2} + (0,7·π·n·D)^{2})) [Pa/Pa; p_{0} ya incluye ρ·g·h_{eje}, Ec. 27]
 
-EQ|29|τ_{c} = T / (A_{P}·½·ρ·V_{R}^{2}) ,  A_{P}/A_{D} = 1,067 − 0,229·P/D ,  V_{tip} = π·n·D
+EQ|29|τ_{c} = T / (A_{P}·½·ρ·V_{R}^{2}) ,  A_{P}/A_{E} = 1,067 − 0,229·P/D ,  V_{tip} = π·n·D
 
-A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s (límite habitual 40-45 m/s: orden de magnitud sin fuente); σ_{0,7R} = 0,270 (h = 0,656 m); σ de punta = 0,144. τ_{c} = 0,123 con A_{E}/A_{0} = 0,95 y 0,112 con 1,05 (P/D 1,25). Solo con el diagrama de Burrill (τ_{c} contra σ_{0,7R}, 5-10 % de cavitación en el dorso) se podría cerrar el segundo criterio: es el primer pendiente de la alumna (apartado 12.3).
+A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s (límite habitual 40-45 m/s: orden de magnitud sin fuente); σ_{0,7R} = 0,270 (h = 0,656 m); σ de punta = 0,144. τ_{c} ≈ 0,127 para la hélice adoptada (B5-100, A_{E}/A_{0} 1,00, P/D 1,307, T severo 24,3 kN, 770 rpm; verificado por A7 C2-V29) y 0,119 con A_{E}/A_{0} 1,05; los 0,123 / 0,112 de una versión previa eran de la B5-95 (P/D 1,25) y están superados. Solo con el diagrama de Burrill (τ_{c} contra σ_{0,7R}, 5-10 % de cavitación en el dorso) se podría cerrar el segundo criterio: es el primer pendiente de la alumna (apartado 12.3).
 
 ## 6.3 Hélice óptima: diámetro, paso y revoluciones
 
@@ -162,9 +160,9 @@ A 770 rpm (n = 12,83 rps) y D = 0,90 m: V_{tip} = π × 12,83 × 0,90 = 36,3 m/s
 
 EQ|30|T = R_{tot} / (2·(1 − t)) = K_{T}·ρ·n^{2}·D^{4}
 
-EQ|31|Q_{0} = K_{Q}·ρ·n^{2}·D^{5} ;  P_{D} = 2π·n·Q_{0} / (f_{ψ}·η_{R}) ;  P_{B} = P_{D}/η_{M}
+EQ|31|Q_{0} = K_{Q}·ρ·n^{2}·D^{5} ;  P_{D} = 2π·n·Q_{0} / (f_{ψ}·η_{R}·f_{rug}) ;  P_{B} = P_{D}/η_{M}   [kW, con Q_{0} en kN·m y n en rps]
 
-Aquí Q_{0} es el par de la hélice en aguas abiertas, f_{ψ} = 0,966 el factor de inclinación de eje de η_{0} (ψ = 13,8°, 0,25 % por grado [EST A4-30]), η_{R} = 0,882 (Ec. 17) y P_{B} la potencia del motor (Ec. 18).
+Aquí Q_{0} es el par de la hélice en aguas abiertas, f_{ψ} = 0,966 el factor de inclinación de eje de η_{0} (ψ = 13,8°, 0,25 % por grado [EST A4-30]), f_{rug} = 0,97 el factor de rugosidad de la hélice real [EST, sin fuente; incluido en las cifras 410 / 478 / 501 kW y sin el cual darían 398 / 464 / 486 kW, −3 %, A7 C2-V24], η_{R} = 0,882 (= P/η_{H} = 0,85/0,964; no sale de K_{Q0}/K_{Q} de la Ec. 17) y P_{B} la potencia del motor (Ec. 18).
 
 6.3.2 Óptimo libre en rpm (servicio, caso intermedio, Z 5): D = 0,90 m da n ≈ 770 rpm, P/D 1,26 y η_{0} 0,686 (0,662 con ψ); D = 0,93 m da 730 rpm, P/D 1,27, η_{0} 0,691. El efecto de D = 0,90 → 0,93 m es menor que 1 % de P_{B} (396,6 → 393,8 kW): se mantiene 0,90 m. El óptimo en rpm cae justo en 770 rpm (reductor estándar de 2,467 con motor a 1 900 rpm): la pérdida de revoluciones frente a las 850 rpm de C0 no cuesta rendimiento; con i = 2,029 (936 rpm) el óptimo sería P/D 0,99 y η_{0} 0,639 (−3 puntos).
 
@@ -176,7 +174,7 @@ Aquí Q_{0} es el par de la hélice en aguas abiertas, f_{ψ} = 0,966 el factor 
 
 FIG|entregables/C2/informe/figuras/c2_f_aguas_abiertas.png|12.5|Curvas de aguas abiertas K_{T}, 10·K_{Q} y η_{0} de la hélice B5-100 con P/D 1,307 (serie B, F51), con el punto de 21 kn en servicio severo.
 
-6.3.5 Datos de la hélice adoptada: J_{0} (K_{T} = 0) = 1,35; η_{0} máximo en aguas abiertas 0,705 a J = 1,08; punto de servicio severo J = 0,951, η_{0} libre 0,678 (B5-100). Para la prueba de velocidad η_{0} con ψ y rugosidad es 0,648 (η_{0}·0,966·0,97). El η_{0} de diseño adoptado es 0,62 (banda 0,58-0,66), que incluye un −4 % [EST] adicional sin fuente por escala, cavitación y ventilación (A4-133). Hay un desacuerdo resuelto entre A3 (0,58, valor de C0) y A4 (0,66): se acordó 0,62 como referencia.
+6.3.5 Datos de la hélice adoptada: J_{0} (K_{T} = 0) = 1,35; η_{0} máximo en aguas abiertas 0,705 a J = 1,08; punto de servicio severo J = 0,951, η_{0} libre 0,678 (B5-100). Para la prueba de velocidad η_{0} con ψ y rugosidad es 0,648 (η_{0}·0,966·0,97). El η_{0} de diseño adoptado es 0,62 (banda 0,58-0,66), que incluye un −4 % [EST] adicional sin fuente por escala, cavitación y ventilación (A4-133). Hay un desacuerdo resuelto entre A3 (0,58, valor de C0) y A4 (0,66): se acordó 0,62 como referencia. Resumen de dónde se usa cada η_{0}: régimen y prueba (cálculo directo, con ψ y rugosidad) 0,635-0,648; MCR requerida (Ec. 32-33) 0,62; óptimo libre analítico (6.3.2, no es la hélice adoptada) 0,678-0,691.
 
 # 7. Resultado esperado 5: potencia propulsiva y márgenes
 
@@ -188,13 +186,15 @@ EQ|32|P_{B,total} = P_{E} / (η_{0}·P·η_{M}) = 429 kW / (0,62 × 0,85 × 0,95
 
 7.1.2 La potencia máxima continua requerida (MCR) se obtiene con el margen de servicio del 15 % y el límite del 90 % de la Ordenanza (una sola cuenta, acordada A3-155/A3-162/A4-133/A4-136):
 
-EQ|33|MCR_{total} = P_{E}·1,15 / (0,90·η_{0}·P·η_{M}) = 429 × 1,15 / (0,90 × 0,62 × 0,85 × 0,951) = 1 094 kW
+EQ|33|MCR_{total} = P_{E}·1,15 / (0,90·η_{0}·P·η_{M}) = 429 × 1,15 / (0,90 × 0,62 × 0,85 × 0,951) = 1 094 kW   [referencia / orden de magnitud]
+
+NOTA|En la Ec. 33 el 0,90 es el límite de la Ordenanza 4.11 (divisor). El tope de servicio de 95 % MCR y la tolerancia de 5 % del motor [EST] NO entran en esta cuenta: aplicarlos (0,95 en lugar de 0,90) daría 1 037 kW; se informan como sensibilidad, no como valor adoptado. La MCR de 1 094 kW es un valor de verificación de referencia (cadena de valores con ±20-30 %: R, P de lecturas gráficas ±0,03, η_{0} con −4 % [EST]); con R +20 % la MCR requerida es ≈ 1,3 MW, mayor que los 1 102 kW instalados.
 
 La potencia instalada es 2 × 551 = 1 102 kW: cubre con +0,7 % en el caso central. No hay "sobra del 20 %" (valor retirado de una versión previa, como el de 906 kW que usaba η_{0} 0,659 y P 0,925).
 
 ## 7.2 Márgenes y banda
 
-7.2.1 Márgenes incluidos: mar de servicio +15 % (cubre H_{s} ≈ 1,0-1,35 m); ensuciamiento (+1,9 kN, solo en el servicio severo); 5 % de tolerancia y reserva del motor [EST, no hay ficha] y el 90 % de MCR de la Ordenanza 4.11. A MCR = 551 kW por motor, el 90 % es 496 kW.
+7.2.1 Márgenes incluidos: mar de servicio +15 % (cubre H_{s} ≈ 1,0-1,35 m); ensuciamiento (+1,9 kN, solo en el servicio severo); el 90 % de MCR de la Ordenanza 4.11. A MCR = 551 kW por motor, el 90 % es 496 kW.
 
 TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los demás en el valor central), comparada con 1 102 kW instalados
 | Parámetro variado | MCR requerida [kW] | Cobertura de 1 102 kW |
@@ -204,7 +204,7 @@ TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los d
 | P_{E} 442 (método A7 más peso) | 1 127 | −2,2 % |
 | η_{0} 0,58 (valor de C0) | 1 170 | −5,8 % |
 | η_{0} 0,66 | 1 028 | +7,2 % |
-| η_{0} 0,648 (cálculo directo, sin el −4 % [EST]) | 1 068 | +3,2 % |
+| η_{0} 0,648 (cálculo directo, sin el −4 % [EST]) | 1 046 | +5,3 % |
 | P 0,82 | 1 134 | −2,8 % |
 | P 0,88 | 1 057 | +4,3 % |
 | η_{M} 0,94 | 1 107 | −0,4 % |
@@ -212,4 +212,4 @@ TABLA#banda|MCR requerida total para variaciones de un parámetro por vez (los d
 
 7.2.2 La banda prudente (η_{0} 0,58-0,66; P 0,82-0,88; P_{E} 416-442 kW) es de 962 a 1 249 kW (extremos combinados 944-1 263 kW, no probables a la vez). Con el rating continuo de 516 kW por motor que anota F49 ("RC: 516", significado [NV]) la instalada sería 1 032 kW y faltaría 5,7 %. Cálculo directo de control: la potencia al freno de prueba es 410 kW por motor, que da 1 047 kW total con 1,15/0,90 sin el −4 % [EST]; en servicio severo cada motor entrega 501 kW = 91 % de MCR.
 
-7.2.3 Conclusión de potencia: la potencia instalada cubre la MCR requerida central y la mayor parte de la banda, pero no cubre η_{0} = 0,58, P = 0,82 ni P_{E} = 442 kW. Por la regla de regresiones, la banda es un cálculo de verificación y no un valor adoptado: la MCR de diseño es 1 094 kW y la decisión de aceptar 1 102 kW instalados queda condicionada a ensayo de autopropulsión o CFD.
+7.2.3 Conclusión de potencia: la potencia instalada cubre la MCR requerida central y la mayor parte de la banda, pero no cubre η_{0} = 0,58, P = 0,82 ni P_{E} = 442 kW. Por la regla de regresiones, la banda es un cálculo de verificación y no un valor adoptado: la MCR de 1 094 kW es un valor de referencia (no una MCR adoptada con fundamento físico propio) y la decisión de aceptar 1 102 kW instalados queda condicionada a ensayo de autopropulsión o CFD.

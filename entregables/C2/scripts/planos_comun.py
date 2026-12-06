@@ -45,10 +45,14 @@ class Hoja:
         s.T((x0 + 3 * e, y1 - 3.5 * e), 'DEPARTAMENTO DE INGENIERIA NAVAL - PROYECTO FINAL - LANCHA DE PRACTICOS LOA 21 m', 2.2)
         s.T((x0 + 3 * e, y0 + 38 * e), titulo, 3.4, al='l'); s.T((x0 + 3 * e, y0 + 23 * e), 'Consigna C2 Diseno de Propulsion - Plano ' + nro, 2.8)
         s.T((x0 + 3 * e, y0 + 8 * e), 'Alumna: [completar]   Docente: [completar]', 2.2)
-        s.T((x0 + 123 * e, y0 + 23 * e), 'Escala: ' + escala, 2.8); s.T((x0 + 123 * e, y0 + 8 * e), 'Fecha: [completar]', 2.2)
+        s.T((x0 + 123 * e, y0 + 23 * e), 'Escala: ' + escala, 2.8)
+        if escala.startswith('1:'):   # escala grafica: barra de 20 mm de papel, rotulada en metros reales
+            N = int(escala[2:].split()[0]); xb = x0 + 160 * e; yb = y0 + 21 * e; Lr = 20 * N / 1000.0
+            s.L((xb, yb), (xb + 20 * e, yb), 'TABLA'); [s.L((xb + k * 10 * e, yb), (xb + k * 10 * e, yb + 2 * e), 'TABLA') for k in range(3)]
+            s.T((xb, yb + 4 * e), '0', 1.6, al='c'); s.T((xb + 20 * e, yb + 4 * e), f'{Lr:g} m'.replace('.', ','), 1.6, al='c'); s.T((x0 + 123 * e, y0 + 8 * e), 'Fecha: [completar]', 2.2)
         s.T((x0 + 153 * e, y0 + 8 * e), 'Hoja ' + hoja_n, 2.2); s.T((x0 + 3 * e, y0 + 16.6 * e - 0.0), '', 2)
-        s.T((x0 + 123 * e, y0 + 33.5 * e), 'Dibujo: Agente 5 (ezdxf)', 2.0)
-        s.T((x0 + 3 * e, y0 + 3.6 * e), 'Unidades: mm salvo indicacion. [NV] no verificado en fuente, [EST] estimado. Propuesta preliminar.', 1.8)
+        s.T((x0 + 123 * e, y0 + 33.5 * e), 'Dibujo: [completar]', 2.0)
+        s.T((x0 + 3 * e, y0 + 3.6 * e), 'Unidades: mm. [NV] no verificado, [EST] estimado. Preliminar; base C0 v13 (v14 no aplicada).', 1.8)
         return x0, y0, x1, y1
     def guardar(s, base, solo_dxf=False):
         s.doc.saveas(base + '.dxf')
@@ -61,4 +65,4 @@ def render(doc, W, Hh, esc, base, dpi=130):
     ctx = RenderContext(doc); be = MatplotlibBackend(ax)
     Frontend(ctx, be, config=cfg).draw_layout(doc.modelspace(), finalize=False)
     ax.set_xlim(0, W * esc); ax.set_ylim(0, Hh * esc); fig.patch.set_facecolor('white')
-    fig.savefig(base + '.pdf', facecolor='white'); fig.savefig(base + '.png', dpi=dpi, facecolor='white'); plt.close(fig)
+    fig.savefig(base + '.pdf', facecolor='white'); fig.savefig(base + '.png', dpi=dpi, facecolor='white', metadata=None); __import__('PIL.Image', fromlist=['x']).open(base + '.png').save(base + '.png', dpi=(dpi, dpi)); plt.close(fig)

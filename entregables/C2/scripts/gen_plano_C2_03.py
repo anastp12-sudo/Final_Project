@@ -53,6 +53,6 @@ base = Image.open(os.path.join(OUT, '_tmp03.png')).convert('RGB'); pxmm = base.s
 for f, x, y, w in imgs:
     im = Image.open(os.path.join(IMG, f)).convert('RGB'); hh = w * im.size[1] / im.size[0]
     im = im.resize((int(w * pxmm), int(hh * pxmm)), Image.LANCZOS); base.paste(im, (int(x * pxmm), int(base.size[1] - (y + hh) * pxmm)))
-base.save(os.path.join(OUT, 'C2_03_regimen_motor_helice.png')); base.save(os.path.join(OUT, 'C2_03_regimen_motor_helice.pdf'), resolution=200)
+base.save(os.path.join(OUT, 'C2_03_regimen_motor_helice.png'), dpi=(200, 200)); base.save(os.path.join(OUT, 'C2_03_regimen_motor_helice.pdf'), resolution=200)
 for t in ('_tmp03.png', '_tmp03.pdf'): os.remove(os.path.join(OUT, t))
 print('C2_03 OK')
