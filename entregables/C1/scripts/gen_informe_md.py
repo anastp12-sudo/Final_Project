@@ -8,6 +8,29 @@ import c1_datos as D
 from c1_datos import fl, fmt as f
 
 OUT = os.path.join(D.C1, 'informe', 'informe_C1.md')
+# --- A4-118: tabla canonica (programa propio, malla fina), agua dulce, regla segura (todo desde calculos/agente4/c1_salida)
+CAN = {r['id']: r for r in D.rd(os.path.join(D.S4, 'c1_a118_canonico.csv'))}
+for _i, _r in D.RES.items():
+    _c = CAN[_i]
+    for _k, _kc in (('T', 'T'), ('Tpp', 'Tpp'), ('Tpr', 'Tpr'), ('asiento_cm', 'asiento_cm'), ('KMt', 'KMt'), ('GMs', 'GMs'), ('GMc', 'GMc')):
+        _r[_k] = _c[_kc]
+for _r in D.CRIT:
+    if _r['K'] == 'K1' and _r['var'] == 'A':
+        _r['obtenido'] = f"{float(CAN[_r['cond']]['GMc']):.3f} m"
+T81 = D.rd(os.path.join(D.S4, 'c1_a118_tabla81_nueva.csv'))
+TTRI = D.rd(os.path.join(D.S4, 'c1_a118_tabla_tripulacion.csv'))
+def kgl(delta):
+    return float(np.interp(delta, [fl(r['Delta_t']) for r in T81], [fl(r['KGlim_seguro']) for r in T81]))
+def dulce_tabla():
+    import re as _re
+    filas = []
+    for ln_ in open(os.path.join(D.S4, 'c1_a118.txt'), encoding='utf-8').read().split('\n'):
+        m = _re.match(r'^(\S+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+(.*?)\s+mar 8/8', ln_)
+        if m and m.group(1) in CAN:
+            rest = _re.sub(r'\s*/\s*', '/', m.group(7)).split()
+            filas.append((m.group(1), m.group(2), m.group(3), m.group(4), m.group(6), rest))
+    return filas
+
 L = []
 def w(s=''): L.append(s)
 def tabla(titulo, head, rows, ident=None):
@@ -47,8 +70,6 @@ ROSCA = {r['item'] for r in D.ITEMS if r['cond'] == 'L0'}
 
 def interp1(x, xs, ys):
     return float(np.interp(x, xs, ys))
-def kgl(delta):
-    xs = [fl(r['Delta_t']) for r in D.KGC]; ys = [fl(r['KGv_max']) for r in D.KGC]; return interp1(delta, xs, ys)
 def kmt_tabla(delta, lcg):
     # bilineal sobre calados_delta_lcg.csv (Delta, LCG)
     ds = sorted(set(fl(r['Delta_t']) for r in D.CAL)); ls = sorted(set(fl(r['LCG']) for r in D.CAL))
@@ -113,20 +134,20 @@ def hoja_pesos(cond):
     return rows, (M, xg, yg, zg, S), len(ros), m
 
 # ------------------------------------------------------------------------------------------------ CARATULA
-w("CARATULA|Universidad: [completar]|Cátedra y docentes: [completar]|Alumna: Ana [completar apellido]|Legajo: [completar]|Buque: lancha de prácticos de 21 m, puerto de asiento Bahía Blanca [completar nombre del buque, matrícula y señal distintiva]|Armador: [completar]|Astillero: [completar]|Año de construcción: [completar]|Versión del cuadernillo: 0 (proyecto; sin buque construido)|Fecha de emisión: 6 de diciembre de 2026|Etapa: C1 – Cuadernillo de Estabilidad|Estado: borrador para revisión de la cátedra; no es documento oficial aprobado por la Prefectura")
+w("CARATULA|Universidad: [completar]|Cátedra y docentes: [completar]|Alumna: Ana [completar apellido]|Legajo: [completar]|Buque: lancha de prácticos de 21 m, puerto de asiento Bahía Blanca [completar nombre del buque, matrícula y señal distintiva]|Armador: [completar]|Astillero: [completar]|Año de construcción: [completar]|Versión del cuadernillo: 0 (proyecto; sin buque construido)|Fecha de emisión: 6 de diciembre de 2026|Etapa: C1 – Cuadernillo de Estabilidad|Herramientas: programas propios en Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación|Estado: borrador para revisión de la cátedra; no es documento oficial aprobado por la Prefectura")
 w()
 w("# Índice"); w("INDICE"); w()
 
 # ------------------------------------------------------------------------------------------------ LEEME
 w("# Cómo usar este cuadernillo (lea esto primero)")
-w("Este cuadernillo es el manual de estabilidad de la lancha de prácticos. Está escrito para el Capitán y la tripulación: dice cuánta carga se puede llevar, dónde conviene ponerla, qué aberturas hay que cerrar y cuándo no se debe zarpar. Las secciones siguen el orden pedido por la consigna (a a m) y cada hoja de condición de carga se puede leer sola.")
+w("Este cuadernillo es el manual de estabilidad de la lancha de prácticos. Está escrito para el Capitán y la tripulación: dice cuánta carga se puede llevar, dónde conviene ponerla, qué aberturas hay que cerrar y cuándo no se debe zarpar. Las secciones siguen el orden pedido por la consigna (a a m) y cada hoja de condición de carga se puede leer sola. Las secciones redactadas para la cátedra y no para la tripulación (1.5, 11, 12 y 13.3) llevan el rótulo “(para la cátedra)” en el índice.")
 w("**Las seis reglas que hay que recordar** (cada una se explica y se justifica en la sección indicada):")
 w("- **Cierre todo antes de zarpar.** Puertas y ventanas estancas, tapas de escotillas, tapa del llenado y del venteo del combustible y ventilaciones (sección 4 y 5). Nada de esto se moja hasta una escora de 72° o más, pero solo si está cerrado.")
 w("- **Alterne los tanques de combustible.** Consumir de un solo lado deja una escora permanente de 3° con 90 % de diferencia; la diferencia entre bandas no debe pasar el 30 % de un tanque (sección 4.2).")
 w("- **Embarco por el costado: máximo 4 prácticos esperando en una misma banda.** No junte a toda la gente en un borde (sección 4.3).")
-w("- **Verifique cada carga nueva con la planilla** de la sección 6: el GM corregido debe ser de 1,95 m o más, y el KG virtual debe quedar al menos 0,10 m por debajo del KG límite (sección 8). Si no cumple, no salga.")
+w("- **Verifique cada carga nueva con la planilla** de la sección 6 (hay una planilla en blanco en el Anexo A y una tarjeta de bolsillo en el Anexo B): el GM corregido debe ser de **2,15 m o más**, **o** el KG virtual debe quedar al menos 0,10 m por debajo del KG límite seguro de la tabla 8.1; cualquiera de las dos condiciones basta. Valen para Δ de 26 a 34 t y LCG de 8,0 a 8,8 m. Si no cumple, no salga.")
 w("- **No cargue más de 0,5 t en cubierta o en el techo** sin recalcular (sección 6.4).")
-w("- **Desplazamiento máximo de servicio: 32,9 t** (calado medio 0,95 m). El francobordo en proa nunca debe ser menor que 1 692 mm (sección 3).")
+w("- **Desplazamiento máximo de servicio: 32,9 t** (calado medio 0,95 m). El francobordo en proa nunca debe ser menor que 1 692 mm (sección 3). En agua dulce (Río de la Plata) el mismo peso hace calar ≈ 1,1 cm más: Δ_dulce = 0,9756 × Δ_mar (sección 3.4).")
 w("Importante: esta lancha tiene **estabilidad inicial muy alta** (GM de 2,2 a 2,8 m). No es un problema de seguridad contra el vuelco, pero significa balances rápidos (período de rolido de unos 4 s, referencia / orden de magnitud) y poco confort con mar de costado. El límite que realmente manda en este buque es el criterio meteorológico (viento y balance), no el GM inicial.")
 w("**Estado del documento.** Es un cuadernillo de proyecto: el buque no está construido, el peso en rosca es el estimado de la etapa C0 (versión v13) y la prueba de inclinación de la sección 11 es virtual. Lo que depende de datos o aprobaciones que todavía faltan está marcado **[NV]** (no verificado contra el texto original) o **[EST]** (estimado) y se reúne en la sección 13.")
 w()
@@ -137,8 +158,9 @@ w("Sistema Internacional. Los ángulos están en grados, los pesos en toneladas 
 tabla('Simbología', ['Símbolo', 'Significado', 'Unidad'], [
  ['LOA / Lw', 'Eslora total (21,00) / eslora en la flotación (19,50, Ppp a Ppr)', 'm'],
  ['Ppp / Ppr', 'Perpendicular de popa (x = 0) / de proa (x = 19,500)', 'm'],
- ['L, D', 'Eslora y puntal de francobordo (OM 5/03): 19,913 m y 2,461 m', 'm'],
- ['B / D', 'Manga máxima 6,00 m / puntal de trazado mínimo 2,45 m', 'm'],
+ ['L, D_FB', 'Eslora y puntal de francobordo (OM 5/03): 19,913 m y 2,461 m', 'm'],
+ ['FWA, línea D', 'Corrimiento por agua dulce (11 mm) y la línea “D” de la marca de francobordo', 'mm'],
+ ['B / D_tr', 'Manga máxima 6,00 m / puntal de trazado mínimo 2,45 m', 'm'],
  ['T, Tpp, Tpr', 'Calado medio (en Lw/2), en Ppp y en Ppr', 'm'],
  ['d_a, d_f', 'Calados leídos en las marcas de popa (x = 0) y de proa (x = 16,00)', 'm'],
  ['t', 'Asiento = Tpp − Tpr (positivo por popa)', 'm'],
@@ -148,7 +170,8 @@ tabla('Simbología', ['Símbolo', 'Significado', 'Unidad'], [
  ['LCG, TCG, KG', 'Centro de gravedad: longitudinal desde Ppp, transversal (+ estribor), vertical desde línea base', 'm'],
  ['LCB, KB, LCF', 'Centro de carena (long., vert.) y centro de flotación (long.)', 'm'],
  ['KMt, KML', 'Altura del metacentro transversal / longitudinal sobre la línea base', 'm'],
- ['GM, GMc', 'Altura metacéntrica sólida / corregida por superficie libre', 'm'],
+ ['GMs, GMc', 'Altura metacéntrica sólida (KMt − KG) / corregida por superficie libre (KMt − KGv): valor canónico del cuadernillo, con el KMt del programa propio', 'm'],
+ ['GM(GZ)', 'GM por pendiente de la curva GZ (ajuste 1–3°): difiere hasta ±1 % del canónico; solo de control', 'm'],
  ['ρ·iT', 'Momento de superficie libre de un tanque (densidad × inercia de su superficie libre)', 't·m'],
  ['KGv', 'KG virtual = KG + Σ(ρ·iT)/Δ (corrección por superficie libre)', 'm'],
  ['GZ, KN', 'Brazo adrizante; KN = brazo respecto del punto K (curvas cruzadas); GZ = KN − KGv·sen φ − TCG·cos φ', 'm'],
@@ -170,11 +193,13 @@ w("# Resumen ejecutivo")
 w("Se verifica la estabilidad intacta de una lancha de prácticos de 21 m (8 prácticos + 3 tripulantes, 21 kn, 300 MN) en 18 condiciones de carga, con libre trimado, y se calculan francobordo, marcas de calado, ángulos de inundación, curvas cruzadas, KG límite, una prueba de inclinación virtual y, de forma voluntaria, la estabilidad con avería. **Maxsurf Stability no estuvo disponible**: todos los cálculos se hicieron con un programa propio en Python (sección 1.5), validado contra casos analíticos y contra un segundo programa independiente.")
 tabla('Resultados principales', ['Tema', 'Resultado', 'Sección'], [
  ['Desplazamiento de plena carga (C1)', f"Δ = {f(fl(D.RES['C1']['W']))} t; T medio {f(fl(D.RES['C1']['T']))} m; KG {f(fl(D.RES['C1']['KG']))} m; LCG {f(fl(D.RES['C1']['LCG']))} m", '7'],
- ['Criterios de estabilidad K1 a K9', '**Cumplen en las 18 condiciones** (variante A, casco hasta la cubierta); 0 incumplimientos en 144 verificaciones', '6, 7'],
- ['GM corregido', f"mínimo operativo {f(min(fl(r['obtenido'].split()[0]) for r in D.CRIT if r['K']=='K1' and r['var']=='A' and r['cond'] not in ('I1','L0')))} m (E3-C5, límite extremo); C5 (llegada) 2,310 m; exigido 0,15 m", '7'],
- ['KG límite (criterio meteorológico K7)', 'de 2,42 m (24 t) a 2,60 m (34 t); KG virtual operativo máximo 1,850 m', '8'],
- ['Ángulos de inundación', 'borde de cubierta 32,1–33,7°; abertura no estanca más baja (llenado de combustible) 76,4–87,3°', '5'],
- ['Francobordo mínimo OM 5/03', 'Fb geométrico 323,6 mm; rige Ord. 4-17 4.3.1.2: 1 692,5 mm en Ppr; real 2 135 mm en plena carga (1,26×)', '3'],
+ ['Criterios de estabilidad K1 a K9', '**Cumplen en las 18 condiciones** (variante A, casco hasta la cubierta); 0 incumplimientos en 144 verificaciones (K1–K6 y K8 en las 18 condiciones = 126; K7 en las 9 condiciones de desplazamiento; K9 en las 9 con personas movidas, izado o combustible desparejo); también en agua dulce', '6, 7'],
+ ['GM corregido', f"mínimo operativo {f(min(fl(r['obtenido'].split()[0]) for r in D.CRIT if r['K']=='K1' and r['var']=='A' and r['cond'] not in ('I1','L0')))} m (E3-C5, límite extremo); C5 (llegada) 2,310 m (KMt propio − KGv); exigido 0,15 m", '7'],
+ ['Regla operativa de la tripulación', 'GMc ≥ 2,15 m **o** KGv ≤ KG límite seguro(Δ) − 0,10 m (Δ 26–34 t, LCG 8,0–8,8 m)', '6.2, 8'],
+ ['KG límite seguro (criterio meteorológico K7)', 'de 2,40 m (24 t) a 2,58 m (34 t), el menor sobre LCG 8,0–8,8 m y ρ 1,000–1,025; KG virtual operativo máximo 1,850 m', '8'],
+ ['Agua dulce (ρ 1,000)', 'Δ_dulce = 0,9756 Δ_mar; calado +1,1 cm; línea “D” a 11 mm; K1–K9 cumplen (144/144)', '3.4, 6.5'],
+ ['Ángulos de inundación', 'borde de cubierta 32,1–33,7°; abertura no estanca más baja (llenado de combustible, asiento libre) 76,4–87,3°', '5'],
+ ['Francobordo mínimo OM 5/03', 'Fb geométrico 323,7 mm; rige Ord. 4-17 4.3.1.2: 1 692,5 mm en Ppr; real 2 132 mm en plena carga (1,26×)', '3'],
  ['Avería (HSC 2.6 / 2.15, voluntaria)', 'cumple con margen en 36 casos de servicio; Hs post-avería admisible: usar 1,4 m (rango 1,4–1,7 m, desacuerdo abierto)', '12'],
  ['Prueba de inclinación (virtual, OM 2/16)', 'KG de rosca recuperado 1,790 m vs 1,788 m (C0); σ(KG) 0,025 m', '11'],
 ], 'clave')
@@ -203,8 +228,8 @@ tabla('Identificación del buque', ['Dato', 'Valor'], [
 w("## 1.2 Dimensiones principales")
 tabla('Dimensiones principales (C0, versión v13)', ['Magnitud', 'Valor', 'Observación'], [
  ['Eslora total LOA', '21,00 m', ''], ['Eslora en la flotación Lw', '19,50 m', 'Ppp x = 0,000; Ppr x = 19,500'], ['Manga máxima B', '6,00 m', ''],
- ['Puntal de trazado D', '2,45 m (mínimo, en x = 9,75 m); cubierta en el costado 2,455 m', 'z de cubierta 2,55 m en el espejo, 3,05 m en Ppr'],
- ['Calado medio de plena carga', '0,952 m (Tpp 0,989; Tpr 0,915)', 'asiento 7,3 cm por popa (C0); con el programa propio 6,7 cm'],
+ ['Puntal de trazado D_tr', '2,45 m (mínimo, en x = 9,75 m); cubierta en el costado 2,455 m', 'z de cubierta 2,55 m en el espejo, 3,05 m en Ppr'],
+ ['Calado medio de plena carga', '0,952 m (Tpp 0,985; Tpr 0,918)', 'asiento 6,7 cm por popa (programa propio, valor canónico); C0 da 7,3 cm (malla de 121 estaciones) y la verificación independiente 6,9 cm'],
  ['Desplazamiento de plena carga', '32,908 t (∇ = 32,11 m³)', 'ρ = 1,025 t/m³'], ['Desplazamiento en rosca (estimado)', '27,112 t; LCG 8,633 m; KG 1,788 m', 'incluye margen de diseño del 15 % (3,54 t) [EST]'],
 ], 'dim')
 w("## 1.3 Apéndices, espesor de casco y volúmenes incluidos en los cálculos")
@@ -219,10 +244,11 @@ tabla('Apéndices (volumen y centro de volumen; todos [EST ±50 %], C2 fija su g
 w("No hay quillas de alivio ni spray rails (pantoque duro sin quilla de balance); el cintón y las defensas están a nivel de cubierta, sobre la flotación y no estancos: no se incluyen en los brazos adrizantes. El **espesor del forro** considerado es de 6 mm [EST] (volumen 0,49 m³, +1,46 % de ∇). Los cálculos usan el casco **moldeado** (sin forro ni apéndices): incluir forro y apéndices baja el calado entre 0,80 y 0,82 cm y cambia KN en 0,19 % o menos (efecto favorable, no incluido en el GZ). Las tablas hidrostáticas dan una columna aparte con ese Δ corregido [EST].")
 w("El volumen de flotabilidad considerado para los brazos adrizantes es el del **casco hasta la cubierta** (variante A, rige). La casilla (44,0 m³) se incluyó solo como variante informativa B: ambas coinciden hasta una escora de unos 70°, porque la casilla (semiancho 1,6 m) recién se sumerge a esa escora; la variante A es la cota inferior.")
 w("## 1.4 Nomenclatura y referencias")
-w("Referencias de los centros de gravedad: **Ppp** (longitudinal, positivo a proa), **línea base** (vertical) y **crujía** (transversal, positivo a estribor). La Ppp coincide con la cuaderna 0 del arreglo general; las cuadernas están cada 0,5 m (cuaderna n en x = 0,5 n). El centro de flotación y de carena se miden desde Ppp. Escora positiva a estribor, asiento positivo por popa (en las hojas de condición un asiento negativo significa que la lancha está **apopada al revés**, es decir, aproada: por proa).")
-w("## 1.5 Declaración de método y software de cálculo")
+w("Referencias de los centros de gravedad: **Ppp** (longitudinal, positivo a proa), **línea base** (vertical) y **crujía** (transversal, positivo a estribor). La Ppp coincide con la cuaderna 0 del arreglo general; las cuadernas están cada 0,5 m (cuaderna n en x = 0,5 n). El centro de flotación y de carena se miden desde Ppp. Escora positiva a estribor, asiento positivo por popa (en las hojas de condición un asiento negativo significa que la lancha está **aproada**, es decir, más sumergida por proa).")
+w("## 1.5 Declaración de método y software de cálculo (para la cátedra)")
 w("**Maxsurf Stability no estuvo disponible para este trabajo.** La consigna pide ese programa; en su lugar se usó un **programa propio escrito en Python**, que reproduce el procedimiento esencial: lee la geometría del casco (offsets), calcula para cada calado, asiento y escora el volumen sumergido y sus centros por integración numérica, y resuelve el **libre trimado** (el buque se acomoda a calado y asiento de equilibrio en cada escora). Cálculo de GZ = KN − KGv·sen φ − TCG·cos φ con la superficie libre de los tanques como KG virtual. Aberturas de inundación cargadas con sus coordenadas. Resultados reproducibles con los scripts de `entregables/C1/modelo/`.")
 tabla('Software y validación', ['Concepto', 'Detalle'], [
+ ['Herramientas utilizadas', 'Programas propios en Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación'],
  ['Programa', f"Programa propio `motor.py` (Python {platform.python_version()}, numpy {np.__version__}); versión de proyecto C1, 2026-12-06"],
  ['Método', 'Hidrostática por recorte del casco con el plano de flotación inclinado y trimado (Sutherland–Hodgman) e integración de Simpson sobre 1 601 secciones; libre trimado por Newton (calado y asiento) a cada escora; ángulo de asiento acotado a ±5° solo a escoras mayores de 70° (no entra en ningún criterio)'],
  ['Validación (casos analíticos)', 'Caja 10 × 4 × 3 m: GZ contra la fórmula de costados verticales, diferencia ≤ 5·10⁻¹⁴ m (φ ≤ 25°); cuña: KN contra el triángulo sumergido, ≤ 2·10⁻¹² m; trimado libre de caja idéntico al analítico; simetría KN(+20°) = −KN(−20°)'],
@@ -240,16 +266,17 @@ tabla('Factores de conversión', ['Para convertir', 'Multiplicar por', 'Para obt
 # ------------------------------------------------------------------------------------------------ 2 AG y tanques
 w("# 2. Arreglo general y tanques (consignas 6c y 6d)")
 w("## 2.1 Arreglo general a la escala del cuadernillo")
-w("Los planos del cuadernillo están en `entregables/C1/planos/` (DXF para AutoCAD y PDF). El plano 2 es el arreglo general simplificado a escala 1:75 (A3 apaisado) con perfil y planta de cubierta, los niveles de piso, una figura humana de 1,75 m, los tanques numerados y todas las aberturas de inundación descendente. El arreglo completo de C0 (cuatro vistas, a 1:50) está en `entregables/C0/planos/`.")
-w("APAISADO")
-fig('entregables/C1/planos/C1_02_aberturas_tanques.png', 24.5, 'Plano 2: perfil y planta de cubierta con tanques y aberturas de inundación (entregables/C1/planos/C1_02_aberturas_tanques.dxf/.pdf). Escala 1:75 en A3.')
+w("Los planos del cuadernillo están en `entregables/C1/planos/` (DXF para AutoCAD y PDF vectorial en hoja A3 a escala 1:75). El plano 2 muestra el perfil y la planta de cubierta con escala gráfica, cotas de x y cuadernas, niveles de piso, una figura humana de 1,75 m, los tanques numerados (T1 a T8) y las aberturas de inundación numeradas, con su tabla de referencia. Es un plano de estabilidad (tanques y aberturas), no el arreglo general con espacios (alojamiento, puertas, escaleras): ese es el arreglo general de C0 (cuatro vistas, a 1:50, `entregables/C0/planos/`), al que remite este cuadernillo. En el PDF del informe cada plano ocupa una hoja A3 y se imprime a tamaño real (sin reducción).")
+w("A3APAISADO")
+w("VISTA3|entregables/C1/planos/C1_02_aberturas_tanques.png|Plano 2: perfil y planta de cubierta con tanques y aberturas de inundación. Hoja A3 a escala 1:75, tamaño real (vectorial: .pdf y .dxf).")
+w()
 w("VERTICAL")
 w("## 2.2 Tanques: listado y capacidades")
 w("Los tanques están numerados de popa a proa, empezando por el combustible. El volumen útil es el que se debe usar para cargar; el volumen bruto es el geométrico. Los tanques de combustible son dos tanques laterales integrales (uno por banda) de 2 157,5 L útiles cada uno (4 315 L en total).")
 ut = {'TF_E': '2 157,5', 'TF_B': '2 157,5', 'TAD': '200', 'TAG': '100', 'TAN': '120', 'TAC_L': '120', 'TAC_S': 's/d', 'TSL': 's/d'}
 rows = [[t['Nro'], t['id'], t['tipo'], t['banda'], f"{f(fl(t['x0']), 2)}–{f(fl(t['x1']), 2)}", f(fl(t['V_bruto_L']), 0).replace(',', ' ') if False else f"{int(fl(t['V_bruto_L']))}", ut[t['id']], f"{f(fl(t['cx']))} / {f(fl(t['cy']))} / {f(fl(t['cz']))}"] for t in D.TANQ]
 tabla('Listado de tanques (número, tipo, volumen y centro de volumen)', ['Nº', 'Id', 'Tipo', 'Banda', 'x [m]', 'V bruto [L]', 'V útil [L]', 'Centro x / y / z [m]'], rows, 'tanques')
-nota("s/d: sin dato de volumen útil (tanques de aceite sucio y de sentinas/lodos). Los llenados de la superficie libre se calculan con la forma real del tanque dentro del casco.")
+nota("En las hojas de condición el 100 % de un tanque de combustible es su volumen neto de 2 191 L (1,862 t con 0,85 t/m³); el volumen útil de 2 157,5 L es ese neto menos 1,5 % inutilizable. s/d: sin dato de volumen útil (tanques de aceite sucio y de sentinas/lodos). Los llenados de la superficie libre se calculan con la forma real del tanque dentro del casco.")
 w("Tanques en perfil y planta: ver plano 2 (figura 2.1). Los tanques de agua dulce, grises y negras están en la sala de alojamiento (bajo el piso, x 10,3–12,2 m); los de combustible a ambos lados de la bodega auxiliar (x 2,5–5,15 m); el aceite al lado de ellos (x 3,55–4,15 m).")
 
 # ------------------------------------------------------------------------------------------------ 3 Francobordo y marcas
@@ -258,14 +285,15 @@ w("## 3.1 Francobordo mínimo reglamentario (OM 5/03, Apéndice I)")
 w("El texto de la Ordenanza 5/03 (Apéndice I) se leyó sobre el PDF original. Aplica porque la eslora es de 18 m o más; la lancha **no está exenta de la Sección 7** aunque la Sección 4.2 la exima de marcas por no llevar carga ni pasajeros; la 4.4.2 deja el francobordo de las naves de gran velocidad a criterio de la Prefectura **[NV]**: por eso se verifica el valor geométrico (conservador) y se pintan las marcas. Parámetros:")
 tabla('Parámetros de francobordo (OM 5/03, secciones 5.3 a 5.8)', ['Parámetro', 'Valor', 'Cómo se obtiene'], [
  ['Eslora de francobordo L', '**19,913 m**', 'mayor de (a) 0,96 de la eslora a 0,85 D = 0,96 × 20,390 = 19,574 m y (b) roda–eje de mecha = 20,313 − 0,400 = 19,913 m (5.3)'],
- ['Puntal de francobordo D', '**2,461 m**', 'cubierta en el costado a mitad de L (2,455 m) + 6 mm de trancanil [EST] (5.7–5.8; la quilla no es plana: ±10 mm de D = ±1,3 mm de Fb)'],
+ ['Puntal de francobordo D_FB', '**2,461 m**', 'cubierta en el costado a mitad de L (2,455 m) + 6 mm de trancanil [EST] (5.7–5.8; la quilla no es plana: ±10 mm de D = ±1,3 mm de Fb)'],
  ['Perpendicular de proa / de popa / centro de L', 'x = 20,313 / 0,400 / 10,356 m', '5.4 y 5.5: centro de L a 53,1 % de Lw'],
  ['Cubierta de francobordo', 'Cubierta principal continua (sin borda; regala 0,10 m)', ''],
 ], 'fbpar')
-eq(3.1, "Fb_{geom} = D · L / (11,247 · L − 72,556) · 10^{3} = 2,461 · 19,913 / (11,247 · 19,913 − 72,556) · 10^{3} = 49,005 / 151,405 · 10^{3} = **323,6 mm**   (Ap. I 2.3, L < 24 m)")
+eq(3.1, "Fb_{geom} = D_{FB} · L / (11,247 · L − 72,556) · 10^{3} = 2,461 · 19,913 / (11,247 · 19,913 − 72,556) · 10^{3} = 49,006 / 151,406 · 10^{3} = **323,7 mm**   (Ap. I 2.3, L < 24 m)")
 eq(3.2, "H_{B} = 0,09 · L · (1 + L / (−270)) = 0,09 · 19,913 · (1 − 0,0737) = **1,660 m**   (altura mínima de proa, Ap. I 2.4.2)")
 eq(3.3, "Fb_{4-17} = 75 · Lw + 230 = 75 · 19,50 + 230 = **1 692,5 mm** en Ppr   (Ord. 4-17 4.3.1.2, navegación costera)")
-w("El Apéndice I no trae tabla ni correcciones para L < 24 m: el resultado es la fórmula (323,6 mm, sensibilidad 320–327 mm). Rige la Ordenanza 4-17: **1 692,5 mm es 5,2 veces el valor de la 5/03**.")
+w("El Apéndice I no trae tabla ni correcciones para L < 24 m: el resultado es la fórmula (323,7 mm, sensibilidad 320–327 mm). Rige la Ordenanza 4-17: **1 692,5 mm es 5,2 veces el valor de la 5/03**.")
+w("**Media carga y parámetros de forma (Ord. 4-17 4.3.1).** La 4.3.1.2 fija el francobordo mínimo en Ppr *a media carga*; la condición de media carga es C4 (2 115 mm en Ppr). Por prudencia se verifica en todas las condiciones (tabla {@fbreal}). La 4.3.1.1 pide Lw/∇^{1/3} > 4,2: 19,50 / 3,178 = 6,14 (cumple). La 4.3.1.3 pide 3 < Lw/b < 5, con b = manga en flotación = 5,12 m a T = 0,952 m (5,26 m a 0,98 m): Lw/b = 3,81 (3,70 a 0,98 m); cumple.")
 rows = []
 for c, tppr, nm in (('C1', 'Plena carga', 0), ('C2', 'Salida', 0), ('C4', 'Media carga', 0), ('C5', 'Llegada 10 %', 0), ('C7', 'Ligera', 0)):
     r = D.RES[c]; tpr = fl(r['Tpr']); fb = 3050 - tpr * 1000
@@ -276,20 +304,22 @@ w("**Calado máximo de francobordo.** La Sección 7.1 establece que el calado de
 fig('entregables/C1/informe/figuras/calados_limites.png', 14.5, 'Límites de calado: estabilidad y compartimentado no limitan; limita la regla de proa de la Ord. 4-17 (1,357 m a asiento 0; 1,394 m con el asiento de plena carga).')
 w("- Regla de proa Ord. 4-17: **1,357 m a asiento 0** (1,394 m con 7,4 cm de asiento por popa; con asiento por proa baja más).")
 w("- Estabilidad: ninguna condición limita el calado hasta 1,40 m (Δ ≈ 69 t); compartimentado: cumple hasta el calado de 1,10 m (Δ 44 t) probado.")
-w("- Plena carga C1: **0,952 m**: margen de 0,405 m (asiento 0) respecto de la regla de proa. Propuesta: asignar como calado de francobordo el de proyecto de plena carga **T_LL = 0,950 m (en x 10,36)**, que da un francobordo asignado de **1 511 mm**, y declarar que no se debe superar. Asignar el francobordo mínimo geométrico pondría el disco a 2,14 m de la base, casi a nivel de cubierta, lo que no tiene sentido para una lancha de planeo.")
+w("- Plena carga C1: **0,952 m**: margen de 0,405 m (asiento 0) respecto de la regla de proa. Propuesta: asignar como calado de francobordo el de proyecto de plena carga **T_LL = 0,950 m medido en x = 10,36 m** (en C1 vale 0,9495 m), que da un francobordo asignado de **1 511 mm**, y declarar que no se debe superar. El calado medio de C1 se mide en x = 9,75 m (0,952 m) y es otra cosa; el embarco (E2-C1, E3-C1: 0,954–0,957 m) es una situación transitoria de maniobra, sin carga adicional. En las marcas, T_LL en C1 corresponde a d_a = 0,985 m y d_f = 0,930 m (lancha en el asiento libre de C1); con asiento 0 se lee 0,950 m en ambas. Asignar el francobordo mínimo geométrico pondría el disco a 2,14 m de la base, casi a nivel de cubierta, lo que no tiene sentido para una lancha de planeo.")
 w("## 3.2 Marca de francobordo")
 w("Se propone **una marca a cada banda en x = 10,356 m** (centro de L, OM 5/03 8.3–8.4 y Anexo 1): disco de Ø 300 mm con trazo de 25 mm, cortado por una línea horizontal de 450 × 25 mm con su borde superior por el centro del disco, que va a **z = 0,950 m** (T_LL); línea de cubierta de 300 × 25 mm con su borde superior en z = 2,455 m (cubierta en el costado), pintada sobre el cintón; las líneas de carga de 230 × 25 mm a 350 mm del centro del disco (Anexo 1). El cintón (de cubierta −0,45 m a +0,05 m) no interfiere con el disco.")
 w("**Apartamiento a gestionar.** El HSC 2.9 (anillo en la abscisa del centro de flotación, x = 7,78 m) caería donde la flotación toca el pantoque (21 mm sobre él): el anillo quedaría 129 mm por debajo del pantoque, sobre el fondo en V. En x = 10,36 m roza el pantoque a 15 mm, tolerable. Se pide a la Prefectura el apartamiento del HSC 2.9.2.1 **[NV: aprobación de la Prefectura]**; si exigiera ambas marcas, serían dos juegos separados 2,58 m.")
+w("**Línea de agua dulce “D”.** La lancha navega en el Río de la Plata (agua dulce o salobre): la marca lleva la línea “D” (OM 5/03 6.2 y 8.5.5), con su borde superior **11 mm por encima** del borde superior de la línea FB (z = 0,961 m); el cálculo está en la sección 3.4 y el dibujo, en el detalle A del plano 1.")
 w("## 3.3 Marcas de calado y fórmulas de transposición (Ord. 29/71)")
 w("Las marcas de calado se pintan a cada banda, con cifras de 0,10 m de alto (el borde inferior de la cifra marca el calado, en decímetros) y se leen desde la línea base. **No se propone marca al centro**: la Ordenanza 29/71 no la pide “si corresponde” y no sería legible (a x 9,75 m el pantoque está a z = 0,842 m y la flotación cae sobre el fondo en V). La ubicación definitiva y el tamaño de las letras dependen del **texto completo de la 29/71 [NV]**, que no se pudo obtener (se usó lo verificado de los arts. 3–5 y 8 según F33/F44).")
 tabla('Marcas de calado: posición de cada cifra', ['Marca', 'Cifra (dm)', 'Calado [m]', 'x desde Ppp [m]', '|y| [m]', 'Distancia a Ppr [m]'], [
  ['Popa (espejo, inclinado 4°)', '8, 10, 12, 14', '0,8 a 1,4', '0,00 (±0,03)', '0,90', '19,50'],
- ['Proa (costado)', '10, 12, 14', '1,0 a 1,4', '16,00', 'sobre el costado (0,98–1,45 según el calado)', '3,50'],
+ ['Proa (costado)', '10, 12, 14', '1,0 a 1,4', '16,00', 'sobre el costado: 1,14 / 1,30 / 1,45 (cifras 10 / 12 / 14)', '3,50'],
 ], 'marcas')
 nota("En x = 16,00 m el pantoque está a z = 0,816 m: la cifra 8 de proa quedaría bajo el pantoque y no se usa. La marca de proa está retrasada respecto de Ppr (3,5 m) porque la flotación queda por debajo de la raíz de la roda. Las hélices tienen su punta inferior a z = −0,298 m: el calado a punta de hélice es la lectura + 0,30 m (calado navegacional ≈ 1,28–1,30 m).")
 w("**Nombre, matrícula y puerto** (29/71 arts. 3–5, E = LOA = 21 m, tramo de 20 a 50 m): letras de 0,15 m y números de 0,07 m, color a definir (blanco sobre fondo oscuro o negro sobre claro). Nombre en el espejo (z 1,88–2,03 m, centrado) y en ambas amuras (x 15,2–15,9 m, z 1,80–1,95 m); puerto debajo del nombre en el espejo (0,12 m [EST]); matrícula en ambas aletas (x 1,2–1,5 m, z 1,70–1,77 m). IRAM 4503 y los arts. 2 y 8 completos **[NV]**.")
-w("APAISADO")
-fig('entregables/C1/planos/C1_01_marcado_francobordo.png', 24.5, 'Plano 1: perfil con marcas de calado, marca de francobordo, letras y transposición (entregables/C1/planos/C1_01_marcado_francobordo.dxf/.pdf). Escala 1:75 en A3.')
+w("A3APAISADO")
+w("VISTA3|entregables/C1/planos/C1_01_marcado_francobordo.png|Plano 1: perfil con marcas de calado, marca de francobordo con línea D, letras y transposición. Hoja A3 a escala 1:75, tamaño real (vectorial: .pdf y .dxf).")
+w()
 w("VERTICAL")
 w("**Transposición de calados.** Sean d_a la lectura en la marca de popa (x = 0) y d_f la lectura en la marca de proa (x = 16,00 m), ambas desde la línea base, promediadas entre bandas:")
 eq(3.4, "Tpp = d_a ;   Tpr = d_a + (Lw / 16,00) · (d_f − d_a) = d_a + 1,21875 · (d_f − d_a) ;   T = (Tpp + Tpr) / 2 ;   t = Tpp − Tpr")
@@ -297,12 +327,26 @@ eq(3.5, "d_f = Tpp − (16,00 / Lw) · t = Tpp − 0,82051 · t     (inversa: de
 eq(3.6, "Δ = Δ_{tab}(T) + 100 · t · TPC · (Lw/2 − LCF) / Lw     (t en m, TPC en t/cm, LCF en m desde Ppp; primera corrección de asiento)")
 w("La extrapolación a Ppr amplifica 1,22 veces el error de lectura de proa. El rocker de la quilla (0,342 m en el espejo) no cambia las fórmulas, porque las escalas se leen desde la línea base y no desde la quilla local; la inclinación del espejo agrega ≤ 0,03 m en x y es despreciable. Con escora, **lea ambas bandas y promedie**. Las marcas solo sirven con la lancha parada o a menos de 3 kn: en planeo no son legibles. Para entrar a las tablas con un desplazamiento exacto es mejor la **tabla Δ–LCG de la sección 9.2** que la corrección de primer orden (esta última reproduce Δ con −0,05 % en C1 y −0,10 % en C5).")
 rr = D.RES['C1']
-w(f"**Comprobación (plena carga C1):** Tpp = 0,989 m y Tpr = 0,915 m dan d_f = 0,989 − 0,82051 × (+0,074) = 0,928 m; con d_a = 0,989 y d_f = 0,928 se recupera Tpr = 0,989 + 1,21875 × (0,928 − 0,989) = 0,915 m.")
+w(f"**Comprobación (plena carga C1):** Tpp = 0,985 m y Tpr = 0,918 m dan d_f = 0,985 − 0,82051 × (+0,067) = 0,930 m; con d_a = 0,985 y d_f = 0,930 se recupera Tpr = 0,985 + 1,21875 × (0,930 − 0,985) = 0,918 m.")
+w("## 3.4 Navegación en agua dulce (Río de la Plata)")
+w("Con la misma carga (mismo Δ y mismo LCG), en agua dulce (ρ = 1,000 t/m³) el volumen sumergido es 2,5 % mayor que en agua de mar (ρ = 1,025 t/m³) y el calado medio aumenta ≈ 1,1 cm. Todas las tablas del cuadernillo están en agua de mar; para agua dulce se aplican las reglas siguientes. Los valores salen del programa propio (A4-118, `calculos/agente4/c1_salida/c1_a118.txt`).")
+tpc1 = 0.754; fwa = fl(D.RES['C1']['W']) / (40 * tpc1) * 10
+eq(3.7, f"FWA = Δ / (40 · TPC) = {f(fl(D.RES['C1']['W']))} / (40 · {f(tpc1)}) = {f(fwa / 10, 2)} cm = **{f(fwa, 0)} mm**   (OM 5/03 6.2; Δ y TPC de C1 en agua de mar, a T_LL)")
+eq(3.8, "Δ_{dulce} = Δ_{mar} · (1,000 / 1,025) = 0,9756 · Δ_{mar}   (mismo volumen sumergido)")
+w("Control físico: con el mismo Δ de 32,908 t en agua dulce el calado medio sube de 0,952 a 0,963 m (+1,13 cm), coincidente con el FWA de 11 mm. A la línea “D” (T_LL + 11 mm) se carga, por lo tanto, **el mismo Δ de servicio de 32,9 t**: no hay pérdida de carga útil en agua dulce.")
+dl_ = dulce_tabla()
+rows = []
+for cid, tm, td, dt, tprd, rest in dl_:
+    ast = rest[0].split('/'); fb = rest[1].split('/'); kmt = rest[2].split('/'); gm = rest[3].split('/'); th = rest[4].split('/')
+    rows.append([cid, tm.replace('.', ','), td.replace('.', ','), dt.replace('.', ','), tprd.replace('.', ','), f"{fb[0]} / {fb[1]}", f"{gm[0].replace('.', ',')} / {gm[1].replace('.', ',')}", f"{th[0].replace('.', ',')} / {th[1].replace('.', ',')}"])
+tabla('Misma carga en agua de mar y en agua dulce (mar / dulce): calados, francobordo en Ppr, GM corregido y ángulo de inundación', ['Cond.', 'T mar [m]', 'T dulce [m]', 'ΔT [cm]', 'Tpr dulce [m]', 'Fb Ppr [mm]', 'GMc [m]', 'θf [°]'], rows, 'dulce')
+w("En agua dulce el francobordo en Ppr baja 13–14 mm (mínimo 2 074 mm en C5, contra 1 692,5 mm exigidos), el KMt sube 0,013–0,022 m (el GM mejora), las áreas de GZ y el margen del criterio meteorológico bajan menos de 0,002 m·rad y el ángulo de inundación baja ≈ 1° (mínimo 75,4° en C1). **Los 144 criterios se verifican también en agua dulce: 0 incumplimientos.**")
+w("**Regla para el Capitán en agua dulce.** (1) Lea los calados como siempre (las marcas no cambian). (2) El desplazamiento real es Δ_dulce = 0,9756 × Δ de la tabla de mar (ecuación 3.8). (3) Para saber cuánto calará una carga conocida, entre a las tablas con Δ × 1,025 (equivale a sumar ≈ 1,1 cm al calado de mar). (4) La planilla (sección 6) se hace igual, con el KMt de la tabla de mar entrando con Δ × 1,025: el KMt real en agua dulce es 0,013–0,022 m mayor, de modo que la regla queda del lado seguro. (5) El francobordo en proa baja ≈ 1,1 cm; la línea “D” indica el límite de carga.")
 w()
 
 # ------------------------------------------------------------------------------------------------ 4 Instrucciones
 w("# 4. Instrucciones al Capitán para evitar la zozobra (consigna 6f)")
-w("Esta sección reúne las medidas especiales. Todas las cifras salen de los cálculos de las secciones 5 a 8; las reglas simples (1,95 m, 0,10 m, 0,5 t, 30 %) son resúmenes prácticos de proyecto **[EST]**, que deberán ser revisados por la cátedra y la Prefectura.")
+w("Esta sección reúne las medidas especiales. Todas las cifras salen de los cálculos de las secciones 5 a 8; las reglas simples (2,15 m, 0,10 m, 0,5 t, 30 %) son resúmenes prácticos de proyecto **[EST]**, que deberán ser revisados por la cátedra y la Prefectura.")
 w("## 4.1 Antes de zarpar")
 w("- Cierre y trinque **puertas y ventanas estancas** (S_LAT, S_VENT: se mojan a 80° o más), las **tapas de escotillas** de la cubierta y la **tapa del llenado y del venteo del combustible**. Ninguna abertura estanca se moja antes de 72° de escora; el borde de cubierta toca el agua a 32–34°.")
 w("- Verifique con la planilla de la sección 6 el desplazamiento, el KG virtual y los calados. Compare el calado de proa con el límite de francobordo (sección 3).")
@@ -348,8 +392,8 @@ for i in ids:
     rows.append([nm if i in NOMB else i.replace('_', ' '), cl if cl != '-' else '–', (f(mn, 1) if mn < 91 else '> 90'), (f(mx, 1) if mx < 91 else '> 90')])
 rows.sort(key=lambda r: (fl(r[2].replace(',', '.')) if r[2] != '> 90' else 99))
 tabla('Ángulos de inundación por abertura: mínimo y máximo entre las 17 condiciones de operación [°]', ['Abertura', 'Clase', 'Mín. [°]', 'Máx. [°]'], rows, 'inund')
-nota("Clase: E = tapa estanca con junta; W = puerta/ventana estanca a la intemperie; F = vidrio fijo; N = no estanca (ventilación, llenado). ESCOBEN_CADENA y la salida de gases (z 1,5 m, solo propuesta) están marcadas “por definir”: la salida de gases debe subirse a z ≥ 2,55 m (sección 4.5). Todos los valores salen del programa propio con libre trimado; con asiento fijo da 69,0° para el llenado (cota inferior, no se usa).")
-w("**Lectura práctica.** El **borde de cubierta toca el agua a 32–34°**: es el primer límite que ve el Capitán. La abertura **no estanca más baja es el llenado y venteo de combustible: 76,4° o más** (θf de la hoja de cada condición); la regla de la Ord. 5/03 1.4.4 (ventilaciones no sumergidas por debajo de 70°) se cumple con 6,4° de margen. Las puertas y ventanas estancas están a 80° o más, y los hongos de ventilación, la puerta de popa, las escotillas de escape y el parabrisas a más de 90°. El hueco del motor (tapa enrasada y abulonada, que no se abre en la mar) es la abertura más baja de cualquier clase: 72,7°.")
+nota("Clase: E = tapa estanca con junta; W = puerta/ventana estanca a la intemperie; F = vidrio fijo; N = no estanca (ventilación, llenado). ESCOBEN_CADENA y la salida de gases (z 1,5 m, solo propuesta) están marcadas “por definir”: la salida de gases debe subirse a z ≥ 2,55 m (sección 4.5). Todos los valores salen del programa propio con libre trimado (el buque se acomoda a su asiento de equilibrio en cada escora: 76,4° para el llenado en C1). Con el asiento fijo de la condición adrizada el llenado daría 69,0–69,1°: es una cota inferior que no se usa, pero se informa porque sería menor que los 70° de la 5/03 1.4.4.")
+w("**Lectura práctica.** El **borde de cubierta toca el agua a 32–34°**: es el primer límite que ve el Capitán. La abertura **no estanca más baja es el llenado y venteo de combustible: 76,4° o más** (θf de la hoja de cada condición); la regla de la Ord. 5/03 1.4.4 (ventilaciones no sumergidas por debajo de 70°) se cumple con 6,4° de margen **con asiento libre** (la lectura física); con asiento fijo daría 69,0°. **Recomendación opcional:** si la Prefectura leyera la regla con asiento fijo, bastaría elevar la boca de llenado al menos 0,10 m (z ≥ 3,035 m), a decidir con el proyectista del arreglo. Las puertas y ventanas estancas están a 80° o más, y los hongos de ventilación, la puerta de popa, las escotillas de escape y el parabrisas a más de 90°. El hueco del motor (tapa enrasada y abulonada, que no se abre en la mar) es la abertura más baja de cualquier clase: 72,7°.")
 w("El ángulo de inundación θf **no limita ninguna área** de las curvas de brazos adrizantes (θf ≫ 40°) y se informa en cada hoja de condición. La posición de las aberturas y su marcado en el arreglo están en el plano 2 (sección 2).")
 w()
 
@@ -368,7 +412,7 @@ tabla('Criterios de estabilidad K1 a K9', ['Nº', 'Criterio', 'Exigido', 'Fuente
  ['K8', 'Ángulo de inundación θf', '≥ 40° (margen propio)', 'Margen propio: el HSC solo usa θf para acotar las áreas; no existe un mínimo normativo'],
  ['K9', 'Escora estática por personas o izado', '≤ 5° y borde de cubierta fuera del agua', '**Criterio propio [EST]**, sin fuente normativa'],
 ], 'crit')
-w("**Presión de viento:** P = 504 Pa (equivale a 26,1 m/s). Con 13,8 m/s (Beaufort 6, [NV]) sería 141 Pa, 3,6 veces menos severo; se adopta el más severo. **Área lateral** para el viento: unos 48–50 m² (casco 33,5 m² + casilla 13,9 m² + mástil 1,0 m²), con su centroide a 1,98–1,99 m sobre la flotación. **Balance:** 15° (HSC Anexo 8 1.1, sin ensayos de apéndices). **Los 8 prácticos se consideran pasajeros como supuesto conservador**, aunque la Ord. 4-17 2.3–2.4 dice que no lo son: el criterio de aglomeración con las 11 personas en un borde da 1,68° (plena) y 2,09° (llegada), frente a una referencia de 10° [NV].")
+w("**Presión de viento:** P = 504 Pa (equivale a 26,1 m/s). Con 13,8 m/s (Beaufort 6, [NV]) sería 141 Pa, 3,6 veces menos severo; se adopta el más severo. **Área lateral** para el viento: unos 48–50 m² (casco 33,5 m² + casilla 13,9 m² + mástil 1,0 m²), con su centroide a 2,46 m sobre la línea base, es decir **1,51 m sobre la flotación** de C1; el brazo del viento se mide hasta T/2 (centro de la obra viva) y vale 1,98–1,99 m: no confundir con la altura sobre la flotación. **Balance:** 15° (HSC Anexo 8 1.1, sin ensayos de apéndices). **Los 8 prácticos se consideran pasajeros como supuesto conservador**, aunque la Ord. 4-17 2.3–2.4 dice que no lo son: el criterio de aglomeración con las 11 personas en un borde da 1,68° (plena) y 2,09° (llegada), frente a una referencia de 10° [NV].")
 w("## 6.2 Cómo se calcula una condición de carga (planilla paso a paso)")
 w("1. **Armar la planilla.** Anote cada ítem con su peso y su posición: x (desde el espejo), y (+ estribor) y z (desde la quilla). Parta del buque en rosca (**27,112 t**; x 8,633 m; z 1,788 m); agregue las personas (95 kg por práctico, 85 kg por tripulante), cada tanque con su porcentaje de llenado (peso = volumen × densidad; combustible 0,85 t/m³ [EST]), equipos y cargas.")
 eq(6.1, "Δ = Σ w_{i} ;   LCG = Σ(w_{i} · x_{i}) / Δ ;   KG = Σ(w_{i} · z_{i}) / Δ ;   TCG = Σ(w_{i} · y_{i}) / Δ")
@@ -376,14 +420,15 @@ w("2. **Corrección por superficie libre.** Para cada tanque con llenado menor d
 eq(6.2, "KGv = KG + Σ(ρ·iT) / Δ")
 w("3. **Entrar a la tabla de la sección 9.2** con Δ y LCG: obtiene el calado medio, Tpp, Tpr, el asiento y el KMt (esta tabla ya incluye el libre trimado).")
 eq(6.3, "GMc = KMt − KGv")
-w("4. **Comparar con los límites.** (a) GMc ≥ **1,95 m**; o bien (b) KGv ≤ KG límite(Δ) − **0,10 m** (tabla 8.1). Valen para Δ entre 24 y 34 t; fuera de ese rango no se pueden usar. Con ellas se cubren los mínimos legales: GM ≥ 0,15 m, GZ(30°) ≥ 0,20 m, área 0–30° ≥ 0,055 m·rad, GZ máximo a 15° o más, y el criterio meteorológico. **Desplazamiento máximo de servicio 32,9 t.**")
+w("4. **Comparar con los límites.** Basta que se cumpla **una** de estas dos condiciones: (a) **GMc ≥ 2,15 m**; o (b) **KGv ≤ KGv máx(Δ)** de la tabla 8.1 (= KG límite seguro − 0,10 m). Valen solo para **Δ entre 26 y 34 t y LCG entre 8,0 y 8,8 m** (todas las condiciones operativas están dentro: Δ 27,6–32,9 t, LCG 8,18–8,70 m); fuera de ese rango no se pueden usar. Con ellas se cubren los mínimos legales: GM ≥ 0,15 m, GZ(30°) ≥ 0,20 m, área 0–30° ≥ 0,055 m·rad, GZ máximo a 15° o más, y el criterio meteorológico. **Desplazamiento máximo de servicio 32,9 t.**")
+w("*Por qué 2,15 m y no 1,95 m.* El GM mínimo que exige el criterio meteorológico depende del KMt, que varía con Δ y LCG (hasta 4,649 m en la tabla 9.2). En toda la rejilla Δ 26–34 t × LCG 8,0–8,8 m, con ρ 1,025 y 1,000, el máximo GM mínimo es 2,034 m (Δ 34 t, LCG 8,0 m); más 0,10 m de resguardo da 2,134 m, y se adopta **2,15 m**. La regla anterior (GMc ≥ 1,95 m) no era estrictamente conservadora: en el nodo Δ 34 t / LCG 8,0 m admitía KGv = 2,699 m, mayor que el KG límite menos 0,10 m (2,515 m); fallaba en 16 de los 45 nodos de la tabla 9.2. La condición (a) es suficiente pero no necesaria: con el LCG real, la condición (b) suele ser menos restrictiva (tabla 8.1, columnas de GMc mínimo por LCG).")
 w("5. **Francobordo.** Calcule el francobordo en proa = 3,050 − Tpr (m). Debe ser **≥ 1,6925 m** (Ord. 4-17 4.3.1.2).")
 w("6. **Escora estática:** la escora (°) ≈ 57,3 · TCG / GMc. No debería pasar de 1°; si pasa, corrija pesos o tanques.")
 w("7. **Si no cumple, no salga:** baje pesos altos, pase combustible o agua a tanques bajos, saque carga de cubierta, reduzca personas en cubierta.")
-w("8. **Regla del peso agregado:** cada 0,1 t en el techo (z 5,5 m) sube el KG 0,011 m. El margen operativo (≥ 0,6 m) tolera mucho más, pero **no cargue más de 0,5 t en cubierta o techo sin recalcular** [EST].")
+w("8. **Regla del peso agregado:** cada 0,1 t en el techo (z 5,5 m) sube el KG 0,011 m. El margen operativo (≥ 0,5 m) tolera mucho más, pero **no cargue más de 0,5 t en cubierta o techo sin recalcular** [EST].")
 w("## 6.3 Ejemplo 1: planilla de la llegada (condición C5), resuelto")
 r5 = D.RES['C5']
-w(f"Δ = {f(fl(r5['W']))} t; KG = {f(fl(r5['KG']))} m; corrección por superficie libre = +{f(fl(r5['dGM_FS']))} m ⇒ KGv = {f(fl(r5['KG']) + fl(r5['dGM_FS']))} m; KMt (con asiento) = {f(fl(r5['KMt']))} m ⇒ **GMc = {f(fl(r5['GMs']) - fl(r5['dGM_FS']))} m ≥ 1,95 m: cumple**. KG límite a 29 t: 2,53 m ⇒ KGv máximo operativo 2,43 m; margen {f(2.528 - 0.10 - (fl(r5['KG']) + fl(r5['dGM_FS'])))} m. Escora estática +0,06°. Calados Tpp {f(fl(r5['Tpp']))} / Tpr {f(fl(r5['Tpr']))} m ⇒ francobordo en proa {f(3050 - fl(r5['Tpr'])*1000, 0)} mm ≥ 1 692 mm. (Las hojas detalladas están en la sección 7.)")
+w(f"Δ = {f(fl(r5['W']))} t; KG = {f(fl(r5['KG']))} m; corrección por superficie libre = +{f(fl(r5['dGM_FS']))} m ⇒ KGv = {f(fl(r5['KG']) + fl(r5['dGM_FS']))} m; KMt (con asiento) = {f(fl(r5['KMt']))} m ⇒ **GMc = KMt − KGv = {f(fl(r5['KMt']) - (fl(r5['KG']) + fl(r5['dGM_FS'])))} m ≥ 2,15 m: cumple** (la hoja 7.4 y la tabla 7.1 dan el mismo valor; el GM por pendiente de la curva GZ da {f(fl(CAN['C5']['GM_pendiente_GZ']))} m, dentro de ±1 %). KG límite seguro a 29 t: {f(kgl(29.0))} m ⇒ KGv máximo operativo {f(kgl(29.0) - 0.10)} m; margen {f(kgl(29.0) - 0.10 - (fl(r5['KG']) + fl(r5['dGM_FS'])))} m. Escora estática +0,06°. Calados Tpp {f(fl(r5['Tpp']))} / Tpr {f(fl(r5['Tpr']))} m ⇒ francobordo en proa {f(3050 - fl(r5['Tpr'])*1000, 0)} mm ≥ 1 692 mm. (Las hojas detalladas están en la sección 7.)")
 w("## 6.4 Ejemplo 2: una carga que no está en el cuadernillo")
 # carga extra de 0,40 t en cubierta de proa sobre C5
 m0, x0, k0, kv0 = fl(r5['W']), fl(r5['LCG']), fl(r5['KG']), fl(r5['dGM_FS'])
@@ -398,11 +443,11 @@ tabla('Ejemplo 2: planilla de la carga agregada sobre C5', ['Paso', 'Cálculo', 
  ['KG', f"({f(m0)} × {f(k0)} + {f(mx, 2)} × {f(zx, 1)}) / {f(m1)}", f"{f(k1)} m"],
  ['KGv (con superficie libre de C5)', f"{f(k1)} + {f(kv0)} × {f(m0)} / {f(m1)}", f"{f(kv1)} m"],
  ['Tabla 9.2 con Δ y LCG', 'interpolación en Δ y LCG', f"KMt {f(ti['KMt'])} m; T {f(ti['T_m'])} m; Tpp {f(ti['Tpp'])} m; Tpr {f(ti['Tpr'])} m"],
- ['GMc = KMt − KGv', f"{f(ti['KMt'])} − {f(kv1)}", f"**{f(gm1)} m** (≥ 1,95 m: {'cumple' if gm1 >= 1.95 else 'NO cumple'})"],
- ['KG límite (tabla 8.1)', f"interpolación a {f(m1, 1)} t", f"{f(lim)} m; KG límite − 0,10 = {f(lim - 0.10)} m; KGv = {f(kv1)} m: {'cumple' if kv1 <= lim - 0.10 else 'NO cumple'}"],
+ ['GMc = KMt − KGv', f"{f(ti['KMt'])} − {f(kv1)}", f"**{f(gm1)} m** (≥ 2,15 m: {'cumple' if gm1 >= 2.15 else 'NO cumple'})"],
+ ['KG límite seguro (tabla 8.1)', f"interpolación a {f(m1, 1)} t", f"{f(lim)} m; KGv máx = KG límite − 0,10 = {f(lim - 0.10)} m; KGv = {f(kv1)} m: {'cumple' if kv1 <= lim - 0.10 else 'NO cumple'}"],
  ['Francobordo en proa', f"3,050 − {f(ti['Tpr'])}", f"{f(fb1, 0)} mm ≥ 1 692,5 mm: {'cumple' if fb1 >= 1692.5 else 'NO cumple'}"],
 ], 'ej2')
-w(f"Conclusión del ejemplo: la carga **se puede llevar**, porque el GM sigue en {f(gm1, 2)} m y el KG sube solo {f((kv1 - (k0 + kv0)) * 1000, 0)} mm. Este mismo método se aplica a cualquier carga o cambio de tanques.")
+w(f"Conclusión del ejemplo: la carga **se puede llevar** (cumple las dos condiciones, (a) y (b)), porque el GM sigue en {f(gm1, 2)} m y el KG sube solo {f((kv1 - (k0 + kv0)) * 1000, 0)} mm. Este mismo método se aplica a cualquier carga o cambio de tanques.")
 w("## 6.5 Ejemplo 3: lectura de calados y desplazamiento")
 da, df = 0.900, 0.950
 tpp = da; tpr = da + 1.21875 * (df - da); tm = (tpp + tpr) / 2; t_ = tpp - tpr
@@ -411,6 +456,7 @@ Tt = [fl(r['T_m']) for r in r0]
 dl = np.interp(tm, Tt, [fl(r['Delta_mar_t']) for r in r0]); tpc = np.interp(tm, Tt, [fl(r['TPC']) for r in r0]); lcf = np.interp(tm, Tt, [fl(r['LCF']) for r in r0])
 dcor = 100 * t_ * tpc * (19.5 / 2 - lcf) / 19.5
 w(f"Se leen d_a = {f(da)} m en la marca de popa y d_f = {f(df)} m en la de proa, con agua de mar. Entonces Tpp = {f(tpp)} m; Tpr = {f(da)} + 1,21875 × ({f(df)} − {f(da)}) = {f(tpr)} m; T = {f(tm)} m; asiento t = {f(t_)} m (**{f(abs(t_)*100, 1)} cm por proa**). De la tabla 9.1 a T = {f(tm)} m: Δ_tab = {f(dl)} t; TPC = {f(tpc)} t/cm; LCF = {f(lcf)} m. Corrección de asiento: 100 × ({f(t_)}) × {f(tpc)} × (9,75 − {f(lcf)}) / 19,50 = {f(dcor)} t ⇒ **Δ = {f(dl + dcor)} t**. Compare ese Δ con el de su planilla: la diferencia debe ser de 0,3 t o menos; si es mayor, hay un error de pesos o de lectura.")
+w(f"**El mismo ejemplo en agua dulce (Río de la Plata, ρ = 1,000).** Las lecturas de las marcas son las mismas (d_a = {f(da)} m; d_f = {f(df)} m), por lo tanto Tpp, Tpr, T y asiento son los de arriba. Pero la tabla 9.1 está en agua de mar: los {f(dl + dcor)} t son el desplazamiento que tendría la lancha *si el agua fuera de mar*. En agua dulce el mismo volumen sumergido pesa menos: Δ_dulce = {f(dl + dcor)} × 0,9756 = **{f(0.9756 * (dl + dcor))} t** ({f(0.9756 * (dl + dcor) - (dl + dcor))} t). Al revés: para conocer el calado con una carga de {f(0.9756 * (dl + dcor))} t en agua dulce se entra a la tabla con {f(0.9756 * (dl + dcor))} × 1,025 = {f(dl + dcor)} t, es decir, la lancha cala ≈ 1,1 cm más que en agua de mar con ese mismo peso. Sección 3.4.")
 w()
 
 # ------------------------------------------------------------------------------------------------ 7 Hojas de condicion
@@ -421,11 +467,12 @@ rows = []
 for c in ['L0', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8', 'E1-C1', 'E2-C1', 'E3-C1', 'E1-C5', 'E2-C5', 'E3-C5', 'E4-C5', 'H1-C5', 'I1']:
     r = D.RES[c]; k1 = [fl(x['obtenido'].split()[0]) for x in crit_rows(c) if x['K'] == 'K1'][0]
     ok = all(x['cumple'] == 'SI' for x in crit_rows(c)); 
-    rows.append([c, f(fl(r['W']), 2), f(fl(r['KG']) + fl(r['dGM_FS'])), f(k1), f(fl(r['escora_deg']), 2), f(fl(r['T'])), f"{fl(r['asiento_cm']):+.1f}".replace('.', ','), 'cumple' if ok else 'NO', 'hoja 7.' + str(ORD.index(c) + 2) if c in ORD else 'solo tabla'])
+    rows.append([c, f(fl(r['W']), 2), f(fl(r['KG']) + fl(r['dGM_FS'])), f(k1), f(fl(r['escora_deg']), 2), f(fl(r['T'])), f"{fl(r['asiento_cm']):+.1f}".replace('.', ','), ('K1–K8' if c in ('L0','C1','C2','C3','C4','C5','C6','C7','C8') else 'K1–K6, K8, K9') + (' cumple' if ok else ' NO'), 'hoja 7.' + str(ORD.index(c) + 2) if c in ORD else 'solo tabla'])
 tabla('Condiciones de carga calculadas', ['Cond.', 'Δ [t]', 'KGv [m]', 'GMc [m]', 'Escora [°]', 'T [m]', 'Asiento [cm]', 'K1–K9', 'Dónde'], rows, 'indice')
-nota("Asiento positivo por popa. GMc del programa propio (con libre trimado). Las condiciones E1-C1, E3-C1 y E1-C5 se calcularon pero no tienen hoja propia: son variantes del embarco con 1 o 8 prácticos sobre C1 o C5 y quedan cubiertas por E2-C1, E2-C5 y E3-C5.")
+nota("Asiento positivo por popa. GMc = KMt − KGv del programa propio con libre trimado y malla fina (valor canónico; T, Tpp, Tpr y asiento son los mismos). Las condiciones E1-C1, E3-C1 y E1-C5 se calcularon pero no tienen hoja propia: son variantes del embarco con 1 o 8 prácticos sobre C1 o C5 y quedan cubiertas por E2-C1, E2-C5 y E3-C5.")
 for k, c in enumerate(ORD):
     r = D.RES[c]; tipo, uso = INFO[c]
+    w("PAGEBREAK")
     w(f"## 7.{k+2} Condición {c}: {NOMC[c]}")
     w(f"**Tipo:** {tipo}. **Uso:** {uso}")
     rows, (M, xg, yg, zg, S), nros, mros = hoja_pesos(c)
@@ -440,10 +487,12 @@ for k, c in enumerate(ORD):
       ['TCG (y)', f"{f(yg, 4)} m", 'Asiento (+ popa)', f"{fl(r['asiento_cm']):+.1f} cm".replace('.', ',')],
       ['KG (sólido)', f"{f(zg)} m", 'KMt (con asiento)', f"{f(fl(r['KMt']))} m"],
       ['Corrección por superficie libre', f"{f(fl(r['dGM_FS']), 4)} m", 'GM sólido', f"{f(fl(r['GMs']))} m"],
-      ['KG virtual (KGv)', f"{f(kv)} m", 'GM corregido (programa propio)', f"{f(gmc)} m"],
+      ['KG virtual (KGv)', f"{f(kv)} m", 'GM corregido GMc = KMt − KGv', f"{f(gmc)} m"],
       ['Escora estática', f"{f(fl(r['escora_deg']), 2)}°", 'Francobordo en Ppr', f"{f(fb, 0)} mm (≥ 1 692,5)"],
       ['θ borde de cubierta', f"{f(th.get('cub', float('nan')), 1)}°", 'θf (abertura no estanca más baja)', f"{f(th.get('f', float('nan')), 1)}°"],
+      ['GM por pendiente de GZ (control)', f"{f(fl(CAN[c]['GM_pendiente_GZ']))} m", 'Diferencia con GMc', f"{f(100 * (fl(CAN[c]['GM_pendiente_GZ']) / gmc - 1), 2)} % (límite ±1 %)"],
     ])
+    nota(f"GMc = KMt − KGv (KMt del programa propio con asiento libre) es el valor canónico de las hojas, los ejemplos y la tabla 7.1; el GM por pendiente de GZ (ajuste de 1° a 3°) incluye el cambio de asiento con la escora y difiere hasta ±1 %: es solo un control. {'Sin superficie libre, GM sólido y corregido coinciden.' if abs(fl(r['dGM_FS'])) < 5e-5 else ''}")
     rows = []
     for K in ['K1', 'K2', 'K3', 'K4', 'K5', 'K6', 'K7', 'K8', 'K9']:
         if K not in cr: continue
@@ -461,7 +510,7 @@ for k, c in enumerate(ORD):
     if c == 'I1':
         w("**Esta condición está prohibida.** Aunque cumple todos los criterios (escora de 3,0° ≤ 5°), una lancha con 3° de escora permanente por combustible desparejo es una condición operativa mal gestionada: consumo alternado obligatorio (sección 4.2).")
     if c == 'L0':
-        w("La rosca incluye el margen de diseño de 15 % (2,86 t en la condición L0 de C0) como si fuera peso real; en el buque real, el peso medido en la prueba de inclinación lo reemplaza.")
+        w("La rosca incluye el margen de diseño de 15 % (3,54 t en la condición L0 de C0) como si fuera peso real; en el buque real, el peso medido en la prueba de inclinación lo reemplaza.")
 w("## 7.17 Síntesis de las curvas de brazos adrizantes")
 fig('entregables/C1/informe/figuras/gz_todas.png', 14.5, 'Curvas GZ de las condiciones reglamentarias y críticas: todas superan por mucho el mínimo de 0,20 m a 30°.')
 rows = []
@@ -474,18 +523,19 @@ w("**Sensibilidad del criterio meteorológico (K7), rotulada como tal, no como m
 w()
 
 # ------------------------------------------------------------------------------------------------ 8 KG limite
-w("# 8. Curva de KG límite (consigna 6j)")
-w("El **KG límite** es el mayor KG virtual con el que se cumplen todos los criterios para cada desplazamiento (se resolvió por bisección con el programa propio). **Manda el criterio meteorológico K7**; los demás criterios (K1 a K6) permiten un KG de 2,9 m o más. La curva da el KG máximo; el KGv de la condición debe quedar **0,10 m por debajo** (resguardo).")
-fig('entregables/C1/informe/figuras/kg_limite.png', 14.5, 'KG límite y KG operativo en función del desplazamiento. La zona celeste es la permitida; el resguardo operativo es 0,10 m.')
+w("# 8. Curva de KG límite y regla operativa (consigna 6j)")
+w("El **KG límite** es el mayor KG virtual con el que se cumplen todos los criterios para cada desplazamiento (se resolvió por bisección con el programa propio, en cada nodo de la tabla 9.2). **Manda siempre el criterio meteorológico K7**; los demás criterios (K1 a K6) permiten un KG de 2,87 m o más. El KG límite baja a medida que el LCG se corre a proa del LCB (−0,05 m por cada 0,4 m) y en agua dulce (−0,004 m): por eso la tabla 8.1 da el **KG límite seguro**, el menor de la rejilla LCG 8,0–8,8 m y ρ 1,000–1,025, independiente del LCG y de la densidad. La versión anterior de la tabla (LCG = LCB, solo mar) era 0,021–0,028 m menos conservadora. El KGv de la condición debe quedar **0,10 m por debajo** del límite seguro (resguardo).")
+fig('entregables/C1/informe/figuras/kg_limite.png', 14.5, 'KG límite seguro y KG virtual operativo máximo en función del desplazamiento (Δ 26–34 t de uso; 24 y 36 t informativos). La zona celeste es la permitida; el resguardo operativo es 0,10 m.')
 rows = []
-for r in D.KGC:
-    dl = fl(r['Delta_t'])
-    if dl > 45: continue
-    kmt = fl(r['KMt']); kg = fl(r['KGv_max']); k16 = min(fl(r['KGv_max_K%d' % i]) for i in (1, 2, 4, 5, 6))
-    rows.append([f(dl, 0), f(fl(r['T_m'])), f(kmt), f(kg), f(kg - 0.10), f(kmt - kg), f(kmt - (kg - 0.10)), f(k16)])
-tabla('Curva de KG límite y GM mínimo', ['Δ [t]', 'T [m]', 'KMt [m]', 'KG límite K7 [m]', 'KG operativo máx. (−0,10) [m]', 'GM mín. [m]', 'GM mín. con resguardo [m]', 'KG límite K1,K2,K4–K6 [m]'], rows, 'kglim')
-nota("Rango operativo: Δ de 24 a 34 t. Más allá de 36 t el KMt baja (el pantoque se sumerge) y la regla de GM ≥ 1,95 m no vale; el calado de 1,10 m (Δ 44 t) se verificó solo como reserva de francobordo. El K3 de la tabla es el del criterio de 15° del HSC; el KG límite por K3 queda en 3,0 m o más. Valores por encima de 45 t (hasta 69 t) están en `modelo/kg_critico.csv`.")
-w("**Margen:** el KG virtual operativo máximo de las 17 condiciones es 1,850 m (H1-C5); el KG límite a 29 t es 2,53 m: el KG puede subir un 35–40 % antes de incumplir el criterio meteorológico (margen ≥ 0,74 m a 33 t y ≥ 0,64 m a 27 t sobre el valor operativo máximo). Con una incertidumbre del peso en rosca de +0,20 m en KG (banda de C0) se mantiene GM ≥ 2,0 m.")
+tri = {fl(r['Delta_t']): r for r in TTRI}
+for r in T81:
+    dl = fl(r['Delta_t']); tr_ = tri.get(dl)
+    g = [f(fl(tr_['GMc_min_LCG' + l]), 3) for l in ('8.0', '8.2', '8.4', '8.6', '8.8')] if tr_ else ['–'] * 5
+    rows.append([f(dl, 0) + ('' if tr_ else ' (inf.)'), f(fl(r['KGlim_8_1_vigente'])), f(fl(r['KGlim_seguro'])), '**' + f(fl(r['KGv_max_operativo'])) + '**'] + g)
+tabla('KG límite seguro, KGv máximo operativo y GMc mínimo según el LCG (cumplir una de las dos condiciones: KGv ≤ KGv máx, o GMc ≥ 2,15 m)', ['Δ [t]', 'KG límite anterior (LCG = LCB) [m]', 'KG límite seguro [m]', 'KGv máx operativo = límite − 0,10 [m]', 'GMc mín. LCG 8,0', 'LCG 8,2', 'LCG 8,4', 'LCG 8,6', 'LCG 8,8'], rows, 'kglim')
+nota("Rango de uso de la regla: Δ de 26 a 34 t y LCG de 8,0 a 8,8 m (24 y 36 t son informativos; más allá de 36 t el KMt baja porque el pantoque se sumerge). KGv máx = KG límite seguro − 0,10 m. Las columnas de GMc mínimo son KMt (tabla 9.2) − KGv máx para cada LCG de la planilla: la regla (a) GMc ≥ 2,15 m es la más exigente de todas (cubre cualquier LCG del rango); si el LCG de la planilla es más a popa, el GMc mínimo de esta tabla es menor y también es válido. Valores de 40 a 69 t, solo informativos, están en `modelo/kg_critico.csv`.")
+margen_min = min(kgl(fl(CAN[c]['Delta_t'])) - 0.10 - fl(CAN[c]['KGv']) for c in CAN if c not in ('L0', 'E3-C5', 'E2-C5'))
+w(f"**Margen:** el KG virtual operativo máximo de las condiciones operativas es 1,850 m (H1-C5); el KGv máximo operativo a 29 t es {f(kgl(29.0) - 0.10)} m: el KG puede subir ≈ {f(margen_min, 2)} m (≈ 30 %) antes de incumplir la regla (margen mínimo {f(margen_min)} m entre las condiciones operativas; con la regla de GMc, margen ≥ 0,10 m, 0,138 m en C7 y 0,176 m en C5). Con una incertidumbre del peso en rosca de +0,20 m en KG (banda de C0) se mantiene GM ≥ 2,0 m. Las condiciones del cuadernillo cumplen las dos condiciones: GMc 2,235 m (E3-C5, no operativa, LCG 8,835 m, 0,035 m fuera del rango de LCG) a 2,753 m ≥ 2,15 m.")
 w()
 
 # ------------------------------------------------------------------------------------------------ 9 Hidrostaticas
@@ -497,7 +547,7 @@ for r in D.HID:
     if abs(fl(r['asiento_deg'])) < 1e-9:
         rows.append([f(fl(r['T_m']), 2), f(fl(r['Delta_mar_t']), 2), f(fl(r['Delta_mar_con_forro_ap_t']), 2), f(fl(r['LCB'])), f(fl(r['KB'])), f(fl(r['Awp']), 2), f(fl(r['LCF'])), f(fl(r['KMt'])), f(fl(r['KMl']), 1), f(fl(r['TPC'])), f(fl(r['MTC']))])
 tabla('Tabla de hidrostáticas, asiento 0, agua de mar (ρ = 1,025 t/m³)', ['T [m]', 'Δ [t]', 'Δ con forro y ap. [t] [EST]', 'LCB [m]', 'KB [m]', 'Awp [m²]', 'LCF [m]', 'KMt [m]', 'KML [m]', 'TPC [t/cm]', 'MTC [t·m/cm]'], rows, 'hidro')
-nota("Para agua dulce (ρ = 1,000), multiplique Δ por 0,9756. El KMt máximo (4,48 m) ocurre cerca de T = 1,05 m, cuando el pantoque se sumerge. La tabla completa con asientos de −0,5° a +0,5° está en `modelo/hidrostaticas_motor.csv`. Las posiciones LCB y LCF se miden desde Ppp.")
+nota("Para agua dulce (ρ = 1,000), el mismo volumen pesa 0,9756 Δ (sección 3.4). El KMt máximo (4,48 m) ocurre cerca de T = 1,05 m, cuando el pantoque se sumerge. La tabla completa con asientos de −0,5° a +0,5° está en `modelo/hidrostaticas_motor.csv`. Las posiciones LCB y LCF se miden desde Ppp.")
 w("## 9.2 Calados con libre trimado en función de Δ y LCG")
 w("Esta es la tabla que se usa en la planilla (sección 6.2): dado el desplazamiento y la posición longitudinal del centro de gravedad, da el calado medio, los calados en las perpendiculares, el asiento y el KMt, ya con el libre trimado.")
 rows = [[f(fl(r['Delta_t']), 0), f(fl(r['LCG']), 1), f(fl(r['T_m'])), f(fl(r['Tpp'])), f(fl(r['Tpr'])), f"{fl(r['asiento_cm']):+.1f}".replace('.', ','), f(fl(r['KMt']))] for r in D.CAL]
@@ -519,7 +569,7 @@ nota("Ejemplo: con Δ = 30 t, KN a 30° = 1,197 m y a 40° = 1,646 m (a 90° la 
 w()
 
 # ------------------------------------------------------------------------------------------------ 11 Inclinacion
-w("# 11. Informe de la prueba de inclinación (virtual) (consigna 6m)")
+w("# 11. Informe de la prueba de inclinación (virtual) (consigna 6m) (para la cátedra)")
 w("**Esta prueba es virtual.** No hay buque construido: se reproducen los pasos de la Ordenanza 2/16 (que se leyó completa) tomando como “buque real” la condición en rosca de C0 (27,112 t; LCG 8,633 m; KG 1,788 m), simulando las lecturas de los péndulos con el programa propio y recuperando el KG con el procedimiento de una prueba real. Los errores de los instrumentos son supuestos [EST]. La prueba es **obligatoria** para este buque (numeral cúbico ≈ 293–309 m³ > 50 m³; 2/16 2.1.1); la excepción de buque gemelo (2.1.2) no aplica a una primera unidad.")
 w("## 11.1 Datos generales (modelo de informe, Ord. 2/16)")
 tabla('Información general', ['Dato', 'Valor'], [['Nombre / matrícula / tipo', '[completar] / lancha de prácticos'], ['Lugar y fecha de la prueba', '[completar] (prueba virtual)'], ['Condiciones de tiempo, mar y viento', 'calma (se asume cumplida la hidrometeorología, consigna 4a); en la prueba real se registran viento (dirección e intensidad), mar y corriente'],
@@ -561,7 +611,7 @@ w("**Pendientes:** el modelo de informe completo (firmas de la Prefectura, hojas
 w()
 
 # ------------------------------------------------------------------------------------------------ 12 Averia
-w("# 12. Estabilidad con avería y compartimentado (HSC 2.6 y 2.15; verificación voluntaria)")
+w("# 12. Estabilidad con avería y compartimentado (HSC 2.6 y 2.15; verificación voluntaria) (para la cátedra)")
 w("**¿Se exige?** Por el texto leído del HSC Code, la avería **no es obligatoria** para esta lancha: el Código se aplica a viajes internacionales y a naves de carga de 500 GT o más (esta lancha tiene unos 44–55 GT [NV: fórmula del Convenio de Arqueo]); además tiene 11 personas (≤ 12 pasajeros). Es exigible solo si la Prefectura o la Ord. 1/16 3.5.1 equiparan la lancha a una nave HSC **[NV]**. Por prudencia y a pedido de la cátedra se **verifica de forma voluntaria** y los resultados se rotulan “cumple (voluntario)”.")
 w("**Hipótesis (HSC 2.6.7 a 2.6.10).** Con ∇ = 32,105 m³ (∇^{1/3} = 3,178 m): avería lateral de longitud 2,384 m, penetración 0,636 m y altura total, en cualquier punto del perímetro; proa y popa según 2.6.8; fondo con desgarro de 10,73 m desde proa o 3,85 m en cualquier lugar, penetración 0,127 m y ancho 0,318 m. Permeabilidades (2.6.2): máquinas 0,85; alojamiento 0,95; provisiones 0,60; espacio perdido 0,95; tanques 0,95 por (1 − llenado). Mamparos estancos BH1 a BH5 (x = 2,0; 5,5; 10,0; 14,0; 18,0 m): seis compartimentos E1 a E6. Un compartimento tocado se inunda entero (conservador); un mamparo dentro de la extensión se considera dañado. **12 grupos posibles de compartimentos inundados** (E1, E1+E2, E2, E2+E3, E3, E3+E4, E4, E4+E5, E5, E5+E6, E6 y E4+E5+E6 por la avería de fondo).")
 av = [r for r in D.AVE if r['cond'] in ('C1', 'C5', 'C7') and r['caso'] in 'E1 E1+E2 E2 E2+E3 E3 E3+E4 E4 E4+E5 E5 E5+E6 E6 E4+E5+E6'.split()]
@@ -603,7 +653,7 @@ tabla('Pendientes de la alumna / cátedra / Prefectura', ['Nº', 'Pendiente', 'E
 ], 'pend13')
 w("## 13.2 Lista de supuestos [EST] y datos [NV]")
 w("- **Personas:** 95 kg por práctico con equipo y 85 kg por tripulante [EST]; sentados con el centro de gravedad a 0,80 m sobre el piso de cabina; de pie en cubierta a 0,90 m [EST].")
-w("- **Peso en rosca y su centro** (27,112 t; KG 1,788 m): estimado de C0, con margen del 15 %; los pesos de casco (12,5 t), espesores y varios ítems son [NV]. Sensibilidad: KG +0,05 / +0,10 / +0,20 m da GM 2,266 / 2,216 / 2,116 m en C5.")
+w("- **Peso en rosca y su centro** (27,112 t; KG 1,788 m): estimado de C0, con margen del 15 %; los pesos de casco (12,5 t), espesores y varios ítems son [NV]. Sensibilidad: KG +0,05 / +0,10 / +0,20 m da GM 2,260 / 2,210 / 2,110 m en C5.")
 w("- **K9 (5°)** es un criterio propio. **K8 (40°)** es un margen propio. **K6** es del IS Code y no del HSC.")
 w("- **Balance φ1 = 15°** (HSC sin ensayos); **presión de viento 504 Pa**; **área de viento** de 48–50 m².")
 w("- **Condiciones reglamentarias** C2, C3, C5, C6: por analogía con buques de pasaje [NV: 1/16 Ag. 1 3.4.1].")
@@ -611,17 +661,53 @@ w("- **Hongos** de ventilación con brazola de 0,45 m, tomas de aire de sala de 
 w("- **Apéndices** [EST ±50 %]; **forro** 6 mm [EST].")
 w("- **Errores de instrumentos** de la prueba de inclinación [EST].")
 w("- **Combustible** 0,85 t/m³ [EST].")
-w("## 13.3 Trazabilidad de las cifras (anexo para la cátedra)")
+w("## 13.3 Trazabilidad de las cifras (para la cátedra)")
 tabla('Origen de las cifras del cuadernillo', ['Tema', 'Origen en el repositorio'], [
  ['Condiciones de carga e ítems de peso', '`calculos/agente4/c1_salida/c1_condiciones_items.csv`, `c1_condiciones_resumen.csv` (decisiones A4-99, A4-108)'],
  ['Hidrostáticas, GZ, KN, KG límite, inundación, criterios', '`calculos/agente4/c1_motor/salida/` (A4-102 a A4-104, A4-112)'],
  ['Francobordo, marcas, aberturas, tanques', '`calculos/agente3/salida_c1/` (A3-121 a A3-125, A3-141, A3-142); fuentes F32, F33, F40'],
  ['Avería', '`calculos/agente4/c1_motor/salida/averia_casos.csv` (A4-113; A3-143, A3-146); fuente F43'],
  ['Prueba de inclinación', '`calculos/agente4/c1_salida/c1_inclinacion.txt` (A4-115; A3-131, A3-148); fuente F41'],
- ['Verificación independiente', '`equipo/verificaciones_agente7.md` (C1-V01 a V24)'],
+ ['Verificación independiente', '`equipo/verificaciones_agente7.md` (C1-V01 a V40)'],
+ ['Regla operativa, agua dulce, GM canónico, centroide del viento', '`calculos/agente4/c1_salida/c1_a118*` (A4-118): `c1_a118_canonico.csv`, `c1_a118_agua_dulce_K1_K9.csv`, `c1_a118_kglim_rejilla.csv`, `c1_a118_tabla81_nueva.csv`, `c1_a118_tabla_tripulacion.csv`'],
  ['Modelo de cuadernillo', 'fuente F39 (estructura de cuadernillo de referencia)'],
 ], 'traza')
 w("Las citas “A3-xx”, “A4-xx” y “C1-Vxx” son las decisiones y verificaciones del equipo de proyecto, registradas en `equipo/`.")
 
+w()
+w("PAGEBREAK")
+w("# Anexo A. Planilla en blanco de control de carga")
+w("Fotocopie esta hoja y complétela antes de cada salida (sección 6.2). Parta del buque en rosca (27,112 t; x 8,633 m; y 0,000 m; z 1,788 m). Para agua dulce, ver sección 3.4.")
+filas = [[f"{n}", '', '', '', '', '', '', '', ''] for n in range(1, 17)]
+tabla('Planilla de pesos y centros de gravedad', ['Ítem', 'Peso w [t]', 'x [m]', 'y [m]', 'z [m]', 'w·x', 'w·y', 'w·z', 'ρ·iT [t·m]'], [['Buque en rosca', '27,112', '8,633', '0,000', '1,788', '234,0', '0,0', '48,5', '–']] + [[f"Ítem {n}", '', '', '', '', '', '', '', ''] for n in range(1, 11)] + [['**TOTAL**', 'Δ = Σw', '', '', '', 'Σw·x', 'Σw·y', 'Σw·z', 'Σρ·iT']], 'planilla')
+tabla('Cálculo y verificación', ['Paso', 'Fórmula', 'Resultado', 'Límite'], [
+ ['LCG', 'Σ(w·x) / Δ', '', '8,0 a 8,8 m'], ['TCG', 'Σ(w·y) / Δ', '', '≈ 0 (escora ≤ 1°)'], ['KG', 'Σ(w·z) / Δ', '', ''],
+ ['KGv', 'KG + Σ(ρ·iT) / Δ', '', '≤ KGv máx(Δ) [tabla 8.1]'],
+ ['Δ', 'Σw (agua dulce: × 1,025 para entrar a las tablas)', '', '26 a 34 t; ≤ 32,9 t'],
+ ['KMt, T, Tpr', 'tabla 9.2 con Δ y LCG', '', ''],
+ ['GMc', 'KMt − KGv', '', '≥ 2,15 m (o KGv ≤ KGv máx)'],
+ ['Escora (°)', '57,3 · TCG / GMc', '', '≤ 1°'],
+ ['Francobordo en proa', '3,050 − Tpr [m]', '', '≥ 1,6925 m'],
+ ['Decisión', '¿Cumple? SÍ / NO', '', 'Si NO, no zarpar'],
+ ['Fecha / hora / Capitán', '', '', '']], 'planilla2')
+w()
+w("PAGEBREAK")
+w("# Anexo B. Tarjeta de bolsillo: límites y reglas")
+w("Recorte o fotocopie esta tarjeta. Es un resumen de las secciones 3, 4, 6 y 8; ante cualquier duda vale el cuadernillo.")
+tabla('Límites de servicio', ['Concepto', 'Límite'], [
+ ['Desplazamiento máximo de servicio', '32,9 t (calado medio 0,95 m; marca de francobordo)'],
+ ['Rango de validez de la regla', 'Δ 26–34 t; LCG 8,0–8,8 m'],
+ ['Estabilidad (basta una)', 'GMc = KMt − KGv ≥ **2,15 m**, o KGv ≤ KGv máx(Δ) de la tabla de abajo'],
+ ['Francobordo en proa', '≥ 1 692,5 mm (= 3,050 − Tpr ≥ 1,6925 m); a plena carga 2 132 mm'],
+ ['Escora estática', '≤ 1° (corregir pesos o tanques)'],
+ ['Combustible', 'alternar tanques; diferencia entre bandas ≤ 30 % de un tanque (3,3° por cada 100 %)'],
+ ['Embarco por el costado', 'máximo 4 prácticos esperando en una misma banda'],
+ ['Cargas en cubierta o techo', 'máximo 0,5 t sin recalcular (0,1 t en el techo = +0,011 m de KG)'],
+ ['Agua dulce', 'Δ_dulce = 0,9756 Δ_mar; cala ≈ 1,1 cm más; línea “D” 11 mm sobre FB'],
+ ['Zarpar', 'puertas, ventanas, escotillas, llenado y venteo de combustible cerrados'],
+ ['Después de una avería', 'Hs ≤ 1,4 m y vuelta a puerto a velocidad reducida'],
+ ['No apto', 'zonas con engelamiento; velocidad reducida con mar de aleta o de cuarta y en giros cerrados']], 'tarjeta1')
+tabla('KGv máximo operativo según el desplazamiento (y GMc mínimo según el LCG)', ['Δ [t]', 'KGv máx [m]', 'GMc mín LCG 8,0', 'LCG 8,2', 'LCG 8,4', 'LCG 8,6', 'LCG 8,8'],
+      [[f(fl(r['Delta_t']), 0), f(fl(r['KGv_max_operativo'])), f(fl(r['GMc_min_LCG8.0'])), f(fl(r['GMc_min_LCG8.2'])), f(fl(r['GMc_min_LCG8.4'])), f(fl(r['GMc_min_LCG8.6'])), f(fl(r['GMc_min_LCG8.8']))] for r in TTRI], 'tarjeta2')
 open(OUT, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 print('md OK', len(L), 'lineas')

@@ -1,24 +1,24 @@
 == A. SET FINAL DE CONDICIONES DEL CUADERNILLO (variante A; GZ con KG virtual, trim libre; 8 practicos 95 kg + 3 trip. 85 kg) ==
 id       Delta    KGv    GMc  esc gr    T m  ast cm  thcub   thf   K1-K9  tipo | ejemplo de uso
-L0      27.112  1.788  2.342   +0.00  0.884    -5.6   34.0  84.5 8/8  - | -
-C2      32.484  1.802  2.717   +0.11  0.946    +8.0   32.4  73.4 8/8  REGLAMENTARIA (a) [NV: 1/16 Ag.1 3.4] | Zarpar del puerto con la tripulacion y los 8 practicos
-C1      32.908  1.787  2.733   +0.15  0.952    +7.3   32.3  72.7 8/8  PROPIA (envolvente de Delta max) | Verificar el mayor desplazamiento / menor francobordo
-C5      29.235  1.844  2.317   +0.06  0.917    -8.9   33.1  81.0 8/8  REGLAMENTARIA (b) [NV]; la de menor GM | Regreso de la pilotina con los practicos
-C3      31.724  1.756  2.764   +0.11  0.934    +9.3   32.8  74.7 8/8  REGLAMENTARIA (c) [NV] | Salir a recoger practicos
-C6      28.475  1.793  2.357   +0.06  0.905    -7.8   33.4  82.5 8/8  REGLAMENTARIA (d) [NV] | Volver sin practicos
-C4      30.655  1.824  2.499   +0.08  0.930    -1.1   32.8  77.5 8/8  PROPIA (4-17 4.3.1.2: francobordo a media carga) | Condicion intermedia / referencia de francobordo
-C7      27.642  1.818  2.281   +0.00  0.894    -9.2   33.7  83.7 8/8  PROPIA (Delta minimo) | Varada / astillero / sin combustible
-E2-C1   32.908  1.785  2.691   +0.70  0.955    +4.6   32.2  73.0 8/8  PROPIA (4-17 4.4) | Esperar el embarco de a 4
-E2-C5   29.235  1.841  2.277   +0.79  0.919   -11.8   33.0  81.3 8/8  PROPIA (4-17 4.4) | Idem con poco combustible
-E3-C5   29.235  1.839  2.243   +1.52  0.921   -14.4   33.0  81.6 8/8  PROPIA (limite no operativo) | NO es una maniobra normal: es el limite
-E4-C5   29.235  1.840  2.370   +0.84  0.914    -5.5   33.2  80.7 8/8  PROPIA (4-17 4.4.2.3) | Desembarco por popa
-H1-C5   29.355  1.850  2.326   +0.38  0.918    -8.1   33.1  80.7 8/8  PROPIA (4-17 6.1) | Recuperar a un hombre en el brazo articulado
-C8      32.372  1.815  2.668   +0.09  0.946    +5.9   32.4  73.8 8/8  PROPIA (verificacion, no operativa) | No se opera asi; demuestra que la SL no cambia nada
-I1      31.232  1.808  2.538   +2.99  0.937    -0.7   32.6  76.4 8/8  PROHIBIDA (ejemplo de lo que NO hacer) | Muestra la escora si no se alterna el consumo
+L0      27.112  1.788  2.333   +0.00  0.883    -5.9   34.0  84.5 8/8  - | -
+C2      32.484  1.802  2.706   +0.11  0.945    +7.4   32.4  73.4 8/8  REGLAMENTARIA (a) [NV: 1/16 Ag.1 3.4] | Zarpar del puerto con la tripulacion y los 8 practicos
+C1      32.908  1.787  2.722   +0.15  0.952    +6.7   32.3  72.7 8/8  PROPIA (envolvente de Delta max) | Verificar el mayor desplazamiento / menor francobordo
+C5      29.235  1.844  2.310   +0.06  0.917    -9.3   33.1  81.0 8/8  REGLAMENTARIA (b) [NV]; la de menor GM | Regreso de la pilotina con los practicos
+C3      31.724  1.756  2.753   +0.11  0.934    +8.7   32.8  74.7 8/8  REGLAMENTARIA (c) [NV] | Salir a recoger practicos
+C6      28.475  1.793  2.351   +0.06  0.905    -8.2   33.4  82.5 8/8  REGLAMENTARIA (d) [NV] | Volver sin practicos
+C4      30.655  1.824  2.490   +0.08  0.929    -1.6   32.8  77.5 8/8  PROPIA (4-17 4.3.1.2: francobordo a media carga) | Condicion intermedia / referencia de francobordo
+C7      27.642  1.818  2.272   +0.00  0.894    -9.6   33.7  83.7 8/8  PROPIA (Delta minimo) | Varada / astillero / sin combustible
+E2-C1   32.908  1.785  2.681   +0.70  0.954    +4.0   32.2  73.0 8/8  PROPIA (4-17 4.4) | Esperar el embarco de a 4
+E2-C5   29.235  1.841  2.269   +0.79  0.919   -12.2   33.0  81.3 8/8  PROPIA (4-17 4.4) | Idem con poco combustible
+E3-C5   29.235  1.839  2.235   +1.52  0.921   -14.7   33.0  81.6 8/8  PROPIA (limite no operativo) | NO es una maniobra normal: es el limite
+E4-C5   29.235  1.840  2.363   +0.84  0.914    -5.9   33.2  80.7 8/8  PROPIA (4-17 4.4.2.3) | Desembarco por popa
+H1-C5   29.355  1.850  2.319   +0.38  0.918    -8.5   33.1  80.7 8/8  PROPIA (4-17 6.1) | Recuperar a un hombre en el brazo articulado
+C8      32.372  1.815  2.658   +0.09  0.946    +5.3   32.4  73.8 8/8  PROPIA (verificacion, no operativa) | No se opera asi; demuestra que la SL no cambia nada
+I1      31.232  1.808  2.530   +2.99  0.937    -1.2   32.6  76.4 8/8  PROHIBIDA (ejemplo de lo que NO hacer) | Muestra la escora si no se alterna el consumo
 
 == B. SUPUESTO 'PRACTICOS = PASAJEROS': aglomeracion = las 11 personas juntas en el borde de UNA banda (peor caso, no operativo) ==
-  C1+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG +0.0786 m, GMc 2.703 m, escora lineal 1.67 gr, escora por GZ completo (motor) 1.68 gr; borde de cubierta se sumerge a 32.3 gr
-  C5+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG +0.0832 m, GMc 2.289 m, escora lineal 2.08 gr, escora por GZ completo (motor) 2.09 gr; borde de cubierta se sumerge a 33.1 gr
+  C1+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG +0.0786 m, GMc 2.692 m, escora lineal 1.67 gr, escora por GZ completo (motor) 1.68 gr; borde de cubierta se sumerge a 32.3 gr
+  C5+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG +0.0832 m, GMc 2.280 m, escora lineal 2.09 gr, escora por GZ completo (motor) 2.09 gr; borde de cubierta se sumerge a 33.1 gr
   Criterio de aglomeracion: HSC Anexo 8 (monocasco; F43 VERIFICADO) NO trae criterio de aglomeracion; el limite de 10 gr es de la Parte B del cap. 2 (2.10-2.12: naves de pasaje de MAS de 12 pasajeros: no aplica) y se usa solo como referencia; 1/16 3.3.3 (IS Code) NO leido [NV]. Referencia usada: <= 10 gr y borde de cubierta sin sumergir (K9 5 gr = criterio propio A4 [EST]). Ademas: 95 kg por practico (con equipo) > 75 kg de pasajero tipico (HSC 2.10: 75 kg): conservador.
 
 == C. CURVA KG LIMITE y GM MINIMO (criterio que rige: K7 meteorologico; a partir de kg_critico.csv, A4-104) ==
@@ -32,7 +32,8 @@ I1      31.232  1.808  2.538   +2.99  0.937    -0.7   32.6  76.4 8/8  PROHIBIDA 
       36   4.469           2.625     1.844                       1.944          2.881
       45   4.225           2.704     1.521                       1.621          2.875
       55   3.820           2.776     1.044                       1.144          2.811
-  El KG operativo calculado de las 17 condiciones es 1,756-1,850 m: GM disponible 2,2-2,8 m vs GM minimo 1,6-1,8 m (K7). Regla simple para la tripulacion (Delta 24-34 t): GM corregido >= 1,95 m (= GM min 1,83 m del peor Delta + 0,10 m de resguardo + redondeo) o KG virtual <= KG limite(Delta) - 0,10 m.
+  KGlim SEGURO (A4-118, R01; minimo sobre LCG 8,0-8,8 y rho 1,025/1,000; ver c1_a118.txt): 24 t: 2.401; 26 t: 2.447; 27 t: 2.468; 28 t: 2.487; 29 t: 2.504; 30 t: 2.520; 31 t: 2.536; 32 t: 2.550; 33 t: 2.563; 34 t: 2.575; 36 t: 2.597
+  REGLA SEGURA PARA LA TRIPULACION (A4-118): (a) KGv <= KGlim seguro(Delta) - 0,10 m (tabla 8.1 nueva), o (b) GMc >= 2,15 m (= 2,134 m maximo requerido en toda la tabla 9.2 en mar y agua dulce, redondeado). Cualquiera de las dos basta (cada una es suficiente por si sola); la regla anterior 'GMc >= 1,95 m' NO era segura (16 de 45 nodos de la tabla 9.2). Validas para Delta 26-34 t y LCG 8,0-8,8 m.
 
 == D. TANQUES Y SUPERFICIE LIBRE (datos para las instrucciones) ==
   Perdida de GM por SL maxima (C8, todos los tanques en su llenado mas desfavorable a la vez): 0.0174 m (0.6 % del GM); en C5: 0.0060 m. Despreciable frente al margen (GM 2,2 m vs minimo 1,8 m): la SL NO es el problema de esta lancha.

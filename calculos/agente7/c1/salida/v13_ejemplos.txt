@@ -1,0 +1,12 @@
+--- Ejemplo 1 (C5): informe KMt 4,160; KGv 1,844; GMc 2,317 (ej.1) / 2,310 (hoja 7.4 y tabla 7.1)
+C5 (A7, items A4): W 29.235 LCG 8.684 KG 1.8380 KGv 1.8440 | T 0.9167 Tpp 0.8691 Tpr 0.9642 asiento -9.51 cm | KMt(plano trimado) 4.1489 | KMt-KGv 2.3049 | GM pendiente GZ 2.3048 | Fb Ppr 2086 mm
+C5 (A7 exacto): W 29.235 LCG 8.684 KG 1.8378 KGv 1.8438 | T 0.9167 Tpp 0.8692 Tpr 0.9642 asiento -9.50 cm | KMt(plano trimado) 4.1490 | KMt-KGv 2.3052 | GM pendiente GZ 2.3051 | Fb Ppr 2086 mm
+--- Ejemplo 2 (C5 + 0,40 t en x 15, y 0, z 2,9): informe Delta 29,635; LCG 8,769; KG 1,852; KGv 1,858; KMt 4,118; T 0,925; Tpp 0,862; Tpr 0,988; GMc 2,259; Fb 2062
+  aritmetica A7: W 29.635 LCG 8.769 KG 1.8521 KGv 1.8581  (informe usa 'peso 8,684 x 29,235' redondeado)
+C5+0,4 t (A7): W 29.635 LCG 8.769 KG 1.8521 KGv 1.8581 | T 0.9252 Tpp 0.8603 Tpr 0.9902 asiento -12.98 cm | KMt(plano trimado) 4.1127 | KMt-KGv 2.2546 | GM pendiente GZ 2.2545 | Fb Ppr 2060 mm
+  GMc (KMt - KGv) 2.2546; GM pendiente 2.2545
+  KG limite 29,6 t (interpolacion de la tabla 8): 2.5382 (informe 2,539); -0,10 = 2.4382
+--- Ejemplo 3: d_a 0,900, d_f 0,950
+  Tpr 0.9609 T 0.9305 t -0.0609
+  tabla 9.1 a T 0,930 (A7): Delta 30.810 TPC 0.7313 LCF 7.919  (informe 30,866 / 0,732 / 7,914)
+  correccion 1.er orden -0.418 t -> 30.391 t ; Delta exacto (volumen con asiento) 30.438 t (informe 30,446)

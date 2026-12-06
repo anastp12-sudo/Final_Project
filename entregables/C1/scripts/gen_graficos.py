@@ -46,19 +46,20 @@ def gz_todas():
     guardar(fig, 'gz_todas.png')
 
 def kg_limite():
-    d = [r for r in D.KGC if D.fl(r['Delta_t']) <= 45]
-    X = [D.fl(r['Delta_t']) for r in d]; Y = [D.fl(r['KGv_max']) for r in d]
+    T81 = D.rd(os.path.join(D.S4, 'c1_a118_tabla81_nueva.csv')); CAN = {r['id']: r for r in D.rd(os.path.join(D.S4, 'c1_a118_canonico.csv'))}
+    X = [D.fl(r['Delta_t']) for r in T81]; Y = [D.fl(r['KGlim_seguro']) for r in T81]; Yo = [D.fl(r['KGv_max_operativo']) for r in T81]
     fig, ax = plt.subplots(figsize=(7.0, 3.8))
-    ax.fill_between(X, 1.0, Y, color='#DCE7F3', alpha=.9, label='Zona permitida (KG virtual por debajo de la curva)')
-    ax.plot(X, Y, color=AZ, lw=2.2, label='KG virtual límite (rige el criterio meteorológico K7)')
-    ax.plot(X, [y - 0.10 for y in Y], color=NA, lw=1.6, ls='--', label='Límite operativo = KG límite − 0,10 m (regla de la tripulación)')
+    ax.axvspan(26, 34, color='#F3F3F3', zorder=0)
+    ax.fill_between(X, 0.9, Y, color='#DCE7F3', alpha=.9, label='Zona permitida (KG virtual por debajo de la curva)')
+    ax.plot(X, Y, color=AZ, lw=2.2, label='KG límite seguro (K7; mín. sobre LCG 8,0-8,8 y ρ 1,000-1,025)')
+    ax.plot(X, Yo, color=NA, lw=1.6, ls='--', label='KGv máx operativo = límite seguro − 0,10 m (regla de la tripulación)')
     for c in ['C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'H1-C5', 'E3-C5']:
-        r = D.RES[c]; kv = float(r['KG']) + float(r['dGM_FS'])
-        ax.plot(float(r['W']), kv, 'o', color=RO, ms=4)
-        ax.annotate(c, (float(r['W']), kv), (3, 3), textcoords='offset points', fontsize=7)
+        r = CAN[c]; kv = D.fl(r['KGv'])
+        ax.plot(D.fl(r['Delta_t']), kv, 'o', color=RO, ms=4)
+        ax.annotate(c, (D.fl(r['Delta_t']), kv), (3, 3), textcoords='offset points', fontsize=7)
     ax.plot([], [], 'o', color=RO, ms=4, label='Condiciones calculadas (KG virtual)')
-    ax.set_xlim(24, 45); ax.set_ylim(1.5, 2.9); ax.set_xlabel('Desplazamiento Δ [t]'); ax.set_ylabel('KG virtual [m]')
-    ax.legend(fontsize=7.5, frameon=False, loc='lower right'); coma(ax)
+    ax.set_xlim(24, 36); ax.set_ylim(1.0, 2.8); ax.set_xlabel('Desplazamiento Δ [t] (gris: rango de uso 26-34 t)'); ax.set_ylabel('KG virtual [m]')
+    ax.legend(fontsize=7, frameon=False, loc='lower right'); coma(ax)
     guardar(fig, 'kg_limite.png')
 
 def kn_cruz():

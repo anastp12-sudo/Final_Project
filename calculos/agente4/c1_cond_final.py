@@ -12,6 +12,8 @@ import motor as MO
 RHO = 1.025; L = []
 def P(s=""): print(s); L.append(s)
 res = {r["id"]: r for r in csv.DictReader(open(os.path.join(OUT, "c1_condiciones_resumen.csv")))}
+# A4-118 (R03): T, asiento y GMc CANONICOS = programa propio (malla fina, = tabla 9.2); ejecutar antes c1_a118.py
+can = {r["id"]: r for r in csv.DictReader(open(os.path.join(OUT, "c1_a118_canonico.csv")))}
 crit = list(csv.DictReader(open(os.path.join(MS, "criterios_condiciones.csv"))))
 # ---------- A. set final ----------
 P("== A. SET FINAL DE CONDICIONES DEL CUADERNILLO (variante A; GZ con KG virtual, trim libre; 8 practicos 95 kg + 3 trip. 85 kg) ==")
@@ -41,7 +43,7 @@ for cid, nm, tipo, uso in SET:
     q = res[cid]; ok = cr.get(cid, [])
     thc = [x for x in inu.get(cid, []) if x["id"].startswith("BORDE")]; thc = thc[0]["phi_inund"] if thc else "-"
     nf = [float(x["phi_inund"]) for x in inu.get(cid, []) if x["clase"] in ("F", "FALTA", "W", "E") and x["phi_inund"] not in (">90",) and "TOMA" not in x["id"]]
-    P(f"{cid:6s} {float(q['W']):7.3f} {float(q['KG'])+float(q['FS_tm'])/float(q['W']):6.3f} {float(q['GMc']):6.3f} {float(q['escora_deg']):+7.2f} {float(q['T']):6.3f} {float(q['asiento_cm']):+7.1f} {thc:>6s} {min(nf) if nf else float('nan'):5.1f} {sum(ok)}/{len(ok)}  {tipo} | {uso}")
+    P(f"{cid:6s} {float(q['W']):7.3f} {float(q['KG'])+float(q['FS_tm'])/float(q['W']):6.3f} {float(can[cid]['GMc']):6.3f} {float(q['escora_deg']):+7.2f} {float(can[cid]['T']):6.3f} {float(can[cid]['asiento_cm']):+7.1f} {thc:>6s} {min(nf) if nf else float('nan'):5.1f} {sum(ok)}/{len(ok)}  {tipo} | {uso}")
 # ---------- B. aglomeracion ----------
 P("\n== B. SUPUESTO 'PRACTICOS = PASAJEROS': aglomeracion = las 11 personas juntas en el borde de UNA banda (peor caso, no operativo) ==")
 F = MO.CascoA3(); M = MO.Motor(F, F.Lw)
@@ -56,6 +58,7 @@ for base, fc, fr in (("C1", 1.0, 1.0), ("C5", 0.10, 1.0)):
     dest = CC.B_PROA[:8] + CC.B_POP[:3]
     it = CC.mover(b, CC.PRAC + CC.TRIP, dest, "aglomeracion borde E")
     r = CC.resolver(it); KGv = r["KG"] + r["FS_tm"]/r["W"]
+    e_ = M.equilibrio(r["W"]/RHO, r["LCG"], 0.0, guess=(r["T"], 0.0)); r["GMc"] = M.hidro(e_["T"], e_["th"])["KMt"] - KGv; r["escora_deg"] = math.degrees(math.atan(r["TCG"]/r["GMc"]))   # A4-118: KMt del programa propio
     phi, ok = escora_estatica(r["W"], r["LCG"], r["TCG"], KGv, r["T"])
     thc = float([x for x in inu[base] if x["id"].startswith("BORDE")][0]["phi_inund"])
     P(f"  {base}+11 en el borde de estribor (8 prac. proa x 14-16,4 + 3 trip. popa x 1-2,2): TCG {r['TCG']:+.4f} m, GMc {r['GMc']:.3f} m, escora lineal {r['escora_deg']:.2f} gr, escora por GZ completo (motor) {phi:.2f} gr; borde de cubierta se sumerge a {thc:.1f} gr")
@@ -69,7 +72,9 @@ for r in KC:
     if D_ in (24, 27, 29, 30, 32, 34, 36, 45, 55):
         kk = float(r["KGv_max_K7"]); km = float(r["KMt"]); k16 = min(float(r["KGv_max_K%d" % i]) for i in (1, 2, 3, 4, 5, 6))
         P(f"{D_:8.0f} {km:7.3f} {kk:15.3f} {km-kk:9.3f} {km-kk+0.10:27.3f} {k16:14.3f}")
-P("  El KG operativo calculado de las 17 condiciones es 1,756-1,850 m: GM disponible 2,2-2,8 m vs GM minimo 1,6-1,8 m (K7). Regla simple para la tripulacion (Delta 24-34 t): GM corregido >= 1,95 m (= GM min 1,83 m del peor Delta + 0,10 m de resguardo + redondeo) o KG virtual <= KG limite(Delta) - 0,10 m.")
+t81n = list(csv.DictReader(open(os.path.join(OUT, "c1_a118_tabla81_nueva.csv"))))
+P("  KGlim SEGURO (A4-118, R01; minimo sobre LCG 8,0-8,8 y rho 1,025/1,000; ver c1_a118.txt): " + "; ".join(f"{r_['Delta_t']} t: {float(r_['KGlim_seguro']):.3f}" for r_ in t81n))
+P("  REGLA SEGURA PARA LA TRIPULACION (A4-118): (a) KGv <= KGlim seguro(Delta) - 0,10 m (tabla 8.1 nueva), o (b) GMc >= 2,15 m (= 2,134 m maximo requerido en toda la tabla 9.2 en mar y agua dulce, redondeado). Cualquiera de las dos basta (cada una es suficiente por si sola); la regla anterior 'GMc >= 1,95 m' NO era segura (16 de 45 nodos de la tabla 9.2). Validas para Delta 26-34 t y LCG 8,0-8,8 m.")
 # ---------- D. tanques / SL ----------
 P("\n== D. TANQUES Y SUPERFICIE LIBRE (datos para las instrucciones) ==")
 rr5 = res["C5"]; rr1 = res["C1"]; rrc8 = res["C8"]

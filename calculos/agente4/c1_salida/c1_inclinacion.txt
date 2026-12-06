@@ -14,7 +14,7 @@ peso de prueba w3 (inicial)                                  0.687   3.00  +2.00
 peso de prueba w4 (inicial)                                  0.687  14.30  +1.00   2.92
 Condicion de prueba: Delta 30.420 t | LCG 8.667 | KG 1.920 | TCG -0.0018 | T(Lw/2) 0.9333 m | asiento -9.6 cm (- = por proa) | KMt 4.188 | GM 2.268 m (IACS >= 0,20: OK) | LCB 8.667 (LCG-LCB -0.0000)
 Pesos sobrantes (a retirar, sin pesos de prueba): 0.560 t = 2.07 % de la rosca (IACS: <= 4 % [V-extracto F31]) OK; pesos faltantes: 0 (se supone TODA la rosca instalada y tanques/sentinas vacios y secos); pesos de prueba 2.748 t = 10.1 % (no acotados por esa regla)
-ATENCION: la 'rosca' L0 incluye el margen de diseno 15 % (2,86 t) de C0 como si fuera peso real; en una prueba real la rosca medida reemplaza al margen (el KG real puede diferir).
+ATENCION: la 'rosca' L0 incluye el margen de diseno 15 % (3,54 t = 27,112 - 23,57 t sin margen; C0 v13) de C0 como si fuera peso real; en una prueba real la rosca medida reemplaza al margen (el KG real puede diferir).
 Calados en las marcas (A3-123; plano de flotacion, sin correccion de pantoque): popa x 0,0: 0.885 m | proa x 16,0: 0.964 m | Tpp 0.885 | Tpr 0.981 (A3-131 provisorio: 0,886 / 0,965; difiere por el KG/Delta final)
    -> leer 2 por banda en cada marca (4 lecturas), promediar; calado a Lw/2 0.933; Delta por tabla (A4-104) = 30.420 t; ver F31: las flotaciones leidas deben coincidir.
 

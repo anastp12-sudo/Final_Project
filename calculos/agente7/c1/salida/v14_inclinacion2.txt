@@ -1,0 +1,22 @@
+== 1. Condicion de la prueba (motor A7, items revisados) ==
+Delta 30.420 | LCG 8.667 | KG 1.9201 | TCG -0.0018 | T 0.9335 | asiento -9.8 cm (+ popa) | KMt 4.1828 | GM 2.2627  [informe: 30,420; 8,667; 1,920; -0,002; 0,933; -9,6; 4,188; 2,268]
+Marcas: popa x0 0.8845 proa x16 0.9649; Tpp 0.8845 Tpr 0.9824  [informe: 0,885 / 0,964; 0,885 / 0,981]
+Sobrantes 0.560 t = 2.07 % de la rosca; pesos de prueba 2.748 t = 9.0 % de Delta (informe: 0,560 t = 2,07 %; 9,0 %)
+
+== 2. Escoras y elongaciones esperadas: A7 (GZ=0) vs informe 11.4 ==
+0 inicial            sum y  +0.0 TCG -0.0018 phi  -0.045 (informe -0.04) P1   -0.36 (-0.4) P2  -0.31 P3  -0.24 U  -0.22
+1 w1 -> +1.0         sum y  +2.0 TCG +0.0434 phi  +1.099 (informe +1.10) P1   +8.83 (+8.8) P2  +7.48 P3  +5.76 U  +5.37
+2 w2 -> +2.0         sum y  +6.0 TCG +0.1337 phi  +3.414 (informe +3.41) P1  +27.44 (+27.4) P2 +23.27 P3 +17.90 U +16.71
+3 w1 -> -1.0         sum y  +4.0 TCG +0.0886 phi  +2.248 (informe +2.24) P1  +18.06 (+18.0) P2 +15.31 P3 +11.78 U +10.99
+4 w2 -> -2.0         sum y  +0.0 TCG -0.0018 phi  -0.045 (informe -0.04) P1   -0.36 (-0.4) P2  -0.31 P3  -0.24 U  -0.22
+5 w3 -> -2.0         sum y  -4.0 TCG -0.0921 phi  -2.339 (informe -2.33) P1  -18.79 (-18.8) P2 -15.93 P3 -12.26 U -11.44
+6 w4 -> -1.0         sum y  -6.0 TCG -0.1373 phi  -3.508 (informe -3.50) P1  -28.20 (-28.1) P2 -23.91 P3 -18.39 U -17.17
+7 w3 -> +2.0         sum y  -2.0 TCG -0.0470 phi  -1.190 (informe -1.19) P1   -9.55 (-9.5) P2  -8.10 P3  -6.23 U  -5.81
+8 w4 -> +1.0         sum y  +0.0 TCG -0.0018 phi  -0.045 (informe -0.04) P1   -0.36 (-0.4) P2  -0.31 P3  -0.24 U  -0.22
+max|dphi| 0.009 gr; max|dP1| 0.10 cm
+
+== 3. Inversion: GM 2.2460 (verdadero 2.2627) KG prueba 1.9368 (verdadero 1.9201) sesgo +16.7 mm  [informe: GM 2,2505 en A4; sesgo +17,8 mm; KG prueba 1,938]
+recta M/Delta vs tan(phi) por el origen: R2 0.999988, n 9, desvio max 0.31 % del maximo (informe R2 0,999987; 0,29 %)
+KG rosca sin corregir 1.8067 (+18.7 mm vs 1,788); corregido (restando sesgo) 1.7880 (-0.0 mm); LCG rosca 8.6334  [informe 1,808 / +20,0; 1,790 / +2,2]
+(sesgo por escora finita: KM(phi) - KMt; efecto = 1/2 * BM tan^2 phi para costados verticales)
+   BM 3.532; 1/2 BM tan^2(3,5 gr) = 6.6 mm [informe: 6,6 mm]

@@ -245,7 +245,7 @@ def vista_local(figdir, src):
 
 
 # ------------------------------------------------------------------ preproceso: numeracion y referencias
-ESPECIAL = re.compile(r'^(#|-\s|TABLA|FIG|EQ\||NOTA\||PLANOS\||VISTA\||APAISADO|VERTICAL|PAGEBREAK|INDICE|\||CARATULA)')
+ESPECIAL = re.compile(r'^(#|-\s|TABLA|FIG|EQ\||NOTA\||PLANOS\||VISTA\||VISTA3\||APAISADO|A3APAISADO|VERTICAL|PAGEBREAK|INDICE|\||CARATULA)')
 
 
 def prefijo_capitulo(titulo, cfg):
@@ -275,7 +275,7 @@ def preprocesa(lines, cfg):
             ct[cap] = ct.get(cap, 0) + 1; num = f'{cap}.{ct[cap]}'
             items.append((k, 'Tabla', num))
             if t.group(1): ids[t.group(1)] = f'Tabla {num}'
-        elif l.startswith(('FIG|', 'FIG2|', 'VISTA|')):
+        elif l.startswith(('FIG|', 'FIG2|', 'VISTA|', 'VISTA3|')):
             cf[cap] = cf.get(cap, 0) + 1; num = f'{cap}.{cf[cap]}'
             items.append((k, 'Figura', num))
             fid = None
@@ -289,7 +289,7 @@ def preprocesa(lines, cfg):
     pend = {}
     for k, tipo, num in items:
         j = k - 1
-        while j >= 0 and (not out[j].strip() or out[j].startswith(('APAISADO', 'VERTICAL', 'VISTA|', 'FIG|', 'FIG2|'))
+        while j >= 0 and (not out[j].strip() or out[j].startswith(('APAISADO', 'A3APAISADO', 'VERTICAL', 'VISTA|', 'VISTA3|', 'FIG|', 'FIG2|'))
                           and tipo == 'Figura'):
             j -= 1
         # saltar encabezados de la misma pagina apaisada
@@ -398,7 +398,7 @@ def construir(cfg, pages=None):
     heads = [(len(m.group(1)), m.group(2)) for l in lines if (m := re.match(r'^(#{1,3}) (.+)$', l))]
     nivmax = int(cfg.tocnivel.split('-')[1])
     cont = {'tabla': 0, 'fig': 0}; ct = {}; cf = {}
-    cap_act = '0'; apais = False; i = 0
+    cap_act = '0'; apais = False; en_a3 = False; i = 0
 
     def nueva_num(tipo):
         d = ct if tipo == 'Tabla' else cf
@@ -418,24 +418,27 @@ def construir(cfg, pages=None):
             i += 1; continue
         if l.startswith('CARATULA'):
             caratula(doc, cfg, l.split('|')[1:]); i += 1; continue
-        if l in ('APAISADO', 'VERTICAL'):
-            ns = doc.add_section(WD_SECTION.NEW_PAGE); ap = (l == 'APAISADO')
+        if l in ('APAISADO', 'VERTICAL', 'A3APAISADO'):
+            ns = doc.add_section(WD_SECTION.NEW_PAGE); ap = (l != 'VERTICAL'); a3 = (l == 'A3APAISADO')
             ns.orientation = WD_ORIENT.LANDSCAPE if ap else WD_ORIENT.PORTRAIT
-            ns.page_width, ns.page_height = (Cm(29.7), Cm(21)) if ap else (Cm(21), Cm(29.7))
+            ns.page_width, ns.page_height = ((Cm(42.0), Cm(29.7)) if a3 else (Cm(29.7), Cm(21))) if ap else (Cm(21), Cm(29.7))
             if ap:
-                ns.left_margin = ns.right_margin = Cm(cfg.landscape_margen)
-                ns.top_margin = Cm(2.0); ns.bottom_margin = Cm(1.8)
+                ns.left_margin = ns.right_margin = Cm(1.0 if a3 else cfg.landscape_margen)
+                ns.top_margin = Cm(0.9 if a3 else 2.0); ns.bottom_margin = Cm(0.9 if a3 else 1.8)
+                if a3: ns.header_distance = Cm(0.3); ns.footer_distance = Cm(0.3)
             else:
                 ns.left_margin = ns.right_margin = ns.top_margin = ns.bottom_margin = Cm(2.5)
             ns.different_first_page_header_footer = False
-            apais = ap; i += 1; continue
-        if l.startswith('VISTA|'):
+            apais = ap; en_a3 = a3; i += 1; continue
+        if l.startswith(('VISTA|', 'VISTA3|')):
             _, ruta, tit = l.split('|', 2)
             src = os.path.join(cfg.raiz, ruta); n = nueva_num('Figura')
-            wmax, hmax = (26.0, 14.2) if apais else (ANCHO_UTIL, 21.0)
+            wmax, hmax = ((38.4, 25.0) if en_a3 else (26.0, 14.2)) if apais else (ANCHO_UTIL, 21.0)
             if os.path.exists(src):
                 dst = vista_local(figdir, src); w0, h0 = Image.open(dst).size
                 wd = min(wmax, hmax * w0 / h0)
+                if l.startswith('VISTA3|'):   # plano A3 a tamano real: ancho = pixeles / dpi del PNG (sin reduccion)
+                    _im = Image.open(src); wd = _im.size[0] / float(_im.info.get('dpi', (250, 250))[0]) * 2.54
                 p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER
                 p.paragraph_format.keep_with_next = True; p.paragraph_format.space_after = Pt(2)
                 p.paragraph_format.line_spacing = 1.0

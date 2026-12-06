@@ -146,5 +146,6 @@ for l in out:
 out = res
 G='entregables/C0_version_alumna/_generacion/figuras/'
 txt = '\n'.join(out).replace('entregables/C0/informe/figuras/', G).replace('calculos/agente3/reg_', G+'reg_').replace('calculos/agente3/salida_c08/comparacion_cascos_c08.png', 'entregables/C0_version_alumna/_generacion/figuras/comparacion_cascos_c08.png').replace('No hay C_R de la serie para nuestro punto', 'No hay C_R de la serie para el punto de diseño')
+txt = txt.replace('Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).', 'Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).\n\n**Herramientas utilizadas.** Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación.', 1)  # herramientas (pedido de la alumna)
 open(DST, 'w', encoding='utf-8').write(txt)
 print('escrito', DST, len(out), 'lineas')

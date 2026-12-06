@@ -112,6 +112,8 @@ La consigna prevé Maxsurf Modeler/Stability para formas y espacios y AutoCAD pa
 
 Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).
 
+**Herramientas utilizadas.** Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación.
+
 **El paquete del modelo** (archivos de apoyo, entregados por separado) contiene:
 - el DXF 3D del casco con astilla de proa P1 (`casco/casco_3d.dxf`: 42 secciones de 3 puntos y las capas SECCIONES, CUBIERTA, LINEAS_AGUA, LONGITUDINALES, QUILLA_RODA, PANTOQUE, TRANCANIL, ESPEJO, PERPENDICULARES y FLOTACION_DISENO);
 - offsets e hidrostáticas;

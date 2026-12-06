@@ -46,7 +46,7 @@ for k in ("w1", "w2", "w3", "w4"): P(f"{'peso de prueba '+k+' (inicial)':58s} {W
 P(f"Condicion de prueba: Delta {WT:.3f} t | LCG {LCGT:.3f} | KG {KGT:.3f} | TCG {TCGT:+.4f} | T(Lw/2) {e['T']:.4f} m | asiento {trim_cm:+.1f} cm (- = por proa) | KMt {h['KMt']:.3f} | GM {GM_T:.3f} m (IACS >= 0,20: {'OK' if GM_T >= 0.20 else 'NO'}) | LCB {e['LCB']:.3f} (LCG-LCB {LCGT-e['LCB']:+.4f})")
 dsal = sum(i[1] for i in fijos)
 P(f"Pesos sobrantes (a retirar, sin pesos de prueba): {dsal:.3f} t = {100*dsal/W0:.2f} % de la rosca (IACS: <= 4 % [V-extracto F31]) OK; pesos faltantes: 0 (se supone TODA la rosca instalada y tanques/sentinas vacios y secos); pesos de prueba {4*WP:.3f} t = {100*4*WP/W0:.1f} % (no acotados por esa regla)")
-P("ATENCION: la 'rosca' L0 incluye el margen de diseno 15 % (2,86 t) de C0 como si fuera peso real; en una prueba real la rosca medida reemplaza al margen (el KG real puede diferir).")
+P("ATENCION: la 'rosca' L0 incluye el margen de diseno 15 % (3,54 t = 27,112 - 23,57 t sin margen; C0 v13) de C0 como si fuera peso real; en una prueba real la rosca medida reemplaza al margen (el KG real puede diferir).")
 P(f"Calados en las marcas (A3-123; plano de flotacion, sin correccion de pantoque): popa x 0,0: {Td(0.0):.3f} m | proa x 16,0: {Td(16.0):.3f} m | Tpp {Tpp:.3f} | Tpr {Tpr:.3f} (A3-131 provisorio: 0,886 / 0,965; difiere por el KG/Delta final)")
 P(f"   -> leer 2 por banda en cada marca (4 lecturas), promediar; calado a Lw/2 {e['T']:.3f}; Delta por tabla (A4-104) = {h['Delta']:.3f} t; ver F31: las flotaciones leidas deben coincidir.")
 # ---------------- 2. KN y estados ----------------
