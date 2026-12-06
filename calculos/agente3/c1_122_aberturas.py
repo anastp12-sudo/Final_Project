@@ -11,7 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from casco import Casco
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "salida_c1")
 c = Casco(); p = c.p; Lw = p.Lw
-J = json.load(open(os.path.join(HERE, "salida_c04", "arreglo_general.json")))
+AG = os.environ.get("AG_JSON", os.path.join(HERE, "salida_c04", "arreglo_general.json")); SUF = os.environ.get("AG_SUF", "")   # A3-134: AG_JSON=salida_c1/arreglo_general_c1.json AG_SUF=_c1
+J = json.load(open(AG, encoding="utf-8")); C1 = J.get("c1_cambios")
 zd = lambda x: float(c.zd(x))
 rows = []
 def add(id, tipo, x0, x1, y0, y1, z_inf, area, brazola, clase, estado, nota):
@@ -28,7 +29,7 @@ for i in ('S_VENT_E', 'S_VENT_B'):
 add('S_TECHO', 'escotilla de techo 0,60 x 0,60', 8.8, 9.4, -0.3, 0.3, 5.05 + 0.45, 0.36, 0.45, 'E', 'AG v13', 'sobre el techo de la casilla, brazola 0,45 (4.5)')
 for h_ in J['alojamiento']['ventilacion']['hongos']:
     add(h_['id'], 'hongo de ventilacion (techo de cabina)', h_['x'], h_['x'], h_['y'], h_['y'], h_['z_base'] + h_['brazola_m'], 0.0177 if h_['id'] in ('HONGO_COC',) else 0.0177, h_['brazola_m'], 'N', 'AG v13',
-        'brazola 0,30 < 0,45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]; propuesta: subir a 0,45 sin costo')
+        'brazola %.2f (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]%s' % (h_['brazola_m'], '' if h_['brazola_m'] >= 0.45 else '; propuesta: subir a 0,45 sin costo') + '')
 add('VENT_FIJA_E', 'ventanas laterales fijas de casilla (vidrio 10 mm)', 7.5, 12.1, 1.6, 1.6, 3.55, 5.5, 0.0, 'F', 'AG v13 (A3-115: 11,4 m2 en total)', 'fijas, sin apertura; alfeizar 3,55-3,80 -> cielorraso 4,95; 5,7 m2 por banda aprox.')
 add('VENT_FIJA_B', 'ventanas laterales fijas de casilla (vidrio 10 mm)', 7.5, 12.1, -1.6, -1.6, 3.55, 5.5, 0.0, 'F', 'AG v13 (A3-115)', 'idem estribor')
 add('PARABRISAS', 'parabrisas 12+12 (3 panos)', 13.0, 13.0, -1.0, 1.0, 3.80, 2.3, 0.0, 'F', 'AG v13', 'base z 3,80 (cabina), vidrio laminado fijo')
@@ -44,10 +45,21 @@ hatch('ESC_CAD', 'escotilla de caja de cadenas', cs['x0'], cs['x1'], cs['y0'], c
 for em in J['cubierta']['escotillas_motores']:
     add(em['id'], 'parche de extraccion de motor 2,2 x 1,3', em['x0'], em['x1'], em['y0'], em['y1'], em['z'], 2.86, 0.0, 'E', 'AG v13', 'parche abulonado y sellado (no se abre en navegacion); enrasado')
 # ---- FALTA (no estan en el AG v13)
-add('E3_TOMA_AIRE_E/B', 'toma de aire de sala de maquinas (2 x 551 kW)', 7.5, 7.5, 0.5, 0.9, 3.55, 0.20, 1.10, 'FALTA', 'PROPUESTA A3 (sin aplicar)', 'AG v13 no define ventilacion de E3 (4.8.2.2/4.8.4 la presuponen); 4.4.1 obliga a ponerla en casilla; propuesta: 2 rejillas con cierre en el mamparo de popa de cabina, |y| 0,5-0,9 (la puerta ocupa |y|<0,35; la escala exterior y -1,25), z 3,55-3,95 (1,1 m sobre cubierta); area ~0,10 m2 c/u [EST: 0,75 m3/s por motor a 8 m/s, orden de magnitud; ISO 8861 NV]')
+if C1:
+    for t in C1['tomas_aire_E3']:
+        add(t['id'], 'toma de aire E3 (rejilla lateral de casilla + casing)', t['x0'], t['x1'], t['y'], t['y'], t['z0'], t['A_libre_m2'], t['z0'] - 2.45, 'N', 'C1 A3-134', 'rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)')
+else:
+    add('E3_TOMA_AIRE_E/B', 'toma de aire de sala de maquinas (2 x 551 kW)', 7.5, 7.5, 0.5, 0.9, 3.55, 0.20, 1.10, 'FALTA', 'PROPUESTA A3 (sin aplicar)', 'AG v13 no define ventilacion de E3 (4.8.2.2/4.8.4 la presuponen); 4.4.1 obliga a ponerla en casilla; propuesta: 2 rejillas con cierre en el mamparo de popa de cabina, |y| 0,5-0,9 (la puerta ocupa |y|<0,35; la escala exterior y -1,25), z 3,55-3,95 (1,1 m sobre cubierta); area ~0,10 m2 c/u [EST: 0,75 m3/s por motor a 8 m/s, orden de magnitud; ISO 8861 NV]')
 add('E3_ESCAPE_GASES', 'salida de gases de escape (2 motores)', 0.0, 0.0, -1.1, 1.1, float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'no hay silenciador ni salida definidos: si salen por el espejo, la cota inferior debe quedar sobre la flotacion trimada (Tpp 0,99): z_inf >= 1,5 m y valvula antirretorno [EST]')
-add('TF_LLENADO_VENTEO', 'boca de llenado y venteo tanques de combustible', 3.8, 3.8, -2.7, 2.7, zd(3.8) + 0.45, None, 0.45, 'FALTA', 'dato faltante A4/A3', 'sin definir en AG/tanques; provisional: tapa al ras o cuello de ganso 0,45 en la banda exterior (y +-2,7 sobre el tanque), peor caso para el angulo')
-add('TAN_TAG_TAD_VENTEO', 'venteos de tanques de agua dulce/negras/grises', 11.5, 12.0, -1.8, 1.8, float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'TAN "venteado a cubierta" sin coordenadas; conviene salir por los hongos del techo (z 5,35), sin abrir la cubierta de trabajo (4.4.1)')
+if C1:
+    for t in C1['llenado_combustible'] + C1['venteo_combustible']:
+        add(t['id'], 'llenado/venteo de combustible', t['x'], t['x'], t['y'], t['y'], t['z_inf'], None, t.get('brazola_m', t.get('cuello_ganso_m')), 'N', 'C1 A3-134', 'en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)')
+else:
+    add('TF_LLENADO_VENTEO', 'boca de llenado y venteo tanques de combustible', 3.8, 3.8, -2.7, 2.7, zd(3.8) + 0.45, None, 0.45, 'FALTA', 'dato faltante A4/A3', 'sin definir en AG/tanques; provisional: tapa al ras o cuello de ganso 0,45 en la banda exterior (y +-2,7 sobre el tanque), peor caso para el angulo')
+if C1:
+    add('TAN_TAG_TAD_VENTEO', 'venteos de TAD/TAN/TAG por hongos (tubo 40 mm)', 12.4, 12.4, -1.3, 1.3, 5.05 + 0.45, 0.0013, 0.45, 'N', 'C1 A3-134', 'salen por HONGO_E/HONGO_B (techo, z 5,50): no hay aberturas nuevas en la cubierta')
+else:
+    add('TAN_TAG_TAD_VENTEO', 'venteos de tanques de agua dulce/negras/grises', 11.5, 12.0, -1.8, 1.8, float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'TAN "venteado a cubierta" sin coordenadas; conviene salir por los hongos del techo (z 5,35), sin abrir la cubierta de trabajo (4.4.1)')
 add('ESCOBEN_CADENA', 'tubo de cadena (escoben) molinete -> caja de cadenas', 19.0, 19.5, -0.1, 0.1, zd(19.2) + 0.0, 0.01, 0.0, 'FALTA', 'dato faltante A3', 'abertura en cubierta de proa a la caja de cadenas (E6); con tapa estanca de cadena (cubierta de proa, x 19,0-19,6); incluir en AG')
 add('DESCARGAS_COSTADO', 'descargas sobre la flotacion (aguas grises/negras, sentinas)', float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'AG: "sobre la flotacion con valvula antirretorno" sin cotas; cota inferior debe superar el angulo de inundacion (A4 las trata como abertura si estan a menos de la flotacion de escora)')
 add('CAJA_E1_E2_VENT', 'ventilacion de E1 (servo) y E2 (auxiliares con CO2)', float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'E2 con CO2 fijo debe poder cerrarse; E1/E2 sin ventilacion definida')
@@ -114,7 +126,7 @@ vals.sort()
 P("Aberturas que se sumergen antes de 85 gr (angulo preliminar, grados): " + "; ".join(f"{i} [{cl}] {v:.1f}" for v, i, cl in vals))
 P("Las demas (puertas de cabina en el costado z 2,94, ventanas z 3,35-3,55, hongos z 5,35, S_TECHO z 5,50, tapas del eje) no se sumergen o lo hacen > 80 gr (sin significado para los criterios de GZ).")
 P("Nota: un punto con tapa estanca (clase E) o estanca a la intemperie (W) NO cuenta como punto de inundacion si esta cerrado (IS Code 2.3: solo aberturas que no pueden cerrarse estancas); aqui se listan todas para sensibilidad (A4: caso base = clases N + F-vidrio no incluido; caso conservador = + W y E).")
-P("\nVerificacion Ord. 4-17 4.5: tapas de cubierta de trabajo enrasadas con junta: OK (ESC_*); pasahombres/aberturas con brazola >= 450: S_TECHO 0,45 OK; puertas exteriores: umbral >= 450 (0,494 / 0,484) OK; 'hongos' 0,30: en el techo (no es la cubierta de trabajo) -> observacion.")
-with open(os.path.join(OUT, "aberturas.csv"), "w", newline="") as f:
+P("\nVerificacion Ord. 4-17 4.5: tapas de cubierta de trabajo enrasadas con junta: OK (ESC_*); pasahombres/aberturas con brazola >= 450: S_TECHO 0,45 OK; puertas exteriores: umbral >= 450 (0,494 / 0,484) OK; hongos: brazola segun el JSON (0,30 en v13; 0,45 en C1 A3-134); el techo no es cubierta de trabajo.")
+with open(os.path.join(OUT, "aberturas%s.csv" % SUF), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
-open(os.path.join(OUT, "aberturas.txt"), "w").write("\n".join(out) + "\n")
+open(os.path.join(OUT, "aberturas%s.txt" % SUF), "w").write("\n".join(out) + "\n")

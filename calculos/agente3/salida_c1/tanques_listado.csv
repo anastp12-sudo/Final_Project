@@ -1,0 +1,9 @@
+Nro,id,tipo,banda,x0,x1,y_int,z0,z1,V_bruto_m3,V_bruto_L,V_util_L,cx,cy,cz,fuente
+1,TF_E,combustible,estribor,2.5,5.15,1.87,0.0,1.857,2.225,2225,2157.5,3.841,2.298,1.399,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+2,TF_B,combustible,babor,2.5,5.15,1.87,0.0,1.857,2.225,2225,2157.5,3.841,-2.298,1.399,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+3,TAD,agua dulce,estribor,10.3,11.1,0.55,0.0,0.95,0.493,493,200,10.699,1.099,0.699,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+4,TAG,aguas grises,estribor,11.2,12.2,0.55,0.0,0.95,0.587,587,100,11.693,1.082,0.704,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+5,TAN,aguas negras,babor,11.2,12.2,0.55,0.0,0.95,0.587,587,120,11.693,-1.082,0.704,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+6,TAC_L,aceite lubricante limpio,babor,3.55,4.15,0.4,0.9,1.163,0.126,126,120,3.85,-0.8,1.03,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+7,TAC_S,aceite sucio,estribor,3.55,4.15,0.4,0.9,1.163,0.126,126,,3.85,0.8,1.03,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)
+8,TSL,sentinas y lodos,crujia,7.2,7.8,0.0,0.0,0.33,0.105,105,,7.5,0.0,0.21,arreglo_general_c1.json (zona; A4 fija el volumen util con la forma real)

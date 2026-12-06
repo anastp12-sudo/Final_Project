@@ -1,0 +1,64 @@
+== 1. CONDICION DE LA PRUEBA (todas las cifras del motor propio; ejes x desde espejo, z desde linea base) ==
+Rosca L0 (C0 v13): 27.112 t, LCG 8.633 m, KG 1.788 m, TCG +0.0001 m  [valores a recuperar]
+item de prueba                                                 m t      x      y      z
+T1 tripulante en butaca                                      0.085  11.16  +1.18   3.75
+T2 tripulante en butaca                                      0.085  11.16  -0.70   3.75
+T3 tripulante en butaca                                      0.085  11.16  -1.15   3.75
+tecnico 1 (crujia, de pie sobre piso de cabina)              0.085   8.60  +0.00   3.85
+tecnico 2 (crujia, de pie sobre piso de cabina)              0.085   9.20  +0.00   3.85
+tecnico 3 (crujia, de pie sobre piso de cabina)              0.085   9.80  +0.00   3.85
+instrumentos/plomadas/tubo U/cinta (0,05 t)                  0.050   9.50  +0.00   3.00
+peso de prueba w1 (inicial)                                  0.687   3.00  +2.20   2.79
+peso de prueba w2 (inicial)                                  0.687  14.30  +2.20   2.92
+peso de prueba w3 (inicial)                                  0.687   3.00  -2.20   2.79
+peso de prueba w4 (inicial)                                  0.687  14.30  -2.20   2.92
+Condicion de prueba: Delta 30.420 t | LCG 8.662 | KG 1.920 | TCG -0.0018 | T(Lw/2) 0.9331 m | asiento -9.4 cm (- = por proa) | KMt 4.191 | GM 2.271 m (IACS >= 0,20: OK) | LCB 8.662 (LCG-LCB -0.0000)
+Pesos sobrantes (a retirar, sin pesos de prueba): 0.560 t = 2.07 % de la rosca (IACS: <= 4 % [V-extracto F31]) OK; pesos faltantes: 0 (se supone TODA la rosca instalada y tanques/sentinas vacios y secos); pesos de prueba 2.748 t = 10.1 % (no acotados por esa regla)
+ATENCION: la 'rosca' L0 incluye el margen de diseno 15 % (2,86 t) de C0 como si fuera peso real; en una prueba real la rosca medida reemplaza al margen (el KG real puede diferir).
+Calados en las marcas (A3-123; plano de flotacion, sin correccion de pantoque): popa x 0,0: 0.886 m | proa x 16,0: 0.963 m | Tpp 0.886 | Tpr 0.980 (A3-131 provisorio: 0,886 / 0,965; difiere por el KG/Delta final)
+   -> leer 2 por banda en cada marca (4 lecturas), promediar; calado a Lw/2 0.933; Delta por tabla (A4-104) = 30.420 t; ver F31: las flotaciones leidas deben coincidir.
+
+== 2. ELONGACIONES ESPERADAS (a leer en los pendulos) — GZ(phi)=0 con KN del motor ==
+estado                              TCG m  phi gr  P1 cm (L 4,6)  P2 cm (L 3,9)  U cm (2,8)
+0 inicial                         -0.0018   -0.05           -0.4           -0.3        -0.2
+1 w1 (popa) +2.2->+0.0            -0.0515   -1.30          -10.4           -8.9        -6.4
+2 w2 (proa) +2.2->+0.0            -0.1012   -2.56          -20.6          -17.5       -12.5
+3 w2 (proa) +0.0->+2.2            -0.0515   -1.30          -10.4           -8.9        -6.4
+4 w1 (popa) +0.0->+2.2            -0.0018   -0.05           -0.4           -0.3        -0.2
+5 w3 (popa) -2.2->+0.0            +0.0479   +1.21           +9.7           +8.2        +5.9
+6 w4 (proa) -2.2->+0.0            +0.0976   +2.47          +19.8          +16.8       +12.1
+7 w4 (proa) +0.0->-2.2            +0.0479   +1.21           +9.7           +8.2        +5.9
+8 w3 (popa) +0.0->-2.2            -0.0018   -0.05           -0.4           -0.3        -0.2
+Escora inicial -0.05 gr (limite 0,5 gr: OK); escora max 2.56 gr a cada banda (IACS 1-4 gr: OK; minima por banda 1.21 gr); P1 max 20.6 cm y P2 17.5 cm (>= 15 cm: OK); tubo en U 12.5 cm (< 15: solo control)
+Largo minimo de pendulo para 15 cm a 2.56 gr: 3.35 m (P2 3,9 m tiene 1.16x)
+
+== 3. INVERSION (como una prueba real) ==
+GM por regresion (lecturas exactas del P1, 9 estados): 2.2633 m | KMt tabla 4.1910 | KG de prueba recuperado 1.9277 m vs KG de prueba 'verdadero' (C0) 1.9200 m -> sesgo +7.7 mm
+   (sesgo sistematico de la formula lineal tan phi = M/(Delta GM): KM crece con la escora; solo el termino de costados verticales 1/2 BM tan^2 phi seria 3.5 mm; el resto lo da la forma real. CORRECCION: en el informe se resta 7.7 mm (calculado con el KN del motor/Maxsurf) o se usa KG = (KN(phi) - TCG cos phi)/sin phi por estado)
+Rosca resultante (con KG recuperado, SIN correccion de escora finita): Delta 27.112 t | LCG 8.633 m | KG 1.7967 m  vs C0 v13: 27.112 t | 8.633 | 1.7880  -> dKG +8.7 mm, dLCG +0.0 mm; con la correccion KG 1.7889 (dif +0.9 mm)
+
+== 4. PRECISION (Monte Carlo N=20000, semilla 20261206). Errores de instrumentos = SUPUESTOS [EST], sin fuente en fuentes/ ==
+   supuestos: res_pend_mm 1.0; pos_pend_mm 2.0; L_pend_mm 2.0; peso_rel 0.003; y_cm 0.5; calado_mm 5.0; rho 0.0015; z_items_m 0.1; x_items_m 0.15; m_pers_kg 3.0; z_w_m 0.03  (resolucion del pendulo 1 mm -> sigma 0,29 mm uniforme; peso calibrado 0,3 %; calado 5 mm por lectura, 4 lecturas/marca)
+   sensibilidades (motor): dKMt/dT +2.246 m/m ; dDelta/dT 72.27 t/m (TPC 0.723) ; MTC 0.827 t.m/cm
+   GM prueba   : media-ref -0.0003 m | sigma 0.0171 m | IC95 [-0.0334, +0.0332] m  (= 0.75 % de 2.263)
+   KG prueba   : media-ref -0.0074 m | sigma 0.0216 m | IC95 [-0.0504, +0.0350] m  (= 1.12 % de 1.928)
+   Delta rosca : media-ref +0.0006 t | sigma 0.1850 t | IC95 [-0.3616, +0.3667] t  (= 0.68 % de 27.112)
+   KG rosca    : media-ref -0.0006 m | sigma 0.0253 m | IC95 [-0.0511, +0.0489] m  (= 1.41 % de 1.789)
+   LCG rosca   : media-ref -0.0001 m | sigma 0.0131 m | IC95 [-0.0254, +0.0259] m  (= 0.15 % de 8.633)
+   => KG de rosca: +- 0.050 m (IC95); LCG de rosca: +- 0.026 m (IC95); Delta rosca +- 0.363 t (IC95). Para comparar con el margen de C0: margen de diseno en KG +0,20 m (A4-99) y 15 % en pesos.
+   Fuente dominante (estimada por derivadas): el Delta leido de calados (+-0,7 %) y la sustraccion de los pesos de prueba (2,75 t con z 2,8-2,9 m, alejados del KG de rosca 1,79): una incertidumbre de 3 mm en z de los pesos o 0,3 % en masa pesa mas que la lectura del pendulo.
+
+== 5. RESULTADO C1.4.4: rosca derivada de la prueba virtual vs C0 v13 ==
+   Con lecturas ideales (sin ruido) y corregida la escora finita la inversion devuelve KG 1.7889 m (C0 1.7880; dif +0.9 mm) y LCG 8.633 (C0 8.633). Con ruido: KG 1.788 +- 0.025 m (1 sigma), LCG 8.633 +- 0.013 m.
+   Conclusion: la prueba, tal como se disenia, determina el KG de rosca con una incertidumbre de ~25 mm (1 sigma) = 1.4 % del KG: razonable (el margen de C0 es +200 mm). En una prueba REAL el resultado reemplaza al de C0 y las condiciones de carga deben recalcularse.
+
+== 6. CHEQUEO CONTRA IACS Rec. 31 (F31 V-extracto; Ord. 2/16 NV) ==
+   [OK] GM estimado >= 0,20 m: 2.27 m
+   [OK] escora 1-4 gr a cada banda: 1.21-2.56 gr
+   [OK] escora inicial <= 0,5 gr: -0.05 gr
+   [OK] deflexion pendulo >= 15 cm a cada banda: P1 20.6, P2 17.5 cm
+   [OK] 2 instrumentos (1 pendulo) minimo; 3 recomendados: P1, P2 pendulos + tubo U
+   [OK] 4 pesos iguales (>= 4 recomendado), 8 movimientos: 4 x 0,687 t, 8 mov.
+   [OK] pesos sobrantes <= 4 % rosca: 2.07 %
+   [OK] borde de cubierta no se sumerge a 2,6 gr: fb 1,5 m: libre 1,39 m (A3-131)
+   [NV] no verificados: modelo de informe y tolerancias de Ord. 2/16; si el asiento maximo admisible (IACS: <= 1 % L [conocimiento general, NV]) = 20 cm vs 9.4 cm de la prueba; condicion de mar/viento (calma, F31/consigna 4a).

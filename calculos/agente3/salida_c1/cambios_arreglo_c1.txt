@@ -1,0 +1,16 @@
+A3-134 Cambios de arreglo C1 (menores, ratificados por A4-101/105) sobre AG v13 -> salida_c1/arreglo_general_c1.json
+R1 hongos: brazola 0,30 -> 0,45 m (x4): 1.9 kg [EST] (A4: 1,9)
+R2a tomas de aire E3 (2): rejilla lateral x 7.6-8.4, |y| 1,60, z 3.55-4.35: bruta 0.64 m2, libre ~0.40 m2 (62 % [EST]) por banda; sill 1,10 m sobre cubierta (4.4.1: en casilla)
+   casing exterior 0.80 x 0.35 m (y 1.6-1.95) de cubierta a rejilla y 1.5 m dentro de E3: 71.3 kg c/u [EST]; pasillo lateral queda 0.95 m (>= 0,70 4.4.2.3; >= 0,90 HSC 4.7.13)
+   caudal por seccion del casing 0.28 m2: 2,5-3,5 m3/s -> 8.9-12.5 m/s en el casing; rejilla libre: 6.3-8.8 m/s [EST; calor radiado A4-101: orden de magnitud; ISO 8861 y ficha NV]
+R2c llenado combustible 2 x (x 3,50; y +-1,95), brazola 0,45 (z_inf 2.94); venteo 2 x (x 4,20; y +-1,95) cuello de ganso 0,60 (z_inf 3.08): 12 kg [EST]
+R2d venteos TAD/TAG -> HONGO_E, TAN -> HONGO_B (tubo 40 mm, ~4 m): 8.1 kg [EST]
+TOTAL 165 kg = 0.165 t (CG x 7.93, z 3.24); declarado por A4: ~0,18 t -> dentro.  (el 'total 177 kg' de A4 suma R2a Y R2b: con R2a 79 kg; con R2b 120 kg)
+Efecto en condiciones (estatico: dKG = m (z - KG)/(W+m); dLCG = m (x - LCG)/(W+m); el margen de diseno de 2,862 t / rubro HVAC 0,35 t lo absorben; NO se modifica Delta canonico C0):
+cond      W[t]     KG    LCG  dKG[mm]  dLCG[mm]  dGM[mm]  dT[cm]
+C1      32.908  1.787  8.193      7.3      -1.3     -7.3    0.21
+C2      32.484  1.802  8.181      7.3      -1.3     -7.3    0.21
+C5      29.235  1.838  8.684      7.9      -4.2     -7.9    0.21
+C7      27.642  1.818  8.726      8.5      -4.7     -8.5    0.21
+C8      32.372  1.797  8.237      7.3      -1.5     -7.3    0.21
+Los GM de A4 (2,2-2,7 m) y K1-K9 no cambian (A4-101: efecto nulo). Hongos: el modelo 2D de circulacion (c06) los trata como obstaculo de radio 0,15 m en el techo: sin cambio. Casings: el pasillo lateral de 1,30 pasa a 0,95 m en x 7,60-8,40 (4.4.2.3 pide >= 0,70 m; no re-corri c06: pendiente de A5/A7 sobre el plano).
