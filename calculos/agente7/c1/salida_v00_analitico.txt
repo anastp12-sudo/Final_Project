@@ -1,0 +1,33 @@
+[1] CAJA 10 x 4 x 3 m, T 1,0 m, KG 1,4 m (V = 40 m3); GZ motor A7 vs formula de costados verticales (validez phi < 26,6 gr)
+  phi   0: GZ motor 0.00000  analitico 0.00000  dif +0.00e+00 m (th +0.0e+00)
+  phi   5: GZ motor 0.03821  analitico 0.03821  dif +2.43e-16 m (th +0.0e+00)
+  phi  10: GZ motor 0.07885  analitico 0.07885  dif +2.22e-16 m (th +0.0e+00)
+  phi  15: GZ motor 0.12454  analitico 0.12454  dif +1.11e-16 m (th +0.0e+00)
+  phi  20: GZ motor 0.17841  analitico 0.17841  dif +3.33e-16 m (th +0.0e+00)
+  phi  25: GZ motor 0.24440  analitico 0.24440  dif +1.67e-16 m (th +0.0e+00)
+  max dif (phi <= 25) = 3.33e-16 m
+  Mas alla (35-90 gr: cubierta sumergida / fondo emergido): KN contra integracion por trama de puntos 3000 x 3000 (metodo distinto)
+  phi  35: KN motor 1.1679  trama 1.1679  dif -0.0000 m (resolucion ~ 1,3e-3 m)
+  phi  45: KN motor 1.4142  trama 1.4141  dif +0.0001 m (resolucion ~ 1,3e-3 m)
+  phi  60: KN motor 1.6376  trama 1.6376  dif +0.0000 m (resolucion ~ 1,3e-3 m)
+  phi  75: KN motor 1.6432  trama 1.6432  dif -0.0000 m (resolucion ~ 1,3e-3 m)
+  phi  90: KN motor 1.5000  trama 1.4999  dif +0.0001 m (resolucion ~ 1,3e-3 m)
+
+[2] CUNA (apice en la quilla, semimanga 2,0 a z 3,0; k = 1,5), T crujia 1,0, eslora 10: KN motor vs triangulo sumergido analitico
+  phi   0: KN motor -0.00000  analitico 0.00000  dif -3.70e-17 m  (triangulo valido: True)
+  phi   5: KN motor 0.08407  analitico 0.08407  dif +6.57e-12 m  (triangulo valido: True)
+  phi  10: KN motor 0.16838  analitico 0.16838  dif +2.59e-10 m  (triangulo valido: True)
+  phi  20: KN motor 0.33950  analitico 0.33950  dif +2.28e-12 m  (triangulo valido: True)
+  phi  30: KN motor 0.52167  analitico 0.52167  dif +1.58e-10 m  (triangulo valido: True)
+  phi  40: KN motor 0.74675  analitico 0.74675  dif +3.13e-12 m  (triangulo valido: True)
+  phi  50: KN motor 1.21475  analitico 1.21475  dif +8.48e-11 m  (triangulo valido: True)
+  max dif cuna = 2.59e-10 m
+
+[3] Trimado libre de la caja (G a delta de proa del centro): con G rigido a KG sobre la quilla el equilibrio exige (xB-xG) = -(KG-KB) tan(th):
+    |tan th| = delta / (L^2/(12 T) - (KG - KB)); con KG = KB (G a la altura de B) se reduce a 12 T delta / L^2 (formula de A4)
+  KG 0.5 delta 0.05 m: th motor -0.34376 gr (signo - = por proa)  analitico -0.34377  dif +6.2e-06 gr
+  KG 0.5 delta 0.10 m: th motor -0.68747 gr (signo - = por proa)  analitico -0.68752  dif +4.9e-05 gr
+  KG 0.5 delta 0.20 m: th motor -1.37444 gr (signo - = por proa)  analitico -1.37483  dif +4.0e-04 gr
+  KG 1.4 delta 0.05 m: th motor -0.38538 gr (signo - = por proa)  analitico -0.38539  dif +9.8e-06 gr
+  KG 1.4 delta 0.10 m: th motor -0.77067 gr (signo - = por proa)  analitico -0.77075  dif +7.8e-05 gr
+  KG 1.4 delta 0.20 m: th motor -1.54059 gr (signo - = por proa)  analitico -1.54122  dif +6.2e-04 gr

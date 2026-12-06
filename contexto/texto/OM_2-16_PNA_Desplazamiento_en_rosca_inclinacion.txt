@@ -1,0 +1,1258 @@
+             Prefectura Naval Argentina
+                          ORDENANZA Nº 2-16 (DPSN)
+
+                                          TOMO 1
+
+                         “RÉGIMEN TÉCNICO DEL BUQUE”
+
+www.prefecturanaval.gov.ar
+info@prefecturanaval.gov.ar
+
+
+                                                          Buenos Aires, 17 de marzo de 2016.-
+
+                  DETERMINACIÓN DE LOS PARÁMETROS DE
+                       DESPLAZAMIENTO EN ROSCA
+       VISTO lo informado por la Dirección de Policía de Seguridad de la Navegación y;
+
+
+CONSIDERANDO:
+
+
+        Que corresponde a la Prefectura Naval Argentina en su calidad de policía de seguridad
+de la navegación ser órgano de aplicación en el orden técnico de los convenios internacionales
+sobre seguridad de la navegación y de los bienes y la vida humana en el mar de acuerdo con lo
+dispuesto en el Artículo 5°, inciso a) apartado 3 de la Ley N° 18.398.
+
+         Que conforme el Artículo 5º, inciso a) apartado 11 de la Ley Nº 18.398 corresponde a la
+Prefectura Naval Argentina en su calidad de policía de seguridad de la navegación aprobar y
+vigilar técnicamente la construcción, modificación, reparación, desguace y extracción de
+buques y elementos de seguridad y salvamento.
+
+        Que la Ley de la Navegación N° 20.094 establece en su Artículo 64º que “la Autoridad
+Marítima ejerce, en jurisdicción argentina, la vigilancia técnica sobre la construcción,
+modificación o reparación de buques o artefactos navales”.
+
+        Que dicha ley, en su Artículo 63º, establece que los buques y artefactos navales
+construidos o que se construyan en el extranjero, para inscribirse en la matrícula, deben
+responder a las exigencias técnicas establecidas en la reglamentación.
+
+        Que, asimismo, dicha ley en su Artículo 71º, establece que los buques y artefactos
+navales deben reunir las condiciones de seguridad previstas en las convenciones
+internacionales incorporadas al ordenamiento jurídico nacional y las que establezca la
+reglamentación.
+
+        Que el 1 de julio de 2010 entró en vigor el Código de Estabilidad sin Avería 2008, tras
+las enmiendas pertinentes al Convenio Internacional para la Seguridad de la Vida Humana en
+el Mar 1974 y al Protocolo de 1988, relativo al Convenio Internacional sobre Líneas de Carga
+1966.
+
+         Que dicho Código recomienda procedimientos para la preparación y realización de
+pruebas de estabilidad y, en consecuencia, es necesario alinear los procedimientos existentes
+a nivel nacional con los de dicho instrumento internacional,
+
+       Que el órgano jurídico competente ha tomado la correspondiente intervención;
+        Por ello,
+
+                              EL PREFECTO NACIONAL NAVAL
+
+                                          DISPONE:
+
+ARTÍCULO 1º. Apruébase la Ordenanza Nº 2-16 del Tomo 1 “RÉGIMEN TÉCNICO DEL
+BUQUE” titulada “DETERMINACIÓN DE LOS PARÁMETROS DE DESPLAZAMIENTO EN
+ROSCA”, y el Agregado Nº 1 titulado DETERMINACIÓN DE LOS PARÁMETROS DE
+DESPLAZAMIENTO EN ROSCA con su Anexo Nº 1.
+
+ARTÍCULO 2º. Los buques que se construyan con destino a la Matrícula Nacional y aquellos
+buques del pabellón nacional ya construidos que realicen modificaciones que afecten su
+estabilidad, cumplirán con las disposiciones del Agregado Nº 1 a la presente.
+
+ARTÍCULO 3º. Los buques de registro extranjero que soliciten su incorporación a la Matrícula
+Nacional, no necesitarán verificar los parámetros de su desplazamiento en rosca siempre que
+acrediten que su disposición general no ha variado desde la aprobación de su cuadernillo de
+estabilidad o se sometan con resultado satisfactorio a la realización de la prueba de estabilidad
+en servicio que se establece en el inciso 1.5. del Agregado Nº 1 a la presente.
+
+ARTÍCULO 4º.- La presente Ordenanza entrará en vigor una vez cumplidos los DIEZ (10) días
+computados desde el siguiente al de la fecha consignada en el encabezamiento.
+
+ARTÍCULO 5º.- Por la DIRECCIÓN DE PLANEAMIENTO se procederá a la publicación en el
+Boletín Oficial de la República Argentina, impresión, distribución y difusión en el Sitio
+INTERNET e INTRANET como Ordenanza (DPSN), incorporándose al TOMO 1 “RÉGIMEN
+TÉCNICO DEL BUQUE”. Posteriormente, corresponderá su archivo en el Departamento
+Organización y Desarrollo.
+
+
+
+
+                                                            EDUARDO RENE SCARZELLO
+                                                               PREFECTO GENERAL
+                                                            PREFECTO NACIONAL NAVAL
+
+Disposición OYDE UR9 N°05/16
+                                                  Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+      DETERMINACIÓN DE LOS PARÁMETROS DE DESPLAZAMIENTO EN ROSCA
+
+1.   DEFINICIONES:
+     1.1.   Prueba de estabilidad: operación que consiste en desplazar una serie de pesos de
+            valor conocido, normalmente en dirección transversal, y medir seguidamente el
+            cambio resultante en el ángulo de escora de equilibrio del buque. Con esta
+            información y aplicando principios básicos de arquitectura naval, se determina la
+            posición vertical del centro de gravedad del buque (VCG).
+     1.2.   Buque en rosca: buque que ha sido acabado en todos los respectos pero que no
+            lleva a bordo productos consumibles, provisiones, carga, tripulación con sus efectos,
+            ni líquidos, salvo los fluidos de la maquinaria y las tuberías, tales como lubricantes y
+            fluidos hidráulicos, que están a nivel de servicio.
+     1.3.   Eslora (L): se toma como eslora el NOVENTA Y SEIS POR CIENTO (96%) de la
+            eslora total en una flotación situada al OCHENTA Y CINCO POR CIENTO (85 %)
+            del puntal mínimo de trazado medido desde el canto superior de la quilla, o la eslora
+            tomada en esa línea de flotación medida desde el canto exterior de la roda hasta el
+            eje de la mecha del timón en dicha flotación, si ésta fuera mayor. En los buques
+            proyectados con quilla inclinada, la flotación en que se medirá la eslora será
+            paralela a la flotación de proyecto.
+     1.4.   Reconocimiento para determinar el peso en rosca: operación que consiste en hacer
+            un inventario, en el momento de realizar la prueba de estabilidad, de todos los
+            elementos que se vayan a añadir, retirar o cambiar de lugar, de modo que de la
+            condición actual del buque pueda deducirse la condición en rosca. El peso y las
+            posiciones longitudinal, transversal y vertical de cada elemento han de ser
+            determinados con precisión y registrados. Acto seguido puede obtenerse el
+            desplazamiento en rosca del buque y la posición longitudinal de su centro de
+            gravedad (LCG) utilizando respectivamente la información mencionada, la flotación
+            estática del buque en el momento de realizar la prueba de estabilidad –que se
+            determina midiendo el francobordo o verificando la escala de calados–, los datos
+            hidrostáticos del buque y la densidad del agua del mar. También puede
+            determinarse la posición transversal del centro de gravedad (TCG) de las unidades
+            móviles de perforación mar adentro y de otras naves que sean asimétricas con
+            respecto al plano de crujía o cuya disposición interna o armamento es tal que pueda
+            producirse una escora debida a los pesos asimétricos.
+     1.5.   Prueba de estabilidad en servicio: prueba de estabilidad que se realiza para
+            comprobar el valor de GM calculado previamente y el centro de gravedad del peso
+            muerto en una condición de carga real.
+     1.6.   Buque de pasaje: buque que transporte más de DOCE (12) pasajeros.
+     1.7.   Pasajero: toda persona que no sea: a) el Capitán, un miembro de la tripulación u
+            otra persona empleada u ocupada a bordo del buque en cualquier cometido
+            relacionado con las actividades del mismo; y b) un niño de menos de UN (1) año.
+     1.8.   Buque de carga: todo buque que no sea un buque de pasaje, un buque de guerra o
+            un buque para el transporte de tropas, un buque de propulsión no mecánica, un
+            buque de madera de construcción primitiva, un buque pesquero o una unidad de
+            perforación mar adentro.
+     1.9.   Buque pesquero: buque utilizado para la captura de peces, focas, morsas u otras
+            especies vivas de la fauna y flora marinas.
+     1.10. Unidad móvil de perforación mar adentro o unidad: toda nave apta para realizar
+           operaciones de perforación destinadas a la exploración o a la explotación de los
+           recursos naturales del subsuelo de los fondos marinos, tales como hidrocarburos
+           líquidos o gaseosos, azufre o sal.
+     1.11. Pontón: se considera aquél que:
+            .1. no va autopropulsado;
+
+            .2. no lleva tripulación;
+                                                              Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+              .3. transporta sólo carga en cubierta;
+
+              .4. su coeficiente de bloque es igual o superior a DECIMAL NUEVE (0,9);
+
+              .5. su relación manga/puntal es superior a TRES (3); y
+
+              .6. no tiene escotillas en cubierta, salvo pequeños registros cerrados por tapas y
+                  juntas.
+
+2.    DETERMINACIÓN DE LOS PARÁMETROS DE DESPLAZAMIENTO EN ROSCA.
+      2.1.    Ámbito de Aplicación:
+              .1. Todo buque de pasaje, sean cuales fueren sus dimensiones, y todo buque de
+                  carga o buque pesquero con numeral cúbico mayor de CINCUENTA METROS
+                  CÚBICOS (50 m3), será sometido, ya terminada su construcción, a un
+                  reconocimiento del desplazamiento en rosca y la correspondiente prueba de
+                  estabilidad.1.
+              .2. La Prefectura Naval Argentina podrá autorizar que respecto de un determinado
+                  buque se prescinda de la prueba prescrita en 2.1.1., siempre que se disponga
+                  de datos básicos proporcionados por la prueba de estabilidad realizada con un
+                  buque gemelo y que a juicio de la Prefectura Naval Argentina sea posible,
+                  partiendo de estos datos básicos, obtener información de garantía acerca de la
+                  estabilidad del buque no sometido a prueba. Para evitar la prueba prescrita en
+                  2.1.1., la desviación de la masa del buque en rosca no excederá los siguientes
+                  valores:
+                                para L* ≤ 18 m: un CUATRO POR CIENTO (4%) de la masa del
+                                 buque en rosca que se toma como modelo o de la masa indicada en
+                                 la información sobre estabilidad; (V.R. N° 1-17)
+
+                                24 m  L  50 m: un DOS POR CIENTO (2%) de la masa del buque
+                                 en rosca que se toma como modelo o de la masa indicada en la
+                                 información sobre estabilidad; (V.R. N° 1-17)
+                                para L > 160 m: UN POR CIENTO (1%) de la masa del buque en
+                                 rosca que se toma como modelo o de la masa indicada en la
+                                 información sobre estabilidad;
+                                para esloras intermedias: mediante interpolación lineal;
+                       y la desviación de la posición longitudinal del centro de gravedad (LCG) del
+                       buque en rosca con respecto a L no deberá superar el DECIMAL CINCO
+                       POR CIENTO (0,5 %) del LCG del buque modelo en rosca o lo indicado en la
+                       información sobre estabilidad, con independencia de la eslora del buque.
+              .3. La Prefectura Naval Argentina podrá asimismo autorizar que respecto de un
+                  determinado buque o de una clase de buques especialmente proyectados para
+                  el transporte de líquidos o de mineral a granel se prescinda de la prueba de
+                  estabilidad, si la referencia a datos existentes para buques análogos indica
+                  claramente que las proporciones y la disposición del buque harán que haya
+                  sobrada altura metacéntrica en todas las condiciones de carga probables.
+              .4. Cuando se trate de buques existentes que efectúen reformas que redunden en
+                  diferencias apreciables de los parámetros del buque en rosca, se efectuarán
+                  los cálculos pormenorizados de los centros y de los pesos a fin de ajustar las
+                  características del buque en rosca. Para evitar tener que efectuar una prueba
+                  de estabilidad, la desviación del desplazamiento del buque en rosca no deberá
+                  exceder en más el porcentaje admitido en el inciso 2.1.2. Además, la
+                  desviación del centro de gravedad longitudinal del buque en rosca, en relación
+
+1
+ Véase la regla II-1/5 del Convenio SOLAS 1974, en su forma enmendada.
+*
+ A los efectos de los incisos 2.1.2 y 2.1.6, la eslora (L) significa la eslora de compartimentado (L s) según se define ésta
+en la regla II-1/2.1 del Convenio SOLAS 1974, enmendado. Para los buques a los que se aplica el Convenio y otros
+buques, la eslora (L) es la eslora del buque según se define ésta en el inciso 1.3 del presente Agregado.
+                                                            Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+                    con la desviación original o con la desviación aprobada luego de una reforma
+                    anterior, no habrá de exceder el UN POR CIENTO (1%) de la eslora entre
+                    perpendiculares del buque. Si la desviación excediera cualquiera de los DOS
+                    (2) límites, se deberá efectuar una prueba de estabilidad. Cuando las
+                    desviaciones se encuentren dentro de estos límites, en toda la información de
+                    estabilidad suministrada al Capitán se deberán actualizar los valores
+                    actualizados de los parámetros del desplazamiento en rosca. (V.R. N° 1-17)
+              .5. Salvo lo prescrito en el Artículo 3º de la presente los buques provenientes de
+                  un registro extranjero que se incorporen a la Matrícula Nacional, serán
+                  sometidos a una prueba de estabilidad.
+              .6. En todos los buques de pasaje, a intervalos periódicos que no excedan de
+                  CINCO (5) años o el lapso entre reconocimientos de renovación de su
+                  Certificado, se llevará a cabo un reconocimiento para determinar el peso en
+                  rosca y comprobar si se han producido cambios en el desplazamiento en rosca
+                  o en la posición longitudinal del centro de gravedad. Si al comparar los
+                  resultados con la información aprobada sobre estabilidad se encontrara o se
+                  previera una variación del desplazamiento en rosca que exceda el porcentaje
+                  admitido en el inciso 2.1.2. o una variación de la posición longitudinal del centro
+                  de gravedad que exceda del UN POR CIENTO (1%) de L, se someterá el
+                  buque a una nueva prueba de estabilidad. (V.R. N° 1-17)
+              .7. La prueba de estabilidad prescrita puede adaptarse a buques de numeral
+                  cúbico inferior si se toman las debidas precauciones para garantizar la
+                  precisión del procedimiento de prueba.
+              .8. Prueba de estabilidad para las unidades móviles de perforación mar adentro.
+                    Se exigirá realizar una prueba de estabilidad en la primera de las unidades de
+                    una serie que se ajuste al mismo proyecto, tan cerca del acabado de su
+                    construcción como resulte posible, a fin de determinar con precisión los datos
+                    relativos a la unidad en rosca (peso y posición del centro de gravedad). Todo
+                    ello, de conformidad con lo prescripto en la Parte B, Capítulo 8 del Código
+                    Internacional de Estabilidad sin Avería, 2008 (Código IS 2008) adoptado por
+                    Resolución MSC.267(85) de la Organización Marítima Internacional en su
+                    forma enmendada.
+              .9. Prueba de estabilidad para los pontones.
+                    Normalmente no es necesario someter un pontón a la prueba de estabilidad,
+                    siempre que en los cálculos de estabilidad se tome un valor moderado de la
+                    altura del centro de gravedad (KG) en rosca. La altura KG puede suponerse al
+                    nivel de la cubierta principal, si bien se reconoce que cabe aceptar un valor
+                    inferior si éste va completamente documentado. El desplazamiento en rosca y
+                    la posición longitudinal del centro de gravedad se determinarán mediante
+                    cálculos basados en lecturas de calado y densidad.
+      2.2.    Preparativos para la prueba de estabilidad2
+              .1. Solicitud para la prueba de estabilidad
+                    El propietario solicitará la presencia de un inspector de la Prefectura para
+                    supervisar la realización de la prueba de estabilidad. Si el buque se encuentra
+                    en el exterior del país y su construcción es supervisada por una Organización
+                    reconocida por la Prefectura, ésta podrá autorizar que la prueba se realice bajo
+                    la supervisión de dicha Organización.
+                    El astillero, el propietario o el Ingeniero Naval tienen la responsabilidad de
+                    hacer los preparativos, realizar la prueba de estabilidad y el reconocimiento del
+                    peso en rosca, registrar los datos y calcular los resultados. Si bien el
+                    cumplimiento de los procedimientos reseñados permitirá realizar la prueba de
+                    manera rápida y precisa, se reconoce que otros procedimientos pueden ser
+                    igualmente eficaces.
+
+2
+ Véase la Guía detallada para los preparativos de la prueba y el equipo necesario establecidos en los incisos 3. y 4.
+del presente Agregado.
+                                Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+2.1.1. Pormenores de la preparación de la prueba
+      Al momento de la realización de la prueba, el inspector deberá contar
+      con la siguiente información y el buque estará provisto de los siguientes
+      elementos:
+      .1.   identificación del buque con su nombre y el número del casco
+            asignado por el astillero, si procede;
+      .2.   fecha, hora y lugar en que se va a realizar la prueba;
+      .3.   datos sobre los pesos de prueba:
+            .3.1.   tipo;
+            .3.2.   cantidad (número de unidades y masa de cada una);
+            .3.3.   certificación de pesos de prueba
+            .3.4.   método de manipulación (es decir, rieles de deslizamiento
+                    o grúa);
+            .3.5.   ángulo de escora máximo previsto a cada banda;
+       .4. dispositivos de medida:
+            .4.1.   péndulos: emplazamiento aproximado y longitud;
+            .4.2.   tubos en U: emplazamiento aproximado y distancia entre
+                    los brazos;
+            .4.3.   inclinómetros: emplazamiento y detalles de aprobaciones y
+                    calibraciones;
+        .5. asiento aproximado;
+        .6. condición de los tanques;
+        .7 estimaciones de la masa que hay que deducir, añadir y cambiar de
+           lugar para que el buque quede verdaderamente en rosca;
+        .8 descripción detallada de todo programa informático que se utilice
+           para ayudar a realizar los cálculos durante la prueba de
+           estabilidad; y
+2.1.2. Condición general del buque.
+      .1.   En el momento de realizar la prueba de estabilidad, la terminación
+            del buque debe estar lo más avanzada posible. La prueba se
+            programará tratando de reducir al mínimo los retrasos en la
+            entrega del buque o las interrupciones en sus compromisos
+            operacionales.
+      .2.   La cantidad y el tipo de trabajo que quede por realizar (masa que
+            haya que añadir) repercuten en las características del buque en
+            rosca, por lo que se impone buen juicio en las decisiones. Cuando
+            la masa o el centro de gravedad de un elemento por añadir no
+            puedan determinarse con confianza, será conveniente realizar la
+            prueba de estabilidad una vez que se haya añadido tal elemento.
+      .3.   Antes de realizar la prueba de estabilidad conviene reducir al
+            mínimo los materiales provisionales, cajas de herramientas,
+            andamios, arena, objetos desechables, etc., que pueda haber a
+            bordo. También se debe prescindir de los tripulantes o del personal
+            que no vayan a participar directamente en la prueba de estabilidad.
+      .4.   Las cubiertas deben estar secas. El agua acumulada en la cubierta
+            puede desplazarse y estancarse de manera similar a los líquidos
+            en los tanques. Antes de realizar la prueba se debe eliminar el
+            agua de lluvia, la nieve o el hielo que puedan haberse acumulado
+            en el buque.
+                            Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+.5.    Al planear la prueba se debe tener en cuenta la cantidad de
+       líquidos prevista durante su realización. Preferiblemente, todos los
+       tanques deben estar vacíos y limpios, o bien completamente
+       llenos. El número de tanques parcialmente llenos debe quedar
+       reducido al mínimo absoluto. La viscosidad y profundidad del fluido
+       y la forma del tanque deben ser tales que permitan determinar con
+       precisión el efecto de superficie libre.
+.6.    El buque debe estar amarrado en una zona tranquila y abrigada
+       que no se halle expuesta a la acción de fuerzas externas, tales
+       como los remolinos ocasionados por las hélices de embarcaciones
+       que naveguen en las inmediaciones o las descargas inesperadas
+       de bombas situadas en tierra. También se deben tener en cuenta
+       el estado de la marea y el asiento del buque durante la prueba.
+       Antes de comenzar la prueba se debe medir y registrar la
+       profundidad en tantos puntos como sea necesario hasta
+       asegurarse de que el buque no va a tocar el fondo, y se registrará
+       con precisión el peso específico del agua. El buque ha de quedar
+       amarrado de manera que pueda escorar sin restricciones. Se
+       retirarán las rampas de acceso. Se reducirán al mínimo los cables
+       eléctricos, mangueras, etc., conectados a tierra, manteniéndolos
+       siempre flojos.
+.7.    El buque debe estar lo más adrizado posible; con los pesos de
+       prueba en su posición inicial puede aceptarse una escora de hasta
+       medio grado. Si fuera viable, en los datos hidrostáticos deberán
+       considerarse el asiento real y la inclinación de la quilla. Para evitar
+       la introducción de errores excesivos debidos a variaciones
+       considerables en el área del plano de flotación provocadas por la
+       escora, se comprobarán previamente los datos hidrostáticos del
+       asiento real y los máximos ángulos de escora previstos.
+.8.    La masa total utilizada ha de ser suficiente para conseguir una
+       inclinación a cada banda de UN GRADO (1º) como mínimo y
+       CUATRO GRADOS (4º) como máximo. No obstante, la Prefectura
+       Naval Argentina podrá aceptar un ángulo de inclinación inferior en
+       el caso de grandes buques, a condición de que se cumplan las
+       prescripciones que figuran en 2.2.2.9. relativas a la diferencia en
+       altura del tubo en U o de deflexión del péndulo. Los pesos de
+       prueba deben ser compactos y tener una forma que permita
+       determinar con precisión la posición vertical de su centro de
+       gravedad. Cada uno de los pesos irá marcado con su masa y
+       número de identificación. Toda nueva certificación de los pesos de
+       prueba se realizará antes de inclinar el buque. Durante la prueba
+       de estabilidad se dispondrá de una grúa, u otros medios
+       equivalentes, con suficiente capacidad y alcance para desplazar
+       los pesos en la cubierta de manera rápida y segura. Podrá
+       permitirse el trasiego de agua de lastre cuando sea imposible
+       realizar la prueba de estabilidad utilizando pesos sólidos si la
+       Prefectura Naval Argentina lo acepta.
+.9.    Se recomienda utilizar TRES (3) péndulos, y en todo caso DOS (2)
+       como mínimo, para poder identificar las lecturas erróneas de uno
+       cualquiera de ellos, así como colocarlos en un lugar protegido
+       contra el viento. Se podrán sustituir uno o más péndulos por otros
+       instrumentos de medida (tubos en U o inclinómetros) a discreción
+       de la Prefectura Naval Argentina. No procede utilizar otros
+       instrumentos de medida para reducir los ángulos mínimos de
+       inclinación recomendados en 2.2.2.8.
+.10.   La posibilidad de utilizar un inclinómetro o un tubo en U se
+       examinará para cada caso en particular. Sólo se recomienda
+       utilizar inclinómetros u otros instrumentos de medida si se cuenta
+       al menos con UN (1) péndulo.
+                                                             Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+                             .11.    Se deben facilitar medios eficaces de comunicación bidireccional
+                                     entre el puesto central de control y el lugar en que se manejen los
+                                     pesos, y entre dicho puesto y cada uno de los lugares donde se
+                                     hallen los péndulos. UNA (1) persona, desde un puesto central de
+                                     control, asumirá todas las funciones de dirección del personal que
+                                     participe en la prueba.
+       2.3.    Planos necesarios.
+              En el momento de realizar la prueba de estabilidad, la persona encargada debe
+              disponer de UNA (1) copia de los siguientes planos:
+                 -    plano de formas;
+                 -    curvas hidrostáticas o datos hidrostáticos;
+                 -    plano de disposición general de las cubiertas, bodegas, dobles fondos, etc.;
+                 -    plano de capacidades en el que se indiquen la capacidad y las posiciones
+                      vertical y longitudinal de los centros de gravedad de los espacios de carga,
+                      tanques, etc. Cuando se utilice el peso del agua de lastre para conseguir la
+                      inclinación, se conocerán las posiciones transversal y vertical de los centros de
+                      gravedad de los tanques correspondientes para cada ángulo de inclinación;
+                 -    tablas de sondas de los tanques;
+                 -    emplazamiento de las escalas de calados; y
+                 -    plano de varada en que se indiquen el perfil de la quilla y las correcciones de
+                      las escalas de calado (si los hubiere).
+       2.4. Procedimiento de prueba3
+              .1.     Los procedimientos empleados para realizar la prueba de estabilidad y el
+                      reconocimiento del peso en rosca estarán en consonancia con las
+                      disposiciones incluidas en el Anexo Nº 1 del presente Agregado.
+                      4.1.1. Se deben tomar lecturas del francobordo/calado para establecer la
+                             posición de la flotación, con el fin de determinar el desplazamiento del
+                             buque en el momento de realizar la prueba de estabilidad. Se
+                             recomienda tomar como mínimo CINCO (5) lecturas de francobordo en
+                             ambos costados, separadas entre sí aproximadamente por la misma
+                             distancia, o leer todas las escalas de calados (a proa, en los medios y
+                             a popa) en los DOS (2) costados del buque. Las lecturas de
+                             calado/francobordo se deben tomar inmediatamente antes o
+                             inmediatamente después de realizar la prueba de estabilidad.
+                      4.1.2. En la prueba normalizada se ejecutan OCHO (8) movimientos de
+                             pesos. El movimiento Nº 8, que es una comprobación del punto inicial,
+                             puede omitirse si después del movimiento Nº 7 se consigue una línea
+                             recta en el gráfico. Si después de trazar la posición inicial y SEIS (6)
+                             movimientos de pesos se obtiene una línea recta, la prueba de
+                             estabilidad habrá concluido y podrá omitirse la segunda comprobación
+                             de la posición inicial. En caso contrario, habrá que repetir los
+                             movimientos de pesos cuyo trazo no sea aceptable, o bien encontrar
+                             una explicación satisfactoria.
+              .2.     Se debe enviar a la Prefectura Naval Argentina UNA (1) copia de los datos
+                      relativos a la prueba, junto con los resultados obtenidos en la misma, en el
+                      modelo de informe que se incluye al final del Anexo al presente Agregado.
+              .3.     Durante la prueba de estabilidad y en la preparación del informe
+                      correspondiente todos los cálculos podrán llevarse a cabo con la ayuda de UN
+                      (1) programa informático adecuado. Los resultados de dicho programa podrán
+                      utilizarse para presentar todos o parte de los datos y los cálculos incluidos en
+                      el informe de la prueba, siempre que tales resultados sean claros, concisos,
+
+3
+    Véase la Guía detallada para procedimientos de prueba establecidos en el inciso 5. del presente Agregado.
+                              Agregado Nº 1 a la Ordenanza Nº 2/16 (DPSN)
+
+bien documentados y coincidan en general con la forma y el contenido que la
+Prefectura Naval Argentina prescriba.
+                                          Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+                                            ANEXO Nº 1
+
+1. GUÍA DETALLADA PARA LOS PREPARATIVOS PARA LA PRUEBA DE ESTABILIDAD.
+   1.1.    Superficie libre y contenido de los tanques
+            .1. Si hay líquidos a bordo durante la prueba de estabilidad, ya sea en las sentinas o
+                en los tanques, se correrán hacia la banda más baja del buque al escorar. Ese
+                corrimiento de líquidos tenderá a exagerar la escora del buque. A menos que
+                puedan calcularse con precisión el peso y la distancia exactos del líquido
+                desplazado, la altura metacéntrica (GM) calculada en la prueba será errónea.
+                Las superficies libres deberán reducirse al mínimo vaciando los tanques
+                completamente y asegurándose de que todas las sentinas están agotadas, o
+                bien llenando completamente los tanques hasta que el corrimiento de líquidos
+                sea imposible. Este último método no es el óptimo, ya que es muy difícil eliminar
+                las bolsas de aire que quedan entre los miembros estructurales de un tanque,
+                además de que es necesario determinar con precisión el peso y el centro de
+                gravedad del líquido en cada tanque lleno a fin de ajustar los valores
+                correspondientes al buque en rosca. Cuando no haya más remedio que dejar los
+                tanques parcialmente llenos, es conveniente que los costados de los tanques
+                sean planos verticales paralelos y que su planta tenga forma regular (es decir,
+                rectangular, trapezoidal, etc.) para que pueda determinarse con precisión el
+                momento de superficie libre del líquido. Por ejemplo, el momento de superficie
+                libre del líquido en un tanque con costados verticales paralelos puede calcularse
+                fácilmente mediante la fórmula:
+
+
+                                                                (m.t)
+                  Donde:
+                  l     = longitud del tanque (m)
+                  b = anchura del tanque (m)
+                  ρt = gravedad específica del líquido en el tanque (t/m3)
+
+
+
+                  Corrección por superficie libre =
+                  Donde:
+                  Mfs      = momento de superficie libre (mt)
+                  Δ        = desplazamiento (t)
+                       La corrección por superficie libre es independiente de la altura y ubicación
+                  del tanque en el buque y de la dirección de la escora. El momento de superficie
+                  libre aumenta en función del cubo de la anchura del tanque. El factor
+                  predominante es pues la distancia que el líquido puede desplazarse. Esta es la
+                  razón por la que antes de comenzar la prueba de estabilidad es necesario
+                  eliminar todo el líquido, por poco que haya, de los tanques anchos o las
+                  sentinas. Las cantidades muy pequeñas de líquido en tanques o espacios
+                  vacíos en forma de V (por ejemplo, en una caja de cadenas a proa), donde el
+                  corrimiento potencial es insignificante, pueden ignorarse si la eliminación de
+                  dicho líquido presenta dificultades o puede ocasionar retrasos considerables.
+                        Cuando se utilice el peso del agua de lastre para conseguir la inclinación,
+                  los movimientos reales transversales y verticales del líquido se calcularán
+                  teniendo en cuenta el cambio de escora del buque. La corrección por superficie
+                  libre definida en el presente párrafo no se aplicará a los tanques utilizados para
+                  la prueba.
+          1.2.   Superficie libre y tanques parcialmente llenos:
+                              Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+        El número de tanques parcialmente llenos deberá limitarse normalmente a DOS
+        (2), UNO (1) a babor y otro a estribor, o a UNO (1) en crujía, elegidos entre los
+        siguientes:
+         .1   tanques de agua dulce de alimentación de reserva;
+         .2   tanques de almacenamiento de fueloil/diésel;
+         .3   tanques de servicio diario de fueloil/diésel;
+         .4   tanques de aceite lubricante;
+         .5   tanques de aguas sucias; o
+         .6   tanques de agua potable.
+              A fin de evitar que los líquidos queden atrapados, los tanques parcialmente
+        llenos deben tener normalmente una sección transversal regular (es decir,
+        rectangular, trapezoidal, etc.) y contener del VEINTE POR CIENTO (20%) al
+        OCHENTA POR CIENTO (80%) de su capacidad si son tanques profundos o
+        del CUARENTA POR CIENTO (40%) al SESENTA POR CIENTO (60%) de su
+        capacidad si son tanques de doble fondo. Con estos niveles se asegura que la
+        velocidad de corrimiento del líquido permanezca constante durante la prueba
+        de estabilidad en los distintos ángulos de escora. Si se altera el asiento al
+        inclinar el buque, también habrá que tener en cuenta los líquidos que puedan
+        quedar atrapados en dirección longitudinal. Se deben evitar los tanques
+        parcialmente llenos de líquidos cuya viscosidad sea suficiente para impedir su
+        libre movimiento cuando se inclina el buque (tal como el tanque de combustible
+        a baja temperatura), ya que en ese caso el momento de superficie libre no
+        puede calcularse con precisión. En estos tanques, no se aplicará la corrección
+        por superficie libre a menos que se calienten para reducir la viscosidad del
+        líquido. No se permitirá nunca que los tanques estén comunicados. Las
+        interconexiones, incluidas las que pasan a través de colectores, deberán estar
+        cerradas. La igualdad de los niveles de líquido en una pareja de tanques
+        parcialmente llenos puede ser una indicación de que las interconexiones están
+        abiertas. Para comprobar si las interconexiones están cerradas puede
+        emplearse un plano de tuberías de sentinas, lastre y fueloil.
+1.3.   Tanques llenos hasta los reboses: "Lleno hasta los reboses" significa
+       completamente lleno, sin bolsas de aire ocasionadas por el asiento o por una
+       ventilación inadecuada. No se aceptará una capacidad inferior al CIEN POR
+       CIENTO (100%), ni siquiera el NOVENTA Y OCHO POR CIENTO (98%) con que
+       se considera lleno un tanque a efectos operacionales. Antes de efectuar el
+       sondeo definitivo, es conveniente balancear el buque de una banda a otra para
+       eliminar el aire atrapado en los tanques. Se deberá tener un cuidado especial en
+       llenar hasta los reboses los tanques de fueloil con objeto de evitar la
+       contaminación accidental. En la figura A1-2.1.3. se muestra un ejemplo de
+       tanque aparentemente "lleno hasta los reboses", pero que en realidad contiene
+       aire atrapado.
+                                     Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+       1.4.   Tanques vacíos: Generalmente, no es suficiente bombear los tanques hasta que
+              se pierda la aspiración. Después de bombearlo, hay que entrar en el tanque para
+              determinar si es necesario agotar el líquido con bombas portátiles o a mano.
+              Pueden excluirse los tanques muy estrechos o en los que la astilla muerta es
+              muy pronunciada, ya que el efecto de superficie libre en estos casos es
+              despreciable. Como hay que inspeccionar todos los tanques vacíos, todos los
+              registros deben estar abiertos y los tanques bien ventilados, habiéndose
+              establecido que puede entrarse en ellos sin riesgos. Se dispondrá de UN (1)
+              dispositivo de prueba seguro para comprobar que hay suficiente oxígeno y que el
+              nivel de gases tóxicos es mínimo. Si es necesario, se debe disponer de UN (1)
+              Certificado expedido por UN (1) Químico Naval acreditado en que se atestigüe
+              que puede entrarse sin riesgos en todos los tanques de fueloil y de productos
+              químicos.
+1.2.    Medios de amarre.
+        La disposición de los medios de amarre es sumamente importante y su elección
+        depende de muchos factores. Entre los más importantes destacan la profundidad del
+        agua y los efectos del viento y las corrientes. Siempre que sea posible, el buque debe
+        estar amarrado en una zona tranquila y abrigada que no se halle expuesta a la acción
+        de fuerzas externas, tales como los remolinos ocasionados por las hélices de
+        remolcadores que naveguen en las inmediaciones o las descargas inesperadas de
+        bombas situadas en tierra. La profundidad del agua debe ser suficiente para asegurar
+        que el casco queda totalmente libre del fondo. También se deben tener en cuenta el
+        estado de la marea y el asiento del buque durante la prueba. Antes de comenzar la
+        prueba se debe medir y registrar la profundidad en tantos puntos como sea necesario
+        hasta asegurarse de que el buque no va a tocar el fondo. En caso de duda, la prueba
+        se realizará durante la marea alta o se llevará el buque a aguas más profundas.
+       .1.    La disposición de los medios de amarre permitirá que el buque escore libremente
+              el tiempo suficiente para obtener una lectura satisfactoria del ángulo de escora
+              correspondiente a cada corrimiento del peso.
+       .2.    El buque se mantendrá en posición mediante amarras a proa y a popa,
+              afirmadas a bitas o cornamusas en la cubierta. Si no es posible inmovilizar
+              adecuadamente el buque utilizando los aparejos de a bordo, se fijarán cáncamos
+              provisionales lo más cerca posible de crujía y de la línea de flotación. Cuando el
+              buque sólo pueda amarrarse por una banda, conviene complementar los largos
+              de proa y popa con DOS (2) esprines, a fin de mantener al buque bajo el
+              necesario control, tal como se indica en la figura A1-2.2.2. La dirección de los
+              esprines será tal que éstos sean lo más largos posible. Entre el buque y el
+              muelle se instalarán flotadores de protección cilíndricos. Al tomar las lecturas,
+              todas las amarras deben estar flojas y el buque separado del muelle y los
+              flotadores.
+
+
+
+
+              .2.1. Si el buque queda separado del muelle por los efectos combinados del
+                    viento y la corriente, se verá sometido durante la prueba a un momento
+                    escorante superpuesto. En condiciones estables, esto no repercute en los
+                    resultados. La presencia de ráfagas de viento o de viento o corriente
+                    uniformemente variables hará que los momentos escorantes superpuestos
+                    cambien, en cuyo caso tal vez sean necesarios más puntos de prueba
+                    para que la prueba sea válida. Tal necesidad puede establecerse trazando
+                    las lecturas de los puntos de prueba conforme se van obteniendo.
+                                    Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+             .2.2. Cuando el viento o la corriente empujen al buque contra las defensas,
+                   todas las amarras deben quedar flojas. Aunque los camellos cilíndricos
+                   permiten que el forro se deslice, también se experimentará un momento
+                   escorante superpuesto adicional debido a la presión ejercida por el buque
+                   contra los camellos. Convendría evitar esta situación si se puede, pero si
+                   no es posible, habría que tratar de separar el buque del muelle y los
+                   camellos, dejándolo a la deriva mientras se toman las lecturas.
+             .2.3. Otra situación aceptable es cuando los efectos combinados del viento y la
+                   corriente son tales que puede controlarse el buque con UNA (1) sola
+                   amarra por la proa o por la popa. En este caso, el punto de sujeción de la
+                   amarra deberá estar situado en el plano de crujía o cerca de éste. Con
+                   todas las amarras menos una floja, el buque queda en libertad de ser
+                   arrastrado por el viento o la corriente mientras se toman las lecturas. En
+                   ocasiones, esto puede acarrear problemas, ya que si el viento o la
+                   corriente son variables, el trazado de las lecturas es susceptible de
+                   distorsión.
+       .3.   Los medios de amarre se someterán al examen de la autoridad encargada de su
+             aprobación antes de la prueba.
+       .4.   Si para maniobrar los pesos de prueba se utiliza UNA (1) grúa flotante, ésta no
+             se deberá amarrar al buque.
+1.3.    Pesos de prueba.
+       .1.   Los pesos que puedan absorber UNA (1) cantidad importante de humedad,
+             como los de hormigón poroso, se deberán utilizar únicamente si se pesan
+             inmediatamente antes de realizar la prueba o si se cuenta con certificados de
+             pesadas recientes. Cada uno de los pesos debe ir marcado con su peso y
+             número de identificación. En buques pequeños podrán utilizarse bidones
+             completamente llenos de agua. Los bidones estarán normalmente llenos y
+             cerrados a fin de controlar el peso con precisión. En tal caso, el peso de los
+             bidones se deberá verificar en presencia del representante de la Prefectura
+             Naval Argentina con ayuda de una báscula calibrada recientemente.
+       .2.   Se tomarán precauciones para no sobrecargar las cubiertas durante los
+             movimientos de pesos. Si la resistencia de la cubierta es dudosa se realizará un
+             análisis estructural para determinar si los elementos estructurales existentes
+             pueden soportar el peso.
+       .3.   En general, los pesos de prueba deben colocarse en la cubierta superior, tan
+             cerca del costado como sea posible. Los pesos deben estar a bordo y en su
+             lugar antes de la hora prevista para comenzar la prueba de estabilidad.
+       .4.   Cuando se demuestre la imposibilidad de utilizar pesos sólidos para conseguir el
+             movimiento de inclinación, podrá permitirse el movimiento del agua de lastre
+             como método alternativo. Este permiso sólo se concederá para una prueba
+             determinada, y será necesario que la Prefectura Naval Argentina apruebe el
+             procedimiento de prueba. He aquí los requisitos mínimos para su aceptación:
+             .4.1.1. los tanques utilizados para la prueba serán de paredes verticales y
+                     carecerán de palmejares de gran tamaño o de otros miembros internos
+                     que puedan crear bolsas de aire. Se podrán aceptar otras formas de
+                     tanque a discreción de la Prefectura Naval Argentina;
+             .4.1.2. los tanques estarán alineados transversalmente para mantener el
+                     asiento del buque;
+             .4.1.3. se medirá y registrará el peso específico del agua de lastre;
+             .4.1.4. las tuberías que den a los tanques utilizados para la inclinación habrán
+                     de estar llenas. Si la disposición de las tuberías del buque no permite el
+                     trasiego interno, podrán utilizarse bombas y conductos o mangueras
+                     portátiles;
+                                     Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+             .4.1.5. se obturarán los colectores utilizados para el trasiego con el fin de evitar
+                     "fugas" de líquidos durante la operación y se mantendrá un control
+                     continuo de las válvulas a lo largo de la prueba;
+             .4.1.6. todos los tanques utilizados en la prueba se deben sondar a mano antes
+                     y después de cada operación de trasiego;
+             .4.1.7. para cada movimiento se calcularán los centros vertical, longitudinal y
+                     transversal;
+              .4.1.8. se proporcionarán tablas precisas de sondeo/altura del espacio vacío. Se
+                      debe determinar el ángulo de escora inicial del buque antes de la
+                      inclinación para obtener valores precisos en lo que respecta a los
+                      volúmenes y a las posiciones transversal y vertical del centro de
+                      gravedad de los tanques utilizados en la prueba para cada ángulo de
+                      escora. Para determinar el ángulo de escora inicial se utilizarán las
+                      marcas de calado a media eslora (a babor y estribor);
+              .4.1.9. la cantidad que se ha corrido podrá verificarse mediante un indicador de
+                      caudal o un dispositivo semejante; y
+              .4.1.10. se debe evaluar el tiempo necesario para conseguir la inclinación. Si el
+                     tiempo requerido para el trasiego de líquidos es excesivo, no se aceptará
+                     el uso de agua, ya que en un periodo de tiempo prolongado es posible
+                     que el viento cambie.
+1.4.   Péndulos
+       .1.   Los péndulos deben tener la longitud necesaria que permita medir una deflexión
+             a cada lado de la vertical de QUINCE CENTÍMETROS (15 cm.) como mínimo,
+             para lo que, generalmente, el péndulo habrá de medir por lo menos TRES
+             METROS (3 m.) de longitud. Se recomienda utilizar péndulos con una longitud
+             de CUATRO (4) a SEIS METROS (6 m.). Normalmente, cuanto más largo sea el
+             péndulo, mayor será la precisión de los resultados; no obstante, si en un buque
+             auxiliar se utilizan péndulos excesivamente largos, es posible que éstos no sean
+             lo suficientemente estables, con lo que su precisión será dudosa. En los buques
+             de gran tamaño con un GM alto, pueden ser necesarios péndulos de longitud
+             mayor que la recomendada anteriormente a fin de obtener la deflexión mínima.
+             En tales casos, la cubeta, representada en la figura A1-2.4.6., se llenará con
+             aceite de alta viscosidad. Es conveniente que los péndulos sean de longitud
+             diferente para evitar la posibilidad de que exista colusión entre las personas que
+             toman las lecturas en los diferentes puestos.
+       .2.   En buques más pequeños donde no haya suficiente altura libre para colgar
+             péndulos largos, la deflexión recomendada de QUINCE CENTÍMETROS (15 cm)
+             puede obtenerse aumentando la magnitud de los pesos de prueba para que la
+             escora sea mayor. En la mayoría de los buques la inclinación normal es de entre
+             UNO (1) y CUATRO GRADOS (4º).
+       .3.   El péndulo debe ser de alambre de piano o de otro material monofilar. La
+             conexión superior del péndulo permitirá la rotación sin restricciones alrededor del
+             punto de giro. Puede utilizarse, por ejemplo, UNA (1) arandela suspendida de un
+             clavo a la que se sujeta el alambre del péndulo.
+       .4.   Se dispondrá UNA (1) cubeta llena de líquido para amortiguar las oscilaciones
+             del péndulo después de cada movimiento de pesos. La cubeta debe tener
+             suficiente profundidad para evitar que la pesa del péndulo toque el fondo. El
+             empleo de UNA (1) plomada con aletas al final del alambre del péndulo puede
+             ayudar también a amortiguar las oscilaciones en el líquido.
+       .5.   Los listones transversales deben ser de madera clara y suave, de UNO (1) a
+             DOS CENTÍMETROS (2 cm.) de grosor, y quedar sólidamente fijados en su lugar
+             de manera que cualquier golpe involuntario no los desplace de su sitio. Cada uno
+             de los listones se alineará de tal modo que quede cerca del alambre del péndulo,
+             pero sin hacer contacto con él.
+                                    Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+     .6.   En la figura A1-2.4.6. se ilustra una configuración normal satisfactoria. Los
+           péndulos podrán colocarse en cualquier lugar del buque, tanto en sentido
+           longitudinal como transversal, y deberán estar instalados antes de la hora
+           prevista para realizar la prueba.
+     .7.   Se recomienda utilizar los inclinómetros u otros instrumentos de medida junto
+           con UN (1) péndulo como mínimo. La Prefectura Naval Argentina podrá aprobar
+           un medio distinto cuando considere que lo anterior no es factible.
+
+
+
+
+                                    Figura A1-2.4.6.
+1.5. Tubos en U
+    .1.    Los brazos del dispositivo se colocarán y fijarán lo más afuera posible de la
+           borda y en posición paralela al plano de crujía del buque. La distancia entre los
+           brazos se medirá perpendicularmente al plano de crujía. En la medida de lo
+           posible, los brazos estarán en posición vertical.
+    .2.    Se tomarán disposiciones para registrar todas las lecturas en ambos brazos. Con
+           objeto de facilitar la lectura y la detección de bolsas de aire, se utilizará, en toda
+           la longitud del dispositivo, tubo o manguera de plástico transparente. El tubo en
+           U se someterá a una prueba de presión antes de realizar la prueba de
+           estabilidad, a fin de comprobar que es estanco al agua.
+    .3.    La distancia horizontal entre los brazos del tubo será suficiente para obtener una
+           diferencia de nivel de por lo menos QUINCE CENTÍMETROS (15 cm.) entre la
+           posición del buque adrizado y la máxima inclinación a cada banda.
+    .4.    Normalmente, el líquido utilizado en el tubo será agua. También se podrán
+           utilizar otros líquidos de baja viscosidad.
+    .5.    El tubo no debe contener bolsas de aire. Se tomarán disposiciones para que no
+           haya obstrucciones que impidan la libre circulación del líquido en el tubo.
+    .6.    Cuando se utilice un tubo en U como dispositivo de medición, habrá que tener
+           debidamente en cuenta las condiciones meteorológicas reinantes (véase
+           6.1.1.3.):
+            6.1.1.    si el tubo está expuesto directamente a la luz del sol, se tomarán
+                      disposiciones para evitar diferencias de temperatura a lo largo del
+                      mismo;
+            6.1.2.    si se prevén temperaturas inferiores a CERO GRADO CENTÍGRADO
+                      (0º C), el líquido será una mezcla de agua y de aditivo anticongelante; y
+            6.1.3.    si se prevén fuertes ráfagas de lluvia, se tomarán medidas para evitar
+                      que entre más agua en el tubo.
+1.6. Inclinómetros.
+    El uso de inclinómetros estará sujeto, como mínimo, a las siguientes recomendaciones:
+                                          Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+          .1.     la precisión será equivalente a la de UN (1) péndulo;
+          .2.     la sensibilidad del inclinómetro será tal que el ángulo de escora no constante del
+                  buque se pueda registrar durante toda la medición;
+          .3.     el período de registro será suficiente para medir con exactitud la inclinación. La
+                  capacidad de registro deberá ser, en general, suficiente para la totalidad de la
+                  prueba;
+          .4.     el instrumento podrá trazar o imprimir en papel los ángulos de inclinación
+                  registrados;
+          .5.     el instrumento tendrá un rendimiento lineal con respecto a la gama prevista de
+                  ángulos de inclinación;
+          .6.     el instrumento irá acompañado de las instrucciones del fabricante, en las que se
+                  incluirán los pormenores de la calibración, el modo de empleo, etc.; y
+          .7.     durante la prueba de estabilidad debe demostrarse de manera satisfactoria a
+                  juicio de la Prefectura Naval Argentina el rendimiento prescrito.
+
+2. EQUIPO NECESARIO.
+  Además del equipo físico necesario, como son los pesos de prueba, los péndulos, UN (1)
+  bote etc., es preciso que la persona encargada de la prueba de estabilidad disponga de lo
+  siguiente:
+  2.1. reglas graduadas de precisión para medir las deflexiones de los péndulos (las reglas
+       deben tener la graduación necesaria para conseguir la precisión deseada);
+  2.2.            lápices afilados para marcar la deflexión de los péndulos;
+  2.3.            tiza para marcar las diversas posiciones de los pesos de prueba;
+  2.4.    UNA (1) cinta métrica de longitud suficiente para medir el desplazamiento de los pesos
+         y establecer la posición de otros elementos a bordo;
+  2.5.          UNA (1) cinta de sonda de longitud suficiente para sondar los tanques y tomar las
+         lecturas de francobordo;
+  2.6.          uno o más hidrómetros bien mantenidos para medir el peso específico del agua
+         en que se halla flotando el buque, que abarque los valores de NOVECIENTOS
+         NOVENTA Y NUEVE MILÉSIMOS (0,999) a UNO CON TREINTA CENTÉSIMAS
+         (1,030) (en determinados lugares tal vez sea necesario utilizar un hidrómetro para medir
+         pesos específicos inferiores a UNO (1,000);
+  2.7.            los hidrómetros necesarios para medir el peso específico de otros líquidos a
+         bordo;
+  2.8.         papel cuadriculado para trazar los momentos escorantes en función de las
+         tangentes;
+  2.9.            una regla para trazar en el plano de formas la flotación que se haya determinado;
+  2.10. UN (1) cuaderno para registrar los datos;
+  2.11. UN (1) dispositivo a prueba de explosivos para comprobar la presencia de suficiente
+        oxígeno y la ausencia de gases letales en tanques y otros espacios cerrados, tales
+        como coferdanes y espacios perdidos;
+  2.12. UN (1) termómetro; y
+  2.13. tubos estabilizadores de columna (si es necesario).
+
+3. GUÍA DETALLADA PARA EL PROCEDIMIENTO DE PRUEBA.
+  El orden en que se realicen la prueba de estabilidad, la lectura del francobordo/calado y el
+  reconocimiento no afecta a los resultados. Si la persona encargada de realizar la prueba
+  tiene confianza en que los resultados del reconocimiento van a corroborar que el buque se
+  encuentra en un estado aceptable, y además existe la posibilidad de que el tiempo vaya a
+                                    Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+empeorar, se sugiere realizar primero la prueba de estabilidad y el reconocimiento a
+continuación. Si, por otra parte, esa persona no está segura de que el buque está
+suficientemente acabado para someterlo a la prueba, se recomienda realizar primero el
+reconocimiento, dado que los resultados del mismo pueden invalidar el resto de la prueba,
+independientemente de las condiciones meteorológicas. Es sumamente importante que todos
+los pesos, el número de personas a bordo, etc., permanezcan constantes durante toda la
+prueba.
+3.1.     Revista inicial y reconocimiento.
+       La persona responsable de la realización de la prueba de estabilidad debe subir a
+       bordo del buque con bastante antelación a la hora prevista para la prueba, a fin de
+       asegurarse de que el buque está debidamente preparado para ello. Si el buque de que
+       se trate es de gran tamaño, es posible que la revista inicial tenga que realizarse el día
+       anterior al de la prueba. A fin de garantizar la seguridad del personal que realice la
+       revista y con el fin de mejorar la documentación de los pesos y deficiencias objeto del
+       reconocimiento, la revista inicial la llevarán a cabo DOS (2) personas como mínimo. Se
+       debe comprobar que todos los compartimientos están abiertos, limpios y secos, que los
+       tanques están bien ventilados y desgasificados, que los objetos movibles o
+       suspendidos están sujetos y su posición registrada, que los péndulos están instalados
+       en su lugar, que los pesos se hallan a bordo y en su sitio, que se cuenta con una grúa
+       u otro medio para mover los pesos y que se dispone de los planos y el equipo
+       necesarios. Antes de comenzar la prueba de estabilidad, la persona que la realice
+       deberá:
+       .1.   tomar en consideración las condiciones meteorológicas. Los efectos adversos
+             combinados del viento, las corrientes y las olas pueden dificultar e incluso
+             invalidar la prueba de estabilidad por las razones siguientes:
+             1.1.1. imposibilidad de registrar con precisión los valores de francobordo y
+                     calado;
+             1.1.2. oscilaciones excesivas o irregulares de los péndulos;
+             1.1.3. variaciones de los momentos escorantes superpuestos que sean
+                    inevitables.
+                     En algunos casos, y a no ser que puedan mejorarse bastante las
+                     condiciones llevando el buque a un lugar más abrigado, tal vez sea
+                     necesario retrasar o aplazar la prueba. Antes de comenzarla, habrá que
+                     retirar del buque el agua de lluvia, la nieve o el hielo que se hayan
+                     acumulado en cantidades considerables. Si el mal tiempo puede
+                     detectarse con suficiente antelación y el pronóstico meteorológico no
+                     indica que vayan a mejorar las condiciones, se informará de ello al
+                     representante de la Prefectura Naval Argentina antes de que salga de su
+                     oficina con el fin de fijar otra fecha más conveniente;
+       .2.   realizar un reconocimiento general rápido del buque asegurándose de que el
+             acabado de su construcción está lo suficientemente avanzado como para llevar a
+             cabo la prueba, y verificar que todo el equipo se halla en su lugar. En todo
+             procedimiento de prueba que haya que presentar a la Prefectura Naval Argentina
+             se incluirá una estimación de los elementos que quedan por instalar en el
+             momento de realizar la prueba. Ello permitirá al representante de la Prefectura
+             Naval Argentina notificar al astillero/Ingeniero Naval si, en su opinión, el buque
+             no va a estar lo suficientemente terminado para someterlo a la prueba y, por
+             consiguiente, hay que aplazarla. Si la condición del buque no queda
+             exactamente reflejada en el procedimiento de prueba y en el momento de
+             realizarla el representante de la Prefectura Naval Argentina considera que el
+             estado del buque no permite llevarla a cabo con precisión, dicho representante
+             podrá negarse a aceptar tal prueba y exigir que se realice en fecha posterior;
+       .3.   entrar en todos los tanques vacíos tras comprobar que están bien ventilados y
+             desgasificados, asegurándose de que están secos y limpios. Verificar que los
+             tanques que se suponen llenos hasta los reboses están efectivamente llenos y
+                                 Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+          sin bolsas de aire. La cantidad prevista de líquidos durante la prueba debe ser
+          incluida en el procedimiento que hay que presentar a la Prefectura Naval
+          Argentina;
+    .4.   efectuar un reconocimiento completo del buque para determinar todos los
+          elementos que hay que añadir, retirar o cambiar de lugar para que el buque
+          quede en rosca. Cada elemento debe quedar claramente señalado por su peso y
+          por las posiciones vertical y longitudinal de su centro de gravedad. Si fuese
+          necesario, también se registrará la coordenada transversal. Los pesos de
+          prueba, péndulos, equipo provisional y madera de estiba, así como las personas
+          que haya a bordo durante la prueba de estabilidad, se cuentan entre los pesos
+          que hay que retirar para obtener la condición de buque en rosca. La persona
+          encargada de calcular las características del buque en rosca a partir de los datos
+          obtenidos durante la prueba y el reconocimiento y/o la persona que revise la
+          prueba de estabilidad tal vez no estén presentes durante la prueba misma y, por
+          tanto, han de poder determinar la situación exacta de los elementos a partir de
+          los datos registrados y de los planos del buque. Todo tanque que contenga
+          líquido debe ser sondado con precisión y las lecturas quedarán registradas;
+    .5.   se reconoce que habrá que estimar el peso de algunos elementos que haya a
+          bordo o que vayan a ser añadidos. Si ello es necesario y para mayor seguridad,
+          convendrá estimar dichos pesos por exceso o por defecto, según sea el caso,
+          como se indica a continuación:
+          5.1.1. al estimar los pesos que vayan a añadirse:
+                  .1. estimar por exceso los elementos que vayan a colocarse en un lugar
+                      alto del buque; y
+                  .2. estimar por defecto los elementos que vayan a colocarse en un lugar
+                      bajo del buque;
+          5.1.2. al estimar pesos que vayan a retirarse:
+                  .1. estimar por defecto los elementos que vayan a retirarse de un lugar
+                      alto del buque; y
+                  .2. estimar por exceso los elementos que vayan a retirarse de un lugar
+                      bajo del buque;
+          5.1.3. al estimar los pesos que vayan a cambiarse de lugar:
+                  .1. estimar por exceso los elementos que vayan a desplazarse hacia un
+                      lugar más alto del buque; y
+                  .2. estimar por defecto los elementos que vayan desplazarse hacia un
+                      lugar más bajo del buque.
+3.2. Lecturas de francobordo/calado.
+    .1.   Las lecturas de francobordo/calado se toman para establecer la posición de la
+          flotación y determinar a su vez el desplazamiento del buque en el momento de
+          realizar la prueba de estabilidad. Se recomienda tomar por lo menos CINCO (5)
+          lecturas de francobordo en cada banda del buque, aproximadamente a intervalos
+          iguales, o bien tomar la lectura de todas las marcas de calado (a proa, en los
+          medios y a popa) en cada banda del buque. Hay que tomar las lecturas de las
+          marcas de calado para facilitar la determinación de la flotación definida por las
+          lecturas de francobordo o para verificar la posición vertical de las marcas de
+          calado en los buques en que no se haya confirmado la escala de calados.
+          Conviene marcar claramente la posición en que se haya tomado cada una de las
+          lecturas de francobordo. También se debe determinar con exactitud y registrar la
+          posición longitudinal de esos puntos a lo largo del buque, ya que el puntal de
+          trazado en cada uno de ellos hay que obtenerlo del plano de formas. En todas
+          las lecturas de francobordo se adjuntará una anotación que aclare si en la
+          medición se ha incluido la brazola, en la que conste la altura de ésta.
+                                  Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+    .2.   Las lecturas de calado y francobordo se deben tomar inmediatamente antes o
+          inmediatamente después de realizar la prueba de estabilidad. Mientras se toman
+          dichas lecturas, los pesos de prueba habrán de estar en su lugar a bordo, y todo
+          el personal que vaya a permanecer a bordo durante la prueba, concretamente
+          las personas encargadas de tomar las lecturas de los péndulos, se hallarán en el
+          lugar designado. Esto reviste especial importancia en los buques pequeños. Si
+          se toman las lecturas después de la prueba, se mantendrá al buque en las
+          mismas condiciones que durante la prueba. En buques pequeños tal vez sea
+          necesario contrarrestar los efectos de escora y asiento ocasionados por las
+          personas encargadas de medir el francobordo. De ser posible, las lecturas se
+          tomarán desde un bote pequeño.
+    .3.   Se dispondrá de UN (1) bote para tomar las lecturas de francobordo y las marcas
+          de calados. Dicho bote tendrá UN (1) francobordo bajo que permita tomar las
+          lecturas con precisión.
+    .4.   En ese momento se debe determinar el peso específico del agua en que flota el
+          buque. Conviene tomar las muestras a suficiente profundidad para asegurarse
+          de que son representativas del agua en que flota el buque y no simplemente del
+          agua de la superficie, que podría estar mezclada con agua dulce procedente de
+          descargas o de la lluvia. En la muestra de agua se colocará UN (1) hidrómetro
+          que lea y registre el peso específico. En buques de gran tamaño se recomienda
+          tomar muestras de agua a proa, en los medios y a popa, y calcular la media de
+          las lecturas. Si el buque es pequeño, UNA (1) sola muestra tomada en los
+          medios es suficiente. Se tomará la temperatura del agua y, si es necesario, se
+          corregirá el valor medido del peso específico cuando exista desviación del valor
+          normal. No es preciso corregir el peso específico del agua si éste se determina
+          en el lugar donde se realiza la prueba. La corrección es necesaria si el peso
+          específico se mide cuando la temperatura de la muestra es diferente a la del
+          agua en el momento de realizar la prueba (por ejemplo, si el peso específico se
+          determina en la oficina).
+    .5.   La lectura de una determinada marca de calado puede sustituirse por UNA (1)
+          lectura de francobordo dada en la misma posición longitudinal, si se ha verificado
+          que la altura y posición de la marca son precisas mediante un reconocimiento de
+          la quilla estando el buque en dique seco.
+    .6.   A fin de mejorar la precisión de las lecturas de francobordo/calado pueden
+          utilizarse dispositivos, tal como un tubo estabilizador de columna, que permitan
+          amortiguar el movimiento de las olas.
+    .7.   Las dimensiones que figuran en el plano de formas de un buque son
+          generalmente de trazado. En el caso del puntal, la distancia se mide desde el
+          interior del forro del fondo hasta el interior de las chapas de cubierta. Al trazar la
+          flotación del buque en el plano de formas habrá que convertir las lecturas de
+          francobordo en calados de trazado. De igual modo, antes de trazar las lecturas
+          de las marcas de calado habrá que convertir los valores tomados fuera de forros
+          (hasta la cara inferior de la quilla) en valores de trazado (hasta la cara superior
+          de la quilla). Habrá que resolver toda discrepancia entre las lecturas de
+          francobordo y las de calado.
+    .8.   El calado medio (la media de las lecturas de babor y estribor) se calcula para
+          cada uno de los puntos en que se toman lecturas de francobordo/calado,
+          trazándolo seguidamente en el plano de formas o en el perfil exterior del buque
+          para comprobar que todas las lecturas son coherentes y que con ellas puede
+          definirse la flotación correcta. El trazo resultante habrá de dar una línea recta o
+          bien una línea de flotación con quebranto o con arrufo. De no haber coherencia
+          entre las lecturas obtenidas, tomarán de nuevo las medidas de
+          francobordo/calado.
+3.3. Prueba de estabilidad.
+    .1.   Antes de proceder a mover los pesos, se deben efectuar las siguientes
+          operaciones:
+                                   Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+            .3.1.1. se comprobarán los medios de amarre para cerciorarse de que el buque
+                     flota libremente. (Esta operación se realizará inmediatamente antes de
+                     tomar cada una de las lecturas de los péndulos);
+            .3.1.2. se medirán y registrarán las longitudes de los péndulos. Éstos deberán
+                    estar alineados de tal manera que cuando el buque escore, el alambre
+                    quede tan cerca como sea posible del listón transversal para poder
+                    tomar las lecturas con precisión, pero sin tocarlo. La figura A1-2.4.6.
+                    ilustra una disposición normal satisfactoria;
+            .3.1.3. se marcará la posición inicial de los pesos en la cubierta, por ejemplo,
+                    trazando su contorno;
+            .3.1.4. se comprobará que los medios de comunicación son adecuados; y
+            .3.1.5. se verificará que todo el personal está en su lugar.
+.2.   En el transcurso de la prueba se deben ir trazando las lecturas para asegurar que se
+      obtienen datos aceptables. Generalmente, la abscisa del gráfico es el momento
+      escorante W(x) (peso multiplicado por distancia x) y la ordenada es la tangente del
+      ángulo de escora (deflexión del péndulo dividida por su longitud). La línea resultante no
+      tiene que pasar necesariamente por el origen o por ningún otro punto en particular, ya
+      que ningún punto es más significativo que cualquier otro. Para trazar la línea recta se
+      realiza a menudo un análisis de regresión lineal. Los movimientos de pesos que se
+      indican en la figura A1-4.3.2-1. ofrecen una buena dispersión de puntos en el gráfico
+      resultante.
+
+
+
+
+                                         Figura A1-4.3.2-1.
+             El trazado de todas las lecturas de cada uno de los péndulos durante la prueba
+             de estabilidad facilita la detección de mediciones erróneas. Dado que (W)(x)/tan
+             φ debe ser constante, la línea trazada debe ser recta. Si ése no es el caso, es
+             muy posible que el buque esté sometido a otros momentos durante la prueba.
+             Dichos momentos deben ser identificados y hay que corregir la causa y repetir
+             los movimientos hasta lograr una línea recta. Las figuras A1-4.3.2-2. a A1-4.3.2-
+             5. ilustran ejemplos de cómo detectar algunos de dichos momentos durante la
+             prueba y ofrecen la solución recomendada en cada caso. Por sencillez, en los
+             gráficos sólo se muestra el promedio de las lecturas.
+                             Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+
+
+.3.   Una vez que todo el equipo y las personas estén en su lugar, se obtendrá la
+      posición inicial y se realizará el resto de la prueba cuanto antes, manteniendo la
+      precisión y siguiendo los procedimientos debidos, a fin de reducir al mínimo la
+      posibilidad de que cambien las condiciones meteorológicas durante la prueba.
+.4.   Antes de tomar las lecturas de los péndulos, cada una de las personas
+      encargadas de tomarlas informará al puesto de control cuando el péndulo se
+      haya estabilizado. Seguidamente, desde el puesto de control se dará el aviso de
+      "preparados" y a continuación la orden de "marcar". Tras recibir esta orden, se
+      marcará el listón de cada uno de los péndulos en el punto en que quede el
+      alambre. Si el alambre continuara oscilando ligeramente, se marcará el punto
+      medio de las oscilaciones. Si una de las personas encargadas de los péndulos
+      estima que una de las lecturas no es fiable, informará de ello al puesto de control
+      y se repetirán las lecturas en ese punto en todos los péndulos. Del mismo modo,
+      si en el puesto de control se pone en duda la precisión de una lectura, se
+      tomarán de nuevo las lecturas en todos los péndulos. En el listón, junto a la
+      marca, se anotará el número que corresponda al movimiento de pesos, como por
+      ejemplo, CERO (0) para la posición inicial y de UNO (1) a SIETE (7) para el resto
+      de los movimientos.
+.5.   Cada movimiento de pesos se efectuará en la misma dirección, transversalmente
+      por lo general, con objeto de que no cambie el asiento del buque. Después de
+      cada movimiento de pesos se medirá la distancia que se ha desplazado el peso
+      (de centro a centro) y se calculará el momento escorante multiplicando dicha
+      distancia por la magnitud del peso desplazado. La tangente en cada péndulo se
+      calcula dividiendo la deflexión por la longitud del péndulo. Las tangentes
+      obtenidas se trazarán en el gráfico. Si concuerdan en general los valores de la
+      tangente de φ de todos los péndulos, puede trazarse la media de las lecturas de
+      los péndulos en lugar de trazar cada una de ellas.
+                            Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+.6.   Los datos de la prueba se registrarán en las hojas de datos que se indican en
+      Anexo al presente Agregado. El representante de la Autoridad Marítima que la
+      supervisa y la persona responsable de la prueba, firmarán cada una de las hojas
+      de datos para indicar que están de acuerdo con los datos registrados.
+                                                                          Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+
+
+                        AUTORIDAD MARÍTIMA
+
+
+
+               DIRECCIÓN DE POLICÍA DE SEGURIDAD DE LA NAVEGACIÓN - DEPARTAMENTO TÉCNICO DE LA
+                                                  NAVEGACIÓN
+
+
+    1-                                                               INFORMACION GENERAL
+                 Nombre del Buque:
+         1.1     Nro. Matrícula:
+                 Tipo de Buque, Servicio y Explotación Específica:
+                 Lugar de Ejecución:
+                 Fecha de Ejecución:
+                 Tiempo:
+         1.2     Mar:
+                 Dirección del Viento:
+                 Intensidad del Viento:
+                 Peso específico del agua:
+                 Profesional Responsable:
+         1.3
+                 Inspector presente:
+
+    2-                                                    DIMENSIONES PRINCIPALES
+                 Eslora Total………………………………..                                  Lt=                       m
+                 Eslora entre Perperpendiculares                             Lpp=                      m
+                 Manga máxima moldeada…………                                   B=                        m
+                 Puntal de Trazado……………………..                                 D=                        m
+                 Asiento de Proyecto………………….                                 a=                        m
+                 Altura de quilla………………………….                                 q=                        m
+
+3- EJECUCION DE LA PRUEBA DE ESTABILIDAD
+
+  3.1    Sobre la figura se indicaran los puntos donde se toman los FB a proa, popa y centro
+
+
+
+
+         3.2.1                                              Francobordos
+                       Proa………………………..                           FPr:                    m
+                       Centro Estribor……….                      FCe:                     m
+                       Centro Babor…………..                       FCb:                     m
+                       Popa………………………..                          FPp:                     m
+
+         3.2.2                                                  Calados                                    Diferencia de Calado (m)
+                       Proa………………………..                            dPr:                   m                      t=             0
+                       Medio……….                                 dCe:                    m
+                       Popa………………………..                           dPp:                    m
+
+
+
+
+         3.3                                 Valor absoluto del asiento
+                   T = (dpo - dpr) - a =                   0                  m
+
+
+
+         3.4       Desplazamiento, en KN, con calados derechos, deducidos de las
+                   C.Hidrostáticas y Corregido por el peso específico del agua, si corresponde;
+                      Δ=                    t          0            kN
+
+
+         3.5                                                   Péndulos
+                         Numero                        Longitud (mm)                       Ubicación
+                             I
+                            II
+                           III
+                                                          Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+
+3.6                                        Pesos escorantes
+                                                Peso                           Ubicación
+              Denominación
+                                           (t)         (kN)          Vert. A LB (m)      Hor. A S.M (m)
+
+                 Grupo A                                 0
+                 Grupo B                                 0
+                 Grupo C                                 0
+                 Grupo D                                 0
+                 Totales                               0,00
+
+3.7                                         0            t
+       Lastre Permanente:
+                                            0           kN
+
+3.8                                               Pesos Ajenos al Buque
+                                        Pesos                Ubicación                   Momento         Momento
+            Detalle         Pesos (t)
+                                         (kN)     Vert.a LB.(m)    Horiz. A (m)         Vertical(kNm) Horizontal (kNm)
+          Peso Escor.                     0,00                                               0,00           0,00
+                                           0                                                 0,00           0,00
+                                           0                                                 0,00           0,00
+                                           0                                                 0,00           0,00
+            Persona                        0                                                 0,00           0,00
+            persona                        0                                                 0,00           0,00
+            Totales                     0,000                                                0,000          0,000
+
+
+
+3.9                                                                                   Estado de Tanques
+                                 Volumen                     P. Especifico                   Peso                 Ubicación             Momento     Momento Mto Inercia
+            Tanque
+                                   (m³)                        (kN/m³)                       (kN)       Vert.a LB.(m)     Horiz. A(m)   Vert.(kNm) Horiz.(kNm) (m4)
+                                                                                             0,00                                            0         0,00
+                                                                                             0,00                                            0         0,00
+                                                                                             0,00                                            0         0,00
+                                                                                             0,00                                            0         0,00
+                                                                                             0,00                                            0         0,00
+                                                                                             0,00                                            0         0,00
+            Totales                                                                          0,00                                          0,000      0,000    0,000
+
+
+
+3.10                                             Pesos faltantes al Buque
+                                        Pesos                Ubicación           Momento                   Momento
+            Detalle         Pesos (t)
+                                         (kN)      Vert.a LB.(m) Horiz. A SM(m) Vert. (KNm)               Horiz. (KNm)
+                                          0,00                                      0,00                      0,00
+                                          0,00                                      0,00                      0,00
+                                          0,00                                      0,00                      0,00
+                                          0,00                                      0,00                      0,00
+                                          0,00                                      0,00                      0,00
+                                          0,00                                      0,00                      0,00
+            Totales                        0                                        0,00                      0,00
+               Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+
+
+                                                                  Pendulo II
+                                           Mov.    Mto     Tangente x 10^6
+                                            Nº    (KNm)               recta    4%   -4%
+                                                          Medida
+                                                                     p/orig
+                                            0       0        0                 0     0
+                                            1       0                          0     0
+                                            2       0                          0     0
+                                            3       0                          0     0
+                                            4       0                          0     0
+                                            5       0                          0     0
+                                            6       0                          0     0
+                                            7       0                          0     0
+                                            8       0                          0     0
+
+
+
+
+                        Pendulo III
+Mov.    Mto      Tangente x 10^6
+ Nº    (KNm)                recta     4%           -4%
+                Medida
+                           p/orig
+ 0       0         0                  0             0
+ 1       0         0                  0             0
+ 2       0         0                  0             0
+ 3       0         0                  0             0
+ 4       0         0                  0             0
+ 5       0         0                  0             0
+ 6       0         0                  0             0
+ 7       0         0                  0             0
+ 8       0         0                  0             0
+                                                    Anexo Nº 1 al Agregado Nº 1 a la Ordenanza Nº 2/16
+
+
+
+
+ 4 - De los atributos de Carena, obtener la
+4 - informacion
+      De los atributos   de Carena,
+                   a l calado medioobtener la
+                                    de Prueba
+     informacion   a l calado medio
+       Calado Medio:            0   de Prueba
+                                         m
+       Calado
+       AsientoMedio:
+                a L.B:          00       mm
+       Asiento   a L.B:
+        Vol. Carena:              0      mm
+        Vol. Carena:
+         Desplaz.:                       kNm
+          Desplaz.:
+             KB:                         mkN
+             KB:
+            BMt:                         mm
+            BMt:
+             XB:                         mm
+             XB:                           m
+
+       Altura Metácentrica                                     Sup. Libres
+     GM=     (1/(Gra*D)+Corre) =                   J=               0             m4
+     GM=               m                         Correc.=                         m
+
+    Altura del Centro de Gravedad                 Posicion Long. Del centro de gravedad
+        KG = KB+BM-GM                              XG =              0              m
+        KG =              m
+
+
+                           Cálculo de Desplazamiento de Buque Vacio
+
+                            Peso        Ord.      Mto           Abscisa         Mto.
+          Detalle
+                            (kN)        LB.       Vert.          a SM         Horizontal
+     Buque en Prueba        0,000
+       Pesos Ajenos         0,000
+         Tanques            0,000
+      Pesos Faltantes       0,000
+                            0,000
+
