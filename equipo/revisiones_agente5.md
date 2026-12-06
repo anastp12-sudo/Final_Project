@@ -147,3 +147,18 @@ Convenciones: "Ref. ext." = referencia no incluida en `fuentes/`, citada de memo
 - **Incoherencias A3**: ángulo de ESC_SM 48,4 / 49,6 / 50 / 56° (N-02); viga 0,075 vs 0,09 m (N-25); notas "brazola 450" de ESC_POP/ESC_AUX vs R-12 (N-37); tramos de pasamanos (N-23).
 - Las referencias externas (ISO 14122-3/-4, ISO 15085, ISO 12217/11812, SOLAS/HSC, MLC) no están en `fuentes/`: se pide al Agente 2 incorporarlas (en especial ISO 14122-3 y HSC Code cap. 4 y 7) antes de citarlas en el informe.
 - Estado de todas las filas N-xx: abierto.
+
+## Revisión final C0 v13 (2026-12-06)
+Alcance: `informe_C0.md/.docx`, 4 planos (DXF abierto con ezdxf, PDF/PNG: AG y líneas vistos), `modelo/` (LEEME, `valores_finales_C0.md`, verificaciones), contra la consigna C0, A3/A4 (cierre v13) y la regla R². Método: cruce de cifras clave (Δ 32,91 / 32,48 / 29,24 t; T 0,952; rosca 27,11 t; DW 5,80 t; LCG 8,193; KG 1,787; GMt 2,60/2,73; MCR 2×551 kW; P_B 868 kW; 10,46 L/MN; 4 315 L; 413/344 MN; 142 verificaciones = 129/12/1) entre informe .md, .docx, cuadros de planos y `valores_finales_C0.md`: **coinciden**. Residuos v11/v12 (34,88 t, 0,430 Lw, 2,935 t, 1,6 p_c, 519 kW, 4 083 L) solo aparecen rotulados (tablas de variantes, Anexos F/G, historia). Regresiones: tabla 2.2 con R², n, σ y rango, rotulada "REFERENCIA / ORDEN DE MAGNITUD"; solo Lw–LOA (R² 0,93, n 12) supera 0,8 y se usa como respaldo. R-01, R-05, R-06, R-14 (spot-check) y el índice con páginas quedaron resueltos; el resto de R-xx/N-xx de la ronda 1 no se re-auditó uno por uno (estados de ronda 1 sin tocar).
+Resultado: **0 bloqueantes, 1 mayor, 5 menores.**
+
+| ID | Ubicación | Problema | Corrección solicitada | Severidad | Estado |
+|---|---|---|---|---|---|
+| V13-01 | Carátula (.md y .docx) | Quedan marcadores "[completar apellido y legajo]" y "[completar universidad, cátedra y docentes]"; fecha de emisión 5-dic y "Versión 5" no reflejan el cierre v13 de hoy. | La alumna completa los datos de cátedra/legajo; A5 actualiza fecha/versión. | mayor (entrega) | abierto |
+| V13-02 | Plano AG, cuadro de características | "KMt sin asiento 4,390 m" sin aclarar que es de plena carga; el plano de líneas y `valores_finales_C0.md` dan 4,441 m (T 0,98 m). Informe 2.10 sí lo explica. | Rotular "KMt (plena carga) 4,390 m; a T 0,98 m: 4,441 m". | menor | abierto |
+| V13-03 | Plano AG, nota 7 | Texto recortado en el margen derecho ("E4: panel desmon…"); rótulos de perfil/cubierta de cuerpo muy chico y solapados en PNG. | Cortar la nota en dos líneas; subir altura de texto. | menor | abierto |
+| V13-04 | Plano de líneas | Recuadro "Datos de forma": la línea de condición de diseño desborda el marco; rótulos superpuestos en proa del plano de cuadernas (#40, B0.5/B1.0), observación R-22 sin resolver. | Ajustar ancho del marco y separar rótulos. | menor | abierto |
+| V13-05 | Informe 2.8/5 y `valores_finales_C0.md` (MCR, consumo) | Savitsky acotado declara ±20–30 %: es método de base física (admisible), pero MCR 2×551 kW y 10,46 L/MN se presentan como valores adoptados sin rótulo explícito "orden de magnitud ±30 %" en las tablas resumen (solo en Anexo/notas). | Agregar el rótulo y la banda en la tabla resumen. | menor | abierto |
+| V13-06 | `modelo/LEEME.md`, informe Resumen | No hay modelo Maxsurf (.msd/.max); se entrega DXF de curvas + CSV, con la sustitución explicada. Sin superficie ni IGES. | Mantener nota; la alumna debe armar el loft en Maxsurf o aceptar el sustituto con el docente. | menor (limitación declarada) | abierto |
+
+Checklist consigna C0: 1.a–d cumple; 2 (regresiones+cálculo, coeficientes, LCB, KG, potencia, pesos, calado) cumple; 3 cumple con sustituto Maxsurf (V13-06); 4 (AG DXF+PDF, escala humana, niveles de piso, escaleras, tanques/espacios) cumple.
