@@ -1692,3 +1692,36 @@ Script `calculos/agente3/c1_145_revision_averia.py` (casco propio de A3, sin el 
 - **Confirmo lo pedido (A4-114 (3)):** (i) **Largos de péndulo:** P3 = 3,0 m es el mínimo recomendado por la 2/16 (≥ 3 m) y da 17,9 cm; P1 4,6 m y P2 3,9 m **no los verifiqué contra la altura libre de la cabina** (A3 tiene h_neta de E1–E4 de 1,4–2,1 m, pero no la altura vertical disponible entre piso de cabina y techo para colgar un péndulo de 4,6 m): **pendiente A3 (verificar con el AG)**; mientras tanto, la prueba es válida con 2 péndulos de ≥ 2,45 m (mínimo para 15 cm a 3,5°) y 3 de ≥ 3 m recomendado. (ii) ESC_SM deja pasar los péndulos con los técnicos fuera del hueco (x 8,6/9,8/11,0 con y +0,6/−0,6/0): ✓ el hueco es |y| < 0,35 en x 6,5–9,0.
 - **A4-114 (aplicabilidad)** ✓ cerrada (A3-146). **A4-116 (pedidos a A2/alumna):** los hago míos (1/16 Ag. 2 3.5; figura HSC 2.6.8.1; arqueo; manual de operación) + **ficha del motor/silenciador (contrapresión, Ø de escape, temperatura de pared)** para A3-147.
 - Estado general: **sin desacuerdos abiertos** salvo el de 0,3 m en el Hs post-avería (A3-146), a resolver en la ronda 2.
+
+---
+# C2 ronda 1 (A3-149…152): diámetro máximo, motor/reductor reales, soporte-ejes-timón
+Scripts: `calculos/agente3/c2_149_diametro_max.py`, `c2_150_motor_reductor.py`, `c2_151_soporte_ejes_timon.py`, `c2_152_esquema_dimensional.py` → `calculos/agente3/salida_c2/` (txt/json/csv, `C2_esquema_dimensional.dxf`, `esq_helice_{perfil,popa,planta,conjunto}.png`). Base: C0 v13, C1 (A4 `condiciones_motor.json`: L0, C1–C8, E). Regresiones: ninguna (R² n/a). Todo = **propuesta** hasta revisión de A4. No se tocó C0 ni archivos de A4.
+
+## A3-149 | C2.3.1 / R3 | Diámetro máximo alojable (sin túnel, ejes inclinados) — propuesta
+- Método validado: huelgo punta–casco 3D (círculo del disco ⟂ eje vs malla de casco.py) reproduce A3-59 (hub z 0,152, D 0,90: 0,180 m = 0,200 D; ε 7,79°; ψ 13,7° con τ 3,89°).
+- Flotación local en x 1,30 (Tm + (Lw/2−x)·tan asiento): C1 0,981; C5 0,876; C7 **0,853 (peor)**; L0 0,858. Cobertura de D 0,90 (hub 0,152): C1 0,383 m = 0,43 D; C5 0,31 D; **C7 0,255 m = 0,28 D**; L0 0,29 D (A7: 0,30 D llegada ≈ C5/C6 ✓; el peor caso real es C7 y baja de 0,30 D). Dinámica a 21 kn ≈ distancia fondo–punta 0,20 m = 0,23 D [EST, A4 verifica].
+- Regla geométrica: cobertura ≈ (z_fl − z_fondo)/D + huelgo/D ⇒ **bajar el hub (más huelgo) es lo que da cobertura**; a cambio suben calado navegacional, ε y ψ. Clara de Gerr (F19) 0,15–0,20 D no gobierna; entre hélices 2,9 D (≥0,5 D), punta–crujía 1,44 D, punta–pantoque 0,43 m.
+- **D máx. (hub libre; huelgo ≥ 0,20 D; ε ≤ 10°; Tnav(C1) ≤ límite [EST A3-48, 1,40 m ref. BWB])**: cobertura 0,5 D en C1: 0,86 / **0,93** / 1,00 m (Tnav 1,30/1,40/1,50; ψ 14,0/14,7/15,3°); 0,42 D en C1: 0,91/0,98/1,05; 0,30 D en C7: 0,90/0,97/1,05; 0,5 D en C7: 0,78/0,84/0,90.
+- **Propuesta:** máximo alojable **≈ 0,93 m (cota; 0,98 m solo aceptando 0,42 D y ψ 14,4°)**; **se mantiene D 0,90 m, hub z 0,152** (97 % de la cota; Tnav 1,278 m). Si A4 pide D > 0,90 (óptimo Bp–δ), cada +0,05 m de D exige bajar el hub 0,035 m: ε +0,35°, ψ +0,3°, Tnav +0,06 m, y no llega a 0,5 D en C7. Túnel/pocket sigue descartado (A4-32). Sensibilidad a |y| del hub: −0,1 m de y ⇒ hub −0,03 m, cobertura +0,03 m, ε +0,3°.
+- Esquema dimensional (perfil/popa/planta, DXF mm + PNG) listo para A5; **el perfil tiene cotas superpuestas: A5 debe reordenarlas.**
+
+## A3-150 | C2.6.2 anticipado | Compatibilidad con motor/reductor reales (F49/F50) — propuesta (A4 pesos/potencia)
+- ZF 2050 A (10°, 0,3111 kW/rpm cont.): cubre D16 MH 551 kW @1900 (591 kW, +7 %) y C18 D 577 kW @2100 (653 kW, +13 %). Relación 2,250 (especial) → 844 rpm (D16); 2,467 → 851 rpm (C18).
+- **Peso:** D16 + ZF = 1,97–2,10 t/línea ⇒ 3,95–4,20 t vs 2,958 t de C0: **+0,99…+1,24 t** (+3,0…3,8 % de Δ; 28–35 % del margen de 3,54 t); C18: 4,33–4,60 t ⇒ **+1,37…+1,64 t** (+4,2…5,0 %). Efecto en C1 (mismo centro x 7,75; z 1,299): LCG −0,013…−0,021 m, KG −0,014…−0,023 m, T +1,3…2,1 cm, trim ≈ 0 (≤0,06 cm). MCR requerida ≈ +3–5 % (995–1 015 kW vs 1 102 instalados; orden de magnitud, A4 recalcula). kg/kW 2,95–3,38 vs 2,4 supuesto (cocientes de ficha, no regresión).
+- **Ángulo:** el reductor da 10° entre eje de entrada y salida; con ε 7,85° de C0 el motor debe ir **2,15° con proa abajo** (límite de inclinación del motor: [NV]). Motor horizontal ⇒ ε 10,0°, brida +0,20 m, luz tapa–viga 0,012 m (**inviable**), ψ 15,6° (>15° Gerr [NV]). Intermedio (ε 9°, motor −1°): ψ 14,7°, luz 0,105 m. Con descenso real 0,25/0,30/0,38 m (NV): ε 9,25/8,71/7,85°. Los "6°" de A4-13 son anteriores; el ε vigente es 7,85°.
+- **Huella:** largo máx. conjunto 2,90 m (brida x 6,5 → BH3 −0,6 m; C0 2,5 m); ZF 0,589 m + motor [NV dimensiones]. Carter hasta semiancho 0,535 m (C0 0,30).
+- **Izado:** SWL ≥ 2 t/línea de A3-83 **no alcanza** (×1,25: D16 2,19 t, C18 2,44 t): subir a ≥ 2,5 t. Si el motor real es D16 MH, C0 se sostiene con 4 ajustes menores (peso, LCG/KG, ψ, SWL); **propuesta de impacto en C0: no reabrir mientras Δ < +5 % y A4 confirme MCR; decide A4**.
+- Pedidos a A2: dimensiones L×A×H, inclinación máx. de instalación y lado de servicio del D16 MH y C18; descenso (offset) del ZF 2050 A; peso húmedo.
+
+## A3-151 | Soporte, ejes, timón (geometría preliminar) — propuesta
+- Línea: hub (1,30; ±1,75; 0,152) → brida (6,5; ±1,10; 0,869), 5,29 m; sale del fondo en x 4,50 (y 1,35, z 0,593): tramo expuesto 3,25 m.
+- Eje d (fórmula tipo clase d = F(P/n·560/(Rm+160))^(1/3), **[NV: no está en fuentes/]**): 78 mm (551 kW, 850 rpm, Rm 600, F 100) ⇒ **adopto 80 mm preliminar**; par 6,19 kN·m, τ 62 MPa.
+- **Arbotante de C0 (x 2,40) deja voladizo de 1,12 m = 14 d: se propone acercarlo** (cara de popa del cojinete a 0,3 D de la maza, F19 lectura axial): centro x 1,82, voladizo 0,53 m (6,6 d), brazo 0,54 m, cojinete 4 d = 0,32 m. Entonces el vano al pasacasco es 2,72 m (34 d): n_crít. ≈ 1 286 rpm = 1,5 n_op (cota superior, sin masa de hélice; criterio 1,4 n_op [EST]) ⇒ **marginal: proponer 2.º apoyo intermedio ≈ x 3,1 (vanos 1,36 m, 6 n_op)** (resistencia añadida: A4). Opción C0 (x 2,40): vano 2,13 m cumple pero voladizo excesivo.
+- Timón: 1 por línea, mecha x 0,40 (C0), cuerda 0,40, compensación 25 % [EST], fondo = punta inferior de hélice (z −0,298), envergadura 1,13 m, **0,45 m² (2,4 % de Lw·T; referencia 1,5–2,5 %, orden de magnitud sin fuente)**; huelgo pala–timón 0,74 m = 0,82 D (≥0,15 D ✓; excesivo para efecto del chorro: alternativa mecha x 0,75 ⇒ 0,39 m = 0,43 D).
+- Pedido a A2: fuente de reglas de eje (IACS UR M68/clase) y de área de timón.
+
+## A3-152 | Esquema dimensional (insumo C2.3.3, A5) — propuesta
+Archivos en `calculos/agente3/salida_c2/`; unidades mm en el DXF, capas CASCO/FLOTACION/HELICE/EJE/ARBOTANTE/TIMON/COTAS/TEXTO.
+
+## Debate con Agente 4 (C2 ronda 1) — pedidos
+(1) Ratificar o objetar D 0,90/hub 0,152 y el criterio de cobertura peor caso C7 0,28 D (<0,30 D de A7); (2) aviso de ventilación/cavitación con cobertura dinámica ≈ 0,23 D; (3) recalcular pesos/MCR con motor+ZF (+1,0…1,6 t) y decidir si se reabre C0 (A4-95); (4) objetar o aceptar arbotante a x 1,82 + apoyo intermedio (resistencia de apéndices); (5) tau 3,89° y límite ψ 15° (Gerr, no verificado). Estado: esperando revisión.

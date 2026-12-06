@@ -1,0 +1,34 @@
+=== (1) Peso de motores+reductores: C0 vs fichas ===
+C0 v13: 2.958 t = 1 038 kW x (2,4 motor + 0,45 reductor) kg/kW (nota: usa 1 038 kW, no 1 102).
+kg/kW del D16 MH: 2.95-3.18 (RC 3.53); C18 D: 3.14-3.38; supuesto C0 2,4 (+23 % a +32 %). Pesos 'secos' [NV: confirmar con/sin fluidos].
+Base C0 (reproduccion): Delta 32.908 LCG 8.193 KG 1.787 -> R_tot 38.5 kN, PE 416 kW, MCR req. 965 kW
+D16MH KC 1624 + ZF2050A 350       : grupo 3.95 t (+0.99 t, +33 %), sin margen 15 %; Delta 33.90 t (+3.0 %), LCG 8.180 (d -0.013 m), KG 1.773 (d -0.014), R 39.7 kN (+3.1 %), MCR req. 994 kW (+3.1 %)
+D16MH HE 1750 + ZF2050A 350       : grupo 4.20 t (+1.24 t, +42 %), sin margen 15 %; Delta 34.15 t (+3.8 %), LCG 8.177 (d -0.016 m), KG 1.769 (d -0.018), R 40.0 kN (+3.9 %), MCR req. 1002 kW (+3.9 %)
+D16MH RC 1945 + ZF2050A 350       : grupo 4.59 t (+1.63 t, +55 %), sin margen 15 %; Delta 34.54 t (+5.0 %), LCG 8.172 (d -0.021 m), KG 1.764 (d -0.023), R 40.5 kN (+5.1 %), MCR req. 1014 kW (+5.1 %)
+Cat C18 1814-1950 + ZF2050A       : grupo 4.60 t (+1.64 t, +56 %), sin margen 15 %; Delta 34.55 t (+5.0 %), LCG 8.172 (d -0.021 m), KG 1.764 (d -0.023), R 40.5 kN (+5.1 %), MCR req. 1014 kW (+5.1 %)
+Si el margen de diseno de 15 % (3,54 t) se aplica tambien al peso nuevo: +1,15 x dW. El margen de 15 % ya absorbe hasta 3,54 t de omisiones: la rosca 27,11 t NO cambia si se acepta que el margen cubra el aumento (decision de A3/alumna; el criterio A4-07 'modo SUMA' manda sumar el peso real y recalcular el margen).
+
+=== (2) Reductor ZF 2050 A (10 gr) vs ZF 665 (6 gr) de C0 ===
+C0: eje a 7,85 gr (angular, descenso 0,38 m [EST]); 'ZF 665' no esta en F50 (familia no verificada). ZF 2050 A (tds/197): angulo 10 gr fijo respecto del eje del motor.
+Para eps = 7,85 gr el motor debe inclinarse 2,15 gr en el sentido que reduce el angulo de salida (eps_ef = 10 gr - inclinacion del motor): permitido por el fabricante del motor [NV: limite de inclinacion longitudinal del D16 MH]; si no, eps = 10 gr:
+  eps  7.85 gr (psi 13.7 gr): R_tot 38.53 kN (Savitsky: efecto de eps sobre R despreciable); eta_o -0.00 % x ... = 0.00 % [EST A4-30 0,25 %/gr]
+  eps 10.00 gr (psi 15.8 gr): R_tot 38.37 kN (Savitsky: efecto de eps sobre R despreciable); eta_o -0.54 % x ... = 0.54 % [EST A4-30 0,25 %/gr]
+Capacidad ZF 2050 A (F50: kW/rpm Medio 0,3771, Continuo 0,3111): a 1 900 rpm Medio 716 kW, Continuo 591 kW vs 551 kW del D16 MH: margen 7 % (continuo) y 30 % (medio). Cumple. rpm entrada max 2 100 continuo (D16: 1 900 OK).
+Relaciones ZF 2050 A (std 1,763; 2,029; 2,467; 'especial' 1,267; 1,512; 2,250): a 1 900 rpm -> helice 770 rpm (2,467), 844 rpm (2,250 *especial*), 936 rpm (2,029). C0 supuso 850 rpm con i ~ 2,5 y motor a 2 100 rpm: con el D16 MH a 1 900 rpm la relacion estandar da 770 rpm (-9,4 %): el optimo de helice (A4-30: 800-850 rpm, D 0,90) se desplaza -> C2.4 con D 0,95-1,0 o i 2,25 (especial, plazo/costo [NV]).
+Par de entrada a 551 kW y 1 900 rpm: 2769 N.m; salida a 844 rpm con i 2,25: 6234 N.m (a 770 rpm: 6833 N.m).
+
+=== (3) MCR requerida: efecto combinado de P = eta_H eta_R, eta_o y rating (potencia al freno por motor; 4.11 = 90 % de MCR) ===
+Delta t eta_o P=nHnR | MCR req total kW | vs 2x551 = 1 102 | vs 2x516 = 1 032 (rating continuo, [NV: F49 'RC: 516'])
+  32.91  0.58   1.00 |              965 |  -12.5 % (cubre) |   -6.5 % (cubre)
+  32.91  0.58   0.93 |             1037 |   -5.9 % (cubre) |   +0.5 % (NO cubre)
+  32.91  0.58   0.88 |             1096 |   -0.5 % (cubre) |   +6.2 % (NO cubre)
+  32.91  0.62   1.00 |              902 |  -18.1 % (cubre) |  -12.6 % (cubre)
+  32.91  0.62   0.93 |              970 |  -12.0 % (cubre) |   -6.0 % (cubre)
+  32.91  0.62   0.88 |             1025 |   -6.9 % (cubre) |   -0.6 % (cubre)
+  34.00  0.58   1.00 |              997 |   -9.5 % (cubre) |   -3.4 % (cubre)
+  34.00  0.58   0.93 |             1072 |   -2.7 % (cubre) |   +3.9 % (NO cubre)
+  34.00  0.58   0.88 |             1133 |   +2.9 % (NO cubre) |   +9.8 % (NO cubre)
+  34.00  0.62   1.00 |              933 |  -15.3 % (cubre) |   -9.6 % (cubre)
+  34.00  0.62   0.93 |             1003 |   -9.0 % (cubre) |   -2.8 % (cubre)
+  34.00  0.62   0.88 |             1060 |   -3.8 % (cubre) |   +2.7 % (NO cubre)
+MCR_adoptada = P_B,calma x 1,15 (servicio) / 0,90 (Ord. 4.11). P = 0,88: NPL (A4-121); 1,00: C0; 0,93 intermedio. eta_o 0,58 (C0) o 0,62 (objetivo A4-07), a verificar con B-series en C2.4.

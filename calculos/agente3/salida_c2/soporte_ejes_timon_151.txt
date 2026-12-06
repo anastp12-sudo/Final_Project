@@ -1,0 +1,30 @@
+A3-151 | Linea de ejes, arbotante y timon (preliminar). Eje: hub [1.3, 1.75, 0.152] -> brida [6.5, 1.1, 0.8688]; L3 5.289 m; eps 3D 7.79 gr; plan (toe-out) 7.13 gr
+Salida del eje por el fondo (eje sobre el forro): s 3.250 m desde el hub, x 4.50 y 1.35 z 0.593 (A3: x 4,50). Tramo expuesto = 3.25 m = 41 d (d 0,080)
+
+Diametro minimo del eje de cola (predimensionado) d = F k (P/n * 560/(Rm+160))^(1/3) [mm; P kW; n rpm; Rm MPa; F 100 (diesel con reductor), k 1,0 (macizo)]  -- [NV: formula tipo IACS UR M68 / reglas de clase, NO esta en fuentes/: pedido a A2; resultado preliminar]
+   Rm 500 MPa, F 95: d = 77.8 mm
+   Rm 500 MPa, F 100: d = 81.9 mm
+   Rm 600 MPa, F 95: d = 74.3 mm
+   Rm 600 MPa, F 100: d = 78.2 mm
+   Rm 700 MPa, F 95: d = 71.3 mm
+   Rm 700 MPa, F 100: d = 75.0 mm
+Adoptado preliminar (propuesta): d = 80 mm (Rm >= 600 MPa, F 100: 78,1 mm). Par en la helice 6.19 kN.m; tension de corte nominal 61.6 MPa (Rm 600: 10 % de Rm/ (sin factores de concentracion)). Material: acero inox. dúplex/Aquamet [EST].
+
+Velocidad critica lateral (viga apoyada-apoyada, EI 4.02e+05 N.m2, m' 39.5 kg/m; sin helice ni acople: cota superior [EST]); criterio de trabajo: n_c >= 1,4 n_op = 1190 rpm [EST, sin fuente]; L max = 2.83 m
+  S0 C0 v13: arbotante x 2,40 + pasacasco x 4,50      : x arbotante 2.40 (s 1.12); voladizo helice-cojinete 1.12 m = 14.0 d; vano arbotante-pasacasco 2.13 m = 27 d; n_c(vano) = 2094 rpm = 2.46 n_op
+  S1 arbotante pegado a la helice (0,3 D axial)       : x arbotante 1.82 (s 0.53); voladizo helice-cojinete 0.53 m = 6.6 d; vano arbotante-pasacasco 2.72 m = 34 d; n_c(vano) = 1286 rpm = 1.51 n_op
+  Con 2 vanos iguales entre el arbotante (s 0.53) y el pasacasco: vano 1.36 m = 17 d; n_c 5142 rpm = 6.05 n_op -> cumple 1,4 n_op
+  Con 3 vanos iguales entre el arbotante (s 0.53) y el pasacasco: vano 0.91 m = 11 d; n_c 11570 rpm = 13.61 n_op -> cumple 1,4 n_op
+  Voladizo helice-cojinete 0.53 m con helice 55 kg [EST, sin ficha; bronce 5 palas Ø 0,90] y apoyo rigido: n_c 3511 rpm = 4.1 n_op (cota alta: el apoyo no es rigido; A4/C5 con el peso real)
+
+Arbotante S1: centro del cojinete en x 1.82 y 1.68 z 0.224; fondo del casco sobre el eje z 0.766 -> altura del brazo (eje-fondo) 0.542 m = 0.60 D; barrel largo 4 d = 0.32 m, OD 0.15 m [EST, A4: 0,15]; espesor del brazo 0,15 [EST], cuerda >= 0,40 m (t/c 0,12-0,15 hacia el casco)
+  (ancla estructural: refuerzo de fondo en la cuaderna 2-4 -> C3 [NV]; 2 pernos + brida de fundicion/soldado: C3). Distancia del arbotante al plano de la helice: axial 0.43 m = 0.48 D (Gerr F19 0,3 D: lectura axial)
+
+Timones (1 por linea, detras de cada helice, en el chorro): C0 x mecha 0,40 m, y +-1,75.
+  mecha x 0.40, cuerda 0.40 m (compensacion 25 % [EST]): borde de ataque x 0.50, de fuga x 0.10; fondo del casco en la mecha z 0.830, fondo del timon z -0.298 -> envergadura 1.13 m (1.25 D), area 0.451 m2 (2.4 % de Lw*T = 19.1 m2), alargamiento 2.8; huelgo punta de pala-borde de ataque 0.74 m = 0.82 D (Gerr 0,15 D = 0.135 m: cumple)
+  mecha x 0.75, cuerda 0.40 m (compensacion 25 % [EST]): borde de ataque x 0.85, de fuga x 0.45; fondo del casco en la mecha z 0.818, fondo del timon z -0.298 -> envergadura 1.12 m (1.24 D), area 0.446 m2 (2.3 % de Lw*T = 19.1 m2), alargamiento 2.8; huelgo punta de pala-borde de ataque 0.39 m = 0.43 D (Gerr 0,15 D = 0.135 m: cumple)
+  Referencia de area: 1,5-2,5 % de Lw*T = 0.29-0.48 m2 por timon [orden de magnitud; sin fuente en fuentes/: pedido A2]; 2 timones: cada uno en el chorro de su helice (envergadura ~ D).
+  Espejo (rake 4 gr): en z 0 esta en x 0.069; TE de la opcion x 0,40 con cuerda 0,40: 0.10 (a ras del espejo).
+
+Otras claras: punta-punta entre helices 2.60 m = 2.9 D (Gerr 0,5 D = 0.45 m: cumple); eje a eje 3.50 m; punta interior-crujia 1.30 m = 1.44 D; punta exterior - pantoque (y chine 2.63 en x 1.30): 0.43 m
+  Skeg/quilla central: no hay (V a crujia): la 'clara a skeg/soporte 0,3 D' de Gerr se aplica al arbotante; hay 1,30 m a crujia (1,44 D).
