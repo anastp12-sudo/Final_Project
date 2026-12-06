@@ -1755,3 +1755,41 @@ Archivos en `calculos/agente3/salida_c2/`; unidades mm en el DXF, capas CASCO/FL
 
 ## A3-158 | Esquema dimensional limpio para A5 — propuesta
 `calculos/agente3/c2_155_esquema_limpio.py` -> `salida_c2/C2_esquema_dimensional_v2.dxf` (mm, 1:1, capas CASCO/FLOTACION/HELICE/EJE/ARBOTANTE/TIMON/COTAS/TEXTO), `esq_v2_perfil.png`, `esq_v2_popa.png`. Cotas numeradas 1–11 con leyenda en el cuadro (sin superposición); valores: calado nav. C1 1,274 m; cobertura C1 0,383 m = 0,43 D; C7 0,255 m = 0,28 D; huelgo punta-casco 3D 0,180 m = 0,20 D; timón–pala 0,89 m; entre hélices 2,60 m = 2,9 D; arbotante x 1,86; salida de eje x 4,50. Cotas con [NV]/[EST] según A3-157. Estado: propuesta.
+
+## Debate con Agente 4 (C2 ronda 2) — revisión de A4-125…132
+Script propio: `calculos/agente3/c2_159_revision_a4_125_132.py` -> `salida_c2/c2_159_revision_a4.txt` (serie B reimplementada desde el CSV de F51, sin importar código de A4).
+
+## A3-159 | Revisión A4-125 (serie B, F51) — RATIFICO la implementación, con rótulo de alcance — propuesta
+- Mi implementación reproduce F51 (B4-55: KT 0,2652 / 10KQ 0,4178 / η0 0,505) y los 2 puntos MIT (J 0,638/0,745; η0 0,607/0,668). **Pero los 3 puntos de validación son P/D 1,0 y Ae/A0 ≤ 0,75 (n = 3): no validan P/D 1,28 ni Ae/A0 0,95.** Ahí el polinomio es interpolación nominal de rango (Z 2–7, Ae/A0 0,30–1,05, P/D 0,5–1,4) sin R² [NV]: η0 es **referencia/orden de magnitud**, no valor adoptado. Comportamiento suave: η0(P/D 1,0/1,15/1,28/1,40) = 0,56/0,69/0,68/0,65; η0(Ae/A0 0,60→1,05) = 0,693→0,674 (−1,9 puntos por área).
+- Punto de diseño: T 23,72 kN, J 0,935, P/D 1,280, KT 0,214, 10KQ 0,467, η0 0,682 (A4 0,686; con ψ ×0,966: 0,659 ✓); P_B 415,9/0,966 = 430,5 kW ✓ (A4). J0 1,33; η0 máx 0,711 en J 1,06. Re0,75 8,7×10⁶, V_punta 36,3 m/s ✓. Estado: acuerdo numérico (recalculado).
+
+## A3-160 | Revisión A4-126 (cavitación) — RATIFICO cálculo; OBJETO la adopción de Ae/A0 0,95 — propuesta
+- Keller (F52, secundaria): reproduzco 0,745–0,945 (T servicio 22,7 kN, h 0,656, K 0–0,2) ✓ (A4: 0,74–0,94). **Con el empuje del servicio severo (23,7 kN, el punto en que A4 diseñó la hélice) K 0,2 da 0,977 > 0,95** (K 0: 0,777). Ae/A0 0,95 **no cubre** su propio punto de diseño en la cota K 0,2; la holgura hasta el límite de la serie (1,05) es +11 %. K de bihélice [NV] (n = 1 dato ITU). σ0,7R 0,270 ✓.
+- Burrill: sigo de acuerdo en que **no hay 2.º criterio** (diagrama no está en el repo): requisito ABIERTO; cualquier lectura de memoria de la línea 5 % (τc ≈ 0,12–0,14 a σ 0,27, contra τc 0,123 de A4) la dejaría **al borde**, y no la uso. Propuesta: tratar 0,95 como "cota con riesgo de cavitación de cara de succión en servicio severo", no como valor cerrado; pedir a A2 el diagrama.
+- Ventilación: cobertura 0,43 D (C1 est.), 0,28 D (C7), 0,23 D (21 kn din.) vs 0,5 D deseable [NV Gerr]: **ninguna condición llega**; la pérdida de empuje/η por ventilación parcial no tiene fuente: **no está en η0 0,66** (banda +/− de A4 no la cubre). Estado: propuesta.
+
+## A3-161 | Revisión A4-127 (η0 0,66 vs 0,58 de C0, ¿creíble?) — propuesta: CREÍBLE COMO REFERENCIA, SIN VALOR ADOPTADO
+- El 0,58 de C0 **no es un cálculo**: fue un supuesto conservador de A4-22 (objetivo 0,62 "para C2"); el 0,66 sí sale de un cálculo con base (serie B). El orden (0,64–0,69) es coherente con Bp 8,6, δ 108 (cualquier B4/B5 con J 0,9–1,0 y P/D 1,2–1,3). No hallo error numérico.
+- **Pero** hay 4 efectos que A4 no baja de η0 (o duplica): (a) el polinomio es de ensayo de modelo, sin escala ni rugosidad (banda −8/+2 % [EST] sin fuente); (b) **ventilación** con 0,23–0,28 D de cobertura y ε 7,8°/ψ 13,8° (flujo oblicuo): sin cuantificar; (c) **doble conteo de ψ**: A4 resta 3,4 % por ψ y además toma η_R 0,95 de la "η_R implícita" del NPL, cuyos ejes ya son 5–12,5° (A3-154); (d) cavitación al borde (A3-160). Por la regla de ≥30 %: usar **η0 0,62–0,67 como banda de referencia**; el 0,66 puntual no es "adoptable". Punta 36,3 m/s: dentro de lo habitual (sin fuente).
+- Elección "justa" en rpm (autocrítica a de A4-132): comparto que no queda margen: Vmax 21,0 kn en servicio severo; con R +20 % la rpm sube a 104 %.
+
+## A3-162 | Reconstrucción término a término MCR 906 (A4) vs 1 174 kW (A3-155) — propuesta
+Cadena común MCR = PE/(η0·P·η_M)·1,15/0,90. Control: con datos de A4 (PE 416 kW, η0 0,672 prueba, P 0,925, η_M 0,951) da **899 kW** (A4 906 con "servicio severo/0,95": 0,8 % de diferencia por el criterio de margen; la regla 1,15/0,90 y la de A4 coinciden). Pasos:
+| paso | MCR (kW) | Δ | causa |
+|---|---|---|---|
+| A4 reproducido | 899 | – | PE 416, η0 0,672, P 0,925 |
+| (1) R +3,1 % por peso motor real | 927 | +28 | PE 416→429 (A4 no lo aplicó a 906; su nota: ≈ 940) |
+| (2) P 0,925→0,85 (A3-154) | 1 009 | +82 | η_H η_R: A4 caso M (w 0, t 0,026, η_R 0,95) vs mi banda NPL 0,82–0,88 |
+| (3) η0 0,672→0,58 | 1 169 | +160 | **59 % de la diferencia** (A3-155: 1 174) |
+- η_M 0,951, margen y rpm: sin diferencia. **Autocrítica A3:** en A3-155 multipliqué el 0,58 "conservador de C0 (con P = 1)" por P 0,85: η_D = 0,493, que es peor que cualquier cálculo con base (A4 0,622; NPL-N 0,598). **Mi 1 174 es una cota alta (escenario pesimista doble), no un valor de MCR.** A4: 906 es el extremo optimista (η0 sin escala/ventilación, P del caso M "intermedio [EST]" 0,925 sobre el 0,88 de NPL, PE sin el peso real).
+**Banda (PE 429, η_M 0,951, margen 1,15/0,90), MCR total kW:** η0 0,58/0,62/0,64/0,672 × P 0,85/0,885/0,925 = 1 169/1 123/1 074 · 1 094/1 051/1 005 · 1 060/1 018/974 · 1 009/969/927. **Desacuerdo residual en cifras:** A4 906 (940 con peso) vs A3 1 174; **recomendación prudente para la alumna: MCR de diseño con η0 0,62 y P 0,885 = 1 051 kW (banda 930–1 170)**, reserva 5 % sobre 2×551 = 1 102: los 551 kW **cubren con margen justo, no "sobran 20 %"**; con rating continuo 516 kW (1 032) **no** cubre el intermedio. No hace falta cambiar de motor (no hay uno más chico que valga), pero **no afirmar "sobra ~20 %"** (A4-128) hasta tener η0 y P medidos/ensayados. Una ronda de cifras realizada; si A4 mantiene P 0,925/η0 0,66, queda registrado como desacuerdo de banda (no de aritmética).
+
+## A3-163 | Revisión A4-129/130 (D16 MH + ZF 2050 A, performance) — propuesta
+- Cadena de capacidad ✓ (par 2 769 < 2 971 N·m continuo de la caja; 591 kW cont. a 1 900 rpm). **La envolvente del motor es [EST] (2 datos de F53)**: el régimen "78 % MCR / 100 % rpm" y 4.11 (21 kn a 90 % MCR) dependen de ella; **4.11 lo cumple solo por tope de rpm** (hélice "liviana": a 100 % rpm absorbe 69 %): el motor no entrega 90 % MCR con esta hélice. Prueba formal exigiría hélice más pesada (P/D mayor, η0 menor). Aviso a A4.
+- Vmax libre 22,24/21,30/20,99 kn (calma/+15 %/+sucio) y bollard 7–8 tf, aceleración 12–13 s: **orden de magnitud** (R ±20–30 %; sin ventilación/cavitación; η_R de bollard [NV]). No usar como valor.
+- ε/ψ: con ZF 10° el motor inclina 2,15° [NV límite D16 MH]; sin ficha, sigo con ε 7,85° y ψ 13,8° como propuesta (A3-150). Estado: propuesta.
+
+## A3-164 | A4-131/132: peso/arreglo con el motor real y qué requeriría C0 v14 — propuesta (A4 ratifica pesos/centros)
+- Peso grupo 3,95–4,20 t (+0,99…+1,24 t; RC 1 945 kg: 4,59 t) coincide con A3-150; Δ +3,0–3,8 %, LCG −0,013…−0,016 m, KG −0,014…−0,018 m, T +1,3…2,1 cm: absorbe 28–35 % del margen 3,54 t. **A4-131 dice "no reabrir por potencia": por A3-162 la potencia ya no tiene 20 % de holgura (5 % en el intermedio).**
+- **C0 v14 requeriría (propuesta):** (i) Δ/rosca con motor real +1,0…1,2 t (modo SUMA de A4-07); (ii) **MCR de diseño 1 050 kW** (no 906) y verificación de 2×551 contra la banda; (iii) rpm de hélice 770 (i 2,467) en lugar de 850; (iv) ε 7,85°/ψ 13,8° con ZF 10° y motor a 2,15° (pedir límite D16 MH); descenso real del ZF [NV]; (v) huella 2,90 m, carter semiancho 0,535 m, **izado ≥ 2,5 t/línea**; (vi) eje 100 mm portahélice, arbotante x 1,86; (vii) aviso de ventilación (cobertura 0,23–0,28 D). Reapertura formal C0 v13→v14: **recomiendo SÍ** (peso, izado, ψ y rpm cambian; A4-95) pero decide la alumna. Pedidos a A2: igual que A4-132 (Burrill, curva/rating continuo D16 MH, manual 47708488, ventilación Gerr).
+- Estado: propuesta; esperando ratificación/objeción de A4 (ronda 1 de cifras hecha en A3-162).
