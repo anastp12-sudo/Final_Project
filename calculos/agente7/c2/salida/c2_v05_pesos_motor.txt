@@ -1,0 +1,6 @@
+Base C1: T 0.9515, TPC 0.754 t/cm
+C0 v13 motores+reductores: 1 038 kW x 2,85 = 2.958 t ; real: 2 x (1 624..1 750 + 350) = 3.948..4.200 t ; RC 2 x (1 945+350) = 4.590 t
+  KC 1 624: dW +0.990 t (+3.0 % Delta)  Delta 33.90  dLCG -0.013  dKG -0.014  dT(Lw/2) +1.30 cm  dasiento +0.001 gr   R +3.0 % (R proporcional a Delta)  frac. del margen 3,54 t: 28 %
+  HE 1 750: dW +1.242 t (+3.8 % Delta)  Delta 34.15  dLCG -0.016  dKG -0.018  dT(Lw/2) +1.63 cm  dasiento +0.001 gr   R +3.8 % (R proporcional a Delta)  frac. del margen 3,54 t: 35 %
+  RC 1 945: dW +1.632 t (+5.0 % Delta)  Delta 34.54  dLCG -0.021  dKG -0.023  dT(Lw/2) +2.14 cm  dasiento +0.001 gr   R +5.0 % (R proporcional a Delta)  frac. del margen 3,54 t: 46 %
+kg/kW (a 551 kW): 1 624 -> 2.95 ; 1 750 -> 3.18; RC 1 945 -> 3.53 (A3/A4 2,95-3,18, 3,53)

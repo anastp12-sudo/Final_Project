@@ -1,0 +1,76 @@
+== A. Resistencia total (mi M1 acotado + 12 % + aire de A4): ==
+  calma limpio: R_tot(21 kn) = 39.70 kN  (A4: 38,53 / 44,3 / 46,2)
+  +15 % mar: R_tot(21 kn) = 45.66 kN  (A4: 38,53 / 44,3 / 46,2)
+  +15 % + sucio: R_tot(21 kn) = 47.60 kN  (A4: 38,53 / 44,3 / 46,2)
+  Delta R sucio (CA 0,0004, Sw 81.1 m2) = 1.94 kN (A4 1,9)
+
+== B. Punto de operacion a 21 kn, helice B5-95 P/D 1,279 D 0,90, i 2,467 (caso M: w 0, t 0,026, eta_R 0,95, psi 0,966, eta_M 0,951) ==
+  condicion | R kN | T/hel | n_hel | n_mot | %rpm | J | eta0 | P_B kW | %MCR | Q_mot N.m | %envolvente
+  prueba (calma, limpio)   | 39.70 | 20.38 |   745 |  1838 |  96.7 | 0.967 | 0.694 |  363.8 |  66.0 |   1890 |  67.2
+  servicio +15 %           | 45.66 | 23.44 |   768 |  1895 |  99.7 | 0.938 | 0.683 |  424.9 |  77.1 |   2141 |  77.2
+  servicio severo          | 47.60 | 24.44 |   776 |  1913 | 100.7 | 0.929 | 0.680 |  445.3 |  80.8 |   2223 |  80.3
+  Con la R_tot de A4 (38,53 / 44,3 / 46,2 kN) como dato (aisla helice+motor de mi resistencia):
+  prueba                   | 38.53 | 19.78 |   740 |  1826 |  96.1 | 0.973 | 0.696 |  352.1 |  63.9 |   1841 |  65.2   (A4 M: 740/96,1 %/351,9 | 763/99,1/410,7 | 770/100/430,5)
+  servicio                 | 44.30 | 22.74 |   763 |  1882 |  99.1 | 0.944 | 0.686 |  410.8 |  74.5 |   2084 |  74.9   (A4 M: 740/96,1 %/351,9 | 763/99,1/410,7 | 770/100/430,5)
+  severo                   | 46.20 | 23.72 |   770 |  1900 | 100.0 | 0.935 | 0.682 |  430.6 |  78.1 |   2164 |  78.1   (A4 M: 740/96,1 %/351,9 | 763/99,1/410,7 | 770/100/430,5)
+  Variante NPL (A3-154: w -0,017, t 0,020, eta_H 0,964, eta_R 0,882 -> P 0,85):
+    prueba: n_hel 751 (97.6 % rpm), P_B 394.7 kW = 71.6 % MCR, Q 2033 N.m (73 % env.)
+    severo: n_hel 782 (101.5 % rpm), P_B 482.5 kW = 87.6 % MCR, Q 2390 N.m (86 % env.)
+
+== C. Cadena MCR = PE/(eta_o P eta_M) x 1,15/0,90 (A3-155/A3-162/A4-133), total 2 lineas (kW) ==
+  PE usadas: PE 416 (A4-119) = 416; PE 429 (A3-155, motor real) = 429; PE mia 21 kn (M1+12 %+aire) = 429
+  [PE 416 (A4-119)]  eta_o \ P:   0,82     0,85     0,885    0,925
+     eta_o 0.580:    1176     1134     1089     1042
+     eta_o 0.620:    1100     1061     1019      975
+     eta_o 0.660:    1033      997      957      916
+     eta_o 0.672:    1015      979      940      900
+  [PE 429 (A3-155, motor real)]  eta_o \ P:   0,82     0,85     0,885    0,925
+     eta_o 0.580:    1212     1170     1123     1075
+     eta_o 0.620:    1134     1094     1051     1005
+     eta_o 0.660:    1066     1028      987      945
+     eta_o 0.672:    1046     1010      970      928
+  [PE mia 21 kn (M1+12 %+aire)]  eta_o \ P:   0,82     0,85     0,885    0,925
+     eta_o 0.580:    1212     1170     1123     1075
+     eta_o 0.620:    1134     1094     1051     1005
+     eta_o 0.660:    1065     1028      987      944
+     eta_o 0.672:    1046     1009      969      928
+  A3-162/A4-133: (0,62; 0,85) 1 094 ; (0,62; 0,885) 1 051 ; (0,58; 0,85) 1 169 ; (0,66; 0,85) 1 027 ; (0,62; 0,82) 1 134 ; instalado 1 102 (2x551), con 516: 1 032
+
+== D. Ord. 4-17 4.11 (21 kn con 90 % de MCR): potencia que la helice absorbe a 100 % rpm ==
+  Vmax libre a 100 % rpm (calma limpio): 22.04 kn ; J 0.982; P_B/motor 388 kW = 70 % MCR ; Q 1952 N.m (70 % env.)   (A4 22,25 / 21,30 / 20,99)
+  Vmax libre a 100 % rpm (+15 %): 21.08 kn ; J 0.939; P_B/motor 427 kW = 78 % MCR ; Q 2146 N.m (78 % env.)   (A4 22,25 / 21,30 / 20,99)
+  Vmax libre a 100 % rpm (+15 % + sucio): 20.78 kn ; J 0.925; P_B/motor 439 kW = 80 % MCR ; Q 2207 N.m (80 % env.)   (A4 22,25 / 21,30 / 20,99)
+  Sensibilidad Vmax a R: R x0,95 / x1,05 (casco desnudo +-5 %), calma limpio:
+    R x0.95: Vmax 22.37 kn
+    R x1.05: Vmax 21.72 kn
+
+== E. Caja ZF 2050 A (F50/F53) y motor D16 MH rating 2 ==
+  Par nominal motor 551 kW @1900: 2769 N.m (A4 2 769) ; limite continuo caja 0,3111 kW/rpm -> 2971 N.m ; medio 0,3771 -> 3601 N.m ; par max motor 3 267 N.m
+  Potencia caja a 1 900 rpm: continuo 591 kW (margen 7.3 %), medio 716 kW (30.0 %) ; a 2 100: 653 / 792 (hoja 653 / 792)
+  Par max motor 3 267 vs limite 'medio' 3 601: 91 % ; vs continuo 2 971: 110 % (el par maximo a 1 200 rpm EXCEDE el limite continuo de la caja en 10.0 %: depende del rating de la caja; no es violacion si se usa el rating 'medio')
+  rpm helice: 1900/2,467 = 770.2 (A4 770); 1900/2,250 = 844.4 (844); 2100/2,467 = 851.2 (851 C18). Par de salida a 551 kW / 770 rpm: 6832 N.m (A4 6 834)
+  Capacidad a rpm de la 'Medio' al regimen del motor en servicio severo (P_B 430 kW, 1 900 rpm): 430/716 = 60 % ; continuo 430/591 = 73 % (A4: 73 %)
+
+== F. Bollard (V = 0): extrapolacion de la serie a J = 0 ==
+  divisor Q 1.000: n_hel 596 rpm (n_mot 1471), T/hel 42.5 kN, Q_hel 7.21 kN.m ; neto 2 hel (t0 0 / 0,16): 85.0 / 71.4 kN = 8.7 / 7.3 tf ; 57 N/bhp (ref. remolcador ITU ~130 N/bhp, P/D 0,6 favorece)
+  divisor Q 0.918: n_hel 575 rpm (n_mot 1418), T/hel 39.5 kN, Q_hel 6.70 kN.m ; neto 2 hel (t0 0 / 0,16): 78.9 / 66.3 kN = 8.0 / 6.8 tf ; 53 N/bhp (ref. remolcador ITU ~130 N/bhp, P/D 0,6 favorece)
+  KT0 0.6397 10KQ0 1.2064 (A4: T 41,3 kN a 588 rpm: 41.3)
+
+== G. Eje portahelice, IACS UR M68 (reconstruida en F54; F=100; solido di=0) ==
+  n0 770 rpm, sB 600: d(k=1,0) 80.8; k 1,15: 92.9; k 1,22: 98.6; k 1,26: 101.8 mm
+  n0 770 rpm, sB 500: d(k=1,0) 84.7; k 1,15: 97.4; k 1,22: 103.3; k 1,26: 106.7 mm
+  n0 844 rpm, sB 600: d(k=1,0) 78.3; k 1,15: 90.1; k 1,22: 95.6; k 1,26: 98.7 mm
+  n0 844 rpm, sB 500: d(k=1,0) 82.1; k 1,15: 94.4; k 1,22: 100.2; k 1,26: 103.5 mm
+  Par 6832 N.m; tau a 100 mm = 34.8 MPa ; a 80 mm = 68.0 MPa (A4-134: 34,8 / 68)
+  Maza 0,18 D = 162 mm = 1.62 d(100) ; 1,6 d. Termino de agujero: F54 exponente 1/4 sobre [1/(1-(di/do)^4)]: dimensionalmente d^3(1-q^4)=cte => exponente 1/3 (no cambia nada con eje macizo)
+  Cojinete-sello >= 2,5 d = 250.0 mm ; cojinete 4d = 400 mm
+
+== H. Sensibilidad a R (servicio severo, R_tot A4 46,2 kN x f): n_mot, %rpm, P_B, %MCR  (A4: x1,2 -> 1 980 / 104 % / 526 kW / 95 %; x1,3 -> 2 018 / 106 % / 575 / 104 %) ==
+  x0.8: n_mot 1811 (95 % rpm), P_B 336 kW = 61 % MCR
+  x1.0: n_mot 1900 (100 % rpm), P_B 431 kW = 78 % MCR
+  x1.2: n_mot 1984 (104 % rpm), P_B 530 kW = 96 % MCR
+  x1.3: n_mot 2023 (106 % rpm), P_B 582 kW = 106 % MCR
+== I. Vmax libre a 100 % rpm escalando mi R_tot por 38,53/39,70 (equivale a la R de A4 a 21 kn) ==
+  calma limpio: 22.24 kn   (A4 22,25 / 21,30 / 20,99)
+  +15 %: 21.30 kn   (A4 22,25 / 21,30 / 20,99)
+  +15 % + sucio: 21.00 kn   (A4 22,25 / 21,30 / 20,99)

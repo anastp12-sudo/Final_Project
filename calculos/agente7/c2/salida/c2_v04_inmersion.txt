@@ -1,0 +1,8 @@
+cond | W t | LCG | T(Lw/2) | asiento gr | z flot en x 1,30 | cobertura punta sup. m | /D | h_eje (z fl - zh) m
+C1 | 32.908 | 8.193 | 0.9515 | +0.203 | 0.981 | 0.384 | 0.43 D | 0.829
+C5 | 29.235 | 8.684 | 0.9167 | -0.279 | 0.876 | 0.278 | 0.31 D | 0.724
+C7 | 27.642 | 8.726 | 0.8943 | -0.288 | 0.852 | 0.254 | 0.28 D | 0.700
+L0 | 27.112 | 8.633 | 0.8835 | -0.179 | 0.857 | 0.259 | 0.29 D | 0.705
+A3-149: C1 0,981 / 0,383 m = 0,43 D ; C5 0,876 / 0,31 D ; C7 0,853 / 0,255 m = 0,28 D ; L0 0,858 / 0,29 D. Dinamica 21 kn ~ 0,20 m = 0,23 D [EST A3]
+capa limite turbulenta placa plana a 14 m de la proa: delta = 0,37 x Re^-0,2 = 0.124 m (A4 0,13 m; huelgo punta-casco 0,18-0,198 m)
+capa limite turbulenta placa plana a 18 m de la proa: delta = 0,37 x Re^-0,2 = 0.152 m (A4 0,13 m; huelgo punta-casco 0,18-0,198 m)

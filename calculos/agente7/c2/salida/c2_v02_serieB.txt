@@ -1,0 +1,48 @@
+F51: 39 coef KT, 47 coef KQ (esperado 39 y 47)
+
+== Puntos de control ==
+B4-55 P/D 1,0 J 0,5: KT 0.2652 (F51 0,265) 10KQ 0.4178 (0,418) eta0 0.505 (0,505)
+B4-55 P/D 1,0 J 0.7: eta0 0.652  (F51: 0,652 / 0,697)
+B4-55 P/D 1,0 J 0.8: eta0 0.697  (F51: 0,652 / 0,697)
+B5-75 P/D 1,0, KT/J^2 = 0,544: J 0.638 eta0 0.607  (MIT 0,64 / 0,61)
+B5-75 P/D 1,0, KT/J^4 = 0,544: J 0.745 eta0 0.668  (MIT 0,74 / 0,67)
+
+== B5-95, P/D 1,279, Z 5 (nuestra helice): curva de aguas abiertas ==
+  J 0.000: KT  0.6397  10KQ  1.2064  eta0  0.000
+  J 0.200: KT  0.5741  10KQ  1.0959  eta0  0.167
+  J 0.400: KT  0.4905  10KQ  0.9523  eta0  0.328
+  J 0.600: KT  0.3936  10KQ  0.7836  eta0  0.480
+  J 0.800: KT  0.2880  10KQ  0.5978  eta0  0.613
+  J 0.900: KT  0.2333  10KQ  0.5011  eta0  0.667
+  J 0.935: KT  0.2140  10KQ  0.4669  eta0  0.682
+  J 1.000: KT  0.1781  10KQ  0.4031  eta0  0.703
+  J 1.060: KT  0.1451  10KQ  0.3442  eta0  0.711
+  J 1.100: KT  0.1231  10KQ  0.3049  eta0  0.707
+  J 1.200: KT  0.0687  10KQ  0.2075  eta0  0.633
+  J 1.300: KT  0.0156  10KQ  0.1119  eta0  0.289
+  J0 1.330 (A4 1,33)  eta0 max 0.711 a J 1.060 (A4 0,711 a 1,06)
+  Sensibilidad: eta0(J 0,935) segun P/D y Ae/A0
+    P/D 1.00: Ae/A0 0.60: 0.661  Ae/A0 0.75: 0.638  Ae/A0 0.95: 0.562  Ae/A0 1.05: 0.510
+    P/D 1.15: Ae/A0 0.60: 0.714  Ae/A0 0.75: 0.714  Ae/A0 0.95: 0.694  Ae/A0 1.05: 0.676
+    P/D 1.28: Ae/A0 0.60: 0.693  Ae/A0 0.75: 0.692  Ae/A0 0.95: 0.682  Ae/A0 1.05: 0.674
+    P/D 1.40: Ae/A0 0.60: 0.663  Ae/A0 0.75: 0.657  Ae/A0 0.95: 0.647  Ae/A0 1.05: 0.641
+  Rango F45/F51: Z 2-7, Ae/A0 0,30-1,05, P/D 0,5-1,4 -> OK; R2/n del ajuste de Oosterveld: NO informado por F45/F51. Puntos de control = 3 (P/D 1,0, Ae/A0 <= 0,75): NO validan P/D 1,28 / Ae/A0 0,95 (interpolacion nominal, orden de magnitud)
+  servicio severo, w 0: n 770 rpm  J 0.935  KT 0.2140  10KQ 0.4669  eta0 0.6821  Q 4.657 kN.m  P_open 375.7 kW
+  prueba calma, w 0: n 741 rpm  J 0.973  KT 0.1933  10KQ 0.4301  eta0 0.6957  Q 3.965 kN.m  P_open 307.5 kW
+  servicio +15 %, w 0: n 763 rpm  J 0.944  KT 0.2089  10KQ 0.4578  eta0 0.6858  Q 4.477 kN.m  P_open 357.6 kW
+
+== Cavitacion Keller (F52): (Ae/A0)min = K + (1,3+0,3 Z) T / ((p0-pv) D^2) ==
+  h_eje 0.656 (21 kn dinamica [EST A3]), T 19.8 kN: K 0: 0.648  K 0,2: 0.848   (Z4: 0.579-0.779)
+  h_eje 0.656 (21 kn dinamica [EST A3]), T 22.7 kN: K 0: 0.743  K 0,2: 0.943   (Z4: 0.664-0.864)
+  h_eje 0.656 (21 kn dinamica [EST A3]), T 23.7 kN: K 0: 0.776  K 0,2: 0.976   (Z4: 0.693-0.893)
+  h_eje 0.829 (C1 estatica), T 19.8 kN: K 0: 0.638  K 0,2: 0.838   (Z4: 0.569-0.769)
+  h_eje 0.829 (C1 estatica), T 22.7 kN: K 0: 0.731  K 0,2: 0.931   (Z4: 0.653-0.853)
+  h_eje 0.829 (C1 estatica), T 23.7 kN: K 0: 0.763  K 0,2: 0.963   (Z4: 0.682-0.882)
+  h_eje 0.701 (C7 estatica), T 19.8 kN: K 0: 0.646  K 0,2: 0.846   (Z4: 0.576-0.776)
+  h_eje 0.701 (C7 estatica), T 22.7 kN: K 0: 0.740  K 0,2: 0.940   (Z4: 0.661-0.861)
+  h_eje 0.701 (C7 estatica), T 23.7 kN: K 0: 0.773  K 0,2: 0.973   (Z4: 0.690-0.890)
+  ITU (Z5, T 22,9 kN, D 1,0, h 1,0): K 0: 0.588 (ITU 0,591); K 0,2: 0.788
+  sigma(0,7R) a 770 rpm: V_R^2 = V^2 + (0,7 pi n D)^2 ; sigma = (p0-pv)/(0,5 rho V_R^2)
+    h 0.656: sigma0,7R 0.270  (A4 0,270)
+    h 0.829: sigma0,7R 0.275  (A4 0,270)
+  V punta 36.3 m/s (A4 36,3); sigma punta = 0.144 (A4 0,145)

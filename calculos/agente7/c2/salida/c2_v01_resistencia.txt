@@ -1,0 +1,40 @@
+GEOMETRIA (mi motor, C1 plena W 32,908 t, LCG 8,193): T(Lw/2) 0.9515 m, asiento 0.202 gr, V 32.105 m3, Sw 81.1 m2, bwl 5.165, b_chine 5.450, Am 2.320, At 1.447, At/Ax 0.624, iE 17.0 gr (1-4 m: 15.6, 16.9, 17.9, 17.7), beta(CG) 19.2 gr, beta(espejo) 16.0
+
+== M1 Savitsky 1964, 21 kn, C1 plena: R casco desnudo [kN] ==
+  acotado Lk=Lw  b chine 5,450 beta 19.2: tau 3.92 gr  lam 2.77  R 34.19  (Df 12.07)  Cv 1.48
+  acotado Lk=Lw  b chine 5,450 beta 19.0: tau 3.90 gr  lam 2.77  R 34.09  (Df 12.08)  Cv 1.48
+  acotado Lk=Lw  b flot 5,165 beta 19.2: tau 3.94 gr  lam 2.97  R 33.88  (Df 11.62)  Cv 1.52
+  acotado Lk=Lw  b flot 5,165 beta 19.0: tau 3.92 gr  lam 2.98  R 33.77  (Df 11.63)  Cv 1.52
+  libre (fuerzas+momentos) f 0.5: tau 2.96  lam 3.28  Lk/Lw 1.22  R 30.89  ier 1
+  libre (fuerzas+momentos) f 0.7: tau 2.98  lam 3.27  Lk/Lw 1.21  R 30.95  ier 1
+  libre (fuerzas+momentos) f 1.0: tau 3.01  lam 3.25  Lk/Lw 1.20  R 31.04  ier 1
+
+== M2 Mercier-Savitsky (F22 Eq.18-20), 21 kn ==
+  B = bwl 5,165: Fn_vol 1.935 X 0.1630 Z 0.2331 U 5.836 W 0.624  R/D eq18 0.0950  R eq18 30.67  corr +6.2 %  R 32.69 kN (S 75.5 m2, CF_ref 0.00187, CF_s 0.00192)
+  B = b chine 5,450: Fn_vol 1.935 X 0.1630 Z 0.1983 U 5.836 W 0.624  R/D eq18 0.0942  R eq18 30.39  corr +6.3 %  R 32.44 kN (S 76.8 m2, CF_ref 0.00187, CF_s 0.00192)
+  CA 0.0: R 30.89
+  CA 0.0004: R 32.69
+  factor corr 0.5: R 32.69
+  factor corr 1.0: R 34.71
+  iE 10: R 29.55
+  iE 14: R 31.44
+  iE 17: R 32.68
+  iE 20: R 33.82
+  At/Ax 0.3: R 35.39
+  At/Ax 0.5: R 34.11
+  At/Ax 0.627: R 32.65
+  At/Ax 0.9: R 27.80
+
+== Curva R(V) casco desnudo [kN] ==  V kn | M1 acotado | M2 M-S
+   14 |  30.22 |  20.05  (Fn_vol 1.29)
+   16 |  31.21 |  23.80  (Fn_vol 1.47)
+   18 |  32.32 |  26.52  (Fn_vol 1.66)
+   20 |  33.54 |  29.50  (Fn_vol 1.84)
+   21 |  34.19 |  32.69  (Fn_vol 1.94)
+   22 |  34.88 |  36.83  (Fn_vol 2.03)
+   24 |  36.34 |  37.25  (Fn_vol 2.21)
+   26 |  37.93 |  37.70  (Fn_vol 2.40)
+
+Aire (Cd 0,8, A frontal 0,9*B*2,0*2,0+0,5*B = 24,6 m2 del codigo de A4: no verificable sin AG): 1.41 kN ; con A 18 m2: 1.03
+R_total M1: casco 34.19 + 12 % 4.10 + aire 1.41 = 39.70 kN -> PE 429 kW
+R_total M2: casco 32.69 + 12 % 3.92 + aire 1.41 = 38.02 kN -> PE 411 kW
