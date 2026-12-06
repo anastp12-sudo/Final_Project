@@ -46,6 +46,12 @@
 | F42 | `F42_OM_3-79_PNA_embarcaciones_alta_velocidad.md`: OM 3/79 = solo reglas de rumbo y zonas de velocidad; sin estabilidad/francobordo/compartimentado | Normativa (V) | C4 |
 | F43 | `F43_Codigo_NGV_2000_HSC_estabilidad_compartimentado_Anexos_7_8.md`: HSC ed. 2018: defs 1.4, cap. 2 (avería también en naves de carga 2.6/2.15; 10° solo pasaje 2.11-2.12; marca 2.9; marcas de calado 2.7.8), Anexo 8 verificado | Normativa (V, solo .txt) | C1.1.2, C1.1.6 |
 | F44 | `F44_imagen_norma_marcado_nombre_numero_puerto_OM_29-71.md`: imagen = OM 29/71 Arts. 3º-6º.1; letras 0,15/0,07 m (E 20-50 m), 0,10/0,05 (10-20 m); sin marcas de calado | Normativa (transcripción de imagen) | C1.1.5 |
+| F45 | `F45_Wageningen_B_series_polinomios_Oosterveld_vanOossanen.md`: forma de los polinomios K_T/K_Q (39/47 términos, Re 2x10^6, 120 modelos, Z 2-7, Ae/Ao 0,30-1,05, P/D 0,5/0,6-1,4); tabla de coeficientes en NSWCCD-50-TR-2006/004 (DTIC ADA455497, Tabla A1) **no transcripta**; R² [NV] | Ficha de paper | C2.4, C2.8 |
+| F46 | `F46_Cavitacion_Burrill_Keller_criterios.md`: σ0,7R, τc de Burrill, ajuste de Carmichael (MIT), A_P/A_D, ejemplo Keller (ITU); diagrama de Burrill, fórmula de Keller y Gawn-Burrill **no obtenidos** | Ficha de apuntes | C2.4 |
+| F47 | `F47_Performance_helice_marcha_libre_bollard_pull.md`: K_T-K_Q-J, η_B de Bendemann, casos de diseño (MIT, TU Delft, ITU); **apunte de cátedra NO está en el repo** | Ficha de apuntes | C2.8, C2.7 |
+| F48 | `F48_Estela_deduccion_empuje_eta_R_Holtrop_Rana.md`: w, t, ηR de Holtrop-Mennen 1982 (bihélice), copiados por Rana 1992 para semiplaneadora; **sin R², n ni rango**: solo orden de magnitud; Harvald/Taylor NV | Ficha de paper | C2.2 |
+| F49 | `F49_Motores_marinos_alta_velocidad_500-650kW.md`: Cat C18 (D 577 kW @ 2100), Volvo D16 MH (551 kW @ 1900 rpm), MTU 8V/10V 2000 M72 (720/900 kW @ 2250), MAN D2676, Cummins QSM11, Scania DI16 (parcial), Cat C32; comparación con C0 | Catálogo (hojas de fabricante) | C2.6 |
+| F50 | `F50_Reductores_con_angulo_ZF_TwinDisc_Reintjes.md`: ZF 2050 A (10°, 2,467), ZF 3055 A (10°), ZF 3050/5050, Twin Disc MGX-5114 (7°/14°), Reintjes WVSA (8°); capacidad por kW/rpm | Catálogo | C2.6 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F39 agregadas; F29–F39 para C1).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F50 agregadas; F45–F50 para C2).
