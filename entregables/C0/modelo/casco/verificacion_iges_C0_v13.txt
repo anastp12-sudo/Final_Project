@@ -1,0 +1,8 @@
+VERIFICACION IGES casco_C0_v13.igs (relectura con calculos/agente3/c08_iges.py)
+Entidades 128 leidas: 10 (FONDO_E, FONDO_B, COSTA_E, COSTA_B, PROA_E, PROA_B, CUBIE_E, CUBIE_B, ESPEJO_E, ESPEJO_B)
+Secciones vs offsets (172 puntos, cuadernas #0-#41, offsets_puntos.csv): error max punto->superficie = 2.20 mm; max superficie->poligono offsets = 0.25 mm
+Semimangas y(z) vs offsets_semimangas.csv: n = 374, error max = 0.33 mm
+Hidrostaticas a T = 0.98 m: V_IGES = 33.708 m3 vs C0 v13 33.708 m3 (0.001 %); S_IGES = 82.22 m2 vs 81.96 m2 (0.317 %); Awp_IGES = 74.54 vs 74.54 m2 (0.00 %)
+Cierre: 34 aristas no degeneradas, cada una coincide con la arista de otra superficie; hueco max = 0.250 mm (ESPEJO_B arista 0)
+Casco cerrado y normales hacia afuera: V por divergencia con origen desplazado = 33.708 m3 (invariante, dif. 7.1e-15 m3)
+Criterios: error secciones < 10 mm: CUMPLE; V y S dentro de +-1 %: CUMPLE; hueco < 1 mm: CUMPLE
