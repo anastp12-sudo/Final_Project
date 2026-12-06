@@ -539,7 +539,7 @@ for i, t in enumerate(notas): paper(msp, 478, 152 - 4.6 * i, t, 2.0 if i else 3,
 barra_escala(msp, 478, 78)
 rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Arreglo General', 'Perfil, planta de cubierta, bajo cubierta, cabina y techo', 'C0-AG-01', hoja='Hoja 1/1', w=190)
 REC = {'perfil_popa': (8, 345, 300, 592), 'perfil_proa': (270, 345, 497, 566),
-       'cubierta': (8, 212, 470, 352), 'bajo_cubierta': (8, 48, 470, 203),
+       'cubierta': (3, 214, 470, 359), 'bajo_cubierta': (8, 48, 470, 203),
        'cabina': (478, 484, 628, 592), 'techo': (498, 388, 625, 480),
        'cuadros_caract': (630, 255, 840, 592), 'cuadros_tanques_niveles': (470, 225, 630, 382),
        'notas_rotulo': (470, 8, 840, 168)}

@@ -36,7 +36,7 @@ Aclaración de alcance: en este equipo no se dispuso de Maxsurf; el casco y los 
 `cd calculos/agente3 && python3 c03_genera.py` (casco con astilla de proa P1 y p_c 1,3, salida_c03; NO correr `c03_ajuste.py`: pisaría `casco_params.json` con p_c 1,6, A3-118); `cd entregables/C0/scripts && python3 tanques_dxf_c0.py` (tanques 3D v13, escribe en modelo/tanques; `python3 actualiza_modelo_c0.py` copia casco, arreglo y scripts fuente).
 
 ## Limitaciones
-- Sin superficie ni IGES (solo curvas); sin apéndices, skeg ni spray rails (descartados, A3-79).
+- `casco/casco_C0_v13.igs` (IGES del casco v13, a verificar su importación en Maxsurf); el DXF 3D sigue siendo solo curvas; sin apéndices, skeg ni spray rails (descartados, A3-79).
 - Casco de pantoques duros con p_c 1,3 (iE 14,5°): `beta_pts` sin cambio; la V profunda NO se adopta (queda como propuesta separada, sin crédito de resistencia; A3-118). El pañol E5 tiene la esquina inferior exterior recortada desde x 16,35 (chaflán, volumen 2,64 m³, −1 %; se ve en `arreglo/C0_arreglo_general.dxf`; el espacio `ESP_E5` de `tanques/` es la caja intersectada con el casco) y la caja de cadenas es de dos cajas (|y| ≤ 0,5 hasta x 18,6 y nicho |y| ≤ 0,37 hasta x 19,0).
 - Valores [NV]: casco de aluminio 12,5 t (banda 10,9–14,3 t), potencia 551 kW por motor, η_o 0,58 (0,55–0,65) y descenso del reductor 0,38 m.
 - Permeabilidades y densidades marcadas [EST] sin fuente en `fuentes/`.

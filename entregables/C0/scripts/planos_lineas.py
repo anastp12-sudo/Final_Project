@@ -197,5 +197,5 @@ for i, (ly_, tx_) in enumerate(leg):
     yy = 140 - 4.6 * i
     paper_line(msp, 447, yy + 1, 460, yy + 1, ly_, lw=35)
     paper(msp, 462, yy, tx_, 2.0, 'TEXTO')
-exportar(doc, OUT, W, H, recortes={'perfil_planta': (10, 180, 440, 410), 'cuadernas': (456, 268, 594, 412), 'offsets_datos': (10, 20, 440, 200)})
+exportar(doc, OUT, W, H, recortes={'perfil_planta': (10, 197, 455, 410), 'cuadernas': (456, 268, 594, 412), 'offsets_datos': (10, 20, 440, 200)})
 print('ok')

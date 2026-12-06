@@ -38,6 +38,9 @@
 | F34 | `F34_IS_Code_2008_criterios_generales.md`: IS Code Parte A 2.2/2.3, tablas X1, X2, k, s; Parte B cap. 8/Anexo 1 NO obtenido | Normativa (V-extracto) | C1 |
 | F35 | `F35_HSC_Code_estabilidad_monocasco_Anexo8.md`: HSC cap. 2 (2.1.5 planeantes) y Anexo 8 monocasco: 0,07/0,055 m·rad, GM 0,15 m, P = 500(Vw/26)²; Anexo 7 solo multicasco | Normativa (V-extracto) | C1 |
 | F36 | `F36_estabilidad_dinamica_lanchas_practico_referencias_y_faltantes.md`: porpoising/chine tripping (cualitativo), sin GM/GZ publicados de lanchas de práctico, lista de faltantes C1 | Ficha de síntesis | C1 |
+| F37 | `F37_acceso_ordenanzas_PNA_intentos_2026-12-06.md`: registro de acceso: curl bloqueado (403 proxy) a todos los hosts; WebFetch solo parafrasea; Ord. 2/16 Ag. 1 NO obtenida (errores exactos) | Registro de acceso | C1.1, C1.2, C1.4 |
+| F38 | `F38_definiciones_pasajero_buque_de_pasaje_PNA_HSC.md`: Ord. 4-17 2.3/2.4 (práctico = personal calificado, no pasajero); pasaje > 12 pasajeros en 1/16, 5/03, HSC | Normativa (V local + V-extracto) | C0, C1 |
+| F39 | `F39_modelo_cuadernillo_de_estabilidad.md`: índice del cuadernillo ejemplo "KLM Utopia" (11 secciones), instrucciones al capitán, estructura propuesta | Modelo | C1 entregable |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F36 agregadas; F29–F36 para C1).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F39 agregadas; F29–F39 para C1).
