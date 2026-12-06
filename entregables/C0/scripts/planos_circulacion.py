@@ -1,6 +1,6 @@
-"""Plano C0-CI-01 PRUEBAS DE CIRCULACION (A0 apaisado, 1:40) - arreglo general FINAL v11 (+ A3-100).
+"""Plano C0-CI-01 PRUEBAS DE CIRCULACION (A0 apaisado, 1:40) - arreglo general FINAL v13 (A3-118/120: p_c 1,3; cocina y toilette bajo cubierta, A3-104).
 Fuentes: calculos/agente3/salida_c04/arreglo_general.json (geometria), circulacion_c06.csv (anchos, alturas y cumplimiento de las 79 filas),
-circulacion_c06_evac.csv (evacuacion), rutas A* de A3 (c06_circulacion.run_all; copia reducida en scripts/datos_circ/rutas_a3_v11.json),
+circulacion_c06_evac.csv (evacuacion), rutas A* de A3 (c06_circulacion.run_all; copia reducida en scripts/datos_circ/rutas_a3_v13.json, generada por gen_rutas_v13.py),
 equipo/decisiones_agente3.md (A3-91...103) y equipo/verificaciones_agente7.md (C0-CI01...).
 El modelo esta en mm reales (1 m = 1000 u); la hoja A0 se imprime a escala 1:40 (1 m = 25 mm de papel)."""
 import json, csv, math, os, sys
@@ -16,7 +16,7 @@ SD = '/home/claude/Final_Project/calculos/agente3/salida_c04/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1189, 841
 d = json.load(open(SD + 'arreglo_general.json'))
-RUT = json.load(open(os.path.join(HERE, 'datos_circ', 'rutas_a3_v11.json')))
+RUT = json.load(open(os.path.join(HERE, 'datos_circ', 'rutas_a3_v13.json')))
 CSV = list(csv.DictReader(open(SD + 'circulacion_c06.csv', encoding='utf-8')))
 EVAC = list(csv.DictReader(open(SD + 'circulacion_c06_evac.csv', encoding='utf-8')))
 c = Casco()
@@ -144,8 +144,8 @@ def hatch_hole(v, ab, layer='ESCALERAS'):
     v.rect(ab['x0'], ab['y0'], ab['x1'], ab['y1'], layer, lw=35)
     v.line(ab['x0'], ab['y0'], ab['x1'], ab['y1'], layer, lw=13); v.line(ab['x0'], ab['y1'], ab['x1'], ab['y0'], layer, lw=13)
 
-paper(msp, 15, 829, 'C0-CI-01  PRUEBAS DE CIRCULACION (interior, cabina/casillaje y cubierta) - ARREGLO GENERAL FINAL v11 (con A3-100)', 6, 'TEXTO')
-paper(msp, 15, 822, 'Una vista por nivel. Metodo: mapa de ocupacion + persona P50 (0,50 x 0,30 m) / P60 (0,60 x 0,35 m, con chaleco) + A* sobre el arreglo v11 (A3-91). Cotas rojas = ancho libre minimo (m) en cada cuello de botella. Figuras humanas de 1,75 m.', 2.5, 'TEXTO')
+paper(msp, 15, 829, 'C0-CI-01  PRUEBAS DE CIRCULACION (interior, cabina/casillaje y cubierta) - ARREGLO GENERAL FINAL v13 (A3-118/120)', 6, 'TEXTO')
+paper(msp, 15, 822, 'Una vista por nivel. Metodo: mapa de ocupacion + persona P50 (0,50 x 0,30 m) / P60 (0,60 x 0,35 m, con chaleco) + A* sobre el arreglo v13 (A3-91...120). Cotas rojas = ancho libre minimo (m) en cada cuello de botella. Figuras humanas de 1,75 m.', 2.5, 'TEXTO')
 
 # =============================================================================================== N0 CUBIERTA
 cV = vp(25, -0.3, 728)
@@ -216,14 +216,6 @@ def cabina_base(v, tapas=()):
     v.poly([(7.6, -1.5), (12.05, -1.5), (12.9, -0.95), (12.9, 0.95), (12.05, 1.5), (7.6, 1.5)], 'ESTRUCTURA', True, lw=35)
     co = cb['consola']; v.rect(co['x0'], co['y0'], co['x1'], co['y1'], 'EQUIPOS', lw=50); v.text(12.55, 0.0, 'CONSOLA', 1.5, 'TEXTO', 'MC', rot=90)
     butacas(v)
-    bn = cb['bano']; v.rect(bn['x0'], bn['y0'], bn['x1'], bn['y1'], 'ESTRUCTURA', lw=35)
-    ino = bn['inodoro']; v.rect(ino['x'] - ino['ancho']/2, ino['y'] - ino['prof']/2, ino['x'] + ino['ancho']/2, ino['y'] + ino['prof']/2, 'EQUIPOS', lw=25)
-    lv = bn['lavamanos']; v.rect(lv['x'] - lv['ancho']/2, lv['y'] - lv['prof']/2, lv['x'] + lv['ancho']/2, lv['y'] + lv['prof']/2, 'EQUIPOS', lw=25)
-    v.text(7.75, -0.58, 'WC', 1.2, 'TEXTO', 'C')
-    co2 = cb['cocina']
-    an = co2['anafe']; v.rect(7.60, 0.45, 8.10, 1.00, 'EQUIPOS', lw=25); v.text(7.85, 0.72, 'anafe', 1.0, 'TEXTO', 'C')
-    pi = co2['pileta']; v.rect(7.60, 1.00, 8.00, 1.45, 'EQUIPOS', lw=25); v.text(7.8, 1.22, 'pileta', 1.0, 'TEXTO', 'C')
-    he = co2['heladera']; v.rect(8.00, 1.00, 8.40, 1.45, 'EQUIPOS', lw=25); v.text(8.2, 1.22, 'helad.', 1.0, 'TEXTO', 'C')
     v.rect(7.46, -0.35, 7.54, 0.35, 'SEGURIDAD', lw=50); v.line(7.5, 0.35, 6.8, 0.35, 'SEGURIDAD', lw=50); v.text(7.3, 0.45, 'S_POP 0,70', 1.1, 'SEGURIDAD', 'R')
     for sid in ('S_LAT_E', 'S_LAT_B'):
         sg = 1 if sid.endswith('E') else -1
@@ -241,12 +233,11 @@ def cabina_base(v, tapas=()):
             v.text((ab['x0']+ab['x1'])/2, (ab['y0']+ab['y1'])/2 + (0.1 if nm == 'ESC_ALOJ' else 0.0), 'tapa ' + nm, 0.9, 'ESCALERAS', 'C')
 
 cabV = vp(25, 7.2, 580)
-ptitle(cabV, 7.2, 2.75, 'N0 - CABINA / CASILLAJE (piso z 2,95; h 2,00)', 'navegacion: tapas cerradas; h 2,00; puertas 1,95')
+ptitle(cabV, 7.2, 2.75, 'N0 - CABINA / CASILLAJE (piso z 2,95; h 2,00)', 'navegacion: tapas cerradas; h 2,00; puertas 1,95; sin cocina ni toilette (bajo cubierta, E4)')
 cabina_base(cabV)
 inw = lambda x, y: 7.0 < x < 13.4 and abs(y) < 2.05
 for key, lab, cl, tag, tp in (('R1 proa-E|P60', 'P8', 'F', None, None), ('R1 popa-B|P60', 'P1', 'F', 'R1', (7.1, -0.25)), ('R1 popa-E|P60', 'P4', 'F', None, None), ('R1 proa-B|P60', 'P5', 'F', None, None),
                               ('R2 T3|P60', 'T3 ida', 'F', 'R2', (11.5, -0.1)), ('R2 T1|P60', 'T1 ida', 'F', None, None),
-                              ('R5 toilette|P60', 'P6', 'F', 'R5', (8.6, -0.1)), ('R5 cocina|P60', 'P7', 'F', None, None),
                               ('R4|P60', 'P5>escala', 'F', 'R4', (10.2, -0.62)), ('R3 S_LAT_E|P60', 'entra', 'F', 'R3', (10.55, 1.28))):
     for l, pts, lb in P_(key, lab, 'N0'):
         for seg in clip(pts, inw): route(cabV, seg, cl, tag, tagpos=tp, mid=False); tag = None
@@ -259,8 +250,6 @@ dim(cabV, (8.7, -0.35), (8.7, 0.35)); leader(cabV, (8.7, 0.35), (8.3, 2.05), 'pa
 dim(cabV, (9.02, -1.0), (9.52, -1.0)); leader(cabV, (9.27, -1.0), (9.2, -2.0), 'huelgo 0,50 (P1/P4: 0,51)', 1.4, al='R')
 dim(cabV, (10.14, 0.9), (10.85, 0.9)); leader(cabV, (10.5, 0.9), (9.9, 2.0), 'transv. 0,71', 1.4, al='R')
 dim(cabV, (9.95, 0.12), (10.55, 0.12)); leader(cabV, (10.25, 0.12), (10.25, 0.55), 'rellano 0,60', 1.4)
-dim(cabV, (7.72, -0.40), (7.72, 0.45)); leader(cabV, (7.72, 0.02), (7.0, 0.9), 'vestibulo 0,85', 1.4, al='R')
-dim(cabV, (7.95, -0.96), (7.95, -0.40)); cabV.text(8.05, -0.68, '0,54 frente WC', 1.0, 'COTAS', 'L')
 dim(cabV, (11.47, 0.0), (12.2, 0.0)); leader(cabV, (11.8, 0.0), (11.6, 0.3), 'consola 0,73', 1.2)
 dim(cabV, (10.2, -1.6), (10.9, -1.6), '', off=0); cabV.text(10.55, -1.45, '0,70', 1.1, 'COTAS', 'C')
 p_plan(cabV, 9.27, -0.62, 90, .25, .15); p_plan(cabV, 8.2, 0.2, 90, .30, .175)
@@ -286,32 +275,36 @@ dim(v3, (9.95, 0.12), (10.55, 0.12)); leader(v3, (10.25, 0.12), (10.25, 0.55), '
 
 # =============================================================================================== N1 ALOJAMIENTO (E4)
 aV = vp(690, 9.9, 580)
-ptitle(aV, 9.9, 2.75, 'N1 - ALOJAMIENTO E4 (piso z 0,36)', 'R4 escalera, R12 bocas de tanques')
+ptitle(aV, 9.9, 2.75, 'N1 - ALOJAMIENTO E4 (piso z 0,36)', 'R4 escalera, R5 toilette/cocina, R12 bocas de tanques')
 hull_floor(aV, 10.0, 14.0, 1.1)
 for x in (10.0, 14.0): aV.line(x, -float(c.semimanga(x, 1.1)[0]), x, float(c.semimanga(x, 1.1)[0]), 'ESTRUCTURA', lw=70)
 aV.text(10.0, -2.15, 'BH3', 1.2, 'TEXTO', 'C'); aV.text(14.0, -2.15, 'BH4', 1.2, 'TEXTO', 'C')
 for cu in d['alojamiento']['cuchetas']:
     aV.rect(cu['x0'], cu['y0'], cu['x1'], cu['y1'], 'EQUIPOS', lw=35); aV.text(11.2, (cu['y0']+cu['y1'])/2, cu['id'] + ' 2,00 x 0,75', 1.1, 'TEXTO', 'C')
-for (nm, x0, x1, y0, y1) in (('TAD', 11.2, 12.0, 0.55, 1.8), ('TAN', 11.35, 12.2, -1.8, -0.55), ('TAG', 10.3, 11.1, -1.8, -0.55)):
+for (nm, x0, x1, y0, y1) in (('TAD', 10.3, 11.1, 0.9, 1.8), ('TAG', 11.2, 12.0, 0.9, 1.8), ('TAN', 11.2, 12.0, -1.8, -0.9)):
     aV.rect(x0, y0, x1, y1, 'TANQUES', lt='DASHED', lw=25); aV.text((x0+x1)/2, y0 + (0.15 if y0 > 0 else -0.15) if False else (y1 if y0 > 0 else y0) + (0.12 if y0 > 0 else -0.12), nm + ' (bajo cucheta)', 0.9, 'TANQUES', 'C')
 for p in d['alojamiento']['paneles_tanques']:
-    aV.rect(p['x0'], p['y'] - 0.03, p['x1'], p['y'] + 0.03, 'CUELLO' if p['id'] == 'BOCA_TAG' else 'TANQUES', lw=70)
-    aV.circle(p['punto_servicio'][0], p['punto_servicio'][1], 0.05, 'COTAS'); aV.text(p['x0'], p['y'] + (0.12 if p['y'] > 0 else -0.12), p['id'].replace('BOCA_', 'boca '), 0.9, 'CUELLO' if p['id'] == 'BOCA_TAG' else 'TANQUES', 'L')
-for k in ('PANOL_E4_E', 'PANOL_E4_B'):
-    e = EQ[k]; aV.rect(e['x0'], e['y0'], e['x1'], e['y1'], 'EQUIPOS', lw=25); aV.text((e['x0']+e['x1'])/2, (e['y0']+e['y1'])/2, 'panol', 0.9, 'TEXTO', 'C')
-for sg in (1, -1): aV.rect(12.0, sg*0.55 - (0.0 if sg > 0 else 0.4), 12.2, sg*0.55 + (0.4 if sg > 0 else 0.0), 'EQUIPOS', lt='DASHED', lw=18)
+    aV.rect(p['x0'], p['y'] - 0.03, p['x1'], p['y'] + 0.03, 'CUELLO' if p['id'] == 'BOCA_TAD' else 'TANQUES', lw=70)
+    aV.circle(p['punto_servicio'][0], p['punto_servicio'][1], 0.05, 'COTAS'); aV.text(p['x0'], p['y'] + (0.12 if p['y'] > 0 else -0.12), p['id'].replace('BOCA_', 'boca ') + (' 0,38 ACEPT.' if p['id'] == 'BOCA_TAD' else ''), 0.9, 'CUELLO' if p['id'] == 'BOCA_TAD' else 'TANQUES', 'L')
+_ck = d['cocina']; _tl = d['toilette']
+aV.rect(_ck['x0'], _ck['y0'], _ck['x1'], _ck['y1'], 'ESTRUCTURA', lw=35)
+for k_, (bx0, bx1, by0, by1) in _ck['bloques'].items():
+    aV.rect(bx0, by0, bx1, by1, 'EQUIPOS', lw=25); aV.text((bx0 + bx1) / 2, (by0 + by1) / 2, {'heladera': 'helad.', 'pileta': 'pileta', 'anafe': 'anafe'}[k_], 0.8, 'TEXTO', 'C')
+aV.text((_ck['x0'] + _ck['x1']) / 2, _ck['y1'] + 0.12, 'COCINA', 1.0, 'TEXTO', 'C')
+aV.rect(_tl['x0'], _tl['y0'], _tl['x1'], _tl['y1'], 'ESTRUCTURA', lw=35)
+for k_ in ('inodoro', 'lavamanos'):
+    o_ = _tl[k_]; aV.rect(o_['x'] - o_['dx'] / 2, o_['y'] - o_['dy'] / 2, o_['x'] + o_['dx'] / 2, o_['y'] + o_['dy'] / 2, 'EQUIPOS', lw=25); aV.text(o_['x'], o_['y'], 'WC' if k_ == 'inodoro' else 'lav.', 0.8, 'TEXTO', 'C')
+aV.text((_tl['x0'] + _tl['x1']) / 2, _tl['y0'] - 0.15, 'TOILETTE', 1.0, 'TEXTO', 'C')
 stair_plan(aV, ESCD['ESC_ALOJ']); aV.text(11.3, -0.1, 'ESC_ALOJ 59,3 grados', 0.9, 'ESCALERAS', 'C')
 route(aV, [(10.6, -0.1), (12.0, -0.1)], 'F', None, mid=False)
 ladder_plan(aV, 13.8, 0.0); hatch_hole(aV, ESCD['ESC_EMERG']['abertura']); aV.text(13.6, 0.5, 'ESC_EMERG', 1.0, 'ESCALERAS', 'C')
 for key, lab, cl, tag, tp in (('R4|P60', 'pie escala>cabecera cucheta E', 'F', 'R4', (12.25, -0.25)), ('R4|P60', 'pie escala>cabecera cucheta B', 'F', None, None), ('R4|P60', 'pie escala>pie de ESC_EMERG', 'E', 'R8', (13.0, 0.3)),
-                              ('R12 BOCA_TAD|P50', None, 'M', 'R12', (12.4, 0.8)), ('R12 BOCA_TAN|P50', None, 'M', None, None), ('R12 BOCA_TAG|P50', None, 'M', None, None)):
+                              ('R5 toilette|P60', None, 'F', 'R5', (12.9, -0.62)), ('R5 cocina anafe|P60', None, 'F', None, None),
+                              ('R12 BOCA_TAD|P50', None, 'M', 'R12', (11.2, 0.75)), ('R12 BOCA_TAN|P50', None, 'M', None, None), ('R12 BOCA_TAG|P50', None, 'M', None, None)):
     for l, pts, lb in P_(key, lab, 'N1'): route(aV, pts, cl, tag, mid=False, tagpos=tp); tag = None
 dim(aV, (10.4, -0.55), (10.4, 0.55)); aV.text(10.47, 0.0, 'pasillo 1,10', 1.3, 'COTAS', 'L')
-dim(aV, (11.5, 0.2), (11.5, 0.55)); leader(aV, (11.5, 0.38), (11.0, 0.95), 'franja E 0,35', 1.2)
-dim(aV, (11.5, -0.55), (11.5, -0.4)); leader(aV, (11.5, -0.47), (11.8, -1.3), 'franja B 0,15', 1.2)
-leader(aV, (10.5, -0.55), (9.95, -1.0), 'TAG: 0,38 (ACEPTADA)', 1.3, al='R')
-leader(aV, (12.4, 0.4), (12.55, 0.15), 'TAD 1,45 / TAN 1,96', 1.2)
-aV.text(9.95, 2.1, 'h libre 2,001-2,145 | cabecera 1,23 / 1,60', 1.3, 'TEXTO', 'L')
+leader(aV, (12.4, 0.4), (12.55, 0.15), 'cabecera E 1,23 / B 1,60', 1.2)
+aV.text(9.95, 2.1, 'h libre 2,001-2,145 | toilette 1,94, cocina 2,07', 1.3, 'TEXTO', 'L')
 p_plan(aV, 13.0, 0.0, 90, .30, .175); aV.text(13.0, -0.35, 'P60', 1.0, 'PERSONAS', 'C')
 p_plan(aV, 11.1, 0.37, 90, .25, .15); aV.text(10.6, 0.7, 'P50 de lado?', 0.9, 'PERSONAS', 'C') if False else None
 
@@ -387,6 +380,12 @@ for x in (14.0, 18.0): pV.line(x, -float(c.semimanga(x, 1.6)[0]), x, float(c.sem
 pV.text(14.0, -2.0, 'BH4', 1.1, 'TEXTO', 'C'); pV.text(18.0, -2.0, 'BH5 colision', 1.1, 'TEXTO', 'C')
 for k in ('PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD'):
     e = EQ[k]; pV.rect(e['x0'], e['y0'], e['x1'], e['y1'], 'EQUIPOS', lw=35); pV.text((e['x0']+e['x1'])/2, (e['y0']+e['y1'])/2, 'CAJA DE CADENAS' if k == 'CAJA_CAD' else 'modulo de estiba', 1.0, 'TEXTO', 'C')
+for sg_ in (1, -1):
+    pts_ch = [(x, sg_ * min(1.0, float(c.semimanga(x, 1.0)[0]) - 0.03)) for x in np.arange(16.35, 17.81, 0.05) if not np.isnan(c.semimanga(x, 1.0)[0])]
+    if len(pts_ch) > 2: pV.poly(pts_ch, 'EQUIPOS', lt='DASHED', lw=25)
+pV.text(17.1, 1.2, 'chaflan de fondo (A3-118)', 0.9, 'TEXTO', 'C')
+for k in ('CAJA_CAD_P',):
+    e = EQ[k]; pV.rect(e['x0'], e['y0'], e['x1'], e['y1'], 'EQUIPOS', lw=35)
 hatch_hole(pV, ESCD['ESC_PP']['abertura']); ladder_plan(pV, 15.6, -0.7); pV.text(15.6, -1.15, 'ESC_PP', 1.0, 'ESCALERAS', 'C')
 pV.rect(14.6, -0.35, 16.0, 0.35, 'SEGURIDAD', lt='DASHED', lw=25); pV.text(15.3, 0.0, 'balsa (arriba)', 0.9, 'SEGURIDAD', 'C')
 hatch_hole(pV, {'x0': 18.35, 'x1': 18.95, 'y0': -0.3, 'y1': 0.3}); pV.text(18.65, 0.45, 'ESC_CAD (cubierta)', 0.9, 'ESCALERAS', 'C')
@@ -555,7 +554,7 @@ RT = [
  ('R2', 'R2 ', False, 'tripulantes T1-T3: puesto -> cubierta de embarco y vuelta', '>= 0,70 m (4.6.1, 4.4.2.3); 1,90 m'),
  ('R3', 'R3 ', False, 'cubierta <-> cabina por S_POP / S_LAT_E / S_LAT_B (umbral 0,494 / 0,484 m, 1 paso)', '>= 0,70 m; umbral >= 450 mm (4.5); agarraderas (4.4.2.2)'),
  ('R4', 'R4', True, 'cabina <-> alojamiento por ESC_ALOJ (59,3 grados), desde las 11 butacas', '>= 0,60 m; escala 45-75 grados; g+2h 600-660 mm'),
- ('R5', 'R5 ', False, 'cada butaca -> toilette y cocina sin levantar a otros (11 butacas)', '>= 0,50 m (4.6.3; 4.6.2.4); frente WC >= 0,50'),
+ ('R5', 'R5 ', False, 'rellano de ESC_ALOJ -> toilette y cocina (bajo cubierta, E4, A3-104) y vuelta; paso con el cocinero trabajando', '>= 0,60 m [EST] (4.6.3; A3-104); frente WC >= 0,50; h >= 1,90 m en toilette'),
  ('R6', 'R6', False, 'cabina/cubierta -> E3 (ESC_SM, ESC_E3), mantenimiento E3/E2/E1 (a-e, servicio con ESC_SM rebatida)', '>= 0,60 m [EST] (F11 HSC 4.7.13, analogia); agachado'),
  ('R7', 'R7 ', False, 'pasillos laterales de cubierta, areas de embarco, puesto de reunion', '>= 0,70 m (4.4.2.3); 0,35 m2/persona'),
  ('R8', None, False, 'EVACUACION: cabina, 2 durmientes y maquinista -> puesto de reunion -> balsa', '<= 180 s (Agregado 4); ventana de escape 0,60 x 0,80 m'),
@@ -570,23 +569,23 @@ for rid, pref, ex, od, req in RT:
     g = grp(pref, ex)
     if rid == 'R10': g = [r for r in CSV if r['ruta'].startswith('R10')]
     rows.append([rid, od, f2(minw(g)), f2(minh(g)), req, cumple(g)])
-paper(msp, 15, 372, 'TABLA DE RUTAS (circulacion_c06.csv, P50/P60; ancho = minimo de las filas del grupo; altura libre minima; 79 filas: 70 cumplen, 9 aceptadas)', 3.0, 'TEXTO')
+paper(msp, 15, 372, 'TABLA DE RUTAS (circulacion_c06.csv, P50/P60; ancho = minimo de las filas del grupo; altura libre minima; %d filas: %d cumplen, %d aceptadas)' % (len(CSV), sum(1 for r in CSV if r['estado_v11'] == 'CUMPLE'), sum(1 for r in CSV if r['estado_v11'].startswith('NO CUMPLE'))), 3.0, 'TEXTO')
 yt = tabla(15, 368, [13, 250, 30, 22, 150, 100], rows, ['Ruta', 'Origen - destino', 'Ancho min. (m)', 'h min. (m)', 'Requisito', 'Cumple'], h=2.3, hdr_h=2.4)
 
 ACE = [('R6c cara EXTERIOR de motor E y B (P50, 2 filas)', 'sin ruta (0,13-0,31 m de piso contra el forro)', 'No es ruta necesaria: filtros, bomba de agua, correas y alternador estan al frente e interior (manual [NV]); alternativa para la alumna: ninguna minima.'),
        ('R11a S_LAT_E y S_LAT_B (P50 y P60, 4 filas)', '0,42-0,50 m', 'Cuello de esquina butaca P6/P7 - borde de la abertura de ESC_ALOJ (0,41-0,42 esquina a esquina, A7: 0,418; A3 media 0,50 por rayo perpendicular: diferencia de definicion, A3-100). Se ingresa al alojamiento por S_POP (0,70 m).'),
        ('R11c ambas tapas abiertas (P50 y P60, 2 filas)', '0,42 m', 'Se PROHIBE con traba mecanica mutua [NV herraje] y cartel: cada tapa cumple abierta sola (R11a/b). ESC_SM abierta solo en puerto y sin pasajeros (CI06 de A7).'),
-       ('R12 BOCA_TAG (P50, 1 fila)', '0,38 m', 'TAG (100 L) en el bolsillo de popa de E4 detras de la escala (franja de 0,15 m a babor): sin valvulas ni equipos, vaciado por bomba; alternativa: TAG a estribor o escala a 0,50 m si la alumna lo pide.')]
+       ('R12 BOCA_TAD (P50, 1 fila)', '0,38 m', 'TAD (agua dulce, 200 L) en el bolsillo de popa de estribor de E4 (x 10,3-11,1), junto al cuerpo de la escala: franja de 0,35 m (A3-104); boca de limpieza de uso anual, llenado por cubierta; pasa de perfil. Alternativas: escala a 0,50 m o intercambiar TAD con TAG.')]
 paper(msp, 15, yt - 5, 'LAS 9 FILAS ACEPTADAS (NO CUMPLE - aceptada con justificacion; A3-97, A3-100; A7 C0-CI22...26 coincide)', 3.0, 'TEXTO')
 yt2 = tabla(15, yt - 8, [120, 45, 400], [[a, b, cc] for a, b, cc in ACE], ['Ruta (filas)', 'Ancho (m)', 'Justificacion'], h=2.3, hdr_h=2.4, bold_rows=(0, 1, 2, 3))
 notas = ['DEFINICIONES (A3 vs A7): A3 mide el ancho con un rayo perpendicular a la ruta sobre el mapa sin erosionar; A7 con el circulo inscripto (distancia esquina a esquina) y punto de llegada exacto: A3 0,50 vs A7 0,42 (R11a), A3 1,04-1,11 vs A7 0,75 (frente de motores), A3 0,64 vs A7 0,52 (BH2). Ambas son validas y cumplen >= 0,60 o quedan aceptadas.',
          'CONDICIONES DE USO: ESC_SM abierta solo en puerto y sin pasajeros; nunca ambas tapas a la vez; mastil abatible; umbral de 0,49 m en un paso con 2 agarraderas por lado y antideslizante (CI03: sin peldaño, A3-100); ventanas de escape con asa y estribo exteriores (3.a via).',
-         'ABIERTOS [NV]: herraje de traba de tapas, rating 551 kW por motor, caja de reductor y carter, casco 12,5 t (ISO 12215-5/12216 en C3); cobertura de helice 0,42 D (C2). TAN 0,85 m en x 11,35-12,20 (A3-100). Tiempos de evacuacion [EST].']
+         'ABIERTOS [NV]: herraje de traba de tapas, rating 551 kW por motor, caja de reductor y carter, casco 12,5 t (ISO 12215-5/12216 en C3); cobertura de helice 0,42 D (C2). TAN 0,85 m en x 11,2-12,0 (A3-100/A4-76). Cobertura de helice 0,42 D (0,30 D en llegada). Tiempos de evacuacion [EST].']
 yy = yt2 - 5
 for t in notas:
     for ln in wrap(t, 195): paper(msp, 15, yy, ln, 2.4, 'TEXTO'); yy -= 4.0
     yy -= 1.2
-rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v11 (A3-100), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='5 (C0 FINAL, v11)', w=180, h=62)
+rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v13 (A3-118/120), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='5 (C0 FINAL, v13)', w=180, h=62)
 exportar(doc, OUT, W, H, 200, recortes={
     'cubierta': (15, 654, 580, 836), 'cabina': (15, 526, 190, 655), 'tapas': (185, 526, 685, 655), 'alojamiento': (680, 526, 800, 655), 'panol': (800, 526, 990, 655), 'techo': (990, 526, 1180, 655),
     'maquinas': (15, 372, 550, 526), 'perfil': (550, 372, 760, 540), 'escaleras': (755, 372, 1180, 526), 'evacuacion_simbologia': (585, 640, 1180, 830), 'tablas': (10, 10, 1000, 378)})

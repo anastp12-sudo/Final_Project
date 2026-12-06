@@ -1,5 +1,5 @@
-"""[v11] Tanques y espacios tomados de calculos/agente3/c04_cierre_trim.cargar() (arreglo_general.json v11 + modulo de tanques de A4, 4 315 L, x 2,5-5,15 m);
-escribe SOLO en entregables/C0/modelo/tanques (DXF 3D, tanques_maxsurf.csv, resumen, tablas de sondaje, espacios, pesos y condiciones de carga v11).
+"""[v13] Tanques y espacios tomados de calculos/agente3/c04_cierre_trim.cargar() (arreglo_general.json v13 + modulo de tanques de A4, 4 315 L, x 2,5-5,15 m);
+escribe SOLO en entregables/C0/modelo/tanques (DXF 3D, tanques_maxsurf.csv, resumen, tablas de sondaje, espacios, pesos y condiciones de carga v13: casillaje 1,4 t, p_c 1,3, fondeo a x 16,0).
 R-01 (parte A4): DXF 3D de tanques y espacios + CSV de definicion para Maxsurf Stability.  Agente 4.
 Ejes (iguales a casco_3d.dxf de A3): x desde el espejo (Ppp=0) + a proa (Ppr=19,5), y + estribor, z desde linea base; unidades m.
 Cada tanque/espacio = solido cerrado: secciones transversales (poligono casco ∩ caja, `Espacio._poly_caja`) como POLYLINE 3D cerradas
@@ -83,7 +83,7 @@ print("capas:", sorted({l for l, _ in cnt}))
 print("entidades:", sum(cnt.values()), "3DFACE:", sum(v for (l, t), v in cnt.items() if t == "3DFACE"), "POLYLINE:", sum(v for (l, t), v in cnt.items() if t == "POLYLINE"))
 for r in rows: print(f"{r['nombre']:34s} V_geom {r['V_geom_m3']} perm {r['permeabilidad_tanque_Maxsurf']}")
 
-# ---- tablas de sondaje, resumen, espacios, pesos/centros y condiciones de carga (v11)
+# ---- tablas de sondaje, resumen, espacios, pesos/centros y condiciones de carga (v13)
 for t in TK.values():
     tb = t.tabla(21)
     with open(os.path.join(OUT, f"tabla_{t.nombre}.csv"), "w", newline="") as f:
@@ -109,5 +109,5 @@ with open(os.path.join(OUT, "tabla_pesos_centros_c04.csv"), "w", newline="", enc
         r = T3.condicion(D3, TK, nm, fc, fr)
         for it in r["items"]: w.writerow([nm, it[0], f"{it[1]:.3f}", f"{it[2]:.3f}", f"{it[3]:.3f}", f"{it[4]:.3f}"])
         w.writerow([nm, "TOTAL (Delta)", f"{r['W']:.3f}", f"{r['LCG']:.3f}", f"{r['TCG']:.3f}", f"{r['KG']:.3f}"])
-shutil.copy(os.path.join(RAIZ, "calculos", "agente4", "cierre_v11", "salida", "condiciones_carga_v11.csv"), os.path.join(OUT, "condiciones_carga_c04.csv"))
-print("v11: tablas, resumen, espacios, pesos y condiciones escritos en", OUT)
+shutil.copy(os.path.join(RAIZ, "calculos", "agente4", "cierre_v13", "salida", "condiciones_carga_v13.csv"), os.path.join(OUT, "condiciones_carga_c04.csv"))
+print("v13: tablas, resumen, espacios, pesos y condiciones escritos en", OUT)

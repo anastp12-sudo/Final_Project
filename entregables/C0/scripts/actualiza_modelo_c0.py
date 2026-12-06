@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Actualiza entregables/C0/modelo/ (v11 FINAL) copiando (solo lectura de calculos/) casco, arreglo y fuentes; los tanques los genera tanques_dxf_c0.py.
+"""Actualiza entregables/C0/modelo/ (v13 FINAL) copiando (solo lectura de calculos/) casco, arreglo y fuentes; los tanques los genera tanques_dxf_c0.py.
 Los DXF de planos se copian a modelo/arreglo despues de correr planos_*.py."""
 import os, shutil
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')); M = os.path.join(R, 'entregables', 'C0', 'modelo')

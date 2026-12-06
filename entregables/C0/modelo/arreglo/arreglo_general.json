@@ -111,12 +111,12 @@
   },
   {
    "id": "E4",
-   "nombre": "Alojamiento (2 cuchetas) y local de servicios (bajo cabina)",
+   "nombre": "Alojamiento (2 cuchetas), cocina y toilette (bajo cabina/cubierta)",
    "x0": 10.0,
    "x1": 14.0,
    "z_piso": 0.36,
    "z_cubierta_prom": 2.513,
-   "uso": "2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m), tanques de agua dulce/negras/grises bajo las cuchetas, panoles laterales de repuestos, escala inclinada a cabina (x 10,40-11,94, abertura de piso de cabina x 10,40-12,00) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique",
+   "uso": "A3-104: 2 cuchetas 2,00 x 0,75 m (ER/BR, x 10,2-12,2), pasillo central rebajado z=0,36 (1,10 m); a proa del pie de la escala (x 12,50-13,90): COCINA a estribor (heladera, pileta, anafe de induccion, campana con extraccion) y TOILETTE a babor (inodoro marino + lavamanos, local con puerta plegable); tanques TAD/TAG (estribor) y TAN (babor) bajo las cuchetas; escala inclinada a cabina (abertura de piso x 10,55-12,20) y escotilla de escape 0,70 x 0,70 a cubierta (x 13,25-13,95); bombas de achique",
    "cuaderna0": 20,
    "cuaderna1": 28
   },
@@ -243,203 +243,203 @@
     "z_cub": 2.464,
     "z_quilla": 0.112,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.723
+    "semimanga_pant": 2.718
    },
    {
     "x": 6.5,
     "z_cub": 2.461,
     "z_quilla": 0.098,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.706
+    "semimanga_pant": 2.677
    },
    {
     "x": 7.0,
     "z_cub": 2.458,
     "z_quilla": 0.085,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.677
+    "semimanga_pant": 2.623
    },
    {
     "x": 7.5,
     "z_cub": 2.455,
     "z_quilla": 0.074,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.64
+    "semimanga_pant": 2.562
    },
    {
     "x": 8.0,
     "z_cub": 2.453,
     "z_quilla": 0.063,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.595
+    "semimanga_pant": 2.496
    },
    {
     "x": 8.5,
     "z_cub": 2.452,
     "z_quilla": 0.053,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.544
+    "semimanga_pant": 2.424
    },
    {
     "x": 9.0,
     "z_cub": 2.451,
     "z_quilla": 0.044,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.486
+    "semimanga_pant": 2.348
    },
    {
     "x": 9.5,
     "z_cub": 2.45,
     "z_quilla": 0.035,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.423
+    "semimanga_pant": 2.269
    },
    {
     "x": 10.0,
     "z_cub": 2.451,
     "z_quilla": 0.028,
     "semimanga_cub": 3.0,
-    "semimanga_pant": 2.354
+    "semimanga_pant": 2.186
    },
    {
     "x": 10.5,
     "z_cub": 2.457,
     "z_quilla": 0.022,
     "semimanga_cub": 2.999,
-    "semimanga_pant": 2.28
+    "semimanga_pant": 2.1
    },
    {
     "x": 11.0,
     "z_cub": 2.469,
     "z_quilla": 0.017,
     "semimanga_cub": 2.996,
-    "semimanga_pant": 2.201
+    "semimanga_pant": 2.011
    },
    {
     "x": 11.5,
     "z_cub": 2.485,
     "z_quilla": 0.013,
     "semimanga_cub": 2.988,
-    "semimanga_pant": 2.117
+    "semimanga_pant": 1.92
    },
    {
     "x": 12.0,
     "z_cub": 2.504,
     "z_quilla": 0.011,
     "semimanga_cub": 2.975,
-    "semimanga_pant": 2.029
+    "semimanga_pant": 1.826
    },
    {
     "x": 12.5,
     "z_cub": 2.527,
     "z_quilla": 0.012,
     "semimanga_cub": 2.955,
-    "semimanga_pant": 1.936
+    "semimanga_pant": 1.73
    },
    {
     "x": 13.0,
     "z_cub": 2.551,
     "z_quilla": 0.015,
     "semimanga_cub": 2.926,
-    "semimanga_pant": 1.839
+    "semimanga_pant": 1.631
    },
    {
     "x": 13.5,
     "z_cub": 2.575,
     "z_quilla": 0.022,
     "semimanga_cub": 2.886,
-    "semimanga_pant": 1.738
+    "semimanga_pant": 1.531
    },
    {
     "x": 14.0,
     "z_cub": 2.6,
     "z_quilla": 0.034,
     "semimanga_cub": 2.833,
-    "semimanga_pant": 1.633
+    "semimanga_pant": 1.428
    },
    {
     "x": 14.5,
     "z_cub": 2.625,
     "z_quilla": 0.052,
     "semimanga_cub": 2.767,
-    "semimanga_pant": 1.523
+    "semimanga_pant": 1.324
    },
    {
     "x": 15.0,
     "z_cub": 2.651,
     "z_quilla": 0.076,
     "semimanga_cub": 2.686,
-    "semimanga_pant": 1.41
+    "semimanga_pant": 1.218
    },
    {
     "x": 15.5,
     "z_cub": 2.68,
     "z_quilla": 0.108,
     "semimanga_cub": 2.587,
-    "semimanga_pant": 1.294
+    "semimanga_pant": 1.11
    },
    {
     "x": 16.0,
     "z_cub": 2.711,
     "z_quilla": 0.151,
     "semimanga_cub": 2.47,
-    "semimanga_pant": 1.173
+    "semimanga_pant": 1.0
    },
    {
     "x": 16.5,
     "z_cub": 2.745,
     "z_quilla": 0.206,
     "semimanga_cub": 2.333,
-    "semimanga_pant": 1.049
+    "semimanga_pant": 0.889
    },
    {
     "x": 17.0,
     "z_cub": 2.783,
     "z_quilla": 0.277,
     "semimanga_cub": 2.173,
-    "semimanga_pant": 0.921
+    "semimanga_pant": 0.776
    },
    {
     "x": 17.5,
     "z_cub": 2.826,
     "z_quilla": 0.367,
     "semimanga_cub": 1.99,
-    "semimanga_pant": 0.79
+    "semimanga_pant": 0.662
    },
    {
     "x": 18.0,
     "z_cub": 2.873,
     "z_quilla": 0.477,
     "semimanga_cub": 1.782,
-    "semimanga_pant": 0.656
+    "semimanga_pant": 0.546
    },
    {
     "x": 18.5,
     "z_cub": 2.926,
     "z_quilla": 0.614,
     "semimanga_cub": 1.546,
-    "semimanga_pant": 0.518
+    "semimanga_pant": 0.429
    },
    {
     "x": 19.0,
     "z_cub": 2.985,
     "z_quilla": 0.78,
     "semimanga_cub": 1.283,
-    "semimanga_pant": 0.376
+    "semimanga_pant": 0.31
    },
    {
     "x": 19.5,
     "z_cub": 3.05,
     "z_quilla": 0.98,
     "semimanga_cub": 0.989,
-    "semimanga_pant": 0.232
+    "semimanga_pant": 0.19
    },
    {
     "x": 20.0,
     "z_cub": 3.148,
     "z_quilla": 1.507,
     "semimanga_cub": 0.663,
-    "semimanga_pant": 0.084
+    "semimanga_pant": 0.069
    },
    {
     "x": 20.5,
@@ -645,7 +645,7 @@
     "z_colchon": 1.1,
     "cabeza": "proa",
     "libre_sobre_colchon": 1.263,
-    "semimanga_casco_a_z_colchon": 2.117
+    "semimanga_casco_a_z_colchon": 1.992
    },
    {
     "id": "CU_B",
@@ -658,7 +658,7 @@
     "z_colchon": 1.1,
     "cabeza": "proa",
     "libre_sobre_colchon": 1.263,
-    "semimanga_casco_a_z_colchon": 2.117
+    "semimanga_casco_a_z_colchon": 1.992
    }
   ],
   "x0": 10.0,
@@ -669,13 +669,28 @@
   "altura_libre_pasillo_min": 2.001,
   "altura_libre_pasillo_max": 2.145,
   "tope_tanques_bajo_cuchetas": null,
-  "volumen_bruto_m3": 34.929,
-  "volumen_neto_m3": 27.943,
+  "volumen_bruto_m3": 33.931,
+  "volumen_neto_m3": 27.145,
   "ventilacion": {
    "ACH": 8.0,
-   "caudal_extractor_m3h": 223.547,
+   "caudal_extractor_m3h": 217.158,
+   "caudal_minimo_personas_m3h": 120.0,
    "caudal_minimo_2_durmientes_m3h": 60.0,
-   "desc": "extractor de 12/24 V en la escotilla de escape + toma de aire por conducto del HVAC de cabina con rejillas a nivel de cucheta; 2 hongos de ventilacion en el TECHO de cabina (cubierta de senales z 5,05; x 12,4, y +-1,30; brazola 0,30 m [EST]) con ductos verticales de 125 mm por los montantes laterales de la consola (x 12,3-12,6, |y| 1,30-1,45) desde el cielo de E4: NINGUNA abertura de ventilacion en la cubierta de trabajo (R-12, 4.4.1) [EST]",
+   "cocina": {
+    "V_zona_m3": 6.12,
+    "ACH": 20.0,
+    "caudal_m3h": 250.0,
+    "ducto_mm": 150,
+    "hongo": "HONGO_COC"
+   },
+   "toilette": {
+    "V_zona_m3": 4.326,
+    "ACH": 12.0,
+    "caudal_m3h": 60.0,
+    "ducto_mm": 100,
+    "hongo": "HONGO_WC"
+   },
+   "desc": "A3-104: (1) alojamiento: extractor 12/24 V + rejillas a nivel de cucheta, descarga por HONGO_E/B del techo (x 12,4, y +-1,30); (2) COCINA: campana con filtro de grasa + ventilador 24 V, ducto 150 mm por el montante del parabrisas a HONGO_COC (x 12,45, y +0,95); (3) TOILETTE: extractor 24 V, ducto 100 mm a HONGO_WC (x 12,45, y -0,95); todos los ductos suben por dentro de los pilares/consola de cabina hasta el techo (z 5,05; brazola 0,30 m): NINGUNA abertura de ventilacion en la cubierta de trabajo (R-12, 4.4.1) [EST]; aire de reposicion por el hueco de ESC_ALOJ desde la cabina (HVAC) y rejillas en los tabiques; sin ojos de buey en el casco (francobordo, 4.4.1; la luz natural no es requisito: iluminacion LED 12/24 V)",
    "hongos": [
     {
      "id": "HONGO_E",
@@ -690,6 +705,20 @@
      "y": -1.3,
      "z_base": 5.05,
      "brazola_m": 0.3
+    },
+    {
+     "id": "HONGO_COC",
+     "x": 12.45,
+     "y": 0.95,
+     "z_base": 5.05,
+     "brazola_m": 0.3
+    },
+    {
+     "id": "HONGO_WC",
+     "x": 12.45,
+     "y": -0.95,
+     "z_base": 5.05,
+     "brazola_m": 0.3
     }
    ]
   },
@@ -697,126 +726,264 @@
    {
     "id": "BOCA_TAD",
     "tanque": "TAD",
-    "x0": 11.8,
-    "x1": 12.2,
+    "x0": 10.3,
+    "x1": 10.7,
     "y": 0.55,
     "z0": 0.25,
     "z1": 0.8,
     "punto_servicio": [
-     12.4,
+     10.5,
      0.4
     ]
    },
    {
     "id": "BOCA_TAN",
     "tanque": "TAN",
-    "x0": 11.8,
-    "x1": 12.2,
+    "x0": 11.6,
+    "x1": 12.0,
     "y": -0.55,
     "z0": 0.25,
     "z1": 0.8,
     "punto_servicio": [
-     12.4,
+     12.25,
      -0.4
     ]
    },
    {
     "id": "BOCA_TAG",
     "tanque": "TAG",
-    "x0": 10.3,
-    "x1": 10.7,
-    "y": -0.55,
+    "x0": 11.6,
+    "x1": 12.0,
+    "y": 0.55,
     "z0": 0.25,
     "z1": 0.8,
     "punto_servicio": [
-     10.5,
-     -0.4
+     12.25,
+     0.4
     ]
    }
   ],
   "peldano_cucheta": {
-   "descripcion": "peldano abatible de 0,30 m en el faldon de cada cucheta (alto 0,30; ancho 0,40), en la cabecera x 12,00-12,20; salto piso (z 0,36)-colchon (z 1,10) = 0,74 m queda en 0,44 + 0,30",
+   "descripcion": "A3-109 (obs. 5 de A7): DOS peldanos abatibles en el faldon de cada cucheta (ancho 0,40), en la cabecera x 12,00-12,20, a z 0,60 y z 0,85 + asa vertical continua en la cabecera: saltos piso (z 0,36) -> 0,60 -> 0,85 -> colchon (z 1,10) = 0,24 / 0,25 / 0,25 m (antes 0,30 + 0,44); abatidos quedan a ras del faldon",
    "x0": 12.0,
    "x1": 12.2,
-   "masa_t": 0.006
-  }
+   "z_peldanos": [
+    0.6,
+    0.85
+   ],
+   "saltos_m": [
+    0.24,
+    0.25,
+    0.25
+   ],
+   "masa_t": 0.012
+  },
+  "toilette": {
+   "x0": 12.5,
+   "x1": 13.9,
+   "y0": -1.45,
+   "y1": -0.55,
+   "puerta_m": 0.6,
+   "x_puerta": [
+    12.65,
+    13.25
+   ],
+   "tipo_puerta": "plegable/corrediza (no invade el pasillo de 1,10 m)",
+   "z_solado": 0.52,
+   "nivel": "E4 bajo cubierta (A3-104)",
+   "inodoro": {
+    "x": 13.67,
+    "y": -1.185,
+    "dx": 0.46,
+    "dy": 0.37,
+    "z_base": 0.8,
+    "desc": "inodoro marino electrico con trituradora sobre pedestal (z 0,80, contra el casco), descarga por gravedad a TAN (babor, x 11,2-12,2, a 1,5 m) por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN, MARPOL Anexo IV [NV])"
+   },
+   "lavamanos": {
+    "x": 12.675,
+    "y": -1.15,
+    "dx": 0.25,
+    "dy": 0.3,
+    "z_borde": 1.25,
+    "desc": "lavamanos colgado de la pared de popa del local (borde z 1,25), grifo de agua dulce a presion, desague a TAN (misma banda; evita cruzar el pasillo por debajo del piso)"
+   },
+   "interior_libre": [
+    12.65,
+    13.44,
+    -1.0,
+    -0.6
+   ],
+   "altura_libre_min": 1.917,
+   "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m hasta x ~ 13,85, o sea en toda la puerta y el local: 1,917 m en x 12,5; 1,955 en x 13,3; 1,985 en x 13,9; local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m de pie: la 4.6.2.8 habla de la cabina y se extiende a E4 por criterio propio); circulo util inscripto 0,68 m (x 13,11, y -0,89; la franja 0,79 x 0,40 m es solo el espacio entre inodoro y pared de popa) + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
+  },
+  "cocina": {
+   "x0": 12.55,
+   "x1": 13.9,
+   "y0": 0.55,
+   "y1": 1.05,
+   "h_mesada": 0.9,
+   "fondo": 0.5,
+   "z_base": 0.56,
+   "z_mesada": 1.26,
+   "nivel": "E4 bajo cubierta (A3-104)",
+   "heladera": {
+    "x": 12.75,
+    "y": 0.775,
+    "ancho": 0.4,
+    "prof": 0.45,
+    "alto": 0.67,
+    "desc": "heladera/congelador de cajon 12/24 V ~45 L bajo mesada (0,40 x 0,45 m, alto 0.67 m [EST]), a popa del conjunto (lejos del anafe)"
+   },
+   "pileta": {
+    "x": 13.15,
+    "y": 0.775,
+    "ancho": 0.4,
+    "prof": 0.45,
+    "desc": "pileta de acero inox con grifo de agua dulce (presion desde TAD), desague por gravedad a TAG (estribor, x 11,2-12,2, a 1 m)"
+   },
+   "anafe": {
+    "x": 13.625,
+    "y": 0.8,
+    "ancho": 0.55,
+    "prof": 0.5,
+    "desc": "anafe electrico de induccion 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco; en el extremo de proa de la mesada, contra BH4 (incombustible)"
+   },
+   "bloques": {
+    "heladera": [
+     12.55,
+     12.95,
+     0.55,
+     1.0
+    ],
+    "pileta": [
+     12.95,
+     13.35,
+     0.55,
+     1.0
+    ],
+    "anafe": [
+     13.35,
+     13.9,
+     0.55,
+     1.05
+    ]
+   },
+   "extractor": {
+    "desc": "campana con filtro de grasa sobre el anafe (z 1.91-2.11), ventilador de extraccion 24 V y ducto de 150 mm hasta el hongo HONGO_COC del techo de cabina (sin abertura en la cubierta de trabajo); detector de humo/calor en el cielo (C4); manta ignifuga y matafuego a la salida"
+   },
+   "distancias": {
+    "anafe_a_heladera": 0.4,
+    "anafe_a_cucheta_proa": 1.15,
+    "anafe_a_cielo": 1.23,
+    "anafe_a_borde_escotilla_escape": 0.2
+   },
+   "nota": "A3-104: cocina en la banda de estribor de E4 (x 12,55-13,90, y 0,55-1,05), bajo cubierta junto a las cuchetas; se cocina de pie en el pasillo (1,10 m): trabajador y paso libre 0,80 m; anafe a 0,40 m de la heladera (con la pileta de inox entre ambas) y a 1,15 m de la cucheta; paredes/revestimiento del anafe incombustibles (Al/inox/placa mineral) en 0,30 m a su alrededor; sin gas"
+  },
+  "x_servicios": [
+   12.5,
+   13.9
+  ]
  },
  "toilette": {
-  "x0": 7.55,
-  "x1": 8.4,
+  "x0": 12.5,
+  "x1": 13.9,
   "y0": -1.45,
-  "y1": -0.4,
+  "y1": -0.55,
   "puerta_m": 0.6,
-  "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
+  "x_puerta": [
+   12.65,
+   13.25
+  ],
+  "tipo_puerta": "plegable/corrediza (no invade el pasillo de 1,10 m)",
+  "z_solado": 0.52,
+  "nivel": "E4 bajo cubierta (A3-104)",
   "inodoro": {
-   "x": 7.95,
-   "y": -1.22,
-   "ancho": 0.37,
-   "prof": 0.46,
-   "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
+   "x": 13.67,
+   "y": -1.185,
+   "dx": 0.46,
+   "dy": 0.37,
+   "z_base": 0.8,
+   "desc": "inodoro marino electrico con trituradora sobre pedestal (z 0,80, contra el casco), descarga por gravedad a TAN (babor, x 11,2-12,2, a 1,5 m) por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN, MARPOL Anexo IV [NV])"
   },
   "lavamanos": {
-   "x": 8.2,
-   "y": -0.8,
-   "ancho": 0.3,
-   "prof": 0.25,
-   "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
+   "x": 12.675,
+   "y": -1.15,
+   "dx": 0.25,
+   "dy": 0.3,
+   "z_borde": 1.25,
+   "desc": "lavamanos colgado de la pared de popa del local (borde z 1,25), grifo de agua dulce a presion, desague a TAN (misma banda; evita cruzar el pasillo por debajo del piso)"
   },
-  "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)"
+  "interior_libre": [
+   12.65,
+   13.44,
+   -1.0,
+   -0.6
+  ],
+  "altura_libre_min": 1.917,
+  "nota": "A3-104: toilette bajo cubierta en la banda de babor de E4 (x 12,50-13,90, y -1,45...-0,55): 1,40 x 0,90 m; puerta plegable 0,60 m sobre el pasillo; solado z 0.52 (peldano 0.16 m sobre el piso del pasillo; con 0,43 m el casco deja solo 0,25 m de ancho); altura libre 1.92-1,99 m (< 1,98 m hasta x ~ 13,85, o sea en toda la puerta y el local: 1,917 m en x 12,5; 1,955 en x 13,3; 1,985 en x 13,9; local de USO EVENTUAL, sin marcha ni puesto de trabajo, >= 1,90 m de pie: la 4.6.2.8 habla de la cabina y se extiende a E4 por criterio propio); circulo util inscripto 0,68 m (x 13,11, y -0,89; la franja 0,79 x 0,40 m es solo el espacio entre inodoro y pared de popa) + inodoro sobre pedestal (frente libre al inodoro 0,79 m >= 0,50); extractor 24 V propio con ducto a HONGO_WC; descarga por gravedad a TAN"
  },
  "cocina": {
-  "x0": 7.55,
-  "x1": 8.4,
-  "y0": 0.45,
-  "y1": 1.45,
+  "x0": 12.55,
+  "x1": 13.9,
+  "y0": 0.55,
+  "y1": 1.05,
   "h_mesada": 0.9,
   "fondo": 0.5,
-  "anafe": {
-   "x": 7.85,
-   "y": 0.725,
-   "ancho": 0.55,
-   "prof": 0.5,
-   "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)"
+  "z_base": 0.56,
+  "z_mesada": 1.26,
+  "nivel": "E4 bajo cubierta (A3-104)",
+  "heladera": {
+   "x": 12.75,
+   "y": 0.775,
+   "ancho": 0.4,
+   "prof": 0.45,
+   "alto": 0.67,
+   "desc": "heladera/congelador de cajon 12/24 V ~45 L bajo mesada (0,40 x 0,45 m, alto 0.67 m [EST]), a popa del conjunto (lejos del anafe)"
   },
   "pileta": {
-   "x": 7.8,
-   "y": 1.225,
+   "x": 13.15,
+   "y": 0.775,
    "ancho": 0.4,
    "prof": 0.45,
-   "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)"
+   "desc": "pileta de acero inox con grifo de agua dulce (presion desde TAD), desague por gravedad a TAG (estribor, x 11,2-12,2, a 1 m)"
   },
-  "heladera": {
-   "x": 8.2,
-   "y": 1.225,
-   "ancho": 0.4,
-   "prof": 0.45,
-   "alto": 0.85,
-   "desc": "heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)"
+  "anafe": {
+   "x": 13.625,
+   "y": 0.8,
+   "ancho": 0.55,
+   "prof": 0.5,
+   "desc": "anafe electrico de induccion 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco; en el extremo de proa de la mesada, contra BH4 (incombustible)"
   },
   "bloques": {
-   "anafe": [
-    7.6,
-    8.1,
-    0.45,
+   "heladera": [
+    12.55,
+    12.95,
+    0.55,
     1.0
    ],
    "pileta": [
-    7.6,
-    8.0,
-    1.0,
-    1.45
+    12.95,
+    13.35,
+    0.55,
+    1.0
    ],
-   "heladera": [
-    8.0,
-    8.4,
-    1.0,
-    1.45
+   "anafe": [
+    13.35,
+    13.9,
+    0.55,
+    1.05
    ]
   },
   "extractor": {
-   "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
+   "desc": "campana con filtro de grasa sobre el anafe (z 1.91-2.11), ventilador de extraccion 24 V y ducto de 150 mm hasta el hongo HONGO_COC del techo de cabina (sin abertura en la cubierta de trabajo); detector de humo/calor en el cielo (C4); manta ignifuga y matafuego a la salida"
   },
-  "nota": "A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
+  "distancias": {
+   "anafe_a_heladera": 0.4,
+   "anafe_a_cucheta_proa": 1.15,
+   "anafe_a_cielo": 1.23,
+   "anafe_a_borde_escotilla_escape": 0.2
+  },
+  "nota": "A3-104: cocina en la banda de estribor de E4 (x 12,55-13,90, y 0,55-1,05), bajo cubierta junto a las cuchetas; se cocina de pie en el pasillo (1,10 m): trabajador y paso libre 0,80 m; anafe a 0,40 m de la heladera (con la pileta de inox entre ambas) y a 1,15 m de la cucheta; paredes/revestimiento del anafe incombustibles (Al/inox/placa mineral) en 0,30 m a su alrededor; sin gas"
  },
  "nuevos_items_A3_41_para_A4": [
   {
@@ -930,11 +1097,14 @@
   }
  },
  "evacuacion": {
-  "metodo": "c04_evacuacion.py [EST]",
+  "metodo": "c06_circulacion.py run_evac [EST] (A* real; cabina 11 personas + 2 durmientes + cocinero + usuario del toilette + maquinista; A3-109)",
+  "limite_s": 180.0,
   "escenarios": {
    "central": {
-    "t_max_s": 70.7,
-    "margen_s": 109.3,
+    "t_max_s": 125.4,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 69.7,
+    "margen_s": 54.6,
     "cumple": true,
     "t_reac": 10.0,
     "t_chaleco": 30.0,
@@ -944,11 +1114,15 @@
     "t_umbral": 1.5,
     "t_ventana": 6.0,
     "t_pos": 5.0,
+    "t_bajar": 2.0,
+    "t_tapa": 5.0,
     "bloqueo": null
    },
    "pesimista": {
-    "t_max_s": 123.4,
-    "margen_s": 56.6,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -958,11 +1132,15 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": null
    },
    "pesim_bloqueo_babor": {
-    "t_max_s": 123.4,
-    "margen_s": 56.6,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -972,11 +1150,15 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": "S_LAT_B"
    },
    "pesim_bloqueo_popa": {
-    "t_max_s": 126.2,
-    "margen_s": 53.8,
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 122.6,
+    "margen_s": 5.1,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -986,10 +1168,31 @@
     "t_umbral": 3.0,
     "t_ventana": 10.0,
     "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
     "bloqueo": "S_POP"
+   },
+   "pesim_bloqueo_lat_E": {
+    "t_max_s": 174.9,
+    "persona_critica": "CU_E",
+    "t_max_solo_cabina_s": 121.9,
+    "margen_s": 5.1,
+    "cumple": true,
+    "t_reac": 15.0,
+    "t_chaleco": 60.0,
+    "v_cab": 0.7,
+    "v_cub": 0.6,
+    "Fs": 1.0,
+    "t_umbral": 3.0,
+    "t_ventana": 10.0,
+    "t_pos": 10.0,
+    "t_bajar": 4.0,
+    "t_tapa": 10.0,
+    "bloqueo": "S_LAT_E"
    }
   },
-  "detalle_csv": "salida_c04/evacuacion_c04.csv"
+  "supuestos": "durmientes t_reac +60 s; bajada de cucheta 2/4 s y tapa de ESC_EMERG 5/10 s (central/pesimista); escala vertical 0,3 m/s; sin cola de cabina en ESC_EMERG (de a uno)",
+  "detalle_csv": "salida_c04/circulacion_c06_evac.csv"
  },
  "nuevos_items_para_A4": [
   {
@@ -1039,21 +1242,66 @@
   },
   {
    "id": "TOILETTE",
-   "nombre": "Inodoro marino electrico + lavamanos + griferia + tabiques",
+   "nombre": "Inodoro marino electrico + lavamanos + griferia (E4 babor)",
    "masa_t": 0.045,
-   "x": 8.0,
-   "y": -0.95,
-   "z": 3.35,
-   "nota": "puede solaparse en parte con \"habilitacion\" de A4 (A4 decide)"
+   "x": 13.2,
+   "y": -1.0,
+   "z": 0.8,
+   "nota": "A3-104: x 12,50-13,90, solado z 0,52, inodoro en pedestal z 0,80 (antes cabina x 8,0, z 3,35)"
   },
   {
    "id": "COCINA",
-   "nombre": "Mesada + pileta + anafe electrico + heladera 60 L + muebles + extractor",
-   "masa_t": 0.095,
-   "x": 8.0,
+   "nombre": "Mesada + pileta + anafe electrico + heladera 45 L + muebles (E4 estribor)",
+   "masa_t": 0.09,
+   "x": 13.2,
+   "y": 0.85,
+   "z": 0.95,
+   "nota": "A3-104: x 12,55-13,90, mesada z 1,26 (antes cabina x 8,0 z 3,40; 0,095 -> 0,090 por heladera 45 L, A3-96)"
+  },
+  {
+   "id": "TABIQUES_WC",
+   "nombre": "Tabiques, puerta plegable, solado y pedestal del toilette (Al, ~8 m2 x 4 kg/m2)",
+   "masa_t": 0.035,
+   "x": 13.2,
+   "y": -1.0,
+   "z": 0.8,
+   "nota": "[EST] A3-104: local cerrado nuevo en E4"
+  },
+  {
+   "id": "CAMPANA_DUCTO_COC",
+   "nombre": "Campana con filtro, ventilador 24 V, ducto 150 mm hasta HONGO_COC y brazola",
+   "masa_t": 0.02,
+   "x": 12.9,
    "y": 0.95,
-   "z": 3.4,
-   "nota": "heladera 15 kg, anafe 6, pileta 5, muebles 60 [EST]"
+   "z": 3.0,
+   "nota": "[EST] A3-104: ducto de ~3 m por el pilar del parabrisas; hongo en el techo z 5,05"
+  },
+  {
+   "id": "EXTRACTOR_DUCTO_WC",
+   "nombre": "Extractor 24 V, ducto 100 mm hasta HONGO_WC y brazola",
+   "masa_t": 0.01,
+   "x": 12.9,
+   "y": -0.95,
+   "z": 3.0,
+   "nota": "[EST] A3-104"
+  },
+  {
+   "id": "REVEST_INCOMB_ANAFE",
+   "nombre": "Revestimiento incombustible (inox/placa mineral) 0,30 m alrededor del anafe + manta ignifuga",
+   "masa_t": 0.01,
+   "x": 13.6,
+   "y": 0.9,
+   "z": 1.5,
+   "nota": "[EST] A3-104"
+  },
+  {
+   "id": "BOMBA_GRISES_VALV",
+   "nombre": "Bomba de aguas grises 12/24 V + valvulas antirretorno/cierre de descargas",
+   "masa_t": 0.008,
+   "x": 12.0,
+   "y": 0.9,
+   "z": 0.5,
+   "nota": "[EST] A3-104"
   }
  ],
  "cabina": {
@@ -1224,83 +1472,6 @@
     "prof": 0.62
    }
   ],
-  "bano": {
-   "x0": 7.55,
-   "x1": 8.4,
-   "y0": -1.45,
-   "y1": -0.4,
-   "puerta_m": 0.6,
-   "tipo_puerta": "plegable/corrediza (no invade el pasillo central de 0,70 m)",
-   "inodoro": {
-    "x": 7.95,
-    "y": -1.22,
-    "ancho": 0.37,
-    "prof": 0.46,
-    "desc": "inodoro marino electrico (trituradora), descarga a TAN por tuberia con sifon y valvula de 2 vias (retencion + bypass a mar solo fuera de 12 MN)"
-   },
-   "lavamanos": {
-    "x": 8.2,
-    "y": -0.8,
-    "ancho": 0.3,
-    "prof": 0.25,
-    "desc": "lavamanos con grifo de agua dulce a presion, desague a TAG"
-   },
-   "nota": "toilette con inodoro marino y lavamanos en el vestibulo de cabina (babor), sobre cubierta: viaje redondo > 1 h (Ord. 4.6.3); 0,85 x 1,05 m (A3-96: fila 1 0,10 m a popa; tabique a y -0,40, inodoro a y -1,22: frente libre al inodoro 0,54 m >= 0,50)"
-  },
-  "cocina": {
-   "x0": 7.55,
-   "x1": 8.4,
-   "y0": 0.45,
-   "y1": 1.45,
-   "h_mesada": 0.9,
-   "fondo": 0.5,
-   "anafe": {
-    "x": 7.85,
-    "y": 0.725,
-    "ancho": 0.55,
-    "prof": 0.5,
-    "desc": "anafe electrico de induccion/vitroceramico 2 zonas x 1,2 kW (2,4 kW, 230 V), con barras antivuelco para ollas; mesada contra el mamparo de popa (x 7,60-8,10, y 0,45-1,00)"
-   },
-   "pileta": {
-    "x": 7.8,
-    "y": 1.225,
-    "ancho": 0.4,
-    "prof": 0.45,
-    "desc": "pileta de acero inox con grifo de agua dulce, desague a TAG; mesada lateral contra el casillaje (x 7,60-8,00, y 1,00-1,45)"
-   },
-   "heladera": {
-    "x": 8.2,
-    "y": 1.225,
-    "ancho": 0.4,
-    "prof": 0.45,
-    "alto": 0.85,
-    "desc": "heladera bajo mesada 12/24 V de ~45 L (0,40 x 0,45 x 0,85 m [EST]; antes 60 L 0,50 x 0,50), mesada lateral (x 8,00-8,40, y 1,00-1,45)"
-   },
-   "bloques": {
-    "anafe": [
-     7.6,
-     8.1,
-     0.45,
-     1.0
-    ],
-    "pileta": [
-     7.6,
-     8.0,
-     1.0,
-     1.45
-    ],
-    "heladera": [
-     8.0,
-     8.4,
-     1.0,
-     1.45
-    ]
-   },
-   "extractor": {
-    "desc": "campana/extractor con filtro de grasa sobre el anafe, descarga a cubierta; detector de humo/calor en el techo (C4)"
-   },
-   "nota": "A3-96: cocina en L (mesada contra mamparo de popa + mesada lateral) de 0,80 x 1,00 m en el vestibulo de cabina (estribor): sin solapes entre anafe, pileta y heladera (v10: anafe/heladera solapados 0,045 m) ni con la butaca P4 (x >= 8,40); se cocina desde el pasillo/rincon libre (x 8,10-8,40, y 0,45-1,00); ventilacion natural por las puertas de popa/laterales y por extractor; sin gas"
-  },
   "escaleras": [
    {
     "id": "ESC_SM",
@@ -1821,20 +1992,20 @@
     "x1": 9.0,
     "y0": 0.55,
     "y1": 1.6500000000000001,
-    "z0": 0.6988460923531138,
-    "z1": 2.148846092353114,
+    "z0": 0.6988460923531137,
+    "z1": 2.1488460923531134,
     "eje": {
      "brida": [
       6.5,
       1.1,
-      0.8688460923531139
+      0.8688460923531137
      ],
      "helice": [
       1.3,
       1.75,
       0.152
      ],
-     "inclinacion_deg": 7.849039135683868,
+     "inclinacion_deg": 7.849039135683866,
      "diam_helice": 0.9
     }
    },
@@ -1845,27 +2016,27 @@
     "x1": 9.0,
     "y0": -1.6500000000000001,
     "y1": -0.55,
-    "z0": 0.6988460923531138,
-    "z1": 2.148846092353114,
+    "z0": 0.6988460923531137,
+    "z1": 2.1488460923531134,
     "eje": {
      "brida": [
       6.5,
       -1.1,
-      0.8688460923531139
+      0.8688460923531137
      ],
      "helice": [
       1.3,
       -1.75,
       0.152
      ],
-     "inclinacion_deg": 7.849039135683868,
+     "inclinacion_deg": 7.849039135683866,
      "diam_helice": 0.9
     }
    }
   ],
   "pasillo_central_m": 1.1,
   "eje": {
-   "inclinacion_deg": 7.849039135683868,
+   "inclinacion_deg": 7.849039135683866,
    "salida_casco_x": 4.499,
    "soporte_popa_x": 2.4,
    "diam_helice": 0.9,
@@ -1917,18 +2088,18 @@
   {
    "id": "TAD",
    "nombre": "Tanque agua dulce (zona)",
-   "x0": 11.2,
-   "x1": 12.2,
+   "x0": 10.3,
+   "x1": 11.1,
    "y_interior": 0.55,
    "y_exterior_max": 1.9,
    "z0": 0.0,
    "z1": 0.95,
    "signo_banda": 1,
-   "V_bruto_m3": 0.59,
-   "cx": 11.695,
-   "cy": 1.086,
-   "cz": 0.705,
-   "nota": "A4: 200 L; bajo la cucheta de estribor (tope del tanque <= 0,95 < base de cucheta 1,00)"
+   "V_bruto_m3": 0.493,
+   "cx": 10.699,
+   "cy": 1.099,
+   "cz": 0.699,
+   "nota": "A3-104: 200 L; bajo la cucheta de estribor, BOLSILLO DE POPA (x 10,3-11,1; 0,10 m de huelgo a TAG; antes 11,2-12,2: ese lugar pasa a TAG, junto a la pileta); provision a presion, no necesita estar junto a la cocina; boca en la cara de pasillo (franja de 0,35 m junto a la escala)"
   },
   {
    "id": "TAN",
@@ -1940,27 +2111,27 @@
    "z0": 0.0,
    "z1": 0.95,
    "signo_banda": -1,
-   "V_bruto_m3": 0.59,
-   "cx": 11.695,
-   "cy": -1.086,
-   "cz": 0.705,
-   "nota": "A4: 120 L; bajo la cucheta de babor (A3-96: INTERCAMBIADO con TAG: ahora en x 11,2-12,2, con la boca de inspeccion en el extremo de proa de la cara de pasillo, alcanzable desde x >= 12,2); cerrado y venteado a cubierta; tuberia de descarga por cubierta"
+   "V_bruto_m3": 0.587,
+   "cx": 11.693,
+   "cy": -1.082,
+   "cz": 0.704,
+   "nota": "A4: 120 L; bajo la cucheta de babor, x 11,2-12,2 (sin cambio), pegado al toilette (x 12,5-13,9, babor): descarga del inodoro y del lavamanos por gravedad (salida del inodoro z ~0,95 > tope del tanque 0,72-0,95); boca de inspeccion en el extremo de proa de la cara de pasillo; cerrado y venteado a cubierta; descarga por cubierta (pump-out) y bypass a mar fuera de 12 MN con valvula antirretorno"
   },
   {
    "id": "TAG",
    "nombre": "Tanque aguas grises (zona)",
-   "x0": 10.3,
-   "x1": 11.2,
+   "x0": 11.2,
+   "x1": 12.2,
    "y_interior": 0.55,
    "y_exterior_max": 1.9,
    "z0": 0.0,
    "z1": 0.95,
-   "signo_banda": -1,
-   "V_bruto_m3": 0.554,
-   "cx": 10.748,
-   "cy": -1.098,
-   "cz": 0.699,
-   "nota": "lavamanos y pileta de cocina: 100 L (A4); bajo la cucheta de babor (A3-96: intercambiado con TAN: x 10,3-11,2, bolsillo de popa de E4: sin valvulas ni equipos, vaciado por bomba; ver A3-96 sobre su inspeccion)"
+   "signo_banda": 1,
+   "V_bruto_m3": 0.587,
+   "cx": 11.693,
+   "cy": 1.082,
+   "cz": 0.704,
+   "nota": "A3-104: pileta de cocina: 100 L (A4); MOVIDO de babor x 10,3-11,2 a ESTRIBOR x 11,2-12,2, pegado a la cocina (x 12,55-13,90): desague de la pileta por gravedad; boca en el extremo de proa de la cara de pasillo (x 11,8-12,2: libre); descarga por bomba sobre la flotacion con valvula antirretorno"
   },
   {
    "id": "TAC_L",
@@ -2087,7 +2258,13 @@
    "y1": 1.0,
    "z0": 1.0,
    "z1": 1.8,
-   "esp": "E5"
+   "esp": "E5",
+   "corte_casco": {
+    "x_desde": 16.35,
+    "y_ext": 1.0,
+    "z_fondo": 1.0,
+    "descripcion": "chaflan de fondo exterior desde x 16,35 siguiendo el casco (semimanga interior a z 1,0: 1,00 m en x 16,35; 0,78 en 17,0; 0,50 en 17,8)"
+   }
   },
   {
    "id": "PANOL_E5_B1",
@@ -2109,15 +2286,32 @@
    "y1": -0.45,
    "z0": 1.0,
    "z1": 1.8,
-   "esp": "E5"
+   "esp": "E5",
+   "corte_casco": {
+    "x_desde": 16.35,
+    "y_ext": 1.0,
+    "z_fondo": 1.0,
+    "descripcion": "chaflan de fondo exterior desde x 16,35 siguiendo el casco (semimanga interior a z 1,0: 1,00 m en x 16,35; 0,78 en 17,0; 0,50 en 17,8)"
+   }
   },
   {
    "id": "CAJA_CAD",
-   "nombre": "Caja de cadenas",
+   "nombre": "Caja de cadenas (tramo ancho |y| <= 0,5, hasta x 18,6)",
    "x0": 18.2,
-   "x1": 19.8,
+   "x1": 18.6,
    "y0": -0.5,
    "y1": 0.5,
+   "z0": 1.4,
+   "z1": 2.8,
+   "esp": "E6"
+  },
+  {
+   "id": "CAJA_CAD_P",
+   "nombre": "Caja de cadenas - nicho de proa (sigue al casco, |y| <= 0,37 en x 19,0)",
+   "x0": 18.6,
+   "x1": 19.0,
+   "y0": -0.37,
+   "y1": 0.37,
    "z0": 1.4,
    "z1": 2.8,
    "esp": "E6"
@@ -2132,28 +2326,6 @@
    "z0": 3.023076529256078,
    "z1": 3.3730765292560783,
    "esp": "cubierta"
-  },
-  {
-   "id": "PANOL_E4_E",
-   "nombre": "Panol de repuestos estribor (bajo cabina, proa de la cucheta)",
-   "x0": 12.35,
-   "x1": 13.85,
-   "y0": 0.6,
-   "y1": 1.4,
-   "z0": 0.8,
-   "z1": 1.6,
-   "esp": "E4"
-  },
-  {
-   "id": "PANOL_E4_B",
-   "nombre": "Panol de repuestos babor",
-   "x0": 12.35,
-   "x1": 13.85,
-   "y0": -1.4,
-   "y1": -0.6,
-   "z0": 0.8,
-   "z1": 1.6,
-   "esp": "E4"
   }
  ],
  "escaleras": [
@@ -2637,12 +2809,12 @@
    "KG": 1.653
   },
   "arreglo": {
-   "Delta": 32.777,
-   "LCG": 8.187,
-   "LCG_Lw": 0.42,
-   "KG": 1.867
+   "Delta": 31.012,
+   "LCG": 8.156,
+   "LCG_Lw": 0.418,
+   "KG": 1.774
   },
-  "LCB_hidro": 8.38501016084284
+  "LCB_hidro": 8.344783794775667
  },
  "centros_propuestos_t": {
   "casco": {
@@ -2651,9 +2823,9 @@
    "z": 1.35
   },
   "superestructura": {
-   "peso_t": 2.935,
-   "x": 10.25,
-   "z": 3.95
+   "peso_t": 1.4,
+   "x": 10.0,
+   "z": 4.5
   },
   "maquinaria_motores_y_reductores": {
    "peso_t": 2.958,
@@ -2697,11 +2869,11 @@
   },
   "equipo_cubierta_fondeo_defensas": {
    "peso_t": 0.65,
-   "x": 12.5,
+   "x": 14.654,
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 3.1700500000000003,
+   "peso_t": 2.8618000000000006,
    "x": 8.78,
    "z": 1.75
   },
@@ -2722,8 +2894,8 @@
   },
   "viveres": {
    "peso_t": 0.05,
-   "x": 8.0,
-   "z": 3.4
+   "x": 13.2,
+   "z": 1.0
   },
   "agua dulce": {
    "peso_t": 0.148,
@@ -2741,10 +2913,51 @@
    "z": 2.951
   },
   "alojamiento_cocina_toilette": {
-   "peso_t": 0.391,
-   "x": 10.158,
-   "z": 2.194
+   "peso_t": 0.46900000000000003,
+   "x": 12.185,
+   "z": 1.37
   }
+ },
+ "desglose_fondeo_defensas": {
+  "items": [
+   {
+    "item": "ancla (HHP ~60 kg) + molinete electrico",
+    "t": 0.15,
+    "x_fisico": 19.3,
+    "z": 2.8,
+    "movil": true,
+    "nota": "molinete x 19,0-19,6 (cubierta de proa)"
+   },
+   {
+    "item": "cadena 40 m (calibre 12 mm, ~3,7 kg/m)",
+    "t": 0.15,
+    "x_fisico": 18.4,
+    "z": 2.0,
+    "movil": true,
+    "nota": "caja de cadenas x 18,2-19,0"
+   },
+   {
+    "item": "estachas y defensas portatiles de embarco",
+    "t": 0.1,
+    "x_fisico": 16.1,
+    "z": 1.4,
+    "movil": true,
+    "nota": "panol E5 (x 14,2-17,8)"
+   },
+   {
+    "item": "defensas del cinton (perimetrales)",
+    "t": 0.25,
+    "x_fisico": 12.5,
+    "z": 2.7,
+    "movil": false,
+    "nota": "perimetrales: NO se corren (A4-92)"
+   }
+  ],
+  "movil_t": 0.4,
+  "x_movil_adoptado": 16.0,
+  "x_movil_fisico_est": 18.163,
+  "x_grupo": 14.654,
+  "nota": "A3-118: se adopta x 16,0 (A4-92, conservador: el centro fisico del desglose [EST] es x 18.2; efecto de asiento a 16,0 es el menor de los dos)"
  },
  "mantenimiento": {
   "motor_motor": 1.1,
@@ -2773,7 +2986,7 @@
    "alternativa_si_el_fabricante_no_permite": "lado de servicio exterior: piso transitable 0.14 m => planchada/pasarela en el flanco exterior, +0,1 t [EST] (A4-60.1b)",
    "estado": "[NV] plano del fabricante"
   },
-  "motor_casco_serv": 0.894,
+  "motor_casco_serv": 0.79,
   "tapa_cubierta": 0.212,
   "extraccion": {
    "ventana_x": [
@@ -2875,8 +3088,8 @@
     "tanque": "TAD",
     "panel_base_cucheta": {
      "x": [
-      11.4,
-      12.0
+      10.4,
+      11.0
      ],
      "y": [
       0.65,
@@ -2885,8 +3098,8 @@
      "z": 1.0
     },
     "zona_tanque_x": [
-     11.2,
-     12.2
+     10.3,
+     11.1
     ],
     "zona_tanque_y": [
      0.55,
@@ -2931,22 +3144,22 @@
     "tanque": "TAG",
     "panel_base_cucheta": {
      "x": [
-      10.45,
-      11.05
+      11.4,
+      12.0
      ],
      "y": [
-      -0.65,
-      -1.25
+      0.65,
+      1.25
      ],
      "z": 1.0
     },
     "zona_tanque_x": [
-     10.3,
-     11.2
+     11.2,
+     12.2
     ],
     "zona_tanque_y": [
-     -1.9,
-     -0.55
+     0.55,
+     1.9
     ],
     "lado_seccion_tanque_m": 0.345,
     "conexiones": "todas (venteo, llenado, sonda de nivel, descarga) y boca de inspeccion en la cara del pasillo; ninguna en la tapa",
@@ -3048,7 +3261,7 @@
   },
   {
    "item": "Inodoro y lavabo",
-   "valor": "si (cabina)",
+   "valor": "si (toilette en E4, bajo cubierta, x 12,50-13,90 babor; A3-104)",
    "requisito": "4.6.3",
    "cumple": true
   },
@@ -3090,7 +3303,7 @@
   },
   {
    "item": "Cucheta CU_E: cabe en el casco",
-   "valor": "semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m",
+   "valor": "semimanga interior a z=1.10: 1.99 m >= y_ext 1.30 m",
    "requisito": "semimanga interior >= borde exterior del colchon + 0,05",
    "cumple": true
   },
@@ -3108,7 +3321,7 @@
   },
   {
    "item": "Cucheta CU_B: cabe en el casco",
-   "valor": "semimanga interior a z=1.10: 2.12 m >= y_ext 1.30 m",
+   "valor": "semimanga interior a z=1.10: 1.99 m >= y_ext 1.30 m",
    "requisito": "semimanga interior >= borde exterior del colchon + 0,05",
    "cumple": true
   },
@@ -3144,26 +3357,74 @@
   },
   {
    "item": "Alojamiento: ventilacion",
-   "valor": "224 m3/h (8 ren./h sobre 27.9 m3 netos; minimo 2 x 30 m3/h/persona)",
-   "requisito": ">= 60 m3/h (2 durmientes x 30) [EST]",
+   "valor": "217 m3/h (8 ren./h sobre 27.1 m3 netos); minimo 4 personas (2 durmientes + cocinero + usuario del toilette) x 30 m3/h = 120 m3/h",
+   "requisito": ">= 120 m3/h [EST]",
    "cumple": true
   },
   {
-   "item": "Toilette: inodoro marino + lavamanos",
-   "valor": "0.85 x 1.05 m con puerta 0,60 m",
-   "requisito": "4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]",
+   "item": "Toilette: inodoro marino + lavamanos BAJO CUBIERTA (A3-104)",
+   "valor": "1.40 x 0.90 m (x 12.50-13.90, y -1.45...-0.55), puerta plegable 0.60 m sobre el pasillo; circulo util 0,68 m (franja 0,79 x 0,40 m entre inodoro y pared); frente libre al inodoro 0.79 m",
+   "requisito": "4.6.3 (viaje redondo > 1 h); local >= 0,80 x 0,90 m [EST]; frente libre al inodoro >= 0,50 m",
    "cumple": true
   },
   {
-   "item": "Cocina: anafe electrico + pileta + heladera",
-   "valor": "mesada 0.50 m de fondo, 0.85 m de largo",
-   "requisito": "sin gas a bordo (ver A3-35); anafe a >= 0,30 m de paredes combustibles [EST]",
+   "item": "Toilette: altura libre (local de uso eventual)",
+   "valor": "solado z 0.52; libre 1.92 m (x 12,5) a 1.99 m (x 13,9); pasillo de acceso 2.00-2.15 m; sentado: cabeza a z 2.10 (cielo 2.49)",
+   "requisito": ">= 1,98 m donde se circule; local de uso eventual (sin marcha ni puesto de trabajo): >= 1,90 m (libre sobre peldanos de escala, A3-41); con solado 0,43 m el casco deja solo 0,25 m de ancho (justificado)",
    "cumple": true
   },
   {
-   "item": "Cocina: no invade el pasillo central ni las puertas",
-   "valor": "mesada en y 0.45-1.45; pasillo central |y|<=0,35; puerta popa |y|<=0,35",
-   "requisito": "pasillo 0,70 m libre (4.6.2.4)",
+   "item": "Toilette: inodoro y lavamanos dentro del casco",
+   "valor": "semimanga interior a z 0.80 (pedestal): 1.48 m >= 1.37; a z 0.52 (solado): 1.07 m >= 1.00",
+   "requisito": "semimanga >= borde exterior del cuerpo + 0,02",
+   "cumple": true
+  },
+  {
+   "item": "Cocina: anafe electrico + pileta + heladera BAJO CUBIERTA (A3-104)",
+   "valor": "mesada z 1.26 (0.90 m sobre el piso del pasillo), 0.50 m de fondo x 1.35 m de largo (x 12.55-13.90, y 0.55-1.05); base de muebles z 0.56; heladera alto 0.67 m",
+   "requisito": "sin gas a bordo; mesada 0,85-0,95 m del piso; heladera cabe bajo mesada",
+   "cumple": true
+  },
+  {
+   "item": "Cocina: anafe a >= 0,30 m de paredes/muebles combustibles",
+   "valor": "anafe-heladera 0.40 m (con la pileta de inox entre ambas); anafe-cucheta (colchon) 1.15 m; anafe-cielo (cubierta de Al) 1.23 m; casco y BH4: aluminio (incombustible), revestimiento incombustible 0,30 m alrededor; anafe-borde de la escotilla de escape 0.20 m",
+   "requisito": ">= 0,30 m de superficies combustibles [EST, practica; sin norma PNA]; >= 0,75 m al cielo con campana [EST]",
+   "cumple": true
+  },
+  {
+   "item": "Cocina/toilette: no invaden el pasillo central de E4 ni la escotilla de escape",
+   "valor": "mesada en y 0.55-1.05; toilette en y -1.45...-0.55; pasillo libre |y|<=0.55 (1,10 m); escotilla de escape x 13,25-13,95 |y|<=0,35; pie de ESC_ALOJ x 12.09 < x_servicios 12.50",
+   "requisito": "pasillo 1,10 m libre (>= 0,70, 4.6.2.4); escotilla de escape sin invasion; los servicios empiezan a proa del pie de la escala",
+   "cumple": true
+  },
+  {
+   "item": "Cabina sin cocina ni toilette (A3-104)",
+   "valor": "cabina: 11 butacas (8 practicos + 3 tripulantes), consola, pasillos; vestibulo de popa x 7.50-8.40 libre (0.90 m)",
+   "requisito": "decision de la alumna: camas, cocina y bano bajo cubierta; cabina para butacas, puesto de mando y pasillos",
+   "cumple": true
+  },
+  {
+   "item": "Cocina y toilette: ventilacion mecanica y extraccion sobre el anafe",
+   "valor": "cocina: zona 6.1 m3, 20 ren./h -> 250 m3/h (campana 0,55 x 0,50, ducto 150 mm, HONGO_COC); toilette: zona 4.3 m3, 12 ren./h -> 60 m3/h (ducto 100 mm, HONGO_WC); alojamiento 217 m3/h; reposicion por el hueco de ESC_ALOJ; sin ojos de buey",
+   "requisito": "extraccion mecanica en cocina (>= 250 m3/h) y toilette (>= 60 m3/h) [EST]; descarga sobre cubierta de senales (R-12)",
+   "cumple": true
+  },
+  {
+   "item": "Descargas: aguas grises/negras por encima de la flotacion o con valvula antirretorno",
+   "valor": "pileta -> TAG (gravedad, a 1 m, pendiente >= 10 %); inodoro y lavamanos -> TAN (gravedad); vaciado de TAG por bomba 12/24 V a traves del casco a z >= 1,60 m (0.62 m sobre la flotacion 0,98 m) con valvula antirretorno + cierre; TAN por pump-out a cubierta (conexion estanca enrasada) y bypass a mar solo > 12 MN con valvula antirretorno; sin pasacascos bajo la flotacion en E4",
+   "requisito": "MARPOL Anexo IV (aguas negras) y practica ISO 8099 como REFERENCIA [NV: no esta en fuentes/; pedido al Agente 2]; Ord. 4-17 no lo trata",
+   "cumple": true
+  },
+  {
+   "item": "Tanques TAD/TAG/TAN junto a sus consumidores",
+   "valor": "TAG (estribor, x 11,2-12,2) a 0.75 m de la pileta (x 12,95); TAN (babor, x 11,2-12,2) a 1.24 m del inodoro (x 13.67); TAD (estribor, bolsillo de popa x 10,3-11,1) alimenta por presion; TAD frente a TAN separados 1.10 m (pasillo)",
+   "requisito": "desagues por gravedad (pendiente >= 2 %) y cortos; agua potable no comparte pared con aguas servidas",
+   "cumple": true
+  },
+  {
+   "item": "Escape de cocina y toilette (evacuacion)",
+   "valor": "cocinero y usuario del toilette salen por ESC_ALOJ (pie x 12.09, a 1.26 m del anafe) o por ESC_EMERG (escotilla x 13,25-13,95, a 0.75 m del toilette): 2 vias independientes; ver CIRC R8 (cabina + 2 durmientes + cocinero + usuario + maquinista)",
+   "requisito": ">= 2 vias de escape de todo local con personas (analogia 4.6.2.5-6; HSC 4.7.12); evacuacion <= 180 s (4.6.2.11)",
    "cumple": true
   },
   {
@@ -3401,7 +3662,7 @@
    "cumple": true
   },
   {
-   "item": "Tiempo de evacuacion estimado [EST] (Agregado 4 pto 6: <= 180 s)",
+   "item": "Tiempo de evacuacion estimado SOLO CABINA, 11 personas [EST] (la evacuacion completa con E4 y maquinista, pesimista 175 s, margen 5 s, es CIRC R8 en c06; A3-109)",
    "valor": "central 71 s ; pesimista 123 s ; pesim_bloqueo_babor 123 s ; pesim_bloqueo_popa 126 s",
    "requisito": "<= 180 s desde zafarrancho (con chalecos) hasta el puesto de reunion; metodo distancias/velocidades/flujo (MSC.1/Circ.1533 simplificado [NV]); prueba real ante la Prefectura (4.6.2.11)",
    "cumple": true
@@ -3438,7 +3699,7 @@
   },
   {
    "item": "MANT E3: motor-casco (lado exterior)",
-   "valor": "aire 0.89 m a z=1.10 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
+   "valor": "aire 0.79 m a z=1.10 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
    "requisito": "A3-83/A4-60.1b: servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante]",
    "cumple": "falta dato"
   },
@@ -3564,14 +3825,14 @@
   },
   {
    "item": "MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00)",
-   "valor": "0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 11.2-12.2), TAN (x 11.2-12.2), TAG (x 10.3-11.2); conexiones y boca en la cara del pasillo (y = +-0.55)",
+   "valor": "0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 10.3-11.1), TAN (x 11.2-12.2), TAG (x 11.2-12.2); conexiones y boca en la cara del pasillo (y = +-0.55)",
    "requisito": "ACORDADO A3-83/A4-60.2 (hueco 0,05 m aceptado solo con): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m)",
    "cumple": true
   },
   {
-   "item": "MANT E4: TAN-TAG (misma banda) y TAD-TAN (agua potable frente a aguas negras)",
-   "valor": "TAN x 11.2-12.2 / TAG x 10.3-11.2: 0.00 m entre ellos (pared comun); TAD (estribor) a 1.10 m de TAN (pasillo)",
-   "requisito": "cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]",
+   "item": "MANT E4: separacion TAD-TAN (agua potable frente a aguas negras) y TAG-TAD (misma banda)",
+   "valor": "TAD estribor x 10.3-11.1 / TAG estribor x 11.2-12.2: 0.10 m de huelgo entre ellos (pared doble, misma banda); TAN babor x 11.2-12.2: a 1.10 m de TAD y de TAG (pasillo, y)",
+   "requisito": "cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]; agua potable y aguas grises NO comparten pared: huelgo >= 0,05 m con pared doble [EST]",
    "cumple": true
   },
   {
@@ -3590,6 +3851,18 @@
    "item": "MANT E1: servos de timon: entre ellos, a BH1 y al casco",
    "valor": "entre servos 3.00 m; a BH1 0.70 m; al casco 0.25 / 0.25 m",
    "requisito": ">= 0,6 m en el lado de servicio (central y BH1) [EST]; E1 sin presencia en navegacion",
+   "cumple": true
+  },
+  {
+   "item": "E5: panol de proa contra el casco (p_c 1,3): esquina exterior |y| 1,0 / z 1,0",
+   "valor": "la esquina entra en el casco hasta x 16.35 m; chaflan de fondo desde x 16.35 (semimanga a z 1,0: 0.78 m en x 17,0; 0.50 en 17,8 >= 0,45 del pasillo central)",
+   "requisito": "caja dentro del forro; chaflan desde x 16,35 (A4-93); pasillo central 0,90 m libre",
+   "cumple": true
+  },
+  {
+   "item": "E6: caja de cadenas contra el casco (p_c 1,3), |y| <= 0,5 a z 1,40",
+   "valor": "semimanga interior a z 1,40: 0.516 m en x 18,6 (tramo ancho hasta 18,6); 0.38 m en x 19,0 (nicho de proa |y| <= 0,37)",
+   "requisito": "semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (A4-93/96; el nicho sigue al casco con 0,01 m de margen)",
    "cumple": true
   }
  ]

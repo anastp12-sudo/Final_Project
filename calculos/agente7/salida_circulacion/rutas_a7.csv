@@ -83,8 +83,8 @@ E4 con cocinero: toilette interior,0.640,12.95,-0.55,0.7,2.08,True,True
 "E4 pie ESC_ALOJ -> cabecera CU_E (12,1; 0,45)",0.720,12.45,0.17,0.3,2.07,True,True
 "E4 pie ESC_ALOJ -> cabecera CU_B (12,1; -0,45)",0.720,12.45,-0.19,0.3,2.07,True,True
 "E4 pie ESC_ALOJ -> BOCA_TAD punto serv. (10.5, 0.4)",0.360,12.17,0.37,2.4,1.67,False,False
-"E4 pie ESC_ALOJ -> BOCA_TAN punto serv. (12.4, -0.4)",1.041,12.65,-0.03,0.0,2.08,True,True
-"E4 pie ESC_ALOJ -> BOCA_TAG punto serv. (12.4, 0.4)",1.040,12.61,0.01,0.0,2.08,True,True
+"E4 pie ESC_ALOJ -> BOCA_TAN punto serv. (12.25, -0.4)",0.920,12.55,-0.09,0.1,2.08,True,True
+"E4 pie ESC_ALOJ -> BOCA_TAG punto serv. (12.25, 0.4)",0.920,12.55,0.07,0.1,2.08,True,True
 "E4 pie -> panel TAD faldon (10,75;+0,475) h>=1,20",0.360,12.17,0.37,2.2,1.67,False,False
 "E4 pie -> panel TAG faldon (11,7;+0,475) h>=1,20",0.360,12.17,0.37,1.5,2.03,False,False
 "E4 pie -> panel TAN faldon (11,7;-0,475) h>=1,20",0.200,12.17,0.25,2.2,1.36,False,False

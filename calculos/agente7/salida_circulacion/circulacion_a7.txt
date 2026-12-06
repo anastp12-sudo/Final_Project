@@ -125,7 +125,7 @@ Rellanos al tope de las escalas (tapas abiertas):
   TOILETTE (A7, local completo x 12.5-13.9, y -1.45..-0.55, casco a z solado+0,90, menos inodoro y lavamanos): max circulo inscripto 0.684 m en (13.11, -0.89); A3 interior libre 0.79 x 0.40 m; v11 (cabina): 0,573 m
   TOILETTE frente libre al inodoro: A3 0,79 m (largo x) pero ancho libre 0.40 m (<0,50); puerta 0.6 m: ancho de puerta 0.60 m
   COCINA: anafe [[13.35, 13.9, 0.55, 1.05]] heladera [[12.55, 12.95, 0.55, 1.0]]: separacion anafe-heladera 0.400 m (A3 0.4); anafe a BH4 (x 14,0) 0.100 m; anafe a cucheta proa (x 12,2) 1.150 m (A3 1.15)
-  COCINA: casco a z mesada 1,26 en x 13,6: semimanga 2.008 m -> anafe (y max 1.05) a casco 0.958 m; mesada deja el pasillo 1,10; anafe a borde de escotilla de escape (y 0,35): 0.200 m (A3 distancias 0.2; nota R5 0,30 m); anafe a escala ESC_EMERG (|y| 0,25): 0.300 m
+  COCINA: casco a z mesada 1,26 en x 13,6: semimanga 1.906 m -> anafe (y max 1.05) a casco 0.856 m; mesada deja el pasillo 1,10; anafe a borde de escotilla de escape (y 0,35): 0.200 m (A3 distancias 0.2; nota R5 0,30 m); anafe a escala ESC_EMERG (|y| 0,25): 0.300 m
   COCINA: cielo sobre anafe: 1.230 m (A3 1.23); campana z 1,91-2,11 (altura libre sobre la mesada 0,65 m: [EST] >= 0,65-0,75 recomendado para induccion)
   E4 pie ESC_ALOJ -> cocina frente a anafe (y 0,55): ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.8 m; 50:OK 60:OK; altura libre min en ruta 2.08
   E4 pie ESC_ALOJ -> cocina frente a pileta (y 0,55): ancho libre 1.080 m (cuello x=12.63 y=-0.01); L=0.4 m; 50:OK 60:OK; altura libre min en ruta 2.08
@@ -135,8 +135,8 @@ Rellanos al tope de las escalas (tapas abiertas):
   E4 pie ESC_ALOJ -> cabecera CU_E (12,1; 0,45): ancho libre 0.720 m (cuello x=12.45 y=0.17); L=0.3 m; 50:OK 60:OK; altura libre min en ruta 2.07
   E4 pie ESC_ALOJ -> cabecera CU_B (12,1; -0,45): ancho libre 0.720 m (cuello x=12.45 y=-0.19); L=0.3 m; 50:OK 60:OK; altura libre min en ruta 2.07
   E4 pie ESC_ALOJ -> BOCA_TAD punto serv. (10.5, 0.4): ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.4 m; 50:NO 60:NO; altura libre min en ruta 1.67
-  E4 pie ESC_ALOJ -> BOCA_TAN punto serv. (12.4, -0.4): ancho libre 1.041 m (cuello x=12.65 y=-0.03); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.08
-  E4 pie ESC_ALOJ -> BOCA_TAG punto serv. (12.4, 0.4): ancho libre 1.040 m (cuello x=12.61 y=0.01); L=0.0 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> BOCA_TAN punto serv. (12.25, -0.4): ancho libre 0.920 m (cuello x=12.55 y=-0.09); L=0.1 m; 50:OK 60:OK; altura libre min en ruta 2.08
+  E4 pie ESC_ALOJ -> BOCA_TAG punto serv. (12.25, 0.4): ancho libre 0.920 m (cuello x=12.55 y=0.07); L=0.1 m; 50:OK 60:OK; altura libre min en ruta 2.08
   E4 pie -> panel TAD faldon (10,75;+0,475) h>=1,20: ancho libre 0.360 m (cuello x=12.17 y=0.37); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.67
   E4 pie -> panel TAG faldon (11,7;+0,475) h>=1,20: ancho libre 0.360 m (cuello x=12.17 y=0.37); L=1.5 m; 50:NO 60:NO; altura libre min en ruta 2.03
   E4 pie -> panel TAN faldon (11,7;-0,475) h>=1,20: ancho libre 0.200 m (cuello x=12.17 y=0.25); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.36

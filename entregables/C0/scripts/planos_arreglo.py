@@ -195,11 +195,11 @@ PV.text(4.7, 0.32, 'EJE 7,8° (brida x=6,5)', 1.3, 'TEXTO', 'C', rot=8)
 PV.text(0.25, -0.22, 'HÉLICE Ø 0,90 (x=1,3)', 1.2, 'TEXTO', 'L')
 PV.text(0.0, 1.9, 'TIMÓN', 1.2, 'TEXTO', 'R')
 # --- equipos E1, E2, E4, E5, E6
-for k in ('BAT_E', 'TAB', 'CO2', 'SERVO_E', 'PANOL_E4_E', 'PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD'):
+for k in ('BAT_E', 'TAB', 'CO2', 'SERVO_E', 'PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD', 'CAJA_CAD_P'):
     e = EQ[k]
     PV.rect(e['x0'], e['z0'], e['x1'], e['z1'], 'EQUIPOS', lw=25)
 lab = {'BAT_E': ('BAT x2', 4.7, 1.0), 'TAB': ('TAB', 3.04, 1.05), 'CO2': ('CO2', 3.10, 1.52),
-       'SERVO_E': ('SERVO', 0.8, 1.2), 'PANOL_E4_E': ('PAÑOL', 13.1, 1.05), 'PANOL_E5_E': ('PAÑOL DE PROA', 16.0, 1.3), 'CAJA_CAD': ('CAJA DE CADENAS', 19.0, 1.8)}
+       'SERVO_E': ('SERVO', 0.8, 1.2), 'PANOL_E5_E': ('PAÑOL DE PROA', 16.0, 1.3), 'CAJA_CAD': ('CAJA DE CADENAS', 19.0, 1.8)}
 for k, (t, x, z) in lab.items(): PV.text(x, z, t, 1.1, 'TEXTO', 'C')
 # tanques (proyeccion, fondo segun casco)
 tk = {t['id']: t for t in d['tanques']}
@@ -214,13 +214,16 @@ tt = {'COMB_ES': ('TC (E/B)', 3.75, 1.0), 'ACEITE_LIMPIO': ('', 0, 0), 'SENTINAS
       'AGUAS_NEGRAS': ('TAN', 10.7, 0.5), 'AGUAS_GRISES': ('TAG', 11.8, 0.5)}
 PV.text(3.75, 0.65, 'TC E/B', 1.3, 'TEXTO', 'C'); PV.text(3.75, 0.48, 'COMBUSTIBLE', 1.1, 'TEXTO', 'C')
 PV.text(3.85, 1.2, 'TAC', 1.0, 'TEXTO', 'C'); PV.text(9.1, 0.4, 'TSL', 1.1, 'TEXTO', 'C')
-PV.text(11.6, 0.2, 'TAD', 1.1, 'TEXTO', 'C'); PV.text(10.75, 0.32, 'TAN', 1.1, 'TEXTO', 'C')
+PV.text(10.7, 0.45, 'TAD', 1.1, 'TEXTO', 'C'); PV.text(11.6, 0.2, 'TAN / TAG', 1.1, 'TEXTO', 'C')
 # escalera a sala de maquinas y personas en espacios de servicio
 ESCD = {e['id']: e for e in d['escaleras']}
 stair_json(PV, ESCD['ESC_SM']); stair_json(PV, ESCD['ESC_ALOJ'])
 PV.text(8.1, 3.6, 'ESC_SM 51,3° (10 peldaños)', 1.1, 'ESCALERAS', 'R'); PV.text(11.9, 3.7, 'ESC_ALOJ 59,3° (11 peldaños)', 1.1, 'ESCALERAS', 'L')
 for cu in d['alojamiento']['cuchetas'][:1]:
     PV.rect(cu['x0'], cu['z_base'], cu['x1'], cu['z_colchon'], 'EQUIPOS', lw=35); PV.text(11.2, 1.18, 'CUCHETA 2,00x0,75', 1.0, 'TEXTO', 'C')
+_ck = d['cocina']; _tl = d['toilette']
+PV.rect(_ck['x0'], _ck['z_base'], _ck['x1'], _ck['z_mesada'], 'EQUIPOS', lw=25); PV.text((_ck['x0'] + _ck['x1']) / 2, _ck['z_mesada'] + 0.08, 'COCINA (mesada +1,26)', 1.0, 'TEXTO', 'C')
+PV.rect(_tl['x0'], _tl['z_solado'], _tl['x1'], _tl['z_solado'] + 1.0, 'EQUIPOS', lt='DASHED', lw=25); PV.text((_tl['x0'] + _tl['x1']) / 2, _tl['z_solado'] + 1.08, 'TOILETTE (babor)', 1.0, 'TEXTO', 'C')
 PV.line(10.0, 0.36, 14.0, 0.36, 'ESTRUCTURA', lw=50); PV.text(12.5, 0.45, 'pasillo rebajado +0,36', 1.0, 'COTAS', 'C')
 persona_perfil(PV, 6.85, 0.7)
 persona_agachada(PV, 1.55, 1.0, 1); persona_agachada(PV, 3.55, 0.9, 1)
@@ -334,7 +337,7 @@ for m in d['mamparos']:
     BV.text(x, 3.15, '%s #%d' % (m['id'], m['cuaderna']), 1.4, 'TEXTO', 'C')
 for k, e in E.items():
     BV.text((e['x0'] + min(e['x1'], 20.5)) / 2, -3.3, '%s  NP +%.2f' % (k, e['z_piso']), 1.4, 'COTAS', 'C')
-    BV.text((e['x0'] + min(e['x1'], 20.5)) / 2, -3.6, {'E1': 'SERVO/TIMONES', 'E2': 'AUXILIARES + COMBUSTIBLE', 'E3': 'SALA DE MÁQUINAS', 'E4': 'ALOJAMIENTO (2 cuchetas)',
+    BV.text((e['x0'] + min(e['x1'], 20.5)) / 2, -3.6, {'E1': 'SERVO/TIMONES', 'E2': 'AUXILIARES + COMBUSTIBLE', 'E3': 'SALA DE MÁQUINAS', 'E4': 'ALOJAMIENTO (2 cuchetas, cocina, toilette)',
                                                     'E5': 'PAÑOL DE PROA', 'E6': 'PIQUE'}[k], 1.3, 'TEXTO', 'C')
 # tanques (planta con recorte de casco)
 for r in tanques_csv:
@@ -346,19 +349,25 @@ for r in tanques_csv:
     pts = [(x, sg * ya) for x in xs_] + [(x, sg * ym) for x, ym in zip(xs_[::-1], ymax[::-1])]
     BV.poly(pts, 'TANQUES', True, lw=50)
 labs = {'COMB_ES': ('TC-E', 3.75, 2.5), 'COMB_BR': ('TC-B', 3.75, -2.5), 'ACEITE_LIMPIO': ('TAC-L', 3.85, -0.8), 'ACEITE_SUCIO': ('TAC-S', 3.85, 0.8),
-        'SENTINAS_LODOS': ('TSL', 9.1, -0.62), 'AGUA_DULCE': ('TAD', 11.6, 1.35), 'AGUAS_NEGRAS': ('TAN', 10.7, -1.35), 'AGUAS_GRISES': ('TAG', 11.8, -1.35)}
+        'SENTINAS_LODOS': ('TSL', 9.1, -0.62), 'AGUA_DULCE': ('TAD', 10.7, 1.35), 'AGUAS_NEGRAS': ('TAN', 11.6, -1.35), 'AGUAS_GRISES': ('TAG', 11.6, 1.35)}
 nom = {'COMB_ES': 'Combustible Er', 'COMB_BR': 'Combustible Br', 'ACEITE_LIMPIO': 'Ac. limpio', 'ACEITE_SUCIO': 'Ac. sucio', 'SENTINAS_LODOS': 'Sentinas',
        'AGUA_DULCE': 'Agua dulce', 'AGUAS_NEGRAS': 'A. negras', 'AGUAS_GRISES': 'A. grises'}
 for r in tanques_csv:
     t, x, y = labs[r['tanque']]
     BV.text(x, y + 0.05, t, 1.3, 'TEXTO', 'C'); BV.text(x, y - 0.18, '%d L' % round(float(r['V_geom_L'])), 1.1, 'TEXTO', 'C')
 # equipos
-for k in ('BAT_E', 'BAT_B', 'TAB', 'CO2', 'SERVO_E', 'SERVO_B', 'PANOL_E4_E', 'PANOL_E4_B', 'PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD'):
+for k in ('BAT_E', 'BAT_B', 'TAB', 'CO2', 'SERVO_E', 'SERVO_B', 'PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD', 'CAJA_CAD_P'):
     e = EQ[k]
     BV.rect(e['x0'], e['y0'], e['x1'], e['y1'], 'EQUIPOS', lw=35)
 lab2 = {'BAT_E': ('BAT x2', 4.7, 0.8), 'BAT_B': ('BAT x2', 4.7, -0.8), 'TAB': ('TAB', 3.04, 0.95), 'CO2': ('CO2', 3.10, -0.90),
-        'SERVO_E': ('SERVO', 0.8, 1.9), 'SERVO_B': ('SERVO', 0.8, -1.9), 'PANOL_E4_E': ('PAÑOL', 13.1, 1.0), 'PANOL_E4_B': ('PAÑOL', 13.1, -1.0), 'PANOL_E5_E': ('PAÑOL PROA', 16.0, 0.72), 'PANOL_E5_B2': ('PAÑOL PROA', 16.85, -0.72), 'CAJA_CAD': ('CAJA CAD.', 19.0, 0.0)}
+        'SERVO_E': ('SERVO', 0.8, 1.9), 'SERVO_B': ('SERVO', 0.8, -1.9), 'PANOL_E5_E': ('PAÑOL PROA', 16.0, 0.72), 'PANOL_E5_B2': ('PAÑOL PROA', 16.85, -0.72), 'CAJA_CAD': ('CAJA CAD.', 19.0, 0.0)}
 for k, (t, x, y) in lab2.items(): BV.text(x, y, t, 1.1, 'TEXTO', 'C')
+# A3-118: pañol E5 con chaflán de fondo (esquina inferior exterior cortada desde x 16,35 siguiendo el forro a z 1,0, claro 0,03 m)
+for sg_ in (1, -1):
+    xs_ch = np.arange(16.35, 17.81, 0.05)
+    pts_ch = [(x, sg_ * min(1.0, float(c.semimanga(x, 1.0)[0]) - 0.03)) for x in xs_ch if not np.isnan(c.semimanga(x, 1.0)[0])]
+    if len(pts_ch) > 2: BV.poly(pts_ch, 'EQUIPOS', lt='DASHED', lw=25)
+BV.text(17.0, 1.12, 'chaflán de fondo (forro a z 1,0)', 1.0, 'TEXTO', 'C')
 for m in d['sala_maquinas']['motores']:
     BV.rect(m['x0'], m['y0'], m['x1'], m['y1'], 'EQUIPOS', lw=50)
     BV.rect(m['x0'], m['y0'], m['x0'] + 0.7, m['y1'], 'EQUIPOS', lt='DASHED', lw=18)
@@ -381,6 +390,15 @@ for k_ in ('ESC_POP', 'ESC_AUX2', 'ESC_AUX', 'ESC_E3', 'ESC_EMERG', 'ESC_PP'):
     BV.text((ab['x0'] + ab['x1']) / 2, ab['y0'] - 0.25, k_, 0.9, 'TEXTO', 'C')
 for cu in d['alojamiento']['cuchetas']:
     BV.rect(cu['x0'], cu['y0'], cu['x1'], cu['y1'], 'EQUIPOS', lw=50); BV.text((cu['x0'] + cu['x1']) / 2, (cu['y0'] + cu['y1']) / 2, cu['id'] + ' 2,00x0,75', 1.0, 'TEXTO', 'C')
+_ck = d['cocina']; _tl = d['toilette']
+BV.rect(_ck['x0'], _ck['y0'], _ck['x1'], _ck['y1'], 'ESTRUCTURA', lw=35)
+for k_, (bx0, bx1, by0, by1) in _ck['bloques'].items():
+    BV.rect(bx0, by0, bx1, by1, 'EQUIPOS', lw=25); BV.text((bx0 + bx1) / 2, (by0 + by1) / 2, {'heladera': 'HEL.', 'pileta': 'PIL.', 'anafe': 'ANAFE'}[k_], 0.8, 'TEXTO', 'C')
+BV.text((_ck['x0'] + _ck['x1']) / 2, _ck['y1'] + 0.1, 'COCINA 1,35x0,50 (E4)', 0.9, 'TEXTO', 'C')
+BV.rect(_tl['x0'], _tl['y0'], _tl['x1'], _tl['y1'], 'ESTRUCTURA', lw=35)
+for k_, nm_ in (('inodoro', 'WC'), ('lavamanos', 'LAV')):
+    o_ = _tl[k_]; BV.rect(o_['x'] - o_['dx'] / 2, o_['y'] - o_['dy'] / 2, o_['x'] + o_['dx'] / 2, o_['y'] + o_['dy'] / 2, 'EQUIPOS', lw=25); BV.text(o_['x'], o_['y'], nm_, 0.8, 'TEXTO', 'C')
+BV.text((_tl['x0'] + _tl['x1']) / 2, _tl['y0'] - 0.25, 'TOILETTE 1,40x0,90 (E4)', 0.9, 'TEXTO', 'C')
 BV.rect(10.0, -0.55, 13.9, 0.55, 'ESTRUCTURA', lt='DASHED', lw=18); BV.text(12.9, 0.62, 'pasillo rebajado +0,36 (1,10)', 0.9, 'COTAS', 'C')
 for (x, y, rot) in [(6.85, 0.0, 90), (13.0, 0.0, 90), (17.3, 1.4, 0)]:
     persona_planta(BV, x, y, rot)
@@ -400,13 +418,8 @@ for bt in cb['butacas']:
     CV.rect(xr, yc - 0.225, xr + 0.08, yc + 0.225, 'EQUIPOS', lw=35)
     persona_planta(CV, xr + 0.30, yc, 90)
     CV.text(xf - 0.06, yc - 0.05, bt['id'], 1.1, 'TEXTO', 'C')
-tl = d['toilette']; ck = d['cocina']
-CV.rect(tl['x0'], tl['y0'], tl['x1'], tl['y1'], 'ESTRUCTURA', lw=35); CV.text(8.02, tl['y0'] - 0.12, 'TOILETTE 0,95x1,00', 1.0, 'TEXTO', 'C')
-i_ = tl['inodoro']; CV.rect(i_['x'] - i_['prof']/2, i_['y'] - i_['ancho']/2, i_['x'] + i_['prof']/2, i_['y'] + i_['ancho']/2, 'EQUIPOS', lw=25); CV.text(i_['x'], i_['y'], 'WC', 0.9, 'TEXTO', 'C')
-l_ = tl['lavamanos']; CV.rect(l_['x'] - l_['prof']/2, l_['y'] - l_['ancho']/2, l_['x'] + l_['prof']/2, l_['y'] + l_['ancho']/2, 'EQUIPOS', lw=25); CV.text(l_['x'], l_['y'] + 0.22, 'LAV', 0.9, 'TEXTO', 'C')
-CV.rect(ck['x0'], ck['y0'], ck['x1'], ck['y1'], 'ESTRUCTURA', lw=35); CV.text(8.02, ck['y1'] + 0.1, 'COCINA 0,95x1,00 (anafe eléctrico)', 1.0, 'TEXTO', 'C')
-for k_, nm_ in (('anafe', 'ANAFE'), ('pileta', 'PILETA'), ('heladera', 'HELAD.')):
-    o_ = ck[k_]; CV.rect(o_['x'] - o_['prof']/2 if k_ != 'pileta' else o_['x'] - o_['prof']/2, o_['y'] - o_['ancho']/2, o_['x'] + o_['prof']/2, o_['y'] + o_['ancho']/2, 'EQUIPOS', lw=25); CV.text(o_['x'], o_['y'], nm_, 0.8, 'TEXTO', 'C')
+CV.text(8.4, 0.0, '', 1)
+CV.text(10.2, 1.85, 'Cocina y toilette: BAJO CUBIERTA (E4, A3-104)', 1.0, 'TEXTO', 'C')
 # escaleras ESC_SM y ESC_ALOJ (aberturas del piso)
 for k_ in ('ESC_SM', 'ESC_ALOJ'):
     e_ = ESC0[k_]; ap = e_['abertura_piso']
@@ -469,14 +482,14 @@ def tabla(x0, y0, titulo, cols, filas, rh=5.0, h=2.1):
 
 # características principales
 carac = [('Eslora total LOA', '21,00 m'), ('Eslora en flotación Lw = Lpp', '19,50 m'), ('Manga B (BOA con cintón)', '6,00 m (6,55 m)'),
-         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga (banda 32,74-36,65 t)', '34,58 t'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,970 m / 1,316 m'),
-         ('Condición de salida / llegada', 'Δ 34,15 t; T 0,965 m / Δ 30,91 t; T 0,936 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '28,78 t / 5,80 t'),
-         ('Propulsión (hélices de paso fijo)', '2 x 551 kW [NV]; 2 x 5 palas Ø 0,90 m, 850 rpm'), ('P_B con margen / V al 90 % MCR', '914 kW / 24,4 kn calma (22,2 kn con mar)'),
-         ('Consumo de diseño a 21 kn', '231 L/h = 11,00 L/MN'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '392 MN (327 MN con 20 % de reserva)'),
+         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga (banda de casco 31,07-34,98 t)', '32,91 t'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,952 m / 1,28 m'),
+         ('Condición de salida / llegada', 'Δ 32,48 t; T 0,946 m / Δ 29,24 t; T 0,917 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '27,11 t (margen 3,54 t) / 5,80 t'),
+         ('Propulsión (hélices de paso fijo)', '2 x 551 kW [NV]; 2 x 5 palas Ø 0,90 m, 850 rpm'), ('P_B con margen / V al 90 % MCR', '868 kW (MCR requerida 965 kW) / 25,1 kn calma (22,9 kn con mar)'),
+         ('Consumo de diseño a 21 kn', '220 L/h = 10,46 L/MN'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '413 MN (344 MN con 20 % de reserva)'),
          ('Personas', '11 (8 prácticos + 3 trip.)'), ('Zona / reglas', 'Bahía Blanca - Río de la Plata / Ord. 4-17 (Ag. 2)'),
-         ('KG / KMt sin asiento / GMt sólido', '1,874 m / 4,653 m / 2,78 m (con asiento 2,90 m)'), ('Asiento plena carga / LCG', '7,0 cm por popa (0,21°) / 8,220 m'),
+         ('KG / KMt sin asiento / GMt sólido', '1,787 m / 4,390 m / 2,60 m (con asiento 2,73 m)'), ('Asiento plena carga / LCG', '7,3 cm por popa (0,21°) / 8,193 m'),
          ('Piso de cabina / umbral de puertas', '+2,95 m / 494 mm (popa), 484 mm (lat.)'), ('Alojamiento E4', '2 cuchetas 2,00 x 0,75 m; piso +0,36 m'),
-         ('Eje / ψ / caja motor-reductor', 'ε 7,8° / ψ 13,8° / base z 0,70 m'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
+         ('Eje / ψ / caja motor-reductor', 'ε 7,8° / ψ 13,7° / base z 0,70 m'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
 tabla(636, 572, 'CUADRO DE CARACTERÍSTICAS PRINCIPALES (valores canónicos C0)', [('Característica', 82), ('Valor', 113)], carac, 4.5, 1.9)
 # tanques
 filasT = []
@@ -488,7 +501,7 @@ for r in tanques_csv:
 tabla(478, 372, 'CUADRO DE TANQUES (capacidades, litros)', [('Tanque', 52), ('V geom.', 20), ('V neto 98 %', 24), ('x [m]', 22)], filasT, 5.0, 2.0)
 paper(msp, 478, 372 - 5 * 10 - 3, 'Combustible: 2 x 2 305 L geom.; útil total 4 315 L (3,67 t), x 2,5-5,15 m. Tanques integrales Al 5083 (A4-16/53).', 1.8, 'TEXTO')
 # niveles de piso
-filasN = [['Línea base / quilla', '0,00'], ['Sala de máquinas E3', '+0,70'], ['Alojamiento E4 (piso rebajado; base cuchetas +1,00)', '+0,36'], ['Local de auxiliares E2', '+0,90'], ['Flotación de diseño (T Lw/2 con asiento; ref. 0,98)', '+0,969'],
+filasN = [['Línea base / quilla', '0,00'], ['Sala de máquinas E3', '+0,70'], ['Alojamiento E4 (piso rebajado; base cuchetas +1,00)', '+0,36'], ['Local de auxiliares E2', '+0,90'], ['Flotación de diseño (T Lw/2 con asiento; ref. 0,98)', '+0,952'],
           ['Servo/timones E1 y pañol E5', '+1,00'], ['Caja de cadenas E6', '+1,40'], ['Cubierta principal (x 9,75 / espejo / Ppr)', '+2,45 / 2,55 / 3,05'],
           ['Piso cabina / timonera (umbral 494 mm)', '+2,95'], ['Cielorraso cabina', '+4,95'], ['Techo (cubierta de señales)', '+5,05'], ['Tope de mástil', '+8,05']]
 tabla(478, 296, 'NIVELES DE PISO (m sobre línea base)', [('Nivel', 82), ('z [m]', 40)], filasN, 5.0, 2.0)
@@ -512,15 +525,15 @@ ab = ['ESC_POP / ESC_AUX / ESC_PP: escotillas enrasadas a E1 (servomotor), E2 (a
       'NP: nivel de piso;  FD: flotación de diseño;  LB: línea base;  E1...E6: locales bajo cubierta;  BH: mamparo']
 paper(msp, 636, 330, 'ABREVIATURAS', 3, 'TEXTO')
 for i, t in enumerate(ab): paper(msp, 636, 324 - 4.4 * i, t, 1.7, 'TEXTO')
-notas = ['NOTAS', '1. Ejes: x desde el espejo (+proa), y + estribor, z desde línea base; cuaderna #n en x = 0,5·n m. Valores canónicos C0 v11 FINAL (A4-72…75; A3-96…103).',
+notas = ['NOTAS', '1. Ejes: x desde el espejo (+proa), y + estribor, z desde línea base; cuaderna #n en x = 0,5·n m. Valores canónicos C0 FINAL v13 (A4-91…97; A3-114…120): p_c 1,3; casillaje 1,4 t; fondeo 0,4 t a x 16,0.',
          '2. Altura libre E2 (1,58 m) y E1 (1,5 m) < 1,75 m: acceso agachado (figura en perfil); E3 y E5 ≥ 1,75 m.',
          '3. Motor + reductor angular: caja 2,5 x 1,10 x 1,45 m, base z 0,70 m (subida 0,08 m: huelgo 0,14 m con el forro); rating 551 kW, descenso 0,38 m y dimensiones [NV/EST].',
          '4. Cubierta de embarco lisa: tapas enrasadas estancas (4.4.1, 4.5); única brazola de 450 mm en S_TECHO. Parche de cubierta abulonado 2,20 x 1,30 m sobre cada motor (extracción por partes).',
          '5. Pasillos de cabina = puertas = 700 mm (4.6.2.4, 4.5); puertas 1,95 m abren hacia afuera; escapes 0,70 x 0,70 m (E3 y E4); barandas 0,90 m (4.4.3).',
          '6. Piso de cabina z = 2,95 m: umbral 494 mm (popa) y 484 mm (laterales) >= 450 mm (4.5); un solo paso, sin peldaños exteriores.',
-         '7. Parabrisas 15° con tope a proa y visera; vidrio laminado 12+12; sin spray rails (a evaluar en C2). E4: panel desmontable 0,60 x 0,60 m en base de cada cucheta sobre TAD/TAN/TAG.',
-         '8. Cortes A-A, B-B, C-C: plano C0-AG-02. ESC_SM 51,3°, ESC_ALOJ 59,3°, pasamanos 0,95 m. Sin grupo electrógeno (A4-29). Fuente: A3-83...A3-103, A4-60, A4-69...75 (v11). Circulación: plano C0-CI-01.']
-for i, t in enumerate(notas): paper(msp, 478, 152 - 5 * i, t, 2.0 if i else 3, 'TEXTO')
+         '7. Pañol E5: esquina inferior exterior cortada desde x 16,35 (chaflán, A3-118); caja de cadenas |y| ≤ 0,5 hasta x 18,6 y nicho de proa hasta x 19,0. Parabrisas 15° con tope a proa y visera; vidrio laminado 12+12; sin spray rails (a evaluar en C2). E4: panel desmontable 0,60 x 0,60 m en base de cada cucheta sobre TAD/TAN/TAG.',
+         '8. Cortes A-A, B-B, C-C: plano C0-AG-02. ESC_SM 51,3°, ESC_ALOJ 59,3°, pasamanos 0,95 m. Sin grupo electrógeno (A4-29). Fuente: A3-83...A3-103, A4-60, A4-69...97 (v13). Circulación: plano C0-CI-01.']
+for i, t in enumerate(notas): paper(msp, 478, 152 - 4.6 * i, t, 2.0 if i else 3, 'TEXTO')
 barra_escala(msp, 478, 78)
 rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Arreglo General', 'Perfil, planta de cubierta, bajo cubierta, cabina y techo', 'C0-AG-01', hoja='Hoja 1/1', w=190)
 REC = {'perfil_popa': (8, 345, 300, 592), 'perfil_proa': (270, 345, 497, 566),
