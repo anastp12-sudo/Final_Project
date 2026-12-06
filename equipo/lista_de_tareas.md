@@ -1,6 +1,6 @@
 # Lista de tareas (dueño: Agente 1 – Organizer)
 Formato: `- [ ] ID | Agente | Variable/entregable | Info necesaria | Depende de`
-Estado al 2026-12-05 (Agente 1). Estados: `[ ]` pendiente, `[~]` en curso, `[x]` hecha. Los agentes 3 y 4 piden actualizaciones de estado al Organizer.
+Estado al 2026-12-06 (Agente 1). **C0 CERRADO en v13** (`valores_finales_C0.md`, A4-95: v13 supera v6/v7/v12; los entregables A5 de C0 `[~]` siguen en actualización a v13). Etapa en curso: C1 (sección propia). Estados: `[ ]` pendiente, `[~]` en curso, `[x]` hecha. Los agentes 3 y 4 piden actualizaciones de estado al Organizer.
 
 ## 0. Marco de la etapa
 - Consigna C0 (`contexto/texto/C0_Proyecto_Basico.txt`), resultados esperados: (1) perfil operacional, (2) características principales, (3) formas del casco, (4) arreglo general preliminar.
@@ -100,7 +100,7 @@ Valores canónicos vigentes: cierre A4 "v6" (`decisiones_agente4.md`, A4-30…36
 - [ ] C0.7.9 | Agentes 3+4 | Confirmación cruzada pendiente: A4 ratifica A3-48/49 y pedidos 1–4 (D 0,90, tanques x 2,5–5,05 m); A3 aplica +1,6 % de volumen de combustible; recalcular `cierre_v6` con el JSON regenerado y emitir la tabla final (v7 si cambia algo) | A3-48…52, A4-30…36 | C0.7.8
 - [ ] C0.7.10 | Agente 2 | Pedidos abiertos: Gerr Tabla 7-1 (inaccesible; la alumna debe aportar la página), descenso de reductores angulares ZF 665, efecto ψ→η_o (Gutsche/Boswell), ISO 14122-3 completa, Ord. 3-19 Anexos, Workboat Code cap. 6/15 | INDICE.md (F13–F16) | –
 
-### Cierre de C0 (pendiente)
+### Cierre de C0 (CERRADO en v13, 2026-12-06; las tareas C0.7.9/C0.8.x refieren a v6/v7 y quedan superadas por v13; solo A5/A6/A7 pendientes de empaquetado y re-verificación)
 - [ ] C0.8.1 | Agente 5 | Actualizar informe .docx/.md y planos (líneas, AG) a los valores v7 (v6 vigente) y resolver R-01…R-24 (empaquetar `entregables/C0/modelo/`, DXF de tanques, LEEME_Maxsurf, PNG ≥ 200 dpi, carátula/índice, unificar Δ/DW/consumo/KMt, aclarar T 0,985/0,988/0,98 m) | C0.7.9, revisiones_agente5.md, C0-V01/H07 | C0.7.9
 - [ ] C0.8.2 | Agente 3 | Respuestas a R-05, R-06, R-12, R-21 (superficies de cubierta, escalón de umbral, brazolas vs enrasadas, leyenda de planos) y datos de peldaños de ESC_SM/ESC_ALOJ | revisiones_agente5.md | C0.7.9
 - [ ] C0.8.3 | Agente 4 | Respuestas a R-02, R-03, R-04, R-07, R-09, R-13, R-16, R-17: condición de diseño única, cadena de consumo, KMt con asiento, calado previsto, KG estándar | revisiones_agente5.md | C0.7.9
@@ -113,7 +113,7 @@ Verifica sin importar módulos de A3/A4; tolerancias: hidrostáticas ±1 %, peso
 - [x] C0.V1 | Agente 7 | Verificación independiente de C0 v5: hidrostáticas (H01–H07), pesos/centros (P01–P08), resistencia/potencia/autonomía (R01–R08), normativa (N01–N14) | offsets, arreglo_general.json, cierre_v5 | C0.4.6
 - [~] C0.V2 | Agente 7 | Verificar cierre v6/v7: Δ, T (definición A4-33), LCG, KG, GMt con asiento, P_E, MCR, 4 150 L/20,4 % de reserva, +0,190 t, cobertura de hélice, altura de alojamiento 2,001 m; cerrar C0-V01, N11, N14 | cierre_v6.txt, C0.7.9 | C0.7.9
 - [ ] C0.V3 | Agente 7 | Re-verificación final: cifras del informe .docx y de los planos contra el cierre vigente, más Ord. 4-17 completa (4.3.1.1 con Δ máxima carga, R-02) | C0.8.1 | C0.8.1
-- [ ] C1.V1 | Agente 7 | Etapa C1: recálculo independiente de hidrostáticas, curvas cruzadas, GZ, criterios de estabilidad, KG crítico, francobordo y prueba de inclinación | salidas de C1 | C1.3–C1.6
+- [ ] C1.V1 | Agente 7 | Etapa C1: ver sección C1.6 (C1.V1/C1.V2) | salidas de C1 | C1.3–C1.6
 - [ ] C2.V1 | Agente 7 | Etapa C2: resistencia (NTUA/Savitsky), hélice (B-series/Gawn, cavitación), inmersión 0,35 D, ψ ≈ 15°, rpm y reductor | salidas de C2 | C2
 - [ ] C3.V1 | Agente 7 | Etapa C3: escantillonado aluminio (reglas/norma elegida), módulo de sección, pesos de estructura vs rosca | salidas de C3 | C3
 - [ ] C4.V1 | Agente 7 | Etapa C4: evacuación ≤ 3 min, balsas/chalecos (Agregado 3), arreglo de seguridad | salidas de C4 | C4
@@ -134,22 +134,82 @@ Verifica sin importar módulos de A3/A4; tolerancias: hidrostáticas ±1 %, peso
 | Baterías, generación, baño/cocina eléctrica, aguas negras | A4-29, A3-37/38 | C5 | A4 | Balance eléctrico detallado |
 | Marcado de calados y francobordo Ord. 5/03 | consigna C1 | C1 | A3 | |
 
-## Esqueleto de desglose C1 – Cuadernillo de Estabilidad (`contexto/texto/C1_Cuadernillo_Estabilidad.txt`)
-Sin Maxsurf Stability: reemplazo por modelo Python propio (hidrostáticas, GZ a grandes ángulos con libre trimado) verificado por A7. Ordenanzas citadas: 1/19, 5/03, 29/71, 1/16, 2/16 (conseguir con A2).
-- [ ] C1.1.1 | Agente 2 | Fichas de Ord. 5/03 (francobordo), 29/71 (marcas), 1/16 (criterios y condiciones de carga, 3.6.4), 2/16 (prueba de inclinación) | PNA | –
-- [ ] C1.1.2 | Agente 3 | Francobordo mínimo reglamentario: parámetros (L, D, CB), cubierta de francobordo, altura mínima en proa | C1.1.1, casco v7 | C1.1.1
-- [ ] C1.1.3 | Agente 3 | Marcas de calado: posición respecto de Ppp/Ppr y fórmulas de transposición, croquis de perfil | C1.1.2 | C1.1.2
-- [ ] C1.2.1 | Agente 4 | Condiciones de carga operacionales (salida, llegada 10 %, plena, embarco de prácticos, agua embarcada, balsa/izado) y de la Ord. 1/16 | C0 v7, C1.1.1 | C1.1.1
-- [ ] C1.2.2 | Agente 3 | Modelo con apéndices y aberturas de inundación descendente y sus coordenadas; ángulo de inundación | arreglo general | C0.8.2
-- [ ] C1.3.1 | Agente 4 | Hidrostáticas y curvas cruzadas (KN) por programa propio; libre trimado | C1.2.1, C1.2.2 | C1.2.1, C1.2.2
-- [ ] C1.3.2 | Agente 4 | Criterios de estabilidad intacta aplicables (Ord. 1/16; HSC/Agregado) con GZ, KG crítico y GM mínimo | C1.3.1 | C1.3.1
-- [ ] C1.4.1 | Agente 4 | Prueba de inclinación virtual (Ord. 2/16): condición, pesos de prueba, péndulos, 8 movimientos, KG y rosca del buque vacío | C0 pesos, C1.3.1 | C1.3.1
-- [ ] C1.4.2 | Agente 3 | Compartimentado/avería si la normativa lo exige (verificar con la alumna/cátedra) | Ord. 1/16 | C1.2.2
-- [ ] C1.5.1 | Agente 5 | Cuadernillo (.docx): carátula, características, AG, tanques, condiciones, curvas, criterios, inclinación (ítems a–… de la consigna) | C1.1–C1.4 | C1.3.2, C1.4.1
-- [ ] C1.5.2 | Agente 6 | Revisión del cuadernillo contra consigna y Ord. 1/16 | C1.5.1 | C1.5.1
-- [ ] C1.V1 | Agente 7 | (ver sección Agente 7) | C1.3, C1.4 | C1.3.2, C1.4.1
+## C1 – Cuadernillo de Estabilidad (`contexto/texto/C1_Cuadernillo_Estabilidad.txt`) – desglose Agente 1, 2026-12-06
+**Entrada canónica: C0 CERRADO en v13** (`calculos/agente3/salida_c04/valores_finales_C0.md`; `equipo/decisiones_agente4.md` A4-95; `calculos/agente4/cierre_v13/salida/cierre_v13.txt`). v13: Δ 32,91 t (plena), LCG 8,193 m, KG 1,787 m, T 0,952 m (Lw/2), GMt 2,60 m sin asiento, Lw 19,50 m, LOA 21 m, B 6,00 m, D 2,45 m, fb Ppr 2 091 mm. Toda cifra de C1 parte de esa tabla; si C0 cambia, se reabre C1.
+
+### Normativa y criterios aplicables (A2 abastece fichas; [VERIFICAR] = no hay texto en el repo, A2 lo consigue)
+| Norma | Uso en C1 | Estado de la fuente |
+|---|---|---|
+| Ord. PNA 1/16 (estabilidad intacta; 3.6.4 contenido del cuadernillo; condiciones de carga mínimas y criterios según servicio/navegación) | Criterios y condiciones de carga obligatorios; estructura del cuadernillo | [VERIFICAR] no está en `contexto/normativa/` |
+| Ord. PNA 2/16 (prueba de inclinación; modelo de informe; recomendaciones hidrometeorológicas) | Item 4 y anexo m | [VERIFICAR] |
+| Ord. PNA 5/03 (francobordo, buques no pesqueros) | Item 1; la consigna cita 1/19 solo para pesqueros (no aplica) | [VERIFICAR] |
+| Ord. PNA 29/71 (marcas de calado) | Item 2 | [VERIFICAR] |
+| Ord. PNA 4-17 (art. 4.3.1.2 francobordo en Ppr; 4.3.1.1; 4.4 cubierta sin borda) y OM 3/79 | Ya en repo; fb mínimo de proa es un piso adicional; OM 3/79 para ver si impone estabilidad/compartimentado de alta velocidad | En repo (`contexto/normativa/`) |
+| IMO IS Code 2008 (Res. MSC.267(85)), Parte A cap. 2: GZ área 0–30° ≥ 0,055 m·rad, 0–40° ≥ 0,090, 30–40° ≥ 0,030; GZ a ≥ 30° ≥ 0,20 m; GZmáx a ≥ 25°; GM0 ≥ 0,15 m; criterio de clima (2.3) | Referencia o criterio de la Ord. 1/16 si ésta lo remite; el IS Code aplica a ≥ 24 m: aquí LOA 21 m, A4 declara aplicabilidad real | [VERIFICAR] texto; valores numéricos son de memoria, no usar hasta que A2 los fiche |
+| IMO HSC Code 2000 (Res. MSC.97(73)) cap. 2 y Anexos 7 (monocasco) / 8 (estabilidad); cap. 2.6 flotabilidad y compartimentado en avería | Solo si la lancha es "high-speed craft" (V ≥ 3,7·∇^0,1667 m/s). Con ∇ ≈ 32 m³ el umbral es ≈ 11,7 m/s (22,7 kn) y la lancha navega a 21 kn: A3/A4 lo verifican y lo registran; lo más probable es que NO sea HSC por definición, pero OM 3/79 puede imponer criterios análogos | F11 tiene solo cap. 4 (escape); resto [VERIFICAR] |
+| Compartimentado/avería | La consigna lo pide solo si la normativa lo exige o la cátedra lo solicita. Decidir en C1.1.6 (OM 3/79, Ord. 1/16, 4-17; consulta a la alumna) | Pendiente |
+
+### Sustitución de Maxsurf Stability (NO disponible) – a declarar en el cuadernillo y en la entrega
+Todo lo que la consigna asigna a Maxsurf se hace con un programa Python propio (`calculos/agente4/c1_estabilidad/`), verificado de forma independiente por A7 y declarado en la carátula (software, versión de script, método). Tareas afectadas: hidrostáticas por calado y asiento; curvas cruzadas KN(Δ, φ) con libre trimado; GZ a grandes ángulos con libre trimado; ángulos de inundación con aberturas cargadas; criterios de estabilidad (cada uno con valor exigido y obtenido); curva KG crítico / GM mínimo; superficies libres de tanques; apéndices en el modelo. Incluye validar el motor propio contra las hidrostáticas de C0 (tolerancia ±1 %, `casco.py`) y contra una solución analítica (cuña / caja) antes de usarlo. Sin Maxsurf no hay "informe del programa" que copiar: se genera un informe equivalente (tabla del criterio, parámetros, resultado). La corrida final en Maxsurf queda para la alumna con los offsets y condiciones de carga provistos.
+
+### Tareas
+Formato: `- [ ] Cx.y.z | Agente N | Entregable | Info necesaria | Depende de`. A3/A4 cierran con debate (CLAUDE.md): cualquier decisión no trivial es "propuesta" hasta ratificación.
+
+#### C1.1 – Fuentes, parámetros y definiciones
+- [ ] C1.1.1 | Agente 2 | Fichas `fuentes/` de Ord. 1/16 (completa, con 3.6.4, condiciones de carga y criterios por servicio/navegación), 2/16 (con modelo de informe y rangos de escora/pesos de prueba), 5/03, 29/71; texto IS Code 2008 Parte A cap. 2 y HSC Code cap. 2/Anexos 7–8; definición de buque de alta velocidad. Si PNA no es accesible (F14), pedirlas a la alumna | Sitio PNA, F14 | C0 cerrado
+- [ ] C1.1.2 | Agente 4 | Determinación de la normativa de estabilidad aplicable (servicio "lancha de prácticos", navegación fluvio-marítima Bahía Blanca, eslora 21 m): lista final de criterios (Ord. 1/16 + los de IS/HSC que ésta remita), con propuesta fundamentada y verificación de si la lancha es HSC (V vs 3,7∇^0,1667) | C1.1.1 | C1.1.1
+- [ ] C1.1.3 | Agente 3 | Parámetros dimensionales de francobordo según Ord. 5/03: L de francobordo, D de francobordo (puntal de trazado a cubierta de francobordo), Cb a 85 % D, cubierta de francobordo (cubierta principal, sin borda), tipo de buque; aplicabilidad real de 5/03 a 21 m | C1.1.1, valores_finales_C0 | C1.1.1
+- [ ] C1.1.4 | Agente 3 | Cálculo del francobordo mínimo reglamentario (tabla/correcciones de 5/03: Cb, D, sobrelevación, altura mínima de proa, reducción por superestructura) y contraste con 4.3.1.2 de Ord. 4-17 (1 692 mm requerido; 2 091 mm disponible en Ppr en v13) y con el calado de escantillonado; define calado máximo de francobordo y su marca | C1.1.3 | C1.1.3
+- [ ] C1.1.5 | Agente 3 | Marcas de calado (29/71): posición y tamaño en proa, popa y centro si corresponde; distancia de cada marca a Ppp/Ppr; fórmulas de transposición marcas → perpendiculares y viceversa (incluye efecto del asiento y de la quilla elevada/rocker 0,34 m en el espejo; marca de popa respecto del flanco/hélice); croquis de perfil; posición de la marca de francobordo (disco) | C1.1.4, plano de líneas | C1.1.4
+- [ ] C1.1.6 | Agentes 3+4 | **Debate conjunto 5**: decisión sobre compartimentado y supervivencia en avería (¿lo exige 1/16, OM 3/79 o HSC?; si sí, hipótesis de avería con mamparos BH1–BH5 y permeabilidades de C0; si no, justificación escrita y consulta a la alumna) y sobre el conjunto de criterios de C1.1.2 | C1.1.2, C1.1.4 | C1.1.2, C1.1.4
+
+#### C1.2 – Modelo, aberturas y condiciones de carga
+- [ ] C1.2.1 | Agente 3 | Verificación del modelo 3D: apéndices (quillas de alivio/spray rails, hélices, ejes, timones, defensas del cintón), aberturas importantes y estructuras (casilla, timonera) a incluir en los brazos adrizantes (volumen envolvente estanco a la intemperie); nombre, volumen y centro de volumen de cada apéndice (ítem 6b); espesor de forro considerado (aluminio) | `casco.py`, arreglo_general.json | C0 cerrado
+- [ ] C1.2.2 | Agente 3 | Lista y coordenadas (x, y, z) de aberturas de inundación descendente: puertas de cabina, escotilla de escape del alojamiento 0,70 × 0,70, escotillas de sala de máquinas, ventilaciones (hongos HONGO_COC/HONGO_WC, tomas de aire de motores), portillos/ventanas no estancos, tapas de tanques; clasificación estanca/no estanca, altura de brazola; marcado en el AG | arreglo_general.json, N-xx de revisiones | C1.2.1
+- [ ] C1.2.3 | Agente 4 | Definición de condiciones de carga (con peso y centro de cada ítem): (1) plena carga salida de puerto, (2) salida con prácticos a bordo, (3) llegada 10 % de consumibles, (4) retorno con práctico, (5) condición ligera / rosca + tripulación, (6) condiciones de la Ord. 1/16 mínimas (según tipo de buque), (7) embarco/desembarco de práctico en costado (momento escorante de personas en el borde), (8) agua embarcada / engelamiento solo si 1/16 lo exige (Bahía Blanca: justificar), (9) izado de pesos (bote/balsa) si hay pescante, (10) superficie libre de tanques (4 315 L combustible alternado, agua, negras) en cada condición, (11) la más desfavorable para la estabilidad | C1.1.2, cierre_v13.txt, tanques_c04_A3.csv | C1.1.2, C1.2.2
+- [ ] C1.2.4 | Agente 3 | Revisión A3 de las condiciones de carga de A4 (ratificación): LCG y trimado coherentes con arreglo, distribución de personas por zona, calados operacionales sin lastre ni trasvases complejos; flotación de diseño por debajo de marca de francobordo y calado de escantillonado | C1.2.3 | C1.2.3
+
+#### C1.3 – Programa propio, hidrostáticas y criterios (reemplaza Maxsurf Stability)
+- [ ] C1.3.1 | Agente 4 | Motor de cálculo propio: lee offsets (`casco.py`), hidrostáticas por calado y asiento, libre trimado, curvas cruzadas KN, GZ(φ) a grandes ángulos con aberturas (ángulo de inundación), superficie libre, apéndices; validación contra C0 (±1 %) y casos analíticos; declaración de método y limitaciones | C1.2.1, C1.2.2 | C1.2.1, C1.2.2
+- [ ] C1.3.2 | Agente 3 | Revisión A3 del motor: verifica volúmenes de apéndices/casilla incluidos, convenciones (Ppp en x = 0, Ppr 19,5, LCB/LCG desde Ppp, escora Ebr+, asiento a popa +) y la geometría de aberturas | C1.3.1 | C1.3.1
+- [ ] C1.3.3 | Agente 4 | Tablas hidrostáticas (calado 0,5–1,3 m en paso fijo, asiento 0) y curvas hidrostáticas; curvas cruzadas KN para ángulos 0–90° y 5–6 desplazamientos; ángulos de inundación por flotación | C1.3.1, C1.3.2 | C1.3.1, C1.3.2
+- [ ] C1.3.4 | Agente 4 | Verificación de estabilidad inicial y a grandes ángulos en todas las condiciones de C1.2.3 con libre trimado: criterios de C1.1.2 (valor exigido vs obtenido) con GM corregido por superficie libre, GZ máx. y ángulo, ángulo de inundación, criterio de viento/clima y escora por viraje/pasajeros si la 1/16 lo exige (GMt ≈ 2,5–2,8 m es alto: verificar también rolido/aceleraciones, no solo mínimos; una estabilidad excesiva puede ser un problema de confort) | C1.3.3, C1.1.6 | C1.3.3
+- [ ] C1.3.5 | Agente 4 | Curva de KG crítico / GM mínimo (por calado, desplazamiento) y margen frente a KG v13 (1,787 m) en cada condición; límites para instrucciones al Capitán | C1.3.4 | C1.3.4
+- [ ] C1.3.6 | Agente 3 | Revisión A3 de C1.3.4–C1.3.5: ratifica o objeta criterios, ángulo de inundación y consecuencias para el arreglo (alturas de brazola, posición de aberturas, necesidad de lastre); si pide cambios al arreglo, vuelven a C0 (reabrir C0 por regla de A4-95) | C1.3.4, C1.3.5 | C1.3.5
+- [ ] C1.3.7 | Agentes 3+4 | **Debate conjunto 6**: cierre de estabilidad (todas las condiciones cumplen; medidas correctivas si no; decisión sobre lastre fijo, brazolas o reubicación) | C1.3.4–C1.3.6 | C1.3.6
+
+#### C1.4 – Prueba de inclinación y peso en rosca (Ord. 2/16)
+- [ ] C1.4.1 | Agente 4 | Condición de carga de la prueba: peso y centro de gravedad de ítems a bordo/faltantes/sobrantes (pesos extraños, personas, tanques vacíos o llenos sin superficie libre) con ajuste a rosca; calados en las marcas en esa condición y asiento/escora admisibles por 2/16 | C1.1.5, C1.2.3, cierre_v13 | C1.1.5, C1.2.3
+- [ ] C1.4.2 | Agente 4 | Diseño de la prueba: masa y posición de los pesos de prueba (4 grupos/8 movimientos) para escoras requeridas (1–4° según 2/16 [VERIFICAR]), longitud y ubicación de péndulos (≥ 2, ≥ 3 m según norma [VERIFICAR]), elongaciones esperadas de los 8 movimientos con GM de la condición; verificar que la precisión sea suficiente (error de GM, KG) | C1.4.1, C1.3.1 | C1.4.1
+- [ ] C1.4.3 | Agente 3 | Revisión A3 de C1.4: geometría de pesos de prueba y péndulos sobre el arreglo (accesos, libre de obstáculos), calados en marcas coherentes con C1.1.5, límites de escora/asiento | C1.4.2 | C1.4.2
+- [ ] C1.4.4 | Agente 4 | Cálculo (sintético) de la prueba: KG y LCG en la condición de prueba y en rosca; comparación con las estimaciones de C0 (27,11 t rosca; márgenes del 15 %); impacto en el cuadernillo (rosca "medida" vs estimada) y declarar que es virtual | C1.4.2, C1.4.3 | C1.4.3
+- [ ] C1.4.5 | Agente 5 | Informe de la prueba (virtual) con el modelo de la Ord. 2/16 (formato, tablas de movimientos, péndulos, calados, densidad, curvas de inclinación) | C1.4.4 | C1.4.4
+
+#### C1.5 – Cuadernillo (entregables, A5)
+Entregables en `entregables/C1/`: cuadernillo .docx (orden a–m de la consigna) + fuente .md + planos DXF/PDF + código y datos del programa propio + LEEME para repetir en Maxsurf.
+- [ ] C1.5.1 | Agente 5 | Carátula, hoja de cambios y hoja de características (ítem 6a, 6b: astillero, año, servicio, navegación, apéndices, espesor, nomenclatura, referencias Ppp/LB/LC, convención de signos, software = Python propio con versión) | C1.2.1 | C1.2.1
+- [ ] C1.5.2 | Agente 5 | Arreglo General a escala del cuadernillo (c) y esquema de tanques planta/perfil con tabla Nº, tipo, volumen (d) (de C0, actualizar a v13 y marcar aberturas de inundación) | C1.2.2, `entregables/C0/` | C1.2.2
+- [ ] C1.5.3 | Agente 5 | Hoja de francobordo y marcas (e): cotas, posición de marcas de francobordo y de calado, croquis de perfil y fórmulas | C1.1.4, C1.1.5 | C1.1.5
+- [ ] C1.5.4 | Agente 4 | Texto técnico para (f) instrucciones al Capitán para evitar zozobra, (g) ángulos de inundación por flotación con la abertura que los determina, (h) criterios de estabilidad e instrucciones de cálculo (con KG límite) | C1.3.5, C1.3.7 | C1.3.7
+- [ ] C1.5.5 | Agente 5 | Hojas por condición de carga (i): pesos y centros, hidrostáticos (calados, GM, XB), cada criterio con parámetros y valor exigido/obtenido, curva GZ | C1.2.3, C1.3.4 | C1.3.7
+- [ ] C1.5.6 | Agente 5 | Curva de KG límite (j), curvas/tablas hidrostáticas (k), curvas cruzadas (l), informe de inclinación (m) | C1.3.3, C1.3.5, C1.4.5 | C1.3.7, C1.4.5
+- [ ] C1.5.7 | Agente 5 | Ensamble del cuadernillo .docx (a–m, en orden) + paquete: declaración explícita "Maxsurf Stability no disponible; cálculos con programa Python propio verificado por A7" | C1.5.1–C1.5.6 | C1.5.6
+
+#### C1.6 – Revisión y verificación
+- [ ] C1.6.1 | Agente 6 | Revisión contra la consigna (6 resultados esperados y a–m), Ord. 1/16 (incl. 3.6.4), 2/16, 5/03, 29/71 y las normas de C1.1.2; coherencia con C0 v13; observaciones en `equipo/revisiones_agente5.md` | C1.5.7 | C1.5.7
+- [ ] C1.V1 | Agente 7 | Recálculo independiente (sin importar módulos de A3/A4): hidrostáticas (±1 %), KN y GZ (±1 % / ±0,01 m), criterios, KG crítico, francobordo, marcas, prueba de inclinación; validación del motor propio con caso analítico; cifras del cuadernillo contra C0 v13 | C1.3.4, C1.4.4 | C1.3.7, C1.4.4
+- [ ] C1.V2 | Agente 7 | Re-verificación final de las cifras del cuadernillo .docx tras correcciones de A6 | C1.5.7, C1.6.1 | C1.6.1
+- [ ] C1.6.2 | Agente 1 | Cierre de C1: actualizar estados, trasladar abiertos a C2–C5 (inmersión de hélice, Ord. 5/03, etc.) | C1.V2 | C1.V2
+
+### Dependencias críticas de C1
+1. C1.1.1 (normas PNA 1/16, 2/16, 5/03, 29/71 no están en el repo): sin ellas no hay criterios, condiciones mínimas ni francobordo; bloquea todo. Si PNA no es accesible, la alumna debe aportarlas (CLAUDE.md: supervisión humana solo en casos límite, y este lo es).
+2. C1.2.2 (aberturas) → C1.3.1 (motor) → C1.3.3–C1.3.5: el ángulo de inundación y KG crítico dependen de las aberturas.
+3. C1.1.6 (compartimentado sí/no): puede agregar un bloque de avería con BH1–BH5.
+4. C1.3.7 → C1.5.4–C1.5.6 → C1.5.7 → C1.6.1 → C1.V2.
+5. Cualquier cambio de arreglo, pesos o formas derivado de C1 reabre C0 (v13 es la única tabla vigente).
 
 ## División del trabajo y puntos de debate
+- **C1**: A3 = C1.1.3–C1.1.5, C1.2.1, C1.2.2, C1.2.4, C1.3.2, C1.3.6, C1.4.3; A4 = C1.1.2, C1.2.3, C1.3.1, C1.3.3–C1.3.5, C1.4.1, C1.4.2, C1.4.4, C1.5.4; debates C1.1.6 y C1.3.7; A2 = C1.1.1; A5 = C1.5.x; A6 = C1.6.1; A7 = C1.V1/V2.
 - **Agente 3 (formas y dimensiones)**: C0.1.2, C0.1.5, C0.1.6, C0.2.3–C0.2.7, C0.3.1–C0.3.4, C0.4.1, C0.4.5.
 - **Agente 4 (pesos, propulsión y espacios)**: C0.1.7, C0.2.8–C0.2.11, C0.2.13, C0.3.5, C0.4.2–C0.4.4.
 - **Debates conjuntos**: C0.1.8, C0.2.12, C0.3.6, C0.4.6.

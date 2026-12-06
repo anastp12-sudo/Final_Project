@@ -30,6 +30,14 @@
 | F26 | `F26_Mercier_Savitsky_1973_preplaneo.md`: método R_T/Δ pre-planeo (Fn∇ 1,0-2,0; coeficientes ilegibles en OCR, ver F22) | Ficha de informe | A3 resistencia |
 | F27 | `F27_Damen_Stan_Pilot_1905.md` (F-1905): 19,3 x 4,8 x 2,1 m, T 1,1 m, 30 kn, 210 MN, 2 x Hamilton HJ 364 **WATERJET (no FPP)**, 1 324 kW, fuel 3,6 m³; sin GA ni desplazamiento | Ficha de buque modelo | A3, A4, C0 |
 | F28 | `F28_Grubisic_EB06_pesos_embarcaciones_rapidas.md`: Grubišić, método de pesos EB06 (n 34/143; W_S = K_S·f_SAR·f_SRV·f_MAT·E_S^1,33, E_S por áreas S1-S4, R² 0,95; W200/W300/W500/W600 con R² 0,84-0,93; σ rosca 13,22 %; márgenes Al 10 %); **sin ecuación de casillaje; ±6,6/10,3 % NO están en este paper (son IMAM 2009)**; f_MAT inferido x10^-3 | Ficha de paper (de la alumna) | A4 pesos, A3 |
+| F29 | `F29_PNA_Ord_1-16_estabilidad_sin_averia.md`: Ord. 1/16 (Disp. 4/2016, texto V.R. 1-2023): GZ área 0,055/0,09/0,03 m·rad, GZ >= 0,2 m a 30°, GZmax >= 25°, GM0 >= 0,15 m, viento 504 Pa, φ0 <= 16°; **< 24 m admite criterios alternativos (Ag. 2, 1.2.2)**; superficie libre 98 %, Mfs/Δ < 0,01 m; sin condiciones de carga para lanchas | Normativa (V-extracto, copia Ecofield) | C1.3, C1 verificación |
+| F30 | `F30_PNA_Ord_2-16_desplazamiento_en_rosca.md`: Disp. 5/2016 verificada; **texto de la Ord. 2/16 NO obtenido** | Normativa (pendiente) | C1.4 |
+| F31 | `F31_IACS_Rec31_prueba_de_inclinacion.md`: IACS Rec. 31: pesos 2 %/4 %, escora 1–4°, péndulo >= 15 cm, >= 4 pesos, GM >= 0,20 m | Procedimiento (V-extracto) | C1.4 |
+| F32 | `F32_PNA_Ord_5-03_francobordo.md`: Ord. 5/03: L < 18 m exenta de marcas; no carga/pasaje exenta de marcas (4.2); L < 24 m fórmula ilegible; Ap. II Río de la Plata; + fb de proa Ord. 4-17 (52,5·Lw+190 / 75·Lw+230 mm) | Normativa (V-extracto) | C1.1 |
+| F33 | `F33_PNA_OM_29-71_marcas_de_calado.md`: OM 29/71: marcas >= 50 GT, proa y popa (sin centro), decímetros pares, 10 cm, desde cara inferior de quilla | Normativa (V-extracto) | C1.2 |
+| F34 | `F34_IS_Code_2008_criterios_generales.md`: IS Code Parte A 2.2/2.3, tablas X1, X2, k, s; Parte B cap. 8/Anexo 1 NO obtenido | Normativa (V-extracto) | C1 |
+| F35 | `F35_HSC_Code_estabilidad_monocasco_Anexo8.md`: HSC cap. 2 (2.1.5 planeantes) y Anexo 8 monocasco: 0,07/0,055 m·rad, GM 0,15 m, P = 500(Vw/26)²; Anexo 7 solo multicasco | Normativa (V-extracto) | C1 |
+| F36 | `F36_estabilidad_dinamica_lanchas_practico_referencias_y_faltantes.md`: porpoising/chine tripping (cualitativo), sin GM/GZ publicados de lanchas de práctico, lista de faltantes C1 | Ficha de síntesis | C1 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-05 (F06–F28 agregadas).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F36 agregadas; F29–F36 para C1).
