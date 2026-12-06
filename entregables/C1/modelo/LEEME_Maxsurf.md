@@ -1,0 +1,12 @@
+# Repetir el cálculo del cuadernillo C1 en Maxsurf Stability
+
+Maxsurf Stability no estuvo disponible: el cuadernillo se calculó con el programa propio de `motor/`. Para contrastar:
+
+1. **Geometría.** Importar `arreglo/casco_C0_v13.igs` (o `casco_3d.dxf`, curvas) en Maxsurf Modeler; ejes: x desde Ppp (+ proa), y + estribor, z desde la línea base. Frame of Reference: Ppp 0,000 / Ppr 19,500 / base 0. Offsets de control: `arreglo/offsets_puntos.csv`.
+2. **Aberturas.** Cargar las de `arreglo/aberturas_c1.csv` (x, y, z del borde inferior; clase E/W/F/N) como "downflooding points" (usar las no estancas N y las estancas a la intemperie W/F).
+3. **Tanques.** Definir los 8 tanques de `arreglo/tanques_listado.csv` (volumen bruto y útil; centros). Combustible 0,85 t/m³ [EST].
+4. **Condiciones.** Cargar los ítems de `datos/c1_condiciones_items.csv` (masa, x, y, z por condición; `rho_iT` es la superficie libre ya calculada) o el resumen `datos/c1_condiciones_resumen.csv`.
+5. **Configuración.** Libre trimado; densidad 1,025 t/m³; criterios K1–K9 del informe (HSC Anexo 8 + IS Code + propios); presión de viento 504 Pa, balance 15°, área lateral 48–50 m² con centroide 1,98 m sobre la flotación.
+6. **Comparar** contra `datos/hidrostaticas_motor.csv` (±1 %), `datos/gz_curvas.csv` (±0,01 m), `datos/kn_cruzadas.csv` (±1 %), `datos/kg_critico.csv` y `datos/criterios_condiciones.csv`.
+
+Variante A = casco hasta la cubierta (rige). Para la variante B agregar la casilla (44,0 m³).
