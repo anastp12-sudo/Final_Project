@@ -1879,3 +1879,65 @@ Fórmula UR M68 reconstruida de F54 (no hay original): d = F·k·[(P/n0)·560/(�
 
 ## Debate con Agente 3 (C2 cierre) — pedidos
 Revisar y recalcular: (1) PE 429 contado una vez y MCR 1 094 kW (A4-136; coincide con A3-155/162 en aritmética); (2) Ae/A0 1,00 (A4-138: acepta A3-160); (3) hélice B5-100 P/D 1,31 con i 2,467 vs alternativa i 2,250 y que el C18 no compensa (A4-139); (4) eje 105 mm, maza 162 mm = 1,54 d y cono (A4-140; reemplaza A3-157: 100 mm); (5) lista de cambios de C0 v14, en especial consumo +10 % y autonomía (A4-141). Estado: esperando ratificación de A3.
+
+---
+# C3 (A4) — tareas independientes de la fórmula de la regla (2026-12-07)
+Scripts (reproducibles, `python3 -I`): `calculos/agente4/c3_criterios_regla.py`, `c3_calado_cargas.py`, `c3_material_catalogo.py`; salidas en `calculos/agente4/c3_salida/`. Fuentes F55–F60 son **V-extracto** (WebFetch): todo lo que dependa de fórmulas de una regla queda **[NV]**; no se inventó ninguna. Entradas rotuladas "C0 v13" o "real C2" (Ana: no se rehacen C0/C1). Estado de todas: **propuesta** (A3 revisa; la regla la elige Ana). No toqué archivos de A3.
+
+## A4-142 | C3.1.4 (debate C3-1) Criterios y recomendación de regla — estado: propuesta (decide Ana; A3 ratifica criterios)
+- **Criterios (peso base):** alcance al tipo (0,20), cobertura completa planchaje→uniones (0,20), cargas de impacto/slamming y Hs 4 m (0,15), soldadura/ZAT/simbología R9 (0,10), accesibilidad del texto (0,15), reconocimiento PNA y antecedente de práctico (0,10), trazabilidad/A7 (0,10).
+- **Hechos verificados que condicionan:** (i) **nave de gran velocidad** HSC 1.4.30 (F43): V ≥ 3,7∇^(1/6) = 6,60 m/s = 12,8 kn; 21 kn = 1,64× ⇒ la lancha ES gran velocidad ⇒ reglas HSC aplican por tipo; (ii) Ord. 4-17 4.1.1: "reglas reconocidas por la Prefectura o cálculo directo": **no exige clasificación** (F56); cuáles reconoce la PNA **[NV]**; (iii) ISO 12215-5: L < 24 m ✓ pero AMSA la excluye para pilot boats (impactos de embarco) y el texto es **de pago**; (iv) cintón 4.1.3 se diseña aparte con cualquier regla.
+- **Tabla (puntajes 1–5, juicio; `c3_criterios_regla.py`):**
+| Regla | Alcance | Cobertura | Impacto | Soldadura | Texto accesible | Práctico/PNA | Total |
+|---|---|---|---|---|---|---|---|
+| ABS HSC (Part 3) | 5 | 5 | 5 | 4 | 3 (PDF público; fórmulas Cap.2 Secc.2–4 ilegibles desde acá) | 4 | **4,40** |
+| DNV HSLC | 5 | 5 | 5 | 4 | 2 (Scribd 2011/12, no vigente) | 4 | 4,25 |
+| LR SSC (Parte 7; AMSA cita lancha de práctico) | 5 | 5 | 5 | 5 | 1 | 5 | 4,20 |
+| RINA HSC | 5 | 4 | 4 | 3 | 2 | 3 | 3,60 |
+| BV NR 500/467 | 4 | 4 | 4 | 3 | 1 | 3 | 3,25 |
+| ISO 12215-5/6 | 3 | 4 | 3 | 3 | 1 (pago) | 2 | 2,90 |
+- **Sensibilidad (20 000 sorteos de pesos):** ABS 1.º en 72,7 %, LR 27,3 %; DNV nunca 1.º. Con peso de accesibilidad = 0 (si Ana aporta todos los textos): LR 4,76 > ABS 4,65 = DNV 4,65 ⇒ **la preferencia por ABS es por accesibilidad, no por calidad técnica** (honestidad: puntajes subjetivos).
+- **Recomendación: ABS "Rules for Building and Classing High-Speed Craft" (Part 3, ed. 2022 o vigente), con ISO 12215-5 solo como contraste si Ana consigue el PDF. LR SSC es la alternativa técnica (menciona práctico) si Ana tiene el texto.** Condición: **Ana debe bajar y aportar el PDF ABS (o pegar Cap.2 Secc.2–4, 13)**: sin él C3.6 no puede arrancar [NV]. No se clasifica el buque: se usa como "regla reconocida" (F56).
+
+## A4-143 | C3.2.2 (debate C3-2) Calado de escantillonado — estado: propuesta (A3 ratifica; definición literal de la regla [NV])
+- **Valor propuesto: T_esc = 1,10 m** (= T_LL provisional de C1, Δ 44,09 t, A4-113) para presión hidrostática y para 5/03 7.1 (FB ≥ D − T_esc = 2,45 − 1,10 = **1,350 m**). Para **slamming y aceleración se usa Δ de plena carga real = 32,91 + 1,1 = 34,0 t**, NO 44,09 t (sobredimensionaría ≈ 30 %).
+- Cálculo (`c3_calado_cargas.py` §1): +1,0/1,1/1,2 t de motor real ⇒ +1,31/1,44/1,57 cm (TPC 0,764); agua dulce a igual Δ: +1,08 cm (A4: 1,03–1,13). **T máximo operativo real (plena carga, ρ 1,000)**: medio 0,977 m; popa 1,014 m ⇒ T_esc 1,10 deja 0,086 m (8,5 %). FB real de plena carga 1,473 m ≥ 1,350 (margen 0,123 m). Presión de quilla a T_esc: mar 11,06 kPa, dulce 10,79 kPa (**rige ρ 1,025**).
+- Coherencia: T_est ≥ 1,40, T_cmp ≥ 1,10, 4-17 4.3.1.2 en proa ⇒ T ≤ 1,394 (rige); Fb_geom 0,324 m ⇒ T ≤ 2,126. **T_esc 1,10 no es limitante** de nada ya cerrado; el motor real cambia el calado en 1,3–1,6 cm: no reabre C1.
+- **Definición típica [NV]:** ISO 12215-5: T = calado en LDC; ABS/DNV: calado de diseño a plena carga (o el máximo de carga) y Δ a ese calado. Si ABS pide el calado de diseño literal, se usan 0,977 m (medio) / 1,014 m (popa) en sus fórmulas y se mantiene 1,10 m para 5/03. **Se confirma con el texto ABS.**
+
+## A4-144 | C3.3.3 (debate C3-3) Material y ZAT — estado: propuesta
+- **Chapa de casco, cubierta, mamparos y tanques integrales: Al 5083-H116** (H321 para espesores > 8 mm si H116 no se provee; 5383-H116 como alternativa de +2 % Rp). **Perfiles: 6082-T6** (extruidos, estándar Hydro) — o 5083-H111/H112 si se quiere homogeneidad de ZAT. 5754 solo interior no estructural. 6061/6005A: NO bajo agua sin ánodos/pintura (UR W25 3, F57).
+- **Propiedades (UR W25, F57)**: 5083-H116 Rp0,2 215 / Rm 305 MPa; 5383-H116 220/305; 6082-T6 (5–50 mm) 260/310; E ≈ 69 000 MPa.
+- **ZAT (rótulo "fuente no-regla, contraste"):** 5083: 125 (ABS/Tosun, recocido) – 144 (DNV f1 0,60, Collette) – 145 (Hydro) MPa = 0,58–0,67× base. 6082-T6: 115 (Tosun, DNV 0,48) – 138 (Collette) MPa = **0,44–0,53× base**. Ancho ZAT 25 mm por lado. DNV: 5083 con ER5183 f_w = 144 MPa; con ER5356 127 MPa. Admisibles DNV (V-extracto no vigente): 5083 soldada 96/54/108 MPa (normal/corte/equiv.), 6082 soldada 77/43/86. **Para escantillonar vale el valor que prescriba la regla elegida (ABS usa valores recocidos [NV])**; pre-dimensionado conservador 125 MPa (5083) y 115 MPa (6082).
+- Consecuencia: el 6082-T6 pierde más (−47…−56 %) que el 5083; en refuerzos soldados con cordón continuo gobierna la ZAT, no el Rp base ⇒ **el ahorro de 6082 sobre 5083-H111 puede ser nulo**; decidir con módulo calculado (C3.6.5).
+- **Grado mínimo (6.1) [NV]:** lo fija la regla (ABS: grados 5083/5086/5383/6xxx por Cap. materiales; UR W25 define los temple). Temperatura: estructura < 65 °C sostenida (sensibilización de 5xxx con Mg > 3 %): aislar escape y proximidades del motor.
+
+## A4-145 | C3.4.3 (debate C3-4) Proveedor y catálogo — estado: propuesta
+- **Proveedor propuesto: Hydro (Njordal H116/H111 chapa; "Marine standard items" perfiles) o Speira, por importación**, con certificado 3.1 (EN 10204) y sociedad. **Aluar** (local): solo 5052 antideslizante y perfiles 6063 de arquitectura, **no ofrece 5083 ni perfiles navales** (F58); voestalpine Argentina vende placa 5083 2030×4000 mm, 5–100 mm, pero **tipo herramienta, sin certificado de sociedad: no sirve para casco** [NV].
+- **Disponible verificado (F58):** chapa H116 3–8 mm × 800–2000 × 1500–12000 mm (Hydro); ángulos 40×40×4, 50×50×5, 60×60×6, desiguales 100×50×5…; bulbos HP 60×13…180×47; planchuelas 30×4…120×12; T varias. **Verifiqué geométricamente** los kg/m de ángulos con A = (a+b−t)·t y ρ 2,70: 0,821/1,283/1,847/1,960 vs 0,823/1,29/1,854/1,965 (< 1 %) ⇒ pesos de F58 consistentes. Chapa: 2,66 t/m³ ⇒ 10,6 (4 mm), 13,3 (5), 16,0 (6), 21,3 (8), 26,6 (10), 31,9 kg/m² (12).
+- **Faltante (pedido a A2/Ana):** catálogo con espesores comerciales > 8 mm y escalones reales; **no inventé espesores**. Escalones típicos 4–5–6–8–10–12 mm son **[NV]**. Plazo/costo [NV].
+
+## A4-146 | C3.5.3 (debate C3-5) Soldadura — estado: propuesta
+- **Método: GMAW pulsado (ISO 4063-131) en Ar 100 %** (hasta ≈ 19 mm; mezcla Ar/He 50–75 % para espesores mayores o fuera de posición; D3.7 4.2); TIG (141) para reparación/raíces finas/tapas. **Calificación** ISO 15614-2 / ISO 9606-2; EN ISO 15085 (F13). Precalentamiento ≤ 66 °C "tibio a la mano"; máximo 121 °C ≤ 15 min (D3.7 3.8). Parámetros (corriente, tensión, Ø alambre) **[NV]**.
+- **Consumibles:** 5083↔5083 y tanques: **ER5183** (≥ 276 MPa; DNV f_w 144 vs 127 con 5356: **+13 %**); ER5556 equivalente, más caro. Junta **5083↔6082 y 6082↔6082: ER5356** (DNV f1 0,48 ambos). **ER5654** [NV conocimiento] para zonas con T > 65 °C. **No usar 4043** sobre 5xxx. Un solo alambre de Mg alto por obra reduce errores (preferir 5183 + 5356 máximo).
+- Criterios: resistencia de ZAT, ductilidad, color/anodizado (irrelevante), sensibilidad a Mg y T, disponibilidad, distorsión. Garganta mínima LR 2,5 mm [F59]; la de ABS Secc.13 **[NV]** (dato de la regla).
+
+## A4-147 | C3.6.3 (apoyo) Cargas de diseño con base física — estado: propuesta; TODO rótulo **[REF]** = orden de magnitud / cota, **no valor adoptado**
+Entradas "C0 v13/real C2": Lw 19,5; b 5,15; β_CG 19,1°; τ 3,89°; Δ 34,0 t; CΔ 0,243; V 21 kn. Mar: Ord. 4-17 4.3.2 Hs 4 m (marítima/RdlP exterior), Hs 2 m (rada); boya RdlP exterior: Hs 0,6–1,4 m en 80 %, Hs > 3 m en < 1 %, máx 4,89 m, Tp < 6 s en ~50 % (perfil_operacional §6). **Bahía Blanca: sin datos de oleaje en `fuentes/` [NV]; pedido a A2.**
+- **Aceleración vertical, Savitsky–Brown 1976 [REF]:** n_cg a 21 kn: Hs 0,5/1/2/3/4 m = **0,20/0,31/0,53/0,75/0,96 g**; en proa (n_bow) 0,65/1,0/1,7/2,4/3,1 g; a 14 kn Hs 4 m 0,43 g. **FUERA de rango** (Cv 1,52 < 2; H/b 0,78) y sin R²/n (ensayos de planeo): incertidumbre ≥ 30 % ⇒ **solo orden de magnitud: n_cg ≈ 0,5–1,0 g en CG**. Cota independiente: RMS ≤ 0,275 g (4-17 4.3.3.2) × Rayleigh 2–3,7 = 0,55–1,0 g (coherente). **El n_cg de diseño lo fija la regla** (ABS/ISO), no SB.
+- **Hidrostática:** p = ρg(T_esc − z): quilla 11,1 kPa (mar), pantoque z 0,35: 7,5 kPa. Con ola lineal (Tp 6 s) [REF]: quilla 20,0 (Hs 2 m) / 28,8 kPa (Hs 4 m); flotación 10,1 / 20,1 kPa.
+- **Impacto de fondo [REF]:** cuasi-estático p_med = n g Δ/A con A = 25–50 % de b·Lw: n 1 g ⇒ 6,6–13,3 kPa; cuña de Wagner p_max = ½ρv_n²[1 + π²/(4tan²β)]: β 19,1°, v_z 2–4 m/s ⇒ 39–158 kPa; β 30°: 13–52 kPa (picos muy locales; la regla los reparte con factor de área). Orden: **fondo 10–150 kPa según área cargada**.
+- **Cubierta:** personas 95 kg × 4/m² = 3,73 kPa (×1,5–2 dinámico = 5,6–7,5; 4/m² [NV en fuentes]); agua en cubierta h 0,5–1,0 m = 5–10 kPa [REF, altura sin fuente].
+- **Tanques de combustible (4 315 L = 3,67 t; 2 × 2 157 L; ρ 0,85):** cabeza a tapa z 1,857 m: 15,5 kPa; a venteo z 2,93 m (A4-104): **24,4 kPa**; con a_v 0,5–1,0 g: 36,6–48,9 kPa; **presión de prueba/sobrellenado: la fija la regla [NV]**. Nota de coherencia: `tanques_maxsurf.csv` (v12) da z_tope 1,951 y x 2,5–5,0; v13 da tapa 1,857 y x 2,5–5,15: **usar v13** (A3 confirma).
+- **Mamparos (inundación estática, ρ 1,025):** base z 0, cubierta 2,45 ⇒ **24,6 kPa** al pie (12,3 media); cubierta 2,90 (proa) ⇒ 29,2. BH5 colisión x 18,0 y BH2/BH3 de tanque: rige la mayor entre inundación y cabeza de tanque.
+
+## A4-148 | C3.6.10 (7) Margen de corrosión y vida útil — estado: propuesta
+- **Vida de diseño propuesta: 25 años** (30 como objetivo comercial) [criterio, sin fuente en `fuentes/`].
+- **Margen de corrosión:** para aleaciones 5xxx **no se prevé sobreespesor uniforme** (rige espesor mínimo de la regla; **si ABS lo discrimina [NV]**, usar su valor). Orden de magnitud [REF, tasa 0,005–0,02 mm/año NV]: 25–30 años ⇒ 0,13–0,60 mm = 1,6–10 % de 6–8 mm: se cubre con el redondeo al espesor comercial (+0,5…1 mm). El riesgo real es **picado, galvánico (bocina/arbotante acero o bronce) y sensibilización por T > 65 °C**, no pérdida uniforme.
+- **Protección:** pintura anticorrosiva y antiincrustante **sin cobre**; ánodos Al-Zn-In en cascos y tanque de lastre/sentina; aislación dieléctrica Al/acero; fondo de tanques de combustible sin recubrimiento interno obligatorio [NV].
+
+## A4-149 | Pedidos al Agente 2 / Ana y Debate con Agente 3 (C3 ronda 1)
+- **A Ana (caso límite, urgente):** PDF de ABS HSC Part 3 (Cap.2 Secc.2–4, 13) y de la clasificación de materiales; ISO 12215-5/-6 solo si quiere contraste. Sin eso las fórmulas no se pueden verificar.
+- **A A2:** (1) catálogo de espesores de chapa 5083-H116/H321 > 8 mm y anchos/largos comerciales; (2) estadística de oleaje de Bahía Blanca (Hs, Tp); (3) texto de la regla sobre calado de diseño/escantillonado y n_cg; (4) listado de reglas reconocidas por la PNA; (5) densidades y tasas de corrosión con fuente; (6) confirmar altura de venteo/tapa v13.
+- **A A3 (revisar y ratificar o objetar):** A4-142 (criterios y recomendación; puntajes subjetivos), A4-143 (T_esc 1,10 m; Δ de slamming 34,0 t), A4-144 (5083-H116 + 6082-T6; ZAT), A4-146 (ER5183/5356), y que A4-147 sea usado solo como cota. Revisaré de A3 su matriz de C3.1.4 y C3.2.1 (aún no publicadas al 2026-12-07) al aparecer.
+- **Autocrítica:** puntajes de A4-142 son juicio; SB fuera de rango; ρ de aleaciones y tasa de corrosión sin fuente; ninguna fórmula de regla usada.

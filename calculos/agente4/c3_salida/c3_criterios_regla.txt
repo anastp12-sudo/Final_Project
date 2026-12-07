@@ -1,0 +1,34 @@
+HSC 1.4.30: V >= 3,7 nabla^(1/6) = 3,7*32.11^(1/6) = 6.60 m/s = 12.8 kn ; V servicio 10.80 m/s (21 kn) -> ES nave de gran velocidad (cumple por 1.64x)
+Eslora 21 m < 24 m (limite superior de ISO 12215-5 [F55]); Lw 19.5 m >= 16 (4-17).
+
+Puntajes (1-5):
+  ABS HSC (Part 3, ed.2013/2022)     [5, 5, 5, 4, 3, 4, 4]
+  DNV HSLC (Pt.3 Ch.3 Al)            [5, 5, 5, 4, 2, 4, 4]
+  LR SSC (Parte 7)                   [5, 5, 5, 5, 1, 5, 3]
+  ISO 12215-5/6 (+8)                 [3, 4, 3, 3, 1, 2, 4]
+  RINA HSC                           [5, 4, 4, 3, 2, 3, 3]
+  BV NR 500/467                      [4, 4, 4, 3, 1, 3, 3]
+
+Puntaje ponderado (pesos base):
+  ABS HSC (Part 3, ed.2013/2022)     4.40
+  DNV HSLC (Pt.3 Ch.3 Al)            4.25
+  LR SSC (Parte 7)                   4.20
+  RINA HSC                           3.60
+  BV NR 500/467                      3.25
+  ISO 12215-5/6 (+8)                 2.90
+
+Sensibilidad a pesos (Dirichlet uniforme, 20000 sorteos): primero / segundo
+  ABS HSC (Part 3, ed.2013/2022)      72.7 % /  27.3 %
+  DNV HSLC (Pt.3 Ch.3 Al)              0.0 % /  49.6 %
+  LR SSC (Parte 7)                    27.3 % /  23.0 %
+  ISO 12215-5/6 (+8)                   0.0 % /   0.0 %
+  RINA HSC                             0.0 % /   0.0 %
+  BV NR 500/467                        0.0 % /   0.0 %
+
+Si todos los textos fueran accesibles (peso C5 = 0):
+  LR SSC (Parte 7)                   4.76
+  ABS HSC (Part 3, ed.2013/2022)     4.65
+  DNV HSLC (Pt.3 Ch.3 Al)            4.65
+  RINA HSC                           3.88
+  BV NR 500/467                      3.65
+  ISO 12215-5/6 (+8)                 3.24
