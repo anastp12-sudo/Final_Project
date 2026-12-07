@@ -56,6 +56,12 @@
 | F52 | `F52_Cavitacion_Keller_Gawn-Burrill_estado.md`: Keller (K 0,20 monohélice, fuente secundaria); Gawn-Burrill NO obtenido [NV] | Ficha | C2.4 |
 | F53 | `F53_Motores_reductores_dimensiones_inclinacion_estado.md`: ZF 2050 A (dimensiones, 350 kg, 10°), D16 MH (par, sfoc); inclinación máx., descenso, dimensiones motores, peso húmedo [NV] | Catálogo/estado | C2.6 |
 | F54 | `F54_Reglas_eje_IACS_UR_M68_y_area_timon.md`: fórmula UR M68 (F, k), k hélice 1,15-1,26 ⇒ eje de hélice ≈ 90-98 mm; timón ≈ 1,5 % L·T (orden de magnitud); ABS/Lloyd's/ISO 22090 [NV] | Normativa (reconstruida) | C2.3, C2.7 |
+| F55 | `F55_C3_reglas_de_construccion_accesibilidad.md`: ISO 12215-5 (índice verificado, texto pago NO accesible), ABS HSC (índice, Cap.2 Secc.2-4 no leíble), DNV HSLC (Scribd parcial), LR SSC/BV NO; recomendación de regla | Normativa (estado) | C3.1 |
+| F56 | `F56_C3_PNA_requisitos_estructura_clasificacion.md`: Ord. 4-17 4.1.1-4.1.3 ("reglas reconocidas o cálculo directo", sin clasificación obligatoria, madera excluida), OM 3/79 sin estructura | Normativa (V local) | C3.1, C3.3 |
+| F57 | `F57_C3_aleaciones_navales_propiedades_HAZ.md`: IACS UR W25 Tablas 2-3, DNV f1 base/soldada, HAZ (Collette, Tosun, Hydro, AWS D3.7) | Propiedades (V-extracto) | C3.3, C3.6 |
+| F58 | `F58_C3_proveedores_chapas_perfiles_aluminio.md`: Aluar (sin 5083), Uddeholm/voestalpine 5083 placa, Hydro Njordal H116 y catálogo de perfiles; Alumet/Metalcoinc/Aleris NV | Catálogos | C3.4 |
+| F59 | `F59_C3_soldadura_aluminio_MIG_TIG_simbologia.md`: AWS D3.7 Tablas 7-8, rellenos 5183/5356/5556, ISO 2553 | Procedimiento (V-extracto) | C3.5, C3.13 |
+| F60 | `F60_C3_ejemplos_estructura_lanchas_aluminio.md`: Tosun (RINA HSC, fórmulas), LR pilot craft, Kasten | Modelo | C3.11 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
 Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F50 agregadas; F45–F50 para C2).
