@@ -1,0 +1,110 @@
+clase,zona,x,adoptado,luz_l_mm,separacion_s_mm,miembro_que_fija_la_luz
+chapa fondo,E1,0.0-2.0,6.0,500,313,"k 0.467; t_pres 5.43; 0,012s 3.76; t_min 4.00; fija: presion"
+chapa costado,E1,0.0-2.0,5.0,500,379,"s = tramo inclinado/4 (A3-171); 0,012s 4.55; hidro 4.55; sla"
+chapa cubierta,E1,0.0-2.0,5.0,500,400,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull "
+long. fondo,E1,0.0-2.0,FB60x6,500,313,separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E1,0.0-2.0,FB40x6,500,379,cuadernas 0.5 m
+long. cubierta,E1,0.0-2.0,FB40x5,500,400,cuadernas/baos 0.5 m
+varenga (piso),E1,0.0-2.0,T120x5+40x6,1173,500,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E1,0.0-2.0,T90x4+40x5,500,900,cuadernas 0.5 m (bulárcamas BU en E3)
+cuaderna de costado,E1,0.0-2.0,T80x4+40x6,1516,500,pantoque (varenga) - trancanil/bao: 1.52 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E1,0.0-2.0,T60x4+40x5,1500,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E1,0.0-2.0,T60x4+40x5,1600,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E2,2.0-5.5,6.0,1000,316,"k 0.500; t_pres 5.66; 0,012s 3.79; t_min 4.00; fija: presion"
+chapa costado,E2,2.0-5.5,5.0,1000,369,"s = tramo inclinado/4 (A3-171); 0,012s 4.43; hidro 4.89; sla"
+chapa cubierta,E2,2.0-5.5,6.0,1000,400,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull "
+long. fondo,E2,2.0-5.5,T100x4+40x5,1000,316,separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E2,2.0-5.5,L60x40x4,1000,369,cuadernas 1.0 m
+long. cubierta,E2,2.0-5.5,L60x40x4,1000,400,cuadernas/baos 1.0 m
+varenga (piso),E2,2.0-5.5,T160x6+80x5,1237,1000,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E2,2.0-5.5,T140x5+50x5,1000,900,cuadernas 1.0 m (bulárcamas BU en E3)
+cuaderna de costado,E2,2.0-5.5,T140x4+40x5,1476,1000,pantoque (varenga) - trancanil/bao: 1.48 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E2,2.0-5.5,T80x4+40x5,1500,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E2,2.0-5.5,T90x4+40x5,1600,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E3,5.5-10.0,7.0,1000,320,"k 0.500; t_pres 6.04; 0,012s 3.84; t_min 4.00; fija: presion"
+chapa costado,E3,5.5-10.0,7.0,1000,453,"s = tramo inclinado/4 (A3-171); 0,012s 5.44; hidro 6.21; sla"
+chapa cubierta,E3,5.5-10.0,6.0,1000,400,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull "
+long. fondo,E3,5.5-10.0,T100x4+40x5,1000,320,separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E3,5.5-10.0,T60x4+40x5,1000,453,cuadernas 1.0 m
+long. cubierta,E3,5.5-10.0,L60x40x4,1000,400,cuadernas/baos 1.0 m
+varenga (piso),E3,5.5-10.0,T160x6+80x5,1238,1000,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E3,5.5-10.0,T140x5+50x5,1000,900,cuadernas 1.0 m (bulárcamas BU en E3)
+cuaderna de costado,E3,5.5-10.0,T140x4+50x8,1813,1000,pantoque (varenga) - trancanil/bao: 1.81 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E3,5.5-10.0,T80x4+40x5,1500,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E3,5.5-10.0,T90x4+40x5,1600,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E4,10.0-14.0,7.0,1000,333,"k 0.500; t_pres 6.28; 0,012s 3.99; t_min 4.00; fija: presion"
+chapa costado,E4,10.0-14.0,8.0,1000,587,"s = tramo inclinado/4 (A3-171); 0,012s 7.05; hidro 8.00; sla"
+chapa cubierta,E4,10.0-14.0,6.0,1000,400,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull "
+long. fondo,E4,10.0-14.0,T100x4+40x5,1000,333,separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E4,10.0-14.0,T70x4+40x5,1000,587,cuadernas 1.0 m
+long. cubierta,E4,10.0-14.0,L60x40x4,1000,400,cuadernas/baos 1.0 m
+varenga (piso),E4,10.0-14.0,T160x6+60x6,1192,1000,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E4,10.0-14.0,T140x5+50x5,1000,900,cuadernas 1.0 m (bulárcamas BU en E3)
+cuaderna de costado,E4,10.0-14.0,T180x5+60x8,2349,1000,pantoque (varenga) - trancanil/bao: 2.35 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E4,10.0-14.0,T80x4+40x5,1500,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E4,10.0-14.0,T90x4+40x5,1600,1000,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E5a,14.0-16.0,7.0,500,360,"k 0.433; t_pres 6.01; 0,012s 4.32; t_min 4.00; fija: presion"
+chapa costado,E5a,14.0-16.0,8.0,500,606,"s = tramo inclinado/4 (A3-171); 0,012s 7.27; hidro 7.27; sla"
+chapa cubierta,E5a,14.0-16.0,6.0,500,400,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull "
+long. fondo,E5a,14.0-16.0,L60x40x4,500,360,separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E5a,14.0-16.0,FB60x6,500,606,cuadernas 0.5 m
+long. cubierta,E5a,14.0-16.0,FB40x4,500,400,cuadernas/baos 0.5 m
+varenga (piso),E5a,14.0-16.0,T90x4+40x5,863,500,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E5a,14.0-16.0,T90x4+40x5,500,900,cuadernas 0.5 m (bulárcamas BU en E3)
+cuaderna de costado,E5a,14.0-16.0,T180x5+50x5,2423,500,pantoque (varenga) - trancanil/bao: 2.42 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E5a,14.0-16.0,T60x4+40x5,1500,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E5a,14.0-16.0,T60x4+40x5,1600,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E5b,16.0-18.0,7.0,500,453,"k 0.349; t_pres 6.79; 0,012s 5.44; t_min 4.00; fija: presion"
+chapa costado,E5b,16.0-18.0,8.0,500,599,"s = tramo inclinado/4 (A3-171); 0,012s 7.19; hidro 7.19; sla"
+chapa cubierta,E5b,16.0-18.0,6.0,500,400,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull "
+long. fondo,E5b,16.0-18.0,T70x4+40x5,500,453,separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E5b,16.0-18.0,FB60x6,500,599,cuadernas 0.5 m
+long. cubierta,E5b,16.0-18.0,FB40x4,500,400,cuadernas/baos 0.5 m
+varenga (piso),E5b,16.0-18.0,T100x4+40x6,982,500,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E5b,16.0-18.0,T90x4+40x5,500,900,cuadernas 0.5 m (bulárcamas BU en E3)
+cuaderna de costado,E5b,16.0-18.0,T180x5+50x5,2398,500,pantoque (varenga) - trancanil/bao: 2.40 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E5b,16.0-18.0,T60x4+40x5,1500,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E5b,16.0-18.0,T60x4+40x5,1600,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+chapa fondo,E6,18.0-20.89,10.0,500,639,"k 0.308; t_pres 8.99; 0,012s 7.67; t_min 4.00; fija: presion"
+chapa costado,E6,18.0-20.89,7.0,500,541,"s = tramo inclinado/4 (A3-171); 0,012s 6.49; hidro 6.49; sla"
+chapa cubierta,E6,18.0-20.89,5.0,500,400,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull "
+long. fondo,E6,18.0-20.89,T80x5+40x5,500,639,separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar
+long. costado,E6,18.0-20.89,FB60x6,500,541,cuadernas 0.5 m
+long. cubierta,E6,18.0-20.89,FB40x5,500,400,cuadernas/baos 0.5 m
+varenga (piso),E6,18.0-20.89,T140x5+50x5,1385,500,"vagras de fondo (y 0,65 / 1,55"
+vagra de fondo,E6,18.0-20.89,T90x4+40x5,500,900,cuadernas 0.5 m (bulárcamas BU en E3)
+cuaderna de costado,E6,18.0-20.89,T160x5+40x6,2165,500,pantoque (varenga) - trancanil/bao: 2.16 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E6,18.0-20.89,T60x4+40x5,1500,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+bao central (con vagra+puntales en crujia),E6,18.0-20.89,T60x4+40x5,1600,500,"costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales"
+mamparo estanco refuerzo inferior,BH1,2.0,L60x40x4,1332,400,trabe horizontal z 1.58 - fondo 
+mamparo estanco refuerzo superior,BH1,2.0,FB30x4,926,400,trabe - cubierta de mamparos 
+mamparo estanco trabe,BH1,2.0,T70x4+40x5,1500,1129,"[PH luz 1,5 m: hasta puntal/crujia]"
+mamparo estanco chapa,BH1,2.0,5.0,1000,400,"4.80 (0,012 s) fija; presion 3.86; minimo 3.50; H 2.26 m"
+mamparo estanco refuerzo inferior,BH2,5.5,L60x40x4,1381,400,trabe horizontal z 1.51 - fondo 
+mamparo estanco refuerzo superior,BH2,5.5,FB30x4,960,400,trabe - cubierta de mamparos 
+mamparo estanco trabe,BH2,5.5,T70x4+40x6,1500,1170,"[PH luz 1,5 m: hasta puntal/crujia]"
+mamparo estanco chapa,BH2,5.5,5.0,1000,400,"4.80 (0,012 s) fija; presion 3.93; minimo 3.50; H 2.34 m"
+mamparo estanco refuerzo inferior,BH3,10.0,L60x40x4,1429,400,trabe horizontal z 1.46 - fondo 
+mamparo estanco refuerzo superior,BH3,10.0,FB30x5,993,400,trabe - cubierta de mamparos 
+mamparo estanco trabe,BH3,10.0,T70x4+40x6,1500,1211,"[PH luz 1,5 m: hasta puntal/crujia]"
+mamparo estanco chapa,BH3,10.0,5.0,1000,400,"4.80 (0,012 s) fija; presion 4.00; minimo 3.50; H 2.42 m"
+mamparo estanco refuerzo inferior,BH4,14.0,T60x4+40x5,1514,400,trabe horizontal z 1.55 - fondo 
+mamparo estanco refuerzo superior,BH4,14.0,FB40x4,1052,400,trabe - cubierta de mamparos 
+mamparo estanco trabe,BH4,14.0,T80x4+40x6,1500,1283,"[PH luz 1,5 m: hasta puntal/crujia]"
+mamparo estanco chapa,BH4,14.0,5.0,1000,400,"4.80 (0,012 s) fija; presion 4.12; minimo 3.50; H 2.57 m"
+mamparo estanco refuerzo inferior,BH5 colision,18.0,L60x40x4,1414,400,trabe horizontal z 1.89 - fondo 
+mamparo estanco refuerzo superior,BH5 colision,18.0,FB30x5,982,400,trabe - cubierta de mamparos 
+mamparo estanco trabe,BH5 colision,18.0,T70x4+40x6,1500,1198,"[PH luz 1,5 m: hasta puntal/crujia]"
+mamparo estanco chapa,BH5 colision,18.0,5.0,1000,400,"4.80 (0,012 s) fija; presion 3.98; minimo 3.50; H 2.40 m"
+tanque chapa paredes,COMB 2x,"2,5-5,15",6.0,1000,400,"pt = max(N3 h 23.2; rho g (1+0,5 nxx) h2 28.5); 0,012 s 4.80"
+tanque refuerzo sin trabe,COMB 2x,"2,5-5,15",T80x4+40x6,1857,400,altura del tanque / trabe (A3)
+tanque refuerzo con trabe a media altura,COMB 2x,"2,5-5,15",FB50x6,930,400,altura del tanque / trabe (A3)
+chapa espejo,transom,0.0,7.0,1000,400,"3-2-2/1.3 Lado y espejo: hidrostatica Hs (p. 60-61); s 0,40 "
+casilla frente chapa,casilla,"7,5-13",6.0,1000,400,"0,012 s 4.80; presion 5.58; [PH reparto de area y s 0,40 m, "
+casilla frente refuerzo,casilla,"7,5-13",T110x4+40x6,2000,400,"piso-techo de casilla 2.0 m [PH, A3]"
+casilla lados chapa,casilla,"7,5-13",5.0,1000,400,"0,012 s 4.80; presion 3.52; [PH reparto de area y s 0,40 m, "
+casilla lados refuerzo,casilla,"7,5-13",T60x4+40x6,2000,400,"piso-techo de casilla 2.0 m [PH, A3]"
+casilla popa chapa,casilla,"7,5-13",5.0,1000,400,"0,012 s 4.80; presion 3.52; [PH reparto de area y s 0,40 m, "
+casilla popa refuerzo,casilla,"7,5-13",T60x4+40x6,2000,400,"piso-techo de casilla 2.0 m [PH, A3]"
+casilla techo chapa,casilla,"7,5-13",5.0,1000,400,"0,012 s 4.80; presion 2.83; [PH reparto de area y s 0,40 m, "
+casilla techo refuerzo,casilla,"7,5-13",L60x40x4,1600,400,"piso-techo de casilla 1.6 m [PH, A3]"

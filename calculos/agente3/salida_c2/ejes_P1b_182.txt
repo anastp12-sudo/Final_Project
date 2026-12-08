@@ -1,0 +1,27 @@
+A3-182 | Revision de A4-159...162: P1b (paralelo, y 1,10, D 0,90, k 0,175) y T2 (toe 1,65 gr). Ejes x(+proa) y(+stbd) z; SI.
+
+(1) P1b reproducida con el modulo de A3 (c2_180_geom): hub z -0.0169 (A4 -0,017), eps 9.666 gr (9,67), psi 13.556 gr (13,56), huelgo 0.158 m = 0.175 D (0,158), Tnav C1 1.441 (1,441)
+    cobertura estatica C1 0.554 m = 0.62 D (A4 0,62); C7 0.426 m = 0.47 D (0,47); dinamica fondo-punta 0.181 m = 0.20 D (0,20); punta baja 0.461 m bajo la LB (A4 0,46)
+    motor/ZF a eps - 10 = -0.33 gr (margen angular al limite 10 gr del ZF 0.33 gr = 0.030 m de hub sobre 5,2 m); punta-quilla 0.690 m; punta-punta 1.300 m = 1.44 D
+    sensibilidad hub -0.02 m: eps 9.88 gr, huelgo 0.177 m = 0.196 D
+    sensibilidad hub +0.00 m: eps 9.67 gr, huelgo 0.158 m = 0.175 D
+    sensibilidad hub +0.02 m: eps 9.45 gr, huelgo 0.138 m = 0.153 D
+
+(2) COORDENADAS P1b (estribor; babor y -> -y): z(x) = -0.0169 + (x - 1,30) tan(9.666 gr); paralela a crujia en planta (toe 0)
+    centro de helice (hub)                                                 x 1.300  y 1.10  z -0.017
+    cojinete del arbotante (cara de popa a 0,3 D de la maza; 4 d = 0,42 m) x 1.872  y 1.10  z 0.080
+    pasacasco / bocina (salida por el fondo)                               x 4.416  y 1.10  z 0.514
+    mamparo BH1 (x 2,0)                                                    x 2.000  y 1.10  z 0.102
+    prensaestopa en BH2 (x 5,5)                                            x 5.500  y 1.10  z 0.698
+    brida de salida del reductor ZF 2050 A                                 x 6.500  y 1.10  z 0.869
+    arbotante: fondo del casco sobre el eje z 0.588 -> brazo 0.508 m = 0.56 D (pata unica sobre forro con V 16.8 gr: cartela/zapata [EST, C3])
+    tramo expuesto 3.161 m = 30 d (d 0,105 [NV clase]); largo hub-brida 5.275 m; extremos de la helice: punta sup. (1.224; z 0.427), inf. (1.376; z -0.461)
+    timon (mecha x 0,40; cuerda 0,30 [orden de magnitud]): envergadura 1.102 m = 1.22 D; huelgo pala-timon 0.901 m = 1.00 D (>= 0,15 D)
+    sala de maquinas: extremo de proa del motor (2,9 m de la brida) sube 0.094 m respecto de C0 (inclinacion -0.33 vs -2,15 gr); luz tapa-viga 0,212 -> 0.118 m; desnivel de calzas en 2,5 m 0.015 m (C0 0,094)
+
+(3) ALTERNATIVA T2 (toe-out 1,65 gr; hub y 1,25 -> brida y 1,10; k 0,20), con el disco ROTADO por el toe (A4 lo desprecia):
+    T2             hub (1,30; 1.25; 0.0044)  eps x-z 9.44 (3D 9.43)  toe 1.65 gr  psi 13.43 gr  huelgo 0.180 m = 0.200 D | Tnav C1 1.420 | cob C1 0.59 D, C7 0.45 D, dinamica 0.23 D | corrimiento lateral motor+ZF (2,9 m) 0.084 m | pasacasco x 4.47
+    T2b (k 0,175)  hub (1,30; 1.25; 0.0274)  eps x-z 9.19 (3D 9.19)  toe 1.65 gr  psi 13.18 gr  huelgo 0.158 m = 0.175 D | Tnav C1 1.398 | cob C1 0.57 D, C7 0.42 D, dinamica 0.20 D | corrimiento lateral motor+ZF (2,9 m) 0.084 m | pasacasco x 4.42
+    A4: T2 hub z 0,004, eps 9,45, psi 13,44, Tnav 1,421, cob 0,59/0,45 D, din 0,23 D, corrimiento 0,084 m  -> coincide
+    Costos de T2 (cualitativos [EST]): acople elastico/cardan con 1,65 gr en planta, brida del reductor con eje de salida no colineal con el de cola; prensaestopa en BH2 a y 1.129 (no 1,10); timon, arbotante y pasacasco con y distinto; a cambio: huelgo 0,20 D (cobertura dinamica 0,23 D = C0) con Tnav ~ P1.
+Regresiones usadas: ninguna (R2 n/a).

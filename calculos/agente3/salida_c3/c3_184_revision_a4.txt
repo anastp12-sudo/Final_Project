@@ -1,0 +1,67 @@
+A3-184 | Revision independiente de A4-150...158 (C3, ABS HSC 2013 Part 3). Unidades SI.
+
+(1) n_cg (3-2-2/1.1, p.58): minimo por interpolacion 2,0 g (L 12 m) -> 1,0 g (L 24 m) a L 18.91 m = 1.424 g (A4 1,424: OK); techo 1,39 + 0,256 V/sqrt(L): V 21 kn 2.63 g, V 22,24 kn 2.70 g (A4 2,70: OK).
+    formula de diseno temprano de la regla (texto extraido parcialmente legible: n = N2 (h1/3/Bw + 0,084) tau (50 - beta_cg) V^2 Bw^2/Delta, N2 0,0078, tau 4 gr, beta 19,1 gr, V 21 kn): h1/3 2 m -> 0.16 g [REF, reconstruida]
+    formula de diseno temprano de la regla (texto extraido parcialmente legible: n = N2 (h1/3/Bw + 0,084) tau (50 - beta_cg) V^2 Bw^2/Delta, N2 0,0078, tau 4 gr, beta 19,1 gr, V 21 kn): h1/3 3 m -> 0.23 g [REF, reconstruida]
+    formula de diseno temprano de la regla (texto extraido parcialmente legible: n = N2 (h1/3/Bw + 0,084) tau (50 - beta_cg) V^2 Bw^2/Delta, N2 0,0078, tau 4 gr, beta 19,1 gr, V 21 kn): h1/3 4 m -> 0.29 g [REF, reconstruida]
+    => ambas estimaciones fisicas (esta y Savitsky-Brown 0,96 g, A4-147) quedan < minimo de la regla: rige el MINIMO 1,42 g. El techo 2,70 g es una COTA SUPERIOR de la regla ('no mayor que'), no un requisito: usarlo es conservador +0,77 t (A4-155). A3 RATIFICA base 1,42 g; decide Ana.
+    p fondo slamming (FD = FV = 1): base 80.3 kPa (A4 80,3), techo 122.5 kPa (A4 122,5): OK.
+
+(2) Chapa (3-2-3/1.3): t = s sqrt(k p / (1000 sigma_a)) (k de la tabla de la regla, A4 c3_abs_regla.k_aspect); verificacion puntual de 8 zonas:
+    fondo E1                     p  80.3 kPa s 313 l  500 sigma_a  125.0 k 0.468 -> t_req 5.43 mm (min 0,012 s = 3.76) vs adoptado 6 mm -> OK
+    fondo E3                     p  80.3 kPa s 320 l 1000 sigma_a  112.5 k 0.500 -> t_req 6.05 mm (min 0,012 s = 3.84) vs adoptado 7 mm -> OK
+    fondo E4                     p  80.3 kPa s 333 l 1000 sigma_a  112.5 k 0.500 -> t_req 6.29 mm (min 0,012 s = 4.00) vs adoptado 7 mm -> OK
+    fondo E5b                    p  80.3 kPa s 453 l  500 sigma_a  125.0 k 0.349 -> t_req 6.79 mm (min 0,012 s = 5.44) vs adoptado 7 mm -> OK
+    fondo E6 pique               p  80.3 kPa s 639 l  500 sigma_a  125.0 k 0.406 -> t_req 8.07 mm (min 0,012 s = 6.00) vs adoptado 10 mm -> OK
+    costado E3 (hidro 0,55 syw)  p  25.8 kPa s 453 l 1000 sigma_a   68.8 k 0.500 -> t_req 6.21 mm (min 0,012 s = 5.44) vs adoptado 7 mm -> OK
+    costado E4                   p  26.6 kPa s 587 l 1000 sigma_a   68.8 k 0.479 -> t_req 7.99 mm (min 0,012 s = 7.04) vs adoptado 8 mm -> OK
+    costado E5a (slam 0,9)       p  26.6 kPa s 606 l  500 sigma_a  112.5 k 0.386 -> t_req 6.00 mm (min 0,012 s = 6.00) vs adoptado 8 mm -> OK
+    Nota: el paso de longitudinales de costado (3 intermedios) fija 7-8 mm en E3-E5; ver (6). Pique E6 fondo: A4 usa s = 639 (lado largo) con k 0,308 -> 8,99 mm -> 10; con el lado corto (500 mm, l/s 1,28, k 0,405) da 8,1 mm -> 9-10: 10 mm es CONSERVADOR; 'espesores > 8 mm [NV]' sin ficha de catalogo (pedido a A2: ratifico).
+
+(3) PESO ESTRUCTURAL, estimacion INDEPENDIENTE de A3 (areas y metros de casco.py x escantillones de A4, escenario A) [t]:
+    E1   fondo  10.8 m2 costado   6.0 cubierta  11.5 (t 6/5/5 mm): chapa 0.41 t, longitudinales 0.05, cuadernas/baos 0.09
+    E2   fondo  19.9 m2 costado  10.3 cubierta  20.9 (t 6/5/6 mm): chapa 0.79 t, longitudinales 0.16, cuadernas/baos 0.12
+    E3   fondo  23.9 m2 costado  14.4 cubierta  27.0 (t 7/7/6 mm): chapa 1.14 t, longitudinales 0.20, cuadernas/baos 0.16
+    E4   fondo  15.7 m2 costado  16.7 cubierta  23.6 (t 7/8/6 mm): chapa 1.03 t, longitudinales 0.15, cuadernas/baos 0.15
+    E5a  fondo   5.6 m2 costado   9.6 cubierta  10.7 (t 7/8/6 mm): chapa 0.48 t, longitudinales 0.03, cuadernas/baos 0.10
+    E5b  fondo   4.1 m2 costado   9.2 cubierta   8.6 (t 7/8/6 mm): chapa 0.41 t, longitudinales 0.03, cuadernas/baos 0.09
+    E6   fondo   2.1 m2 costado   9.7 cubierta   5.7 (t 10/7/5 mm): chapa 0.31 t, longitudinales 0.00, cuadernas/baos 0.08
+    chapa+long+cuadernas 5.98 + vagras/quillote 0.22 + mamparos 0.60 (+refuerzos 0.10) + espejo 0.18 + tanques 0.36 = 7.45 t; x 1,04 (accesorios) + 0,25 (reserva bancadas) = 8.00 t  [A4-155: 8,62 t]  diferencia -7.3 %
+    Sin soldadura/desperdicio ni lo no contado (vagras de cubierta/puntales, vigas de izado, coamings/tapa, arbotante, bocina, cáncamos): [REF ~1 t, A4]. Con +1 t: 9.0 t; banda C0 10,9-14,3 t. Rotulo: referencia / orden de magnitud (+-10 % por perfiles/redondeos); NO es valor adoptado.
+
+(4) CARGAS DE LA SALA DE MAQUINAS (ABS 3-2-2 Tabla 3 equipos: W (1 + 0,5 nxx), nxx = n_cg Kv = 1,424 [base] / 2,70 [techo]); linea de ejes P1b (A3-182):
+    base  factor 1.71: peso 20,6 kN/linea -> 17.6 kN por vagra; + reaccion de par (+-7,6 kN/vagra [A3-177], 2 apoyos por vagra) -> carga por apoyo 10.7 kN; M = P l/4 (l 1,0 m, BU c/1,0 m) = 2.68 kN.m -> SM_req = 27 cm3 (sigma_a 100) vs T140x5+50x5 + chapa: 62 cm3
+    base  factor 1.71: peso 20,6 kN/linea -> 17.6 kN por vagra; + reaccion de par (+-7,6 kN/vagra [A3-177], 1 apoyo equivalente por vagra (caso extremo)) -> carga por apoyo 21.4 kN; M = P l/4 (l 1,0 m, BU c/1,0 m) = 5.36 kN.m -> SM_req = 54 cm3 (sigma_a 100) vs T140x5+50x5 + chapa: 62 cm3
+    techo factor 2.35: peso 20,6 kN/linea -> 24.2 kN por vagra; + reaccion de par (+-7,6 kN/vagra [A3-177], 2 apoyos por vagra) -> carga por apoyo 14.0 kN; M = P l/4 (l 1,0 m, BU c/1,0 m) = 3.50 kN.m -> SM_req = 35 cm3 (sigma_a 100) vs T140x5+50x5 + chapa: 62 cm3
+    techo factor 2.35: peso 20,6 kN/linea -> 24.2 kN por vagra; + reaccion de par (+-7,6 kN/vagra [A3-177], 1 apoyo equivalente por vagra (caso extremo)) -> carga por apoyo 28.0 kN; M = P l/4 (l 1,0 m, BU c/1,0 m) = 7.00 kN.m -> SM_req = 70 cm3 (sigma_a 100) vs T140x5+50x5 + chapa: 62 cm3
+    => vagras de bancada (y 0,65 y 1,55) T140x5+50x5 (SM 62 cm3 con chapa): CUMPLEN en base (27 con 2 apoyos / 54 con 1 apoyo equivalente) y en techo con 2 apoyos (35); con techo y 1 apoyo equivalente 70 > 62 (+13 %: NO cumple). RATIFICO T140x5+50x5 para base; PIDO plano del D16 MH (A2) para fijar el numero de apoyos; reserva: T160x6+60x6 (SM 97 cm3, 3.5 kg/m) en las 4 vagras BH2-BH3 (4 x 4,5 m): +12 kg.
+    Empuje axial 24,3 kN por linea (A3-166): tension en 2 vagras = 24,3/2/(A 28 cm2) = 4.34 N/mm2 (despreciable). Prensaestopa en BH2 a y 1,10, z 0.698 (P1b): refuerzo local de BH2 (doble chapa + anillo): sin efecto sobre escantillones del mamparo (5 mm).
+
+(5) IZADO >= 2,5 t (A3-173/A4-156 punto 3): cancamos en x 6,0 y 7,0, y +-1,10; viga DESMONTABLE transversal entre vagras de escotilla (y 0,45 y 1,75: luz 1,30 m), carga en el centro:
+    A4 (1 + 0,5 n_cg base)       P = 41.9 kN; M = 13.6 kN.m; SM_req = 145 cm3 (sigma_a 0,75 syw = 94)
+    A4 (1 + 0,5 n_cg base)       P = 41.9 kN; M = 13.6 kN.m; SM_req = 182 cm3 (sigma_a 0,60 syw = 75)
+    izado en puerto, factor 1,5 [EST] P = 36.8 kN; M = 11.9 kN.m; SM_req = 127 cm3 (sigma_a 0,75 syw = 94)
+    izado en puerto, factor 1,5 [EST] P = 36.8 kN; M = 11.9 kN.m; SM_req = 159 cm3 (sigma_a 0,60 syw = 75)
+    viga T90x4+40x5 (A4-156 [REF])    SM = 15 cm3 (sin chapa), 1.5 kg/m; reaccion en cada apoyo 21.0 kN -> BU #12/#14 y vagras de escotilla (coaming)
+    viga T200x8+80x10                 SM = 139 cm3 (sin chapa), 6.3 kg/m; reaccion en cada apoyo 21.0 kN -> BU #12/#14 y vagras de escotilla (coaming)
+    viga T220x8+100x10                SM = 186 cm3 (sin chapa), 7.2 kg/m; reaccion en cada apoyo 21.0 kN -> BU #12/#14 y vagras de escotilla (coaming)
+    viga T240x10+100x12               SM = 251 cm3 (sin chapa), 9.4 kg/m; reaccion en cada apoyo 21.0 kN -> BU #12/#14 y vagras de escotilla (coaming)
+    => OBJECION a A4-156(3): 'T90x4+40x5 como minimo [REF]' (SM 15 cm3 sin chapa: viga desmontable) es ~8-12 veces insuficiente para 37-42 kN a mitad de luz de 1,30 m; se necesitan SM ~ 130-180 cm3 (p. ej. T220x8+100x10 o T240x10+100x12, 7-9 kg/m; 4 vigas de 1,3 m ~ 0,04 t, desmontables). Es una carga de izado, no de ola: el factor dinamico (1+0,5 n_cg) = 1,71 es conservador (izado en puerto ~1,25-1,5 [EST]).
+
+(6) CUBIERTA: bao central. A4 supone vagra de cubierta y +-1,6 + PUNTALES en crujia (y 0, luz 1,6 m). Conflicto geometrico: el pasillo entre motores (y +-0,55 libre; carter semiancho 0,535 en y 1,10 -> borde interior y 0,565) no admite puntales en y 0 sin reducirlo; en E4 (alojamiento) tampoco.
+    bao de 3,2 m SIN puntales (y -1,6 a +1,6), s 1,0 m, cubierta expuesta 11,4 kPa: SM_req = 104 cm3 (A4 con puntal 1,6 m: 26 cm3)
+    bao de 3,2 m SIN puntales (y -1,6 a +1,6), s 1,0 m, interior 8,0 kPa: SM_req = 73 cm3 (A4 con puntal 1,6 m: 26 cm3)
+    T180x5+60x8    + chapa 6 mm w 528 mm: SM_ala 126 cm3, 3.6 kg/m
+    T200x6+70x8    + chapa 6 mm w 528 mm: SM_ala 170 cm3, 4.6 kg/m
+    T220x6+80x8    + chapa 6 mm w 528 mm: SM_ala 210 cm3, 5.2 kg/m
+    => PROPUESTA A3: baos centrales BU 'profundos' T200x6+70x8 (~105-115 cm3) SIN puntales en E3 (sobre el pasillo, altura libre sobre motores 0,131 m: NO cabe 0,20 m bajo cubierta sobre los motores) -> en E3 (x 7,5-10) los baos van SOBRE cubierta dentro del escalón de la casilla (0,494 m), igual que A3-172 para E4. 7 baos x 3,2 m x 4,6 kg/m = 0,10 t (A4: ~0,04 t con puntales): ~ +0,06 t, sin puntales. Decide A4 al ratificar (afecta pesos).
+
+(7) Mas longitudinales de costado (recomendacion de A4-156(5)): 3 -> 4 intermedios (paso verdadero 0,45 -> 0,36 m en E3; 0,59 -> 0,47 en E4):
+    E3   s 0.400 -> 0.320 m; chapa costado 7 -> 5.0 mm (redondeo 0,5): ahorro chapa 0.077 t - 1 long. extra por banda 0.010 t = +0.066 t
+    E4   s 0.521 -> 0.417 m; chapa costado 8 -> 6.0 mm (redondeo 0,5): ahorro chapa 0.089 t - 1 long. extra por banda 0.010 t = +0.079 t
+    E5a  s 0.601 -> 0.480 m; chapa costado 8 -> 6.0 mm (redondeo 0,5): ahorro chapa 0.051 t - 1 long. extra por banda 0.004 t = +0.047 t
+    E5b  s 0.575 -> 0.460 m; chapa costado 8 -> 6.0 mm (redondeo 0,5): ahorro chapa 0.049 t - 1 long. extra por banda 0.004 t = +0.045 t
+    => ahorro neto ~ 0.24 t (<= 2 % del casco), a costa de +2 x 14 m de cordon y mas piezas: BENEFICIO MARGINAL; A3 NO lo adopta (mantiene 3 intermedios); queda como opcion de optimizacion, ya que el peso esta bajo la banda de C0 (no hay urgencia por bajarlo).
+
+(8) LUCES (reconstruidas con casco.py): varenga E3 entre vagras: quillote-0,65 = 0,65 m; 0,65-1,55 = 0,90; 1,55-pantoque (x 7,0: pantoque y 2.62) = 1.07 m [A4: tramo mayor 1,24 m: OK]; cuaderna de costado pantoque-trancanil x 7,0: 1.53 m (A4 1,81: OK); x 15,0: 2.42 m (A4 2,42: OK).
+Regresiones: ninguna (R2 n/a).
