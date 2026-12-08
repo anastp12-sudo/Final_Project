@@ -1,0 +1,138 @@
+A3-187 | Verificacion 3D de A4-172/173 (S1 SIN tunel; T6 CON tunel p 15 %) y diseno del tunel. x desde espejo (+proa), y + estribor, z desde LB; SI.
+
+(1) S1 SIN TUNEL: D 0,92, Z 4, Ae/A0 0,90, P/D 1,27, 770 rpm. Metodo: huelgo punta-casco 3D = distancia minima del circulo del disco a la malla del casco (0,02 m) [reproduce A3-149: 0,178 vs 0,180 m].
+    hub z                    A3  -0.0307 | A4  -0.0310  -> coincide
+    eps [gr]                 A3   9.8141 | A4   9.8100  -> coincide
+    psi [gr]                 A3  13.7041 | A4  13.7000  -> coincide
+    huelgo [m]               A3   0.1610 | A4   0.1610  -> coincide
+    Tnav C1 [m]              A3   1.4649 | A4   1.4650  -> coincide
+    cob C7 /D                A3   0.4675 | A4   0.4700  -> coincide
+    cob C1 /D                A3   0.6069 | A4   0.6100  -> coincide
+    punta baja bajo LB [m]   A3   0.4840 | A4   0.4900  -> coincide
+    k = 0.175 D (huelgo 0.161 m); punta-quilla 0.684 m; punta-punta 1.280 m = 1.39 D (>= 0,5 D); pala-timon 0.903 m = 0.98 D (>= 0,15 D); dinamica fondo-punta 0.185 m = 0.20 D [EST]
+    LIMITE eps <= 10 gr (ZF 2050 A): hub >= -0.0481 m -> margen del diseno 0.0174 m = 0.19 gr; tolerancia constructiva del hub +-0,02 m [A3-182] -> SIN margen razonable:
+      hub -0.02 m: eps 10.03 gr (EXCEDE 10 gr), huelgo 0.180 m = 0.196 D 
+      hub -0.01 m: eps 9.92 gr , huelgo 0.171 m = 0.186 D 
+      hub +0.00 m: eps 9.81 gr , huelgo 0.161 m = 0.175 D 
+      hub +0.02 m: eps 9.60 gr , huelgo 0.142 m = 0.154 D 
+    margen de D: con eps <= 10 y k >= 0,15 D el D max es 0,983 m; con k 0,175: 0,945; con k 0,20: 0,911 (A4-172 reproducido por el barrido: ver c2_179 / A3-149). Tolerancia +-0,02 m del hub equivale a +-0,2 gr de eps o +-0,022 D de k: el margen de 0,19 gr (0,017 m) NO la cubre.
+    Salida del eje por el fondo: x 4.444 z 0.513; tramo expuesto 3.19 m; BH2 z 0.696; arbotante x 1.872 z 0.068 (brazo 0.520 m = 0.57 D); motor/ZF inclinacion eps-10 = -0.19 gr.
+    Timon (mecha x 0,40, cuerda 0,30 [EST]): envergadura 1.125 m = 1.22 D. Punta baja 0.484 m bajo la LB (C0 v13: 0,450; P1b: 0,461).
+
+(2) T6 CON TUNEL: D 1,00, Z 5, Ae/A0 0,90, P/D 1,07; d/D 3 % (D_t 1,06); profundidad p 15 % de D_t medida desde el fondo local (1,30; 1,10): hub = zfondo + (p - 0,5) D_t.
+    hub z = 0.6079 - 0,35 x 1,06 = 0.2369 (A4 0,237); cielo (crown) z = 0.7669; fondo local en el plano de la helice z 0.6079 -> profundidad del cielo sobre el fondo 0.159 m = 15.0 % D_t
+    hub z                    A3   0.2369 | A4   0.2370  -> coincide
+    eps [gr]                 A3   6.9288 | A4   6.9300  -> coincide
+    psi [gr]                 A3  10.8188 | A4  10.8200  -> coincide
+    Tnav C1 [m]              A3   1.2403 | A4   1.2440  -> coincide
+    cielo z                  A3   0.7669 | A4   0.7670  -> coincide
+    HUELGO punta-techo (3D, malla modificada, 5604 pts de arco): minimo 0.0316 m = 0.032 D (d/D 3 % = 0,030 m; el disco esta inclinado 6.93 gr respecto del eje del tunel: el sobre-huelgo es < 1 mm)
+    (sin tunel el mismo disco tocaria el casco: huelgo 0.0049 m -> el tunel es NECESARIO para D 1,00)
+    Tolerancia: techo +-0,010 m (chapa/soldadura) = +-33 %% del huelgo 0,030 -> propongo d/D 4 %% (D_t 1,08, huelgo 0,040 m; A4-172: 4-5 %% si prima vibracion, Blount Fig. 8) [PROPUESTA a A4]; ver tabla (4).
+    punta-quilla 0.601 m; punta-punta 1.200 m = 1.20 D (>= 0,5 D); pala-timon 0.885 m = 0.89 D; punta baja 0.259 m bajo la LB (S1 0.484: el tunel eleva la punta 0.225 m: menos riesgo en varada/varadero); cob C1 0.248 m = 0.25 D, C7 0.119 m = 0.12 D (cielo ESTATICO inundado: cielo z 0.767 vs flotacion C7 0.853 -> 0.086 m bajo la flotacion)
+    eps 6.93 gr (<= 10: margen 3.07 gr); psi 10.82 gr; hub +-0,02 m -> eps 6.71...7.15 gr (holgado); motor/ZF eps-10 = -3.07 gr (C0 -2,15; P1b -0,33; D16 MH inclinacion maxima [NV: pedido A2]).
+
+    HALLAZGO (revision de A4-172): el eje sale por el fondo en x 3.726 (z 0.532), NO en el inicio del tunel: tramo EXPUESTO 2.44 m (S1 3.19 m; P1b 3,11 m). A4-172 supone 1.30 m (= (x_ini - hub)/cos eps con x_ini 2,60): el eje, a z 0.395 en x 2,60, sigue 0.170 m BAJO el fondo (z 0.564). El 'credito de eje expuesto' (-0,76 kN) se reduce a ~ -0,76 x (3,11-2.44)/(3,11-1,3) = -0.28 kN [EST]: A4 recalcula.
+
+(3) DISENO DEL TUNEL (practica: Blount F17 2.1-2.3 y 3.2-3.3; Gerr/Ellis F16/F25 [NV texto]): circular concentrico, eje horizontal, y +-1,10 (un tunel por helice, integrado al fondo en V).
+    Seccion: circulo R_t 0.530 m centrado en (y 1.10; z 0.237), cielo z 0.767 CONSTANTE (paralelo a la flotacion) desde el espejo hasta x 1.85 = hub + 0,55 D (X/D 0,55, F17 Fig. 3). El circulo se recorta con el fondo en V: el techo es un ARCO ASIMETRICO que muere en el fondo del casco (el lado de crujia es mas profundo).
+    x      A_vacio(1 tunel)  y_int..y_ext (ancho)     cuerda s/ fondo  cielo z   altura sobre fondo (int / ext)
+    0.05   0.0604 m2          0.657..1.321 (0.663)       0.690 m          0.767     0.239 / 0.048
+    0.50   0.0727 m2          0.643..1.342 (0.700)       0.729 m          0.767     0.262 / 0.059
+    1.00   0.0865 m2          0.629..1.364 (0.735)       0.766 m          0.767     0.287 / 0.070
+    1.30   0.0948 m2          0.622..1.375 (0.753)       0.786 m          0.767     0.301 / 0.077
+    1.85   0.1098 m2          0.611..1.395 (0.783)       0.818 m          0.767     0.325 / 0.089
+    2.20   0.0642 m2          0.649..1.321 (0.672)       0.703 m          0.692     0.253 / 0.048
+    2.60   0.0220 m2          0.721..1.205 (0.484)       0.507 m          0.607     0.159 / 0.011
+    2.90   0.0019 m2          0.837..1.057 (0.220)       0.230 m          0.544     0.070 / 0.002
+    Entrada: rampa con el techo bajando hacia proa a alfa grados hasta que el circulo sale del casco (el fondo en V hace que el lado de crujia salga ULTIMO):
+      alfa 10.0 gr (vs horizontal): rampa 1.40 m, x_fin 3.255 (largo total 3.25 m = 3.25 D), volumen vacio 2 tuneles 0.436 m3; vs buttock local (fondo baja hacia proa 1.8 gr): 8.2 gr
+      alfa 12.0 gr (vs horizontal): rampa 1.12 m, x_fin 2.975 (largo total 2.97 m = 2.97 D), volumen vacio 2 tuneles 0.411 m3; vs buttock local (fondo baja hacia proa 1.8 gr): 10.2 gr
+      alfa 15.0 gr (vs horizontal): rampa 0.86 m, x_fin 2.710 (largo total 2.71 m = 2.71 D), volumen vacio 2 tuneles 0.387 m3; vs buttock local (fondo baja hacia proa 1.8 gr): 13.2 gr
+    ADOPTO alfa 12 gr (techo <= 12 gr; F17 permite 15 gr para Fn_V <= 2,5, menor a mayor velocidad; Fn_V 1,92): rampa 1.12 m, tunel total 2.97 m. NOTA: A4-173 supone rampa 0,75 m / longitud 2,6 m (profundidad media 0,16 m sobre fondo plano): con el fondo en V el techo debe bajar 0,24 m hasta que muera el lado de crujia.
+    Volumen del vacio (2 tuneles, bajo la flotacion; T 0,95): 0.411 m3 (A4-172: 0,37), centroide x 1.307, z 0.638; mojado/inundado en reposo: NO aporta flotabilidad; 100 % bajo la flotacion de C1..C7 (cielo 0.767 < flotacion minima 0.846).
+
+    PESO DEL TUNEL (2 tuneles) [EST, orden de magnitud +-30 %; sin regresiones]: A_arco 4.48 m2 (techo 7 mm x 1,35 por perfiles = 114 kg); fondo quitado 4.06 m2 (6 mm x 1,35 = -89 kg); spray rails 11.9 m (60x8: 15 kg); doble de espejo 11 kg; zapata+palmejas del arbotante 16 kg; refuerzo de limera 23 kg; largueros de borde + BH1 69 kg
+      TOTAL = 161 kg (rango 112-209 kg) = 1.28 % del casco de C0 (12,5 t); centro (x 1.38, y 0, z 0.66) [EST]. Contra el margen de diseno 2,86 t: 5.6 %.
+
+(4) BARRIDO de profundidad p y huelgo d/D (D 1,00, alfa 12 gr; hub = zfondo + (p - 0,5) D_t): constructibilidad del tunel
+    p %   d/D  D_t    hub z  cielo z  eps   psi   Tnav C1  cielo-ZW_C7  x_fin  V_vacio(2)  ancho s/fondo(x 1,3)
+     10   3 %  1.060  0.184  0.714   7.50 11.39  1.293   -0.139      2.68   0.227       0.652
+     10   4 %  1.080  0.176  0.716   7.59 11.48  1.301   -0.137      2.69   0.236       0.664
+     15   3 %  1.060  0.237  0.767   6.93 10.82  1.240   -0.086      2.97   0.411       0.753
+     15   4 %  1.080  0.230  0.770   7.00 10.89  1.247   -0.083      2.99   0.429       0.767
+     20   3 %  1.060  0.290  0.820   6.35 10.24  1.188   -0.033      3.26   0.638       0.831
+     20   4 %  1.080  0.284  0.824   6.42 10.31  1.194   -0.029      3.29   0.665       0.847
+    p 15 % con d/D 4 %: D_t 1,08, hub 0.230, cielo 0.770 (0.083 m bajo la flotacion C7), eps 7.00 gr, Tnav 1.247: cambia 0,007 m el hub respecto de d/D 3 % (A4 verifica Keller/eficiencia: Blount Fig. 7: ~0 % de diferencia a d/D > 3 %).
+
+(5) Verificacion rapida Keller (A4-172; formula Ae/A0 >= (1,3 + 0,3 Z) T / (D^2 (p0 - pv)) + K, K 0,2; T 24,31 kN/helice; h = min(h din bajo el fondo; h bajo C7); pv 1 700 Pa [EST]); orden de magnitud, no valor adoptado:
+    S1: h 0.639 m, p0-pv 106044 Pa -> Ae/A0 Keller 0.877 (A4: 0,881) [K 0,2 de memoria; ver A4-172]
+    T6: h 0.371 m, p0-pv 103354 Pa -> Ae/A0 Keller 0.859 (A4: 0,863) [K 0,2 de memoria; ver A4-172]
+
+(6) HIDROSTATICA CON TUNEL a DELTA y LCG constantes (A4: c1_motor/condiciones_motor.json; casco.py sin tunel vs CascoTunel): T en Lw/2, asiento + popa. Volumen del vacio se resta de area y momentos.
+    cond  W [t]   LCG    KG   | SIN tunel: T [m]  asiento [gr] ([cm])  KB     BMt   KMt   GMt | CON tunel (asiento libre): T   asiento [gr] ([cm])  KB     BMt   KMt   GMt | dT [cm] dasiento [cm] dKB dBMt dGMt | CON tunel a ASIENTO FIJO: dT [cm] dLCB [m] dKMt [m] momento a compensar [t.m]
+    C1    32.91 8.193 1.787 | 0.9517  +0.198 ( +6.7)  0.6723 3.837 4.509 2.722 | 0.9540  +0.291 ( +9.9)  0.6768 3.944 4.621 2.834 | +0.23 +3.2 +0.0045 +0.107 +0.112 | +0.56  +0.083  +0.0601  2.73
+    C2    32.48 8.181 1.802 | 0.9454  +0.217 ( +7.4)  0.6687 3.840 4.508 2.706 | 0.9477  +0.310 (+10.6)  0.6732 3.949 4.622 2.820 | +0.23 +3.2 +0.0045 +0.109 +0.114 | +0.56  +0.084  +0.0613  2.73
+    C5    29.23 8.684 1.838 | 0.9165  -0.274 ( -9.3)  0.6398 3.513 4.153 2.315 | 0.9193  -0.171 ( -5.8)  0.6433 3.626 4.270 2.432 | +0.29 +3.5 +0.0036 +0.113 +0.117 | +0.59  +0.097  +0.0649  2.85
+    C7    27.64 8.726 1.818 | 0.8941  -0.282 ( -9.6)  0.6250 3.467 4.092 2.274 | 0.8970  -0.176 ( -6.0)  0.6284 3.585 4.213 2.395 | +0.30 +3.6 +0.0034 +0.118 +0.121 | +0.60  +0.104  +0.0686  2.87
+    Validacion: sin tunel C1 T 0.9517 / asiento +0.198 gr (A4 Tm 0,9517 / thm 0,198; KMt c/asiento 4,509) -> coincide (< 5 mm)
+    LECTURA: (a) con el MISMO asiento el LCB corre +0.083 m a proa (C1; A4-172: +0,08) y T sube 0.56 cm (A4 +0,5 cm): para conservar el asiento de C0 hay que adelantar 2.73 t.m (= 2.7 t a 1 m; A4: 2,7-4,4 t.m); (b) si NO se compensa, el casco trima 3.2 cm mas por popa en C1 (+6.7 -> +9.9 cm; 3.6 cm en C7); (c) GMt c/asiento SUBE 0.112 m en C1 (+4.1 %), pero casi todo es por el asiento (a asiento fijo +0.060 m): dKB solo +0.0045 m. El IT es muy sensible al asiento de popa (transom/rocker): el aumento de GM es orden de magnitud [EST]; ADOPTO dGM = 0 (sin credito, conservador); GM 2,72 m >> 0,15 m (criterio).
+    Calado de navegacion T6 con la flotacion nueva (asiento libre): C1 1.256 m (con T/asiento sin tunel: 1.240); cielo 0.230 m bajo la flotacion C1 / 0.104 m bajo C7 (>= 0,05 m exigido por A4-173: cumple).
+
+(6b) BRAZOS GZ con escora a Delta, LCG, KG constantes (asiento libre; TCG 0; sin superficies libres; hasta cubierta sin casilla: cota inferior como A4 c1_run): efecto del tunel sobre C1
+    cond  phi [gr]  GZ sin tunel [m]  GZ con tunel [m]  dGZ [m]  dKN = dGZ [m]
+    C1    10       0.3779           0.3865           +0.0086
+    C1    20       0.5910           0.5932           +0.0022
+    C1    30       0.7560           0.7604           +0.0045
+    C1    40       0.9087           0.9148           +0.0061
+    C1    50       0.9130           0.9160           +0.0030
+    C1    60       0.7743           0.7748           +0.0005
+    C7    10       0.3534           0.3574           +0.0040
+    C7    20       0.5645           0.5673           +0.0028
+    C7    30       0.7298           0.7354           +0.0056
+    C7    40       0.8967           0.9005           +0.0038
+    C7    50       0.9210           0.9212           +0.0002
+    C7    60       0.7888           0.7888           +0.0000
+    |dGZ| maximo 0.0086 m (1.1 % de GZ(30 gr) C1 0.756 m): el tunel NO modifica los criterios de C1 (areas, GZmax, angulo): ΔGZ < 0,01 m; hasta el angulo de inundacion de cubierta/aberturas (sin cambio: el tunel esta bajo flotacion y abierto al agua, sin aberturas al interior).
+
+(7) IMPACTO EN EL ARREGLO (T6 vs S1 vs C0 v13/P1b)
+    Motor/ZF 2050 A: huelgo vertical carter-forro (esquina exterior a |y| 1,10 + semiancho de carter; forro + 0,03 m [EST]; base z 0,699 en la brida) para semiancho 0,30 (C0) y 0,535 (max. A3-150):
+      C0 v13  eps 7.85 gr (motor -2.15): +0.034 / -0.050 m
+      P1b     eps 9.67 gr (motor -0.33): +0.100 / +0.021 m
+      S1      eps 9.81 gr (motor -0.19): +0.100 / +0.021 m
+      T6      eps 6.93 gr (motor -3.07): -0.007 / -0.090 m
+      T6 con la brida en z 0,869: -0.007 m < C0 (+0.034 m) -> el extremo de proa del motor (proa abajo 3.07 gr) se acerca al forro. PROPUESTA: elevar motor + ZF 0.027 m (brida z 0.896; ya con 0.027 m se recupera el huelgo de C0): eps pasa a 7.22 gr (motor -2.78 gr, ~C0 -2,15), psi 11.11 gr; luz tapa-viga 0.216 m (C0 0,212; sin elevar 0.259).
+      Alternativa: carter mas angosto (semiancho 0,30 en lugar de 0,535): el D16 MH real es [NV] (pedido a A2). Si el motor real tiene carter de 0,535, C0 ya no cabria (-0,05): el criterio de A3-150 es el carter plano horizontal; esta es una verificacion relativa a C0.
+      Linea de ejes T6 (con brida elevada 0.027 m; eps 7.22 gr; estribor, babor y -> -y): hub (1,300; 1,10; 0.237); arbotante (1.875; 1,10; 0.310) sobre el techo (z techo 0.761: brazo 0.452 m = 0.45 D); BH1 (2,000; z 0.326; el eje pasa BAJO el techo del tunel, que a x 2,0 esta en z 0,735); salida por el fondo (3.643; 1,10; 0.534), expuesto 2.36 m = 22 d; BH2 (5,500; z 0.769); brida (6,500; 1,10; 0.896).
+      El tramo expuesto 2.36 m (arbotante x 1.88 -> salida x 3.64): luz entre apoyos arbotante-bocina 1.77 m = 17 d (P1b 2,54 m = 24 d; A3-154): MEJORA 0.78 m. El arbotante apoya en el TECHO del tunel (zapata 10 mm + 2 palmejas; patas verticales de 0.45 m), no en el forro con V.
+      Local E1 (x 0-2,0; piso z 1,0): el tunel ocupa y 0,61-1,40, z <= 0,767 (+0,10 de perfiles = 0,87): bajo el piso (z 1,0): queda 0,13 m; el servomotor/vastagos (x 0,40, y +-1,10) pasan por un TUBO DE LIMERA en el techo (z 0,767 -> >= 1,0 sobre flotacion de C0 0,98: estanco). E2 (piso z 0,9 desde x 2,0): techo/rampa ya baja a z 0,735 en x 2,0 y 0,53 en x 2,97: sin interferencia. TF_E/TF_B (x 2,5-5,15; y_int 1,87): el tunel llega a y 1,40 (+ rail 0,05): 0,42 m libres; TAC y baterias: sin interferencia. BH1 (x 2,0, #4): recorte en arco del vano del tunel (0.089 m2 por tunel) con marco; BH0 = espejo con boca del tunel (dos aberturas de 0,78 x 0,77 m; aleta abatible en el espejo, F17 2.3).
+      Tanques/pesos: TF, TAC, TAD, TAN, agua: SIN cambio. Salida de gases (x 0, |y| 1,1, z >= 1,5): sobre el tunel, sin interferencia (0,73 m sobre el techo).
+      Pasacasco: x 3.64 (P1b 4,416; S1 4.44), z 0.534; prensaestopa en BH2: z 0.769 (P1b 0,698); bocina/arbotante: ver arriba. Escalera de acceso a bocina en E2: el piso z 0,9 queda 0.27 m sobre el eje en x 4,4.
+      Calado/varada: punta baja 0.259 m bajo la LB (S1 0.484; C0 0,450): el timon y la helice quedan 0.225 m MAS ALTOS que en S1; la zapata/skeg de proteccion no hace falta mas abajo que 0,26 m bajo la LB [EST].
+
+(8) PESOS Y CENTROS (agregados a C0 v13, cond. C1): tunel 161 kg (x 1.38, y +-1,0, z 0,66) [EST +-30 %: 112-209 kg] + helices D 1,00 Z 5 vs D 0,90 (~ +20 kg c/u [EST, ficha pendiente A2]) -> dW 0.20 t (7.0 % del margen de 2,86 t; casco 12,5 -> 12,66 t); dKG -0.0068 m; dLCG -0.0413 m (hacia popa): DESPRECIABLES. Rotulo: referencia / orden de magnitud (no valor adoptado hasta que A4 dimensione C3).
+
+(9) COMPARACION S1 (sin tunel) vs T6 (con tunel p 15 %, d/D 3 %) - geometria 3D de A3; propulsion de A4 (propuesta; Keller recalculado)
+    D / Z / Ae/A0 / P/D                | S1: 0,92 / 4 / 0,90 / 1,27                                         | T6: 1,00 / 5 / 0,90 / 1,07
+    eps (tope 10 gr) / margen          | S1: 9.81 gr / 0.19 gr = 0.017 m (< tol. +-0,02)                    | T6: 6.93 gr / 3.07 gr; con motor elevado 0.027 m: 7.22 gr
+    psi                                | S1: 13.70 gr                                                       | T6: 10.82 gr (11.11 con motor elevado)
+    huelgo punta-casco                 | S1: 0.161 m = 0.175 D (hub +0,02 m: 0.154 D)                       | T6: punta-techo 0.032 m (d/D 3 %); punta-quilla 0.601 m
+    Tnav C1 (T estatico / con T nuevo) | S1: 1.465 m                                                        | T6: 1.240 / 1.256 m
+    punta baja bajo la LB              | S1: 0.484 m                                                        | T6: 0.259 m
+    cobertura C7 estatica              | S1: 0.47 D (dedo 0,45-0,50 D [NV])                                 | T6: cielo 0.086 m bajo la flotacion C7 (0.104 con T nuevo)
+    Keller Ae/A0 (K 0,2)               | S1: 0.877 (tope 0,90: margen 2 %)                                  | T6: 0.859 (margen 4 %)
+    eje expuesto                       | S1: 3.19 m                                                         | T6: 2.36 m (A4 supone 1,30)
+    motor/ZF                           | S1: eps-10 = -0.19 gr; huelgo carter +0.100 m                      | T6: eps-10 = -3.07 gr; -0.007 m SIN elevar; elevar motor 0.027 m (motor -2.78 gr)
+    casco                              | S1: sin cambio                                                     | T6: tunel 2,97 m, vacio 0,411 m3, +161 kg
+    asiento / LCB (C1)                 | S1: sin cambio                                                     | T6: +3.2 cm por popa; LCB +0.083 m a igual asiento; compensar 2.73 t.m
+    GMt C1 / GZ                        | S1: sin cambio                                                     | T6: dGMt ~ 0 (adopto 0); |dGZ| < 0.009 m
+
+    RECOMENDACION (propuesta a A4; decide Ana): CON TUNEL (T6). S1 es geometricamente viable pero NO tiene margen constructivo razonable: margen angular 0,19 gr = 0,017 m < tolerancia +-0,02 m del hub (con -0,02 m eps 10,03 gr > 10 gr del ZF), D 0,92 al tope por huelgo/eps, Ae/A0 = tope 0,90, P/D 1,27, cobertura C7 0,47 D por regla de dedo, punta 0,48 m bajo la LB. T6 cumple TODO con margen (eps 6,9-7,2 gr, huelgo 3 cm/D 3-4 %, punta 0,26 m bajo LB, cielo 0,09-0,10 m bajo C7), a costa de: tunel de 2,97 m y +0,16 t, vacio 0,41 m3 (asiento +3,2 cm por popa o 2,7 t.m a compensar), elevar el motor 0,03 m, resistencia +0,2..1,3 % [EST: A4 recalcula el credito del eje], complejidad de construccion (arco asimetrico en V, BH1 recortado, limera).
+    DECISIONES ABIERTAS para A4: (1) d/D 3 % (huelgo 30 mm +-10 mm de tolerancia) vs 4 % (40 mm); (2) alfa 12 gr (rampa 1,12 m, total 2,97 m) vs 15 gr (0,86 m; 2,71 m); (3) elevar motor 0,03 m vs aceptar -3,07 gr de motor [NV D16 MH]; (4) credito del eje expuesto (2,44 m, no 1,3 m); (5) compensar 2,7 t.m o aceptar asiento; (6) aleta abatible en el espejo.
+
+(10) QUE CAMBIA SI SE ADOPTA T6 (preparado, NO aplicado en C0/C1/C3 hasta ratificacion de A4):
+    - C0 (casco/arreglo/valores): D 0,90 -> 1,00 (Z 5, Ae/A0 0,90, P/D 1,07, 770 rpm); hub (1,30; +-1,10; 0,237); eps 7,85 -> 7.22 gr (brida z 0.896); toe-out 0; pasacasco x 4,50 -> 3.64, z 0.534; prensaestopa BH2 y 1,225 -> 1,10, z 0,731 -> 0.769; arbotante x 1.875; tunel (nueva seccion de popa: x 0-2,97, y +-1,10); Tnav 1,278 -> 1,256; peso casco +0,16 t; motor +0,03 m (z cigueñal); BH1 recortado; limera z >= 1,0; asiento C1 +6,7 -> +9,9 cm (o compensar 2,7 t.m); T +0,2..0,6 cm; ZW en la helice +1,6 cm.
+    - C1 (hidrostaticas/GZ/inundacion/KN): casco con vacio 0,411 m3 (CascoTunel): T +0,23 cm / asiento +3,2 cm (C1); KB +0,005 m; dGMt ~ 0 (adopto 0); |dGZ| < 0,009 m (KN sin cambio); angulos de inundacion SIN cambio (el tunel esta bajo flotacion y no abre al interior); averia: volumen inundable de E1 (x 0-2) -0.340 m3 y E2 (2-2,97) -0.072 m3 por el tunel (recalcular permeabilidades de E1/E2); curvas hidrostaticas: restar el vacio (tabla c2_187).
+    - C3 (estructura): arco del techo de 7 mm con perfiles curvos cada cuaderna (T 80x4+40x5 [EST]) y 2 largueros de borde (T 100x6+50x8) con spray rails 60x8 en las aristas techo-fondo; doble de 10 mm en el espejo; zapata 10 mm + 2 palmejas del arbotante en el techo (x 1,88; carga 35,3 kN A4); tubo de limera con doble; BH1 (#4) y BH0 recortados con marco; bancada: motor -2.78 gr (desnivel de calzas en 2,5 m 0.121 m; C0 0,094; P1b 0,025), elevar 0,03 m; BH2: prensaestopa z 0.769; peso +0,16 t en la zona E1/E2.
+
+Regresiones usadas: ninguna (R2 n/a). Keller/serie B/pesos [EST] son orden de magnitud. Tiempo de corrida ~3 min.
