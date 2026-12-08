@@ -1,0 +1,76 @@
+========================================================================================================================
+A4-175  CIERRE v14: helice con tunel, resistencia, MCR, Vmax, 4.11, consumo y autonomia
+========================================================================================================================
+
+(1) R relativa por el cambio de Delta / LCG / KG (Savitsky acotado, `potencia.savitsky_acotado`, b 5,15, beta 19,14; igual que A4-123). Referencia: C1 de C0 v13 (32,908; 8,193; 1,787).
+   control A4-123/127: Delta 34.01, LCG 8.179, KG 1.771 -> R 39.85 kN (ref 38.53): x1.0343 (A4-127 usa 1,031)  tau 3.97
+   V14   C1: Delta 34.404 LCG 8.142 KG 1.768 -> R 40.33 kN (+4.68 % vs v13), PE 436 kW, tau 3.99 gr
+   V14C  C1: Delta 34.404 LCG 8.184 KG 1.768 -> R 40.33 kN (+4.68 % vs v13), PE 436 kW, tau 3.99 gr
+   V14F  C1: Delta 34.209 LCG 8.138 KG 1.768 -> R 40.09 kN (+4.06 % vs v13), PE 433 kW, tau 3.98 gr
+
+(2) GEOMETRIA REAL del tunel (A3 `CascoTunel`: arco asimetrico recortado por el fondo en V) para d/D {3, 4 %} x alfa {12, 15 gr}; p 15 %, D 1,00; motor/brida elevada 0,03 m.
+ d/D alfa   D_t  hub z  cielo   eps x_fin rampa A_plan m2A_fondo m2 V_vacio x_sal eje L_exp m
+   3   12 1.060 0.2369 0.7669  7.25  2.97  1.12      3.89      4.06   0.411     3.635   2.354
+   3   15 1.060 0.2369 0.7669  7.25  2.71  0.86      3.60      3.75   0.387     3.636   2.355
+   4   12 1.080 0.2299 0.7699  7.33  2.99  1.14      3.98      4.16   0.429     3.661   2.380
+   4   15 1.080 0.2299 0.7699  7.33  2.72  0.87      3.69      3.84   0.404     3.661   2.380
+   ref P1b sin tunel: eps 9.42, eje expuesto 3,11 m (A3-182). A3-187 (d/D 3 %, brida sin elevar): eje expuesto 2,44 m, rampa 1,12, largo 2,97, vacio 0,411 (reproducido arriba con brida +0,03: L_exp 2,36 = A3-190).
+
+(3) Referencia canonica (misma cadena): B5-100 D 0,90 P/D 1.309 770 rpm eta0 0.6776, psi 13,8, P_B(21 kn, calma, limpio) 399.2 kW <-> MCR canonica 1 094 kW, P_B servicio 956 kW (A4-127/159).
+    control: f = 1 por construccion; MCR 1094; L/MN 11.51; aut 375/312 MN (A4: 11,50 L/MN, 375/313)
+
+(4) Costo del TUNEL en resistencia (modelo A4-33 [EST]: perdida de sustentacion f = 0,5 A_plan/84,7; dR_sust = 1,05 f R_tot; menos el CREDITO de eje expuesto = dshaft(psi, L_exp) - dshaft(13,8; 3,11 m) [Morison 1,1 + Cf ITTC-57; d_eje 0,105 m NV]).
+escenario / geom.                            A_plan   f % dR sust kN  L_exp   psi dD_eje kN dR neta kN dR/R % cota s/credito % credito A4-172 (1,3 m)
+V14C d/D 3 % alfa 12                           3.89  2.29      0.972   2.35 11.25    -0.475      0.497   1.23             2.41                 -0.776
+V14C d/D 3 % alfa 15                           3.60  2.12      0.900   2.35 11.25    -0.475      0.425   1.05             2.23                 -0.776
+V14C d/D 4 % alfa 12                           3.98  2.35      0.996   2.38 11.32    -0.463      0.533   1.32             2.47                 -0.773
+V14C d/D 4 % alfa 15                           3.69  2.18      0.921   2.38 11.32    -0.463      0.459   1.14             2.28                 -0.773
+    Banda del costo neto [EST]: sin credito (cota superior) +2,3...2,4 %; con credito 2,36-2,44 m: ver columna dR/R; con credito 1,3 m (A4-172, DESCARTADO por A3-187): menor. Ellis/Borda (+21...43 %, Fn_V 3-4, casco de planeo) NO aplicable (Fn_V 1,93).
+
+(5) CANDIDATOS CON TUNEL por escenario de pesos. Z/Ae-A0 y P/D de serie B (referencia). K Keller 0,2 = cota [NV]; 0,1 = Carlton [NV].
+candidato                             D  Z   AE   P/D     J  rpm Vtip   eta0   psi  dR% T sev kN Kel0,2 Kel0,1 MCR kW vs1102  Vmax 4.11 % PBs kW  L/MN aut MN  /1,2
+V14C d/D4 a12 Z5 0.90              1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.32 1.32    24.68  0.872  0.772   1118  +1.4% 21.91   74.0    977 11.77    367   306
+V14C d/D4 a12 Z5 0.85              1.00  5 0.85 1.073 0.856  770 40.3 0.6922 11.32 1.32    24.68  0.872  0.772   1108  +0.5% 21.92   73.4    968 11.66    370   308
+V14C d/D3 a12 Z5 0.90              1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.25 1.23    24.68  0.873  0.773   1117  +1.3% 21.92   73.9    976 11.75    367   306
+V14C d/D4 a15 Z5 0.90              1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.32 1.14    24.68  0.872  0.772   1116  +1.2% 21.92   73.9    975 11.74    367   306
+V14C d/D4 a12 Z4 0.90              1.00  4 0.90 1.099 0.856  770 40.3 0.6766 11.32 1.32    24.68  0.800  0.700   1132  +2.7% 21.93   74.9    989 11.91    362   302
+V14 d/D4 a12 Z5 0.90               1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.32 1.32    24.68  0.872  0.772   1118  +1.4% 21.91   74.0    977 11.77    367   306
+V14 d/D4 a12 Z5 0.85               1.00  5 0.85 1.073 0.856  770 40.3 0.6922 11.32 1.32    24.68  0.872  0.772   1108  +0.5% 21.92   73.4    968 11.66    370   308
+V14 d/D3 a12 Z5 0.90               1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.25 1.23    24.68  0.873  0.773   1117  +1.3% 21.92   73.9    976 11.75    367   306
+V14 d/D4 a15 Z5 0.90               1.00  5 0.90 1.076 0.856  770 40.3 0.6868 11.32 1.14    24.68  0.872  0.772   1116  +1.2% 21.92   73.9    975 11.74    367   306
+V14 d/D4 a12 Z4 0.90               1.00  4 0.90 1.099 0.856  770 40.3 0.6766 11.32 1.32    24.68  0.800  0.700   1132  +2.7% 21.93   74.9    989 11.91    362   302
+V14F d/D4 a12 Z5 0.90              1.00  5 0.90 1.075 0.856  770 40.3 0.6867 11.31 1.31    24.53  0.868  0.768   1112  +0.9% 21.91   73.6    971 11.70    369   307
+V14F d/D4 a12 Z5 0.85              1.00  5 0.85 1.072 0.856  770 40.3 0.6922 11.31 1.31    24.53  0.868  0.768   1101  -0.1% 21.91   72.9    962 11.59    372   310
+V14F d/D3 a12 Z5 0.90              1.00  5 0.90 1.075 0.856  770 40.3 0.6867 11.23 1.22    24.53  0.869  0.769   1110  +0.8% 21.91   73.5    970 11.69    369   308
+V14F d/D4 a15 Z5 0.90              1.00  5 0.90 1.075 0.856  770 40.3 0.6867 11.31 1.13    24.53  0.868  0.768   1110  +0.7% 21.92   73.5    970 11.68    369   308
+V14F d/D4 a12 Z4 0.90              1.00  4 0.90 1.097 0.856  770 40.3 0.6766 11.31 1.31    24.53  0.797  0.697   1125  +2.1% 21.93   74.5    983 11.84    364   304
+
+    Serie B: Z 5 (2-7), Ae/A0 0,90 (0,30-1,05), P/D 1.076 (0,5-1,4), J 0.856; Re_0,75R ~ 9.6e+06 (>= 2e6): EN RANGO.
+    Sensibilidades de Keller (K 0,2): hub +-0,02 m; T_sev +-5 %: 
+      hub -0.02 m, T 0.95: Ae/A0 Keller 0.837  cubre 0,90
+      hub -0.02 m, T 1.00: Ae/A0 Keller 0.871  cubre 0,90
+      hub -0.02 m, T 1.05: Ae/A0 Keller 0.904  NO cubre 0,90
+      hub +0.00 m, T 0.95: Ae/A0 Keller 0.839  cubre 0,90
+      hub +0.00 m, T 1.00: Ae/A0 Keller 0.872  cubre 0,90
+      hub +0.00 m, T 1.05: Ae/A0 Keller 0.906  NO cubre 0,90
+      hub +0.02 m, T 0.95: Ae/A0 Keller 0.840  cubre 0,90
+      hub +0.02 m, T 1.00: Ae/A0 Keller 0.874  cubre 0,90
+      hub +0.02 m, T 1.05: Ae/A0 Keller 0.907  NO cubre 0,90
+    Arco del tunel en el plano de la helice: 2phi 91 gr (hh 0.162 m sobre el fondo local); 2phi Z/360 = 1.27 (Z 5; fraccion 0.27) / 1.01 (Z 4; fraccion 0.01): Blount 3.3 exige que no entre y salga una pala a la vez -> fraccion lejos de 0
+
+(6) DECISION d/D (3 % vs 4 %) y alfa (12 vs 15 gr) con los numeros de A3 (CascoTunel) y de A4:
+   d/D 3 % alfa 12: huelgo nominal 30 mm (tolerancia techo +-10 mm -> minimo 20 mm = 2 % D); vacio 0.411 m3; largo 2.97 m; A_fondo 4.06 m2; hub 0.237; eps 7.25; Keller0,2 0.873; MCR 1117 (+1.3 %); costo tunel +1.23 % R; eta0 0.6868; L/MN 11.75
+   d/D 3 % alfa 15: huelgo nominal 30 mm (tolerancia techo +-10 mm -> minimo 20 mm = 2 % D); vacio 0.387 m3; largo 2.71 m; A_fondo 3.75 m2; hub 0.237; eps 7.25; Keller0,2 0.873; MCR 1115 (+1.1 %); costo tunel +1.05 % R; eta0 0.6868; L/MN 11.73
+   d/D 4 % alfa 12: huelgo nominal 40 mm (tolerancia techo +-10 mm -> minimo 30 mm = 3 % D); vacio 0.429 m3; largo 2.99 m; A_fondo 4.16 m2; hub 0.230; eps 7.33; Keller0,2 0.872; MCR 1118 (+1.4 %); costo tunel +1.32 % R; eta0 0.6868; L/MN 11.77
+   d/D 4 % alfa 15: huelgo nominal 40 mm (tolerancia techo +-10 mm -> minimo 30 mm = 3 % D); vacio 0.404 m3; largo 2.72 m; A_fondo 3.84 m2; hub 0.230; eps 7.33; Keller0,2 0.872; MCR 1116 (+1.2 %); costo tunel +1.14 % R; eta0 0.6868; L/MN 11.74
+   Blount (F17): eficiencia Fig. 7: ~3 % a d/D 3 %, despreciable para d/D > 4 %; presiones K_P3 (Fig. 8, lectura grafica): 0,17-0,39 a d/D 1 % -> 0,10-0,23 a 7 % (~ -6,8 %/punto de d/D respecto del valor a 1 %: 3 % -> 4 % baja ~8 % [EST]); techo <= 15 gr para Fn_V <= 2,5, 'menor a mayor velocidad'. Fn_V = 1.92 (21 kn) / 2.00 (Vmax 21.9 kn).
+
+(7) ADOPTADO (propuesta): V14C d/D 4 %, alfa 12 gr, D 1,00, Z 5, Ae/A0 0,90, P/D 1.076, 770 rpm. MCR req 1118 kW (+1.4 % vs 1 102); margen de servicio DISPONIBLE = 1,15 x 1102/MCR - 1 = 13.4 % (diseno 15 %); 4.11: P_B(21 kn) = 74.0 % de 551 kW (<= 90 %); Vmax 21.91 kn; P_B serv 977 kW; 11.77 L/MN; autonomia 367 MN (306 MN con reserva 20 %); necesario 300 MN x 1,2 = 360 MN -> margen +1.9 %.
+
+(8) Ord. 4-17 4.11 (a 90 % de la MCR instalada, 2 x 551 kW, P_B por helice 496 kW): V = 23.88 kn en calma/limpio; 21.81 kn con +15 % de resistencia de servicio (CUMPLE >= 21). P_B a 21 kn = 74.0 % de 551 kW; n_helice a 21 kn 747 rpm (96.9 % de 1 900 rpm del motor); Vmax con envolvente [EST] 21.91 kn.
+   sensibilidad costo de tunel cota SIN credito de eje (+2.47 %)       : MCR 1130 kW (+2.6 %), 11.90 L/MN, autonomia 363 / 302 MN
+   sensibilidad tunel sin costo (0 %)                                  : MCR 1103 kW (+0.1 %), 11.61 L/MN, autonomia 372 / 310 MN
+   sensibilidad eje expuesto 2,44 m (brida sin elevar)                 : MCR 1118 kW (+1.5 %), 11.77 L/MN, autonomia 367 / 306 MN
+   Cavitacion (referencia): h_min 0.378 m (dinamica bajo el fondo; C7 estatica 0.664 m), sigma_0,7R 0.219, tau_c 0.090 (T severo/helice; A_P/A_D = 1,067-0,229 P/D [F46]); sin diagrama de Burrill/Gawn [NV]: solo para cotejo por A2. Keller K 0,2 -> 0.872 (margen 3.2 % bajo 0,90); K 0,1 -> 0.772.
+   Reserva real de combustible a 21 kn: 4 315 L / (300 MN x 11.77 L/MN) - 1 = 22.3 % (exigido 20 %).
+   Tnav (calado de navegacion = ZW(hub) - (hub - D/2 cos eps)) V14C C1: 1.282 m; cielo del tunel bajo la flotacion C7: 0.124 m (>= 0,05 exigido); bajo C1 0.246 m.
