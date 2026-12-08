@@ -1,0 +1,97 @@
+A3-179 | Linea de ejes paralela a crujia en planta (solo eps vertical). Ejes: x desde espejo (+proa), y + estribor, z desde LB. SI.
+
+(0) C0 v13 (referencia): motores/brida en |y| 1.10, helices en |y| 1.75 -> los ejes DIVERGEN hacia popa (toe-out 7.13 gr): las HELICES estan MAS SEPARADAS que los motores (3,50 m vs 2,20 m), no al reves. eps 3D 7.79, eps x-z 7.85, psi 13.71 gr.
+    Validacion del metodo (paralelo y 1,75, hub 0,152, eps 7,85): huelgo 0.178 m (toe-out 3D de A3-149: 0,180)
+    Flotacion local en el hub (x 1,30): L0 0.858; C1 0.981; C5 0.876; C7 0.853 m
+
+(1) BARRIDO de |y| comun (motor = helice), D 0,90, brida fija (6,5; y; 0,869): hub libre hasta huelgo >= k D
+  y     k     hub z   eps   psi   | huelgo m  punta-crujia  punta-punta | cob C1 (/D)   cob C7 (/D) | Tnav C1  | cob dinam. fondo-punta | motor inclin.
+ 1.10  0.15   0.006  9.42 13.31 |  0.135    0.65    1.30 | 0.531 (0.59) 0.402 (0.45) |  1.419 | 0.158 (0.18 D) | -0.58 gr
+ 1.10  0.20  -0.040  9.92 13.81 |  0.180    0.65    1.30 | 0.578 (0.64) 0.450 (0.50) |  1.464 | 0.205 (0.23 D) | -0.08 gr
+ 1.20  0.15   0.035  9.10 12.99 |  0.135    0.75    1.50 | 0.501 (0.56) 0.373 (0.41) |  1.390 | 0.158 (0.18 D) | -0.90 gr
+ 1.20  0.20  -0.011  9.60 13.49 |  0.180    0.75    1.50 | 0.548 (0.61) 0.420 (0.47) |  1.436 | 0.205 (0.23 D) | -0.40 gr
+ 1.30  0.15   0.065  8.79 12.68 |  0.135    0.85    1.70 | 0.471 (0.52) 0.343 (0.38) |  1.361 | 0.158 (0.18 D) | -1.21 gr
+ 1.30  0.20   0.018  9.29 13.18 |  0.180    0.85    1.70 | 0.519 (0.58) 0.390 (0.43) |  1.407 | 0.205 (0.23 D) | -0.71 gr
+ 1.40  0.15   0.094  8.48 12.37 |  0.135    0.95    1.90 | 0.442 (0.49) 0.314 (0.35) |  1.332 | 0.158 (0.18 D) | -1.52 gr
+ 1.40  0.20   0.048  8.98 12.87 |  0.180    0.95    1.90 | 0.489 (0.54) 0.361 (0.40) |  1.378 | 0.205 (0.23 D) | -1.02 gr
+ 1.50  0.15   0.123  8.16 12.05 |  0.135    1.05    2.10 | 0.412 (0.46) 0.284 (0.32) |  1.303 | 0.158 (0.18 D) | -1.84 gr
+ 1.50  0.20   0.077  8.66 12.55 |  0.180    1.05    2.10 | 0.459 (0.51) 0.331 (0.37) |  1.349 | 0.205 (0.23 D) | -1.34 gr
+ 1.75  0.15   0.196  7.37 11.26 |  0.135    1.30    2.60 | 0.339 (0.38) 0.210 (0.23) |  1.231 | 0.159 (0.18 D) | -2.63 gr
+ 1.75  0.20   0.150  7.87 11.76 |  0.180    1.30    2.60 | 0.385 (0.43) 0.257 (0.29) |  1.277 | 0.205 (0.23 D) | -2.13 gr
+  (y 1,75 con eje paralelo = hipotesis 'motores al ancho de las helices de C0'; no entra: carter fuera del forro, ver (2).)
+
+(2) LADO MOTOR (D16 MH + ZF 2050 A en x 6,5-9,4; carter horizontal z 0,699, huelgo 0,05 al forro [A3-150]): descenso/ascenso posible del carter segun |y| del motor
+  y 1.10: carter semiancho 0.300: forro z 0.569 -> carter puede bajar +0.080 m | carter semiancho 0.535: forro z 0.648 -> carter puede bajar +0.001 m
+  y 1.20: carter semiancho 0.300: forro z 0.602 -> carter puede bajar +0.047 m | carter semiancho 0.535: forro z 0.681 -> carter puede bajar -0.032 m
+  y 1.30: carter semiancho 0.300: forro z 0.636 -> carter puede bajar +0.013 m | carter semiancho 0.535: forro z 0.715 -> carter puede bajar -0.066 m
+  y 1.35: carter semiancho 0.300: forro z 0.653 -> carter puede bajar -0.004 m | carter semiancho 0.535: forro z 0.732 -> carter puede bajar -0.083 m
+  y 1.75: carter semiancho 0.300: forro z 0.787 -> carter puede bajar -0.138 m | carter semiancho 0.535: forro z 0.866 -> carter puede bajar -0.217 m
+  => con carter 0,535 m (A3-150/A3-172) el motor NO puede moverse hacia afuera de y 1,10 (descenso 0,001 m); con 0,30 m (C0) hasta y 1,33. Mover motores hacia afuera agrava la alerta A3-172 (pata exterior de bancada). **Se adopta y = 1,10: los motores NO se mueven.**
+
+(3) D MAXIMO alojable con ejes paralelos (hub = el mas alto con huelgo >= k D; Tnav C1 <= Tlim [EST A3-48]; eps <= 10 gr; brida fija 0,869)
+  y     k     Tlim | D max  hub z   eps   psi | cob C7/D | cob din/D
+  1.10  0.15  1.40 | 0.880  0.019  9.28 13.17 | 0.45     | 0.18
+  1.10  0.15  1.45 | 0.920 -0.007  9.56 13.45 | 0.44     | 0.18
+  1.10  0.15  1.50 | 0.970 -0.040  9.91 13.80 | 0.43     | 0.18
+  1.10  0.20  1.40 | 0.840  0.003  9.46 13.35 | 0.52     | 0.23
+  1.10  0.20  1.45 | 0.880 -0.026  9.76 13.65 | 0.51     | 0.23
+  1.10  0.20  1.50 | 0.910 -0.047  9.99 13.88 | 0.50     | 0.23
+  1.20  0.15  1.40 | 0.900  0.035  9.10 12.99 | 0.41     | 0.18
+  1.20  0.15  1.45 | 0.950  0.002  9.46 13.35 | 0.40     | 0.18
+  1.20  0.15  1.50 | 0.990 -0.024  9.74 13.63 | 0.39     | 0.18
+  1.20  0.20  1.40 | 0.870  0.011  9.37 13.26 | 0.47     | 0.23
+  1.20  0.20  1.45 | 0.910 -0.018  9.68 13.57 | 0.46     | 0.23
+  1.20  0.20  1.50 | 0.950 -0.046  9.98 13.87 | 0.45     | 0.23
+  1.30  0.15  1.40 | 0.930  0.045  9.00 12.89 | 0.37     | 0.18
+  1.30  0.15  1.45 | 0.970  0.018  9.29 13.18 | 0.37     | 0.18
+  1.30  0.15  1.50 | 1.000 -0.001  9.50 13.39 | 0.36     | 0.18
+  1.30  0.20  1.40 | 0.890  0.025  9.21 13.10 | 0.44     | 0.23
+  1.30  0.20  1.45 | 0.930 -0.003  9.52 13.41 | 0.43     | 0.23
+  1.30  0.20  1.50 | 0.970 -0.031  9.82 13.71 | 0.42     | 0.23
+  Comparacion: A3-149 (toe-out C0) D max 0,93 m (k 0,20, 0,5 D en C1, Tnav 1,40). Con ejes paralelos, motores en y 1,10: D max 0.880 m (k 0,15, Tnav 1,40) / 0.840 m (k 0,20, Tnav 1,40); D 0,90 entra con k 0,15 si se acepta Tnav 1.419 (referencia [EST] 1,40: +0.019 m) o con k 0,20 solo con Tnav 1.464.
+
+(4) OPCIONES (comparativa); todas paralelas en planta. C0 v13 = referencia con angulo en planta.
+  opcion                                   y     D    k    hubx hub z   eps   psi   motor | Tnav C1 | cob C1 /D   cob C7 /D   cob din /D
+  C0 v13 (con angulo en planta)            1.75 0.90 0.20 1.30  0.152  7.85 13.71  -2.15 | 1.275 | 0.383 0.43  0.255 0.28  0.23
+  P1  y 1,10, D 0,90, k 0,15 (RECOMENDADA) 1.10 0.90 0.15 1.30  0.006  9.42 13.31  -0.58 | 1.419 | 0.531 0.59  0.402 0.45  0.18
+  P2  y 1,10, D 0,90, k 0,20               1.10 0.90 0.20 1.30 -0.040  9.92 13.81  -0.08 | 1.464 | 0.578 0.64  0.450 0.50  0.23
+  P3  y 1,10, D 0,85, k 0,20               1.10 0.85 0.20 1.30 -0.004  9.53 13.42  -0.47 | 1.404 | 0.566 0.67  0.438 0.52  0.23
+  P4  y 1,10, D 0,80, k 0,20               1.10 0.80 0.20 1.30  0.031  9.15 13.04  -0.85 | 1.345 | 0.555 0.69  0.427 0.53  0.23
+  P5  y 1,10, D 0,90, k 0,15, hub x 1,00   1.10 0.90 0.15 1.00  0.017  8.80 12.69  -1.20 | 1.410 | 0.520 0.58  0.390 0.43  0.17
+  P6  y 1,20, D 0,90, k 0,15               1.20 0.90 0.15 1.30  0.035  9.10 12.99  -0.90 | 1.390 | 0.501 0.56  0.373 0.41  0.18
+  P7  y 1,30, D 0,90, k 0,15               1.30 0.90 0.15 1.30  0.065  8.79 12.68  -1.21 | 1.361 | 0.471 0.52  0.343 0.38  0.18
+
+(5) GEOMETRIA DE LA OPCION RECOMENDADA P1 (y = +-1.10 en TODA la linea; D 0.90; k 0,15)
+  hub (centro de helice) (1.300; +-1.100; 0.006); brida del reductor (6.500; +-1.100; 0.8688); largo hub-brida 5.271 m (C0: 5,289)
+  eps = 9.42 gr (C0 7,85; 3D 7,79); toe-out = 0 gr; psi = eps + tau = 9.42 + 3,89 = 13.31 gr (cos(elev+tau) cos 0; C0 13,71; limite Gerr 15 [NV]); inclinacion del motor = eps - 10 = -0.58 gr (C0 -2,15: motor mas horizontal)
+  disco: cara de la helice normal al eje; punta superior (1.226; z 0.450), inferior (1.374; z -0.438) (la punta baja queda 0.074 m a proa del hub por el rake de eje); punta inferior z -0.438 m (LB = 0): 0.438 m bajo la LB
+  huelgo punta-casco 3D 0.135 m = 0.150 D (Gerr F19 0,15-0,20 D; k 0,15 = MINIMO); punto del disco (1.230; 0.961; 0.428)
+  punta-quilla (crujia, y = 0): distancia 3D minima 0.684 m (punta interior a 0.650 m de crujia en planta)
+  punta-punta entre helices 1.300 m = 1.44 D (Gerr >= 0,5 D = 0.45 m; C0 2,60 m = 2,89 D); eje a eje 2.20 m = 2.44 D (C0 3,50)
+  punta exterior - pantoque: pantoque |y| 2.628 en x 1,30 -> 1.078 m (C0 0,43 m en la vista de popa; el costado queda lejos)
+  cobertura estatica C1: flotacion 0.981 - punta sup. 0.450 = 0.531 m = 0.59 D
+  cobertura estatica C5: flotacion 0.876 - punta sup. 0.450 = 0.426 m = 0.47 D
+  cobertura estatica C7: flotacion 0.853 - punta sup. 0.450 = 0.402 m = 0.45 D
+  calado navegacional Tnav C1 1.419 m (C0 1,278; referencia [EST A3-48] 1,40); cobertura dinamica fondo-punta 0.158 m = 0.18 D [EST; A4 verifica; C0 0,23 D]
+  salida del eje por el fondo (pasacasco/bocina): x 4.368; y 1.10; z 0.515; tramo expuesto 3.110 m = 30 d (d 0,105); C0 x 4,50 / y 1,35 / z 0,593, 3,25 m
+  paso por BH2 (x 5,5): y 1.100, z 0.703 (C0 y 1,225 / z 0,731; el prensaestopa de BH2 se mueve 0,125 m a crujia y 0,03 m abajo); alineacion: eje, reductor y brida en una recta (paralela a crujia en planta)
+  arbotante (d 105, cojinete 4 d = 0,42 m, cara de popa a 0,3 D de la maza, A3-168): centro (1.872; 1.10; 0.101); fondo del casco sobre el eje z 0.588 -> brazo (eje-fondo) 0.487 m = 0.54 D (C0: 0,542 m); con eje paralelo el brazo es VERTICAL en la vista de popa y apoya sobre un forro inclinado (V 16.8 gr en x 1.87): pata unica con zapata/cartela [EST, C3]
+  timon (mecha x 0,40, cuerda 0,30 [orden de magnitud], compensacion 25 %): BA x 0.475, BF x 0.175; fondo del casco en la mecha z 0.641 (y 1.10); pie del timon z -0.438 (a la altura de la punta baja); envergadura 1.079 m = 1.20 D; area 0.32 m2 (C0: 1,13 m, 0,34); huelgo pala-timon (punta baja - BA) 0.899 m = 1.00 D (>= 0,15 D)
+  timon: el chorro de cada helice (y 1.10 +- 0.45) coincide con su timon (mecha en el mismo y); efecto: sin toe-out el timon queda alineado con el eje (C0: eje divergente 7 gr)
+
+(6) SALA DE MAQUINAS / ARREGLO (opcion P1: motores y brida NO se mueven, y 1,10):
+  Motor: pivote en la brida (6,5); eps 9.42 en vez de 7,85 -> inclinacion -0.58 gr (antes -2,15) [limite D16 MH: NV]: el extremo de proa del motor (x 9,4, 2,9 m de la brida) SUBE 0.081 m; luz tapa-viga 0,212 -> 0.131 m; calzas de bancada: desnivel en 2,5 m 0,094 -> 0.025 m (A3-172).
+  Brida/ZF: sin cambio (z 0,869 = cigueñal 1,249 - descenso 0,38 [EST A3-88]); pasillo central 1,10 m (semiancho 0,55) igual; escotillas ESC_MOT (y 0,45-1,75) igual; BH2/BH3, tanques TF (y_int 1,87, x 2,5-5,15; eje a 0,77 m), TAC_L/TAC_S (x 3,55-4,15): la linea queda debajo del piso de E2 (z 0,9) y fuera de los tanques: sin interferencia.
+  Cambia: prensaestopa de BH2 y 1,225 -> 1,10 (z 0,731 -> 0.703); pasacasco/bocina x 4,50 -> 4.37 (y 1,35 -> 1,10; z 0,593 -> 0.515); arbotante x 1,87 -> 1.87 (y 1,10); timones y +-1,75 -> +-1,10; refuerzo local de forro en la bocina (cuaderna #9, igual que C0).
+  Peso/centros (grupo 'lineas, helices, timones' 0,904 t, x 3,25, z 0,40): el eje medio baja -0.073 m (hub 0.152 -> 0.006; brida igual) y los timones/pies bajan 0.146 m -> dKG ~ 0,904 x (-0,07)/33,9 = -0.0019 m (despreciable, orden de magnitud [EST]); LCG, tanques y peso: sin cambio (el eje es 0,02 m mas corto, 5,27 vs 5,29 m).
+
+(7) COORDENADAS DE LA LINEA DE EJES (estribor; babor y -> -y), P1: z(x) = 0.0062 + (x - 1,30) tan(9.42 gr)
+  punto                        x       y      z
+  centro de helice (hub)          1.300   1.10   0.006
+  cojinete del arbotante          1.872   1.10   0.101
+  pasacasco/bocina (salida)       4.368   1.10   0.515
+  mamparo BH1 (x 2,0)             2.000   1.10   0.122
+  mamparo BH2 (x 5,5) prensaestopa  5.500   1.10   0.703
+  brida del reductor ZF 2050 A    6.500   1.10   0.869
+  Alineacion: eje de salida del ZF = eje de cola (misma recta, 0 gr en planta); motor/ZF a eps - 10 = -0.58 gr (10 gr dentro del ZF en el plano vertical); sin toe-out no hay juntas ni cardanes en planta; acople rigido/semirigido [NV: clase/ZF]. Tolerancias de alineacion: [NV, ZF/clase].
+Regresiones usadas: ninguna (R2 n/a).
