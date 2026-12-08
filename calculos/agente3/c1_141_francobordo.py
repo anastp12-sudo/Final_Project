@@ -61,8 +61,8 @@ P("\n== 3. Altura minima de proa (Ap. I 2.4.2): H_B = K1 L (1 + L/K2), K1 = 0,09
 P(f"  H_B = 0,09 x {L:.3f} x (1 - {L:.3f}/270) = {hb:.3f} m   (con L 19,574: {HB(L96):.3f} m)")
 z_fp = float(c.zd(min(x_f, c.x_top)))
 P(f"  Altura medida en la perpendicular de proa (x {x_f:.3f}) desde la maxima flotacion hasta la cubierta en el costado: cubierta z = {z_fp:.3f} m")
-# condiciones de A4 (cierre v13: Tpp/Tpr)
-cond = {"Plena carga (C1)": (0.989, 0.915), "Salida (C2)": (0.985, 0.906), "Llegada 10 % (C5)": (0.872, 0.961), "Media carga (C0)": (0.959, 0.959)}
+# condiciones de A4 (cierre v14, A4-179 V14C: Tpp/Tpr con asiento, casco con tunel; A3-192). v13: C1 0,989/0,915; C2 0,985/0,906; C5 0,872/0,961
+cond = {"Plena carga (C1)": (1.022, 0.926), "Salida (C2)": (1.019, 0.917), "Llegada 10 % (C5)": (0.912, 0.968), "Media carga (C0)": (0.959, 0.959)}
 def Tx(tpp, tpr, x): return tpp + (tpr - tpp) * x / Lw
 P(f"  {'condicion':20s} T(FP) [m]  altura proa [m]  / H_B     Fb centro (x {x_c:.2f}) [mm]  / Fb_geom   Fb Ppr [mm] (4-17: 1692,5)")
 fbreq417 = 75 * Lw + 230
@@ -81,7 +81,7 @@ P(f"  4-17 4.3.1.2 (costera) 75 Lw + 230       = {fbreq417:7.1f} mm  (fb de proa
 P(f"  Real (plena carga, centro x {x_c:.2f})        = {tab['Plena carga (C1)']['Fb_centro_mm']:7.0f} mm  = {tab['Plena carga (C1)']['Fb_centro_mm']/Fb:.1f} x Fb_geom ; (Ppr) {tab['Plena carga (C1)']['Fb_Ppr_mm']:.0f} mm = {tab['Plena carga (C1)']['Fb_Ppr_mm']/fbreq417:.2f} x 4-17")
 P(f"  7.2: Fb >= 50 mm: cumple")
 # calado maximo por cada criterio (calado medio Lw/2 con asiento +7,4 cm por popa de plena carga)
-t_asiento = 0.074
+t_asiento = 0.096      # A3-192 (v14): C1 +9,6 cm por popa (v13: 0,074)
 def Tm_from_T_at(x, T_x, t=t_asiento):
     # T(x) = Tm - t (x - Lw/2)/Lw   -> Tm = T(x) + t (x - Lw/2)/Lw
     return T_x + t * (x - Lw / 2) / Lw
@@ -101,13 +101,13 @@ P("  Aplicabilidad (F40 4.1, 4.2, 4.4.2): L >= 18 m no exenta; 4.2 (sin carga ni
 # ---------------- 5. marca de francobordo (disco) y HSC 2.9
 tpp, tpr = cond["Plena carga (C1)"]
 tr = np.degrees(np.arctan(t_asiento / Lw))
-h = c.hidrostaticas(0.952, asiento_deg=float(tr), n=801)
+h = c.hidrostaticas(0.974, asiento_deg=float(tr), n=801)      # LCF/Awp: del casco (el vacio del tunel esta bajo la flotacion)
 x_lcf = float(h['LCF'])
 z_wl_lcf = Tx(tpp, tpr, x_lcf); z_wl_c = Tx(tpp, tpr, x_c)
 zd_lcf = float(c.zd(x_lcf)); zd_c = float(c.zd(x_c))
 zc_lcf = float(c.zc(x_lcf)); zc_c = float(c.zc(x_c))
 P("\n== 5. Marca de francobordo: OM 5/03 (centro de L) vs HSC 2.9 (centro de flotacion) ==")
-P(f"Plena carga (flotacion de proyecto HSC 1.4.21 = peso operacional maximo, Delta 32,908 t; Tpp {tpp}, Tpr {tpr}, asiento {tr:.3f} gr por popa): LCF = {x_lcf:.3f} m desde Ppp (upright a T 0,952: {c.hidrostaticas(0.952,n=801)['LCF']:.3f})")
+P(f"Plena carga (flotacion de proyecto HSC 1.4.21 = peso operacional maximo, Delta 34,404 t (v14); Tpp {tpp}, Tpr {tpr}, asiento {tr:.3f} gr por popa): LCF = {x_lcf:.3f} m desde Ppp (upright a T 0,974: {c.hidrostaticas(0.974,n=801)['LCF']:.3f})")
 P("  HSC 2.9.2.1: anillo Ø ext 300 mm, ancho 25 mm, cortado por linea horizontal 450 x 25 mm con borde superior por el centro del anillo; centro en la abscisa del centro de flotacion y a la altura de la flotacion de proyecto. 2.9.2.2: barra de referencia 300 x 25 mm en el mismo x; 2.9.2.3: relacionada con la cubierta mas alta en el costado; 2.9.2.4: marca de la Autoridad <= 4 iniciales 115 x 75 mm junto al anillo; 2.9.2.5: blanco/amarillo s/ fondo oscuro, negro s/ claro.")
 P(f"  (A) HSC 2.9: x = {x_lcf:.2f} m; centro del anillo z = T(x) = {z_wl_lcf:.3f} m; barra de referencia (cubierta en el costado) borde superior z = {zd_lcf:.3f} m (+ trancanil); franco entre ambas = {1000*(zd_lcf-z_wl_lcf):.0f} mm")
 P(f"  (B) OM 5/03 8.3-8.4.1 + Anexo 1: x = {x_c:.2f} m (centro de L); linea de cubierta 300 x 25 mm con borde superior en z = {zd_c:.3f} m (cubierta en el costado; 8.3: 'en el centro del buque, a cada banda'); disco Ø 300 con trazo 25, linea horizontal 450 x 25, lineas de carga 230 x 25 a 350 mm del centro del disco (Anexo 1, cotas en cm); centro del disco en z = T_LL.")

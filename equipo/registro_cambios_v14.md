@@ -1,0 +1,62 @@
+# Registro de cambios v14 (túnel parcial, ejes paralelos, motor real) — C0 y C1
+
+Autor: Agente 3 (2026-12-08). Autoriza: Ana (cambiar C0 y C1 directamente, sin aviso previo). Base: cierre v14 de A4 (A4-174…180, `calculos/agente4/cierre_v14/`), revisión y ratificación de A3 en `equipo/decisiones_agente3.md` (A3-192…197). Estado: aplicado en `calculos/agente3/`; **pendiente de revisión de A4** (protocolo A3–A4: cambia pesos, centros y arreglo) y verificación de A7. **No se tocaron** archivos de A4, entregables (`entregables/`), `casco.py` ni `casco_params.json` (el túnel es un vacío local, A3-187: los offsets del casco son idénticos). Sin commit (lo hace el coordinador/Ana).
+
+Convenciones: x desde el espejo (+proa), y + estribor, z desde la línea base. v13 = estado anterior; v14 = este. Las cifras de potencia/autonomía/hélice son **referencia / orden de magnitud** (serie B, Keller, penalidad del túnel [EST]; sin regresiones nuevas, R² n/a).
+
+## 1. Qué cambió en el diseño (resumen)
+
+| Magnitud | v13 | v14 |
+|---|---|---|
+| Hélice | D 0,90, Z 5, hub (1,30; ±1,75; 0,152), toe-out | **D 1,00, Z 5, Ae/A0 0,90, P/D 1,076, 770 rpm**, hub (1,30; **±1,10**; **0,2299**), ejes **paralelos** |
+| Túnel | no | **sí**: d/D 4 % (D_t 1,08), p 15 %, α 12°, largo 2,99 m, rampa 1,14 m, cielo z 0,770, vacío 0,429 m³ (2 túneles), +0,161 t |
+| Motor + reductor | 2,958 t (clase DI13 + ZF 665) | **D16 MH + ZF 2050 A: 4,058 t (+1,10 t)**, elevado +0,03 m (brida z 0,8688 → 0,8988) |
+| ε / ψ | 7,79° / 13,83° | **7,33° / 11,32°** (τ 3,99°); motor 2,67° proa abajo |
+| Salida del eje (bocina/pasacasco) | x 4,50 | **x 3,66** (tramo expuesto 2,38 m; arbotante x 1,875 sobre el techo del túnel). El x 4,416 de P1b (sin túnel) queda superado |
+| Δ plena carga (C1) | 32,91 t | **34,40 t** (+1,496 t = motor 1,10 + túnel 0,161 + hélices 0,040 + margen SUMA 0,195) |
+| KG / LCG / T / asiento (C1) | 1,787 / 8,193 / 0,952 / +6,7 cm | **1,768 / 8,184 / 0,974 / +9,6 cm** (A4) — cadena A3: 1,761 / 8,188 / 0,974 / +10,0 cm |
+| GMc (C1 / C5) | 2,72 / 2,31 | **2,88 / 2,50** (cota sin crédito −0,11 m: C5 2,39) |
+| Equipos | fondeo móvil x 16,0; seguridad x 15,0 | fondeo móvil **x 18,2** (centro físico); seguridad **x 16,0** (A4 proponía 17,0: ver A3-193) |
+| Servos de timón | y ±1,5…2,3 (timones en y ±1,75) | y ±0,85…1,65 (vástagos en y ±1,10) |
+
+## 2. Tabla de archivos (C0)
+
+| Archivo | Qué cambió | Por qué |
+|---|---|---|
+| `calculos/agente3/c0_v14.py` (NUEVO) | Parámetros v14 comunes (d/D, α, p, hub, brida, ε), `CT` = `CascoTunel` (casco + vacío del túnel), `hid()`/`equilibrio()` (hidrostática con vacío, n = 801), `x_salida_eje()`, `huelgo_techo()` (malla modificada) | Fuente única de la geometría v14 para C0, C1 y esquemas; evita tocar `casco.py` |
+| `calculos/agente3/casco.py`, `casco_params.json` | **SIN CAMBIOS** | El túnel es un vacío local restado del casco (A3-187); `c03_ajuste.py` no se corrió |
+| `calculos/agente3/c04_arreglo.py` | Hub (1,30; ±1,10; 0,2299), D 1,00, ejes paralelos; caja motor +0,03 m; τ 3,99°; huelgo punta–techo del túnel (criterio d/D ≥ 3 % + tolerancia); cielo del túnel ≥ 0,05 m bajo la flotación de C7 (reemplaza la «cobertura 0,5 D»); salida del eje 3,66 m; arbotante x 1,875; luces de apoyos (reemplaza «soporte en x 2,4»); BH1 recortado por los túneles; BH2 con pasaje de ejes a z 0,77; servos y ±0,85…1,65; pesos: motor +1,10 t, túnel +0,161 t y hélices +0,040 t en `maquinaria_lineas`, margen +0,15 × lo agregado; fondeo móvil x 18,2; seguridad x 16,0; sección `propulsion_v14` en el JSON | Aplicar A4-175/178/179 y A3-190/192 al arreglo general de C0 |
+| `calculos/agente3/c06_circulacion.py` | Puntos de servicio de los servos de E1: (0,8; ±1,30) → (0,8; ±0,70) | Los servos se movieron a y ±0,85…1,65 (el punto anterior quedó dentro del equipo) |
+| `calculos/agente3/c04_cierre_trim.py` | Casco con túnel (`_TKM._CASCO = V14.CT`, solo en el script; el módulo de A4 no se edita), `equilibrio` y `hidrostaticas` con `V14.hid` (n = 801); rosca 27,112 → 28,609 t | Condiciones de carga v14 |
+| `calculos/agente3/c04_autonomia.py` | Δ/LCG/KG de C1 v14 (`condiciones_v14.json` V14C); cadena η_o 0,58 de C0 rotulada «orden de magnitud» | El valor de diseño a 21 kn es el de A4-176 (367/306 MN) |
+| `calculos/agente3/c04_valores_finales.py` | Tabla única v14: Δ/LCG/KG/GM/asiento de A4-179, MCR/autonomía/consumo de A4-175/176 [REF], hidrostáticas con vacío, filas de túnel, hélice, eje, fondeo/seguridad, BH1/BH2, servos | Entregar la tabla canónica C0 v14 |
+| `calculos/agente3/c03_genera.py` | Hidrostáticas con vacío (`hidrostaticas_*.csv`), v13 conservadas como `*_sin_tunel.csv`, `tunel_secciones_v14.csv`, capa `TUNEL` en el DXF; bloque C0.3.3b en el resumen | Hidrostáticas v14; los offsets no cambian |
+| `calculos/agente3/c2_192_revision_a4_v14.py` (NUEVO) | Revisión independiente de A4-174…180 (geometría, hidrostática de C1/C5/C7/E3-C5, aritmética, Keller, corrimientos) | Debate A3-192 |
+| `calculos/agente3/c2_192_esquemas_v14.py` (NUEVO) | Copia de `c2_188` con d/D 4 %, hub 0,2299, condiciones v14; escribe `C2_01/02/03_*_v14` | Esquemas C2 finales |
+| `salida_c03/` (`hidrostaticas_mar_1025.csv`, `hidrostaticas_dulce_1000.csv`, `casco_3d.dxf`, `resumen_c03.txt`; nuevos `*_sin_tunel.csv`, `tunel_secciones_v14.csv`) | Regenerados (con vacío del túnel); `offsets_*.csv` sin cambio | Hidrostáticas v14 |
+| `salida_c04/` (`arreglo_general.json`, `verificaciones_c04.csv`, `mamparos_espacios.csv`, `resumen_c04.txt`, `croquis_arreglo_c04.png`, `cierre_trim_c04.{txt,json}`, `condiciones_carga_c04_A3.csv`, `tanques_c04_A3.csv`, `autonomia_c04.{csv,txt}`, `valores_finales_C0.md`, `circulacion_*`, `evacuacion_c04.csv`) | Regenerados | Arreglo, cierre y circulación v14 |
+| `salida_c2/C2_01_helice_tunel_v14`, `C2_02_linea_ejes_tunel_v14`, `C2_03_tunel_secciones_v14` (.dxf/.png); `revision_a4_v14_192.{txt,json}` (NUEVOS) | Esquemas finales y revisión | C2 final |
+
+## 3. Tabla de archivos (C1)
+
+| Archivo | Qué cambió | Por qué |
+|---|---|---|
+| `calculos/agente3/c1_122_aberturas.py` | Ángulos preliminares con C1 v14 (T 0,9741; asiento +0,096 m) y casco con vacío (`V14.CT.area_sumergida`) | Condición y casco v14 |
+| `calculos/agente3/c1_141_francobordo.py` | Tpp/Tpr de C1/C2/C5 v14 (A4-179), asiento +0,096 m, T 0,974 | Francobordo y marcas |
+| `calculos/agente3/c1_143_compartimentos.py` | Compartimientos con el vacío restado (E1 −0,35 m³, E2 −0,08 m³ a cubierta; A4-177: −0,34 / −0,072); Tpp/Tpr v14; ∇ de averías 34,404 t | HSC cap. 2/Anexo 8: permeables sin el túnel |
+| `salida_c1/` (`arreglo_general_c1.json`, `aberturas*.csv/.txt`, `compartimentos_143.*`, `averias_143.csv`, `francobordo_141.*`, `marcado_142.txt`, `esq_*.png`, `esquemas_c1_spec.json`) | Regenerados desde el AG v14 (`c1_134`) | C1 v14 |
+| **NO regenerados** (dependen de las condiciones de A4 o de A7) | `c1_121_modelo`, `c1_128_inclinacion_modelo` (leen `c1_condiciones_items.csv` v13), `c1_145_revision_averia` (W 32,908 fijo), `c1_113/115` (históricos) y todo `calculos/agente4/c1_*` | A4 corre el motor y `c1_salida` con `CascoTunel` y A4-179; A7 corre los 2 × 13 casos de avería |
+
+## 4. Qué debe regenerar A4 (condiciones numéricas)
+
+1. `c1_motor` / `c1_salida` con el casco de `calculos/agente3/c0_v14.py` (`CT`, d/D 4 %, α 12°, n ≥ 801) y las condiciones de A4-179; **un solo ajuste de A3**: seguridad en x **16,0** (no 17,0): `seg_x = 16.0` en `a4_174` (efecto: LCG −0,008 m, asiento C1 +9,6 → +9,9 cm, T sin cambio apreciable).
+2. Tras eso, A3 re-corre `c1_121`, `c1_128`, `c1_145` con las nuevas `c1_condiciones_items.csv`.
+3. A7: `calculos/agente7/c1/v02_hidro.py` lee `hidrostaticas_mar_1025.csv`: ahora **con vacío** (las v13 están en `*_sin_tunel.csv`).
+
+## 5. Verificación (resultado de la regeneración)
+
+- Hidrostática v14: T 0,9741 / asiento +9,6 cm / KMt 4,649 de A4 reproducidos con `CascoTunel` (diferencia < 0,1 mm y < 0,1 cm; L0, C1, C5, C7, E3-C5).
+- Cadena A3 (arreglo + tanques de A4): C1 34,405 t / LCG 8,188 / KG 1,761 / asiento +10,0 cm / GMc 2,885 (A4: 34,404 / 8,184 / 1,768 / +9,6 / 2,882): la diferencia es la de v13 (A3 usa los centros del arreglo) más el corrimiento de seguridad (0,008 m).
+- `verificaciones_c04.csv`: 143 filas; las filas no-«True» son las mismas 12 de v13 (aceptadas/«falta dato»), salvo «cobertura de hélice» que pasa a ser el cielo del túnel (0,124 m bajo C7 ≥ 0,05 m: cumple).
+- Evacuación: central 125,4 s, pesimista 174,9 s (≤ 180 s; margen 5,1 s, igual que v13). Pasillos de 0,70 m, escapes (E3/E4/E2) y alojamiento sin cambio; R6e (servos) cumple (0,70 m).
+- Huelgo punta–techo del túnel 0,042 m (nominal 0,040; tolerancia ±0,010 m: 20–33 %).

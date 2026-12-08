@@ -1,0 +1,40 @@
+A3-192 | Revision independiente del cierre v14 de A4 (A4-174...180). x desde espejo (+proa), y + estribor, z desde LB; SI.
+
+(1) GEOMETRIA del tunel d/D 4 % / alfa 12 gr / p 15 % (CascoTunel, A3-187): hub = zfondo(1,30; 1,10) + (0,15 - 0,5) D_t
+    Dt               A3   1.0800 | A4   1.0800  -> coincide
+    hub              A3   0.2299 | A4   0.2299  -> coincide
+    crown            A3   0.7699 | A4   0.7699  -> coincide
+    eps              A3   7.3302 | A4   7.3300  -> coincide
+    psi              A3  11.3202 | A4  11.3200  -> coincide
+    x_fin            A3   2.9950 | A4   2.9900  -> coincide
+    rampa            A3   1.1450 | A4   1.1400  -> coincide
+    vacio            A3   0.4286 | A4   0.4290  -> coincide
+    x_salida         A3   3.6600 | A4   3.6600  -> coincide
+    L_exp            A3   2.3794 | A4   2.3800  -> coincide
+    A_fondo_quitado  A3   4.1629 | A4   4.1600  -> coincide
+    huelgo punta-techo (3D, malla modificada): 0.0415 m (d/D 4 % = 0,040 m; con d/D 3 % 0,030 m); si el techo se construye +-0,010 m: 20-33 % del huelgo (3 %: 25-50 %)
+    punta baja bajo la LB 0.266 m; psi = eps + tau = 7.33 + 3.99 = 11.32 gr (A4 11,32); motor inclinado eps - 10 = -2.67 gr proa abajo (limite del D16 MH [NV, pedido A2])
+
+(2) HIDROSTATICA con el casco CON vacio, condiciones de A4-179 (V14C: Delta, LCG, KG de condiciones_v14.json; asiento libre; T en Lw/2; n = 801)
+    cond   W      LCG    KG    | A3: T      asiento cm  Tpp    Tpr    KMt    GMc  | A4: T      asiento cm  Tpp    Tpr    KMt    GMc  | dT mm  dasiento cm
+    L0     28.609  8.580 1.765 | 0.9070   -1.5   0.900  0.914  4.318  2.553 | 0.9070   -1.5   0.900  0.914  4.318  2.553 | +0.0  +0.0
+    C1     34.404  8.184 1.768 | 0.9741   +9.6   1.022  0.926  4.649  2.882 | 0.9741   +9.6   1.022  0.926  4.649  2.882 | +0.0  -0.0
+    C5     30.731  8.650 1.814 | 0.9401   -5.6   0.912  0.968  4.321  2.501 | 0.9401   -5.6   0.912  0.968  4.321  2.501 | -0.0  +0.0
+    C7     29.139  8.688 1.793 | 0.9182   -5.7   0.890  0.947  4.271  2.478 | 0.9182   -5.7   0.890  0.947  4.271  2.478 | -0.0  +0.0
+    E3-C5  30.731  8.794 1.809 | 0.9448  -10.9   0.890  0.999  4.242  2.427 | 0.9448  -10.9   0.890  0.999  4.242  2.427 | +0.0  +0.0
+
+(3) ARITMETICA de A4 (A4-174/176/177), de la tabla v14
+    Delta C1: +1.301 (motor 1,10 + tunel 0,161 + helices 0,040) + margen 15 % SUMA 0.195 = +1.496 t -> 34.404 t (A4 34,404): coincide
+    Margen de MCR disponible = 1,15 x 1102 / 1117.8 - 1 = 13.4 % (A4 13,4 %); req +1.4 % sobre 1102 instalados
+    Autonomia = 4315 L / 11.77 L/MN = 366.8 MN (A4 367); con reserva 20 % = 305.6 MN (A4 306); exigido 300 x 1,2 = 360 MN -> margen 1.9 %; con la cota superior (+2,47 % de R) A4 da 363 MN: margen 0.8 %
+    Keller (K 0.1, T severo 24.68 kN, h 0.378 m, pv 1704 Pa): Ae/A0 >= 0.768 (A4 0.772); con T +5 %: 0.802
+    Keller (K 0.2, T severo 24.68 kN, h 0.378 m, pv 1704 Pa): Ae/A0 >= 0.868 (A4 0.872); con T +5 %: 0.902
+    arco: 2phi = 91 gr; Z 5 -> fraccion 2phi Z/360 = 1.26; Z 4 -> 1.01 (< 1,0 + holgura: Blount 3.3)
+
+(4) CORRIMIENTOS de equipos (A4-174 punto 5; A4-178 C0-15): viabilidad en el arreglo de A3
+    Panol E5, modulo de estribor (x 14,2-17,8, y 0,45-1,0, z 1,0-1,8, forro 0,03 m): volumen util 1.50 m3, centroide x 15.92; a proa de x 16,0: 0.71 m3; de 17,0: 0.28 m3 (19 % del total)
+    -> el centro de masa de lo estibado en el panol no puede pasar de ~x 16,3 (espacio util se cierra a proa por el casco, p_c 1,3). Seguridad 0,275 t incluye la balsa (0,14 t, RAFT x 14,6-16,0, centro 15,3; arreglo_general.json): x 17,0 requeriria el resto (0,135 t) en x 18,8 (caja de cadenas): NO es defendible. Propongo x 16,0 (A3-193).
+    Fondeo movil 0,40 t: centro fisico del desglose [EST] (ancla+molinete 0,15 t x 19,3; cadena 0,15 t x 18,4; estachas/defensas 0,10 t x 16,1) = x 18.16 -> x 18,2 RATIFICADO (caja de cadenas x 18,2-19,0 existe en el arreglo; A4-92 lo habia dejado en 16,0 por prudencia).
+    A4 (ancla 18,2; seguridad 17,0)    LCG C1 8.1835 m (dx +0.0000)  asiento +9.6 cm (A4 V14C +9.6; MTC 0.876 t m/cm)
+    A3 (ancla 18,2; seguridad 16,0)    LCG C1 8.1756 m (dx -0.0080)  asiento +9.9 cm (A4 V14C +9.6; MTC 0.876 t m/cm)
+    sin corrimientos (16,0; 15,0)      LCG C1 8.1420 m (dx -0.0416)  asiento +11.2 cm (A4 V14C +9.6; MTC 0.876 t m/cm)

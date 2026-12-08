@@ -1,18 +1,18 @@
-C1.2.2 Aberturas de inundacion descendente - AG v13 + faltantes (A3)
-Referencia: plena carga v13 T(Lw/2) 0.952 m, asiento +0,074 m (+0.217 gr), Delta 32,9 t (nabla 32.01 m3); angulos PRELIMINARES (asiento fijo, sin libre trimado; el oficial es de A4).
+C1.2.2 Aberturas de inundacion descendente - AG v14 (A3-192) + faltantes (A3)
+Referencia: plena carga v14 (C1, A4-179) T(Lw/2) 0.9741 m, asiento +0,096 m (+0.282 gr), Delta 34,4 t (nabla 33.41 m3, casco con vacio del tunel); angulos PRELIMINARES (asiento fijo, sin libre trimado; el oficial es de A4).
 ID                             x           y  z_inf brazola    cl  phi_E  phi_B  clasificacion / nota
 S_POP                  7.50-7.50  -0.35/0.35   2.95    0.49     W    >85    >85  puerta exterior de casilla (0,70 x 1,95): estanca con maniguetas (4.5); umbral 0.494 >= 0,450 m (popa: admite 0,400)
-S_LAT_E              10.55-10.55   1.60/1.60   2.94    0.48     W   84.5         puerta exterior de casilla (0,70 x 1,95): estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m
-S_LAT_B              10.55-10.55 -1.60/-1.60   2.94    0.48     W          84.5  puerta exterior de casilla (0,70 x 1,95): estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m
-S_VENT_E             11.50-12.10   1.60/1.60   3.35    0.00     W   84.9         ventana de escape destacable 0,60 x 0,80: cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es "pequena abertura": se considera punto de inundacion
-S_VENT_B             11.50-12.10 -1.60/-1.60   3.35    0.00     W          84.9  ventana de escape destacable 0,60 x 0,80: cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es "pequena abertura": se considera punto de inundacion
+S_LAT_E              10.55-10.55   1.60/1.60   2.94    0.48     W   82.0         puerta exterior de casilla (0,70 x 1,95): estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m
+S_LAT_B              10.55-10.55 -1.60/-1.60   2.94    0.48     W          82.0  puerta exterior de casilla (0,70 x 1,95): estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m
+S_VENT_E             11.50-12.10   1.60/1.60   3.35    0.00     W   84.5         ventana de escape destacable 0,60 x 0,80: cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es "pequena abertura": se considera punto de inundacion
+S_VENT_B             11.50-12.10 -1.60/-1.60   3.35    0.00     W          84.5  ventana de escape destacable 0,60 x 0,80: cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es "pequena abertura": se considera punto de inundacion
 S_TECHO                8.80-9.40  -0.30/0.30   5.50    0.45     E    >85    >85  escotilla de techo 0,60 x 0,60: sobre el techo de la casilla, brazola 0,45 (4.5)
 HONGO_E              12.40-12.40   1.30/1.30   5.50    0.45     N    >85         hongo de ventilacion (techo de cabina): brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]
 HONGO_B              12.40-12.40 -1.30/-1.30   5.50    0.45     N           >85  hongo de ventilacion (techo de cabina): brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]
 HONGO_COC            12.45-12.45   0.95/0.95   5.50    0.45     N    >85         hongo de ventilacion (techo de cabina): brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]
 HONGO_WC             12.45-12.45 -0.95/-0.95   5.50    0.45     N           >85  hongo de ventilacion (techo de cabina): brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area]
-VENT_FIJA_E           7.50-12.10   1.60/1.60   3.55    0.00     F    >85         ventanas laterales fijas de casilla (vidrio 10 mm): fijas, sin apertura; alfeizar 3,55-3,80 -> cielorraso 4,95; 5,7 m2 por banda aprox.
-VENT_FIJA_B           7.50-12.10 -1.60/-1.60   3.55    0.00     F           >85  ventanas laterales fijas de casilla (vidrio 10 mm): idem estribor
+VENT_FIJA_E           7.50-12.10   1.60/1.60   3.55    0.00     F   84.7         ventanas laterales fijas de casilla (vidrio 10 mm): fijas, sin apertura; alfeizar 3,55-3,80 -> cielorraso 4,95; 5,7 m2 por banda aprox.
+VENT_FIJA_B           7.50-12.10 -1.60/-1.60   3.55    0.00     F          84.7  ventanas laterales fijas de casilla (vidrio 10 mm): idem estribor
 PARABRISAS           13.00-13.00  -1.00/1.00   3.80    0.00     F    >85    >85  parabrisas 12+12 (3 panos): base z 3,80 (cabina), vidrio laminado fijo
 ESC_POP                0.90-1.50  -0.30/0.30   2.52    0.00     E    >85    >85  escotilla/tapa ESC_POP: tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla de acceso al local de servomotor E1 (cubierta de popa)
 ESC_AUX                4.80-5.50  -0.35/0.35   2.47    0.00     E    >85    >85  escotilla/tapa ESC_AUX: tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla a local de auxiliares E2 (cubierta de popa): via 1
@@ -21,22 +21,22 @@ ESC_E3                 5.55-6.25  -0.35/0.35   2.46    0.00     E    >85    >85 
 ESC_PP               15.30-15.90 -1.00/-0.40   2.69    0.00     E           >85  escotilla/tapa ESC_PP: tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla al panol de proa y pique (E5/E6)
 ESC_EMERG            13.25-13.95  -0.35/0.35   2.59    0.00     E    >85    >85  escotilla/tapa ESC_EMERG: tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Salida de emergencia del alojamiento a cubierta de proa (escotilla 0,7
 ESC_CAD              18.35-18.95  -0.30/0.30   2.94    0.00     E    >85    >85  escotilla de caja de cadenas: tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); inspeccion solo en puerto
-ESC_MOT_E              5.30-7.50   0.45/1.75   2.46    0.00     E   69.9         parche de extraccion de motor 2,2 x 1,3: parche abulonado y sellado (no se abre en navegacion); enrasado
-ESC_MOT_B              5.30-7.50 -1.75/-0.45   2.46    0.00     E          69.9  parche de extraccion de motor 2,2 x 1,3: parche abulonado y sellado (no se abre en navegacion); enrasado
-E3_TOMA_E              7.60-8.40   1.60/1.60   3.55    1.10     N    >85         toma de aire E3 (rejilla lateral de casilla + casing): rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)
-E3_TOMA_B              7.60-8.40 -1.60/-1.60   3.55    1.10     N           >85  toma de aire E3 (rejilla lateral de casilla + casing): rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)
+ESC_MOT_E              5.30-7.50   0.45/1.75   2.46    0.00     E   67.4         parche de extraccion de motor 2,2 x 1,3: parche abulonado y sellado (no se abre en navegacion); enrasado
+ESC_MOT_B              5.30-7.50 -1.75/-0.45   2.46    0.00     E          67.4  parche de extraccion de motor 2,2 x 1,3: parche abulonado y sellado (no se abre en navegacion); enrasado
+E3_TOMA_E              7.60-8.40   1.60/1.60   3.55    1.10     N   84.7         toma de aire E3 (rejilla lateral de casilla + casing): rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)
+E3_TOMA_B              7.60-8.40 -1.60/-1.60   3.55    1.10     N          84.7  toma de aire E3 (rejilla lateral de casilla + casing): rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)
 E3_ESCAPE_GASES        0.00-0.00  -1.10/1.10     --      -- FALTA                salida de gases de escape (2 motores): no hay silenciador ni salida definidos: si salen por el espejo, la cota inferior debe quedar sobre la flotacion trimada (Tpp 0,99): z_inf >= 1,5 m y valvula antirretorno [EST]
-TF_LLENADO_E           3.50-3.50   1.95/1.95   2.94    0.45     N   69.0         llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
-TF_LLENADO_B           3.50-3.50 -1.95/-1.95   2.94    0.45     N          69.0  llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
-TF_VENTEO_E            4.20-4.20   1.95/1.95   3.08    0.60     N   70.9         llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
-TF_VENTEO_B            4.20-4.20 -1.95/-1.95   3.08    0.60     N          70.9  llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
+TF_LLENADO_E           3.50-3.50   1.95/1.95   2.94    0.45     N   67.2         llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
+TF_LLENADO_B           3.50-3.50 -1.95/-1.95   2.94    0.45     N          67.2  llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
+TF_VENTEO_E            4.20-4.20   1.95/1.95   3.08    0.60     N   69.3         llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
+TF_VENTEO_B            4.20-4.20 -1.95/-1.95   3.08    0.60     N          69.3  llenado/venteo de combustible: en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)
 TAN_TAG_TAD_VENTEO   12.40-12.40  -1.30/1.30   5.50    0.45     N    >85    >85  venteos de TAD/TAN/TAG por hongos (tubo 40 mm): salen por HONGO_E/HONGO_B (techo, z 5,50): no hay aberturas nuevas en la cubierta
 ESCOBEN_CADENA       19.00-19.50  -0.10/0.10   3.01    0.00 FALTA    >85    >85  tubo de cadena (escoben) molinete -> caja de cadenas: abertura en cubierta de proa a la caja de cadenas (E6); con tapa estanca de cadena (cubierta de proa, x 19,0-19,6); incluir en AG
 DESCARGAS_COSTADO             --          --     --      -- FALTA                descargas sobre la flotacion (aguas grises/negras, sentinas): AG: "sobre la flotacion con valvula antirretorno" sin cotas; cota inferior debe superar el angulo de inundacion (A4 las trata como abertura si estan a menos de la flotacion de escora)
 CAJA_E1_E2_VENT               --          --     --      -- FALTA                ventilacion de E1 (servo) y E2 (auxiliares con CO2): E2 con CO2 fijo debe poder cerrarse; E1/E2 sin ventilacion definida
 
-Borde de cubierta (trancanil): primer punto sumergido a phi = 33.2 gr (x = 8.0 m, y = 3.00, z = 2.453); IS Code 2.3: 80 % de este angulo y 16 gr limitan el criterio meteorologico (F29/F34).
-Aberturas que se sumergen antes de 85 gr (angulo preliminar, grados): TF_LLENADO_B [N] 69.0; TF_LLENADO_E [N] 69.0; ESC_MOT_B [E] 69.9; ESC_MOT_E [E] 69.9; TF_VENTEO_B [N] 70.9; TF_VENTEO_E [N] 70.9; S_LAT_B [W] 84.5; S_LAT_E [W] 84.5; S_VENT_B [W] 84.9; S_VENT_E [W] 84.9
+Borde de cubierta (trancanil): primer punto sumergido a phi = 32.5 gr (x = 7.2 m, y = 3.00, z = 2.457); IS Code 2.3: 80 % de este angulo y 16 gr limitan el criterio meteorologico (F29/F34).
+Aberturas que se sumergen antes de 85 gr (angulo preliminar, grados): TF_LLENADO_B [N] 67.2; TF_LLENADO_E [N] 67.2; ESC_MOT_B [E] 67.4; ESC_MOT_E [E] 67.4; TF_VENTEO_B [N] 69.3; TF_VENTEO_E [N] 69.3; S_LAT_B [W] 82.0; S_LAT_E [W] 82.0; S_VENT_B [W] 84.5; S_VENT_E [W] 84.5; E3_TOMA_B [N] 84.7; E3_TOMA_E [N] 84.7; VENT_FIJA_B [F] 84.7; VENT_FIJA_E [F] 84.7
 Las demas (puertas de cabina en el costado z 2,94, ventanas z 3,35-3,55, hongos z 5,35, S_TECHO z 5,50, tapas del eje) no se sumergen o lo hacen > 80 gr (sin significado para los criterios de GZ).
 Nota: un punto con tapa estanca (clase E) o estanca a la intemperie (W) NO cuenta como punto de inundacion si esta cerrado (IS Code 2.3: solo aberturas que no pueden cerrarse estancas); aqui se listan todas para sensibilidad (A4: caso base = clases N + F-vidrio no incluido; caso conservador = + W y E).
 

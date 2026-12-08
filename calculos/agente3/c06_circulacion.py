@@ -516,7 +516,7 @@ def rest(recs, accs, det):
     tour('R6c-S E3 (servicio, ESC_SM rebatida)', 'servicio de motores en puerto desde ESC_E3 con ESC_SM rebatida contra el trunk', (6.0, 0.0), [('frente motor E (9,5; +0,42)', (9.5, 0.42)), ('frente motor B (9,5; -0,42)', (9.5, -0.42))], 'A4-60.1b; F11 HSC 4.7.13 analogia; A3-96 (escala rebatible)', lv='N2s', note='v11: con la escala bajada (navegacion) el frente queda a 0,25 m laterales de la escala: no se atiende en navegacion.')
     tour('R6d E2', 'inspeccion E2 desde el pie de ESC_AUX', (5.1, 0.0), [('boca de hombre TF_E (3,8; +1,55)', (3.8, 1.55)), ('boca de hombre TF_B (3,8; -1,55)', (3.8, -1.55)), ('tableros TAB (2,75; +0,30)', (2.75, 0.30)), ('CO2 (3,0; -0,30)', (3.0, -0.30)),
         ('caja aceite TAC_S (3,85; +0,25)', (3.85, 0.25)), ('baterias BAT_E (4,7; +0,25)', (4.7, 0.25)), ('baterias BAT_B (4,7; -0,25)', (4.7, -0.25)), ('prensaestopas BH2 lado E2 (5,25; +1,5)', (5.25, 1.5)), ('pie de ESC_AUX2 (2,4; 0)', (2.4, 0.0))], 'A4-60; F11 HSC 4.7.13/4.7.17')
-    tour('R6e E1', 'inspeccion E1 desde el pie de ESC_POP', (1.55, 0.0), [('servo E (0,8; +1,3)', (0.8, 1.3)), ('servo B (0,8; -1,3)', (0.8, -1.3))], 'A3-41 (E1 solo en puerto)')
+    tour('R6e E1', 'inspeccion E1 desde el pie de ESC_POP', (1.55, 0.0), [('servo E (0,8; +0,70)', (0.8, 0.70)), ('servo B (0,8; -0,70)', (0.8, -0.70))], 'A3-41 (E1 solo en puerto); A3-192 (v14): servos en y +-0,85...1,65 (vastagos en y +-1,10, brazo de 0,25 m): punto de servicio en la cara de crujia (y +-0,70)')
     # ---------- (7) pasillos laterales de cubierta
     for sg, nm in ((1, 'estribor'), (-1, 'babor')):
         for per in ('P50', 'P60'):

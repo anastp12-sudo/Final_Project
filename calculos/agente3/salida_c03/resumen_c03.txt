@@ -27,6 +27,17 @@ Eslora de reglas: flotacion al 85% D = 2.083 m -> L85=20.390 m; 0,96*L85=19.574 
   CWP         0.7260
   S          81.9621
   Delta objetivo A4 = 34.884 t -> error -0.95 %;  LCB-LCG(A4 0.413Lw) = +1.46 % Lw
+
+== C0.3.3b (A3-192, v14) Hidrostaticas CON TUNEL a T=0.98 m (2 tuneles d/D 4 %, alfa 12 gr, vacio 0.429 m3 = 1.27 % de V, centroide x 1.31 z 0.64) ==
+  V          33.2796   (sin tunel    33.7082; dif -0.4286)
+  Delta      34.1116   (sin tunel    34.5509; dif -0.4393)
+  LCB         8.4354   (sin tunel     8.3448; dif +0.0906)
+  LCB_Lw      0.4326   (sin tunel     0.4279; dif +0.0046)
+  KB          0.6867   (sin tunel     0.6861; dif +0.0006)
+  BMt         3.8033   (sin tunel     3.7549; dif +0.0484)
+  KMt         4.4900   (sin tunel     4.4410; dif +0.0490)
+  TPC         0.7640   (sin tunel     0.7641; dif -0.0001)
+  C1 v14 (A4-179: Delta 34,404 t, LCG 8,184 m, con corrimientos): T en Lw/2 = 0.9741 m, asiento +9.6 cm (+ popa), KMt c/asiento 4.649 m (A4: 0,9741 / +9,6 / 4,649)
   Agua dulce rho 1,000: a T=0,98 Delta = 33.71 t; para Delta 34.884 t T casco = 0.996 m (+1.6 cm), T total ~ 1.60 m
   Llegada Delta 31.41 t: T=0.938 m; LCB=0.430 Lw (LCG A4 0.421); media carga Delta 32.96 t: T=0.959 m
   Asiento por LCB != LCG (salida): +11.3 cm (+ = por popa) con MTC 0.88 t m/cm

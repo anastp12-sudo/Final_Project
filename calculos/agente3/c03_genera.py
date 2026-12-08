@@ -1,4 +1,4 @@
-"""C0.3 - Genera offsets, hidrostaticas, verificaciones, figuras y DXF del casco (Agente 3).
+"""C0.3 (A3-192, v14: + hidrostaticas con tunel, tunel_secciones_v14.csv, capa TUNEL del DXF; offsets sin cambio) - Genera offsets, hidrostaticas, verificaciones, figuras y DXF del casco (Agente 3).
 Ejecutar: python3 c03_ajuste.py && python3 c03_genera.py     (salidas en salida_c03/)"""
 import os, csv, numpy as np
 import matplotlib; matplotlib.use("Agg")
@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import ezdxf
 from scipy.optimize import brentq
 import casco as C
+import c0_v14 as V14      # A3-192 (v14): tunel parcial como vacio local (CascoTunel); casco.py y casco_params.json SIN cambios
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "salida_c03"); os.makedirs(OUT, exist_ok=True)
 c = C.Casco(); p = c.p
@@ -58,14 +59,43 @@ Ts = np.round(np.arange(0.30, 1.4001, 0.05), 3)
 cols = ["T", "V", "Delta", "LCB", "LCB_Lw", "KB", "Awp", "LCF", "LCF_Lw", "BMt", "KMt", "BMl", "KMl", "TPC", "MTC", "CB", "CP", "CM", "CWP", "S", "Lwl", "bwl"]
 H = {rho: [c.hidrostaticas(float(t), rho) for t in Ts] for rho in (C.RHO_SW, C.RHO_FW)}
 for rho, nm in ((C.RHO_SW, "mar_1025"), (C.RHO_FW, "dulce_1000")):
-    with open(os.path.join(OUT, f"hidrostaticas_{nm}.csv"), "w", newline="") as f:
+    with open(os.path.join(OUT, f"hidrostaticas_{nm}_sin_tunel.csv"), "w", newline="") as f:       # A3-192: v13, casco sin tunel (referencia)
         w = csv.writer(f); w.writerow(cols)
         for h in H[rho]: w.writerow([f"{h[k]:.4f}" for k in cols])
+# ---- A3-192 (v14): hidrostaticas CON el vacio del tunel (2 tuneles, d/D 4 %, alfa 12 gr, p 15 %): V, Delta, LCB, KB, KMt, TPC con el vacio restado; MTC, LCF, Awp del casco sin tunel
+#      (para T >= cielo 0,770 m el vacio esta 100 % bajo la flotacion y no toca el plano de flotacion; para T < 0,77 m Awp/KMt/MTC son aproximados [EST])
+colt = ["T", "V", "Delta", "LCB", "LCB_Lw", "KB", "Awp", "LCF", "LCF_Lw", "BMt", "KMt", "BMl", "KMl", "TPC", "MTC", "V_vacio", "dV_pct"]
+def hid_t(T, rho):
+    h = c.hidrostaticas(float(T), rho); vv = V14.CT.volumen_vacio(float(T)); v2 = V14.CT.volumen_vacio(float(T) + 0.005)["V"]; v1 = V14.CT.volumen_vacio(float(T) - 0.005)["V"]
+    V = h["V"] - vv["V"]; LCB = (h["V"] * h["LCB"] - vv["V"] * vv["x"]) / V; KB = (h["V"] * h["KB"] - vv["V"] * vv["z"]) / V
+    BMt = h["IT"] / V; BMl = h["IL"] / V if "IL" in h else h["BMl"] * h["V"] / V
+    h1, h2 = c.hidrostaticas(float(T) - 0.005, rho), c.hidrostaticas(float(T) + 0.005, rho)
+    TPC = rho * ((h2["V"] - v2) - (h1["V"] - v1)) / 0.01 / 100
+    return dict(T=T, V=V, Delta=V * rho, LCB=LCB, LCB_Lw=LCB / p.Lw, KB=KB, Awp=h["Awp"], LCF=h["LCF"], LCF_Lw=h["LCF_Lw"], BMt=BMt, KMt=KB + BMt, BMl=BMl, KMl=KB + BMl, TPC=TPC, MTC=h["MTC"], V_vacio=vv["V"], dV_pct=100 * vv["V"] / h["V"])
+HT = {rho: [hid_t(t, rho) for t in Ts] for rho in (C.RHO_SW, C.RHO_FW)}
+for rho, nm in ((C.RHO_SW, "mar_1025"), (C.RHO_FW, "dulce_1000")):
+    with open(os.path.join(OUT, f"hidrostaticas_{nm}.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(colt)
+        for h in HT[rho]: w.writerow([f"{h[k]:.4f}" for k in colt])
+with open(os.path.join(OUT, "tunel_secciones_v14.csv"), "w", newline="") as f:      # arco del techo del tunel (estribor; babor y -> -y) para el plano de lineas / C2_03
+    w = csv.writer(f); w.writerow(["# A3-192 v14: tunel d/D 4 %% alfa %.0f p 15 %%: D_t %.3f, hub z %.4f, y %.2f, cielo z %.4f; seccion = circulo recortado por el fondo en V (poligono y,z)" % (V14.ALFA, V14.DT, V14.HUB, V14.Y_EJE, V14.TUN.crown)])
+    w.writerow(["x_m", "A_vacio_m2_1_tunel", "punto", "y_m", "z_m"])
+    for x in list(np.arange(0.05, 3.0, 0.25)) + [V14.CT.x_fin() - 0.01]:
+        Q = V14.CT.vacio_poly(float(x), +1)
+        if len(Q) < 3: continue
+        A_, _, _ = C._area_centroid(Q)
+        for i, q in enumerate(Q): w.writerow([f"{x:.3f}", f"{A_:.4f}", i, f"{q[0]:.4f}", f"{q[1]:.4f}"])
 hd_ = c.hidrostaticas(p.T)
 P("\n== C0.3.3 Hidrostaticas a la flotacion de diseno (T casco %.2f m, rho 1,025, asiento 0) ==" % p.T)
 for k in ("V", "Delta", "LCB", "LCB_Lw", "KB", "Awp", "LCF", "LCF_Lw", "BMt", "KMt", "BMl", "KMl", "TPC", "MTC", "Lwl", "bwl", "Am", "CB", "CP", "CM", "CWP", "S"):
     P(f"  {k:7s} {hd_[k]:10.4f}")
 P(f"  Delta objetivo A4 = {DELTA} t -> error {100*(hd_['Delta']/DELTA-1):+.2f} %;  LCB-LCG(A4 {LCG_A4/p.Lw:.3f}Lw) = {100*(hd_['LCB_Lw']-LCG_A4/p.Lw):+.2f} % Lw")
+_ht = hid_t(p.T, C.RHO_SW)
+P("\n== C0.3.3b (A3-192, v14) Hidrostaticas CON TUNEL a T=%.2f m (2 tuneles d/D 4 %%, alfa %.0f gr, vacio %.3f m3 = %.2f %% de V, centroide x %.2f z %.2f) ==" % (p.T, V14.ALFA, _ht["V_vacio"], _ht["dV_pct"], V14.CT.volumen_vacio(p.T)["x"], V14.CT.volumen_vacio(p.T)["z"]))
+for k in ("V", "Delta", "LCB", "LCB_Lw", "KB", "BMt", "KMt", "TPC"): P(f"  {k:7s} {_ht[k]:10.4f}   (sin tunel {hd_[k]:10.4f}; dif {_ht[k]-hd_[k]:+.4f})")
+_c1 = (34.404, 8.184)
+_T1, _th1 = V14.equilibrio(*_c1, x0=(0.974, 0.3))
+P(f"  C1 v14 (A4-179: Delta 34,404 t, LCG 8,184 m, con corrimientos): T en Lw/2 = {_T1:.4f} m, asiento {100*p.Lw*np.tan(np.radians(_th1)):+.1f} cm (+ popa), KMt c/asiento {V14.hid(_T1,_th1)['KMt']:.3f} m (A4: 0,9741 / +9,6 / 4,649)")
 hf = c.hidrostaticas(p.T, C.RHO_FW)
 T_fw = c.calado_para_delta(DELTA, C.RHO_FW)
 P(f"  Agua dulce rho 1,000: a T=0,98 Delta = {hf['Delta']:.2f} t; para Delta {DELTA} t T casco = {T_fw:.3f} m (+{(T_fw-p.T)*100:.1f} cm), T total ~ {T_fw+0.60:.2f} m")
@@ -195,6 +225,11 @@ for s_ in ((1, -1) if SPRAY_RAILS else ()):
     pl([(x, s_ * float(c.hc(x)), float(c.zc(x))) for x in xs_], "SPRAY_RAIL")
     pl([(x, s_ * (float(c.hc(x)) + RAIL_W), float(c.zc(x))) for x in xs_], "SPRAY_RAIL")
 if SPRAY_RAILS: P("Spray rails A3-64 (apendice, capa SPRAY_RAIL del DXF): x %.1f-%.1f m, ancho %.2f m, horizontales al nivel del pantoque; volumen 2 rails = %.3f m3 (%.3f %% de V): Delta/LCB sin cambio" % (RAIL_X0, RAIL_X1, RAIL_W, 2 * (RAIL_X1 - RAIL_X0) * RAIL_W * RAIL_T, 100 * 2 * (RAIL_X1 - RAIL_X0) * RAIL_W * RAIL_T / 34.03))
+if "TUNEL" not in doc.layers: doc.layers.add("TUNEL", color=4)
+for x in list(np.arange(0.05, 3.0, 0.25)) + [V14.CT.x_fin() - 0.01]:      # A3-192: secciones del vacio del tunel (capa TUNEL; no modifican SECCIONES del casco)
+    for lado in (+1, -1):
+        Q = V14.CT.vacio_poly(float(x), lado)
+        if len(Q) >= 3: pl([(float(x), q[0], q[1]) for q in Q], "TUNEL", close=True)
 for xx_ in (0, p.Lw): pl([(xx_, 0, 0), (xx_, 0, 3.8)], "PERPENDICULARES")
 pl([(-0.5, 0, 0), (c.x_top + 0.5, 0, 0)], "PERPENDICULARES")
 doc.saveas(os.path.join(OUT, "casco_3d.dxf"))

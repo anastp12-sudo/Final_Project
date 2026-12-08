@@ -62,6 +62,7 @@
 | F58 | `F58_C3_proveedores_chapas_perfiles_aluminio.md`: Aluar (sin 5083), Uddeholm/voestalpine 5083 placa, Hydro Njordal H116 y catálogo de perfiles; Alumet/Metalcoinc/Aleris NV | Catálogos | C3.4 |
 | F59 | `F59_C3_soldadura_aluminio_MIG_TIG_simbologia.md`: AWS D3.7 Tablas 7-8, rellenos 5183/5356/5556, ISO 2553 | Procedimiento (V-extracto) | C3.5, C3.13 |
 | F60 | `F60_C3_ejemplos_estructura_lanchas_aluminio.md`: Tosun (RINA HSC, fórmulas), LR pilot craft, Kasten | Modelo | C3.11 |
+| F62 | `F62_Ana_carta_H5099_Hs_y_rosas_viento_Santa_Cruz.md`: carta H-5099 con isolíneas Hs 1,00-2,75 m (litoral; Bahía Blanca ≈ 1,0-1,25 m; RdlP exterior ≈ 1,0-1,5 m; RdlP interno fuera de carta), profundidades; rosas de viento Santa Cruz (fuera de zona, ilustrativo); fuente/período/percentil NO confirmados | Imagen de Ana (V lectura, fuente original NV) | C0.1, C1.12, C3 (cargas) |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
 Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F50 agregadas; F45–F50 para C2).

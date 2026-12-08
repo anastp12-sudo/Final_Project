@@ -2,13 +2,14 @@
 Corre desde calculos/agente3:  python3 c1_122_aberturas.py -> salida_c1/aberturas.csv, aberturas.txt
 Coordenadas de arreglo_general.json (v13): x desde Ppp(+proa), y + estribor, z desde linea base; z_inf = cota del borde INFERIOR de la abertura (umbral/brazola ya sumado).
 Clase: E = tapa estanca con junta (4.5 Ord. 4-17); W = estanca a la intemperie (puerta/ventana con manigueta); F = vidrio fijo; N = no estanca (ventilacion: punto de inundacion);
-'FALTA' = abertura necesaria que el AG v13 NO define (se propone, sin aplicar). El angulo es PRELIMINAR (volumen constante, asiento fijo +0,217 gr, plena carga v13, sin superficie libre ni libre trimado):
+'FALTA' = abertura necesaria que el AG NO define (se propone, sin aplicar). El angulo es PRELIMINAR (volumen constante, asiento fijo +0,217 gr, plena carga v13, sin superficie libre ni libre trimado):
 el calculo oficial es de A4 (C1.3.1/C1.3.3, libre trimado)."""
 import os, sys, math, json, csv
 import numpy as np
 from scipy.optimize import brentq
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from casco import Casco
+import c0_v14 as V14      # A3-192 (v14): volumenes con el vacio del tunel
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "salida_c1")
 c = Casco(); p = c.p; Lw = p.Lw
 AG = os.environ.get("AG_JSON", os.path.join(HERE, "salida_c04", "arreglo_general.json")); SUF = os.environ.get("AG_SUF", "")   # A3-134: AG_JSON=salida_c1/arreglo_general_c1.json AG_SUF=_c1
@@ -65,10 +66,10 @@ add('DESCARGAS_COSTADO', 'descargas sobre la flotacion (aguas grises/negras, sen
 add('CAJA_E1_E2_VENT', 'ventilacion de E1 (servo) y E2 (auxiliares con CO2)', float('nan'), float('nan'), float('nan'), float('nan'), float('nan'), None, None, 'FALTA', 'dato faltante A4/A3', 'E2 con CO2 fijo debe poder cerrarse; E1/E2 sin ventilacion definida')
 
 # ---- angulo preliminar (volumen constante, asiento fijo)
-asi = math.degrees(math.atan(0.074 / Lw)); T0 = 0.952; n = 81
+asi = math.degrees(math.atan(0.096 / Lw)); T0 = 0.9741; n = 81      # A3-192 (v14): C1 de A4-179 (Tpp 1,022 - Tpr 0,926 = +0,096 m; T en Lw/2 0,9741); v13: 0,074 / 0,952
 XS = np.linspace(0, c.x_top, n)
 def Vol(t, phi):
-    return float(np.trapezoid([c.area_sumergida(x, t, phi, asi)['area'] for x in XS], XS))
+    return float(np.trapezoid([V14.CT.area_sumergida(x, t, phi, asi)['area'] for x in XS], XS))      # casco CON vacio del tunel
 V0 = Vol(T0, 0.0)
 def Teq(phi):
     return brentq(lambda t: Vol(t, phi) - V0, -80.0, 10.0, xtol=1e-5)
@@ -87,8 +88,8 @@ def phi_inm(x, y, z):
 out = []
 def P(s=""):
     print(s); out.append(s)
-P("C1.2.2 Aberturas de inundacion descendente - AG v13 + faltantes (A3)")
-P(f"Referencia: plena carga v13 T(Lw/2) {T0} m, asiento +0,074 m (+{asi:.3f} gr), Delta 32,9 t (nabla {V0:.2f} m3); angulos PRELIMINARES (asiento fijo, sin libre trimado; el oficial es de A4).")
+P("C1.2.2 Aberturas de inundacion descendente - AG v14 (A3-192) + faltantes (A3)")
+P(f"Referencia: plena carga v14 (C1, A4-179) T(Lw/2) {T0} m, asiento +0,096 m (+{asi:.3f} gr), Delta 34,4 t (nabla {V0:.2f} m3, casco con vacio del tunel); angulos PRELIMINARES (asiento fijo, sin libre trimado; el oficial es de A4).")
 P(f"{'ID':20s} {'x':>11s} {'y':>11s} {'z_inf':>6s} {'brazola':>7s} {'cl':>5s} {'phi_E':>6s} {'phi_B':>6s}  clasificacion / nota")
 for r in rows:
     xs_, ys_ = (r['x0'], r['x1']), (r['y0'], r['y1'])

@@ -1,5 +1,5 @@
 """C0.4.6 punto 4: autonomia y combustible con la curva de potencia del Agente 4 (Savitsky acotado, geometria real; modulos de A4 importados, no editados).
-A3-118 (alineado con v13, A4-94; antes v12 A3-109): Delta/LCG/KG = plena carga modo SUMA (con vidrio 12+12) leidos de calculos/agente4/cierre_v13/salida/cierre_v13.txt; combustible util = suma de COMB_ES+COMB_BR de tanques_c04_A3.csv (4 315 L; tanque x 2,5-5,15 m).
+A3-192 (alineado con v14, A4-179): Delta/LCG/KG = plena carga C1 modo SUMA (con vidrio 12+12) leidos de calculos/agente4/cierre_v14/salida/condiciones_v14.json (V14C); cadena de potencia = la de C0 (eta_o 0,58): SOLO ORDEN DE MAGNITUD y curvas relativas; el valor de diseno a 21 kn es el de A4-176 (11,77 L/MN; 367/306 MN). Antes A3-118 (v13, A4-94); combustible util = suma de COMB_ES+COMB_BR de tanques_c04_A3.csv (4 315 L; tanque x 2,5-5,15 m).
 L/MN(V) = P_B,serv(V) * sfoc(V) / rho_gasoil / V.  P_B,serv incluye margen de servicio 15 % (mar) sobre P_B de calma.
 sfoc(V): 0,215 kg/kWh a 21 kn (A4-04) con penalidad por carga parcial [EST, sin curva de fabricante en fuentes/]: +5 % por debajo del 60 % de MCR.
 Reproducir: cd calculos/agente3 && python3 c04_autonomia.py"""
@@ -15,11 +15,11 @@ def P(*a):
     s = " ".join(str(x) for x in a); print(s); L.append(s)
 RHO_GO, MCR = 0.85, 1102.0   # A3-88: 2 x 551 kW (cierre v10)
 LUTIL = sum(float(r["V_util_L"]) for r in csv.DictReader(open(os.path.join(OUT, "tanques_c04_A3.csv"))) if r["tanque"].startswith("COMB"))
-_t = open(os.path.join(A4, "cierre_v13", "salida", "cierre_v13.txt"), encoding="utf-8").read()
-_l = [x for x in _t.splitlines() if x.startswith("Plena carga")][0]   # A3-118: v13 (A4-94)
-W, LCG, KG = (float(re.search(p, _l).group(1)) for p in (r"Delta ([\d.]+) t", r"LCG ([\d.]+) m", r"KG ([\d.]+)"))   # plena carga v7 SUMA
+import json
+_c1 = json.load(open(os.path.join(A4, "cierre_v14", "salida", "condiciones_v14.json"), encoding="utf-8"))["V14C"]["C1"]      # A3-192 (v14): plena carga C1 de A4-179 (motor real, tunel, helices, corrimientos)
+W, LCG, KG = _c1["W"], _c1["LCG"], _c1["KG"]
 d0 = replace(OPCION_B_21M, T=1.55, eta_o=0.58, margen_servicio=0.15, margen_rosca=0.15, b=5.15, beta=19.14, eps_eje=9.9, eta_G=0.97)
-P(f"Base (v13 plena carga SUMA, casillaje 1,4 t, casco 12,5 t, con vidrio 12+12): Delta {W} t, LCG {LCG} m, KG {KG} m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util {LUTIL:.0f} L")
+P(f"Base (v14 plena carga C1 SUMA, casillaje 1,4 t, casco 12,5 t, con vidrio 12+12): Delta {W} t, LCG {LCG} m, KG {KG} m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util {LUTIL:.0f} L")
 P(f"{'V kn':>5s} {'Cv':>5s} {'tau':>5s} {'R kN':>6s} {'PE kW':>6s} {'PB serv':>7s} {'%MCR':>5s} {'sfoc':>6s} {'L/h':>6s} {'L/MN':>6s} {'aut. total MN':>13s} {'aut. c/res.20 %':>15s} {'t 350 MN h':>10s} {'comb. 350 MN L':>14s} {'reserva 350 MN %':>16s}")
 rows = []
 for V in (21.0, 19.0, 17.0, 16.0, 15.5, 15.0, 14.0):

@@ -1954,3 +1954,50 @@ Validación: sin túnel C1 da T 0,9517 / asiento +0,198° (A4: 0,9517 / 0,198). 
 Pido a A4: (1) **ratificar o corregir** la tabla S1/T6 (revisé A4-172/173 con mi módulo: Keller y geometría coinciden; ver objeciones); (2) **recalcular el costo del túnel** con eje expuesto 2,44 m (no 1,3 m) y rampa 1,12 m / longitud 2,97 m; (3) decidir d/D 3 % vs 4 % y α 12° vs 15°; (4) ratificar elevar el motor 0,03 m y aceptar el asiento +3,2 cm (o compensar 2,7 t·m); (5) dimensionar en C3 el arco/rails/zapata/limera con los esquemas v5. **Tras la ratificación aplico C0/C1** (`arreglo_general`, `valores_finales`, hidrostáticas con `CascoTunel`). Estado de A3-187…191: **propuesta** (esperando A4); si A4 objeta, ronda 2 y, de persistir, se eleva con ambas cifras.
 ### Pedidos al Agente 2
 D16 MH: ancho real del cárter e inclinación máxima de instalación (proa abajo); masa de hélice Ni-Al Z 5 D 1,00 (ficha); texto de Gerr (túneles/pockets, Tabla 7-1, ángulos de entrada) y de Ellis-Alder (F25) para validar el techo ≤ 12°, la rampa y los spray rails [hoy NV]; diagrama de Burrill/Gawn.
+
+# Ronda A3-192…197 (2026-12-08): revisión del cierre v14 de A4 (A4-174…180) y aplicación a C0/C1 — Ana autorizó cambiar C0 y C1 directamente
+Scripts: `calculos/agente3/c2_192_revision_a4_v14.py` (→ `salida_c2/revision_a4_v14_192.{txt,json}`, ~10 s), `c0_v14.py` (módulo común), `c2_192_esquemas_v14.py`, y los scripts de C0/C1 modificados (ver `equipo/registro_cambios_v14.md`, tabla archivo / qué cambió / por qué). Sin regresiones nuevas (R² n/a: geometría, hidrostática, sumas de pesos). Todo lo de propulsión/autonomía es **referencia / orden de magnitud** (serie B, Keller, penalidad del túnel [EST]).
+
+## Debate con Agente 4 (A3-192…) — mi revisión de A4-174…180 (ronda 1)
+## A3-192 | Ratificación del cierre v14 — estado: **ratifico A4-174…179 con 1 objeción (A3-193) y 2 observaciones**; el resto «acordada con Agente 4» cuando A4 ratifique mi A3-193
+Recalculé con `casco.py` + `CascoTunel` (n = 801; A4 leído solo en lectura):
+| Verificación (R = reproducido) | A3 | A4 | Veredicto |
+|---|---|---|---|
+| Túnel d/D 4 %/α 12°: D_t, hub, cielo, ε, ψ | 1,080; 0,2299; 0,7699; 7,330°; 11,32° | idem | R |
+| x_fin / rampa / vacío / A_fondo quitado | 2,995 / 1,145 m / 0,4286 m³ / 4,163 m² | 2,99 / 1,14 / 0,429 / 4,16 | R |
+| Salida del eje / L_exp | x 3,66 / 2,379 m | 3,66 / 2,38 | R |
+| Huelgo punta–techo (3D, malla modificada) | 0,0415 m (disco inclinado 7,3°) | 0,040 nominal | R; con tolerancia ±0,010 m: 20–33 % del huelgo (con 3 %: 25–50 %) ⇒ **4 % justificado** |
+| C1: T / asiento / Tpp / Tpr / KMt / GMc | 0,9741 / +9,6 cm / 1,022 / 0,926 / 4,649 / 2,882 | idem | R (dif < 0,1 mm y < 0,1 cm) |
+| L0, C5, C7, E3-C5 (T, asiento, KMt, GMc) | 0,9070 −1,5; 0,9401 −5,6; 0,9182 −5,7; 0,9448 −10,9 | idem | R |
+| Δ C1 = 32,908 + 1,301 + 0,195 | 34,404 t | 34,404 | R |
+| R a 21 kn (Savitsky acotado, `potencia`) | 40,3 kN / P_E 436 kW / τ 3,99° (valores_finales) | 40,33 / 436 / 3,99 | R |
+| Margen de MCR = 1,15 × 1 102 / 1 118 − 1 | 13,4 % | 13,4 % | R |
+| Autonomía = 4 315 / 11,77 | 366,8 / 305,6 MN (+1,9 % sobre 360) | 367 / 306 | R (aritmética; el L/MN de A4 NO lo recalculé: cadena η_o/serie B) |
+| Keller K 0,2 (T 24,68 kN, h 0,378 m, pv 1 704 Pa) | 0,868 (T +5 %: 0,902 > 0,90) | 0,872 / 0,906 | R (≈ 0,004 por pv); sin margen si T +5 % |
+| Arco 2φ·Z/360 | Z 5: 1,26; Z 4: 1,01 | 1,27 / 1,01 | R; Z 4 descartado |
+**Ratifico** (estado «acordada con Agente 4» salvo lo marcado): (1) **d/D 4 %** (tolerancia: ±0,010 m es 25 % de 0,040 y 50 % de 0,020); (2) **α 12°**; (3) **motor +0,03 m** (A3-190; sin elevar el huelgo cárter–forro es −0,007 m); (4) hélice D 1,00 Z 5 Ae/A0 0,90 P/D 1,076 770 rpm como **referencia**; (5) MCR 1 118 kW (13,4 % < 15 % interno; 4.11 cumple), autonomía 367/306 MN **cumple por +1,9 %** (0,8 % con la cota de A4: es el punto más justo del proyecto, no hay palanca de diseño en C0 salvo peso/casco real); (6) tabla v14 A4-178 y lista A4-179 (hidrostática reproducida); (7) **fondeo móvil a x 18,2**: es el centro físico del desglose [EST] (0,15 × 19,3 + 0,15 × 18,4 + 0,10 × 16,1)/0,40 = 18,16 y la caja de cadenas (x 18,2–19,0) existe; A4-92 lo había dejado en 16,0 por prudencia, y ya no hay razón.
+**Observaciones:** (a) las cifras «sin corrimientos» de A4-174 pto 5 y A4-178 C0-04 (+11,5 / +12,1 / −4,5 cm) no coinciden con `a4_174.txt` V14 (+11,2 / +11,9 / −3,9 cm para C1/C2/C5); sin consecuencia, pero conviene corregir el texto. (b) **Con v14 se pierde el objetivo blando |LCG−LCB| ≤ 1 % Lw en plena carga** (−1,27 % Lw; v13 −0,90 %); el criterio duro (asiento ≤ 0,5°) se cumple con holgura (0,28° = 9,6 cm; extremo E3-C5 −0,32°). No lo corrijo con lastre (A4-174 pto 5: 1,1 t·m sin lugar natural); lo dejo declarado.
+
+## A3-193 | Objeción: equipos de seguridad a x 16,0, no 17,0 — estado: propuesta (A4 ratifica; efecto +0,3 cm de asiento)
+A4-174 pto 5 y A4-178 C0-15 llevan los 0,275 t de seguridad de x 15,0 a **17,0**. Calculé el volumen útil del pañol E5 (módulo de estribor x 14,2–17,8, y 0,45–1,0, z 1,0–1,8, forro 0,03 m, chaflán p_c 1,3): 1,50 m³ con **centroide en x 15,92**; a proa de x 17,0 hay solo 0,28 m³ (19 %). Además el grupo incluye la balsa (0,14 t, RAFT x 14,6–16,0, centro 15,3): x 17,0 exigiría el resto (0,135 t) en x ≈ 18,8 (caja de cadenas). **No es defendible; adopto 16,0** (centro del pañol). Efecto: LCG C1 −0,008 m respecto de A4, asiento C1 **+9,9 cm** (A4 +9,6; sin ningún corrimiento +11,2), todos los criterios iguales. **Pedido a A4:** re-correr `a4_174` con `seg_x = 16,0` (el resto de A4-179 se mantiene a ±0,5 cm). Postura de A4 si no acepta: 17,0 con la nota «centroide de pañol ≤ 16,3 m».
+
+## A3-194 | Aplicación de v14 a C0 — estado: **aplicada por autorización de Ana; pendiente de revisión de A4 (pesos/centros) y de A7**
+Detalle archivo por archivo en `equipo/registro_cambios_v14.md`. Resultado (cadena A3: arreglo + tanques de A4, casco con vacío, n = 801; entre paréntesis A4-179):
+| Cond. | Δ t | LCG m | KG m | T m | asiento cm por popa | Tpp / Tpr | KMt | GMc |
+|---|---|---|---|---|---|---|---|---|
+| Plena (C1) | 34,405 (34,404) | 8,188 (8,184) | 1,761 (1,768) | 0,974 (0,974) | 10,0 (9,6) | 1,021 / 0,927 | 4,646 | 2,885 (2,882) |
+| Salida (C2) | 33,981 (33,980) | 8,177 (8,173) | 1,775 (1,782) | 0,968 (0,968) | 10,7 (10,3) | 1,018 / 0,918 | 4,649 | 2,874 (2,870) |
+| Llegada 10 % (C5) | 30,731 (30,731) | 8,655 (8,650) | 1,806 (1,814) | 0,940 (0,940) | −6,0 (−5,6) | 0,911 / 0,969 | 4,318 | 2,506 (2,501) |
+Diferencias A3 − A4 (LCG +0,004…0,005, KG −0,007…−0,008): las de v13 (mi cadena usa los centros del arreglo; v13: LCG +0,013, KG −0,007) más el corrimiento de seguridad. **Cumple** (verificaciones_c04.csv): pasillos de 0,70 m y 1,10 m (sin cambio); escapes E3/E4/E2 (2 vías independientes); **evacuación** central 125,4 s, pesimista 174,9 s ≤ 180 s (margen 5,1 s, igual que v13: la cabina/alojamiento no cambian); habitabilidad (altura libre, ventilación, cocina/toilette) sin cambio; huelgo punta–techo 0,042 m; cielo del túnel 0,124 m bajo C7 (≥ 0,05); motor–BH2 1,00 m; servos E1 (nuevos y ±0,85…1,65) a 0,70 m del pasillo (R6e cumple). Las filas «falta dato/aceptadas» son las 12 de v13 (sin cambio). Eje: ε 7,33°, ψ 11,32°; arbotante x 1,875; bocina/pasacasco **x 3,66** (el x 4,416 de P1b es sin túnel y queda superado; A3-190 daba 3,64: la diferencia es d/D 3 % → 4 %); BH1 recortado (cielo z 0,770, techo+perfiles 0,87 bajo el piso z 1,00), BH2 con prensaestopas z 0,77 (0,07 m sobre el piso de E3; 0,13 m bajo el de E2). Tapa del motor–viga 0,18 m (v13 0,21 m: −0,03 m por la elevación; «falta dato»: se retira por el parche). Hidrostáticas con vacío en `salida_c03/` (offsets idénticos; v13 en `*_sin_tunel.csv`). Esquemas C2 finales: `C2_01/02/03_*_v14.{png,dxf}`.
+
+## A3-195 | C1 v14 preparado — estado: propuesta; **A4 corre el motor y `c1_salida`**
+Hecho por A3: `arreglo_general_c1.json` regenerado desde el AG v14; aberturas (ángulos preliminares con T 0,9741, asiento +9,6 cm, casco con vacío), francobordo/marcas con Tpp/Tpr v14, compartimientos con el vacío restado (E1 −0,35 m³, E2 −0,08 m³ a cubierta; A4-177: −0,34/−0,072: coinciden), esquemas C1. **A4 debe regenerar** (condiciones numéricas): hidrostáticas/KN y GZ con `calculos/agente3/c0_v14.py` (`CT`, `hid`, `equilibrio`), `c1_condiciones_items.csv`, K1–K9, ángulos de inundación (borde de cubierta ≈ −0,7° [EST]), con `seg_x = 16,0` si ratifica A3-193; luego A3 re-corre `c1_121/128/145`; A7 corre los 2 × 13 casos de avería (E1+E2 estimado Tpp ≈ 1,76 m [EST]). No toqué nada de A4.
+
+## A3-196 | Honestidad / riesgos (v14)
+(1) Autonomía 367/306 MN vs 360: +1,9 % (+0,8 % con la cota de A4): único punto justo; depende de η_o de la serie B, del costo del túnel (±1 % de R [EST]) y de la masa del motor [NV]. (2) Margen de MCR 13,4 % < 15 % interno. (3) Keller sin margen si el empuje sube 5 %. (4) Límite de inclinación del D16 MH (motor −2,67° proa abajo) y ancho de cárter: [NV], pedido a A2 (sin respuesta). (5) Peso del túnel/hélices [EST ±30 %]. (6) Objetivo blando LCG−LCB ≤ 1 % Lw perdido (A3-192 b). (7) Evacuación pesimista 174,9 s: margen 5,1 s [EST]. (8) El vacío del túnel en hidrostática: para T < 0,77 m Awp/KMt/MTC de las tablas son aproximados (el vacío toca la flotación); todas las condiciones de servicio están sobre 0,88 m.
+
+## A3-197 | Resumen para Ana
+Ratifico v14 (geometría y hidrostática de A4 reproducidas al 0,1 mm); una objeción menor (seguridad x 16,0); C0 y C1 aplicados y verificados (pasillos, escapes, evacuación ≤ 180 s, habitabilidad sin cambio); A4 corre el motor de C1 y A7 la avería. Registro de cambios: `equipo/registro_cambios_v14.md`.
+
+### Pedidos al Agente 2
+Sin cambios: inclinación máxima y ancho de cárter del D16 MH; masa de hélice Ni-Al Z 5 D 1,00; diagrama de Burrill/Gawn y K de Keller bihélice; Gerr Tabla 7-1/texto de túneles; curva de par/rating continuo del D16 MH.

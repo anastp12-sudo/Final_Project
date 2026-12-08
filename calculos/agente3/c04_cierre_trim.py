@@ -10,7 +10,10 @@ from scipy.optimize import fsolve
 HERE = os.path.dirname(os.path.abspath(__file__))
 A4 = os.path.join(HERE, "..", "agente4")
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(A4, "tanques")); sys.path.insert(0, A4)
-from tanques import casco                      # noqa: E402  (A4, usa casco.py de A3)
+import tanques as _TKM                         # noqa: E402  (A4, usa casco.py de A3)
+import c0_v14 as V14                           # noqa: E402  A3-192 (v14): casco CON el vacio del tunel (CascoTunel); casco.py sin cambios
+_TKM._CASCO = V14.CT                           # el modulo de tanques de A4 (solo lectura) toma el casco con tunel: geometria de tanques identica (el vacio solo existe a x < 3 m, a z < 0,77 m)
+from tanques import casco                      # noqa: E402
 import layout_A4 as LA                         # noqa: E402
 LA.TF_X2 = 5.15; LA.LUTIL_COMB = 4315.0; LA.V_GEOM_COMB = LA.LUTIL_COMB / 1000 / (LA.F_ESTR * (LA.LLEN - LA.INUTIL))   # A3-83 (A4-53/59): tanque v9 4 315 L (x 2,5-5,15), mismo override que A4 (cierre_v9.py)
 OUT = os.path.join(HERE, "salida_c04")
@@ -22,7 +25,7 @@ RESID = ["AGUAS_NEGRAS", "AGUAS_GRISES", "ACEITE_SUCIO", "SENTINAS_LODOS"]
 ROSCA_KEYS = ['casco', 'superestructura', 'maquinaria_motores_y_reductores', 'maquinaria_lineas_helices_timones', 'sistemas_electricos',
               'sistemas_tuberias_y_fluidos', 'sistemas_gobierno_y_contra_incendio', 'sistemas_ventilacion_HVAC', 'habilitacion_butacas_y_acomodacion',
               'equipo_navegacion_comunicaciones', 'equipo_cubierta_fondeo_defensas', 'margen_de_diseno', 'alojamiento_cocina_toilette']
-ROSCA_V10 = 27.112   # A3-118 (v13): rosca del cierre v13 de A4 (A4-94: 27,112 t, casillaje 1,4 t, margen 15 % SUMA). Antes 28.782 (v12).   # A3-100: rosca v11 de A4 (A4-72, cierre_v11: 28,694 + 0,089 t de los 15 ajustes de A3-98 con margen 15 % SUMA), casco 12,5 t (nombre de variable historico)
+ROSCA_V10 = 28.609   # A3-192 (v14, A4-174/179 L0): rosca 27,112 + motor real 1,10 + tunel 0,161 + helices 0,040 + margen 15 % SUMA 0,195 = 28,609 t (nombre de variable historico). Antes A3-118 (v13): 27,112: rosca del cierre v13 de A4 (A4-94: 27,112 t, casillaje 1,4 t, margen 15 % SUMA). Antes 28.782 (v12).   # A3-100: rosca v11 de A4 (A4-72, cierre_v11: 28,694 + 0,089 t de los 15 ajustes de A3-98 con margen 15 % SUMA), casco 12,5 t (nombre de variable historico)
 VIDRIO = ('parabrisas_vidrio_12+12', 0.30, 12.9, 0.0, 4.4, 0.0)
 PERS = ["personas y equipaje (11)", "equipos de seguridad removibles"]
 VIV = "viveres"
@@ -56,9 +59,7 @@ def condicion(D, TK, nombre, fc, fr):
 
 def equilibrio(W, lcg):
     V = W / RHO
-    def f(z):
-        r = c.volumen(z[0], 0.0, z[1], n=121); return [r["V"] - V, r["LCB"] - lcg]
-    s = fsolve(f, [0.98, 0.0], xtol=1e-7); return float(s[0]), float(s[1])
+    return V14.equilibrio(W, lcg, (0.97, 0.2))      # A3-192: hidrostatica con el vacio del tunel y n = 801 estaciones (n = 121 sobrestima el asiento 0,6 cm, A4-174); (T en Lw/2, asiento en grados)
 
 CONDS = [("Plena carga de diseno (consumibles 100 %, residuos 100 %)", 1.0, 1.0), ("Salida (consumibles 100 %, residuos 0 %)", 1.0, 0.0),
          ("Media carga (consumibles 50 %, residuos 50 %)", 0.5, 0.5), ("Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)", 0.25, 1.0),
@@ -68,7 +69,7 @@ def evaluar(D, TK, verbose=True):
     res = []
     for nm, fc, fr in CONDS:
         cd = condicion(D, TK, nm, fc, fr)
-        T, th = equilibrio(cd["W"], cd["LCG"]); h = c.hidrostaticas(T, RHO, asiento_deg=th); h0 = c.hidrostaticas(T, RHO)
+        T, th = equilibrio(cd["W"], cd["LCG"]); h = V14.hid(T, th); h0 = V14.hid(T, 0.0)
         gm = h["KMt"] - cd["KG"]; gmc = gm - cd["FSM"] / cd["W"]
         cd.update(T=T, th=th, Tpp=T + (Lw / 2) * np.tan(np.radians(th)), Tpr=T - (Lw / 2) * np.tan(np.radians(th)), LCB0=h0["LCB"], dif=cd["LCG"] - h0["LCB"],
                   trim_cm=cd["W"] * (cd["LCG"] - h0["LCB"]) / h0["MTC"], KMt=h["KMt"], GM=gm, GMc=gmc, MTC=h0["MTC"])
@@ -82,8 +83,9 @@ if __name__ == "__main__":
     L = []
     def P(*a):
         s = " ".join(str(x) for x in a); print(s); L.append(s)
-    h = c.hidrostaticas(0.98, RHO)
-    P(f"Casco: casco_params.json; LCB(T 0,98) = {h['LCB']:.3f} m = {h['LCB_Lw']:.4f} Lw; Delta {h['Delta']:.3f} t; KMt {h['KMt']:.3f} m; MTC {h['MTC']:.3f} t m/cm")
+    h = V14.hid(0.98, 0.0)
+    h["LCB_Lw"] = h["LCB"] / Lw; h["Delta"] = h["V"] * RHO
+    P(f"Casco CON tunel (A3-192, v14): casco_params.json + vacio del tunel; LCB(T 0,98) = {h['LCB']:.3f} m = {h['LCB_Lw']:.4f} Lw; Delta {h['Delta']:.3f} t; KMt {h['KMt']:.3f} m; MTC {h['MTC']:.3f} t m/cm")
     P(f"Tanques de A4 (layout_A4.construir_A3) sobre zonas de {os.path.relpath(LA.RUTA_A3, HERE)}")
     cp = D["centros_propuestos_t"]; ros = [(k, cp[k]['peso_t'], cp[k]['x'], cp[k]['z']) for k in ROSCA_KEYS]
     Wr = sum(r[1] for r in ros); P(f"Rosca (sin vidrio 12+12: +0,30 t en x 12,9 z 4,4, sumado en las condiciones) {Wr:.3f} t: LCG {sum(r[1]*r[2] for r in ros)/Wr:.3f} m ({sum(r[1]*r[2] for r in ros)/Wr/Lw:.4f} Lw), KG {sum(r[1]*r[3] for r in ros)/Wr:.3f} m")

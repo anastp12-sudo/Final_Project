@@ -22,6 +22,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon
 import casco as C
+HERE_A4 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agente4')
+import c0_v14 as V14      # A3-192: parametros v14 (tunel parcial, ejes paralelos, motor +0,03 m); casco.py sin tunel
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'salida_c04')
 os.makedirs(OUT, exist_ok=True)
@@ -57,8 +59,8 @@ def vol_zona(x0, x1, ylo, yhi, zlo, zhi, nx=41, nz=70, t=0.03):
 # Frames cada 0,5 m. Mamparos estancos (plan: ver A3-24).
 MAMP = [  # id, nombre, x, funcion
     ('BH0', 'Espejo (Ppp)', 0.0, 'cierre de popa'),
-    ('BH1', 'Mamparo de local de servomotor/timones', 2.0, 'estanco'),
-    ('BH2', 'Mamparo de popa de sala de maquinas', 5.5, 'estanco (pasaje de ejes con prensaestopas)'),
+    ('BH1', 'Mamparo de local de servomotor/timones', 2.0, 'estanco; recortado por los 2 tuneles (cielo z 0,770; techo del arco + perfiles hasta z 0,87 bajo el piso z 1,00) con pasaje de eje a z 0,32 (A3-190)'),
+    ('BH2', 'Mamparo de popa de sala de maquinas', 5.5, 'estanco (pasaje de ejes paralelos y +-1,10 con prensaestopas a z 0,77, v14)'),
     ('BH3', 'Mamparo de proa de sala de maquinas', 10.0, 'estanco + puerta/escotilla no requerida'),
     ('BH4', 'Mamparo de proa del local de servicios', 14.0, 'estanco'),
     ('BH5', 'Mamparo de colision', 18.0, 'estanco, sin aberturas bajo cubierta'),
@@ -95,14 +97,14 @@ LIBRE_MIN_ESC = 1.90   # libre vertical minimo sobre cada peldano (practica 1,90
 def zh(x, y):
     """cota z del fondo del casco (forro) a la distancia y de crujia en la seccion x"""
     return zk(x) + (zc(x) - zk(x)) * min(abs(y), hc(x)) / hc(x)
-X_PR, Y_PR = 1.30, 1.75       # centro de helice (y reducido de 1,90 a 1,75: menor toe-out y fondo mas bajo => helice mas sumergida)
-DPROP = 0.90                  # A3-48 / A4-30,32: D 0,90 m, Z=5, ~850 rpm (antes 0,85 m); [EST] C2 lo fija con el diagrama del fabricante
-Z_PR = 0.152                  # A3-59 (A4-40/42, P7): hub z 0,152 m => huelgo punta-casco 3D 0,18 m = 0,20 D (Gerr F19: 0,15-0,20 D); v7 tenia 0,215 (0,123 m 3D = 0,137 D: NO cumplia)
-CLEAR_HEL = zh(X_PR, Y_PR) - Z_PR - DPROP / 2     # luz vertical casco-pala resultante (m)
+X_PR, Y_PR = V14.X_HUB, V14.Y_EJE   # A3-192 (v14): EJES PARALELOS a crujia, helice en (1,30; +-1,10) dentro de un TUNEL parcial (antes y 1,75 con toe-out). v13: centro de helice (y reducido de 1,90 a 1,75: menor toe-out y fondo mas bajo => helice mas sumergida)
+DPROP = V14.D_PROP          # A3-192 (v14): D 1,00 m Z 5 (A4-175); v13: 0,90 m.             # A3-48 / A4-30,32: D 0,90 m, Z=5, ~850 rpm (antes 0,85 m); [EST] C2 lo fija con el diagrama del fabricante
+Z_PR = V14.HUB              # A3-192 (v14): hub z 0,2299 m (tunel d/D 4 %, p 15 %: zfondo(1,30;1,10) + (0,15-0,5) D_t); v13: 0,152.             # A3-59 (A4-40/42, P7): hub z 0,152 m => huelgo punta-casco 3D 0,18 m = 0,20 D (Gerr F19: 0,15-0,20 D); v7 tenia 0,215 (0,123 m 3D = 0,137 D: NO cumplia)
+CLEAR_HEL = V14.TUN.crown - Z_PR - DPROP / 2     # A3-192: luz vertical techo del tunel-punta de pala (m); v13: casco-pala
 X_FL, Y_FL = 6.5, 1.10        # A3-59: brida de salida del reductor (extremo de popa del conjunto) 6,0 -> 6,5 m (A4-42 recomienda 7,0: deja 0,50 m a BH3 < 0,6 m de servicio); y del eje de cada motor
 MOT = dict(L=2.5, W=1.10, H=1.45, dx0=X_FL, kw=520, SUMP_W=0.60, SUMP_H=0.55)   # clase Scania DI13 / Volvo D16 + ZF 665 [EST: 2,3-2,6 m con reductor]; SUMP_H = eje cigueñal sobre fondo del carter [EST]
 # el fondo del carter (ancho 0,60 m) debe quedar sobre el forro: z_carter >= zh(x, y_ext_carter) + 0,05 en todo x del motor
-LIFT_CAJA = float(os.environ.get('A3_LIFT', '0.08'))   # A3-88 (A4-70 opcion A): subida de la caja motor-reductor sobre la base minima del carter (0,619 m) para librar el forro en la esquina externa |y| 1,65
+LIFT_CAJA = float(os.environ.get('A3_LIFT', str(0.08 + V14.LIFT_V14)))   # A3-88 (A4-70 opcion A): subida de la caja motor-reductor sobre la base minima del carter (0,619 m) para librar el forro en la esquina externa |y| 1,65
 Z_CARTER = max(zh(x, Y_FL + MOT['SUMP_W'] / 2) for x in np.linspace(X_FL, X_FL + MOT['L'], 30)) + 0.05 + LIFT_CAJA
 Z_CIG = Z_CARTER + MOT['SUMP_H']          # eje del cigueñal
 DROP_ANG = float(os.environ.get('A3_DROP', '0.38'))               # A3-88: 0,30 -> 0,38 m con la caja subida 0,08 m (A4-70 A), eje eps 7,8 grados sin cambio [NV: confirmar con ZF; si solo 0,30: eps 8,7, psi +0,5 grados, -0,2 % eta]; A3-59 (A4-42): 0,22 -> 0,30 m; descenso del eje de salida de un reductor angular (down-angle) respecto del cigueñal [EST 0,20-0,30 m; confirmar ZF/fabricante]
@@ -120,15 +122,17 @@ eng_x = (X_FL, X_FL + MOT['L'])
 def eje_z(x): return Z_PR + math.tan(math.radians(EPS)) * (x - X_PR)
 def eje_y(x): return Y_PR + (Y_FL - Y_PR) * (x - X_PR) / (X_FL - X_PR)
 # punto de salida del eje por el fondo del casco
-xs_ = np.linspace(X_PR, X_FL, 500)
+xs_ = np.linspace(X_PR, X_FL, 5201)
 sal = None
 for x in xs_:
     zhf = zk(x) + (zc(x) - zk(x)) * eje_y(x) / hc(x)
     if eje_z(x) >= zhf: sal = x; break
 x_exit = sal
-p('salida del eje por el fondo en x = %.2f m (eje z=%.2f); tramo expuesto %.2f m (soporte P-bracket/botella en x=2.4)' % (x_exit, eje_z(x_exit), x_exit - X_PR))
+p('salida del eje por el fondo en x = %.2f m (eje z=%.2f); tramo expuesto %.2f m desde el hub (arbotante en x %.3f sobre el techo del tunel, A3-190; zona cubierta por el tunel hasta x %.2f)' % (x_exit, eje_z(x_exit), x_exit - X_PR, X_PR + 0.58 * math.cos(math.radians(EPS)), V14.CT.x_fin()))
+X_ARB = X_PR + 0.58 * math.cos(math.radians(EPS))   # A3-190: arbotante a 0,58 m del hub (brazo 0,45 m sobre el techo del tunel)
+L_EXP = (x_exit - X_PR) / math.cos(math.radians(EPS))   # tramo de eje expuesto (m, a lo largo del eje)
 z_hull_prop = zk(X_PR) + (zc(X_PR) - zk(X_PR)) * Y_PR / hc(X_PR)
-clear_top = z_hull_prop - (Z_PR + DPROP / 2)
+clear_top = V14.TUN.crown - (Z_PR + DPROP / 2)      # A3-192: luz punta de pala - techo del tunel (v13: casco)
 tip_z = Z_PR - DPROP / 2
 T_TOT = 0.98 - tip_z      # calado total con helices
 cover = 0.98 - (Z_PR + DPROP / 2)
@@ -406,8 +410,8 @@ EQUIPOS = [
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
     dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.45, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15); A3-100 (A4-73a): cara de proa 3,54 -> 3,45 (fondo 0,81 m): 0,10 m a TAC_S (x 3,55); el huelgo de 0,64 m a BH1 no cambia
     dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.70, x1=3.50, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
-    dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=1.5, y1=2.3, z0=1.00, z1=1.60, esp='E1'),
-    dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-2.3, y1=-1.5, z0=1.00, z1=1.60, esp='E1'),
+    dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=0.85, y1=1.65, z0=1.00, z1=1.60, esp='E1'),
+    dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-1.65, y1=-0.85, z0=1.00, z1=1.60, esp='E1'),
     # A3-96: estiba en 3 modulos con pasillo central 0,90 m y pozo 0,90 x 0,60 bajo ESC_PP (v10: una caja y -1,0...1,0 sobre la escala)
     dict(id='PANOL_E5_E', nombre='Panol de proa (estachas, defensas) - modulo estribor', x0=14.2, x1=17.8, y0=0.45, y1=1.0, z0=1.00, z1=1.80, esp='E5', corte_casco=CORTE_E5),
     dict(id='PANOL_E5_B1', nombre='Panol de proa - modulo babor, a popa del pozo de ESC_PP', x0=14.2, x1=15.0, y0=-1.0, y1=-0.45, z0=1.00, z1=1.80, esp='E5'),
@@ -497,16 +501,17 @@ ver('Escape de cocina y toilette (evacuacion)', 'cocinero y usuario del toilette
     '>= 2 vias de escape de todo local con personas (analogia 4.6.2.5-6; HSC 4.7.12); evacuacion <= 180 s (4.6.2.11)', True)
 # ---- A3-59: huelgo punta-casco 3D (Gerr F19) y angulos eps/psi (definiciones de A4-40/41)
 _hub = np.array([X_PR, Y_PR, Z_PR]); _fl = np.array([X_FL, Y_FL, Z_FL]); _d = _fl - _hub; _L3 = float(np.linalg.norm(_d)); _u = _d / _L3
-EPS3 = math.degrees(math.asin(_d[2] / _L3)); PLAN = math.degrees(math.atan2(abs(_d[1]), _d[0])); TAU = 4.10   # TAU = trimado a 21 kn (A4-36)
+EPS3 = math.degrees(math.asin(_d[2] / _L3)); PLAN = math.degrees(math.atan2(abs(_d[1]), _d[0])); TAU = 3.99   # TAU = trimado a 21 kn (A4-175, v14; v13: 4,10)
 PSI = math.degrees(math.acos(math.cos(math.radians(EPS3 + TAU)) * math.cos(math.radians(PLAN))))
 _e1 = np.cross(_u, [0, 1, 0]); _e1 /= np.linalg.norm(_e1); _e2 = np.cross(_u, _e1)
 _gx_, _gy_ = np.meshgrid(np.arange(0.0, 3.2, 0.02), np.arange(0.0, 2.6, 0.01), indexing='ij')
 _gz_ = np.array([[zh(a, b) for b in _gy_[0]] for a in _gx_[:, 0]])
 _pts = [_hub + (DPROP / 2) * (math.cos(t) * _e1 + math.sin(t) * _e2) for t in np.linspace(0, 2 * math.pi, 90, endpoint=False)]
-CLEAR_3D = min(float(np.sqrt((_gx_ - p_[0]) ** 2 + (_gy_ - p_[1]) ** 2 + (_gz_ - p_[2]) ** 2).min()) for p_ in _pts)
-p('A3-59: eps(3D) %.2f grados (proyectado x-z %.2f); planta %.2f; psi = %.2f grados (tau %.2f); huelgo punta-casco 3D %.3f m = %.3f D (vertical %.3f m); cobertura %.2f D' % (EPS3, EPS, PLAN, PSI, TAU, CLEAR_3D, CLEAR_3D / DPROP, CLEAR_HEL, cover / DPROP))
-ver('Huelgo punta de pala - casco (Gerr, F19), medido 3D al fondo en V', '%.3f m = %.3f D (hub z %.3f; v7: 0,123 m = 0,137 D)' % (CLEAR_3D, CLEAR_3D / DPROP, Z_PR), '0,15-0,20 D = 0,135-0,18 m (Gerr F19 via A4-40; figura leida por A4, texto no verificado)', CLEAR_3D >= 0.15 * DPROP - 1e-3)
-ver('Inclinacion del eje eps (definicion A4-41: hub-brida vs horizontal) y psi (eje-flujo)', 'eps %.2f grados (3D) / %.2f (x-z); psi %.2f grados (tau 4,10, planta %.2f); v7: 8,9 / 15,2' % (EPS3, EPS, PSI, PLAN), 'eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia, A4-30)', EPS3 <= 10.0)
+CLEAR_3D = V14.huelgo_techo(DPROP, Z_PR, EPS3)      # A3-192: distancia punta-techo del TUNEL (malla modificada); sin tunel el mismo disco quedaria a CLEAR_3D_SIN del fondo
+CLEAR_3D_SIN = min(float(np.sqrt((_gx_ - p_[0]) ** 2 + (_gy_ - p_[1]) ** 2 + (_gz_ - p_[2]) ** 2).min()) for p_ in _pts)
+p('A3-192: eps(3D) %.2f grados (proyectado x-z %.2f); planta %.2f; psi = %.2f grados (tau %.2f); huelgo punta-TECHO del tunel (3D) %.3f m = %.3f D (vertical %.3f m; sin tunel el disco quedaria a %.3f m del fondo: el tunel es necesario); cobertura %.2f D' % (EPS3, EPS, PLAN, PSI, TAU, CLEAR_3D, CLEAR_3D / DPROP, CLEAR_HEL, CLEAR_3D_SIN, cover / DPROP))
+ver('Huelgo punta de pala - techo del TUNEL (v14; Blount F17 2.1: d/D 3-5 %), medido 3D contra la malla modificada', '%.3f m = %.3f D (D_t %.3f m, d/D nominal %.0f %%; hub z %.4f; sin tunel el mismo disco quedaria a %.3f m del fondo: < 0,15 D de Gerr F19, el tunel es NECESARIO); techo +-0,010 m de tolerancia' % (CLEAR_3D, CLEAR_3D / DPROP, V14.DT, 100 * V14.DD, Z_PR, CLEAR_3D_SIN), 'd/D >= 3 % (0,030 m) con +-0,010 m de tolerancia constructiva: huelgo nominal >= 0,040 m (A4-175; Blount F17 [NV texto]); fuera del tunel Gerr F19 0,15-0,20 D', CLEAR_3D >= 0.03 * DPROP + 0.010 - 1e-3)
+ver('Inclinacion del eje eps (definicion A4-41: hub-brida vs horizontal) y psi (eje-flujo)', 'eps %.2f grados (3D) / %.2f (x-z); psi %.2f grados (tau %.2f, planta %.2f); v13: 7,79 / 13,66 (hub y 1,75 con toe-out); v7: 8,9 / 15,2' % (EPS3, EPS, PSI, TAU, PLAN), 'eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia, A4-30)', EPS3 <= 10.0)
 def _box(q): return (q['x0'], q['x1'], q['y0'], q['y1'], q['z0'], q['z1'])
 def _ovl(a, b): return all(a[2 * i] < b[2 * i + 1] - 1e-9 and b[2 * i] < a[2 * i + 1] - 1e-9 for i in range(3))
 _tk = [(t['id'], (t['x0'], t['x1'], (-t['y_exterior_max'] if t['signo_banda'] < 0 else t['y_interior']) if t['id'][:2] != 'TS' else -t['y_exterior_max'],
@@ -518,7 +523,10 @@ _ov2 = [(a[0], b[0]) for i, a in enumerate(_eq) for b in _eq[i + 1:] if _ovl(a[1
 ver('Sin solapes entre equipos de E2/E3/E4', 'solapes: %s' % (_ov2 or 'ninguno'), 'sin interferencia', not _ov2)
 ver('Carter del motor dentro del casco', 'carter z=%.2f; forro en el borde exterior del carter z=%.2f (luz %.2f m)' % (Z_CARTER, zh_eng, Z_CARTER - zh_eng), 'fondo del carter >= forro + 0,05 m', Z_CARTER - zh_eng >= 0.049)
 ver('Inclinacion del eje', '%.1f grados (reductor %s; directo %.1f)' % (EPS, REDUCTOR, EPS_DIRECTO), '<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]', EPS <= 10.0)
-ver('Cobertura de helice (flotacion - punta superior)', '%.2f m = %.2f D' % (cover, cover / DPROP), '>= 0,5 D deseable (C2); riesgo de ventilacion', cover / DPROP >= 0.5)
+_C7 = json.load(open(os.path.join(HERE_A4, 'cierre_v14', 'salida', 'condiciones_v14.json')))['V14C']['C7']      # A3-192: condicion de calado minimo (C7) de A4-179
+_zw7 = _C7['T'] + (LW / 2 - X_PR) * math.tan(math.radians(_C7['asiento_deg']))                                    # flotacion sobre el hub en C7
+_cielo_c7 = _zw7 - V14.TUN.crown
+ver('Cobertura de helice: cielo del TUNEL bajo la flotacion (v14)', 'cielo z %.3f: %.3f m bajo la flotacion estatica de diseno (T 0,98) y %.3f m bajo la flotacion en el hub de C7 (T %.3f, asiento %+.1f cm, A4-179); la helice sin tunel tendria %.2f m = %.2f D de cobertura (v13 0,42 D)' % (V14.TUN.crown, 0.98 - V14.TUN.crown, _cielo_c7, _C7['T'], _C7['asiento_cm'], cover, cover / DPROP), 'cielo del tunel >= 0,05 m bajo la flotacion en la peor condicion (C7; A4-173/177) para evitar aire en el tunel; la cobertura 0,5 D de la regla de dedo [NV] no aplica con tunel (la pala trabaja dentro del tunel inundado)', _cielo_c7 >= 0.05)
 V_GEOM_TF = 2 * vol_zona(TF_X0, TF_X1, TF_YI, 3.2, 0.0, TF_Z1, nx=81, nz=400, t=0.0)[0]     # volumen geometrico (forro = limite exterior), como Espacio de A4
 V_UTIL_TF = V_GEOM_TF * 0.97 * (0.98 - 0.015)     # misma convencion de A4 (layout_A4: F_ESTR 0,97, llenado 0,98, inutil 0,015)
 ver('Combustible cabe en E2 (tanque final v9, A3-77)', '%.0f L utiles (geom. %.3f m3 x 0,97 x 0,965; x 2,5-5,15, y 1,87-3,20, z2 1,857)' % (1000 * V_UTIL_TF, V_GEOM_TF), '>= 4 315 L utiles (A4-53: 300 MN x 1,2 x 11,68 L/MN = 4 206 L + margen)', V_UTIL_TF * 1000 >= 4315 - 1)
@@ -654,8 +662,9 @@ ver3('MANT E3: prensaestopas de BH2 (lado E3)', 'eje en BH2: y %.2f, z %.2f = %.
      '>= 0,6 m de acceso a la prensa y al acople [EST]; sin trampa de agua bajo el piso', M['motor_BH2'] >= SERV and (z_bh2 - 0.70) >= 0.0)
 ver3('MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x %.2f)' % x_exit, 'en E2 el eje va %.2f m BAJO el piso (z %.2f vs 0,90); corredor exterior libre y %.2f..%.2f = %.2f m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]' % (0.90 - z_bh2, z_bh2, EQ['BAT_E'][3], TK['TF_E'][2], TK['TF_E'][2] - EQ['BAT_E'][3]),
      'acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica', (TK['TF_E'][2] - EQ['BAT_E'][3]) >= SERV)
-ver3('MANT E3: chumaceras / apoyos intermedios de la linea de ejes', 'eje de %.2f m (brida x %.2f -> helice x %.2f) con soporte solo en x 2,4 (P-bracket); no hay chumacera intermedia modelada' % (math.hypot(X_FL - X_PR, Y_FL - Y_PR) / math.cos(math.radians(EPS)), X_FL, X_PR),
-     'verificar vano maximo de la linea de ejes (C2) y ubicar chumacera accesible (>= 0,6 m)', 'falta dato')
+_Leje = (X_FL - X_PR) / math.cos(math.radians(EPS))
+ver3('MANT E3: chumaceras / apoyos intermedios de la linea de ejes (v14)', 'eje de %.2f m (brida x %.2f -> hub x %.2f), un solo eje recto por banda; apoyos: arbotante x %.2f (sobre el techo del tunel) - bocina/pasacasco x %.2f (salida del casco) - prensaestopa en BH2 x %.2f - brida x %.2f: luces %.2f / %.2f / %.2f m (= %.0f / %.0f / %.0f d de 0,105 m [NV]); sin chumacera intermedia en E3 (la linea queda apoyada en bocina y prensaestopa)' % (_Leje, X_FL, X_PR, X_ARB, x_exit, X_BH['BH2'], X_FL, x_exit - X_ARB, X_BH['BH2'] - x_exit, X_FL - X_BH['BH2'], (x_exit - X_ARB) / 0.105, (X_BH['BH2'] - x_exit) / 0.105, (X_FL - X_BH['BH2']) / 0.105),
+     'vano maximo de la linea de ejes por C2 (A3-154: <= ~24 d [EST]) y chumacera accesible (>= 0,6 m); el diametro del eje y la bocina se fijan en C2/C3', 'falta dato')
 # sentinas (E3)
 sent = [(x, 0.70 - zk(x)) for x in np.linspace(5.5, 10.0, 10)]
 M['sentina_E3_prof_min'] = r2(min(s_[1] for s_ in sent)); M['sentina_E3_prof_max'] = r2(max(s_[1] for s_ in sent))
@@ -736,9 +745,14 @@ filas = list(csv.reader(open('../agente4/salida/tabla_pesos_centros_final.csv'))
 W = {r[1]: (float(r[2]), float(r[3]), float(r[5])) for r in filas}
 nuevo = dict(W)
 cab_c = 0.5 * (XC0 + XC1)
-nuevo['maquinaria_motores_y_reductores'] = (W['maquinaria_motores_y_reductores'][0], 0.5 * (eng_x[0] + eng_x[1]), Z_CARTER + 0.6)
+DM_MOT = 1.10      # A3-192 (A4-174): motor+reductor REALES D16 MH 551 kW + ZF 2050 A = 3,95-4,20 t (pesos secos [NV]) vs 2,958 t de C0 v13: +1,10 t en el mismo centro (x 7,75; z con el motor +0,03 m)
+nuevo['maquinaria_motores_y_reductores'] = (W['maquinaria_motores_y_reductores'][0] + DM_MOT, 0.5 * (eng_x[0] + eng_x[1]), Z_CARTER + 0.6)
 DM_EJE = 0.06 * (X_FL - 6.0)      # A3-59: +0,06 t por metro de linea de ejes adicional (A4-42, [EST]); se descuenta del margen de diseno de A4 (propuesta)
-nuevo['maquinaria_lineas_helices_timones'] = (W['maquinaria_lineas_helices_timones'][0] + DM_EJE, 3.0 + 0.5 * (X_FL - 6.0), 0.40)
+W_TUN, X_TUN, Z_TUN = 0.161, 1.38, 0.66      # A3-188/A4-174: tunel (techo 7 mm - fondo quitado + rails, espejo, zapata, limera) [EST +-30 %]
+W_HEL, X_HEL, Z_HEL = 0.040, X_PR, Z_PR     # A3-188/A4-174: helices D 1,00 Z 5 Ni-Al (+20 kg c/u [EST, ficha pendiente])
+_wl0 = W['maquinaria_lineas_helices_timones'][0] + DM_EJE; _xl0 = 3.0 + 0.5 * (X_FL - 6.0); _zl0 = 0.40
+_wl = _wl0 + W_TUN + W_HEL
+nuevo['maquinaria_lineas_helices_timones'] = (_wl, (_wl0 * _xl0 + W_TUN * X_TUN + W_HEL * X_HEL) / _wl, (_wl0 * _zl0 + W_TUN * Z_TUN + W_HEL * Z_HEL) / _wl)   # lineas + tunel + helices (momentos conservados)
 nuevo['sistemas_electricos'] = (W['sistemas_electricos'][0], 3.8, 1.2)
 nuevo['sistemas_tuberias_y_fluidos'] = (W['sistemas_tuberias_y_fluidos'][0], 7.0, 0.9)
 nuevo['sistemas_gobierno_y_contra_incendio'] = (W['sistemas_gobierno_y_contra_incendio'][0], 1.6, 1.2)
@@ -757,10 +771,12 @@ nuevo['personas y equipaje (11)'] = (W['personas y equipaje (11)'][0], 10.4 + DX
 nuevo['viveres'] = (W['viveres'][0], 13.20, 1.00)      # A3-104: los viveres se estiban en la cocina de E4 (mesada/alacenas bajo la mesada; antes x 8,0 z 3,4 en la cocina de cabina)
 nuevo['agua dulce'] = (W['agua dulce'][0], 11.9, 0.8)
 nuevo['aguas residuales (tanque lleno)'] = (W['aguas residuales (tanque lleno)'][0], 10.8, 0.8)
-nuevo['equipos de seguridad removibles'] = (W['equipos de seguridad removibles'][0], 15.0, zd(15) + 0.3)
+X_SEG = 16.0   # A3-193: A4-174 propone 17,0; el centroide del panol E5 (y de la balsa, x 15,3) no pasa de ~16,3: se adopta 16,0 (v13: 15,0)
+nuevo['equipos de seguridad removibles'] = (W['equipos de seguridad removibles'][0], X_SEG, zd(X_SEG) + 0.3)
 # A3-118 (A4-92 ratificado parcialmente): 0,4 t del grupo de 0,65 t se llevan de x 12,5 a x 16,0 -> centro del grupo x 14,65 (z 2,7). Desglose [EST] en DESGLOSE_FONDEO
 _wf = W['equipo_cubierta_fondeo_defensas'][0]
-FONDEO_MOV = 0.40; X_FONDEO_MOV = 16.0; X_FONDEO_FIJO = 12.5
+FONDEO_MOV = 0.40; X_FONDEO_MOV = 18.2;    # A3-192: 18,2 = centro fisico del desglose [EST] (A4-174 pto 5, ratificado); v13: 16,0
+_unused = 0; X_FONDEO_FIJO = 12.5
 X_GRUPO_FONDEO = ((_wf - FONDEO_MOV) * X_FONDEO_FIJO + FONDEO_MOV * X_FONDEO_MOV) / _wf
 nuevo['equipo_cubierta_fondeo_defensas'] = (_wf, X_GRUPO_FONDEO, 2.7)
 DESGLOSE_FONDEO = [   # [EST] A3-118: pesos.py = 0,30 t fondeo + 0,35 t defensas/estachas; no hay ficha de fabricante en fuentes/
@@ -797,7 +813,7 @@ NUEVOS = [  # id, nombre, masa t, x, y, z, nota
 ]
 M_NUEVA = sum(n[2] for n in NUEVOS)
 Wm = nuevo['margen_de_diseno']
-nuevo['margen_de_diseno'] = (Wm[0] - M_NUEVA - DM_EJE - 0.15 * _dcas, Wm[1], Wm[2])
+nuevo['margen_de_diseno'] = (Wm[0] - M_NUEVA - DM_EJE - 0.15 * _dcas + 0.15 * (DM_MOT + W_TUN + W_HEL), Wm[1], Wm[2])      # A3-192: +15 % SUMA sobre lo agregado (A4-174: +0,195 t)
 # A3-84/A3-88 (cierre v10, A4-69): casco Al 14,333 -> 12,5 t en el mismo centro (x 8,97; z 1,35); margen de rosca 15 % proporcional (-0,275 t)
 CASCO_V10 = 12.5
 _dm = nuevo['casco'][0] - CASCO_V10
@@ -828,7 +844,7 @@ cabina = dict(
 J = dict(
     meta=dict(descripcion='Arreglo general preliminar C0.4.1/C0.4.5 - Opcion B (LOA 21,0 m, Lw 19,5 m)', ejes='x desde espejo (+proa), y + estribor, z desde linea base (m)',
               cuadernas='#n en x = 0,5 n (clara 0,5 m)', LOA=LOA, Lw=LW, B=6.0, D=2.45, T_casco=0.98, puerto_asiento='Bahia Blanca (opera tambien en Rio de la Plata)',
-              generado_por='calculos/agente3/c04_arreglo.py', estado='propuesta', nota='[EST] = estimado', revision='A3-35: piso de cabina 2,95 m (R-06), cuchetas/toilette/cocina (decision de Ana), casco con astilla de proa P1 52/62 grados'),
+              generado_por='calculos/agente3/c04_arreglo.py', estado='propuesta', nota='[EST] = estimado', revision='A3-192 (v14): ejes paralelos, tunel, motor real; A3-35: piso de cabina 2,95 m (R-06), cuchetas/toilette/cocina (decision de Ana), casco con astilla de proa P1 52/62 grados'),
     niveles_piso=dict(linea_base=0.0, sala_maquinas=0.70, alojamiento_E4_pasillo=Z_PISO_E4, base_cuchetas=Z_BASE_CUCH, tope_colchon=Z_BASE_CUCH + ESP_COLCHON, local_auxiliares=0.90, local_servomotor=1.00, panol_proa=1.00, caja_cadenas=1.40,
                       cubierta_principal='z_cub(x): 2,45 (x=9,75) a 2,55 (espejo) y 3,05 (Ppr)', piso_cabina_timonera=Z_CAB, cielorraso_cabina=Z_TECHO_INT, techo_senales=Z_ROOF, tope_mastil=Z_ROOF + 3.0,
                       flotacion_diseno=0.98),
@@ -840,14 +856,20 @@ J = dict(
     nuevos_items_A3_41_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=n[3], y=n[4], z=n[5], nota=n[6]) for n in EXTRAS_41],
     locales_alturas_netas=nb, evacuacion=dict(metodo='c04_evacuacion.py [EST]', escenarios=_res, detalle_csv='salida_c04/evacuacion_c04.csv'),
     nuevos_items_para_A4=[dict(id=n[0], nombre=n[1], masa_t=n[2], x=r2(n[3]), y=r2(n[4]), z=r2(n[5]), nota=n[6]) for n in NUEVOS],
-    cabina=cabina, sala_maquinas=dict(motores=MOTORES, pasillo_central_m=r2(pasillo_sm), eje=dict(inclinacion_deg=EPS, salida_casco_x=r2(x_exit), soporte_popa_x=2.4, diam_helice=DPROP, T_total_resultante=r2(T_TOT), cobertura_helice_m=r2(cover)),
+    cabina=cabina, sala_maquinas=dict(motores=MOTORES, pasillo_central_m=r2(pasillo_sm), eje=dict(inclinacion_deg=EPS, salida_casco_x=r2(x_exit), soporte_popa_x=r2(X_ARB), L_expuesto_m=r2(L_EXP), tau_deg=TAU, psi_deg=r2(PSI), huelgo_punta_techo_m=r2(CLEAR_3D), paralelos=True, diam_helice=DPROP, T_total_resultante=r2(T_TOT), cobertura_helice_m=r2(cover)),
                     timones=dict(x_mecha=0.40, y=[-Y_PR, Y_PR], nota='detras de las helices; accionados por servos E1')),
     tanques=tanques, equipos=EQUIPOS, escaleras=ESCALERAS, salidas=SALIDAS,
     efecto_LCG=dict(A4_previo=dict(Delta=r2(w0), LCG=r2(x0_), LCG_Lw=r2(x0_ / LW), KG=r2(z0_)), arreglo=dict(Delta=r2(w1), LCG=r2(x1_), LCG_Lw=r2(x1_ / LW), KG=r2(z1_)), LCB_hidro=LCB),
     centros_propuestos_t={k: dict(peso_t=v[0], x=r2(v[1]), z=r2(v[2])) for k, v in nuevo.items()},
     desglose_fondeo_defensas=dict(items=DESGLOSE_FONDEO, movil_t=FONDEO_MOV, x_movil_adoptado=X_FONDEO_MOV, x_movil_fisico_est=r2(X_MOV_FISICO), x_grupo=r2(X_GRUPO_FONDEO),
-                                  nota='A3-118: se adopta x 16,0 (A4-92, conservador: el centro fisico del desglose [EST] es x %.1f; efecto de asiento a 16,0 es el menor de los dos)' % X_MOV_FISICO),
+                                  nota='A3-192 (v14): se adopta x 18,2 = centro fisico del desglose [EST] (x %.2f); v13 usaba 16,0 (A4-92, prudencia); equipos de seguridad 0,275 t a x 16,0 (A3-193; A4 proponia 17,0)' % X_MOV_FISICO),
     mantenimiento=M, verificaciones=chk)
+_tt = V14.TUN; _vv = V14.CT.volumen_vacio(0.95)
+J['propulsion_v14'] = dict(descripcion='A3-192 (cierre v14 de A4, A4-174...180): ejes PARALELOS a crujia (y +-1,10), TUNEL parcial por helice como vacio local (casco.py sin cambios), motor D16 MH + ZF 2050 A (ZF 10 gr), motor +0,03 m', estado='propuesta ratificada por A3 (A3-192); A4 ratifica los 2 ajustes de A3-193',
+    helice=dict(D=DPROP, Z=V14.Z_PALAS, AeA0=V14.AEA0, PD=V14.PD, rpm=V14.RPM, hub=(X_PR, Y_PR, r2(Z_PR))), tunel=dict(dD=V14.DD, alfa_deg=V14.ALFA, p=V14.P_TUN, D_t=V14.DT, cielo_z=r2(_tt.crown), x_pleno=_tt.x_full, x_fin=r2(V14.CT.x_fin()), rampa_m=r2(V14.CT.x_fin() - _tt.x_full), vacio_m3=r2(_vv['V']), vacio_xyz=(r2(_vv['x']), r2(_vv['y']), r2(_vv['z'])), huelgo_punta_techo_m=r2(CLEAR_3D), peso_t=W_TUN),
+    eje=dict(eps_deg=r2(EPS), psi_deg=r2(PSI), brida=(X_FL, Y_FL, r2(Z_FL)), arbotante_x=r2(X_ARB), salida_casco_x=r2(x_exit), L_expuesto_m=r2(L_EXP), z_en_BH1=r2(eje_z(X_BH['BH1'])), z_en_BH2=r2(eje_z(X_BH['BH2'])), motor_inclinacion_deg=r2(EPS - 10.0)),
+    pesos=dict(motor_reductor_mas_t=DM_MOT, tunel_t=W_TUN, helices_t=W_HEL, margen_mas_t=r2(0.15 * (DM_MOT + W_TUN + W_HEL)), delta_C1_esperado_t=r2(DM_MOT + W_TUN + W_HEL + 0.15 * (DM_MOT + W_TUN + W_HEL))),
+    corrimientos=dict(fondeo_movil_x=X_FONDEO_MOV, seguridad_x=X_SEG, nota='A3-192/193'))
 json.dump(J, open(os.path.join(OUT, 'arreglo_general.json'), 'w'), indent=1, ensure_ascii=False, default=float)
 with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['tipo', 'id', 'nombre', 'x_inicio_m', 'x_fin_m', 'cuaderna_ini', 'cuaderna_fin', 'z_piso_m', 'uso/funcion'])

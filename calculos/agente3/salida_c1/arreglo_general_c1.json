@@ -12,7 +12,7 @@
   "generado_por": "calculos/agente3/c04_arreglo.py",
   "estado": "propuesta",
   "nota": "[EST] = estimado",
-  "revision": "A3-35: piso de cabina 2,95 m (R-06), cuchetas/toilette/cocina (decision de Ana), casco con astilla de proa P1 52/62 grados"
+  "revision": "A3-192 (v14): ejes paralelos, tunel, motor real; A3-35: piso de cabina 2,95 m (R-06), cuchetas/toilette/cocina (decision de Ana), casco con astilla de proa P1 52/62 grados"
  },
  "niveles_piso": {
   "linea_base": 0.0,
@@ -44,14 +44,14 @@
    "nombre": "Mamparo de local de servomotor/timones",
    "x": 2.0,
    "cuaderna": 4,
-   "funcion": "estanco"
+   "funcion": "estanco; recortado por los 2 tuneles (cielo z 0,770; techo del arco + perfiles hasta z 0,87 bajo el piso z 1,00) con pasaje de eje a z 0,32 (A3-190)"
   },
   {
    "id": "BH2",
    "nombre": "Mamparo de popa de sala de maquinas",
    "x": 5.5,
    "cuaderna": 11,
-   "funcion": "estanco (pasaje de ejes con prensaestopas)"
+   "funcion": "estanco (pasaje de ejes paralelos y +-1,10 con prensaestopas a z 0,77, v14)"
   },
   {
    "id": "BH3",
@@ -1992,21 +1992,21 @@
     "x1": 9.0,
     "y0": 0.55,
     "y1": 1.6500000000000001,
-    "z0": 0.6988460923531137,
-    "z1": 2.1488460923531134,
+    "z0": 0.7288460923531137,
+    "z1": 2.1788460923531137,
     "eje": {
      "brida": [
       6.5,
       1.1,
-      0.8688460923531137
+      0.8988460923531137
      ],
      "helice": [
       1.3,
-      1.75,
-      0.152
+      1.1,
+      0.2298764010642017
      ],
-     "inclinacion_deg": 7.849039135683866,
-     "diam_helice": 0.9
+     "inclinacion_deg": 7.3307234834686525,
+     "diam_helice": 1.0
     }
    },
    {
@@ -2016,38 +2016,43 @@
     "x1": 9.0,
     "y0": -1.6500000000000001,
     "y1": -0.55,
-    "z0": 0.6988460923531137,
-    "z1": 2.1488460923531134,
+    "z0": 0.7288460923531137,
+    "z1": 2.1788460923531137,
     "eje": {
      "brida": [
       6.5,
       -1.1,
-      0.8688460923531137
+      0.8988460923531137
      ],
      "helice": [
       1.3,
-      -1.75,
-      0.152
+      -1.1,
+      0.2298764010642017
      ],
-     "inclinacion_deg": 7.849039135683866,
-     "diam_helice": 0.9
+     "inclinacion_deg": 7.3307234834686525,
+     "diam_helice": 1.0
     }
    }
   ],
   "pasillo_central_m": 1.1,
   "eje": {
-   "inclinacion_deg": 7.849039135683866,
-   "salida_casco_x": 4.499,
-   "soporte_popa_x": 2.4,
-   "diam_helice": 0.9,
-   "T_total_resultante": 1.278,
-   "cobertura_helice_m": 0.378
+   "inclinacion_deg": 7.3307234834686525,
+   "salida_casco_x": 3.66,
+   "soporte_popa_x": 1.875,
+   "L_expuesto_m": 2.379,
+   "tau_deg": 3.99,
+   "psi_deg": 11.321,
+   "huelgo_punta_techo_m": 0.042,
+   "paralelos": true,
+   "diam_helice": 1.0,
+   "T_total_resultante": 1.25,
+   "cobertura_helice_m": 0.25
   },
   "timones": {
    "x_mecha": 0.4,
    "y": [
-    -1.75,
-    1.75
+    -1.1,
+    1.1
    ],
    "nota": "detras de las helices; accionados por servos E1"
   }
@@ -2232,8 +2237,8 @@
    "nombre": "Servo hidraulico timon estribor",
    "x0": 0.3,
    "x1": 1.3,
-   "y0": 1.5,
-   "y1": 2.3,
+   "y0": 0.85,
+   "y1": 1.65,
    "z0": 1.0,
    "z1": 1.6,
    "esp": "E1"
@@ -2243,8 +2248,8 @@
    "nombre": "Servo hidraulico timon babor",
    "x0": 0.3,
    "x1": 1.3,
-   "y0": -2.3,
-   "y1": -1.5,
+   "y0": -1.65,
+   "y1": -0.85,
    "z0": 1.0,
    "z1": 1.6,
    "esp": "E1"
@@ -2809,10 +2814,10 @@
    "KG": 1.653
   },
   "arreglo": {
-   "Delta": 31.012,
-   "LCG": 8.156,
-   "LCG_Lw": 0.418,
-   "KG": 1.774
+   "Delta": 32.508,
+   "LCG": 8.14,
+   "LCG_Lw": 0.417,
+   "KG": 1.755
   },
   "LCB_hidro": 8.344783794775667
  },
@@ -2828,14 +2833,14 @@
    "z": 4.5
   },
   "maquinaria_motores_y_reductores": {
-   "peso_t": 2.958,
+   "peso_t": 4.058,
    "x": 7.75,
-   "z": 1.299
+   "z": 1.329
   },
   "maquinaria_lineas_helices_timones": {
-   "peso_t": 0.904,
-   "x": 3.25,
-   "z": 0.4
+   "peso_t": 1.105,
+   "x": 2.907,
+   "z": 0.432
   },
   "sistemas_electricos": {
    "peso_t": 0.71,
@@ -2869,11 +2874,11 @@
   },
   "equipo_cubierta_fondeo_defensas": {
    "peso_t": 0.65,
-   "x": 14.654,
+   "x": 16.008,
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 2.8618000000000006,
+   "peso_t": 3.0569500000000005,
    "x": 8.78,
    "z": 1.75
   },
@@ -2909,8 +2914,8 @@
   },
   "equipos de seguridad removibles": {
    "peso_t": 0.275,
-   "x": 15.0,
-   "z": 2.951
+   "x": 16.0,
+   "z": 3.011
   },
   "alojamiento_cocina_toilette": {
    "peso_t": 0.46900000000000003,
@@ -2954,10 +2959,10 @@
    }
   ],
   "movil_t": 0.4,
-  "x_movil_adoptado": 16.0,
+  "x_movil_adoptado": 18.2,
   "x_movil_fisico_est": 18.163,
-  "x_grupo": 14.654,
-  "nota": "A3-118: se adopta x 16,0 (A4-92, conservador: el centro fisico del desglose [EST] es x 18.2; efecto de asiento a 16,0 es el menor de los dos)"
+  "x_grupo": 16.008,
+  "nota": "A3-192 (v14): se adopta x 18,2 = centro fisico del desglose [EST] (x 18.16); v13 usaba 16,0 (A4-92, prudencia); equipos de seguridad 0,275 t a x 16,0 (A3-193; A4 proponia 17,0)"
  },
  "mantenimiento": {
   "motor_motor": 1.1,
@@ -2986,8 +2991,8 @@
    "alternativa_si_el_fabricante_no_permite": "lado de servicio exterior: piso transitable 0.14 m => planchada/pasarela en el flanco exterior, +0,1 t [EST] (A4-60.1b)",
    "estado": "[NV] plano del fabricante"
   },
-  "motor_casco_serv": 0.79,
-  "tapa_cubierta": 0.212,
+  "motor_casco_serv": 0.802,
+  "tapa_cubierta": 0.182,
   "extraccion": {
    "ventana_x": [
     5.3,
@@ -2998,8 +3003,8 @@
    "por_partes_pasa": true,
    "L_motor_solo": 1.7,
    "estados": [
-    258,
-    2609
+    153,
+    2119
    ]
   },
   "parche_cubierta": {
@@ -3014,12 +3019,12 @@
    "masa_nota": "[EST] 2 parches abulonados con marco/pernos + 4 cancamos (+0,03 t c/u vs la ventana anterior); se ABSORBE en el margen de diseno 15 % (4,02 t) sin mover Delta (A3-83)"
   },
   "eje_BH2": {
-   "y": 1.225,
-   "z": 0.731,
-   "sobre_piso_E3": 0.031,
-   "bajo_piso_E2": 0.169
+   "y": 1.1,
+   "z": 0.77,
+   "sobre_piso_E3": 0.07,
+   "bajo_piso_E2": 0.13
   },
-  "presaestopa_BH2_lateral_E2": 0.645,
+  "presaestopa_BH2_lateral_E2": 0.77,
   "sentina_E3_prof_min": 0.574,
   "sentina_E3_prof_max": 0.672,
   "TSL": {
@@ -3170,14 +3175,14 @@
    }
   ],
   "SERVO_E": {
-   "casco": 0.247,
+   "casco": 0.897,
    "BH1": 0.7,
-   "entre_servos": 3.0
+   "entre_servos": 1.7
   },
   "SERVO_B": {
-   "casco": 0.247,
+   "casco": 0.897,
    "BH1": 0.7,
-   "entre_servos": 3.0
+   "entre_servos": 1.7
   }
  },
  "verificaciones": [
@@ -3428,14 +3433,14 @@
    "cumple": true
   },
   {
-   "item": "Huelgo punta de pala - casco (Gerr, F19), medido 3D al fondo en V",
-   "valor": "0.181 m = 0.201 D (hub z 0.152; v7: 0,123 m = 0,137 D)",
-   "requisito": "0,15-0,20 D = 0,135-0,18 m (Gerr F19 via A4-40; figura leida por A4, texto no verificado)",
+   "item": "Huelgo punta de pala - techo del TUNEL (v14; Blount F17 2.1: d/D 3-5 %), medido 3D contra la malla modificada",
+   "valor": "0.042 m = 0.042 D (D_t 1.080 m, d/D nominal 4 %; hub z 0.2299; sin tunel el mismo disco quedaria a 0.010 m del fondo: < 0,15 D de Gerr F19, el tunel es NECESARIO); techo +-0,010 m de tolerancia",
+   "requisito": "d/D >= 3 % (0,030 m) con +-0,010 m de tolerancia constructiva: huelgo nominal >= 0,040 m (A4-175; Blount F17 [NV texto]); fuera del tunel Gerr F19 0,15-0,20 D",
    "cumple": true
   },
   {
    "item": "Inclinacion del eje eps (definicion A4-41: hub-brida vs horizontal) y psi (eje-flujo)",
-   "valor": "eps 7.79 grados (3D) / 7.85 (x-z); psi 13.83 grados (tau 4,10, planta 7.13); v7: 8,9 / 15,2",
+   "valor": "eps 7.33 grados (3D) / 7.33 (x-z); psi 11.32 grados (tau 3.99, planta 0.00); v13: 7,79 / 13,66 (hub y 1,75 con toe-out); v7: 8,9 / 15,2",
    "requisito": "eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia, A4-30)",
    "cumple": true
   },
@@ -3453,21 +3458,21 @@
   },
   {
    "item": "Carter del motor dentro del casco",
-   "valor": "carter z=0.70; forro en el borde exterior del carter z=0.57 (luz 0.13 m)",
+   "valor": "carter z=0.73; forro en el borde exterior del carter z=0.57 (luz 0.16 m)",
    "requisito": "fondo del carter >= forro + 0,05 m",
    "cumple": true
   },
   {
    "item": "Inclinacion del eje",
-   "valor": "7.8 grados (reductor angular; directo 11.9)",
+   "valor": "7.3 grados (reductor angular; directo 11.4)",
    "requisito": "<= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente]",
    "cumple": true
   },
   {
-   "item": "Cobertura de helice (flotacion - punta superior)",
-   "valor": "0.38 m = 0.42 D",
-   "requisito": ">= 0,5 D deseable (C2); riesgo de ventilacion",
-   "cumple": false
+   "item": "Cobertura de helice: cielo del TUNEL bajo la flotacion (v14)",
+   "valor": "cielo z 0.770: 0.210 m bajo la flotacion estatica de diseno (T 0,98) y 0.124 m bajo la flotacion en el hub de C7 (T 0.918, asiento -5.7 cm, A4-179); la helice sin tunel tendria 0.25 m = 0.25 D de cobertura (v13 0,42 D)",
+   "requisito": "cielo del tunel >= 0,05 m bajo la flotacion en la peor condicion (C7; A4-173/177) para evitar aire en el tunel; la cobertura 0,5 D de la regla de dedo [NV] no aplica con tunel (la pala trabaja dentro del tunel inundado)",
+   "cumple": true
   },
   {
    "item": "Combustible cabe en E2 (tanque final v9, A3-77)",
@@ -3699,13 +3704,13 @@
   },
   {
    "item": "MANT E3: motor-casco (lado exterior)",
-   "valor": "aire 0.79 m a z=1.10 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
+   "valor": "aire 0.80 m a z=1.13 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m",
    "requisito": "A3-83/A4-60.1b: servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante]",
    "cumple": "falta dato"
   },
   {
    "item": "MANT E3: tapa del motor - cara inferior de viga de cubierta",
-   "valor": "0.21 m (tapa z 2.15; cubierta 2.45-2.46; viga 0.09)",
+   "valor": "0.18 m (tapa z 2.18; cubierta 2.45-2.46; viga 0.09)",
    "requisito": ">= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por el parche de cubierta ESC_MOT (2,2 x 1,3 m, x 5,30-7,50) [NV: lado de servicio/envolvente del fabricante]",
    "cumple": "falta dato"
   },
@@ -3729,20 +3734,20 @@
   },
   {
    "item": "MANT E3: prensaestopas de BH2 (lado E3)",
-   "valor": "eje en BH2: y 1.23, z 0.73 = 0.03 m sobre el piso de E3 (z 0,70); libre a popa del motor 1.00 m (BH2-motor), hasta el eje 0.68 m",
+   "valor": "eje en BH2: y 1.10, z 0.77 = 0.07 m sobre el piso de E3 (z 0,70); libre a popa del motor 1.00 m (BH2-motor), hasta el eje 0.55 m",
    "requisito": ">= 0,6 m de acceso a la prensa y al acople [EST]; sin trampa de agua bajo el piso",
    "cumple": true
   },
   {
-   "item": "MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x 4.50)",
-   "valor": "en E2 el eje va 0.17 m BAJO el piso (z 0.73 vs 0,90); corredor exterior libre y 1.15..1.87 = 0.72 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]",
+   "item": "MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x 3.66)",
+   "valor": "en E2 el eje va 0.13 m BAJO el piso (z 0.77 vs 0,90); corredor exterior libre y 1.15..1.87 = 0.72 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST]",
    "requisito": "acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica",
    "cumple": true
   },
   {
-   "item": "MANT E3: chumaceras / apoyos intermedios de la linea de ejes",
-   "valor": "eje de 5.29 m (brida x 6.50 -> helice x 1.30) con soporte solo en x 2,4 (P-bracket); no hay chumacera intermedia modelada",
-   "requisito": "verificar vano maximo de la linea de ejes (C2) y ubicar chumacera accesible (>= 0,6 m)",
+   "item": "MANT E3: chumaceras / apoyos intermedios de la linea de ejes (v14)",
+   "valor": "eje de 5.24 m (brida x 6.50 -> hub x 1.30), un solo eje recto por banda; apoyos: arbotante x 1.88 (sobre el techo del tunel) - bocina/pasacasco x 3.66 (salida del casco) - prensaestopa en BH2 x 5.50 - brida x 6.50: luces 1.78 / 1.84 / 1.00 m (= 17 / 18 / 10 d de 0,105 m [NV]); sin chumacera intermedia en E3 (la linea queda apoyada en bocina y prensaestopa)",
+   "requisito": "vano maximo de la linea de ejes por C2 (A3-154: <= ~24 d [EST]) y chumacera accesible (>= 0,6 m); el diametro del eje y la bocina se fijan en C2/C3",
    "cumple": "falta dato"
   },
   {
@@ -3849,7 +3854,7 @@
   },
   {
    "item": "MANT E1: servos de timon: entre ellos, a BH1 y al casco",
-   "valor": "entre servos 3.00 m; a BH1 0.70 m; al casco 0.25 / 0.25 m",
+   "valor": "entre servos 1.70 m; a BH1 0.70 m; al casco 0.90 / 0.90 m",
    "requisito": ">= 0,6 m en el lado de servicio (central y BH1) [EST]; E1 sin presencia en navegacion",
    "cumple": true
   },
@@ -3866,6 +3871,67 @@
    "cumple": true
   }
  ],
+ "propulsion_v14": {
+  "descripcion": "A3-192 (cierre v14 de A4, A4-174...180): ejes PARALELOS a crujia (y +-1,10), TUNEL parcial por helice como vacio local (casco.py sin cambios), motor D16 MH + ZF 2050 A (ZF 10 gr), motor +0,03 m",
+  "estado": "propuesta ratificada por A3 (A3-192); A4 ratifica los 2 ajustes de A3-193",
+  "helice": {
+   "D": 1.0,
+   "Z": 5,
+   "AeA0": 0.9,
+   "PD": 1.076,
+   "rpm": 770,
+   "hub": [
+    1.3,
+    1.1,
+    0.23
+   ]
+  },
+  "tunel": {
+   "dD": 0.04,
+   "alfa_deg": 12.0,
+   "p": 0.15,
+   "D_t": 1.08,
+   "cielo_z": 0.77,
+   "x_pleno": 1.85,
+   "x_fin": 2.995,
+   "rampa_m": 1.145,
+   "vacio_m3": 0.429,
+   "vacio_xyz": [
+    1.31,
+    0.0,
+    0.639
+   ],
+   "huelgo_punta_techo_m": 0.042,
+   "peso_t": 0.161
+  },
+  "eje": {
+   "eps_deg": 7.331,
+   "psi_deg": 11.321,
+   "brida": [
+    6.5,
+    1.1,
+    0.899
+   ],
+   "arbotante_x": 1.875,
+   "salida_casco_x": 3.66,
+   "L_expuesto_m": 2.379,
+   "z_en_BH1": 0.32,
+   "z_en_BH2": 0.77,
+   "motor_inclinacion_deg": -2.669
+  },
+  "pesos": {
+   "motor_reductor_mas_t": 1.1,
+   "tunel_t": 0.161,
+   "helices_t": 0.04,
+   "margen_mas_t": 0.195,
+   "delta_C1_esperado_t": 1.496
+  },
+  "corrimientos": {
+   "fondeo_movil_x": 18.2,
+   "seguridad_x": 16.0,
+   "nota": "A3-192/193"
+  }
+ },
  "c1_cambios": {
   "descripcion": "A3-134 (C1 ronda 3): cambios menores ratificados por A4-101/A4-105; el AG v13 de C0 (salida_c04) NO se modifica",
   "hongos_brazola_m": 0.45,

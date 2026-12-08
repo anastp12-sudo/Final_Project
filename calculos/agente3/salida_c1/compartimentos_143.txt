@@ -1,39 +1,39 @@
-== Compartimientos (E1-E6 entre BH0-BH5; AG v13 + C1) ==
+== Compartimientos (E1-E6 entre BH0-BH5; AG v14 + C1) ==
 id   x0     x1     L [m]  V cubierta [m3] (A4)   V bajo flotacion proyecto [m3]   centro x   perm A4  perm HSC 2.6.2   V tanques [m3]
-E1   0.00   2.00   2.00     20.37  ( 20.38; -0.0 %)      3.21     1.01   0.95   0.85   0.000
-E2   2.00   5.50   3.50     37.56  ( 37.56; -0.0 %)      6.91     3.76   0.85   0.85   4.702
-E3   5.50  10.00   4.50     48.21  ( 48.73; -1.0 %)     10.24     7.73   0.85   0.85   0.105
-E4  10.00  14.00   4.00     39.49  ( 40.49; -2.5 %)      8.13    11.96   0.95   0.95   1.667
-E5  14.00  18.00   4.00     28.75  ( 29.36; -2.1 %)      3.60    15.78   0.60   0.60   0.000
-E6  18.00  20.89   2.89      6.24  (  6.29; -0.8 %)      0.08    18.89   0.95   0.95   0.000
-Suma V cubierta = 180.6 m3 (c.volumen a cubierta 180,6 con x hasta 20,89). Diferencia con A4 = solo cuadratura (A4 usa mi JSON/casco anterior).
+E1   0.00   2.00   2.00     20.02  ( 20.38; -1.8 %)      3.16     1.01   0.95   0.85   0.000
+E2   2.00   5.50   3.50     37.48  ( 37.56; -0.2 %)      7.35     3.76   0.85   0.85   4.702
+E3   5.50  10.00   4.50     48.21  ( 48.73; -1.0 %)     10.79     7.73   0.85   0.85   0.105
+E4  10.00  14.00   4.00     39.49  ( 40.49; -2.5 %)      8.44    11.96   0.95   0.95   1.667
+E5  14.00  18.00   4.00     28.75  ( 29.36; -2.1 %)      3.73    15.78   0.60   0.60   0.000
+E6  18.00  20.89   2.89      6.24  (  6.29; -0.8 %)      0.09    18.89   0.95   0.95   0.000
+Suma V cubierta = 180.2 m3 (c.volumen a cubierta 180,6 con x hasta 20,89). Diferencia con A4 = solo cuadratura (A4 usa mi JSON/casco anterior).
 Permeabilidades: HSC 2.6.2 (maquinas 85, alojamiento 95, carga/provisiones 60, liquidos 0 o 95, espacios perdidos 95) vs A4: coinciden salvo E1 (A4 0,95 vs 0,85 de HSC por 'maquinas'): A4 es mas severo; se acepta como conservador (o 0,85 si A4 prefiere la letra). Tanques llenos: 0; vacios: 0,95.
 
-== Extension de averia HSC 2.6.7 (costado): nabla = 32,908/1,025 = 32.105 m3, nabla^(1/3) = 3.178 m ==
-  longitud = min(0,75 v = 2.384; 3 + 0,225 v = 3.715; 11) = 2.384 m;  penetracion = 0,2 v = 0.636 m (en la flotacion de proyecto);  vertical = toda la altura
+== Extension de averia HSC 2.6.7 (costado): nabla = 34,404/1,025 = 33.565 m3, nabla^(1/3) = 3.226 m ==
+  longitud = min(0,75 v = 2.419; 3 + 0,225 v = 3.726; 11) = 2.419 m;  penetracion = 0,2 v = 0.645 m (en la flotacion de proyecto);  vertical = toda la altura
   Casos por posicion x_inicio de la ventana de averia (cualquier lugar del costado):
-    x_ini  0.00- 2.00 (ventana hasta  4.38): E1+E2  V a cubierta  57.9 m3
-    x_ini  2.00- 3.11 (ventana hasta  5.50): E2     V a cubierta  37.6 m3
-    x_ini  3.12- 5.50 (ventana hasta  7.88): E2+E3  V a cubierta  85.8 m3
-    x_ini  5.50- 7.62 (ventana hasta 10.00): E3     V a cubierta  48.2 m3
-    x_ini  7.62-10.00 (ventana hasta 12.38): E3+E4  V a cubierta  87.7 m3
-    x_ini 10.00-11.61 (ventana hasta 14.00): E4     V a cubierta  39.5 m3
-    x_ini 11.62-14.00 (ventana hasta 16.38): E4+E5  V a cubierta  68.2 m3
-    x_ini 14.00-15.61 (ventana hasta 18.00): E5     V a cubierta  28.8 m3
-    x_ini 15.62-18.00 (ventana hasta 20.38): E5+E6  V a cubierta  35.0 m3
-    x_ini 18.00-18.51 (ventana hasta 20.89): E6     V a cubierta   6.2 m3
+    x_ini  0.00- 2.00 (ventana hasta  4.42): E1+E2  V a cubierta  57.5 m3
+    x_ini  2.00- 3.08 (ventana hasta  5.50): E2     V a cubierta  37.5 m3
+    x_ini  3.08- 5.50 (ventana hasta  7.92): E2+E3  V a cubierta  85.7 m3
+    x_ini  5.50- 7.58 (ventana hasta 10.00): E3     V a cubierta  48.2 m3
+    x_ini  7.58-10.00 (ventana hasta 12.42): E3+E4  V a cubierta  87.7 m3
+    x_ini 10.00-11.58 (ventana hasta 14.00): E4     V a cubierta  39.5 m3
+    x_ini 11.58-14.00 (ventana hasta 16.42): E4+E5  V a cubierta  68.2 m3
+    x_ini 14.00-15.58 (ventana hasta 18.00): E5     V a cubierta  28.8 m3
+    x_ini 15.58-18.00 (ventana hasta 20.42): E5+E6  V a cubierta  35.0 m3
+    x_ini 18.00-18.47 (ventana hasta 20.89): E6     V a cubierta   6.2 m3
   Observacion: ningun compartimiento es menor que 2,39 m salvo E1 (2,00 m): la averia en la popa siempre alcanza E1+E2 si empieza en x < 2,0; E6 (2,89 m) admite averia en un solo local. Con longitud 2,39 m las parejas adyacentes son 5; es el set de casos que A4 debe correr (peor: E3+E4 o E2+E3 por volumen y momento).
-  Extremos 2.6.8: proa (zona 'A proa' de 4.4.1, no definida en el texto local [NV]): 2,39 m desde 20,89 -> E6 sola (BH5 a 18,0 la protege); popa: zona a popa de un plano a 0,2 v = 0.64 m del extremo -> E1 (BH1 a 2,0).
+  Extremos 2.6.8: proa (zona 'A proa' de 4.4.1, no definida en el texto local [NV]): 2,39 m desde 20,89 -> E6 sola (BH5 a 18,0 la protege); popa: zona a popa de un plano a 0,2 v = 0.65 m del extremo -> E1 (BH1 a 2,0).
   Penetracion vs paredes del tanque de combustible integral (y_int 1,87; x 2,5-5,15): semimanga en flotacion y holgura
-    x 2.50: semimanga 2.356 - penetracion 0.636 = y 1.720  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+150 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.49 m)
-    x 3.00: semimanga 2.389 - penetracion 0.636 = y 1.753  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+117 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.52 m)
-    x 4.00: semimanga 2.445 - penetracion 0.636 = y 1.809  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+61 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.58 m)
-    x 5.00: semimanga 2.488 - penetracion 0.636 = y 1.852  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+18 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.62 m)
-    x 5.15: semimanga 2.493 - penetracion 0.636 = y 1.858  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+12 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.62 m)
+    x 2.50: semimanga 2.427 - penetracion 0.645 = y 1.782  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+88 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.56 m)
+    x 3.00: semimanga 2.460 - penetracion 0.645 = y 1.815  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+55 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.59 m)
+    x 4.00: semimanga 2.514 - penetracion 0.645 = y 1.869  vs pared interior del tanque 1,870  -> la averia ATRAVIESA la pared interior del tanque (+1 mm): E2 tambien se inunda  (ancho del tanque en flotacion 0.64 m)
+    x 5.00: semimanga 2.555 - penetracion 0.645 = y 1.910  vs pared interior del tanque 1,870  -> queda dentro del tanque  (ancho del tanque en flotacion 0.69 m)
+    x 5.15: semimanga 2.561 - penetracion 0.645 = y 1.915  vs pared interior del tanque 1,870  -> queda dentro del tanque  (ancho del tanque en flotacion 0.69 m)
   => En la zona de TF_E/TF_B (E2) la penetracion 0,64 m supera el ancho del tanque en la flotacion (0,5-0,6 m): se asume que E2 se inunda ademas del tanque (conservador; A4 decide si la geometria 'paralelepipedo' 2.6.7 permite menos).
 
 == Averia de fondo por desgarradura HSC 2.6.9 ([NV] la figura 2.6.8.1 de la zona vulnerable no esta en el texto) ==
   L (envolvente a la flotacion de proyecto) = 19.44 m: (1) 55 % L = 10.69 m desde la proa (x 8.75-19.44: E3 parcial, E4, E5, E6 segun BH); (2) (L/2+10) % L = 3.83 m en cualquier lugar (> E1, E2, E6: tocan 2-3 locales)
-  penetracion = min(0,04 v = 0.127 ; 0,5) = 0.127 m; ancho en el forro = 0,1 v = 0.318 m; centro en crujia (x constante): inunda locales con piso sobre quilla (z_piso 0,36-1,4 vs quilla 0,02-0,98): abre la sentina de cada local
+  penetracion = min(0,04 v = 0.129 ; 0,5) = 0.129 m; ancho en el forro = 0,1 v = 0.323 m; centro en crujia (x constante): inunda locales con piso sobre quilla (z_piso 0,36-1,4 vs quilla 0,02-0,98): abre la sentina de cada local
   (casos de fondo de 3.83 m en averias_143.csv)
   BH4/BH5 'estanco sin aberturas bajo cubierta' (AG); BH1/BH2 con pasaje de ejes con prensaestopas (BH2): considerar BH2 estanco con prensaestopas. Altura de mamparos: hasta la cubierta principal (plano de referencia = cubierta estanca, HSC 1.4.20).

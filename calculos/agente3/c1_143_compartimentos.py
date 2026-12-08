@@ -5,13 +5,14 @@ import os, sys, json, csv, math
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from casco import Casco, _simpson
+import c0_v14 as V14      # A3-192 (v14): compartimientos con el vacio del tunel restado (CascoTunel)
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "salida_c1")
-c = Casco(); Lw = c.p.Lw
+c = V14.CT; Lw = c.p.Lw      # A3-192: casco CON el vacio de los 2 tuneles (area_sumergida lo resta: E1 y E2 pierden volumen)
 J = json.load(open(os.path.join(OUT, "arreglo_general_c1.json"), encoding="utf-8"))
 out = []
 def P(s=""):
     print(s); out.append(s)
-Tpp, Tpr = 0.989, 0.915
+Tpp, Tpr = 1.022, 0.926      # A3-192 (v14): C1 de A4-179 (v13: 0,989 / 0,915)
 asi = math.degrees(math.atan((Tpp - Tpr) / Lw)); Tm = (Tpp + Tpr) / 2
 def vol(x0, x1, calado, asiento=0.0, n=41):
     x = np.linspace(x0, x1, n); A = np.array([c.area_sumergida(xx, calado, 0.0, asiento)['area'] for xx in x])
@@ -23,7 +24,7 @@ for t in J['tanques']:
     for e in J['espacios']:
         if e['x0'] - 1e-6 <= (t['x0'] + t['x1']) / 2 <= e['x1'] + 1e-6: tanq.setdefault(e['id'], []).append(t)
 rows = []
-P("== Compartimientos (E1-E6 entre BH0-BH5; AG v13 + C1) ==")
+P("== Compartimientos (E1-E6 entre BH0-BH5; AG v14 + C1) ==")
 P("id   x0     x1     L [m]  V cubierta [m3] (A4)   V bajo flotacion proyecto [m3]   centro x   perm A4  perm HSC 2.6.2   V tanques [m3]")
 for e in J['espacios']:
     i = e['id']; x0, x1 = e['x0'], e['x1']
@@ -37,9 +38,9 @@ P("Permeabilidades: HSC 2.6.2 (maquinas 85, alojamiento 95, carga/provisiones 60
 with open(os.path.join(OUT, "compartimentos_143.csv"), "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
 # ---- averias
-V = 32.908 / 1.025; v3 = V ** (1 / 3)
+V = 34.404 / 1.025; v3 = V ** (1 / 3)
 Ld = min(0.75 * v3, 3 + 0.225 * v3, 11.0); pen = 0.2 * v3
-P(f"\n== Extension de averia HSC 2.6.7 (costado): nabla = 32,908/1,025 = {V:.3f} m3, nabla^(1/3) = {v3:.3f} m ==")
+P(f"\n== Extension de averia HSC 2.6.7 (costado): nabla = 34,404/1,025 = {V:.3f} m3, nabla^(1/3) = {v3:.3f} m ==")
 P(f"  longitud = min(0,75 v = {0.75*v3:.3f}; 3 + 0,225 v = {3+0.225*v3:.3f}; 11) = {Ld:.3f} m;  penetracion = 0,2 v = {pen:.3f} m (en la flotacion de proyecto);  vertical = toda la altura")
 bh = [0.0, 2.0, 5.5, 10.0, 14.0, 18.0, 20.89]
 def casos(Ld, lo=0.0, hi=20.89):
