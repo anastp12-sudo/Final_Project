@@ -1,0 +1,5 @@
+miembro,p_kPa,s_mm,l_mm,requerido,adoptado
+mamparo estanco chapa,23.7,400,1000,4.80,5.0
+mamparo estanco refuerzo inferior,16.7,400,1429,11.66,L60x40x4
+mamparo estanco refuerzo superior,4.9,400,993,1.64,FB30x5
+mamparo estanco trabe,9.7,1211,1500,20.80,T70x4+40x6

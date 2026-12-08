@@ -1,0 +1,159 @@
+== ABS HSC 2013 Part 3 - ESCANTILLONADO (A3-171 disposicion; ESCENARIO A = ADOPTADO) ==
+Escenarios: A n_cg 1.42 g, FD=FV=1,0 (ADOPTADO) | B n_cg 1.42, FD piso Tabla 2 | C n_cg 2.70 (techo), FD=1 | D techo, FD piso
+
+-- Miembros (escenario A) --
+chapa fondo                        E1        p   80.3 s    313 l    500 req    5.43 -> 6.0 
+chapa costado                      E1        p   23.8 s    379 l    500 req    4.55 -> 5.0 
+chapa cubierta                     E1        p   11.4 s    400 l    500 req    4.80 -> 5.0 
+long. fondo                        E1        p   80.3 s    313 l    500 req    7.01 -> FB60x6 (prov 7.7)
+long. costado                      E1        p   22.0 s    379 l    500 req    3.02 -> FB40x6 (prov 3.6)
+long. cubierta                     E1        p   11.4 s    400 l    500 req    2.50 -> FB40x5 (prov 3.0)
+varenga (piso)                     E1        p   80.3 s    500 l   1173 req   46.03 -> T120x5+40x6 (prov 47.3)
+vagra de fondo                     E1        p   80.3 s    900 l    500 req   15.04 -> T90x4+40x5 (prov 25.5)
+cuaderna de costado                E1        p   18.5 s    500 l   1516 req   23.58 -> T80x4+40x6 (prov 25.0)
+bao lateral                        E1        p   11.4 s    500 l   1500 req   11.38 -> T60x4+40x5 (prov 15.3)
+bao central (con vagra+puntales en crujia) E1        p   11.4 s    500 l   1600 req   12.95 -> T60x4+40x5 (prov 15.3)
+chapa fondo                        E2        p   80.3 s    316 l   1000 req    5.66 -> 6.0 
+chapa costado                      E2        p   24.2 s    369 l   1000 req    4.89 -> 5.0 
+chapa cubierta                     E2        p   11.4 s    400 l   1000 req    4.80 -> 6.0 
+long. fondo                        E2        p   80.3 s    316 l   1000 req   25.99 -> T100x4+40x5 (prov 30.5)
+long. costado                      E2        p   22.4 s    369 l   1000 req   11.97 -> L60x40x4 (prov 13.2)
+long. cubierta                     E2        p   11.4 s    400 l   1000 req    9.99 -> L60x40x4 (prov 13.6)
+varenga (piso)                     E2        p   80.3 s   1000 l   1237 req  102.32 -> T160x6+80x5 (prov 103.7)
+vagra de fondo                     E2        p   80.3 s    900 l   1000 req   60.16 -> T140x5+50x5 (prov 60.8)
+cuaderna de costado                E2        p   18.9 s   1000 l   1476 req   45.64 -> T140x4+40x5 (prov 49.5)
+bao lateral                        E2        p   11.4 s   1000 l   1500 req   22.76 -> T80x4+40x5 (prov 22.8)
+bao central (con vagra+puntales en crujia) E2        p   11.4 s   1000 l   1600 req   25.89 -> T90x4+40x5 (prov 26.8)
+chapa fondo                        E3        p   80.3 s    320 l   1000 req    6.04 -> 7.0 
+chapa costado                      E3        p   25.8 s    453 l   1000 req    6.21 -> 7.0 
+chapa cubierta                     E3        p   11.4 s    400 l   1000 req    4.80 -> 6.0 
+long. fondo                        E3        p   80.3 s    320 l   1000 req   26.29 -> T100x4+40x5 (prov 30.9)
+long. costado                      E3        p   23.9 s    453 l   1000 req   14.41 -> T60x4+40x5 (prov 15.8)
+long. cubierta                     E3        p   11.4 s    400 l   1000 req    9.99 -> L60x40x4 (prov 13.6)
+varenga (piso)                     E3        p   80.3 s   1000 l   1238 req  102.46 -> T160x6+80x5 (prov 105.1)
+vagra de fondo                     E3        p   80.3 s    900 l   1000 req   60.16 -> T140x5+50x5 (prov 61.7)
+cuaderna de costado                E3        p   19.9 s   1000 l   1813 req   72.61 -> T140x4+50x8 (prov 75.3)
+bao lateral                        E3        p   11.4 s   1000 l   1500 req   22.76 -> T80x4+40x5 (prov 22.8)
+bao central (con vagra+puntales en crujia) E3        p   11.4 s   1000 l   1600 req   25.89 -> T90x4+40x5 (prov 26.8)
+chapa fondo                        E4        p   80.3 s    333 l   1000 req    6.28 -> 7.0 
+chapa costado                      E4        p   26.6 s    587 l   1000 req    8.00 -> 8.0 
+chapa cubierta                     E4        p   11.4 s    400 l   1000 req    4.80 -> 6.0 
+long. fondo                        E4        p   80.3 s    333 l   1000 req   27.37 -> T100x4+40x5 (prov 31.0)
+long. costado                      E4        p   24.4 s    587 l   1000 req   19.06 -> T70x4+40x5 (prov 19.7)
+long. cubierta                     E4        p   11.4 s    400 l   1000 req    9.99 -> L60x40x4 (prov 13.6)
+varenga (piso)                     E4        p   80.3 s   1000 l   1192 req   94.92 -> T160x6+60x6 (prov 97.7)
+vagra de fondo                     E4        p   80.3 s    900 l   1000 req   60.16 -> T140x5+50x5 (prov 61.7)
+cuaderna de costado                E4        p   20.0 s   1000 l   2349 req  122.61 -> T180x5+60x8 (prov 130.0)
+bao lateral                        E4        p   11.4 s   1000 l   1500 req   22.76 -> T80x4+40x5 (prov 22.8)
+bao central (con vagra+puntales en crujia) E4        p   11.4 s   1000 l   1600 req   25.89 -> T90x4+40x5 (prov 26.8)
+chapa fondo                        E5a       p   80.3 s    360 l    500 req    6.01 -> 7.0 
+chapa costado                      E5a       p   26.6 s    606 l    500 req    7.27 -> 8.0 
+chapa cubierta                     E5a       p   11.4 s    400 l    500 req    4.80 -> 6.0 
+long. fondo                        E5a       p   80.3 s    360 l    500 req    8.06 -> L60x40x4 (prov 13.8)
+long. costado                      E5a       p   37.5 s    606 l    500 req    6.86 -> FB60x6 (prov 8.3)
+long. cubierta                     E5a       p   11.4 s    400 l    500 req    2.50 -> FB40x4 (prov 2.6)
+varenga (piso)                     E5a       p   80.3 s    500 l    863 req   24.89 -> T90x4+40x5 (prov 26.7)
+vagra de fondo                     E5a       p   80.3 s    900 l    500 req   15.04 -> T90x4+40x5 (prov 26.0)
+cuaderna de costado                E5a       p   37.5 s    500 l   2423 req   91.77 -> T180x5+50x5 (prov 92.4)
+bao lateral                        E5a       p   11.4 s    500 l   1500 req   11.38 -> T60x4+40x5 (prov 15.6)
+bao central (con vagra+puntales en crujia) E5a       p   11.4 s    500 l   1600 req   12.95 -> T60x4+40x5 (prov 15.6)
+chapa fondo                        E5b       p   80.3 s    453 l    500 req    6.79 -> 7.0 
+chapa costado                      E5b       p   25.6 s    599 l    500 req    7.19 -> 8.0 
+chapa cubierta                     E5b       p   11.4 s    400 l    500 req    4.80 -> 6.0 
+long. fondo                        E5b       p   80.3 s    453 l    500 req    9.32 -> T70x4+40x5 (prov 19.3)
+long. costado                      E5b       p   37.5 s    599 l    500 req    6.79 -> FB60x6 (prov 8.3)
+long. cubierta                     E5b       p   11.4 s    400 l    500 req    2.50 -> FB40x4 (prov 2.6)
+varenga (piso)                     E5b       p   80.3 s    500 l    982 req   32.23 -> T100x4+40x6 (prov 34.2)
+vagra de fondo                     E5b       p   80.3 s    900 l    500 req   15.04 -> T90x4+40x5 (prov 26.0)
+cuaderna de costado                E5b       p   37.5 s    500 l   2398 req   89.91 -> T180x5+50x5 (prov 92.4)
+bao lateral                        E5b       p   11.4 s    500 l   1500 req   11.38 -> T60x4+40x5 (prov 15.6)
+bao central (con vagra+puntales en crujia) E5b       p   11.4 s    500 l   1600 req   12.95 -> T60x4+40x5 (prov 15.6)
+chapa fondo                        E6        p   80.3 s    639 l    500 req    8.99 -> 10.0 
+chapa costado                      E6        p   23.1 s    541 l    500 req    6.49 -> 7.0 
+chapa cubierta                     E6        p   11.4 s    400 l    500 req    4.80 -> 5.0 
+long. fondo                        E6        p   80.3 s    639 l    500 req   13.14 -> T80x5+40x5 (prov 26.3)
+long. costado                      E6        p   37.5 s    541 l    500 req    6.13 -> FB60x6 (prov 8.0)
+long. cubierta                     E6        p   11.4 s    400 l    500 req    2.50 -> FB40x5 (prov 3.0)
+varenga (piso)                     E6        p   80.3 s    500 l   1385 req   64.07 -> T140x5+50x5 (prov 64.7)
+vagra de fondo                     E6        p   80.3 s    900 l    500 req   15.04 -> T90x4+40x5 (prov 27.1)
+cuaderna de costado                E6        p   37.5 s    500 l   2165 req   73.28 -> T160x5+40x6 (prov 74.1)
+bao lateral                        E6        p   11.4 s    500 l   1500 req   11.38 -> T60x4+40x5 (prov 15.3)
+bao central (con vagra+puntales en crujia) E6        p   11.4 s    500 l   1600 req   12.95 -> T60x4+40x5 (prov 15.3)
+mamparo estanco refuerzo inferior  BH1       p   15.6 s    400 l   1332 req    9.44 -> L60x40x4 (prov 13.2)
+mamparo estanco refuerzo superior  BH1       p    4.5 s    400 l    926 req    1.33 -> FB30x4 (prov 1.5)
+mamparo estanco trabe              BH1       p    9.1 s   1129 l   1500 req   18.07 -> T70x4+40x5 (prov 18.8)
+mamparo estanco chapa              BH1       p   22.1 s    400 l   1000 req    4.80 -> 5.0 
+mamparo estanco refuerzo inferior  BH2       p   16.2 s    400 l   1381 req   10.51 -> L60x40x4 (prov 13.2)
+mamparo estanco refuerzo superior  BH2       p    4.7 s    400 l    960 req    1.48 -> FB30x4 (prov 1.5)
+mamparo estanco trabe              BH2       p    9.4 s   1170 l   1500 req   19.42 -> T70x4+40x6 (prov 20.9)
+mamparo estanco chapa              BH2       p   22.9 s    400 l   1000 req    4.80 -> 5.0 
+mamparo estanco refuerzo inferior  BH3       p   16.7 s    400 l   1429 req   11.66 -> L60x40x4 (prov 13.2)
+mamparo estanco refuerzo superior  BH3       p    4.9 s    400 l    993 req    1.64 -> FB30x5 (prov 1.8)
+mamparo estanco trabe              BH3       p    9.7 s   1211 l   1500 req   20.80 -> T70x4+40x6 (prov 20.9)
+mamparo estanco chapa              BH3       p   23.7 s    400 l   1000 req    4.80 -> 5.0 
+mamparo estanco refuerzo inferior  BH4       p   17.7 s    400 l   1514 req   12.74 -> T60x4+40x5 (prov 15.1)
+mamparo estanco refuerzo superior  BH4       p    5.2 s    400 l   1052 req    1.94 -> FB40x4 (prov 2.4)
+mamparo estanco trabe              BH4       p   10.3 s   1283 l   1500 req   23.33 -> T80x4+40x6 (prov 25.0)
+mamparo estanco chapa              BH4       p   25.1 s    400 l   1000 req    4.80 -> 5.0 
+mamparo estanco refuerzo inferior  BH5 colision p   16.6 s    400 l   1414 req   11.27 -> L60x40x4 (prov 13.2)
+mamparo estanco refuerzo superior  BH5 colision p    4.8 s    400 l    982 req    1.58 -> FB30x5 (prov 1.8)
+mamparo estanco trabe              BH5 colision p    9.6 s   1198 l   1500 req   20.34 -> T70x4+40x6 (prov 20.9)
+mamparo estanco chapa              BH5 colision p   23.5 s    400 l   1000 req    4.80 -> 5.0 
+tanque chapa paredes               COMB 2x   p   28.5 s    400 l   1000 req    5.51 -> 6.0 
+tanque refuerzo sin trabe          COMB 2x   p   16.1 s    400 l   1857 req   24.66 -> T80x4+40x6 (prov 25.1)
+tanque refuerzo con trabe a media altura COMB 2x   p   11.5 s    400 l    930 req    4.80 -> FB50x6 (prov 5.6)
+chapa espejo                       transom   p   31.1 s    400 l   1000 req    6.01 -> 7.0 
+casilla frente chapa               casilla   p   29.2 s    400 l   1000 req    5.58 -> 6.0 
+casilla frente refuerzo            casilla   p   24.1 s    400 l   2000 req   36.71 -> T110x4+40x6 (prov 38.6)
+casilla lados chapa                casilla   p   11.6 s    400 l   1000 req    4.80 -> 5.0 
+casilla lados refuerzo             casilla   p   10.3 s    400 l   2000 req   15.69 -> T60x4+40x6 (prov 16.9)
+casilla popa chapa                 casilla   p   11.6 s    400 l   1000 req    4.80 -> 5.0 
+casilla popa refuerzo              casilla   p   10.3 s    400 l   2000 req   15.69 -> T60x4+40x6 (prov 16.9)
+casilla techo chapa                casilla   p    7.5 s    400 l   1000 req    4.80 -> 5.0 
+casilla techo refuerzo             casilla   p    7.5 s    400 l   1600 req    7.97 -> L60x40x4 (prov 13.2)
+
+-- Espesores de chapa adoptados [mm] por zona y escenario --
+   fondo    A: E1:6  E2:6  E3:7  E4:7  E5a:7  E5b:7  E6:10
+   fondo    B: E1:5  E2:6  E3:6  E4:6  E5a:6  E5b:7  E6:10
+   fondo    C: E1:7  E2:7  E3:8  E4:8  E5a:8  E5b:10  E6:12
+   fondo    D: E1:7  E2:7  E3:7  E4:8  E5a:7  E5b:8  E6:10
+   costado  A: E1:5  E2:5  E3:7  E4:8  E5a:8  E5b:8  E6:7
+   costado  B: E1:5  E2:5  E3:7  E4:8  E5a:8  E5b:8  E6:7
+   costado  C: E1:5  E2:5  E3:7  E4:8  E5a:8  E5b:8  E6:8
+   costado  D: E1:5  E2:5  E3:7  E4:8  E5a:8  E5b:8  E6:7
+   cubierta A: E1:5  E2:6  E3:6  E4:6  E5a:6  E5b:6  E6:5
+   cubierta B: E1:5  E2:6  E3:6  E4:6  E5a:6  E5b:6  E6:5
+   cubierta C: E1:5  E2:6  E3:6  E4:6  E5a:6  E5b:6  E6:5
+   cubierta D: E1:5  E2:6  E3:6  E4:6  E5a:6  E5b:6  E6:5
+
+-- Masa estructural por componente [kg] (A) --
+   fondo_plat                    1464.7
+   costado_plat                  1419.3
+   cub_plat                      1679.3
+   espejo                         183.8
+   bh_plat                        603.9
+   tq_plat                          0.0
+   long_fondo                     213.1
+   long_cost                      113.3
+   long_cub                       200.7
+   vagras                         167.6
+   varengas                       294.5
+   cuad_cost                      269.1
+   baos                           174.6
+   bh_ref                         145.3
+   tq_ref                           0.0
+   cartelas                       339.6
+   tanque                         427.4
+   roda                            29.6
+   barra_pantoque                 148.0
+   trancanil                      100.5
+   arbotante_local                  8.0
+   soldadura                       70.0
+   bancadas_reserva_C38           250.0
+   accesorios_4pct                322.1
+
+-- Resumen por escenario --
+Escenario A: n_cg 1.42 FD uno -> CASCO 8.62 t (incluye reserva bancadas 0,25 t y 4 % accesorios) ; casilla 1.01 t
+Escenario B: n_cg 1.42 FD piso -> CASCO 8.26 t (incluye reserva bancadas 0,25 t y 4 % accesorios) ; casilla 1.01 t
+Escenario C: n_cg 2.70 FD uno -> CASCO 9.39 t (incluye reserva bancadas 0,25 t y 4 % accesorios) ; casilla 1.01 t
+Escenario D: n_cg 2.70 FD piso -> CASCO 8.83 t (incluye reserva bancadas 0,25 t y 4 % accesorios) ; casilla 1.01 t

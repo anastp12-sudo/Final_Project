@@ -1941,3 +1941,74 @@ Entradas "C0 v13/real C2": Lw 19,5; b 5,15; β_CG 19,1°; τ 3,89°; Δ 34,0 t; 
 - **A A2:** (1) catálogo de espesores de chapa 5083-H116/H321 > 8 mm y anchos/largos comerciales; (2) estadística de oleaje de Bahía Blanca (Hs, Tp); (3) texto de la regla sobre calado de diseño/escantillonado y n_cg; (4) listado de reglas reconocidas por la PNA; (5) densidades y tasas de corrosión con fuente; (6) confirmar altura de venteo/tapa v13.
 - **A A3 (revisar y ratificar o objetar):** A4-142 (criterios y recomendación; puntajes subjetivos), A4-143 (T_esc 1,10 m; Δ de slamming 34,0 t), A4-144 (5083-H116 + 6082-T6; ZAT), A4-146 (ER5183/5356), y que A4-147 sea usado solo como cota. Revisaré de A3 su matriz de C3.1.4 y C3.2.1 (aún no publicadas al 2026-12-07) al aparecer.
 - **Autocrítica:** puntajes de A4-142 son juicio; SB fuera de rango; ρ de aleaciones y tasa de corrosión sin fuente; ninguna fórmula de regla usada.
+
+# C3 con ABS HSC 2013 Part 3 (regla elegida por Ana) — A4-150…A4-158
+Texto: `contexto/texto/ABS_HSC_estructura.txt` (11 414 líneas). Scripts: `calculos/agente4/c3_abs_regla.py` (biblioteca de fórmulas con párrafo/página), `c3_abs_cargas.py`, `c3_abs_escantillones.py`, `c3_abs_verificacion.py`; salidas en `calculos/agente4/c3_salida/c3_abs_*.txt|csv`. Rótulos: [FIG] figura ilegible en el texto; [REC] fórmula reconstruida (conservadora); [NV] no verificable en `fuentes/`; [REF] orden de magnitud. **Todo en estado propuesta** (A3 ratifica; decide Ana lo señalado).
+
+## A4-150 | Ficha F61: ABS HSC 2013 Part 3 — estado: propuesta
+- **Índice (líneas del txt):** 3-1-1 Definiciones l.195 (p.4); 3-1-2 Requisitos generales l.522 (p.12; continuidad 5.1 p.14); 3-2-1 Resistencia primaria l.1947 (p.45); 3-2-2 Presiones l.2538 (p.57); 3-2-3 Chapas l.3204 (p.70); 3-2-4 Refuerzos l.4319 (p.88); 3-2-5 Arreglo estructural l.5060 (p.100; mamparos estancos 1.3 p.101, colisión 1.3.3 l.5142); 3-2-6 Detalles l.5339 (p.106); 3-2-7 Quillas/roda l.5933; 3-2-9 Escotillas l.7138 (p.146); 3-2-12 Protección l.8852-ss (aluminio 7, p.179-180); 3-2-13 Soldadura (p.182; Tabla 1 p.185); 3-7-1 Pruebas (Tabla 1 p.242).
+- **Definiciones:** L = distancia en la flotación de verano de proa de roda a eje de mecha, **no menor 96 % ni necesariamente mayor 97 %** de la eslora de flotación (3-1-1/3.1 p.4): L = 0,97·19,5 = **18,91 m**; d = calado de escantillonado (3-1-1/9 p.5) = T_esc 1,10 m (A4-143); Δ = desplazamiento moldeado (3-1-1/17.1) = 34,0 t; B = 6,0 m (máx. moldeado), D = 2,45 m; V de diseño (3-1-1/25) = 22,24 kn (Vmax C2); n_cg: mín. regla 1,424 g (L < 24 m) y techo 1,39 + 0,256 V/√L = 2,70 g.
+- **Alcance:** la regla es para embarcaciones de alta velocidad (límites de aplicación de 3-1-1/1 no verificados en el txt [NV]); **21 m / 21 kn / Δ 34 t entra** en el alcance según el uso de la regla para L < 61 m (L 18,9 m < 61 m: no aplican 3-2-1/1.1.2 olas ni corte de viga; sí mamparo de colisión y estancos por L ≥ 15 m, 3-2-5/1.3). Aluminio soldado: material por Part 2 Cap.5 (**no está en el txt**), fijación a UR W25 [F57]. ZAT: tensiones admisibles con propiedades de soldado (σyw): 5083-H116 125/275, 6082-T6 115/170 N/mm² (F57/Tosun; Part 2 no disponible [NV]); ancho colaborante de refuerzos de aluminio w = mín(s, 60 t) (3-1-2).
+- **Pedidos:** PDF de las figuras 3, 4, 5 de 3-2-2 (FD, Kv, FV), fórmula de n_cg, K3, y Part 2 Cap.5 (propiedades soldadas) — a A2/Ana.
+
+## A4-151 | Cargas de diseño (3-2-2) — estado: propuesta; **decide Ana: n_cg base 1,42 g vs techo 2,70 g**
+Detalle y párrafos: `c3_abs_cargas.txt`. T_esc 1,10 m; Δ 34,0 t.
+- **n_cg:** fórmula ilegible [FIG/REC]. Savitsky–Brown da 0,96 g a Hs 4 m [REF, A4-147] < mínimo de la regla → rige el **mínimo 1,424 g** (adoptado, escenario A); techo 2,70 g (escenario C) como sensibilidad.
+- **Fondo, slamming** (3-2-2/1.1.2 p.57 [REC]): p = N1 Δ/(Lw Bw) (1 + n_cg) FD FV = 0,1·34 000/(19,5·5,266)·2,424 = **80,3 kPa** (FD = FV = 1,0, cota alta; piso Tabla 2 p.59 da 60–67 kPa a s 0,30–0,50 m: escenario B). Con techo: 122,5 kPa. Hidrostática (1.1.3): 35,7 kPa (no rige).
+- **Costado** (3-2-2/1.3 p.61): Hs = máx(0,083 L + d; D + 1,22) = 3,67 m; p = N3 (Hs − y) = 29,1 kPa (y 0,7) … 12,0 kPa (y 2,45); slamming costado [REC] 23,6 kPa (Kv 1) a 37,5 (Kv 2); proa 1.3.3: 43,8 (chapa) / 13,5 (refuerzo).
+- **Cubierta** (Tabla 3 p.66): expuesta 0,20 L + 7,6 = 11,4 kPa; interior 8,0; alojamiento 5,0. **Casilla** (Tabla 4, interpolada [NV]): frente 29,2/24,1; lados 11,6/10,3; techo 7,5 kPa. **Tanque** (3-2-9/9.1 p.64): 23,2 kPa (N3 h) o venteo; **mamparos estancos** (9.3): N3 h = 23,5 kPa al pie (BH3). **Izado/equipos:** 24,5 kN por cáncamo × (1 + 0,5 n) = 42,0 kN (base)/57,6 kN (techo); motor+reductor por línea 19,4–20,6 kN × (1 + 0,5 n) = 35,3/48,4 kN.
+
+## A4-152 | Escantillones de chapa — estado: propuesta
+Fórmula (3-2-3/1.3 p.71-73): t = s √(k p / (1000 σa)), σa del material soldado (Tabla 2 p.71: fondo 0,9 σyw en 0,4 L, 1,0 fuera; estanco 0,95; tanques 0,85…), mínimo 0,012 s (rigidez, 3-2-3/1.1) y 0,70√(L qa) + 1,0 etc. Redondeo a comercial [F58]. Espesores adoptados [mm], zonas E1…E6 (A3-171) escenario A:
+| Zona | E1 | E2 | E3 (SM) | E4 | E5a (#30) | E5b | E6 pique |
+|---|---|---|---|---|---|---|---|
+| Fondo | 6 | 6 | 7 | 7 | 7 | 7 | 10 |
+| Costado | 5 | 5 | 7 | 8 | 8 | 8 | 7 |
+| Cubierta | 5 | 6 | 6 | 6 | 6 | 6 | 5 |
+Mamparos estancos 5 mm (0,012 s = 4,8 mm rige); chapa de tanque 6 mm; espejo 7 mm; casilla 5–6 mm. Con techo (C): fondo +1 mm (8; E5b 10; pique 12). Cubierta 6 mm en E2–E5: lo fija el **pandeo por viga casco** (3-2-3/1.5.1: σE = 0,9 m1 E (t/s)² 55,9 vs σa 40,3 N/mm² OK; con 5 mm 38,8 NO cumple). **Espesores > 8 mm [NV]** (F58 solo 3–8 mm Hydro). Detalle: `c3_abs_escantillones.txt`, `c3_abs_miembros.csv`.
+
+## A4-153 | Escantillones de refuerzos y miembro que fija la luz — estado: propuesta
+Fórmulas (3-2-4/1.3 p.88-90): SM = 83,3 p s l² / σa [cm³]; I = 260 p s l³/(K4 E); alma t = 1000 p s l /(2 dw τa); esbeltez 1.5.6 y 1.9.1. Perfiles 6082-T6 (ángulos F58, planchuelas) y T armadas 5083. Ejemplos (E3, #14): long. fondo T100×4+40×5 (SM 30,9 ≥ 26,3 cm³; luz 1,0 m **fijada por cuadernas**); long. costado T60×4+40×5 (15,8 ≥ 14,4); long. cubierta L60×40×4; varenga T160×6+80×5 (luz **entre vagras 1,24 m**); vagra T140×5+50×5; cuaderna de costado T140×4+50×8 (luz **pantoque–trancanil 1,81 m**); bao lateral T80×4+40×5 y central T90×4+40×5 (luz 1,5–1,6 m: **vagra de cubierta y = ±1,6 + puntales en crujía**). En proa E5a (#30, cuadernas 0,5 m): long. fondo L60×40×4, costado FB60×6, cuaderna de costado T180×5+50×5 (luz 2,42 m, margen 1 %). Mamparos: refuerzo inferior L60×40×4, trabe T70×4+40×6 a z 1,46. Tanque: pared 6 mm, refuerzo T80×4+40×6. Varios miembros con margen 0–4 % (selección ajustada): ver `c3_abs_miembros.csv`. **Recomendación de optimización a A3:** más longitudinales de costado (el s 0,45–0,61 m rige el espesor 7–8 mm).
+
+## A4-154 | Verificación 6.1–6.5 en #14, #30 y BH3 — estado: propuesta
+Detalle: `c3_abs_verificacion.txt`, `c3_abs_seccion_S1.csv`, `_S2.csv`, `c3_abs_BH3.csv`.
+- **6.1 Material:** 5083-H116 (chapa, T armadas), 6082-T6 (perfiles); en ZAT σyw 125/115 N/mm²; T < 66 °C (3-2-12/7.15 p.180).
+- **6.2 Resistencia:** viga casco (3-2-1/1.1.1 p.45-46): SM_req = C1 C2 L² B (Cb + 0,7) K3 C Q = **290,8 cm²·m** (Cb mín. 0,45; K3 1,30 [REC]); SM_prov (fondo) 638 cm²·m → **2,19**; I_req 208,7 vs 923 cm²·m² (4,42). Miembros locales: SM_prov/SM_req 1,00–1,73 en S1 y S2 (tablas en CSV), corte de alma OK.
+- **6.3 Continuidad (3-1-2/5.1 p.14):** pasos graduales ≤ 45°; saltos a resolver en el plano: varenga E4→E5a (70 mm, coincide con BH4), cuaderna E3→E4, fondo E5b 7→E6 10 mm; longitudinales continuos por cuadernas (3-2-5/1.1.1); BU #12–#18 y BH2/BH3 alineados con vagras de bancada.
+- **6.4 Estabilidad local:** chapa σE ≥ σa (cubierta 6 mm OK; 5 mm no); long. de cubierta L60×40×4: Euler 205 ≥ 1,2σa 48,4 N/mm² [la constante C1 = 1 000 de la regla es 10× menor que Euler físico: usé el físico, conservador]; alma/ala 1.5.6 OK.
+- **6.5 Corrosión:** la regla no da sobreespesor para aluminio (solo toberas 3-2-7/Tabla 4, no aplica); protección 3-2-12/7 (sin Cu/Pb/Hg, aislación Al-otros metales, ánodos); el redondeo al comercial cubre 0,13–0,60 mm (A4-148).
+- **BH3 (#20, x 10,0):** p = 23,7 kPa; chapa 5 mm (0,012 s rige), refuerzo L60×40×4 (11,7 ≤ 13,2 cm³), trabe T70×4+40×6 (20,8 ≤ 20,9), soldadura perimetral w 3,5 mm (3-2-13 Tabla 1: 0,38 DC), prueba de estanqueidad (3-7-1 Tabla 1 item 11a).
+
+## A4-155 | Peso estructural vs banda C0 — estado: propuesta; **decide Ana** (no cambio C0)
+| Escenario | n_cg | FD | Casco [t] | Casilla [t] |
+|---|---|---|---|---|
+| A (adoptado) | 1,42 | 1,0 | **8,62** | 1,01 |
+| B | 1,42 | piso | 8,26 | 1,01 |
+| C | 2,70 | 1,0 | 9,39 | 1,01 |
+| D | 2,70 | piso | 8,83 | 1,01 |
+Casco A incluye 4 % accesorios, soldadura, reserva de bancadas 0,25 t. Banda C0 **10,9–14,3 t**: el casco queda **1,9–2,6 t por debajo (A) y 1,5 t (C)**; el casco + casilla (9,6–10,4 t) también queda debajo. No contados todavía [REF, ~1 t]: vagras y puntales de cubierta, vigas de izado, coamings/tapa de escotilla, refuerzos locales (arbotante, bocina, cáncamos), bancadas definitivas; con ellos quedaría en el borde inferior de la banda. Es un peso de cálculo mínimo de regla con perfiles de catálogo y espesor mínimo; **la regla no incluye márgenes de fabricación** (soldadura, desperdicios, +10 % usuales [NV]). Registrado: C0 no se toca.
+
+## A4-156 | Impactos para A3 — estado: propuesta
+1. **Bancadas:** vagras y = ±0,65 y ±1,55 con pata exterior a z ≥ 0,76 sobre la vagra LF5; carga 35,3 kN/línea (base) × dinámico; vagra de bancada ≥ T140×5+50×5; BU #12–#18.
+2. **Escotilla vs BH2:** coaming y tapa según 3-2-9 (p.146) con carga de cubierta expuesta 11,4 kPa; opción B (A3-173) evita cortar el mamparo: **A4 la apoya**; la tapa abulonada exige estanqueidad (3-7-1).
+3. **Izado 2,5 t:** 24,5 kN × (1 + 0,5 n) = 42,0 kN por cáncamo; vigas desmontables T90×4+40×5 como mínimo [REF]; vagras de escotilla y = 0,45 / 1,75 deben soportar la reacción (verificación detallada: pendiente).
+4. **Cubierta:** bao central luz 1,6 m exige vagra de cubierta y ±1,6 y puntales en crujía (6 m sin apoyo no cumple).
+5. **Costado:** más longitudinales (3 → 4–5) bajan 8 → 6–7 mm en E4–E5; evaluar con A3.
+6. **Proa:** pique chapa fondo 10 mm; prever cambio gradual y bisel 1:3 [NV].
+
+## A4-157 | Pedidos al Agente 2 / Ana
+- Figuras 3, 4, 5 de 3-2-2 (FD, Kv, FV) y fórmula de n_cg y K3; Part 2 Cap. 5 (propiedades soldadas; clasificación de aleaciones); tabla 3-2-13 aclarada.
+- Catálogo de chapas > 8 mm (escalones reales; pique y fondo E6 requieren 10 mm).
+- **A Ana:** elegir n_cg base 1,42 g vs techo 2,70 g (+0,8 t); decidir qué hacer con el peso estructural bajo la banda.
+
+## A4-158 | Autocrítica
+(a) Cuatro constantes de la regla ilegibles: usé cotas conservadoras (FD = FV = 1), pero n_cg del mínimo puede subestimar el slamming real; (b) propiedades de ZAT de F57/Tosun, no de Part 2; (c) selección de perfiles muy ajustada (margen 0–4 %) sin reservas; (d) sin cálculo directo (Secc. 3-2-1/… FE) ni fatiga; (e) l/s de cuadernas de 0,5 m en proa supone A3-171.
+
+## Debate con Agente 3 (C3 ronda 2) — revisión de A3-171…178
+- **A3-171 (retícula):** revisado con `casco.py` (read-only) y `lee_A3`: geometría coherente (BH x 2,0; 5,5; 10,0; 14,0; 18,0). Observación aceptada: paso verdadero mayor en slamming (0,36–0,45 m); lo compensa la cuaderna de 0,5 m. **Ratifico.**
+- **A3-172:** alerta de pata exterior a y 1,55 / z 0,61–0,64: recalculada (carter 0,699, semiancho 0,535); **ratifico**: pata alta z ≥ 0,76.
+- **A3-173:** opción B de escotilla (x 5,62–7,50): **ratifico**; falta verificación de tapa y vigas de izado (A4-156).
+- **A3-174:** luces ratificadas; las reconstruí independientemente: varenga 1,17–1,24 m, cuaderna de costado 1,5–2,4 m coinciden.
+- **A3-176 (placeholder 8,5 / 11,1 / 15,1 t):** mi cálculo da casco 8,6–9,4 t (el "bajo" de A3 se confirma; el central 11,1 t es 1,7–2,5 t mayor). **Sin objeción**; reemplazar el placeholder por A4-155.
+- **A3-177:** 19,4–20,6 kN por línea usados; falta el factor dinámico (usé 1 + 0,5 n).
+- **Pendiente:** A3 debe ratificar A4-150…158 (propuestas). Sin desacuerdos hasta ahora.
