@@ -43,6 +43,9 @@ def pool():
             P.append(dict(nom=f'T{H}x{tw}+{bf}x{tf}', tipo='T', H=H, tw=tw, bf=bf, tf=tf, mat='5083-H116'))
     return P
 POOL = pool()
+EXTRA = [dict(nom='T200x6+70x8', tipo='T', H=200, tw=6, bf=70, tf=8, mat='5083-H116')]    # perfiles adoptados fuera del pool de minima masa (A3-184 punto 5)
+def perfil_por_nombre(n):
+    return [p for p in POOL + EXTRA if p['nom'] == n][0]
 def evalua(p, t_p, w):
     s = R.seccion(p, t_p, w); tp = p['tipo']
     s['hw'] = p['H'] - (p['tf'] if tp == 'T' else (p['tw'] if tp == 'L' else 0)); s['mat'] = p['mat']; return s
@@ -53,7 +56,7 @@ def elige(SM, p, s_m, l_m, frac_sig, t_p, w, slam, primario=False, K4=None, Hmax
         if lock and pf['mat'] != lock: continue
         m = R.MAT[pf['mat']]; sig_a = frac_sig*m['syw']
         e = evalua(pf, t_p, w)
-        if min(e['SM_ala'], e['SM_chapa']) < SM(sig_a): continue
+        if min(e['SM_ala'], e['SM_chapa']) < SM(sig_a)*MARGEN_SM: continue
         if Hmax and pf['H'] > Hmax: continue
         hw = e['hw']; tw = pf['tw']
         tipo = pf['tipo']
@@ -78,6 +81,8 @@ def comercial(t):
     return 10.0 if t <= 10 else 12.0
 
 # ================================================================== DISENO (parametrizado por n_cg y modo de FD)
+MARGEN_SM = 1.05      # A4-163: margen minimo de seleccion de perfiles (SM prov >= 1,05 SM req): evita miembros con 0-4 % de reserva (autocritica A4-158 c)
+BAO_CEN_L = None      # None: luz = 2 min(1,6; hd) (<= 3,2 m); A4-163
 KG_M2 = lambda t: t*2.66       # kg/m2 por mm de espesor (F58: 2,66 t/m3)
 def diseno(ncg, fdmode, verbose=False, cub_min=6.0):
     FDf = (lambda s_mm: 1.0) if fdmode == 'uno' else (lambda s_mm: R.FD_piso(s_mm))
@@ -179,15 +184,23 @@ def diseno(ncg, fdmode, verbose=False, cub_min=6.0):
             nota=f"fija la luz: pantoque (varenga) - trancanil/bao: {ls_:.2f} m (sin apoyos intermedios: los long. de costado son secundarios)")
         adopt[('cc', nom)] = e
         # ---------------- bao de cubierta: tramo 1,5 m (costado - vagra de cubierta y 1,6) ; central 1,6 m con puntal/vagra de cubierta en crujia
-        for lab, lb in (('lateral', 1.5), ('central (con vagra+puntales en crujia)', 1.6)):
+        # A4-163 (A3-184 objecion 5): baos centrales SIN puntales en crujia: luz = 2 x min(1,6 ; semimanga de cubierta al inicio de la zona) <= 3,2 m (vagras de cubierta y +-1,6); sobre cubierta en E3/E4 (escalon de casilla)
+        lc3 = BAO_CEN_L if BAO_CEN_L else None
+        lcen = min(3.2, 2.0*min(1.6, G[0]['hd'])) if lc3 is None else lc3
+        for lab, lb in (('lateral', 1.5), ('central (3,2 m sin puntales)', lcen)):
             pb = R.p_cubierta('expuesta'); wb = R.w_eff(adopt[('cubierta', nom)], sf*1000, True, lb*1000)
-            Hmx = 90.0 if nom == 'E4' else None
-            e = elige(lambda sa: 83.3*pb*sf*lb**2/sa, pb, sf, lb, R.SIG_ST['cubierta_trans'], adopt[('cubierta', nom)], wb, False, K4=0.0018, Hmax=Hmx, lock='5083-H116')
+            Hmx = None
+            fm = 1.05 if lab.startswith('central') else 1.0     # A4-163: margen >= 10 % de SM en el bao central (sin puntales)
+            e = elige(lambda sa: fm*83.3*pb*sf*lb**2/sa, pb, sf, lb, R.SIG_ST['cubierta_trans'], adopt[('cubierta', nom)], wb, False, K4=0.0018, Hmax=Hmx, lock='5083-H116')
+            if lab.startswith('central') and nom in ('E3', 'E4'):      # A3-184 (5) propone T200x6+70x8 (SM 170 cm3): se adopta (altura 200 mm: cabe SOBRE cubierta en el escalon de casilla 0,494 m)
+                pfo = dict(nom='T200x6+70x8', tipo='T', H=200, tw=6, bf=70, tf=8, mat='5083-H116'); eo = evalua(pfo, adopt[('cubierta', nom)], wb); sa_o = R.SIG_ST['cubierta_trans']*R.MAT['5083-H116']['syw']
+                assert eo['SM_ala'] >= 83.3*pb*sf*lb**2/sa_o and eo['I_cm4'] >= R.I_req(pb, sf, lb, 0.0018)
+                e = (eo['masa_kgm'], pfo, eo, sa_o, 0.0)
             if e is None:
-                e = elige(lambda sa: 83.3*pb*sf*lb**2/sa, pb, sf, lb, R.SIG_ST['cubierta_trans'], adopt[('cubierta', nom)], wb, False, K4=0.0018, lock='5083-H116'); nt = ' [NO CUMPLE altura <= 90 mm de A3-51: ver impacto]'
+                e = elige(lambda sa: fm*83.3*pb*sf*lb**2/sa, pb, sf, lb, R.SIG_ST['cubierta_trans'], adopt[('cubierta', nom)], wb, False, K4=0.0018, lock='5083-H116'); nt = ' [NO CUMPLE altura <= 90 mm de A3-51: ver impacto]'
             else: nt = ''
             reg(clase='bao '+lab, zona=nom, x=f'{x0}-{x1}', caso='cubierta expuesta', p=pb, s_mm=sf*1000, l_mm=lb*1000, mat=e[1]['mat'], sigma_a=e[3], req=83.3*pb*sf*lb**2/e[3], adopt=e[1]['nom'], prov=min(e[2]['SM_ala'], e[2]['SM_chapa']), kgm=e[0], w=wb,
-                nota=f"fija la luz: costado - vagra de cubierta (y 1,6) / vagra - crujia con puntales; altura {e[1]['H']} mm{nt}")
+                nota=f"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz {lb:.2f} m); altura {e[1]['H']} mm{nt}")
             adopt[('bao_'+lab[:3], nom)] = e
     return rows, adopt, M
 # ------------------------------------------------------------------ mamparos estancos, tanques, espejo, casilla

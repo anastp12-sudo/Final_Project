@@ -20,7 +20,7 @@ def fila(res, clase, zona):
 def verif_perfil(r, slam):
     """Chequeos de 6.2 y 6.4 de un refuerzo adoptado r (dict de la fila). Devuelve texto y banderas."""
     # recuperar perfil del pool
-    pf = [p for p in E.POOL if p['nom'] == r['adopt']][0]
+    pf = E.perfil_por_nombre(r['adopt'])
     t_p = None
     return pf
 def tabla_seccion(nombre, x, zona, res, fn):
@@ -31,8 +31,8 @@ def tabla_seccion(nombre, x, zona, res, fn):
     for cl, tt in (('chapa fondo', res['adopt'][('fondo', zona)]), ('chapa costado', res['adopt'][('costado', zona)]), ('chapa cubierta', res['adopt'][('cubierta', zona)])):
         r = fila(res, cl, zona); rows.append([cl, r['x'], f"{r['p']:.1f}", f"{r['s_mm']:.0f}", f"{r['l_mm']:.0f}", f"{r['sigma_a']:.1f}", f"{r['req']:.2f} mm", f"{tt:.0f} mm", f"{(tt/r['req']-1)*100:+.0f} %", r['nota']])
     # --- refuerzos
-    for cl in ('long. fondo', 'long. costado', 'long. cubierta', 'varenga (piso)', 'vagra de fondo', 'cuaderna de costado', 'bao lateral', 'bao central (con vagra+puntales en crujia)'):
-        r = fila(res, cl, zona); pf = [p for p in E.POOL if p['nom'] == r['adopt']][0]
+    for cl in ('long. fondo', 'long. costado', 'long. cubierta', 'varenga (piso)', 'vagra de fondo', 'cuaderna de costado', 'bao lateral', 'bao central (3,2 m sin puntales)'):
+        r = fila(res, cl, zona); pf = E.perfil_por_nombre(r['adopt'])
         t_p = {'long. fondo': res['adopt'][('fondo', zona)], 'varenga (piso)': res['adopt'][('fondo', zona)], 'vagra de fondo': res['adopt'][('fondo', zona)], 'long. costado': res['adopt'][('costado', zona)],
                'cuaderna de costado': res['adopt'][('costado', zona)]}.get(cl, res['adopt'][('cubierta', zona)])
         e = E.evalua(pf, t_p, r['w']); m = R.MAT[pf['mat']]
@@ -74,7 +74,7 @@ for lab, s, l, t in (('cubierta s 400 / t', 400.0, 1000.0, resA['adopt'][('cubie
     P(f"   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: {lab} {t:.0f} mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*({t:.0f}/{s:.0f})^2 = {sE:.1f}; sc {sc:.1f} N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*{d5['Q']:.3f})*{SMR_c:.1f}/{SMmin:.0f} = {sa:.1f} -> {'OK' if sc >= sa else 'NO CUMPLE: fija el espesor de cubierta en 6 mm'}")
 # pandeo elastico del longitudinal (3-2-4/1.5.1): sE = pi^2 E Ia/(C1 A l^2); se usa Euler fisico (C1 efectivo 1e4: el C1=1000 impreso da 10x -> no conservador)
 def euler_long(clase, zona, res):
-    r = fila(res, clase, zona); pf = [p for p in E.POOL if p['nom'] == r['adopt']][0]
+    r = fila(res, clase, zona); pf = E.perfil_por_nombre(r['adopt'])
     t_p = res['adopt'][('cubierta', zona)] if 'cubierta' in clase else res['adopt'][('fondo', zona)]
     e = E.evalua(pf, t_p, r['w']); A = e['A_cm2']; Ia = e['I_cm4']; l = r['l_mm']/1000.0
     sE = math.pi**2*R.E_AL*Ia/(1.0e4*A*l**2)
