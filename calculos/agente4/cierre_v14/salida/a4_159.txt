@@ -1,0 +1,88 @@
+==============================================================================================================
+A4-159  Revision de A3-179 (P1: ejes paralelos a crujia, y +-1,10, D 0,90, k 0,15)
+==============================================================================================================
+
+(1) psi (angulo eje-flujo). Convencion de A3: psi = acos[cos(eps+tau) cos(plan)], tau = 3,89 gr (asiento a 21 kn, C1).
+   C0 v13: elevacion x-z 11.74 gr + plan 7.13 gr (en cuadratura) -> psi 13.71 gr (A3: 13,71: REPRODUCIDO).
+   P1: eps 9.42 gr + tau 3.89 = 13.31 gr, plan 0 -> psi 13.31 gr (A3: 13,31: REPRODUCIDO). Delta psi = -0.40 gr.
+   => NO hay doble conteo: A3 ya compone elevacion y plan en UN solo angulo 3D (el eps mas alto de P1 se compensa con plan 0). Pregunta (a) de A3: respondida.
+   Perdida de eta0 (0,25 %/gr [EST A4-30; sin fuente, NPL ya incluye 5-12,5 gr]): C0 3.43 %  P1 3.33 %  -> ganancia +0.10 % de eta0 (+0.10 % en la correccion): DESPRECIABLE (<< banda -8/+2 %).
+   Limite Gerr 15 gr [NV, verbal]: se cumple (13,3). El flujo local en popa de un casco en V NO es exactamente paralelo a crujia (puede converger/subir unos gr): psi real [NV], igual en C0 y P1.
+
+(2) Geometria: reproduccion de P1 y alternativas (metodo 3D de A3-149/179, solo lectura). Brida ZF fija (6,5; 1,10; 0,869); D, k libres; eje paralelo en planta SALVO columna 'toe'.
+opcion                                                          hub z   eps   toe  psi3D  huelgo Tnav C1 cobC1/D cobC7/D cobdin/D h_eje din yaw motor m
+C0 v13 (hub y 1,75, toe-out 7,1)  D 0,90 k 0,20                 0.150  7.87  7.13  13.73   0.180   1.277    0.43    0.29     0.23     0.653       0.362
+P1  paralelo y 1,10  D 0,90 k 0,15 (A3)                         0.006  9.42  0.00  13.31   0.135   1.419    0.59    0.45     0.18     0.604       0.000
+P1b paralelo y 1,10  D 0,90 k 0,175                            -0.017  9.67  0.00  13.56   0.158   1.441    0.62    0.47     0.20     0.628       0.000
+P2  paralelo y 1,10  D 0,90 k 0,20                             -0.040  9.92  0.00  13.81   0.180   1.464    0.64    0.50     0.23     0.651       0.000
+Q1  paralelo y 1,10  D 0,88 k 0,15                              0.019  9.28  0.00  13.17   0.132   1.396    0.60    0.45     0.18     0.591       0.000
+Q2  paralelo y 1,10  D 0,88 k 0,175                            -0.003  9.52  0.00  13.41   0.154   1.418    0.63    0.48     0.20     0.614       0.000
+Q3  paralelo y 1,10  D 0,86 k 0,175                             0.011  9.37  0.00  13.26   0.151   1.395    0.63    0.49     0.20     0.600       0.000
+Q4  paralelo y 1,10  D 0,84 k 0,20                              0.003  9.46  0.00  13.35   0.168   1.392    0.67    0.52     0.23     0.608       0.000
+T1  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,15          0.050  8.95  1.65  12.94   0.135   1.375    0.54    0.40     0.18     0.605       0.084
+T2  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,20          0.004  9.45  1.65  13.44   0.180   1.421    0.59    0.45     0.23     0.651       0.084
+T3  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,20               0.048  8.98  3.30  13.28   0.180   1.378    0.54    0.40     0.23     0.652       0.167
+T4  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,15               0.094  8.48  3.30  12.79   0.135   1.332    0.49    0.35     0.18     0.605       0.167
+X1  paralelo y 1,10  D 0,90 k 0,175, hub x 1,00 (mas a popa)   -0.006  9.04  0.00  12.93   0.158   1.433    0.60    0.46     0.20     0.628       0.000
+X2  paralelo y 1,10  D 0,90 k 0,15, hub x 1,00                  0.017  8.80  0.00  12.69   0.135   1.410    0.58    0.43     0.18     0.604       0.000
+R1  ejes paralelos y 1,30 (motores afuera) D 0,90 k 0,15        0.065  8.79  0.00  12.68   0.135   1.361    0.52    0.38     0.18     0.605       0.000
+   (yaw motor = desplazamiento lateral de proa del conjunto motor+ZF (2,9 m) para alinear con el eje recto si hay toe-out; C0 v13 = 0,36 m; huelgo = punta-casco 3D; k = huelgo/D; toe = angulo en planta del eje recto brida->hub; psi3D incluye el toe; la rotacion del disco por el toe se desprecia: efecto 2.o orden con toe <= 4 gr.)
+   REPRODUCCION: P1 hub 0,006 / eps 9,42 / psi 13,31 / Tnav 1,419 / cobertura dinamica 0,158 m = 0,18 D: coincide con A3-179. La cobertura ESTATICA mejora mucho (C1 0,59 D vs 0,43 D; C7 0,45 D vs 0,28 D de C0); la DINAMICA es la que cae.
+   OJO: la 'cobertura dinamica' de A3 ES el huelgo vertical punta-fondo (no inmersion bajo agua libre): a 21 kn el agua llega hasta el fondo si este esta mojado; es un supuesto [EST A3-149], no una medida.
+
+(3) Cavitacion (Keller) y ventilacion. T por helice servicio severo = 24.31 kN (A4-136/138), Z 5. K 0,1 / 0,2 (K bihelice [NV]); inmersion h = eje bajo la superficie dinamica (fondo).
+opcion                                                         h din m Ae/A0 K0,1    K0,2 | h est C7    K0,2
+C0 v13 (hub y 1,75, toe-out 7,1)  D 0,90 k 0,20                  0.653      0.896   0.996 |    0.703   0.992
+P1  paralelo y 1,10  D 0,90 k 0,15 (A3)                          0.604      0.900   1.000 |    0.846   0.982
+P1b paralelo y 1,10  D 0,90 k 0,175                              0.628      0.898   0.998 |    0.870   0.980
+P2  paralelo y 1,10  D 0,90 k 0,20                               0.651      0.896   0.996 |    0.893   0.978
+Q1  paralelo y 1,10  D 0,88 k 0,15                               0.591      0.938   1.038 |    0.833   1.019
+Q2  paralelo y 1,10  D 0,88 k 0,175                              0.614      0.936   1.036 |    0.856   1.017
+Q3  paralelo y 1,10  D 0,86 k 0,175                              0.600      0.976   1.076 |    0.842   1.056
+Q4  paralelo y 1,10  D 0,84 k 0,20                               0.608      1.018   1.118 |    0.850   1.097
+T1  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,15           0.605      0.900   1.000 |    0.803   0.985
+T2  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,20           0.651      0.896   0.996 |    0.849   0.981
+T3  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,20                0.652      0.896   0.996 |    0.805   0.985
+T4  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,15                0.605      0.900   1.000 |    0.759   0.988
+X1  paralelo y 1,10  D 0,90 k 0,175, hub x 1,00 (mas a popa)     0.628      0.898   0.998 |    0.857   0.981
+X2  paralelo y 1,10  D 0,90 k 0,15, hub x 1,00                   0.604      0.900   1.000 |    0.834   0.982
+R1  ejes paralelos y 1,30 (motores afuera) D 0,90 k 0,15         0.605      0.900   1.000 |    0.788   0.986
+   => la inmersion cambia poco (h 0,60-0,66 m: p0 +-0,5 %): con D 0,90 el Ae/A0 de Keller NO cambia respecto de A4-138 (1,00). Bajar D si pesa (Keller ~ 1/D2): D 0,88 -> 1,04; D 0,86 -> 1,08; D 0,84 -> 1,12 (> 1,05 limite serie B) con K 0,2.
+   El 2.o criterio (Burrill/Gawn) sigue sin diagrama en el repo [NV]; la correlacion de Carmichael de F46 es inutilizable (tau_c<0). NO se puede verificar cavitacion de punta por el diagrama.
+   Velocidad de punta D 0,90 a 770 rpm: 36.3 m/s (< 45); presion hidrostatica sobre la punta con cobertura dinamica 0,158 m: rho g h = 1.59 kPa frente a q_punta = 1/2 rho V_R2 = 737 kPa (relacion 0,2 %).
+   Lectura fisica: la punta es CAPAZ de aspirar aire con cualquier via de aire (suction peak >> 1,6 kPa). La ventilacion depende de que haya VIA DE AIRE (fondo seco/aireado, estela, transom, olas), no de la cobertura estatica; la cobertura dinamica 0,18 D deja a la punta a ~1 espesor de capa limite del fondo (delta ~ 0,08-0,15 m a 7-17 m de recorrido mojado, flat-plate [REF]).
+   CRITERIO DE INMERSION de reglas/Gerr/ABS: **no hay criterio numerico verificable en el repo** (ABS HSC Part 3 y Codigo NGV: sin requisito de inmersion de helice; Gerr F19: solo huelgos 0,15-0,20 D punta-casco; Blount F17: solo tunel). 'Cobertura >= 0,5 D' de A4-138 es regla de dedo [NV].
+   Riesgo comparado: estatica MEJORA (peor condicion C7 0,45 D vs 0,28 D); dinamica 21 kn EMPEORA (0,18 D vs 0,23 D) y el huelgo punta-casco queda en el MINIMO de la banda Gerr (0,15 D): sin tolerancia de construccion; ademas menor huelgo => mayores fuerzas de presion de pala en el casco (vibracion): [NV, regla de dedo tipica >= 0,20-0,25 D para 5 palas] — justo el efecto contrario al buscado por Ana (menos vibraciones).
+
+(4) Helice B5 (Z 5), 770 rpm, diseno al severo a 100 % rpm; Ae/A0 = max(Keller K 0,2 en h dinamica, 0,95) redondeado al paso 0,05 y topado en 1,05 (limite serie); eta0 libre (sin psi/rugosidad).
+opcion                                                         Ae/A0   P/D eta0 libre   psi  x psi MCR req (0,62 can.) vs 1 102 PB serv 2 hel kW  L/MN aut MN aut/1,2
+   (Q3 : a 770 rpm pide P/D 1.43 > 1,4 (fuera de la serie B): con i 2,250 [especial] = 844 rpm: P/D 1.27, eta0 libre 0.6662)
+   (Q4 : a 770 rpm pide P/D 1.50 > 1,4 (fuera de la serie B): con i 2,250 [especial] = 844 rpm: P/D 1.33, eta0 libre 0.6604)
+C0 v13 (hub y 1,75, toe-out 7,1)  D 0,90 k 0,20                 1.00 1.307     0.6779 13.73 0.9657                1094    -0.7%              956 11.51    375     312
+P1  paralelo y 1,10  D 0,90 k 0,15 (A3)                         1.00 1.307     0.6779 13.31 0.9667                1093    -0.9%              955 11.50    375     313
+P1b paralelo y 1,10  D 0,90 k 0,175                             1.00 1.307     0.6779 13.56 0.9661                1093    -0.8%              955 11.51    375     312
+P2  paralelo y 1,10  D 0,90 k 0,20                              1.00 1.307     0.6779 13.81 0.9655                1094    -0.7%              956 11.52    375     312
+Q1  paralelo y 1,10  D 0,88 k 0,15                              1.05 1.369     0.6669 13.17 0.9671                1110    +0.7%              970 11.69    369     308
+Q2  paralelo y 1,10  D 0,88 k 0,175                             1.05 1.369     0.6669 13.41 0.9665                1111    +0.8%              971 11.69    369     308
+Q3  paralelo y 1,10  D 0,86 k 0,175                             1.05 1.432     0.6582 13.26 0.9668                1125    +2.1%              983 11.84    364     304   [Ae/A0 req. > 1,05: NO cubre K 0,2]
+Q4  paralelo y 1,10  D 0,84 k 0,20                              1.05 1.501     0.6473 13.35 0.9666                1144    +3.8%             1000 12.05    358     299   [Ae/A0 req. > 1,05: NO cubre K 0,2]
+T1  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,15          1.00 1.307     0.6779 12.94 0.9676                1092    -0.9%              954 11.49    376     313
+T2  leve toe-out: brida 1,10 -> hub 1,25 D 0,90 k 0,20          1.00 1.307     0.6779 13.44 0.9664                1093    -0.8%              955 11.50    375     313
+T3  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,20               1.00 1.307     0.6779 13.28 0.9668                1093    -0.9%              955 11.50    375     313
+T4  toe-out: brida 1,10 -> hub 1,40 D 0,90 k 0,15               1.00 1.307     0.6779 12.79 0.9680                1091    -1.0%              954 11.48    376     313
+X1  paralelo y 1,10  D 0,90 k 0,175, hub x 1,00 (mas a popa)    1.00 1.307     0.6779 12.93 0.9677                1092    -0.9%              954 11.49    376     313
+X2  paralelo y 1,10  D 0,90 k 0,15, hub x 1,00                  1.00 1.307     0.6779 12.69 0.9683                1091    -1.0%              953 11.48    376     313
+R1  ejes paralelos y 1,30 (motores afuera) D 0,90 k 0,15        1.00 1.307     0.6779 12.68 0.9683                1091    -1.0%              953 11.48    376     313
+   Normalizacion: MCR = 1 094 kW (A4-136) x [eta0_lib(D 0,90, B5-100) psi_corr(13,8)] / [eta0_lib(opcion) psi_corr(opcion)]; a igual R, w, t, eta_R, eta_M. Servicio P_B 956 kW (2x478, A4-141); sfoc 0,215 kg/kWh, rho 0,85, tanque 4 315 L, reserva 20 %.
+   Rotulo: diferencias entre opciones = referencia / orden de magnitud (serie B sin R2, validada en P/D 1,0; psi 0,25 %/gr [EST]); la aritmetica es reproducible, la fisica no vale mejor que +-1 punto de eta0.
+   La autonomia 300 MN con reserva 20 % queda en 312-313 MN para P1 (A4-141: 312): el consumo NO cambia con el arreglo; sigue 'justa' (+4 %), la decision del arreglo no la mueve (< 0,5 %).
+
+(5) Resistencia de apendices (A4 c2_resistencia.apendices: eje expuesto, arbotante, timon, cubo; interferencia 1,5; [EST geometria]).
+   C0 (psi 13,71, eje expuesto 3,25 m -> escala 2,5 de A4): apendices 1.307 kN (eje 0.875); P1 (psi 13,31, 3,11 m): 1.235 kN (eje 0.803); delta -0.072 kN x1,5 interf. = -0.108 kN = -0.27 % de R_tot (39,7 kN).
+   => la resistencia de apendices BAJA ~0,1 kN (-0,3 %): eje 4 % mas corto y psi 0,4 gr menor, arbotante igual (brazo 0,49 vs 0,54 m: -10 % de altura mojada = -0,02 kN). El 12 % de apendices de C0 (3,98 kN) es cota alta (fisica 6 %): NO cambia R_tot ni PE (429 kW).
+   Dos ejes a 2,20 m entre si (vs 3,50) y en el hueco del casco en V a y 1,10 (antes 1,75): interferencia hull-hub/hélices cruzadas [NV, sin modelo]; el w podria subir (mas casco delante de la helice) => mejora eta_H pero el cambio de w mueve rpm; se cubre con la banda w -0,017...+0,019 de A4-121 (efecto en rpm ver A4-139: t/w 'caso M' +0,8 %). Calado de navegacion 1,419 m: el casco no cambia (T, R sin cambio); la helice es el punto mas profundo (0,44 m bajo la linea base).
+
+(6) Reductor ZF 2050 A (angulo de descenso 10 gr, F50/F53): eps P1 = 9,42 gr -> motor inclinado 10 - 9,42 = 0,58 gr (extremo de PROA arriba, casi horizontal). C0 inclinaba 2,15 gr.
+   => eps 9,42 < 10: el reductor lo admite SIN limite (el motor queda mas horizontal: mejor cárter/aceite; limite de inclinacion del D16 MH [NV, pedido a A2] ya no es un problema). Si eps pasara de 10 gr (D mayor o k 0,20: 9,92 OK; hub -0,05 m y eps 10 gr es el tope), el motor tendria que inclinarse hacia popa. Margen angular 0,58 gr = 0,05 m de hub.
+   Reductor V-drive (A3-48: descartado, LCG -0,164 m, psi 23 gr) y reductor con mayor descenso: no hacen falta con paralelo; con ejes paralelos el descenso de 10 gr de la ZF 2050 A es JUSTO el que pide P1 (eps 9,4-9,9).
+   Observacion: con toe-out de C0 el eje recto brida-hub exigia girar el conjunto motor-ZF 7,13 gr en planta (o cardan); el paralelo lo elimina (A3 lo dice): es la ganancia real y es de arreglo, no de eta_o.
