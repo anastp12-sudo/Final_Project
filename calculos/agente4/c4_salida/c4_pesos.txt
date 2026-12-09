@@ -1,0 +1,9 @@
+== C4: efecto conjunto de pesos (propuesta; margen de 3,73 t absorbe) ==
+  C4.1 fondeo/amarre (B1)          neto   +258 kg  dLCG  +6.1 cm  dKG +0.28 cm  asiento  +2.4 cm (+ proa)
+  C4.4 salvamento                  neto    -83 kg  dLCG  -3.1 cm  dKG -0.26 cm  asiento  -1.2 cm (+ proa)
+  C4.3 incendio (incremento)       neto   +937 kg  dLCG  -4.9 cm  dKG +1.69 cm  asiento  -1.9 cm (+ proa)
+  TOTAL C4                              neto  +1112 kg  dLCG  -1.9 cm  dKG +1.71 cm  asiento  -0.7 cm por proa
+  Uso del margen de 3,73 t: 30 % (queda 2.62 t = 10.5 % de la rosca sin margen 24,88 t; el criterio interno es 15 %)
+  LCG 8.176 -> 8.157 m ; KG 1.768 -> 1.785 m ; GMc 2.89 -> 2.87 m (regla >= 2,30) ; asiento plena carga 9.9 cm por popa -> 10.6 cm por popa (limite 0,5 grados = 17 cm)
+  Si el margen NO absorbe (Delta crece): dDelta +1112 kg -> Delta 35.516 t, dT +1.46 cm, dLCG +0.0 cm, dKG +1.60 cm -> GMc 2.87 m
+  Conclusion: C0/C1 NO cambian por el criterio de margen (efecto < 1 % de Delta, KG +1 a +2 cm, asiento < 1 cm); se propone anotarlo en C0/C1 como "pesos C4 dentro del margen" y NO regenerar C1. A3 ratifica (afecta pesos/centros).

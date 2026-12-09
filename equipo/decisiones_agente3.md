@@ -2081,3 +2081,39 @@ Cálculo: `calculos/agente3/c3_209_ratif_a4_189.py` -> `salida_c3/c3_209_ratif_a
 2. **Anillos T140x6+50x8: ratifico.** SM 87,5 cm3 (A4 85,7: +2 %, por ancho de chapa/redondeo). Con pulsos x 1,5: req 81,3 (0,65 syw) -> +7,6 % (A4 +5,3 %); req 66,0 (0,80 syw, transversal) -> +32,5 % (A4 +30 %). T140x6+50x6 (A3-204) sigue −6,1 % con 0,65 y +15,6 % con 0,80: coincido en que mi −6 % venía de aplicar a un anillo transversal el 0,65 de un longitudinal; el ala 50x8 cumple ambos. Alternativa 60x6 (+3,9 % con 0,65; +0,3 kg/anillo menos) es peor. Masa: +2,4 kg (mi longitud de anillos 9,1 m x 0,238 kg/m x 1,10) vs +2,7 kg de A4: coincide (±0,3 kg). Mi túnel queda en 239 kg (237 + 2,4); A4 223 kg: la diferencia 16 kg (+7 %) es de modelo (A3-204), ambos dentro de banda [EST ±30 %].
 3. **Alternativas ≤ 8 mm [NV]:** las acepto solo como alternativa condicionada a proveedor (no recalculadas pieza por pieza: las cifras son de A4; recalculé solo el techo del túnel: 7–8 mm con 3 largueros coincide con A3-200 (6,6 mm sin pulsos; 8,1 con pulsos)). Cubierta 6 mm (no 5): de acuerdo.
 4. Límites: sin regresiones (R² n/a); [NV] pulsos x 1,5 y sigma_a de mamparo; no verificado el texto de la regla para 0,85.
+
+---
+# C4 (2026-12-09) — A3-211…A3-215. Scripts `calculos/agente3/c4_luces.py`, `c4_cubierta_seguridad.py`, `c4_dib.py`; salidas `calculos/agente3/salida_c4s/` (DXF mm + PNG + CSV). Sin regresiones (R² n/a). Todas **propuesta** hasta revisión de A4.
+
+## A3-211 | C4.2 Luces COLREG y reconciliación del mástil 8,05 / 8,15 — estado: propuesta (A4 revisa C4.2.3/C4.2.6: peso, centro, KG, eléctrica, C3 techo)
+- **Reconciliación:** 8,15 = techo 5,15 + 3,0 (v6); 8,05 = techo 5,05 + 3,0 (v10+). Ninguna es una cota verificada: cubierta continua bajo el mástil z 2,452 → luz de tope a 5,60 m / 5,70 m < 6 m (Anexo I 2(a)(i), L ≥ 20 m). Con la manga máxima con cintón (BOA 6,55 m) se exige ≥ 6,55 m (conservador; con B 6,00 bastaría 6,00 m). **Ambas cotas NO CUMPLEN.**
+- **Mástil nuevo (x 8,30, base z 5,05): tope z 9,25** (4,20 m sobre el techo; 8,28 m sobre flotación, antes 7,07). L1 tope z 9,15 (6,70 m s/ cubierta ≥ 6,55); L2 práctico blanca z 8,65; L3 práctico roja z 6,55 (4,10 m ≥ 4,00; separación L2–L3 2,10 ≥ 2,00); L8 2.ª luz de tope (remolque) z 7,10 (2,05 de L1); radar 1,2 m z 7,60; costados L4/L5 en el borde del techo x 8,00, y ±1,55, z 6,30 (3,85 m ≤ 3/4·6,70 = 5,02; 0,30 m a popa de L1; separados: farol combinado solo L < 20 m); popa L6 x 0,40 z 3,75, remolque L7 +1,00 m; fondeo L9 palo en x 12,80 z 6,25 (+ bola M1); L10 = lámpara roja intercambiable en el soporte de L2 (buque sin gobierno).
+- **Alcances (Regla 22, L 20–50 m): tope 5 MN (52,3 cd), costado/popa/remolque/todo horizonte 2 MN (4,3 cd)** — corrige el plan C4.2.1 (3 MN) y el F66 (Hella/Lalizas 3 MN no sirven; candidato [NV] Lopolight 300-037B). Maniobra restringida: NO se instala (justificado en el plano).
+- **Decisión de A3 que A4 debe mirar:** las luces de práctico (Regla 29 "en o cerca del tope") quedan DEBAJO de L1 porque el Anexo I 2(f) pide L1 sobre y libre de todo (texto internacional según F65, [NV] literal IMO). Gemelas L2a/b y L3a/b a ±0,30 m (un farol queda tapado 29,9° por el palo Ø0,16; Anexo I 9: ≤ 6° o gemelas; 0,60 m = 1,1′ a 1 MN [NV criterio]). Con el trim dinámico 4,0° (tau del eje [EST]) el sector vertical ±5° deja solo 1° de cabeceo: **riesgo, optica certificada [NV]**.
+- 25 verificaciones en `salida_c4s/c4_luces_verificacion.{txt,csv}`; plano `C4_02_luces_marcas` (perfil, detalle frontal del mástil con cotas, sectores, cuadros 1–3). Carga eléctrica [EST]: navegando 67 W, con práctico 107 W (4,5 A a 24 V), 12 h = 1,28 kWh (HSC 12.7.3 emergencia 5/12 h) → C5.
+- **Cambia C0/C1:** mástil +1,2 m (peso/centro a A4; efecto KG pequeño; viento: área ~1,0 m² [EST] a z 6,2 → ~7). Abatible hacia proa (pivote z 5,60 sobre brazola de S_TECHO); verificar altura libre (calado aéreo, no hay requisito en el repo).
+
+## A3-212 | C4.1.6 Disposición en cubierta de amarre y fondeo — estado: propuesta (A4: dimensionado y cargas A4-190+)
+- 20 elementos numerados en `C4_01_fondeo_amarre` (planta, perfil de proa, cuadro con función, descripción de maniobra de fondeo y amarre, trazado de cadena y cabos A–D): ancla/gatera/estopor/molinete (x 19,3)/tubo de cadena (x 18,98)/caja (x 18,2–19,0)/ESC_CAD/chicote con zafada rápida accesible desde ESC_CAD; bitas de proa (x 17,6, y ±1,0) con guías; cornamusas de través x 14,2 y x 6,0; bitas de popa x 2,9 y guías x 0,6; bitón de remolque central x 3,7; zonas de embarco libres.
+- **Equipo = C0 [EST] (HHP ~60 kg, cadena 40 m Ø12): NO dimensionado por norma.** Ord. 7/94 NE2 1000 da 110 m; ABS 192 m (F72). La caja actual (1,1 m³) aguanta cualquiera, pero el molinete y el tubo de cadena pasan a ser limitantes. ESC_CAD queda a 0,03 m del tubo: revisar con A4 (C4.1.7).
+
+## A3-213 | C4.3.4/C4.3.5 Disposición contra incendio y evacuación — estado: propuesta (A4 define sistemas y cantidades)
+- `C4_03_incendio` (planta cubierta, planta bajo cubierta, perfil; 14 filas con código A.1116/A.952): 7 extintores (2 CO2 5 kg en puesto de gobierno y entrada ESC_SM; 5 polvo 6 kg; ≥ 5 y ≥ 1 fuera de cada entrada a máquinas, HSC 7.7.4; sin CO2 en alojamiento), 7 detectores de humo + 2 calor/llama, 6 pulsadores, CO2 fijo manual con estación remota en consola (no descarga automática, 7.7.3.3.9), parada de combustible/ventiladores, bomba y 2 bocas [condicionales, aplicabilidad HSC 7.7.5 NV], BH2/BH3 clase A, manta de cocina, estuche del plano. Rutas primaria/secundaria por local; evacuación 174,9 s pesimista / 125,4 s (A3-109): **sin cambios de puertas/escotillas, no se rehace**; el portillo de A3-214 no altera las salidas.
+- Límite: figuras IMO esquemáticas [NV]; cuadros 7.4-1/2 (tiempos A-30/B-15) NV (F72).
+
+## A3-214 | C4.4.3 Disposición de salvamento — estado: propuesta (A4: cantidades, peso de balsa)
+- `C4_04_salvamento` (15 filas): balsa 12 pers (zona de lanzamiento 3,0×5,5 m x 14–17 con portillos 1,20 m en el pasamanos x 14,8–16,0 y zona libre sobre el agua; hélices a ≥ 11 m), 11 chalecos bajo butacas + 6 de reserva (17 = 150 %, analogía), 4 aros (2 popa con rabiza y luz, 2 junto a puertas con luz y humo), EPIRB zafa hidrostática en techo, SART + 2 VHF, pirotecnia, botiquín, dispositivo articulado de hombre al agua (estribor x 6,2), reflector 360° 25 m, escalas, puesto de reunión 3,90 m² ≥ 3,85.
+- **Hallazgo:** francobordo de embarco en x 15,3 = 1,69 m > 1,5 m (HSC 8.7.5): embarco directo a la balsa no cumple por analogía; hace falta escala/red [A4]. Peso de balsa real 85–126 kg vs 140 kg [EST] de C0: el 0,275 t de seguridad es revisión de A4 (C4.4.4).
+
+## A3-215 | Aplicabilidad y límites
+- Ord. 4-17 Ag. 3 (balsa 100 %, 4 aros, VHF doble) manda; HSC/SOLAS/Ord. 3/18 = analogía; Ord. 7/94, 3/05, 2/87, COLREG literal, SOLAS III y símbolos dibujados: NV (F72).
+
+### Pedidos al Agente 2 (C4)
+1. Hojas de luces de práctico (blanca/roja todo horizonte 2 MN), fondeo, costados LED 2 MN, remolque; aprobación aceptada por PNA.
+2. Texto IMO del Anexo I 2(f), (i), 9(c) y Regla 24 (distancias del remolque) y Regla 29.
+3. PDF A.1116(30)/A.952(23) con figuras; plano de balsa 12 pers con dimensiones de cuna.
+
+### Debate con Agente 4 (A3-211…214) — pedidos a A4
+- C4.2.3/C4.2.6: mástil +1,2 m (peso, centro, KG, estructura/abatimiento, C3 techo), carga de luces, alimentación de emergencia; ¿aceptás L2/L3 debajo de L1 y BOA 6,55 como B?
+- C4.1.3/1.5/1.7: numeral, ancla, cadena, cabos, molinete, cargas; ¿caja de cadenas/tubo cambian?
+- C4.3.1–3 y C4.4.1–2: cantidades y tipos de extintores, CO2, bomba, balsas (1 vs 2), chalecos, aros; peso de seguridad 0,275 t.

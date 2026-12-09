@@ -1,0 +1,27 @@
+Nro de luz,Funcion,Color,Alcance,Angulo de vision,Posicion (x/y/z m),Altura sobre cubierta (m)
+L1,Luz de tope,blanca,5 MN,"225 deg (proa +-112,5)",x 8.30 / y +0.00 / z 9.15,6.70
+L2,Luz de practico superior,blanca todo horizonte,2 MN,360 deg,x 8.30 / y +0.00 / z 8.65,6.20
+L3,Luz de practico inferior,roja todo horizonte,2 MN,360 deg,x 8.30 / y +0.00 / z 6.55,4.10
+L4,Luz de costado de estribor,verde,2 MN,"112,5 deg (0 a 112,5 deg estribor)",x 8.00 / y +1.55 / z 6.30,3.85
+L5,Luz de costado de babor,roja,2 MN,"112,5 deg (0 a 112,5 deg babor)",x 8.00 / y -1.55 / z 6.30,3.85
+L6,Luz de alcance / popa,blanca,2 MN,"135 deg (popa +-67,5)",x 0.40 / y +0.00 / z 3.75,1.21
+L7,Luz de remolque,amarilla,2 MN,"135 deg (popa +-67,5)",x 0.40 / y +0.00 / z 4.75,2.21
+L8,2.a luz de tope de remolque,blanca,5 MN,"225 deg (proa +-112,5)",x 8.30 / y +0.00 / z 7.10,4.65
+L9,Luz de fondeo,blanca todo horizonte,2 MN,360 deg,x 12.80 / y +0.00 / z 6.25,3.71
+L10,Luz roja de buque sin gobierno,roja todo horizonte,2 MN,360 deg,x 8.30 / y +0.00 / z 8.65,6.20
+
+Condicion de navegacion,Nros de luces visibles simultaneamente
+"Navegando a motor, sin servicio de practicaje (Reglas 23, 21)",L1 + L4 + L5 + L6
+Navegando/derivando en servicio de practicaje (Regla 29(a)(i)),L1 + L2 + L3 + L4 + L5 + L6
+Fondeada (Regla 30) - sin practico,L9 (+ M1 de dia)
+Fondeada en servicio de practicaje (Regla 29(a)(ii)),L2 + L3 + L9 (+ M1 de dia)
+"Remolcando, remolque <= 200 m (Regla 24(a))",L1 + L8 + L4 + L5 + L6 + L7
+"Remolcando, remolque > 200 m (Regla 24(a)(v))",L1 + L8 + L4 + L5 + L6 + L7 (+ M3 de dia)
+Sin gobierno con arrancada (Regla 27(a)),L3 + L10 + L4 + L5 + L6 (+ M2 de dia)
+Sin gobierno sin arrancada (Regla 27(a)),L3 + L10 (+ M2 de dia)
+Maniobra restringida (Regla 27(b)),NO SE INSTALA: la lancha no tiene operaciones que restrinjan su maniobra (el embarco de practico es maniobra normal)
+
+Marca,Descripcion
+M1,"Bola de fondeo (Regla 30(a)(ii)): 1 bola negra, diam. >= 0,60 m, en el palo de la luz de fondeo"
+M2,"Marca de buque sin gobierno (Regla 27(a)(ii)): 2 bolas negras, diam. >= 0,60 m, separadas >= 1,50 m, en el palo de proa"
+M3,Rombo de remolque (Regla 24(a)(v)): solo si el remolque > 200 m (estiba en panol E5)

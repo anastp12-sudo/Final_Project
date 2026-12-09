@@ -1,0 +1,57 @@
+== C4.4 SALVAMENTO (A4) ==
+
+-- 1. Norma que rige (F69) --
+  Ord. 3/18 4.6 remite a Ord. 4-17 para embarcaciones de practicos -> manda el Agregado 3 (zona I: maritima y Rio de la Plata) [V-local]; Ord. 3/18 Anexo 1 (<24 m) y HSC cap. 8 = analogia/margen (la lancha no es nave HSC certificada, OM 3/79 F42).
+  Personas: 8 practicos + 3 tripulantes = 11 (< 12 pasajeros: "nave de carga" HSC 1.4.10/1.4.47; F38). Sin ninos.
+
+-- 2. Cantidades (propuesta, con margen sobre el minimo de Ord. 4-17) --
+   1 x Balsa inflable SOLAS, zafa hidrostatica, paquete A             | Ord. 4-17 Ag.3 (1 balsa 100 %, zafa hidrostatica); HSC 8.10.1.1 pide 2 (analogia) | 12 personas (100 % + 1 plaza: 12/11 = 109 %)
+  17 x Chalecos SOLAS 150 N con luz y silbato                         | Ord. 4-17: 100 % = 11; Ord. 3/18 2.2 carga: 150 % = 16,5 -> 17 (analogia, adoptado) | 11 bajo butacas (4.6.2.3) + 6 en pañol de cabina
+   4 x Aros salvavidas                                                | Ord. 4-17 Ag.3 zona I: 4 (2 simples); HSC 8.3: luz+humo y rabiza >= 30 m en cada banda | 2 con luz de encendido automatico + fumigena + rabiza flotante 30 m (1 por banda); 2 con luz (sin rabiza)
+   6 x Cohetes con paracaidas                                         | Ord. 3/18 1.4 (<24 m): 3 ; HSC 8.2.3: 12 ; Ord. 2/87 NV | 2x el minimo de 3/18; estuche estanco en la timonera
+   6 x Bengalas de mano                                               | Ord. 3/18 1.4: 4 | idem
+   2 x Señales fumigenas flotantes                                    | Ord. 3/18 1.4: 2 | idem
+   1 x EPIRB 406 MHz con zafa hidrostatica (categoria 1)              | Ord. 3/18 1.3; HSC 8.2 (analogia) | banda de estribor de la cabina, techo (z 5,05)
+   1 x SART / AIS-SART                                                | Ord. 3/18 1.2 (1 por banda); HSC 8.2.1 (naves >= 500 GT: analogia) | timonera
+   2 x VHF portatil bidireccional (GMDSS)                             | Ord. 3/18 1.1: 2 | timonera/cargador
+   2 x VHF fijo + segundo equipo independiente                        | Ord. 4-17 Ag.3 instrumental (1) | timonera (C5)
+   1 x Dispositivo articulado de recuperacion de hombre al agua + reflector 25 m | Ord. 4-17 6.1.1-6.1.3 (H1 de C1: 0,12 t en x 8,5 y 3,5 z 3,3; A3-130) | estribor x 8,5
+   1 x Bichero, cabo de guia                                          | Ord. 4-17 Ag.3 (hombre al agua) | pasillo de estribor
+   1 x Megafono + alarma general                                      | Ord. 4-17 Ag.3; HSC 8.2.2 | timonera
+   1 x Botiquin de primeros auxilios (tipo A/embarcacion)             | Ord. 4-17 no lo detalla en el texto del repo [NV]; practica | cabina (bajo consola)
+   2 x Escala/red de embarco a la balsa (2 m)                         | HSC 8.7.5: embarco directo si francobordo <= 1,5 m (aqui 1,70-1,72 m, ver 3) | estiba en la cuna de balsa
+
+-- 3. Balsa: capacidad, puesto de reunion, lanzamiento, embarco --
+  Capacidad: 12 plazas >= 11 personas (109 %). Puesto de reunion 0,35 m2/persona (4.6.2.10): 3.85 m2 requeridos; C0 tiene 3,9 m2 (x 14-16, y -2,35..-0,4) -> cumple (1.01x).
+  Masa: Zodiac 12 pers. SOLAS: balsa+contenedor 108 kg, con cuna/caja 126 kg (F70, V-web; la hoja no aclara cual contenedor corresponde a 12 pers.: rango 85-126 kg en otras hojas); C0 supuso ~140 kg [EST] -> usar 126 kg (cota alta de las fichas). Contenedor 1156 x 612 x 584 mm; A3 reservo x 14,6-16,0 (1,40 m) x |y| <= 0,35 (0,70 m) -> 1,156 x 0,612 cabe (0,244 x 0,088 m de holgura).
+  Limite de traslado: 126 kg < 185 kg (Ord. 3/18 Anexo 1 3.1/3.2 y HSC 8.6: balsa que se desplaza entre bandas) pero > 2 personas x 25 kg: NO se carga a mano; cuna con rodillos.
+  Lanzamiento por rodadura: alfa 10 grados, mu 0.1: F de empuje = W (sen a + mu cos a) = 1236 x ... = 336 N = 34 kgf -> 1-2 personas (<= 25 kgf c/u)
+  Lanzamiento por rodadura: alfa 10 grados, mu 0.2: F de empuje = W (sen a + mu cos a) = 1236 x ... = 458 N = 47 kgf -> 1-2 personas (<= 25 kgf c/u)
+  Lanzamiento por rodadura: alfa 15 grados, mu 0.1: F de empuje = W (sen a + mu cos a) = 1236 x ... = 439 N = 45 kgf -> 1-2 personas (<= 25 kgf c/u)
+  Lanzamiento por rodadura: alfa 15 grados, mu 0.2: F de empuje = W (sen a + mu cos a) = 1236 x ... = 559 N = 57 kgf -> 2 personas
+  Lanzamiento por rodadura: alfa 20 grados, mu 0.1: F de empuje = W (sen a + mu cos a) = 1236 x ... = 539 N = 55 kgf -> 2 personas
+  Lanzamiento por rodadura: alfa 20 grados, mu 0.2: F de empuje = W (sen a + mu cos a) = 1236 x ... = 655 N = 67 kgf -> 2 personas
+  Recorrido: la balsa esta en crujia (|y| <= 0,35) y el trancanil esta a |y| ~ 2,8 m; la cuna A3 apoya sobre la cubierta (z 2,668 = cubierta en x 15,3): una rampa hacia el costado bajaria 0.41 m (a 10 grados) y quedaria bajo cubierta. PROPUESTA a A3: (a) mover la cuna al costado de babor (|y| ~ 2,0, en el puesto de reunion, x 14,6-16,0) con rampa corta de 0,8 m a 15 grados (baja 0,21 m; la cuna se eleva 0,25 m sobre la cubierta con pedestal), o (b) cuna basculante en crujia. La zafa hidrostatica no depende de la posicion.
+  Lanzamiento automatico: zafa hidrostatica (HRU) libera a 2-4 m de profundidad, boza permanente 35 m (F70: estiba hasta 25 m sobre agua; HSC 8.6.10 / IDS 4.1.6) -> la balsa sube sola si la lancha se hunde. Francobordo de la estiba: ver abajo (<= 25 m: OK).
+  Francobordo local en x 15.0: cubierta zd = 2.651 m, calado local (Tpp 1,0234 -> Tpr 0,9242, plena carga v14) = 0.947 m -> 1.70 m (> 1,5 m: HSC 8.7.5 no autoriza el embarco directo: escala/red de embarco 2 m, o embarco desde la plataforma de popa x 0-7 con francobordo 1.48 m)
+  Francobordo local en x 15.3: cubierta zd = 2.668 m, calado local (Tpp 1,0234 -> Tpr 0,9242, plena carga v14) = 0.946 m -> 1.72 m (> 1,5 m: HSC 8.7.5 no autoriza el embarco directo: escala/red de embarco 2 m, o embarco desde la plataforma de popa x 0-7 con francobordo 1.48 m)
+  Margen de embarco [EST]: con 1,70 m sobre el agua, el contenedor flota a un costado de la cubierta; los tripulantes deben bajar a la balsa por escala/red (1 persona cada ~6 s -> 11 personas ~ 66-100 s, del mismo orden que t_chaleco/t_ventana de A3 y dentro de los 180 s si empiezan antes; A3 debe incorporar t_balsa a c04_evacuacion).
+
+-- 4. Dispositivo de recuperacion de hombre al agua (Ord. 4-17 6.1; A3-130, H1 de C1) --
+  SWL propuesto: 100 kg x 1.5 (mojado) x 2.0 (dinamico) = 2.94 kN (300 kgf) en la punta (y 3.5 m); momento en el pedestal = 3.36 kN m (+ viento y escora).
+  Pedestal tubo Al Ø139.7x6.0: Z = 81 cm3, sigma = 42 N/mm2 (adm. 0,8 x 125 = 100) -> OK
+  Pedestal tubo Al Ø168.3x6.0: Z = 120 cm3, sigma = 28 N/mm2 (adm. 0,8 x 125 = 100) -> OK
+  Torno electrico 24 V >= 3,0 kN, 0,5 kW; velocidad 5-8 m/min. Escora al recuperar: 100 kg x y 3,5 m = 0,35 t m -> phi = 0.20 grados (C1: GMc 2,89 m) (despreciable). H1 de C1 ya incluye el dispositivo (0,12 t).
+
+-- 5. Pesos y centros (C4.4.4): equipos reales vs C0 "seguridad removible 0,275 t en x 16,0 z 3,01" [EST] --
+  balsa 12 pers. con cuna                         126 kg  x  15.3  z 2.90
+  17 chalecos (1,0 kg c/u [EST])                   17 kg  x  10.0  z 3.60
+  4 aros con rabiza/luz/humo                       18 kg  x   8.0  z 3.20
+  pirotecnia + estuche                              6 kg  x  12.0  z 3.60
+  EPIRB + zafa + SART + 2 VHF port.                 5 kg  x  11.0  z 5.00
+  botiquin + megafono + linternas + bichero        12 kg  x  11.0  z 3.40
+  escalas de embarco (2)                            8 kg  x  15.0  z 2.90
+  TOTAL salvamento = 192 kg, centro x 13.65 z 3.10  vs C0 275 kg x 16,0 z 3,01 [EST] -> neto -83 kg
+  Efecto (absorbido por el margen): dLCG -3.1 cm, dKG -0.26 cm, asiento -1.2 cm por proa
+  Nota: C0 incluia el equipo de extincion portatil y botiquin dentro de los 0,275 t [NV: A3 debe desglosar]; el extintor/incendio se cuenta aparte en c4_incendio (A4-200).
+  Si Ana/A3 eligen 2 balsas de 12 (HSC 8.10.1.1, una por banda): +126 kg a x ~15,3 (|y| = +-1,5): neto +43 kg, dLCG -0.7 cm.
