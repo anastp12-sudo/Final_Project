@@ -74,7 +74,11 @@ for r in KC:
         P(f"{D_:8.0f} {km:7.3f} {kk:15.3f} {km-kk:9.3f} {km-kk+0.10:27.3f} {k16:14.3f}")
 t81n = list(csv.DictReader(open(os.path.join(OUT, "c1_a118_tabla81_nueva.csv"))))
 P("  KGlim SEGURO (A4-118, R01; minimo sobre LCG 8,0-8,8 y rho 1,025/1,000; ver c1_a118.txt): " + "; ".join(f"{r_['Delta_t']} t: {float(r_['KGlim_seguro']):.3f}" for r_ in t81n))
-P("  REGLA SEGURA PARA LA TRIPULACION (A4-118): (a) KGv <= KGlim seguro(Delta) - 0,10 m (tabla 8.1 nueva), o (b) GMc >= 2,15 m (= 2,134 m maximo requerido en toda la tabla 9.2 en mar y agua dulce, redondeado). Cualquiera de las dos basta (cada una es suficiente por si sola); la regla anterior 'GMc >= 1,95 m' NO era segura (16 de 45 nodos de la tabla 9.2). Validas para Delta 26-34 t y LCG 8,0-8,8 m.")
+_rj = list(csv.DictReader(open(os.path.join(OUT, "c1_a118_kglim_rejilla.csv")))); _nodo = {}
+for _r in _rj:
+    if 26 <= float(_r["Delta_t"]) <= 35: _k = (float(_r["Delta_t"]), float(_r["LCG"])); _nodo.setdefault(_k, []).append((float(_r["KMt"]), float(_r["KGlim"])))
+XREQ = max(v[0][0] - min(kg for _, kg in v) for v in _nodo.values()); XR = math.ceil((XREQ + 0.10)*20 - 1e-9)/20     # GMmin maximo de la rejilla (mar y dulce) + 0,10 m, redondeado hacia arriba a 0,05 m
+P(f"  REGLA SEGURA PARA LA TRIPULACION (A4-118, v14): (a) KGv <= KGlim seguro(Delta) - 0,10 m (tabla 8.1 nueva), o (b) GMc >= {XR:.2f} m (= {XREQ+0.10:.3f} m: maximo requerido en toda la tabla 9.2 (26-35 t) en mar y agua dulce, +0,10 m de resguardo, redondeado hacia arriba; v13: 2,15 m). Cualquiera de las dos basta (cada una es suficiente por si sola); la regla anterior 'GMc >= 1,95 m' NO era segura. Validas para Delta 26-35 t y LCG 8,0-8,8 m.")
 # ---------- D. tanques / SL ----------
 P("\n== D. TANQUES Y SUPERFICIE LIBRE (datos para las instrucciones) ==")
 rr5 = res["C5"]; rr1 = res["C1"]; rrc8 = res["C8"]

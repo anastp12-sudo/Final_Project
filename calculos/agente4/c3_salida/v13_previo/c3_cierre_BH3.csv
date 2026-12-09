@@ -1,0 +1,8 @@
+miembro,p_kPa,s_mm,l_mm,requerido,adoptado,margen
+"chapa (3-2-3/1.3; 0,012 s rige)",23.7,400,1000,4.80 mm,5 mm,+4 %
+refuerzo vertical inferior (z zb-trabe),16.7,400,1429,11.7 cm3,L60x40x4,+14 %
+refuerzo vertical superior (trabe-cubierta),4.9,400,993,1.6 cm3,FB30x5,+11 %
+"trabe horizontal (l 1,50: sin primarios)",9.7,1211,1500,20.8 cm3,T70x4+40x6,+8.0 %
+"trabe horizontal (l 1,30: con primarios)",9.7,1211,1300,15.6 cm3,T70x4+40x6,+44 %
+"primario vertical exterior y +-1,55 (axial+flexion)",11.9,1300,2423,SM 71.0 cm3; interaccion <= 1,T180x6+70x8,+108 %
+"primario vertical interior y +-0,65 (flexion)",11.9,1300,2423,SM 71.0 cm3,T160x6+60x6,+39 %

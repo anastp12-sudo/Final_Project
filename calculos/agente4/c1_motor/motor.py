@@ -58,12 +58,34 @@ def momentos(P, valid):
     return A, My, Mz
 
 class Forma:
-    """Interfaz: x (estaciones), polys (N,k,2), zcut(x) o None (plano del espejo: z >= zcut). Subclases: CascoA3, Caja, Cuna."""
+    """Interfaz: x (estaciones), polys (N,k,2), zcut(x) o None (plano del espejo: z >= zcut). Subclases: CascoA3, Caja, Cuna. signo: +1 casco/volumen, -1 vacio (tunel)."""
+    signo = 1.0
     x = None; polys = None
     def zcut(self, x): return None
 
+class VacioTunel(Forma):
+    """A4-181 (v14): vacio de UN tunel de helice (lado +1 estribor / -1 babor), del CascoTunel de A3 (c0_v14.CT; d/D 4 %, alfa 12 gr, p 15 %, tramo pleno 1,85 m).
+    Se RESTA del casco (signo = -1): el motor lo recorta con el mismo plano de flotacion (escora y asiento) que al casco; si la flotacion no llega al techo, el tunel queda como aire (flotabilidad perdida).
+    Poligonos de k vertices fijos: el circulo recortado por el fondo en V se rellena repitiendo el ultimo vertice (aristas nulas) y los vacios se degeneran a un punto (area 0)."""
+    signo = -1.0
+    def __init__(self, ct, lado=+1, dx=0.01, x_end=3.2, k=190, x_ini=None, ymin=None):
+        t = ct.tun; self.lado = lado; x0 = t.x0 if x_ini is None else max(t.x0, x_ini)
+        n = int(round((x_end - x0)/dx)) + 1; n += (n % 2 == 0)       # impar (Simpson)
+        self.x = np.linspace(x0, x_end, n); P = np.zeros((n, k, 2))
+        for i, x in enumerate(self.x):
+            Q = ct.vacio_poly(x, lado)
+            if len(Q) < 3: P[i] = (0.0, 9.0); continue                 # punto sobre cubierta: area 0
+            Q = Q[:k]
+            if lado < 0: Q = Q[::-1]                                    # espejo: invierte la orientacion; se restituye antihoraria
+            P[i, :len(Q)] = Q; P[i, len(Q):] = Q[-1]
+        self.polys = P
+        if ymin is not None:
+            valid = np.ones((n, k), bool); P2, v2 = clip(P, valid, -1.0, 0.0, -ymin); self.polys = P2; self.valid = v2
+    def zcut(self, x): return None
+
+TUNEL_V14 = os.environ.get("C1_V13", "0") != "1"     # A4-181: por defecto casco v14 (con tuneles); C1_V13=1 reproduce v13 (sin vacio)
 class CascoA3(Forma):
-    def __init__(self, casco=None, n=1601, x_ini=None):
+    def __init__(self, casco=None, n=1601, x_ini=None, tunel=None):
         import casco as C
         self.c = casco or C.Casco(C.cargar_params()); c = self.c; p = c.p
         self.Lw = p.Lw; self.T0 = p.T
@@ -74,6 +96,10 @@ class CascoA3(Forma):
             P[i] = [s[0], s[1], s[2], s[3], (-s[2][0], s[2][1]), (-s[1][0], s[1][1])]
         self.polys = P
         self.tanr = c.tanr
+        self.vacios = []; self._ct = None
+        if (TUNEL_V14 if tunel is None else tunel):
+            import c0_v14 as V14
+            self._ct = V14.CT; self.vacios = [VacioTunel(V14.CT, +1), VacioTunel(V14.CT, -1)]
     def zcut(self, x): return self.T0 - x/self.tanr
 
 class Prisma(Forma):
@@ -87,7 +113,9 @@ class Prisma(Forma):
 
 class Motor:
     def __init__(self, formas, Lw, rho=RHO_SW):
-        self.F = formas if isinstance(formas, (list, tuple)) else [formas]; self.Lw = Lw; self.rho = rho; self.xref = Lw/2
+        F0 = formas if isinstance(formas, (list, tuple)) else [formas]
+        self.F = [f for f in F0] + [v for f in F0 for v in getattr(f, "vacios", [])]       # vacios de tunel (signo -1) detras de las formas positivas
+        self.Lw = Lw; self.rho = rho; self.xref = Lw/2
 
     def plano(self, T, th, phi):
         """Coeficientes (a, b, d_fun) del semiplano sumergido a*y + b*z <= d_fun(x). Normal vertical-terrestre en ejes del casco: n = (sin th, -cos th sin phi, cos th cos phi);
@@ -110,7 +138,8 @@ class Motor:
         V = Mx = My_ = Mz_ = 0.0
         for F in self.F:
             x, A, My, Mz = self._una(F, T, th, phi)
-            V += _simpson(A, x); Mx += _simpson(A*x, x); My_ += _simpson(My, x); Mz_ += _simpson(Mz, x)
+            sg = F.signo
+            V += sg*_simpson(A, x); Mx += sg*_simpson(A*x, x); My_ += sg*_simpson(My, x); Mz_ += sg*_simpson(Mz, x)
         return V, Mx/V, My_/V, Mz_/V
 
     def equilibrio(self, V, LCG, phi, guess=(0.95, 0.0), tol=1e-9, it=40, thmax=5.0):
@@ -157,7 +186,8 @@ class Motor:
         for F in self.F:
             x, Ap, _, _ = self._una(F, T+h, th, 0.0); _, Am, _, _ = self._una(F, T-h, th, 0.0)
             yw = (Ap - Am)/(4*h)         # semimanga de flotacion
-            Awp += 2*_simpson(yw, x); Mx += 2*_simpson(yw*x, x); IT += (2/3)*_simpson(yw**3, x); IL += 2*_simpson(yw*x**2, x)
+            sg = F.signo     # el vacio solo aporta si la flotacion corta el tunel (T < techo)
+            Awp += sg*2*_simpson(yw, x); Mx += sg*2*_simpson(yw*x, x); IT += sg*(2/3)*_simpson(yw**3, x); IL += sg*2*_simpson(yw*x**2, x)
         LCF = Mx/Awp; IL -= Awp*LCF**2
         BMt, BMl = IT/V, IL/V; Delta = V*self.rho
         r = dict(T=T, th=th, V=V, Delta=Delta, LCB=LCB, KB=KB, Awp=Awp, LCF=LCF, IT=IT, IL=IL, BMt=BMt, KMt=KB+BMt, BMl=BMl, KMl=KB+BMl,

@@ -23,7 +23,8 @@ Y = 1.10
 DD = float(os.environ.get("DD", "0.04"))                     # d/D del tunel adoptado (A4-175)
 Dt = 1.00*(1+2*DD); HUB = GM.zfondo(GM.XH, Y) + (0.15-0.5)*Dt     # p 15 % de D_t
 tun = Tunel(D=1.00, dD=DD, hub_z=HUB, y=Y, x_full=1.85, alfa=12.0); c3 = CascoTunel(tun)
-D, TK, S = T3.cargar(); cp0 = D["centros_propuestos_t"]
+D, TK, S = T3.cargar(); cp0 = D["centros_propuestos_t"]            # JSON v14 de A3 (fondeo x 16,008; seguridad x 16,0; motor 4,058 t; lineas 1,105 t; margen 3,057 t)
+CP13 = json.load(open(os.path.join(H, "ag_v13_snapshot.json"), encoding="utf-8"))["centros_propuestos_t"]   # JSON v13 (git a13aeb2): base de los escenarios heredados V13/V14/V14C/V14F de A4-174
 ROSCA_SIN_MARGEN = [k for k in T3.ROSCA_KEYS if k not in ("margen_de_diseno", "alojamiento_cocina_toilette")]
 NUEVOS = D["nuevos_items_para_A4"] + D["nuevos_items_A3_41_para_A4"] + [dict(id="PARABRISAS_VISERA_12+12", masa_t=0.30, x=12.9, y=0.0, z=4.4)]
 ELEC = dict(id="ELEC_HOTEL", masa_t=0.100, x=3.8, y=0.0, z=1.2)
@@ -40,15 +41,19 @@ PRAC = [f"P{i}" for i in range(1, 9)]; TRIP = ["T1", "T2", "T3"]
 perfil = D["cubierta"]["perfil"]
 def cub(x, k): return float(np.interp(x, [p["x"] for p in perfil], [p[k] for p in perfil]))
 # ---- opciones de escenario ----
-V13 = dict(dM=0.0, dz_mot=0.0, tun_w=0.0, hel_w=0.0, margen="SUMA", ancla_x=16.0, seg_x=15.0, tunel=False)
-V14 = dict(dM=1.10, dz_mot=0.03, tun_w=0.161, hel_w=0.040, margen="SUMA", ancla_x=16.0, seg_x=15.0, tunel=True)          # sin compensar
-V14C = dict(V14, ancla_x=18.2, seg_x=17.0)                                                                                  # con corrimientos de equipos (propuesta)
-V14F = dict(V14, margen="FIJO")                                                                                              # margen 2,862 t fijo (absorbe motor y tunel)
+V13 = dict(legacy=True, dM=0.0, dz_mot=0.0, tun_w=0.0, hel_w=0.0, margen="SUMA", ancla_x=16.0, seg_x=15.0, tunel=False)
+V14 = dict(legacy=True, dM=1.10, dz_mot=0.03, tun_w=0.161, hel_w=0.040, margen="SUMA", ancla_x=16.0, seg_x=15.0, tunel=True)          # sin compensar
+V14C = dict(V14, ancla_x=18.2, seg_x=float(os.environ.get("SEG_X", "16.0")))                                                                                  # con corrimientos de equipos (propuesta; A4-181: seg_x 16,0 por A3-193 aceptada; SEG_X=17.0 reproduce A4-174 original)
+V14F = dict(V14, margen="FIJO")
+V14A = dict(legacy=False, dM=0.0, dz_mot=0.0, tun_w=0.0, hel_w=0.0, margen="SUMA", ancla_x=None, seg_x=None, tunel=True)   # A4-181: usa el JSON v14 de A3 TAL CUAL (ya trae motor, tunel, helices, fondeo 18,2 y seguridad 16,0)                                                                                              # margen 2,862 t fijo (absorbe motor y tunel)
 def items_base(op):
-    cp = copy.deepcopy(cp0); cp["superestructura"] = dict(peso_t=CAS[0], x=CAS[1], z=CAS[2])
-    f = cp["equipo_cubierta_fondeo_defensas"]; assert abs(f["x"] - 14.654) < 1e-3
-    m = f["peso_t"]; X_MOV = 16.0; f["x"] = (0.25*12.5 + 0.4*op["ancla_x"])/m                       # 0,25 t fijas a x 12,5 + 0,4 t moviles a x ancla_x
-    mm = cp["maquinaria_motores_y_reductores"]; mm["peso_t"] += op["dM"]; mm["z"] = (2.958*mm["z"] + op["dM"]*mm["z"])/(2.958+op["dM"]) + op["dz_mot"]
+    cp = copy.deepcopy(CP13 if op["legacy"] else cp0); cp["superestructura"] = dict(peso_t=CAS[0], x=CAS[1], z=CAS[2])
+    f = cp["equipo_cubierta_fondeo_defensas"]
+    if op["legacy"]:
+        assert abs(f["x"] - 14.654) < 1e-3
+        m = f["peso_t"]; X_MOV = 16.0; f["x"] = (0.25*12.5 + 0.4*op["ancla_x"])/m                       # 0,25 t fijas a x 12,5 + 0,4 t moviles a x ancla_x
+        mm = cp["maquinaria_motores_y_reductores"]; mm["peso_t"] += op["dM"]; mm["z"] = (2.958*mm["z"] + op["dM"]*mm["z"])/(2.958+op["dM"]) + op["dz_mot"]
+    else: assert abs(f["x"] - 16.008) < 1e-3 and abs(cp["maquinaria_motores_y_reductores"]["peso_t"] - 4.058) < 1e-6, "arreglo_general.json no es v14"
     base = {k: cp[k]["peso_t"] for k in ROSCA_SIN_MARGEN}; base["casco"] = 12.5
     it = [(k, base[k], cp[k]["x"], 0.0, cp[k]["z"], 0.0) for k in ROSCA_SIN_MARGEN]
     it += [(i["id"], i["masa_t"], i["x"], i["y"], i["z"], 0.0) for i in NUEVOS] + [(ELEC["id"], ELEC["masa_t"], ELEC["x"], ELEC["y"], ELEC["z"], 0.0)] + [(a, b, c, d, e, 0.0) for a, b, c, d, e in AJ11]
@@ -60,7 +65,8 @@ def items_base(op):
     return it
 def items_carga(op, fc, fr, fracs=None, personas="todas"):
     it = items_base(op); cp = cp0
-    it.append(("equipos de seguridad removibles", cp["equipos de seguridad removibles"]["peso_t"], op["seg_x"], 0.0, cp["equipos de seguridad removibles"]["z"], 0.0))
+    sg = (CP13 if op["legacy"] else cp)["equipos de seguridad removibles"] if False else cp0["equipos de seguridad removibles"]
+    it.append(("equipos de seguridad removibles", sg["peso_t"], op["seg_x"] if op["seg_x"] is not None else sg["x"], 0.0, sg["z"], 0.0))
     pe = cp["personas y equipaje (11)"]; it.append(("personas y equipaje (11) [agregado v13]", pe["peso_t"], pe["x"], 0.0, pe["z"], 0.0))
     if personas == "tripulacion":
         for p in PRAC: it.append((f"-{p} (practico no a bordo)", -M_PRAC, BUT[p][0], BUT[p][1], Z_SENT, 0.0))
@@ -125,7 +131,7 @@ if __name__ == "__main__":
     def P(s=""): print(s, flush=True); L.append(s)
     P(f"A4-174 CIERRE v14 pesos y condiciones. Tunel: d/D {100*DD:.0f} % (D_t {Dt:.3f}), p 15 %, hub z {HUB:.4f}, cielo {tun.crown_z(0.5):.4f}, alfa 12 gr, x_fin {c3.x_fin():.3f} m, vacio(T 0,95) {c3.volumen_vacio(0.95)['V']:.3f} m3")
     res = {}
-    for nom, op, tun_ in (("V13", V13, False), ("V14", V14, True), ("V14C", V14C, True), ("V14F", V14F, True)):
+    for nom, op, tun_ in (("V13", V13, False), ("V14", V14, True), ("V14C", V14C, True), ("V14F", V14F, True), ("V14A", V14A, True)):
         P(f"\n===== ESCENARIO {nom}: {op}")
         P(f"{'id':7s}{'Delta':>8s}{'LCG':>7s}{'TCG':>8s}{'KG':>7s}{'T':>7s}{'ast cm':>7s}{'Tpp':>7s}{'Tpr':>7s}{'KMt':>7s}{'GMc':>7s}{'esc gr':>7s}{'LCG-LCB0 %Lw':>12s}")
         res[nom] = {}

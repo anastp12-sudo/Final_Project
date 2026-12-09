@@ -26,7 +26,7 @@ IN = dict(
     Bw=5.266,             # m, manga maxima en flotacion (C0 v13)
     D=2.45,               # m, 3-1-1/7 p.5 (puntal en L/2)
     d=1.10,               # m, 3-1-1/9 p.5 calado de escantillonado = T_esc A4-143 (calado de plena carga real 0,977/1,014 m)
-    Delta_t=34.0,         # t, 3-1-1/17.1 (A4-143/145: plena carga real = 32,91+1,1 t)
+    Delta_t=34.4,         # t, 3-1-1/17.1: plena carga C1 v14 = 34,404 t (A4-179/181: motor real 1,10 + tunel 0,161 + helices 0,040 + margen 0,195 sobre 32,908 t de v13; antes 34,0 t)
     Cb=0.335,             # C0 v13 sobre Lw y bwl
     beta_cg=19.1,         # deg
     tau=3.89,             # deg trimado dinamico a 21 kn

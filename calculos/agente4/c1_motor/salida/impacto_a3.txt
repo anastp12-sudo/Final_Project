@@ -1,21 +1,21 @@
 Masas [EST]: R1 1.9 kg; R2a 57.0 kg; R2b 98.0 kg; R2c 12.0 kg; R2d 8.1 kg; total 177 kg (R2b en vez de R2a: 218 kg)
 
-[C1] W 32.908 t, KG 1.787, LCG 8.1927; TPC 0.754 t/cm, MTC 0.859 t.m/cm, LCF 7.79 m
-  R1 hongos +0,15 m x 4 (ducto 125 mm, e 3 mm)                           m    1.9 kg: dKG  +0.21 mm, dLCG  +0.24 mm, T +0.00 cm, asiento -0.01 cm (+ popa), dGM  -0.21 mm
-  R2a tomas E3 segun A3 (2 x 0,10 m2): conductos 2 m + rejilla           m   57.0 kg: dKG  +3.40 mm, dLCG  -1.20 mm, T +0.08 cm, asiento +0.02 cm (+ popa), dGM  -3.40 mm
-  R2b tomas E3 si se dimensionan por calor (2 x 0,40 m2) [EST, 4x A3]    m   98.0 kg: dKG  +5.84 mm, dLCG  -2.06 mm, T +0.13 cm, asiento +0.03 cm (+ popa), dGM  -5.84 mm
-  R2c llenado/venteo combustible 2 x 6 kg                                m   12.0 kg: dKG  +0.42 mm, dLCG  -1.60 mm, T +0.02 cm, asiento +0.06 cm (+ popa), dGM  -0.42 mm
-  R2d venteos TAD/TAN/TAG (3 tubos 40 mm, 4 m)                           m    8.1 kg: dKG  +0.42 mm, dLCG  +0.89 mm, T +0.01 cm, asiento -0.04 cm (+ popa), dGM  -0.42 mm
-  TOTAL con R2a                                                          m  177.0 kg: dKG +10.29 mm, dLCG  -1.57 mm, T +0.23 cm, asiento -0.02 cm (+ popa), dGM -10.29 mm
-  TOTAL con R2b                                                          m  218.0 kg: dKG +12.67 mm, dLCG  -1.94 mm, T +0.29 cm, asiento -0.03 cm (+ popa), dGM -12.67 mm
+[C1] W 34.4043 t, KG 1.7681, LCG 8.1756; TPC 0.771 t/cm, MTC 0.883 t.m/cm, LCF 7.71 m
+  R1 hongos +0,15 m x 4 (ducto 125 mm, e 3 mm)                           m    1.9 kg: dKG  +0.20 mm, dLCG  +0.23 mm, T +0.00 cm, asiento -0.01 cm (+ popa), dGM  -0.20 mm
+  R2a tomas E3 segun A3 (2 x 0,10 m2): conductos 2 m + rejilla           m   57.0 kg: dKG  +3.28 mm, dLCG  -1.12 mm, T +0.07 cm, asiento +0.01 cm (+ popa), dGM  -3.28 mm
+  R2b tomas E3 si se dimensionan por calor (2 x 0,40 m2) [EST, 4x A3]    m   98.0 kg: dKG  +5.64 mm, dLCG  -1.92 mm, T +0.13 cm, asiento +0.02 cm (+ popa), dGM  -5.64 mm
+  R2c llenado/venteo combustible 2 x 6 kg                                m   12.0 kg: dKG  +0.41 mm, dLCG  -1.53 mm, T +0.02 cm, asiento +0.05 cm (+ popa), dGM  -0.41 mm
+  R2d venteos TAD/TAN/TAG (3 tubos 40 mm, 4 m)                           m    8.1 kg: dKG  +0.41 mm, dLCG  +0.86 mm, T +0.01 cm, asiento -0.04 cm (+ popa), dGM  -0.41 mm
+  TOTAL con R2a                                                          m  177.0 kg: dKG  +9.94 mm, dLCG  -1.42 mm, T +0.23 cm, asiento -0.04 cm (+ popa), dGM  -9.94 mm
+  TOTAL con R2b                                                          m  218.0 kg: dKG +12.24 mm, dLCG  -1.75 mm, T +0.28 cm, asiento -0.05 cm (+ popa), dGM -12.24 mm
   (el margen de diseno de 2,862 t absorbe el total; sin cambio de Delta canonico)
 
-[C5] W 29.235 t, KG 1.844, LCG 8.6838; TPC 0.711 t/cm, MTC 0.810 t.m/cm, LCF 8.08 m
-  R1 hongos +0,15 m x 4 (ducto 125 mm, e 3 mm)                           m    1.9 kg: dKG  +0.23 mm, dLCG  +0.24 mm, T +0.00 cm, asiento -0.01 cm (+ popa), dGM  -0.23 mm
-  R2a tomas E3 segun A3 (2 x 0,10 m2): conductos 2 m + rejilla           m   57.0 kg: dKG  +3.72 mm, dLCG  -2.31 mm, T +0.08 cm, asiento +0.04 cm (+ popa), dGM  -3.72 mm
-  R2b tomas E3 si se dimensionan por calor (2 x 0,40 m2) [EST, 4x A3]    m   98.0 kg: dKG  +6.39 mm, dLCG  -3.97 mm, T +0.14 cm, asiento +0.07 cm (+ popa), dGM  -6.39 mm
-  R2c llenado/venteo combustible 2 x 6 kg                                m   12.0 kg: dKG  +0.45 mm, dLCG  -2.00 mm, T +0.02 cm, asiento +0.06 cm (+ popa), dGM  -0.45 mm
-  R2d venteos TAD/TAN/TAG (3 tubos 40 mm, 4 m)                           m    8.1 kg: dKG  +0.46 mm, dLCG  +0.87 mm, T +0.01 cm, asiento -0.04 cm (+ popa), dGM  -0.46 mm
-  TOTAL con R2a                                                          m  177.0 kg: dKG +11.24 mm, dLCG  -4.75 mm, T +0.25 cm, asiento +0.04 cm (+ popa), dGM -11.24 mm
-  TOTAL con R2b                                                          m  218.0 kg: dKG +13.84 mm, dLCG  -5.84 mm, T +0.31 cm, asiento +0.05 cm (+ popa), dGM -13.84 mm
+[C5] W 30.7309 t, KG 1.8142, LCG 8.6407; TPC 0.732 t/cm, MTC 0.838 t.m/cm, LCF 7.98 m
+  R1 hongos +0,15 m x 4 (ducto 125 mm, e 3 mm)                           m    1.9 kg: dKG  +0.22 mm, dLCG  +0.23 mm, T +0.00 cm, asiento -0.01 cm (+ popa), dGM  -0.22 mm
+  R2a tomas E3 segun A3 (2 x 0,10 m2): conductos 2 m + rejilla           m   57.0 kg: dKG  +3.59 mm, dLCG  -2.12 mm, T +0.08 cm, asiento +0.03 cm (+ popa), dGM  -3.59 mm
+  R2b tomas E3 si se dimensionan por calor (2 x 0,40 m2) [EST, 4x A3]    m   98.0 kg: dKG  +6.17 mm, dLCG  -3.64 mm, T +0.13 cm, asiento +0.06 cm (+ popa), dGM  -6.17 mm
+  R2c llenado/venteo combustible 2 x 6 kg                                m   12.0 kg: dKG  +0.44 mm, dLCG  -1.89 mm, T +0.02 cm, asiento +0.06 cm (+ popa), dGM  -0.44 mm
+  R2d venteos TAD/TAN/TAG (3 tubos 40 mm, 4 m)                           m    8.1 kg: dKG  +0.45 mm, dLCG  +0.84 mm, T +0.01 cm, asiento -0.04 cm (+ popa), dGM  -0.45 mm
+  TOTAL con R2a                                                          m  177.0 kg: dKG +10.86 mm, dLCG  -4.27 mm, T +0.24 cm, asiento +0.02 cm (+ popa), dGM -10.86 mm
+  TOTAL con R2b                                                          m  218.0 kg: dKG +13.38 mm, dLCG  -5.25 mm, T +0.30 cm, asiento +0.02 cm (+ popa), dGM -13.38 mm
   (el margen de diseno de 2,862 t absorbe el total; sin cambio de Delta canonico)

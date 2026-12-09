@@ -119,7 +119,8 @@ Wl = 20.6                               # kN/linea (A3-150: 2,100 t)
 par_F = 6.83/0.90                       # kN por vagra (brazo 0,90 m [PH, A3-177])
 hy = {5.5: (0.260, 0.123), 6.0: (0.272, 0.132), 6.5: (0.283, 0.141), 7.0: (0.294, 0.148), 8.0: (0.312, 0.160), 9.0: (0.325, 0.165), 9.5: (0.330, 0.165), 10.0: (0.333, 0.163)}   # A3 c3_185_arreglo_estructural.txt: altura de vagra sobre el forro (y 0,65 / y 1,55)
 xs = sorted(hy)
-def h_vag(x, k): return float(np.interp(x, xs, [hy[v][k] for v in xs]))
+DZ_MOT = 0.03     # v14 (A3-190, A4-175): el motor y su bancada suben 0,03 m (brida z 0,8688 -> 0,8988): la altura de vagra sobre el forro sube 0,03 m
+def h_vag(x, k): return DZ_MOT + float(np.interp(x, xs, [hy[v][k] for v in xs]))
 casos = {'base 1,42 g': NB, 'techo 2,70 g': NT}
 P(f"   Peso {Wl} kN/linea; par {par_F:.1f} kN por vagra [PH brazo 0,90]; BU a 1,0 m (0,5 m junto a BH2/BH3): luz de flexion l (A3-171); 2 apoyos del motor por vagra, o 1 apoyo equivalente (caso extremo, falta plano D16 MH).")
 est = [(5.75, 0.5), (6.5, 1.0), (7.5, 1.0), (8.5, 1.0), (9.5, 1.0)]
@@ -170,19 +171,19 @@ D_banc_l = m_ban_min - m_vg_ya - 250.0
 D_banc_h = m_ban_alt - m_vg_ya - 250.0
 
 # ======================================================================================== 4. P1b: bocina x 4,416, prensaestopa BH2 z 0,698, arbotante, skeg
-P('\n[4] LINEA DE EJES P1b (A3-182: hub (1,300; 1,10; -0,017); arbotante x 1,872; BH1 x 2,0 z 0,102; pasacasco x 4,416 z 0,514; BH2 x 5,5 z 0,698; brida ZF x 6,5 z 0,869; eje 105 mm [NV clase])')
-# (a) pasacasco / bocina: x 4,416 entre #8 (4,0) y #9 (4,5): E2, fondo 6 mm, varenga local VL #9
+P('\n[4] LINEA DE EJES v14 (A3-192/194: ejes paralelos y +-1,10, hub (1,300; 1,10; 0,2299) DENTRO del TUNEL, arbotante x 1,875 sobre el techo del tunel, pasacasco/bocina x 3,66 z 0,53, prensaestopas BH2 x 5,5 z 0,77, brida ZF x 6,5 z 0,8988 (motor +0,03), eje 105 mm [NV clase]; v13 P1b: bocina x 4,416, hub z -0,017, arbotante x 1,872)')
+# (a) pasacasco / bocina: v14 x 3,66 (entre #7 (3,5) y #8 (4,0); v13: 4,416): E2, fondo 6 mm, varenga local VL #9
 t_f2 = resA['adopt'][('fondo', 'E2')]
 d_tub = 0.150   # m diametro externo de bocina [PH: eje 105 + camisa + holgura]
 dbl = 0.50*0.50*8.0e-3*RHO                  # doblador 500x500x8 por bocina
-VL9 = (2*E.geo(4.5)['slB'])*(resA['adopt'][('fl', 'E2')][0])
+VL9 = (2*E.geo(3.66)['slB'])*(resA['adopt'][('fl', 'E2')][0])
 vl_ref = 2*E.geo(4.5)['slB']*(Tprof('T200x8+80x10')['H']*0.008 + 0.080*0.010)*RHO/1e0*0.0 + 0.0
 kg_vl_new = R.seccion(Tprof('T200x8+80x10'), 6.0, 400.0)['masa_kgm']
-d_VL9 = 2*E.geo(4.5)['slB']*(kg_vl_new - resA['adopt'][('fl', 'E2')][0])*0.5      # refuerzo a mitad de varenga (zona de la bocina, +-y 0,5 de 1,10), por banda
-P(f"   (a) Pasacasco/bocina x 4,416 y +-1,10 z 0,514 (E2, forro {t_f2:.0f} mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = {dbl:.1f} kg c/u + varenga VL #9 reforzada (T200x8+80x10 {kg_vl_new:.1f} kg/m vs {resA['adopt'][('fl','E2')][0]:.2f}) tramo y 0,6-1,6: {d_VL9:.1f} kg [PH geometria; la varenga debe pasar por vagras de bancada]")
+d_VL9 = 2*E.geo(3.66)['slB']*(kg_vl_new - resA['adopt'][('fl', 'E2')][0])*0.5      # refuerzo a mitad de varenga (zona de la bocina, +-y 0,5 de 1,10), por banda
+P(f"   (a) Pasacasco/bocina v14 x 3,66 y +-1,10 z 0,53 (E2, forro {t_f2:.0f} mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = {dbl:.1f} kg c/u + varenga VL #9 reforzada (T200x8+80x10 {kg_vl_new:.1f} kg/m vs {resA['adopt'][('fl','E2')][0]:.2f}) tramo y 0,6-1,6: {d_VL9:.1f} kg [PH geometria; la varenga debe pasar por vagras de bancada]")
 # (b) prensaestopa BH2 (z 0,698)
 bh2_ring = 2*(0.35*0.35 - math.pi/4*0.15**2)*(0.010*RHO)          # doble anillo 350x350 e=10 (ambas caras) por linea
-P(f"   (b) Prensaestopa en BH2 (x 5,5; y +-1,10; z 0,698): BH2 chapa 5 mm; paso con doble anillo 350x350x10 (ambas caras, soldadura 0,38 DC tp 5 -> w 3,5-4) = {bh2_ring:.1f} kg c/u; el paso NO reduce el mamparo (agujero 0,15 m << s 0,40 entre refuerzos; refuerzo vertical se desvia alrededor). Prueba de estanqueidad 3-7-1 item 11a.")
+P(f"   (b) Prensaestopa en BH2 (x 5,5; y +-1,10; z 0,77 v14): BH2 chapa 5 mm; paso con doble anillo 350x350x10 (ambas caras, soldadura 0,38 DC tp 5 -> w 3,5-4) = {bh2_ring:.1f} kg c/u; el paso NO reduce el mamparo (agujero 0,15 m << s 0,40 entre refuerzos; refuerzo vertical se desvia alrededor). Prueba de estanqueidad 3-7-1 item 11a.")
 # (c) arbotante (pata unica): carga por perdida de una pala (desbalance)
 m_pala = 14.0; r_pala = 0.25; n_rpm = 770.0; om = n_rpm*2*math.pi/60
 F_un = m_pala*r_pala*om**2/1e3
@@ -196,12 +197,22 @@ P("       => ADOPTADO: pata unica de chapa 5083 20 x 220 mm [catalogo > 8 mm NV:
 m_arb = 2*(0.220*0.45*0.020*RHO + 0.40*0.40*0.012*RHO*0.5 + 0.40*0.012*0.15*RHO*2)
 # (d) skeg/zapata bajo cada helice [PH geometria]: punta a 0,46 m bajo LB; forro a y 1,10 ~ z 0,46: profundidad hasta z -0,50
 g_ = E.geo(1.9); z_f = g_['zk'] + (g_['zc'] - g_['zk'])*1.10/g_['hc']
-dep = z_f + 0.50
+dep = z_f + 0.32     # v14: la punta de pala baja a z = hub 0,230 - 0,50 = -0,270 (antes -0,46 con hub -0,017); zapata hasta z -0,32
 m_skeg = 2*(1.2*dep*0.010*RHO)*1.2
 P(f"   (d) Zapata/skeg bajo cada helice [PH, A3]: forro en y 1,10 z {z_f:.2f} m; para proteger la punta (z -0,46) la zapata baja hasta z -0,50: profundidad {dep:.2f} m x largo 1,2 m x 10 mm (+20 % rigidizadores) = {m_skeg/2:.0f} kg c/u. [EST fuerte: sin dibujo de A3]")
 m_P1b = 2*(dbl + d_VL9) + 2*bh2_ring + m_arb + m_skeg
 P(f"   Masa local P1b (2 lineas): bocina+VL9 {2*(dbl+d_VL9):.0f} + BH2 {2*bh2_ring:.0f} + arbotante {m_arb:.0f} + zapatas {m_skeg:.0f} = {m_P1b:.0f} kg  (rango bajo-alto, ver tabla de piezas)")
-P("   Efecto P1b sobre escantillones: ninguno en chapa/refuerzos generales (el casco no cambia); cambian: bancadas con motor casi horizontal (calzas 0,015 m: ya incluidas), huella 2,90 m, bocina x 4,416 (en vez de 4,37), prensaestopa z 0,698 (en vez de 0,703): sin efecto estructural salvo posicion de los refuerzos locales.")
+P("   Efecto P1b sobre escantillones: ninguno en chapa/refuerzos generales (el casco no cambia); cambian: bancadas con motor casi horizontal (calzas 0,015 m: ya incluidas), huella 2,90 m, bocina x 3,66 (v14; v13 4,416), prensaestopa z 0,77 (v14; v13 0,698): sin efecto estructural salvo posicion de los refuerzos locales.")
+
+# ======================================================================================== 4b. TUNEL DE HELICE COMO ESTRUCTURA (v14, A4-182)
+P('\n[4b] TUNEL DE HELICE v14 COMO ESTRUCTURA (ABS HSC 2013 Part 3: 3-2-2 presiones de fondo, 3-2-3 chapa, 3-2-4 refuerzos, 3-2-13 soldadura): techo, perfiles curvos, largueros, rails, doblador de boca; masa neta vs +0,161 t de C0 (A3-188)')
+import c3_tunel_v14 as TUN
+tun_min = TUN.calcula(R, E, NB, resA['adopt'][('fondo', 'E1')], 1.0)
+tun_pul = TUN.calcula(R, E, NB, resA['adopt'][('fondo', 'E1')], 1.5)
+for ln in tun_min['lines']: P(ln)
+P(f"   Sensibilidad a PULSOS DE HELICE [NV; huelgo 0,04 m = 4 % D; orden de magnitud: presion de fondo x 1,5]: chapa {tun_pul['tcom']:.0f} mm, perfiles curvos {tun_pul['perfil']} ({tun_pul['kgm']:.2f} kg/m), masa 2 tuneles {tun_pul['total_kg']:.0f} kg (minimo de regla {tun_min['total_kg']:.0f} kg)")
+P(f"   => ADOPTADO (propuesta): techo {tun_pul['tcom']:.0f} mm 5083-H116 + perfiles curvos {tun_pul['perfil']} cada 0,5 m (cubre la regla y los pulsos [NV]); masa neta de 2 tuneles {tun_pul['total_kg']:.0f} kg [bajo: minimo de regla {tun_min['total_kg']:.0f}; alto: x 1,15 = {1.15*tun_pul['total_kg']:.0f}] + arbotante 16 kg de A3-188 ya contado en P1b = {tun_pul['total_kg']+16:.0f} kg vs +161 kg de C0 [EST +-30 %: 113-209 kg]: {100*((tun_pul['total_kg']+16)/161-1):+.0f} %, DENTRO de la banda de A3 (el margen de C0 de 3,73 t lo absorbe).")
+m_tunel = tun_pul['total_kg']; m_tunel_l = tun_min['total_kg']; m_tunel_h = 1.15*tun_pul['total_kg']
 
 # ======================================================================================== 5. ESCOTILLA, COAMING, TAPA, IZADO (masas)
 P('\n[5] ESCOTILLAS DE MOTOR (2 x 1,88 x 1,30 m; opcion B x 5,62-7,50), VIGAS DE IZADO Y CANCAMOS - masas')
@@ -377,6 +388,7 @@ items = [
  ('Vigas de izado (4) + cancamos (4)', m_izado, m_izado*0.9, m_izado*1.2, '[1] SM_req 145 cm3 (doble T)'),
  ('Primarios verticales BH2 y BH3 (4 c/u)', m_prim2, m_prim2*0.8, m_prim2*1.3, '[6]'),
  ('Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2)', m_P1b, 0.5*m_P1b, 1.5*m_P1b, '[4] [EST/PH]'),
+ ('Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante', m_tunel, m_tunel_l, m_tunel_h, '[4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14'),
  ('Soldadura: metal depositado (filetes + juntas a tope)', m_sold, 0.8*m_sold, 1.4*m_sold, '[7] 3-2-13 tamanos'),
  ('Collares y refuerzos de aberturas (cruces long.-cuaderna)', m_collar, 0.8*m_collar, 1.5*m_collar, '[7] 3-2-6'),
 ]

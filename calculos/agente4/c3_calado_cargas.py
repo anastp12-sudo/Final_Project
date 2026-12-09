@@ -7,41 +7,41 @@ import math, io, sys
 out = io.StringIO()
 def P(*a): print(*a, file=out); print(*a)
 g = 9.81
-# ---------- ENTRADAS (C0 v13 = valores_finales_C0.md; C1; C2) ----------
+# ---------- ENTRADAS (C0 v14 = valores_finales_C0.md / A4-179 + c1_salida/c1_condiciones_resumen.csv, seg 16,0; casco con tuneles) ----------
 Lw, LOA, B, D = 19.5, 21.0, 6.0, 2.45          # m (A3-11/16/17)
 b_ch = 5.15                                     # m, manga media de pantoque 0-0,6Lw (A3-19) [Savitsky]
-Tm, Tpp, Tpr = 0.952, 0.989, 0.915              # m, plena carga v13 (T en Lw/2; popa; proa)
-Awp, TPC = 74.5, 0.764                          # m2 ; t/cm (A3-30)
-Delta0 = 32.91                                  # t plena carga v13
+Tm, Tpp, Tpr = 0.9738, 1.0234, 0.9242          # m, plena carga v14 C1 (T en Lw/2; popa; proa; asiento +9,9 cm)
+Awp, TPC = 75.24, 0.7712                       # m2 ; t/cm (motor propio C1 v14, con vacio de tuneles)
+Delta0 = 34.404                                 # t plena carga v14 (C1; ya incluye motor real +1,10, tunel +0,161, helices +0,040, margen +0,195)
 T_LL, Delta_LL = 1.10, 44.09                    # m ; t  (C1, A4-113; provisional A3)
-dM_real = (1.0, 1.1, 1.2)                       # t, D16 MH real vs C0 (C2): +1,0..1,2 t
+dM_real = (-0.1, 0.0, +0.14)                    # t, banda del motor real respecto del central v14 (A4-177: 3,95-4,20 t secos): sensibilidad
 rho_s, rho_f = 1.025, 1.000
 P('== 1. CALADO DE ESCANTILLONADO ==')
 for dm in dM_real:
     P(f'  +{dm:.1f} t motor real -> dT = {dm/TPC:.2f} cm (TPC {TPC} t/cm)')
-dT_real = 1.1/TPC/100
+dT_real = 0.0                                   # v14: el motor real ya esta en Delta0 (v13 sumaba +1,1 t)
 dT_fw = Delta0*(1/rho_f-1/rho_s)/Awp
 P(f'  Agua dulce a igual Delta: dT = Delta0*(1/{rho_f}-1/{rho_s})/Awp = {dT_fw*100:.2f} cm')
 T_mid_op = Tm+dT_real+dT_fw
 T_pp_op  = Tpp+dT_real+dT_fw
-P(f'  T operativo max (plena carga, real C2, agua dulce): medio {T_mid_op:.3f} m ; popa {T_pp_op:.3f} m')
+P(f'  T operativo max (plena carga v14, agua dulce): medio {T_mid_op:.3f} m ; popa {T_pp_op:.3f} m')
 P(f'  T_esc propuesto = T_LL provisional C1 = {T_LL:.2f} m -> reserva sobre el max operativo en popa {T_LL-T_pp_op:.3f} m (+{(T_LL-T_pp_op)/T_pp_op*100:.1f} %)')
 FB_esc = D - T_LL
 P(f'  5/03 7.1: FB >= D - T_esc = {D}-{T_LL} = {FB_esc:.3f} m ; FB real plena carga (medio) = {D-T_mid_op:.3f} m  -> margen {D-T_mid_op-FB_esc:.3f} m')
 P(f'  Otros limites ya cerrados (A4-112/113, A3-141): T_est >= 1,40 ; T_cmp >= 1,10 ; Fb_geom 0,324 m -> T <= {D-0.3237:.3f} ; 4-17 4.3.1.2 proa -> T <= 1,394 (rige)')
 P(f'  p hidrostatica en quilla a T_esc: mar {rho_s*1000*g*T_LL/1000:.2f} kPa ; dulce {rho_f*1000*g*T_LL/1000:.2f} kPa (dulce a igual T da MENOS presion: mar rige)')
-P(f'  Delta a T_esc (C1) = {Delta_LL} t = {Delta_LL/Delta0:.2f} x plena carga: NO usar como masa de slamming (sobredimensiona ~{(Delta_LL/(Delta0+1.1)-1)*100:.0f} %); slamming con Delta plena carga real.')
-Delta_real = Delta0+1.1
+P(f'  Delta a T_esc (C1) = {Delta_LL} t = {Delta_LL/Delta0:.2f} x plena carga: NO usar como masa de slamming (sobredimensiona ~{(Delta_LL/Delta0-1)*100:.0f} %); slamming con Delta plena carga v14.')
+Delta_real = Delta0
 Delta_kg = Delta_real*1000
 # ---------- 2. ACELERACION VERTICAL [REF] ----------
 P('\n== 2. ACELERACION VERTICAL EN CG (Savitsky-Brown 1976) [REF: orden de magnitud] ==')
 P('  n_cg = 0,0104 (H1/3/b+0,084)(tau/4)(5/3-beta/30) (V_kn^2/L_ft)(L/b)/C_Delta ; imperial (ft, lb, kn)  [formula de fuentes/metodos_ampliacion.md; verificar con el original]')
 ft, lb = 3.28084, 2.20462
-def ncg(Hs, V, tau=3.89, beta=19.1, Dk=Delta_kg, L=Lw, b=b_ch):
+def ncg(Hs, V, tau=3.99, beta=19.1, Dk=Delta_kg, L=Lw, b=b_ch):
     Lf, bf = L*ft, b*ft
     Cd = Dk*lb/(64.0*bf**3)
     return 0.0104*(Hs/b+0.084)*(tau/4)*(5/3-beta/30)*(V**2/Lf)*(Lf/bf)/Cd, Cd
-P(f'  entradas: L {Lw} m, b {b_ch} m, tau 3,89 deg (v13), beta_CG 19,1 deg, Delta {Delta_real:.2f} t (real C2), w 64 lb/ft3')
+P(f'  entradas: L {Lw} m, b {b_ch} m, tau 3,99 deg (v14), beta_CG 19,1 deg, Delta {Delta_real:.2f} t (v14 C1), w 64 lb/ft3')
 P('  Hs [m]  H/b   V [kn]  n_cg [g]   n_cg proa [g] (n_bow = n_cg[1+3,8(L/b-2,25)/Vk_L])')
 rows=[]
 for V in (21.0, 14.0):

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""C3.6.3 (A4, tarea 2) Cargas de diseno segun ABS HSC 2013 Part 3 Cap.2 Sec.2 (3-2-2) para la lancha 21 m.  Entradas: C0 v13 / C2 / A4-143 (T_esc 1,10 m ; Delta slamming 34,0 t).
+"""C3.6.3 (A4, tarea 2) Cargas de diseno segun ABS HSC 2013 Part 3 Cap.2 Sec.2 (3-2-2) para la lancha 21 m.  Entradas: C0 v13 / C2 / A4-143 (T_esc 1,10 m ; Delta slamming 34,4 t v14).
 Reproducir: python3 -I c3_abs_cargas.py  -> c3_salida/c3_abs_cargas.txt, c3_abs_presiones.csv
 Todo valor lleva parrafo y pagina de la regla (ver c3_abs_regla.py). [REC] = formula reconstruida del texto; [FIG] = figura no legible -> cota conservadora."""
 import os, sys, io, csv, math
@@ -12,7 +12,7 @@ def P(*a):
 I = R.IN; L = R.LR
 P('== ABS HSC 2013 Part 3 - CARGAS DE DISENO (3-2-2) ==')
 P(f"Entradas: L (3-1-1/3.1 p.4: 97 % de Lw {I['L_load_line']}) = {L:.2f} m ; Lw {I['L_load_line']} m ; Bw {I['Bw']} m ; B {I['B']} m ; D {I['D']} m ; d = T_esc {I['d']} m (3-1-1/9 p.5; A4-143) ;")
-P(f"         Delta {I['Delta_t']} t (3-1-1/17.1; plena carga real C2, A4-143/145: NO 44,09 t) ; beta_CG {I['beta_cg']} deg ; V_serv {I['V_serv']} kn ; V_max {I['V_max']} kn (C2: Vmax libre calma 22,24 kn; 3-1-1/25 p.6 'velocidad de diseno')")
+P(f"         Delta {I['Delta_t']} t (3-1-1/17.1; plena carga C1 v14 (A4-179), NO 44,09 t) ; beta_CG {I['beta_cg']} deg ; V_serv {I['V_serv']} kn ; V_max {I['V_max']} kn (C2: Vmax libre calma 22,24 kn; 3-1-1/25 p.6 'velocidad de diseno')")
 nmin, nmax = R.ncg_limites()
 P(f"\n1) Aceleracion vertical n_cg (3-2-2/1.1 p.58): formula de la regla ilegible en el texto extraido [FIG/REC] (Savitsky-Brown equivalente da 0,96 g a Hs 4 m [REF, A4-147] < minimo)")
 P(f"   n_cg minimo (L {L:.2f} m < 24 m, interpolado 2,0 g a 12 m -> 1,0 g a 24 m) = {nmin:.3f} g ; maximo 1,39 + 0,256 V/sqrt(L) = {nmax:.3f} g (V {I['V_max']} kn) ; con V 21 kn = {R.ncg_limites(L,21.0)[1]:.3f} g")

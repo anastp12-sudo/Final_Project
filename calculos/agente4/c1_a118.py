@@ -1,5 +1,5 @@
 """A4-118 (C1, observaciones mayores de A6 R01-R04 y A7 V25-V40): cierre de calculo/criterio.
- R01  regla operativa 'GMc >= 1,95 m' con la tabla 9.2 completa (Delta 26-34 t x LCG 8,0-8,8 m, agua de mar Y dulce): KG limite (K1-K7) por bisección en cada nodo;
+ R01  regla operativa 'GMc >= 1,95 m' con la tabla 9.2 completa (Delta 26-35 t x LCG 8,0-8,8 m, agua de mar Y dulce): KG limite (K1-K7) por bisección en cada nodo;
       regla segura = KGv <= KGlim_seguro(Delta) con KGlim_seguro = minimo sobre LCG y rho; GM minimo requerido en cada nodo y su maximo.
  R02  agua dulce (rho 1,000): equilibrio, calados, K1-K9 de las 15 condiciones con rho 1,000 (se valida primero el caso de mar contra criterios_condiciones.csv),
       FWA / linea 'D' (OM 5/03 6.2 y 8.5.5), lectura de calados en agua dulce (ejemplo 6.5).
@@ -89,7 +89,7 @@ if __name__ == "__main__":
     def P(s=""): print(s); L.append(s)
     rows = list(csv.DictReader(open(os.path.join(OUT, "c1_condiciones_resumen.csv"))))
     conds = [dict(id=r["id"], nombre=r["nombre"], W=float(r["W"]), LCG=float(r["LCG"]), TCG=float(r["TCG"]), KG=float(r["KG"]), FS=float(r["FS_tm"]), T=float(r["T"]), th=float(r["asiento_deg"]), KMt0=float(r["KMt"]), GMs0=float(r["GMs"]), GMc0=float(r["GMc"]), ast0=float(r["asiento_cm"])) for r in rows]
-    Ds = [24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36]; LCs = [8.0, 8.2, 8.4, 8.6, 8.8]
+    Ds = [24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]; LCs = [8.0, 8.2, 8.4, 8.6, 8.8]
     with Pool(4, initializer=_init) as pool:
         grid = pool.map(nodo, [(D, l, r) for r in (1.025, 1.000) for D in Ds for l in LCs], chunksize=1)
         cres = pool.map(condicion, [(cd, r) for r in (1.025, 1.000) for cd in conds], chunksize=1)
@@ -163,7 +163,7 @@ if __name__ == "__main__":
     P(f"\n  Ejemplo 6.5 en agua dulce: mismas lecturas d_a 0,900 / d_f 0,950 => Tpp 0,900, Tpr {Tpr:.3f}, T {T_:.3f}, asiento {100*t_:+.1f} cm. El Delta de la tabla 9.1 (agua de mar) corregido por asiento = 30,446 t es el desplazamiento si el agua fuera de mar; en agua dulce el MISMO volumen pesa 1,000/1,025: Delta = 30,446 x 0,9756 = {30.446*0.97561:.3f} t (-{30.446*(1-0.97561):.3f} t).")
     P("  Regla para el Capitan: en agua dulce (1) leer calados como siempre; (2) Delta = Delta_tabla(mar) x 0,9756; (3) para saber cuanto calara una carga conocida en agua dulce: calado de la tabla con Delta_dulce x 1,025 como si fuera de mar (equivale a sumar ~1,1 cm); (4) el francobordo geometrico en proa disminuye ~1,1 cm; (5) la marca 'D' queda FWA sobre FB.")
     # ============ R01: rejilla
-    P("\n== R01. REGLA OPERATIVA SEGURA: KG limite (K1-K7) en cada nodo de la tabla 9.2 (Delta 26-34, LCG 8,0-8,8) y rho 1,025 / 1,000; Delta 24 y 36 solo informativos ==")
+    P("\n== R01. REGLA OPERATIVA SEGURA: KG limite (K1-K7) en cada nodo de la tabla 9.2 (Delta 26-35, LCG 8,0-8,8) y rho 1,025 / 1,000; Delta 24 y 36 solo informativos ==")
     g = [x for x in grid if not x["acotado"]]
     with open(os.path.join(OUT, "c1_a118_kglim_rejilla.csv"), "w", newline="", encoding="utf-8") as f:
         ks = ["Delta_t", "LCG", "rho", "T", "Tpp", "Tpr", "asiento_cm", "KMt", "th_deck", "th_f", "lw1", "KGlim", "rige", "KGlim_K7", "KGlim_K1_6"]
@@ -182,19 +182,19 @@ if __name__ == "__main__":
             cells.append(f"{a['KGlim']:.3f} | {b['KGlim']:.3f} ({a['rige']})".center(21))
         seguro[D] = min(vals)
         P(f"{D:5.0f} | " + " | ".join(cells) + f" | {seguro[D]:.3f} (GMmin max {mx:.3f}) | {t81.get(float(D), float('nan')):.3f}")
-    # A = 24..34 (rango de uso); 36 informativo
-    use = [D for D in Ds if 26 <= D <= 34]
+    # A = 26..35 (rango de uso v14: C1 34,4 t); 24 y 36 informativos
+    use = [D for D in Ds if 26 <= D <= 35]
     X = max(GMreq[(D, l)][0] for D in use for l in LCs if (D, l) in GMreq)
     kmaxs = max(GMreq[(D, l)][1] for D in use for l in LCs if (D, l) in GMreq)
     wst = max(((D, l) for D in use for l in LCs if (D, l) in GMreq), key=lambda k: GMreq[k][0])
     P(f"\n  KMt maximo de la tabla 9.2: {kmaxs:.3f} m. GMmin requerido maximo en la rejilla (rho 1,025 y 1,000): {X:.3f} m en Delta {wst[0]} t, LCG {wst[1]} (KMt {GMreq[wst][1]:.3f}, KGlim {GMreq[wst][2]:.3f}).")
     P(f"  Con resguardo de 0,10 m: GMc >= {X+0.10:.3f} m  => regla de un solo numero, SEGURA para todo nodo de la tabla 9.2 (KGv = KMt - GMc <= KMt - GMmin - 0,10 <= KGlim - 0,10).")
     esc = [(D, l, GMreq[(D, l)][0]) for D in use for l in LCs if (D, l) in GMreq]
-    P(f"  Contraejemplo de la regla vieja 'GMc >= 1,95': nodo Delta 34, LCG 8,0: KMt {GMreq[(34, 8.0)][1]:.3f}, KGlim {GMreq[(34, 8.0)][2]:.3f}; con GMc 1,95 => KGv = {GMreq[(34, 8.0)][1]-1.95:.3f} m > KGlim - 0,10 = {GMreq[(34, 8.0)][2]-0.10:.3f} m  ({'NO conservadora' if GMreq[(34, 8.0)][1]-1.95 > GMreq[(34, 8.0)][2]-0.10 else 'conservadora'}).")
+    P(f"  Contraejemplo de la regla vieja 'GMc >= 1,95': nodo Delta 35, LCG 8,0: KMt {GMreq[(35, 8.0)][1]:.3f}, KGlim {GMreq[(35, 8.0)][2]:.3f}; con GMc 1,95 => KGv = {GMreq[(35, 8.0)][1]-1.95:.3f} m > KGlim - 0,10 = {GMreq[(35, 8.0)][2]-0.10:.3f} m  ({'NO conservadora' if GMreq[(34, 8.0)][1]-1.95 > GMreq[(34, 8.0)][2]-0.10 else 'conservadora'}).")
     nn = [(D, l) for D in use for l in LCs if (D, l) in GMreq and GMreq[(D, l)][1]-1.95 > GMreq[(D, l)][2]-0.10]
     P(f"  Nodos de la tabla 9.2 donde 'GMc >= 1,95' NO garantiza KGv <= KGlim - 0,10: {len(nn)} de {len(esc)}: " + ", ".join(f"({D},{l})" for D, l in nn))
     # tabla para la tripulacion: Delta -> KGv max operativo, y GM requerido por nodo
-    P("\n  TABLA PARA LA TRIPULACION (propuesta): KGv maximo = KGlim seguro(Delta) - 0,10 [independiente de LCG y de la densidad]; interpolar linealmente en Delta; valida 26-34 t, LCG 8,0-8,8 m")
+    P("\n  TABLA PARA LA TRIPULACION (propuesta): KGv maximo = KGlim seguro(Delta) - 0,10 [independiente de LCG y de la densidad]; interpolar linealmente en Delta; valida 26-35 t, LCG 8,0-8,8 m")
     P(f"  {'Delta t':>8s} {'KGv max m':>10s} | GMc minimo por LCG (KMt de tabla 9.2 - KGv max, para el LCG de la planilla):  " + "  ".join(f"{l:.1f}" for l in LCs))
     tab = []
     for D in use:
@@ -207,9 +207,9 @@ if __name__ == "__main__":
     Dk = sorted(seguro);
     for cd in conds:
         if cd["id"] in ("L0", "I1", "C8"): continue
-        r = sea[cd["id"]]; kmx = float(np.interp(min(max(r["W"], 26), 34), [D for D in Dk if 26 <= D <= 34], [seguro[D] for D in Dk if 26 <= D <= 34]))-0.10
-        P(f"    {r['id']:6s} Delta {r['W']:6.3f} KGv {r['KGv']:.3f} <= {kmx:.3f}: margen {kmx-r['KGv']:+.3f} m | GMc {r['GMc']:.3f} >= {X+0.10:.3f}: margen {r['GMc']-X-0.10:+.3f} m" + ("   [Delta fuera de 26-34: usa 26]" if r["W"] < 26 else ""))
-    P("  Todas las condiciones operativas tienen Delta 27,6-32,9 t y LCG 8,18-8,70 m: dentro de la tabla 9.2.")
+        r = sea[cd["id"]]; kmx = float(np.interp(min(max(r["W"], 26), 35), [D for D in Dk if 26 <= D <= 35], [seguro[D] for D in Dk if 26 <= D <= 35]))-0.10
+        P(f"    {r['id']:6s} Delta {r['W']:6.3f} KGv {r['KGv']:.3f} <= {kmx:.3f}: margen {kmx-r['KGv']:+.3f} m | GMc {r['GMc']:.3f} >= {X+0.10:.3f}: margen {r['GMc']-X-0.10:+.3f} m" + ("   [Delta fuera de 26-35: usa 26]" if r["W"] < 26 else ""))
+    P("  Todas las condiciones operativas tienen Delta 29,1-34,4 t y LCG 8,15-8,80 m: dentro de la tabla 9.2 (26-35 t).")
     # tabla 8.1 nueva
     t8 = []
     for D in Ds:

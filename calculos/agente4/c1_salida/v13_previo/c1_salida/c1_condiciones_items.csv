@@ -1,0 +1,1245 @@
+cond,item,masa_t,x,y,z,rho_iT_t_m
+L0,casco,12.5,8.97,0.0,1.35,0.0
+L0,superestructura,1.4,10.0,0.0,4.5,0.0
+L0,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+L0,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+L0,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+L0,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+L0,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+L0,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+L0,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+L0,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+L0,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+L0,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+L0,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+L0,ESCAPE,0.03,13.8,0.0,1.5,0.0
+L0,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+L0,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+L0,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+L0,COCINA,0.09,13.2,0.85,0.95,0.0
+L0,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+L0,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+L0,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+L0,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+L0,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+L0,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+L0,ESC_E3,0.035,5.7,0.0,1.6,0.0
+L0,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+L0,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+L0,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+L0,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+L0,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+L0,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+L0,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+L0,v11+mastil,0.08,8.3,0.0,5.2,0.0
+L0,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+L0,v11+TAB,0.15,3.09,0.0,1.35,0.0
+L0,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+L0,v11+CO2,0.2,3.1,0.0,1.4,0.0
+L0,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+L0,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+L0,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+L0,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+L0,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+L0,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+L0,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+L0,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+L0,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+L0,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+L0,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+L0,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+L0,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+L0,v11+techo,0.02,7.65,0.0,5.05,0.0
+L0,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+L0,v11+asideros,0.02,9.5,0.0,4.6,0.0
+L0,margen_15,3.5364,8.78,0.0,1.75,0.0
+C1,casco,12.5,8.97,0.0,1.35,0.0
+C1,superestructura,1.4,10.0,0.0,4.5,0.0
+C1,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C1,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C1,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C1,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C1,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C1,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C1,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C1,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C1,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C1,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C1,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C1,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C1,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C1,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C1,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C1,COCINA,0.09,13.2,0.85,0.95,0.0
+C1,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C1,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C1,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C1,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C1,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C1,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C1,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C1,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C1,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C1,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C1,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C1,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C1,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C1,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C1,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C1,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C1,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C1,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C1,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C1,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C1,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C1,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C1,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C1,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C1,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C1,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C1,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C1,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C1,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C1,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C1,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C1,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C1,v11+techo,0.02,7.65,0.0,5.05,0.0
+C1,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C1,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C1,margen_15,3.5364,8.78,0.0,1.75,0.0
+C1,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C1,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C1,viveres,0.05,13.2,0.0,1.0,0.0
+C1,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+C1,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+C1,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+C1,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+C1,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+C1,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+C1,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+C1,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+C2,casco,12.5,8.97,0.0,1.35,0.0
+C2,superestructura,1.4,10.0,0.0,4.5,0.0
+C2,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C2,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C2,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C2,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C2,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C2,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C2,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C2,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C2,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C2,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C2,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C2,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C2,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C2,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C2,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C2,COCINA,0.09,13.2,0.85,0.95,0.0
+C2,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C2,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C2,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C2,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C2,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C2,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C2,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C2,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C2,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C2,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C2,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C2,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C2,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C2,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C2,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C2,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C2,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C2,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C2,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C2,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C2,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C2,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C2,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C2,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C2,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C2,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C2,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C2,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C2,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C2,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C2,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C2,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C2,v11+techo,0.02,7.65,0.0,5.05,0.0
+C2,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C2,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C2,margen_15,3.5364,8.78,0.0,1.75,0.0
+C2,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C2,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C2,viveres,0.05,13.2,0.0,1.0,0.0
+C2,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+C2,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+C2,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+C2,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+C2,TQ AGUAS_NEGRAS 0 %,0.0,11.6,0.0,0.0,0.0
+C2,TQ AGUAS_GRISES 0 %,0.0,11.6,0.0,0.0,0.0
+C2,TQ ACEITE_SUCIO 0 %,0.0,3.85,0.0,0.9,0.0
+C2,TQ SENTINAS_LODOS 0 %,0.0,9.1,0.0,0.0,0.0
+C3,casco,12.5,8.97,0.0,1.35,0.0
+C3,superestructura,1.4,10.0,0.0,4.5,0.0
+C3,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C3,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C3,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C3,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C3,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C3,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C3,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C3,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C3,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C3,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C3,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C3,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C3,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C3,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C3,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C3,COCINA,0.09,13.2,0.85,0.95,0.0
+C3,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C3,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C3,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C3,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C3,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C3,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C3,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C3,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C3,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C3,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C3,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C3,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C3,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C3,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C3,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C3,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C3,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C3,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C3,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C3,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C3,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C3,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C3,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C3,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C3,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C3,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C3,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C3,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C3,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C3,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C3,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C3,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C3,v11+techo,0.02,7.65,0.0,5.05,0.0
+C3,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C3,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C3,margen_15,3.5364,8.78,0.0,1.75,0.0
+C3,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C3,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C3,-P1 (practico no a bordo),-0.095,8.71,-1.025,3.75,0.0
+C3,-P2 (practico no a bordo),-0.095,8.71,-0.575,3.75,0.0
+C3,-P3 (practico no a bordo),-0.095,8.71,0.575,3.75,0.0
+C3,-P4 (practico no a bordo),-0.095,8.71,1.025,3.75,0.0
+C3,-P5 (practico no a bordo),-0.095,9.83,-1.025,3.75,0.0
+C3,-P6 (practico no a bordo),-0.095,9.83,-0.575,3.75,0.0
+C3,-P7 (practico no a bordo),-0.095,9.83,0.575,3.75,0.0
+C3,-P8 (practico no a bordo),-0.095,9.83,1.025,3.75,0.0
+C3,viveres,0.05,13.2,0.0,1.0,0.0
+C3,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+C3,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+C3,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+C3,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+C3,TQ AGUAS_NEGRAS 0 %,0.0,11.6,0.0,0.0,0.0
+C3,TQ AGUAS_GRISES 0 %,0.0,11.6,0.0,0.0,0.0
+C3,TQ ACEITE_SUCIO 0 %,0.0,3.85,0.0,0.9,0.0
+C3,TQ SENTINAS_LODOS 0 %,0.0,9.1,0.0,0.0,0.0
+C4,casco,12.5,8.97,0.0,1.35,0.0
+C4,superestructura,1.4,10.0,0.0,4.5,0.0
+C4,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C4,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C4,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C4,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C4,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C4,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C4,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C4,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C4,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C4,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C4,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C4,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C4,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C4,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C4,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C4,COCINA,0.09,13.2,0.85,0.95,0.0
+C4,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C4,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C4,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C4,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C4,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C4,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C4,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C4,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C4,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C4,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C4,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C4,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C4,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C4,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C4,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C4,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C4,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C4,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C4,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C4,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C4,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C4,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C4,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C4,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C4,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C4,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C4,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C4,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C4,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C4,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C4,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C4,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C4,v11+techo,0.02,7.65,0.0,5.05,0.0
+C4,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C4,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C4,margen_15,3.5364,8.78,0.0,1.75,0.0
+C4,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C4,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C4,viveres,0.025,13.2,0.0,1.0,0.0
+C4,TQ COMB_ES 50 %,0.9312,3.85,2.27,1.149,0.1451
+C4,TQ COMB_BR 50 %,0.9312,3.85,-2.27,1.149,0.1451
+C4,TQ AGUA_DULCE 50 %,0.1,10.696,1.175,0.569,0.0375
+C4,TQ ACEITE_LIMPIO 50 %,0.0534,3.85,-0.8,0.964,0.0228
+C4,TQ AGUAS_NEGRAS 50 %,0.0606,11.59,-1.108,0.535,0.0164
+C4,TQ AGUAS_GRISES 50 %,0.05,11.589,1.09,0.521,0.0124
+C4,TQ ACEITE_SUCIO 50 %,0.054,3.85,0.8,0.964,0.023
+C4,TQ SENTINAS_LODOS 50 %,0.0475,9.104,0.0,0.159,0.0243
+C5,casco,12.5,8.97,0.0,1.35,0.0
+C5,superestructura,1.4,10.0,0.0,4.5,0.0
+C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C5,COCINA,0.09,13.2,0.85,0.95,0.0
+C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C5,viveres,0.005,13.2,0.0,1.0,0.0
+C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+C6,casco,12.5,8.97,0.0,1.35,0.0
+C6,superestructura,1.4,10.0,0.0,4.5,0.0
+C6,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C6,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C6,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C6,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C6,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C6,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C6,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C6,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C6,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C6,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C6,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C6,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C6,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C6,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C6,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C6,COCINA,0.09,13.2,0.85,0.95,0.0
+C6,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C6,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C6,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C6,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C6,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C6,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C6,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C6,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C6,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C6,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C6,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C6,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C6,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C6,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C6,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C6,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C6,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C6,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C6,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C6,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C6,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C6,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C6,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C6,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C6,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C6,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C6,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C6,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C6,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C6,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C6,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C6,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C6,v11+techo,0.02,7.65,0.0,5.05,0.0
+C6,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C6,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C6,margen_15,3.5364,8.78,0.0,1.75,0.0
+C6,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C6,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C6,-P1 (practico no a bordo),-0.095,8.71,-1.025,3.75,0.0
+C6,-P2 (practico no a bordo),-0.095,8.71,-0.575,3.75,0.0
+C6,-P3 (practico no a bordo),-0.095,8.71,0.575,3.75,0.0
+C6,-P4 (practico no a bordo),-0.095,8.71,1.025,3.75,0.0
+C6,-P5 (practico no a bordo),-0.095,9.83,-1.025,3.75,0.0
+C6,-P6 (practico no a bordo),-0.095,9.83,-0.575,3.75,0.0
+C6,-P7 (practico no a bordo),-0.095,9.83,0.575,3.75,0.0
+C6,-P8 (practico no a bordo),-0.095,9.83,1.025,3.75,0.0
+C6,viveres,0.005,13.2,0.0,1.0,0.0
+C6,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+C6,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+C6,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+C6,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+C6,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+C6,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+C6,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+C6,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+C7,casco,12.5,8.97,0.0,1.35,0.0
+C7,superestructura,1.4,10.0,0.0,4.5,0.0
+C7,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C7,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C7,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C7,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C7,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C7,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C7,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C7,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C7,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C7,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C7,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C7,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C7,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C7,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C7,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C7,COCINA,0.09,13.2,0.85,0.95,0.0
+C7,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C7,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C7,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C7,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C7,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C7,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C7,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C7,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C7,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C7,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C7,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C7,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C7,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C7,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C7,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C7,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C7,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C7,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C7,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C7,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C7,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C7,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C7,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C7,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C7,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C7,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C7,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C7,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C7,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C7,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C7,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C7,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C7,v11+techo,0.02,7.65,0.0,5.05,0.0
+C7,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C7,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C7,margen_15,3.5364,8.78,0.0,1.75,0.0
+C7,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C7,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C7,-P1 (practico no a bordo),-0.095,8.71,-1.025,3.75,0.0
+C7,-P2 (practico no a bordo),-0.095,8.71,-0.575,3.75,0.0
+C7,-P3 (practico no a bordo),-0.095,8.71,0.575,3.75,0.0
+C7,-P4 (practico no a bordo),-0.095,8.71,1.025,3.75,0.0
+C7,-P5 (practico no a bordo),-0.095,9.83,-1.025,3.75,0.0
+C7,-P6 (practico no a bordo),-0.095,9.83,-0.575,3.75,0.0
+C7,-P7 (practico no a bordo),-0.095,9.83,0.575,3.75,0.0
+C7,-P8 (practico no a bordo),-0.095,9.83,1.025,3.75,0.0
+C7,viveres,0.0,13.2,0.0,1.0,0.0
+C7,TQ COMB_ES 0 %,0.0,3.825,0.0,0.0,0.0
+C7,TQ COMB_BR 0 %,0.0,3.825,0.0,0.0,0.0
+C7,TQ AGUA_DULCE 0 %,0.0,10.7,0.0,0.0,0.0
+C7,TQ ACEITE_LIMPIO 0 %,0.0,3.85,0.0,0.9,0.0
+C7,TQ AGUAS_NEGRAS 0 %,0.0,11.6,0.0,0.0,0.0
+C7,TQ AGUAS_GRISES 0 %,0.0,11.6,0.0,0.0,0.0
+C7,TQ ACEITE_SUCIO 0 %,0.0,3.85,0.0,0.9,0.0
+C7,TQ SENTINAS_LODOS 0 %,0.0,9.1,0.0,0.0,0.0
+C8,casco,12.5,8.97,0.0,1.35,0.0
+C8,superestructura,1.4,10.0,0.0,4.5,0.0
+C8,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+C8,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+C8,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+C8,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+C8,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+C8,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+C8,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+C8,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+C8,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+C8,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+C8,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+C8,ESCAPE,0.03,13.8,0.0,1.5,0.0
+C8,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+C8,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+C8,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+C8,COCINA,0.09,13.2,0.85,0.95,0.0
+C8,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+C8,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+C8,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+C8,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+C8,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+C8,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+C8,ESC_E3,0.035,5.7,0.0,1.6,0.0
+C8,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+C8,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+C8,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+C8,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+C8,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+C8,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+C8,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+C8,v11+mastil,0.08,8.3,0.0,5.2,0.0
+C8,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+C8,v11+TAB,0.15,3.09,0.0,1.35,0.0
+C8,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+C8,v11+CO2,0.2,3.1,0.0,1.4,0.0
+C8,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+C8,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+C8,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+C8,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+C8,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+C8,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+C8,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+C8,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+C8,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+C8,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+C8,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+C8,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+C8,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+C8,v11+techo,0.02,7.65,0.0,5.05,0.0
+C8,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+C8,v11+asideros,0.02,9.5,0.0,4.6,0.0
+C8,margen_15,3.5364,8.78,0.0,1.75,0.0
+C8,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+C8,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+C8,viveres,0.05,13.2,0.0,1.0,0.0
+C8,TQ COMB_ES 95 %,1.7693,3.841,2.307,1.362,0.1846
+C8,TQ COMB_BR 95 %,1.7693,3.841,-2.307,1.362,0.1846
+C8,TQ AGUA_DULCE 63 %,0.126,10.696,1.208,0.594,0.0486
+C8,TQ ACEITE_LIMPIO 5 %,0.0053,3.85,-0.8,0.906,0.0228
+C8,TQ AGUAS_NEGRAS 95 %,0.1151,11.592,-1.187,0.598,0.043
+C8,TQ AGUAS_GRISES 95 %,0.095,11.591,1.162,0.578,0.0324
+C8,TQ ACEITE_SUCIO 5 %,0.0054,3.85,0.8,0.906,0.023
+C8,TQ SENTINAS_LODOS 36 %,0.0342,9.106,0.0,0.141,0.0243
+E1-C1,casco,12.5,8.97,0.0,1.35,0.0
+E1-C1,superestructura,1.4,10.0,0.0,4.5,0.0
+E1-C1,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E1-C1,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E1-C1,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E1-C1,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E1-C1,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E1-C1,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E1-C1,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E1-C1,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E1-C1,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E1-C1,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E1-C1,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E1-C1,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E1-C1,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E1-C1,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E1-C1,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E1-C1,COCINA,0.09,13.2,0.85,0.95,0.0
+E1-C1,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E1-C1,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E1-C1,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E1-C1,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E1-C1,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E1-C1,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E1-C1,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E1-C1,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E1-C1,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E1-C1,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E1-C1,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E1-C1,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E1-C1,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E1-C1,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E1-C1,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E1-C1,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E1-C1,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E1-C1,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E1-C1,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E1-C1,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E1-C1,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E1-C1,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E1-C1,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E1-C1,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E1-C1,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E1-C1,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E1-C1,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E1-C1,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E1-C1,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E1-C1,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E1-C1,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E1-C1,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E1-C1,v11+techo,0.02,7.65,0.0,5.05,0.0
+E1-C1,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E1-C1,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E1-C1,margen_15,3.5364,8.78,0.0,1.75,0.0
+E1-C1,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E1-C1,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E1-C1,viveres,0.05,13.2,0.0,1.0,0.0
+E1-C1,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+E1-C1,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+E1-C1,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+E1-C1,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+E1-C1,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E1-C1,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E1-C1,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E1-C1,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E1-C1,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E1-C1,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E2-C1,casco,12.5,8.97,0.0,1.35,0.0
+E2-C1,superestructura,1.4,10.0,0.0,4.5,0.0
+E2-C1,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E2-C1,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E2-C1,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E2-C1,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E2-C1,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E2-C1,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E2-C1,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E2-C1,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E2-C1,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E2-C1,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E2-C1,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E2-C1,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E2-C1,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E2-C1,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E2-C1,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E2-C1,COCINA,0.09,13.2,0.85,0.95,0.0
+E2-C1,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E2-C1,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E2-C1,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E2-C1,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E2-C1,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E2-C1,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E2-C1,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E2-C1,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E2-C1,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E2-C1,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E2-C1,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E2-C1,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E2-C1,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E2-C1,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E2-C1,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E2-C1,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E2-C1,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E2-C1,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E2-C1,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E2-C1,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E2-C1,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E2-C1,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E2-C1,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E2-C1,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E2-C1,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E2-C1,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E2-C1,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E2-C1,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E2-C1,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E2-C1,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E2-C1,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E2-C1,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E2-C1,v11+techo,0.02,7.65,0.0,5.05,0.0
+E2-C1,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E2-C1,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E2-C1,margen_15,3.5364,8.78,0.0,1.75,0.0
+E2-C1,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E2-C1,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E2-C1,viveres,0.05,13.2,0.0,1.0,0.0
+E2-C1,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+E2-C1,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+E2-C1,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+E2-C1,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+E2-C1,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E2-C1,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E2-C1,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E2-C1,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E2-C1,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E2-C1,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E2-C1,-P2 butaca (borde proa E),-0.095,8.71,-0.575,3.75,0.0
+E2-C1,+P2 borde proa E,0.095,14.6,2.301,3.53,0.0
+E2-C1,-P3 butaca (borde proa E),-0.095,8.71,0.575,3.75,0.0
+E2-C1,+P3 borde proa E,0.095,15.2,2.196,3.563,0.0
+E2-C1,-P4 butaca (borde proa E),-0.095,8.71,1.025,3.75,0.0
+E2-C1,+P4 borde proa E,0.095,15.8,2.067,3.599,0.0
+E3-C1,casco,12.5,8.97,0.0,1.35,0.0
+E3-C1,superestructura,1.4,10.0,0.0,4.5,0.0
+E3-C1,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E3-C1,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E3-C1,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E3-C1,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E3-C1,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E3-C1,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E3-C1,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E3-C1,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E3-C1,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E3-C1,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E3-C1,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E3-C1,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E3-C1,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E3-C1,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E3-C1,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E3-C1,COCINA,0.09,13.2,0.85,0.95,0.0
+E3-C1,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E3-C1,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E3-C1,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E3-C1,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E3-C1,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E3-C1,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E3-C1,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E3-C1,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E3-C1,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E3-C1,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E3-C1,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E3-C1,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E3-C1,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E3-C1,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E3-C1,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E3-C1,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E3-C1,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E3-C1,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E3-C1,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E3-C1,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E3-C1,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E3-C1,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E3-C1,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E3-C1,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E3-C1,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E3-C1,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E3-C1,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E3-C1,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E3-C1,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E3-C1,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E3-C1,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E3-C1,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E3-C1,v11+techo,0.02,7.65,0.0,5.05,0.0
+E3-C1,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E3-C1,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E3-C1,margen_15,3.5364,8.78,0.0,1.75,0.0
+E3-C1,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E3-C1,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E3-C1,viveres,0.05,13.2,0.0,1.0,0.0
+E3-C1,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+E3-C1,TQ COMB_BR 100 %,1.8624,3.841,-2.31,1.385,0.0
+E3-C1,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+E3-C1,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+E3-C1,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E3-C1,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E3-C1,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E3-C1,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E3-C1,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E3-C1,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E3-C1,-P2 butaca (borde proa E),-0.095,8.71,-0.575,3.75,0.0
+E3-C1,+P2 borde proa E,0.095,14.6,2.301,3.53,0.0
+E3-C1,-P3 butaca (borde proa E),-0.095,8.71,0.575,3.75,0.0
+E3-C1,+P3 borde proa E,0.095,15.2,2.196,3.563,0.0
+E3-C1,-P4 butaca (borde proa E),-0.095,8.71,1.025,3.75,0.0
+E3-C1,+P4 borde proa E,0.095,15.8,2.067,3.599,0.0
+E3-C1,-P5 butaca (borde proa E),-0.095,9.83,-1.025,3.75,0.0
+E3-C1,+P5 borde proa E,0.095,16.4,1.91,3.638,0.0
+E3-C1,-P6 butaca (borde proa E),-0.095,9.83,-0.575,3.75,0.0
+E3-C1,+P6 borde proa E,0.095,14.3,2.343,3.515,0.0
+E3-C1,-P7 butaca (borde proa E),-0.095,9.83,0.575,3.75,0.0
+E3-C1,+P7 borde proa E,0.095,14.9,2.252,3.546,0.0
+E3-C1,-P8 butaca (borde proa E),-0.095,9.83,1.025,3.75,0.0
+E3-C1,+P8 borde proa E,0.095,15.5,2.137,3.58,0.0
+E1-C5,casco,12.5,8.97,0.0,1.35,0.0
+E1-C5,superestructura,1.4,10.0,0.0,4.5,0.0
+E1-C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E1-C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E1-C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E1-C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E1-C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E1-C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E1-C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E1-C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E1-C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E1-C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E1-C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E1-C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E1-C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E1-C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E1-C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E1-C5,COCINA,0.09,13.2,0.85,0.95,0.0
+E1-C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E1-C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E1-C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E1-C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E1-C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E1-C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E1-C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E1-C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E1-C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E1-C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E1-C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E1-C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E1-C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E1-C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E1-C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E1-C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E1-C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E1-C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E1-C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E1-C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E1-C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E1-C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E1-C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E1-C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E1-C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E1-C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E1-C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E1-C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E1-C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E1-C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E1-C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E1-C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E1-C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+E1-C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E1-C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E1-C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+E1-C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E1-C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E1-C5,viveres,0.005,13.2,0.0,1.0,0.0
+E1-C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+E1-C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+E1-C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+E1-C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+E1-C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E1-C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E1-C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E1-C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E1-C5,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E1-C5,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E2-C5,casco,12.5,8.97,0.0,1.35,0.0
+E2-C5,superestructura,1.4,10.0,0.0,4.5,0.0
+E2-C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E2-C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E2-C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E2-C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E2-C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E2-C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E2-C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E2-C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E2-C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E2-C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E2-C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E2-C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E2-C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E2-C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E2-C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E2-C5,COCINA,0.09,13.2,0.85,0.95,0.0
+E2-C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E2-C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E2-C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E2-C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E2-C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E2-C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E2-C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E2-C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E2-C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E2-C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E2-C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E2-C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E2-C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E2-C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E2-C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E2-C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E2-C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E2-C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E2-C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E2-C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E2-C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E2-C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E2-C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E2-C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E2-C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E2-C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E2-C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E2-C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E2-C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E2-C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E2-C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E2-C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E2-C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+E2-C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E2-C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E2-C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+E2-C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E2-C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E2-C5,viveres,0.005,13.2,0.0,1.0,0.0
+E2-C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+E2-C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+E2-C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+E2-C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+E2-C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E2-C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E2-C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E2-C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E2-C5,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E2-C5,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E2-C5,-P2 butaca (borde proa E),-0.095,8.71,-0.575,3.75,0.0
+E2-C5,+P2 borde proa E,0.095,14.6,2.301,3.53,0.0
+E2-C5,-P3 butaca (borde proa E),-0.095,8.71,0.575,3.75,0.0
+E2-C5,+P3 borde proa E,0.095,15.2,2.196,3.563,0.0
+E2-C5,-P4 butaca (borde proa E),-0.095,8.71,1.025,3.75,0.0
+E2-C5,+P4 borde proa E,0.095,15.8,2.067,3.599,0.0
+E3-C5,casco,12.5,8.97,0.0,1.35,0.0
+E3-C5,superestructura,1.4,10.0,0.0,4.5,0.0
+E3-C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E3-C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E3-C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E3-C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E3-C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E3-C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E3-C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E3-C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E3-C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E3-C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E3-C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E3-C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E3-C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E3-C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E3-C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E3-C5,COCINA,0.09,13.2,0.85,0.95,0.0
+E3-C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E3-C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E3-C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E3-C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E3-C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E3-C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E3-C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E3-C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E3-C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E3-C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E3-C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E3-C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E3-C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E3-C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E3-C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E3-C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E3-C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E3-C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E3-C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E3-C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E3-C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E3-C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E3-C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E3-C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E3-C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E3-C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E3-C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E3-C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E3-C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E3-C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E3-C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E3-C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E3-C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+E3-C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E3-C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E3-C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+E3-C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E3-C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E3-C5,viveres,0.005,13.2,0.0,1.0,0.0
+E3-C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+E3-C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+E3-C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+E3-C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+E3-C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E3-C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E3-C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E3-C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E3-C5,-P1 butaca (borde proa E),-0.095,8.71,-1.025,3.75,0.0
+E3-C5,+P1 borde proa E,0.095,14.0,2.383,3.5,0.0
+E3-C5,-P2 butaca (borde proa E),-0.095,8.71,-0.575,3.75,0.0
+E3-C5,+P2 borde proa E,0.095,14.6,2.301,3.53,0.0
+E3-C5,-P3 butaca (borde proa E),-0.095,8.71,0.575,3.75,0.0
+E3-C5,+P3 borde proa E,0.095,15.2,2.196,3.563,0.0
+E3-C5,-P4 butaca (borde proa E),-0.095,8.71,1.025,3.75,0.0
+E3-C5,+P4 borde proa E,0.095,15.8,2.067,3.599,0.0
+E3-C5,-P5 butaca (borde proa E),-0.095,9.83,-1.025,3.75,0.0
+E3-C5,+P5 borde proa E,0.095,16.4,1.91,3.638,0.0
+E3-C5,-P6 butaca (borde proa E),-0.095,9.83,-0.575,3.75,0.0
+E3-C5,+P6 borde proa E,0.095,14.3,2.343,3.515,0.0
+E3-C5,-P7 butaca (borde proa E),-0.095,9.83,0.575,3.75,0.0
+E3-C5,+P7 borde proa E,0.095,14.9,2.252,3.546,0.0
+E3-C5,-P8 butaca (borde proa E),-0.095,9.83,1.025,3.75,0.0
+E3-C5,+P8 borde proa E,0.095,15.5,2.137,3.58,0.0
+E4-C5,casco,12.5,8.97,0.0,1.35,0.0
+E4-C5,superestructura,1.4,10.0,0.0,4.5,0.0
+E4-C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+E4-C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+E4-C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+E4-C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+E4-C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+E4-C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+E4-C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+E4-C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+E4-C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+E4-C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+E4-C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+E4-C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+E4-C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+E4-C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+E4-C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+E4-C5,COCINA,0.09,13.2,0.85,0.95,0.0
+E4-C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+E4-C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+E4-C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+E4-C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+E4-C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+E4-C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+E4-C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+E4-C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+E4-C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+E4-C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+E4-C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+E4-C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+E4-C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+E4-C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+E4-C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+E4-C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+E4-C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+E4-C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+E4-C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+E4-C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+E4-C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+E4-C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+E4-C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+E4-C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+E4-C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+E4-C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+E4-C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+E4-C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+E4-C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+E4-C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+E4-C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+E4-C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+E4-C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+E4-C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+E4-C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+E4-C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+E4-C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+E4-C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+E4-C5,viveres,0.005,13.2,0.0,1.0,0.0
+E4-C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+E4-C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+E4-C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+E4-C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+E4-C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+E4-C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+E4-C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+E4-C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+E4-C5,-P1 butaca (borde popa E),-0.095,8.71,-1.025,3.75,0.0
+E4-C5,+P1 borde popa E,0.095,1.2,2.448,3.425,0.0
+E4-C5,-P2 butaca (borde popa E),-0.095,8.71,-0.575,3.75,0.0
+E4-C5,+P2 borde popa E,0.095,1.6,2.476,3.417,0.0
+E4-C5,-P3 butaca (borde popa E),-0.095,8.71,0.575,3.75,0.0
+E4-C5,+P3 borde popa E,0.095,2.0,2.5,3.409,0.0
+E4-C5,-P4 butaca (borde popa E),-0.095,8.71,1.025,3.75,0.0
+E4-C5,+P4 borde popa E,0.095,1.4,2.463,3.421,0.0
+H1-C5,casco,12.5,8.97,0.0,1.35,0.0
+H1-C5,superestructura,1.4,10.0,0.0,4.5,0.0
+H1-C5,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+H1-C5,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+H1-C5,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+H1-C5,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+H1-C5,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+H1-C5,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+H1-C5,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+H1-C5,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+H1-C5,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+H1-C5,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+H1-C5,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+H1-C5,ESCAPE,0.03,13.8,0.0,1.5,0.0
+H1-C5,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+H1-C5,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+H1-C5,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+H1-C5,COCINA,0.09,13.2,0.85,0.95,0.0
+H1-C5,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+H1-C5,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+H1-C5,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+H1-C5,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+H1-C5,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+H1-C5,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+H1-C5,ESC_E3,0.035,5.7,0.0,1.6,0.0
+H1-C5,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+H1-C5,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+H1-C5,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+H1-C5,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+H1-C5,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+H1-C5,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+H1-C5,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+H1-C5,v11+mastil,0.08,8.3,0.0,5.2,0.0
+H1-C5,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+H1-C5,v11+TAB,0.15,3.09,0.0,1.35,0.0
+H1-C5,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+H1-C5,v11+CO2,0.2,3.1,0.0,1.4,0.0
+H1-C5,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+H1-C5,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+H1-C5,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+H1-C5,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+H1-C5,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+H1-C5,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+H1-C5,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+H1-C5,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+H1-C5,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+H1-C5,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+H1-C5,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+H1-C5,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+H1-C5,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+H1-C5,v11+techo,0.02,7.65,0.0,5.05,0.0
+H1-C5,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+H1-C5,v11+asideros,0.02,9.5,0.0,4.6,0.0
+H1-C5,margen_15,3.5364,8.78,0.0,1.75,0.0
+H1-C5,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+H1-C5,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+H1-C5,viveres,0.005,13.2,0.0,1.0,0.0
+H1-C5,TQ COMB_ES 10 %,0.1862,3.915,2.115,0.928,0.0748
+H1-C5,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+H1-C5,TQ AGUA_DULCE 10 %,0.02,10.693,1.023,0.453,0.0034
+H1-C5,TQ ACEITE_LIMPIO 10 %,0.0107,3.85,-0.8,0.913,0.0228
+H1-C5,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+H1-C5,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+H1-C5,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+H1-C5,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0
+H1-C5,"+hombre al agua (izado) 0,12 t [EST]",0.12,3.0,3.2,3.3,0.0
+I1,casco,12.5,8.97,0.0,1.35,0.0
+I1,superestructura,1.4,10.0,0.0,4.5,0.0
+I1,maquinaria_motores_y_reductores,2.958,7.75,0.0,1.299,0.0
+I1,maquinaria_lineas_helices_timones,0.904,3.25,0.0,0.4,0.0
+I1,sistemas_electricos,0.71,3.8,0.0,1.2,0.0
+I1,sistemas_tuberias_y_fluidos,0.462,7.0,0.0,0.9,0.0
+I1,sistemas_gobierno_y_contra_incendio,0.5,1.6,0.0,1.2,0.0
+I1,sistemas_ventilacion_HVAC,0.35,8.5,0.0,3.3,0.0
+I1,habilitacion_butacas_y_acomodacion,1.851,9.7,0.0,3.45,0.0
+I1,equipo_navegacion_comunicaciones,0.15,9.5,0.0,5.9,0.0
+I1,equipo_cubierta_fondeo_defensas,0.65,14.654,0.0,2.7,0.0
+I1,CUCHETAS,0.1,11.2,0.0,1.1,0.0
+I1,ESCALERA_ALOJ,0.045,11.2,-0.1,1.75,0.0
+I1,ESCAPE,0.03,13.8,0.0,1.5,0.0
+I1,AISLACION_BH3,0.056,10.1,0.0,1.4,0.0
+I1,VENT_ALOJ,0.02,12.4,0.0,3.6,0.0
+I1,TOILETTE,0.045,13.2,-1.0,0.8,0.0
+I1,COCINA,0.09,13.2,0.85,0.95,0.0
+I1,TABIQUES_WC,0.035,13.2,-1.0,0.8,0.0
+I1,CAMPANA_DUCTO_COC,0.02,12.9,0.95,3.0,0.0
+I1,EXTRACTOR_DUCTO_WC,0.01,12.9,-0.95,3.0,0.0
+I1,REVEST_INCOMB_ANAFE,0.01,13.6,0.9,1.5,0.0
+I1,BOMBA_GRISES_VALV,0.008,12.0,0.9,0.5,0.0
+I1,TRUNK_ESC_SM,0.045,8.9,0.0,2.2,0.0
+I1,ESC_E3,0.035,5.7,0.0,1.6,0.0
+I1,ESC_AUX2,0.03,2.15,0.0,1.7,0.0
+I1,ESC_AUX_70,0.005,4.35,0.0,1.7,0.0
+I1,VENTANAS_ESCAPE,0.04,11.8,0.0,3.8,0.0
+I1,ESC_TECHO,0.025,8.3,-0.6,3.9,0.0
+I1,AGARRADERAS,0.01,10.0,0.0,3.6,0.0
+I1,PARABRISAS_VISERA_12+12,0.3,12.9,0.0,4.4,0.0
+I1,ELEC_HOTEL,0.1,3.8,0.0,1.2,0.0
+I1,v11+mastil,0.08,8.3,0.0,5.2,0.0
+I1,v11-mastil,-0.08,8.7,0.0,5.2,0.0
+I1,v11+TAB,0.15,3.09,0.0,1.35,0.0
+I1,v11-TAB,-0.15,2.75,0.0,1.35,0.0
+I1,v11+CO2,0.2,3.1,0.0,1.4,0.0
+I1,v11-CO2,-0.2,3.0,0.0,1.4,0.0
+I1,v11+ESC_AUX,0.005,5.3,0.0,1.7,0.0
+I1,v11-ESC_AUX,-0.005,4.35,0.0,1.7,0.0
+I1,v11+ESC_ALOJ,0.045,11.35,0.0,1.75,0.0
+I1,v11-ESC_ALOJ,-0.045,11.2,0.0,1.75,0.0
+I1,v11+ESC_SM_herraje,0.01,9.8,0.0,2.2,0.0
+I1,v11+ESC_POP,0.01,1.2,0.0,2.0,0.0
+I1,v11-ESC_POP,-0.01,1.3,0.0,2.0,0.0
+I1,v11+butacas1+practicos,0.46,8.7,0.0,3.7,0.0
+I1,v11-butacas1+practicos,-0.46,8.8,0.0,3.7,0.0
+I1,v11+panol_E5,0.3,16.1,0.0,1.4,0.0
+I1,v11-panol_E5,-0.3,16.0,0.0,1.4,0.0
+I1,v11+ESC_CAD,0.02,18.65,0.0,2.55,0.0
+I1,v11+techo,0.02,7.65,0.0,5.05,0.0
+I1,v11+peldanos,0.012,12.1,0.0,0.95,0.0
+I1,v11+asideros,0.02,9.5,0.0,4.6,0.0
+I1,margen_15,3.5364,8.78,0.0,1.75,0.0
+I1,equipos de seguridad removibles,0.275,15.0,0.0,2.951,0.0
+I1,personas y equipaje (11) [agregado v13],1.015,9.9,0.0,3.75,0.0
+I1,viveres,0.05,13.2,0.0,1.0,0.0
+I1,TQ COMB_ES 100 %,1.8624,3.841,2.31,1.385,0.0
+I1,TQ COMB_BR 10 %,0.1862,3.915,-2.115,0.928,0.0748
+I1,TQ AGUA_DULCE 100 %,0.2,10.697,1.261,0.657,0.0
+I1,TQ ACEITE_LIMPIO 100 %,0.1068,3.85,-0.8,1.029,0.0
+I1,TQ AGUAS_NEGRAS 100 %,0.1212,11.592,-1.194,0.604,0.0
+I1,TQ AGUAS_GRISES 100 %,0.1,11.591,1.169,0.584,0.0
+I1,TQ ACEITE_SUCIO 100 %,0.108,3.85,0.8,1.029,0.0
+I1,TQ SENTINAS_LODOS 100 %,0.095,9.102,0.0,0.217,0.0

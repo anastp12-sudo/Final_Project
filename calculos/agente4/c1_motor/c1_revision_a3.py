@@ -19,14 +19,16 @@ for V, nm in ((Vdeck, "sin casilla"), (Vdeck+Vcas, "con casilla")):
     K1 = 0.2 + 0.02*math.log10(V); P(f"  GT ({nm}) = K1 V = {K1:.5f} x {V:.1f} = {K1*V:.1f}  (Convenio 1969: formula de A3, fuera de fuentes [NV]; A4-98 'GT ~ 100' era una sobreestimacion de ~2x: RETIRADO)")
 P("\n[A3-122] Francobordo 4-17 4.3.1.2: 75 Lw + 230 = %.1f mm" % (75*Lw+230))
 zpr = 3.050; fbreq = (75*Lw+230)/1000
-for cid, Tpr in (("C1", 0.9153), ("C2", 0.9059), ("C5", 0.9613), ("C7", 0.9405), ("C4", 0.9353)):
+_r0 = {r["id"]: r for r in csv.DictReader(open(os.path.join(H, "..", "c1_salida", "c1_condiciones_resumen.csv")))}
+for cid, Tpr in [(k, float(_r0[k]["Tpr"])) for k in ("C1", "C2", "C5", "C7", "C4")]:
     P(f"  {cid}: fb(Ppr) = {zpr:.3f} - {Tpr:.4f} = {1000*(zpr-Tpr):.0f} mm  >= {1000*fbreq:.1f}  ({(zpr-Tpr)/fbreq:.2f}x)")
 Tpr_max = zpr - fbreq; t_m = 0.074
 P(f"  Tpr max = {Tpr_max:.4f} m; con asiento +7,4 cm: T medio max = {Tpr_max+t_m/2:.4f} m")
 tt = math.atan(t_m/Lw); T_m = Tpr_max + (Lw/2)*math.tan(tt); h = M.hidro(T_m, math.degrees(tt))
 P(f"  Delta de casco a T medio {T_m:.3f} m con ese asiento (motor): {h['Delta']:.1f} t (A3: ~69 t; plena carga 32,9 t; con forro y apendices +1,8 % -> {h['Delta']*1.0182:.1f} t)")
 P("\n[A3-123] Marcas: Delta_tab + correccion de asiento vs Delta exacto (T medio a Lw/2, asiento libre)")
-for cid, W, LCG in (("C1", 32.908, 8.1927), ("C5", 29.235, 8.6838)):
+_rs = {r["id"]: r for r in csv.DictReader(open(os.path.join(H, "..", "c1_salida", "c1_condiciones_resumen.csv")))}
+for cid, W, LCG in [(k, float(_rs[k]["W"]), float(_rs[k]["LCG"])) for k in ("C1", "C5")]:
     e = M.equilibrio(W/1.025, LCG, 0.0, guess=(0.93, 0.0)); T = e["T"]; th = e["th"]; t_cm = 100*Lw*math.tan(math.radians(th))
     h0 = M.hidro(T, 0.0); h1 = M.hidro(T, th)
     corr = t_cm*h0["TPC"]*(Lw/2 - h0["LCF"])/Lw

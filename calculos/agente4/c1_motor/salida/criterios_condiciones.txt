@@ -1,347 +1,347 @@
 C1 ronda 2 - Motor propio: GZ por condicion. Variante A = casco hasta la cubierta (sin casilla; cota inferior, la que rige); B = casco + casilla (V 44,0 m3; A3-124), informativa.
-L0      W  27.112 KGv 1.788 GMc 2.333 (KMt motor 4.121 vs C0 4.130) T 0.8834 (C0 0.8836) trim -0.175 (C0 -0.164) | thcub 34.0 thf 86.2 | A_viento 49.7 Z 1.98 lw1 0.186
-C1      W  32.908 KGv 1.787 GMc 2.722 (KMt motor 4.509 vs C0 4.520) T 0.9517 (C0 0.9519) trim +0.198 (C0 +0.215) | thcub 32.3 thf 76.4 | A_viento 48.3 Z 1.99 lw1 0.150
-C2      W  32.484 KGv 1.802 GMc 2.706 (KMt motor 4.508 vs C0 4.519) T 0.9454 (C0 0.9456) trim +0.217 (C0 +0.234) | thcub 32.4 thf 76.8 | A_viento 48.5 Z 1.99 lw1 0.152
-C3      W  31.724 KGv 1.756 GMc 2.753 (KMt motor 4.509 vs C0 4.520) T 0.9339 (C0 0.9341) trim +0.256 (C0 +0.273) | thcub 32.8 thf 77.6 | A_viento 48.7 Z 1.98 lw1 0.156
-C4      W  30.655 KGv 1.824 GMc 2.490 (KMt motor 4.314 vs C0 4.323) T 0.9294 (C0 0.9296) trim -0.047 (C0 -0.033) | thcub 32.8 thf 80.8 | A_viento 48.8 Z 1.98 lw1 0.162
-C5      W  29.235 KGv 1.844 GMc 2.310 (KMt motor 4.154 vs C0 4.160) T 0.9165 (C0 0.9167) trim -0.273 (C0 -0.262) | thcub 33.1 thf 83.9 | A_viento 49.1 Z 1.98 lw1 0.171
-C6      W  28.475 KGv 1.793 GMc 2.351 (KMt motor 4.144 vs C0 4.150) T 0.9048 (C0 0.9050) trim -0.240 (C0 -0.229) | thcub 33.4 thf 84.7 | A_viento 49.3 Z 1.98 lw1 0.176
-C7      W  27.642 KGv 1.818 GMc 2.272 (KMt motor 4.090 vs C0 4.098) T 0.8941 (C0 0.8943) trim -0.281 (C0 -0.271) | thcub 33.7 thf 86.1 | A_viento 49.5 Z 1.98 lw1 0.182
-C8      W  32.372 KGv 1.815 GMc 2.658 (KMt motor 4.472 vs C0 4.483) T 0.9459 (C0 0.9462) trim +0.157 (C0 +0.173) | thcub 32.4 thf 77.4 | A_viento 48.5 Z 1.99 lw1 0.153
-E1-C1   W  32.908 KGv 1.786 GMc 2.713 (KMt motor 4.500 vs C0 4.510) T 0.9523 (C0 0.9525) trim +0.181 (C0 +0.198) | thcub 32.2 thf 76.5 | A_viento 48.3 Z 1.99 lw1 0.150
-E2-C1   W  32.908 KGv 1.785 GMc 2.681 (KMt motor 4.465 vs C0 4.476) T 0.9544 (C0 0.9547) trim +0.118 (C0 +0.134) | thcub 32.2 thf 76.9 | A_viento 48.3 Z 1.99 lw1 0.150
-E3-C1   W  32.908 KGv 1.783 GMc 2.645 (KMt motor 4.427 vs C0 4.438) T 0.9568 (C0 0.9570) trim +0.047 (C0 +0.063) | thcub 32.1 thf 77.4 | A_viento 48.3 Z 1.99 lw1 0.150
-E1-C5   W  29.235 KGv 1.843 GMc 2.302 (KMt motor 4.145 vs C0 4.151) T 0.9170 (C0 0.9172) trim -0.291 (C0 -0.280) | thcub 33.1 thf 84.0 | A_viento 49.0 Z 1.98 lw1 0.171
-E2-C5   W  29.235 KGv 1.841 GMc 2.269 (KMt motor 4.110 vs C0 4.118) T 0.9190 (C0 0.9192) trim -0.358 (C0 -0.348) | thcub 33.0 thf 84.4 | A_viento 49.0 Z 1.98 lw1 0.171
-E3-C5   W  29.235 KGv 1.839 GMc 2.235 (KMt motor 4.074 vs C0 4.082) T 0.9211 (C0 0.9213) trim -0.433 (C0 -0.423) | thcub 33.0 thf 84.8 | A_viento 49.0 Z 1.98 lw1 0.171
-E4-C5   W  29.235 KGv 1.840 GMc 2.363 (KMt motor 4.203 vs C0 4.210) T 0.9136 (C0 0.9138) trim -0.174 (C0 -0.162) | thcub 33.2 thf 83.3 | A_viento 49.1 Z 1.98 lw1 0.171
-H1-C5   W  29.355 KGv 1.850 GMc 2.319 (KMt motor 4.169 vs C0 4.175) T 0.9176 (C0 0.9178) trim -0.251 (C0 -0.239) | thcub 33.1 thf 83.6 | A_viento 49.0 Z 1.98 lw1 0.170
-I1      W  31.232 KGv 1.808 GMc 2.530 (KMt motor 4.338 vs C0 4.347) T 0.9369 (C0 0.9371) trim -0.035 (C0 -0.021) | thcub 32.6 thf 80.0 | A_viento 48.6 Z 1.98 lw1 0.159
+L0      W  28.608 KGv 1.765 GMc 2.554 (KMt motor 4.318 vs C0 4.318) T 0.9070 (C0 0.9070) trim -0.043 (C0 -0.043) | thcub 33.5 thf 84.0 | A_viento 49.2 Z 1.98 lw1 0.175
+C1      W  34.404 KGv 1.768 GMc 2.886 (KMt motor 4.654 vs C0 4.654) T 0.9738 (C0 0.9738) trim +0.291 (C0 +0.291) | thcub 31.7 thf 74.4 | A_viento 47.9 Z 1.99 lw1 0.142
+C2      W  33.980 KGv 1.782 GMc 2.875 (KMt motor 4.657 vs C0 4.657) T 0.9676 (C0 0.9676) trim +0.310 (C0 +0.310) | thcub 31.9 thf 74.8 | A_viento 48.0 Z 1.99 lw1 0.144
+C3      W  33.220 KGv 1.738 GMc 2.927 (KMt motor 4.664 vs C0 4.664) T 0.9562 (C0 0.9563) trim +0.350 (C0 +0.350) | thcub 32.2 thf 75.6 | A_viento 48.3 Z 1.99 lw1 0.148
+C4      W  32.151 KGv 1.802 GMc 2.675 (KMt motor 4.477 vs C0 4.477) T 0.9521 (C0 0.9521) trim +0.059 (C0 +0.059) | thcub 32.3 thf 78.9 | A_viento 48.3 Z 1.99 lw1 0.153
+C5      W  30.731 KGv 1.820 GMc 2.506 (KMt motor 4.326 vs C0 4.325) T 0.9398 (C0 0.9398) trim -0.155 (C0 -0.156) | thcub 32.6 thf 81.9 | A_viento 48.6 Z 1.98 lw1 0.161
+C6      W  29.971 KGv 1.771 GMc 2.551 (KMt motor 4.322 vs C0 4.321) T 0.9283 (C0 0.9283) trim -0.120 (C0 -0.121) | thcub 32.9 thf 82.7 | A_viento 48.8 Z 1.98 lw1 0.166
+C7      W  29.139 KGv 1.794 GMc 2.483 (KMt motor 4.277 vs C0 4.276) T 0.9179 (C0 0.9179) trim -0.157 (C0 -0.158) | thcub 33.1 thf 84.0 | A_viento 49.0 Z 1.98 lw1 0.171
+C8      W  33.868 KGv 1.794 GMc 2.828 (KMt motor 4.622 vs C0 4.622) T 0.9682 (C0 0.9682) trim +0.252 (C0 +0.252) | thcub 31.8 thf 75.4 | A_viento 48.0 Z 1.99 lw1 0.145
+E1-C1   W  34.404 KGv 1.768 GMc 2.877 (KMt motor 4.645 vs C0 4.645) T 0.9744 (C0 0.9744) trim +0.274 (C0 +0.275) | thcub 31.7 thf 74.5 | A_viento 47.9 Z 1.99 lw1 0.142
+E2-C1   W  34.404 KGv 1.766 GMc 2.845 (KMt motor 4.611 vs C0 4.611) T 0.9766 (C0 0.9766) trim +0.213 (C0 +0.213) | thcub 31.6 thf 74.9 | A_viento 47.9 Z 1.99 lw1 0.142
+E3-C1   W  34.404 KGv 1.764 GMc 2.809 (KMt motor 4.573 vs C0 4.573) T 0.9789 (C0 0.9789) trim +0.144 (C0 +0.144) | thcub 31.6 thf 75.4 | A_viento 47.8 Z 1.99 lw1 0.142
+E1-C5   W  30.731 KGv 1.819 GMc 2.498 (KMt motor 4.317 vs C0 4.316) T 0.9403 (C0 0.9403) trim -0.173 (C0 -0.173) | thcub 32.5 thf 82.0 | A_viento 48.6 Z 1.98 lw1 0.161
+E2-C5   W  30.731 KGv 1.817 GMc 2.466 (KMt motor 4.284 vs C0 4.283) T 0.9423 (C0 0.9423) trim -0.238 (C0 -0.238) | thcub 32.5 thf 82.3 | A_viento 48.5 Z 1.98 lw1 0.161
+E3-C5   W  30.731 KGv 1.815 GMc 2.432 (KMt motor 4.247 vs C0 4.247) T 0.9445 (C0 0.9445) trim -0.310 (C0 -0.311) | thcub 32.4 thf 82.7 | A_viento 48.5 Z 1.98 lw1 0.161
+E4-C5   W  30.731 KGv 1.816 GMc 2.560 (KMt motor 4.376 vs C0 4.375) T 0.9368 (C0 0.9368) trim -0.060 (C0 -0.060) | thcub 32.7 thf 81.3 | A_viento 48.6 Z 1.98 lw1 0.161
+H1-C5   W  30.851 KGv 1.826 GMc 2.515 (KMt motor 4.340 vs C0 4.340) T 0.9408 (C0 0.9408) trim -0.134 (C0 -0.135) | thcub 32.5 thf 81.6 | A_viento 48.6 Z 1.98 lw1 0.161
+I1      W  32.728 KGv 1.787 GMc 2.709 (KMt motor 4.497 vs C0 4.497) T 0.9595 (C0 0.9595) trim +0.069 (C0 +0.069) | thcub 32.1 thf 78.1 | A_viento 48.2 Z 1.99 lw1 0.150
 
 ===== VARIANTE A (casco hasta cubierta (rige)) =====
 
-[L0] Rosca (referencia; no es condicion operativa)  (W 27.112 t, KGv 1.788 m, TCG +0.0001 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.333 m                                                      margen  +2.1831  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.750 m                                                      margen  +0.5504  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 47 gr (GZmax 0.964 m; IS 25 gr: cumple)                      margen +32.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2336 m.rad                                                 margen  +0.1786  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1468 m.rad                                                 margen  +0.1168  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3804 m.rad                                                 margen  +0.2904  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.6 gr; a 0.1038, b 0.3200 m.rad (b/a 3.08)             margen  +0.2162  CUMPLE
+[L0] Rosca (referencia; no es condicion operativa)  (W 28.608 t, KGv 1.765 m, TCG +0.0001 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.554 m                                                      margen  +2.4038  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.766 m                                                      margen  +0.5659  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.971 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2396 m.rad                                                 margen  +0.1846  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1498 m.rad                                                 margen  +0.1198  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3894 m.rad                                                 margen  +0.2994  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.0 gr; a 0.1069, b 0.3419 m.rad (b/a 3.20)             margen  +0.2350  CUMPLE
 
-[C1] Plena carga de diseno: 8 practicos + 3 trip., consumibles 100 %, residuos 100 %  (W 32.908 t, KGv 1.787 m, TCG +0.0069 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.722 m                                                      margen  +2.5720  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.756 m                                                      margen  +0.5562  CUMPLE
+[C1] Plena carga de diseno: 8 practicos + 3 trip., consumibles 100 %, residuos 100 %  (W 34.404 t, KGv 1.768 m, TCG +0.0066 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.886 m                                                      margen  +2.7362  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.768 m                                                      margen  +0.5684  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.937 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2441 m.rad                                                 margen  +0.1891  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1488 m.rad                                                 margen  +0.1188  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3929 m.rad                                                 margen  +0.3029  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.1 gr; a 0.1028, b 0.3728 m.rad (b/a 3.63)             margen  +0.2700  CUMPLE
+
+[C2] Salida de puerto con practicos: 11 pers., consumibles 100 %, residuos 0 %  (W 33.980 t, KGv 1.782 m, TCG +0.0050 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.875 m                                                      margen  +2.7246  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.762 m                                                      margen  +0.5623  CUMPLE
    K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.931 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2399 m.rad                                                 margen  +0.1849  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1467 m.rad                                                 margen  +0.1167  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3866 m.rad                                                 margen  +0.2966  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.4 gr; a 0.1016, b 0.3568 m.rad (b/a 3.51)             margen  +0.2552  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2427 m.rad                                                 margen  +0.1877  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1477 m.rad                                                 margen  +0.1177  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3904 m.rad                                                 margen  +0.3004  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.1 gr; a 0.1036, b 0.3680 m.rad (b/a 3.55)             margen  +0.2643  CUMPLE
 
-[C2] Salida de puerto con practicos: 11 pers., consumibles 100 %, residuos 0 %  (W 32.484 t, KGv 1.802 m, TCG +0.0052 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.706 m                                                      margen  +2.5559  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.750 m                                                      margen  +0.5497  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.925 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2383 m.rad                                                 margen  +0.1833  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1455 m.rad                                                 margen  +0.1155  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3838 m.rad                                                 margen  +0.2938  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1023, b 0.3514 m.rad (b/a 3.44)             margen  +0.2491  CUMPLE
+[C3] Salida solo tripulacion (sin practicos), consumibles 100 %, residuos 0 %  (W 33.220 t, KGv 1.738 m, TCG +0.0051 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.927 m                                                      margen  +2.7765  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.787 m                                                      margen  +0.5872  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.971 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2498 m.rad                                                 margen  +0.1948  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1528 m.rad                                                 margen  +0.1228  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.4026 m.rad                                                 margen  +0.3126  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.2 gr; a 0.1062, b 0.3823 m.rad (b/a 3.60)             margen  +0.2760  CUMPLE
 
-[C3] Salida solo tripulacion (sin practicos), consumibles 100 %, residuos 0 %  (W 31.724 t, KGv 1.756 m, TCG +0.0053 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.753 m                                                      margen  +2.6030  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.776 m                                                      margen  +0.5756  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.966 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2456 m.rad                                                 margen  +0.1906  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1508 m.rad                                                 margen  +0.1208  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3965 m.rad                                                 margen  +0.3065  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1049, b 0.3659 m.rad (b/a 3.49)             margen  +0.2610  CUMPLE
-
-[C4] Media carga: 11 pers., consumibles 50 %, residuos 50 % (base del francobordo 4-17 4.3.1.2)  (W 30.655 t, KGv 1.824 m, TCG +0.0035 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.490 m                                                      margen  +2.3402  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.732 m                                                      margen  +0.5317  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.914 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2311 m.rad                                                 margen  +0.1761  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1426 m.rad                                                 margen  +0.1126  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3737 m.rad                                                 margen  +0.2837  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.9 gr; a 0.1010, b 0.3297 m.rad (b/a 3.27)             margen  +0.2287  CUMPLE
-
-[C5] Llegada / retorno con practicos: 11 pers., consumibles 10 %, residuos 100 %  (W 29.235 t, KGv 1.844 m, TCG +0.0025 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.310 m                                                      margen  +2.1600  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.715 m                                                      margen  +0.5149  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.901 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2241 m.rad                                                 margen  +0.1691  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1396 m.rad                                                 margen  +0.1096  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3637 m.rad                                                 margen  +0.2737  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.4 gr; a 0.0988, b 0.3090 m.rad (b/a 3.13)             margen  +0.2103  CUMPLE
-
-[C6] Llegada solo tripulacion (sin practicos), consumibles 10 %, residuos 100 %  (W 28.475 t, KGv 1.793 m, TCG +0.0026 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.351 m                                                      margen  +2.2007  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.743 m                                                      margen  +0.5428  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.945 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2316 m.rad                                                 margen  +0.1766  CUMPLE
+[C4] Media carga: 11 pers., consumibles 50 %, residuos 50 % (base del francobordo 4-17 4.3.1.2)  (W 32.151 t, KGv 1.802 m, TCG +0.0034 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.675 m                                                      margen  +2.5254  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.746 m                                                      margen  +0.5458  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.922 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2362 m.rad                                                 margen  +0.1812  CUMPLE
    K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1452 m.rad                                                 margen  +0.1152  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3768 m.rad                                                 margen  +0.2868  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.4 gr; a 0.1012, b 0.3233 m.rad (b/a 3.19)             margen  +0.2221  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3814 m.rad                                                 margen  +0.2914  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1029, b 0.3483 m.rad (b/a 3.38)             margen  +0.2454  CUMPLE
 
-[C7] Ligera: rosca + 3 tripulantes + equipos de seguridad, tanques vacios  (W 27.642 t, KGv 1.818 m, TCG +0.0001 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.272 m                                                      margen  +2.1225  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.730 m                                                      margen  +0.5299  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.932 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2273 m.rad                                                 margen  +0.1723  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1428 m.rad                                                 margen  +0.1128  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3701 m.rad                                                 margen  +0.2801  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.7 gr; a 0.1011, b 0.3096 m.rad (b/a 3.06)             margen  +0.2085  CUMPLE
+[C5] Llegada / retorno con practicos: 11 pers., consumibles 10 %, residuos 100 %  (W 30.731 t, KGv 1.820 m, TCG +0.0024 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.506 m                                                      margen  +2.3562  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.731 m                                                      margen  +0.5307  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2298 m.rad                                                 margen  +0.1748  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1426 m.rad                                                 margen  +0.1126  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3724 m.rad                                                 margen  +0.2824  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.8 gr; a 0.1014, b 0.3293 m.rad (b/a 3.25)             margen  +0.2279  CUMPLE
 
-[C8] Superficie libre maxima (envolvente): cada tanque al llenado que maximiza rho*iT; 11 pers.  (W 32.372 t, KGv 1.815 m, TCG +0.0040 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.658 m                                                      margen  +2.5077  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.742 m                                                      margen  +0.5415  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.915 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2357 m.rad                                                 margen  +0.1807  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1440 m.rad                                                 margen  +0.1140  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3796 m.rad                                                 margen  +0.2896  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1018, b 0.3459 m.rad (b/a 3.40)             margen  +0.2440  CUMPLE
+[C6] Llegada solo tripulacion (sin practicos), consumibles 10 %, residuos 100 %  (W 29.971 t, KGv 1.771 m, TCG +0.0024 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.551 m                                                      margen  +2.4008  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.757 m                                                      margen  +0.5575  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.952 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2371 m.rad                                                 margen  +0.1821  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1480 m.rad                                                 margen  +0.1180  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3851 m.rad                                                 margen  +0.2951  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.8 gr; a 0.1040, b 0.3436 m.rad (b/a 3.30)             margen  +0.2396  CUMPLE
 
-[E1-C1] Embarco costado, 1 practico en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.786 m, TCG +0.0168 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.713 m                                                      margen  +2.5633  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.756 m                                                      margen  +0.5559  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.931 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2397 m.rad                                                 margen  +0.1847  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1467 m.rad                                                 margen  +0.1167  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3863 m.rad                                                 margen  +0.2963  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.36 gr (borde se sumerge a 32.2 gr)                         margen  +4.6448  CUMPLE
+[C7] Ligera: rosca + 3 tripulantes + equipos de seguridad, tanques vacios  (W 29.139 t, KGv 1.794 m, TCG +0.0001 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.483 m                                                      margen  +2.3329  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.746 m                                                      margen  +0.5458  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.940 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2332 m.rad                                                 margen  +0.1782  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1458 m.rad                                                 margen  +0.1158  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3790 m.rad                                                 margen  +0.2890  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.0 gr; a 0.1041, b 0.3310 m.rad (b/a 3.18)             margen  +0.2269  CUMPLE
 
-[E2-C1] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.785 m, TCG +0.0328 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.681 m                                                      margen  +2.5306  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.754 m                                                      margen  +0.5544  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.930 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2388 m.rad                                                 margen  +0.1838  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1465 m.rad                                                 margen  +0.1165  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3852 m.rad                                                 margen  +0.2952  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.70 gr (borde se sumerge a 32.2 gr)                         margen  +4.2982  CUMPLE
-
-[E3-C1] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.783 m, TCG +0.0577 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.645 m                                                      margen  +2.4949  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.753 m                                                      margen  +0.5530  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.929 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2378 m.rad                                                 margen  +0.1828  CUMPLE
+[C8] Superficie libre maxima (envolvente): cada tanque al llenado que maximiza rho*iT; 11 pers.  (W 33.868 t, KGv 1.794 m, TCG +0.0038 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.828 m                                                      margen  +2.6782  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.755 m                                                      margen  +0.5546  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.922 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2402 m.rad                                                 margen  +0.1852  CUMPLE
    K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1462 m.rad                                                 margen  +0.1162  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3840 m.rad                                                 margen  +0.2940  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.25 gr (borde se sumerge a 32.1 gr)                         margen  +3.7466  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3864 m.rad                                                 margen  +0.2964  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.2 gr; a 0.1033, b 0.3628 m.rad (b/a 3.51)             margen  +0.2595  CUMPLE
 
-[E1-C5] Embarco costado, 1 practico en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.843 m, TCG +0.0136 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.302 m                                                      margen  +2.1519  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.715 m                                                      margen  +0.5146  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.901 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2238 m.rad                                                 margen  +0.1688  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1396 m.rad                                                 margen  +0.1096  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3634 m.rad                                                 margen  +0.2734  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.34 gr (borde se sumerge a 33.1 gr)                         margen  +4.6612  CUMPLE
+[E1-C1] Embarco costado, 1 practico en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.768 m, TCG +0.0160 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.877 m                                                      margen  +2.7275  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.768 m                                                      margen  +0.5681  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.937 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2439 m.rad                                                 margen  +0.1889  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1487 m.rad                                                 margen  +0.1187  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3926 m.rad                                                 margen  +0.3026  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.32 gr (borde se sumerge a 31.7 gr)                         margen  +4.6806  CUMPLE
 
-[E2-C5] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.841 m, TCG +0.0316 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.269 m                                                      margen  +2.1188  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.713 m                                                      margen  +0.5129  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.898 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2227 m.rad                                                 margen  +0.1677  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1393 m.rad                                                 margen  +0.1093  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3620 m.rad                                                 margen  +0.2720  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.80 gr (borde se sumerge a 33.0 gr)                         margen  +4.2020  CUMPLE
+[E2-C1] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.766 m, TCG +0.0313 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.845 m                                                      margen  +2.6950  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.767 m                                                      margen  +0.5668  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.936 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2431 m.rad                                                 margen  +0.1881  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1485 m.rad                                                 margen  +0.1185  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3916 m.rad                                                 margen  +0.3016  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.63 gr (borde se sumerge a 31.6 gr)                         margen  +4.3682  CUMPLE
 
-[E3-C5] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.839 m, TCG +0.0597 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.235 m                                                      margen  +2.0852  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.711 m                                                      margen  +0.5110  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.896 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2214 m.rad                                                 margen  +0.1664  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1389 m.rad                                                 margen  +0.1089  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3604 m.rad                                                 margen  +0.2704  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.53 gr (borde se sumerge a 33.0 gr)                         margen  +3.4684  CUMPLE
+[E3-C1] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.764 m, TCG +0.0552 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.809 m                                                      margen  +2.6593  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.765 m                                                      margen  +0.5655  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.934 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2421 m.rad                                                 margen  +0.1871  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1484 m.rad                                                 margen  +0.1184  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3905 m.rad                                                 margen  +0.3005  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.13 gr (borde se sumerge a 31.6 gr)                         margen  +3.8685  CUMPLE
 
-[E4-C5] Embarco por la popa-costado, 4 practicos en el borde estribor de popa - base C5  (W 29.235 t, KGv 1.840 m, TCG +0.0346 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.363 m                                                      margen  +2.2133  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.721 m                                                      margen  +0.5210  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2267 m.rad                                                 margen  +0.1717  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1408 m.rad                                                 margen  +0.1108  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3675 m.rad                                                 margen  +0.2775  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.84 gr (borde se sumerge a 33.2 gr)                         margen  +4.1608  CUMPLE
+[E1-C5] Embarco costado, 1 practico en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.819 m, TCG +0.0129 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.498 m                                                      margen  +2.3479  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.730 m                                                      margen  +0.5304  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2295 m.rad                                                 margen  +0.1745  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1425 m.rad                                                 margen  +0.1125  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3721 m.rad                                                 margen  +0.2821  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.30 gr (borde se sumerge a 32.5 gr)                         margen  +4.7039  CUMPLE
 
-[H1-C5] Recuperacion de hombre al agua: +0,12 t izados en el brazo articulado (4-17 6.1.1), y 3,2   (W 29.355 t, KGv 1.850 m, TCG +0.0156 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.319 m                                                      margen  +2.1690  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.713 m                                                      margen  +0.5127  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.897 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2237 m.rad                                                 margen  +0.1687  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1391 m.rad                                                 margen  +0.1091  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3629 m.rad                                                 margen  +0.2729  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.39 gr (borde se sumerge a 33.1 gr)                         margen  +4.6143  CUMPLE
+[E2-C5] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.817 m, TCG +0.0300 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.466 m                                                      margen  +2.3164  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.729 m                                                      margen  +0.5289  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.907 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2284 m.rad                                                 margen  +0.1734  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1422 m.rad                                                 margen  +0.1122  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3707 m.rad                                                 margen  +0.2807  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.70 gr (borde se sumerge a 32.5 gr)                         margen  +4.3027  CUMPLE
 
-[I1] INFORMATIVA (no aprobable): combustible ES 100 % / BR 10 %, resto como C1  (W 31.232 t, KGv 1.808 m, TCG +0.1324 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.530 m                                                      margen  +2.3795  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.739 m                                                      margen  +0.5391  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.921 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2333 m.rad                                                 margen  +0.1783  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1439 m.rad                                                 margen  +0.1139  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3773 m.rad                                                 margen  +0.2873  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 3.03 gr (borde se sumerge a 32.6 gr)                         margen  +1.9705  CUMPLE
+[E3-C5] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.815 m, TCG +0.0568 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.432 m                                                      margen  +2.2821  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.727 m                                                      margen  +0.5273  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.905 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2272 m.rad                                                 margen  +0.1722  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1420 m.rad                                                 margen  +0.1120  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3692 m.rad                                                 margen  +0.2792  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.34 gr (borde se sumerge a 32.4 gr)                         margen  +3.6598  CUMPLE
+
+[E4-C5] Embarco por la popa-costado, 4 practicos en el borde estribor de popa - base C5  (W 30.731 t, KGv 1.816 m, TCG +0.0329 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.560 m                                                      margen  +2.4101  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.736 m                                                      margen  +0.5363  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.917 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2323 m.rad                                                 margen  +0.1773  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1437 m.rad                                                 margen  +0.1137  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3759 m.rad                                                 margen  +0.2859  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.74 gr (borde se sumerge a 32.7 gr)                         margen  +4.2632  CUMPLE
+
+[H1-C5] Recuperacion de hombre al agua: +0,12 t izados en el brazo articulado (4-17 6.1.1), y 3,2   (W 30.851 t, KGv 1.826 m, TCG +0.0148 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.515 m                                                      margen  +2.3647  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.729 m                                                      margen  +0.5285  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.906 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2294 m.rad                                                 margen  +0.1744  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1421 m.rad                                                 margen  +0.1121  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3715 m.rad                                                 margen  +0.2815  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.34 gr (borde se sumerge a 32.5 gr)                         margen  +4.6625  CUMPLE
+
+[I1] INFORMATIVA (no aprobable): combustible ES 100 % / BR 10 %, resto como C1  (W 32.728 t, KGv 1.787 m, TCG +0.1264 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.709 m                                                      margen  +2.5592  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.753 m                                                      margen  +0.5528  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.928 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2382 m.rad                                                 margen  +0.1832  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1464 m.rad                                                 margen  +0.1164  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3846 m.rad                                                 margen  +0.2946  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 2.72 gr (borde se sumerge a 32.1 gr)                         margen  +2.2756  CUMPLE
 
 ===== VARIANTE B (casco + casilla, informativa) =====
 
-[L0] Rosca (referencia; no es condicion operativa)  (W 27.112 t, KGv 1.788 m, TCG +0.0001 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.333 m                                                      margen  +2.1831  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.750 m                                                      margen  +0.5504  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 47 gr (GZmax 0.964 m; IS 25 gr: cumple)                      margen +32.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2336 m.rad                                                 margen  +0.1786  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1468 m.rad                                                 margen  +0.1168  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3804 m.rad                                                 margen  +0.2904  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.6 gr; a 0.1038, b 0.3200 m.rad (b/a 3.08)             margen  +0.2162  CUMPLE
+[L0] Rosca (referencia; no es condicion operativa)  (W 28.608 t, KGv 1.765 m, TCG +0.0001 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.554 m                                                      margen  +2.4038  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.766 m                                                      margen  +0.5659  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.971 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2396 m.rad                                                 margen  +0.1846  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1498 m.rad                                                 margen  +0.1198  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3894 m.rad                                                 margen  +0.2994  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.0 gr; a 0.1069, b 0.3419 m.rad (b/a 3.20)             margen  +0.2350  CUMPLE
 
-[C1] Plena carga de diseno: 8 practicos + 3 trip., consumibles 100 %, residuos 100 %  (W 32.908 t, KGv 1.787 m, TCG +0.0069 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.722 m                                                      margen  +2.5720  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.756 m                                                      margen  +0.5562  CUMPLE
+[C1] Plena carga de diseno: 8 practicos + 3 trip., consumibles 100 %, residuos 100 %  (W 34.404 t, KGv 1.768 m, TCG +0.0066 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.886 m                                                      margen  +2.7362  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.768 m                                                      margen  +0.5684  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.937 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2441 m.rad                                                 margen  +0.1891  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1488 m.rad                                                 margen  +0.1188  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3929 m.rad                                                 margen  +0.3029  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.1 gr; a 0.1028, b 0.3728 m.rad (b/a 3.63)             margen  +0.2700  CUMPLE
+
+[C2] Salida de puerto con practicos: 11 pers., consumibles 100 %, residuos 0 %  (W 33.980 t, KGv 1.782 m, TCG +0.0050 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.875 m                                                      margen  +2.7246  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.762 m                                                      margen  +0.5623  CUMPLE
    K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.931 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2399 m.rad                                                 margen  +0.1849  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1467 m.rad                                                 margen  +0.1167  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3866 m.rad                                                 margen  +0.2966  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.4 gr; a 0.1016, b 0.3568 m.rad (b/a 3.51)             margen  +0.2552  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2427 m.rad                                                 margen  +0.1877  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1477 m.rad                                                 margen  +0.1177  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3904 m.rad                                                 margen  +0.3004  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.1 gr; a 0.1036, b 0.3680 m.rad (b/a 3.55)             margen  +0.2643  CUMPLE
 
-[C2] Salida de puerto con practicos: 11 pers., consumibles 100 %, residuos 0 %  (W 32.484 t, KGv 1.802 m, TCG +0.0052 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.706 m                                                      margen  +2.5559  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.750 m                                                      margen  +0.5497  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.925 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2383 m.rad                                                 margen  +0.1833  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1455 m.rad                                                 margen  +0.1155  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3838 m.rad                                                 margen  +0.2938  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1023, b 0.3514 m.rad (b/a 3.44)             margen  +0.2491  CUMPLE
+[C3] Salida solo tripulacion (sin practicos), consumibles 100 %, residuos 0 %  (W 33.220 t, KGv 1.738 m, TCG +0.0051 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.927 m                                                      margen  +2.7765  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.787 m                                                      margen  +0.5872  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.971 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2498 m.rad                                                 margen  +0.1948  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1528 m.rad                                                 margen  +0.1228  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.4026 m.rad                                                 margen  +0.3126  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.2 gr; a 0.1062, b 0.3823 m.rad (b/a 3.60)             margen  +0.2760  CUMPLE
 
-[C3] Salida solo tripulacion (sin practicos), consumibles 100 %, residuos 0 %  (W 31.724 t, KGv 1.756 m, TCG +0.0053 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.753 m                                                      margen  +2.6030  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.776 m                                                      margen  +0.5756  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.966 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2456 m.rad                                                 margen  +0.1906  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1508 m.rad                                                 margen  +0.1208  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3965 m.rad                                                 margen  +0.3065  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1049, b 0.3659 m.rad (b/a 3.49)             margen  +0.2610  CUMPLE
-
-[C4] Media carga: 11 pers., consumibles 50 %, residuos 50 % (base del francobordo 4-17 4.3.1.2)  (W 30.655 t, KGv 1.824 m, TCG +0.0035 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.490 m                                                      margen  +2.3402  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.732 m                                                      margen  +0.5317  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.914 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2311 m.rad                                                 margen  +0.1761  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1426 m.rad                                                 margen  +0.1126  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3737 m.rad                                                 margen  +0.2837  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.9 gr; a 0.1010, b 0.3297 m.rad (b/a 3.27)             margen  +0.2287  CUMPLE
-
-[C5] Llegada / retorno con practicos: 11 pers., consumibles 10 %, residuos 100 %  (W 29.235 t, KGv 1.844 m, TCG +0.0025 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.310 m                                                      margen  +2.1600  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.715 m                                                      margen  +0.5149  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.901 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2241 m.rad                                                 margen  +0.1691  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1396 m.rad                                                 margen  +0.1096  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3637 m.rad                                                 margen  +0.2737  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.4 gr; a 0.0988, b 0.3090 m.rad (b/a 3.13)             margen  +0.2103  CUMPLE
-
-[C6] Llegada solo tripulacion (sin practicos), consumibles 10 %, residuos 100 %  (W 28.475 t, KGv 1.793 m, TCG +0.0026 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.351 m                                                      margen  +2.2007  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.743 m                                                      margen  +0.5428  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.945 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2316 m.rad                                                 margen  +0.1766  CUMPLE
+[C4] Media carga: 11 pers., consumibles 50 %, residuos 50 % (base del francobordo 4-17 4.3.1.2)  (W 32.151 t, KGv 1.802 m, TCG +0.0034 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.675 m                                                      margen  +2.5254  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.746 m                                                      margen  +0.5458  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.922 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2362 m.rad                                                 margen  +0.1812  CUMPLE
    K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1452 m.rad                                                 margen  +0.1152  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3768 m.rad                                                 margen  +0.2868  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.4 gr; a 0.1012, b 0.3233 m.rad (b/a 3.19)             margen  +0.2221  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3814 m.rad                                                 margen  +0.2914  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1029, b 0.3483 m.rad (b/a 3.38)             margen  +0.2454  CUMPLE
 
-[C7] Ligera: rosca + 3 tripulantes + equipos de seguridad, tanques vacios  (W 27.642 t, KGv 1.818 m, TCG +0.0001 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.272 m                                                      margen  +2.1225  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.730 m                                                      margen  +0.5299  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.932 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2273 m.rad                                                 margen  +0.1723  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1428 m.rad                                                 margen  +0.1128  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3701 m.rad                                                 margen  +0.2801  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.7 gr; a 0.1011, b 0.3096 m.rad (b/a 3.06)             margen  +0.2085  CUMPLE
+[C5] Llegada / retorno con practicos: 11 pers., consumibles 10 %, residuos 100 %  (W 30.731 t, KGv 1.820 m, TCG +0.0024 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.506 m                                                      margen  +2.3562  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.731 m                                                      margen  +0.5307  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2298 m.rad                                                 margen  +0.1748  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1426 m.rad                                                 margen  +0.1126  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3724 m.rad                                                 margen  +0.2824  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.8 gr; a 0.1014, b 0.3293 m.rad (b/a 3.25)             margen  +0.2279  CUMPLE
 
-[C8] Superficie libre maxima (envolvente): cada tanque al llenado que maximiza rho*iT; 11 pers.  (W 32.372 t, KGv 1.815 m, TCG +0.0040 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.658 m                                                      margen  +2.5077  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.742 m                                                      margen  +0.5415  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.915 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2357 m.rad                                                 margen  +0.1807  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1440 m.rad                                                 margen  +0.1140  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3796 m.rad                                                 margen  +0.2896  CUMPLE
-   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.5 gr; a 0.1018, b 0.3459 m.rad (b/a 3.40)             margen  +0.2440  CUMPLE
+[C6] Llegada solo tripulacion (sin practicos), consumibles 10 %, residuos 100 %  (W 29.971 t, KGv 1.771 m, TCG +0.0024 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.551 m                                                      margen  +2.4008  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.757 m                                                      margen  +0.5575  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.952 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2371 m.rad                                                 margen  +0.1821  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1480 m.rad                                                 margen  +0.1180  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3851 m.rad                                                 margen  +0.2951  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.8 gr; a 0.1040, b 0.3436 m.rad (b/a 3.30)             margen  +0.2396  CUMPLE
 
-[E1-C1] Embarco costado, 1 practico en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.786 m, TCG +0.0168 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.713 m                                                      margen  +2.5633  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.756 m                                                      margen  +0.5559  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.931 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2397 m.rad                                                 margen  +0.1847  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1467 m.rad                                                 margen  +0.1167  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3863 m.rad                                                 margen  +0.2963  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.36 gr (borde se sumerge a 32.2 gr)                         margen  +4.6448  CUMPLE
+[C7] Ligera: rosca + 3 tripulantes + equipos de seguridad, tanques vacios  (W 29.139 t, KGv 1.794 m, TCG +0.0001 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.483 m                                                      margen  +2.3329  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.746 m                                                      margen  +0.5458  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.940 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2332 m.rad                                                 margen  +0.1782  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1458 m.rad                                                 margen  +0.1158  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3790 m.rad                                                 margen  +0.2890  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 4.0 gr; a 0.1041, b 0.3310 m.rad (b/a 3.18)             margen  +0.2269  CUMPLE
 
-[E2-C1] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.785 m, TCG +0.0328 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.681 m                                                      margen  +2.5306  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.754 m                                                      margen  +0.5544  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.930 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2388 m.rad                                                 margen  +0.1838  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1465 m.rad                                                 margen  +0.1165  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3852 m.rad                                                 margen  +0.2952  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.70 gr (borde se sumerge a 32.2 gr)                         margen  +4.2982  CUMPLE
-
-[E3-C1] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C1  (W 32.908 t, KGv 1.783 m, TCG +0.0577 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.645 m                                                      margen  +2.4949  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.753 m                                                      margen  +0.5530  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.929 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2378 m.rad                                                 margen  +0.1828  CUMPLE
+[C8] Superficie libre maxima (envolvente): cada tanque al llenado que maximiza rho*iT; 11 pers.  (W 33.868 t, KGv 1.794 m, TCG +0.0038 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.828 m                                                      margen  +2.6782  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.755 m                                                      margen  +0.5546  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.922 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2402 m.rad                                                 margen  +0.1852  CUMPLE
    K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1462 m.rad                                                 margen  +0.1162  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3840 m.rad                                                 margen  +0.2940  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.25 gr (borde se sumerge a 32.1 gr)                         margen  +3.7466  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3864 m.rad                                                 margen  +0.2964  CUMPLE
+   K7  Meteorologico [HSC A8 1.1 V; balance 15 gr; 50 exigido phi0 <= 16.0 gr y b >= a           obtenido phi0 3.2 gr; a 0.1033, b 0.3628 m.rad (b/a 3.51)             margen  +0.2595  CUMPLE
 
-[E1-C5] Embarco costado, 1 practico en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.843 m, TCG +0.0136 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.302 m                                                      margen  +2.1519  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.715 m                                                      margen  +0.5146  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.901 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2238 m.rad                                                 margen  +0.1688  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1396 m.rad                                                 margen  +0.1096  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3634 m.rad                                                 margen  +0.2734  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.34 gr (borde se sumerge a 33.1 gr)                         margen  +4.6612  CUMPLE
+[E1-C1] Embarco costado, 1 practico en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.768 m, TCG +0.0160 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.877 m                                                      margen  +2.7275  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.768 m                                                      margen  +0.5681  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.937 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2439 m.rad                                                 margen  +0.1889  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1487 m.rad                                                 margen  +0.1187  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3926 m.rad                                                 margen  +0.3026  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.32 gr (borde se sumerge a 31.7 gr)                         margen  +4.6806  CUMPLE
 
-[E2-C5] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.841 m, TCG +0.0316 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.269 m                                                      margen  +2.1188  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.713 m                                                      margen  +0.5129  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.898 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2227 m.rad                                                 margen  +0.1677  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1393 m.rad                                                 margen  +0.1093  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3620 m.rad                                                 margen  +0.2720  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.80 gr (borde se sumerge a 33.0 gr)                         margen  +4.2020  CUMPLE
+[E2-C1] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.766 m, TCG +0.0313 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.845 m                                                      margen  +2.6950  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.767 m                                                      margen  +0.5668  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.936 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2431 m.rad                                                 margen  +0.1881  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1485 m.rad                                                 margen  +0.1185  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3916 m.rad                                                 margen  +0.3016  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.63 gr (borde se sumerge a 31.6 gr)                         margen  +4.3682  CUMPLE
 
-[E3-C5] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C5  (W 29.235 t, KGv 1.839 m, TCG +0.0597 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.235 m                                                      margen  +2.0852  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.711 m                                                      margen  +0.5110  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.896 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2214 m.rad                                                 margen  +0.1664  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1389 m.rad                                                 margen  +0.1089  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3604 m.rad                                                 margen  +0.2704  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.53 gr (borde se sumerge a 33.0 gr)                         margen  +3.4684  CUMPLE
+[E3-C1] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C1  (W 34.404 t, KGv 1.764 m, TCG +0.0552 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.809 m                                                      margen  +2.6593  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.765 m                                                      margen  +0.5655  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.934 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2421 m.rad                                                 margen  +0.1871  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1484 m.rad                                                 margen  +0.1184  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3905 m.rad                                                 margen  +0.3005  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.13 gr (borde se sumerge a 31.6 gr)                         margen  +3.8685  CUMPLE
 
-[E4-C5] Embarco por la popa-costado, 4 practicos en el borde estribor de popa - base C5  (W 29.235 t, KGv 1.840 m, TCG +0.0346 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.363 m                                                      margen  +2.2133  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.721 m                                                      margen  +0.5210  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2267 m.rad                                                 margen  +0.1717  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1408 m.rad                                                 margen  +0.1108  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3675 m.rad                                                 margen  +0.2775  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.84 gr (borde se sumerge a 33.2 gr)                         margen  +4.1608  CUMPLE
+[E1-C5] Embarco costado, 1 practico en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.819 m, TCG +0.0129 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.498 m                                                      margen  +2.3479  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.730 m                                                      margen  +0.5304  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.909 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2295 m.rad                                                 margen  +0.1745  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1425 m.rad                                                 margen  +0.1125  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3721 m.rad                                                 margen  +0.2821  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.30 gr (borde se sumerge a 32.5 gr)                         margen  +4.7039  CUMPLE
 
-[H1-C5] Recuperacion de hombre al agua: +0,12 t izados en el brazo articulado (4-17 6.1.1), y 3,2   (W 29.355 t, KGv 1.850 m, TCG +0.0156 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.319 m                                                      margen  +2.1690  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.713 m                                                      margen  +0.5127  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.897 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2237 m.rad                                                 margen  +0.1687  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1391 m.rad                                                 margen  +0.1091  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3629 m.rad                                                 margen  +0.2729  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.39 gr (borde se sumerge a 33.1 gr)                         margen  +4.6143  CUMPLE
+[E2-C5] Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.817 m, TCG +0.0300 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.466 m                                                      margen  +2.3164  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.729 m                                                      margen  +0.5289  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.907 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2284 m.rad                                                 margen  +0.1734  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1422 m.rad                                                 margen  +0.1122  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3707 m.rad                                                 margen  +0.2807  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.70 gr (borde se sumerge a 32.5 gr)                         margen  +4.3027  CUMPLE
 
-[I1] INFORMATIVA (no aprobable): combustible ES 100 % / BR 10 %, resto como C1  (W 31.232 t, KGv 1.808 m, TCG +0.1324 m)
-   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.530 m                                                      margen  +2.3795  CUMPLE
-   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.739 m                                                      margen  +0.5391  CUMPLE
-   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 46 gr (GZmax 0.921 m; IS 25 gr: cumple)                      margen +31.0000  CUMPLE
-   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2333 m.rad                                                 margen  +0.1783  CUMPLE
-   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1439 m.rad                                                 margen  +0.1139  CUMPLE
-   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3773 m.rad                                                 margen  +0.2873  CUMPLE
-   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 3.03 gr (borde se sumerge a 32.6 gr)                         margen  +1.9705  CUMPLE
+[E3-C5] Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - base C5  (W 30.731 t, KGv 1.815 m, TCG +0.0568 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.432 m                                                      margen  +2.2821  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.727 m                                                      margen  +0.5273  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.905 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2272 m.rad                                                 margen  +0.1722  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1420 m.rad                                                 margen  +0.1120  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3692 m.rad                                                 margen  +0.2792  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 1.34 gr (borde se sumerge a 32.4 gr)                         margen  +3.6598  CUMPLE
+
+[E4-C5] Embarco por la popa-costado, 4 practicos en el borde estribor de popa - base C5  (W 30.731 t, KGv 1.816 m, TCG +0.0329 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.560 m                                                      margen  +2.4101  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.736 m                                                      margen  +0.5363  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.917 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2323 m.rad                                                 margen  +0.1773  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1437 m.rad                                                 margen  +0.1137  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3759 m.rad                                                 margen  +0.2859  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.74 gr (borde se sumerge a 32.7 gr)                         margen  +4.2632  CUMPLE
+
+[H1-C5] Recuperacion de hombre al agua: +0,12 t izados en el brazo articulado (4-17 6.1.1), y 3,2   (W 30.851 t, KGv 1.826 m, TCG +0.0148 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.515 m                                                      margen  +2.3647  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.729 m                                                      margen  +0.5285  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.906 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2294 m.rad                                                 margen  +0.1744  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1421 m.rad                                                 margen  +0.1121  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3715 m.rad                                                 margen  +0.2815  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 0.34 gr (borde se sumerge a 32.5 gr)                         margen  +4.6625  CUMPLE
+
+[I1] INFORMATIVA (no aprobable): combustible ES 100 % / BR 10 %, resto como C1  (W 32.728 t, KGv 1.787 m, TCG +0.1264 m)
+   K1  GM corregida por SL [HSC A8 1.6 V]             exigido >= 0,15 m                          obtenido 2.709 m                                                      margen  +2.5592  CUMPLE
+   K2  GZ a 30 gr [HSC A8 1.4 V]                      exigido >= 0,20 m                          obtenido 0.753 m                                                      margen  +0.5528  CUMPLE
+   K3  Angulo de GZmax [HSC A8 1.5 V]                 exigido >= 15 gr (HSC A8 1.5; IS Code 2008: 25 gr, informativo) obtenido 45 gr (GZmax 0.928 m; IS 25 gr: cumple)                      margen +30.0000  CUMPLE
+   K4  Area GZ 0-30 gr [HSC A8 1.2 V]                 exigido >= 0.055 m.rad                     obtenido 0.2382 m.rad                                                 margen  +0.1832  CUMPLE
+   K5  Area GZ 30-40 gr [HSC A8 1.3 V]                exigido >= 0,030 m.rad                     obtenido 0.1464 m.rad                                                 margen  +0.1164  CUMPLE
+   K6  Area GZ 0-40 gr [IS Code 2008, NO HSC]         exigido >= 0,090 m.rad                     obtenido 0.3846 m.rad                                                 margen  +0.2946  CUMPLE
+   K9  Escora estatica por personas/izado [CRITERIO P exigido <= 5 gr y borde de cubierta fuera del agua (ref. HSC 2.11 pasaje: 10 gr, no aplica) obtenido 2.72 gr (borde se sumerge a 32.1 gr)                         margen  +2.2756  CUMPLE

@@ -1,0 +1,76 @@
+HS POST-AVERIA v14 (2.6.12.1): margen = z_inf de la abertura - z de la flotacion final en (x, y de la abertura). Hs_adm = 2 x margen. Aberturas no estancas/intemperie (N, W, FALTA) y escotillas estancas (E, B) sin la salida de gases (cota provisoria de A3).
+
+[C5 + E4+E5+E6] T 1.392 m, asiento -4.56 gr, escora +0.06 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_PP                 clase E     z_inf  2.686 m  margen +0.803 m  Hs_adm 1.61 m   -> subir     0 mm para Hs 1,5 m ;   197 mm para Hs 2,0 m
+   ESC_CAD                clase E     z_inf  2.943 m  margen +0.818 m  Hs_adm 1.64 m   -> subir     0 mm para Hs 1,5 m ;   182 mm para Hs 2,0 m
+   ESCOBEN_CADENA         clase FALTA z_inf  3.010 m  margen +0.841 m  Hs_adm 1.68 m   -> subir     0 mm para Hs 1,5 m ;   159 mm para Hs 2,0 m
+   ESC_EMERG              clase E     z_inf  2.590 m  margen +0.863 m  Hs_adm 1.73 m   -> subir     0 mm para Hs 1,5 m ;   137 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.247 m  Hs_adm 2.49 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.247 m  Hs_adm 2.49 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.352 m  Hs_adm 2.70 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.415 m  Hs_adm 2.83 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C1 + E4+E5+E6] T 1.431 m, asiento -4.00 gr, escora +0.16 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_PP                 clase E     z_inf  2.686 m  margen +0.823 m  Hs_adm 1.65 m   -> subir     0 mm para Hs 1,5 m ;   177 mm para Hs 2,0 m
+   ESC_EMERG              clase E     z_inf  2.590 m  margen +0.865 m  Hs_adm 1.73 m   -> subir     0 mm para Hs 1,5 m ;   135 mm para Hs 2,0 m
+   ESC_CAD                clase E     z_inf  2.943 m  margen +0.868 m  Hs_adm 1.74 m   -> subir     0 mm para Hs 1,5 m ;   132 mm para Hs 2,0 m
+   ESCOBEN_CADENA         clase FALTA z_inf  3.010 m  margen +0.897 m  Hs_adm 1.79 m   -> subir     0 mm para Hs 1,5 m ;   103 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.183 m  Hs_adm 2.37 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.183 m  Hs_adm 2.37 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.278 m  Hs_adm 2.56 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.335 m  Hs_adm 2.67 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C7 + E4+E5+E6] T 1.356 m, asiento -4.46 gr, escora +0.00 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_PP                 clase E     z_inf  2.686 m  margen +0.850 m  Hs_adm 1.70 m   -> subir     0 mm para Hs 1,5 m ;   150 mm para Hs 2,0 m
+   ESC_CAD                clase E     z_inf  2.943 m  margen +0.869 m  Hs_adm 1.74 m   -> subir     0 mm para Hs 1,5 m ;   131 mm para Hs 2,0 m
+   ESCOBEN_CADENA         clase FALTA z_inf  3.010 m  margen +0.894 m  Hs_adm 1.79 m   -> subir     0 mm para Hs 1,5 m ;   106 mm para Hs 2,0 m
+   ESC_EMERG              clase E     z_inf  2.590 m  margen +0.906 m  Hs_adm 1.81 m   -> subir     0 mm para Hs 1,5 m ;    94 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.280 m  Hs_adm 2.56 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.280 m  Hs_adm 2.56 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.382 m  Hs_adm 2.76 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.444 m  Hs_adm 2.89 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C5 + E4+E5] T 1.305 m, asiento -3.42 gr, escora +0.06 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_PP                 clase E     z_inf  2.686 m  margen +1.012 m  Hs_adm 2.02 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_EMERG              clase E     z_inf  2.590 m  margen +1.034 m  Hs_adm 2.07 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_CAD                clase E     z_inf  2.943 m  margen +1.088 m  Hs_adm 2.18 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESCOBEN_CADENA         clase FALTA z_inf  3.010 m  margen +1.122 m  Hs_adm 2.24 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.289 m  Hs_adm 2.58 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.289 m  Hs_adm 2.58 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.369 m  Hs_adm 2.74 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.418 m  Hs_adm 2.84 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C5 + E3+E4] T 1.381 m, asiento -1.79 gr, escora +0.06 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_EMERG              clase E     z_inf  2.590 m  margen +1.077 m  Hs_adm 2.15 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_PP                 clase E     z_inf  2.686 m  margen +1.112 m  Hs_adm 2.22 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.149 m  Hs_adm 2.30 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.149 m  Hs_adm 2.30 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.194 m  Hs_adm 2.39 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.221 m  Hs_adm 2.44 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_CAD                clase E     z_inf  2.943 m  margen +1.274 m  Hs_adm 2.55 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESCOBEN_CADENA         clase FALTA z_inf  3.010 m  margen +1.324 m  Hs_adm 2.65 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C1 + E1+E2] T 1.101 m, asiento +3.92 gr, escora +0.16 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_POP                clase E     z_inf  2.525 m  margen +0.816 m  Hs_adm 1.63 m   -> subir     0 mm para Hs 1,5 m ;   184 mm para Hs 2,0 m
+   ESC_AUX2               clase E     z_inf  2.502 m  margen +0.872 m  Hs_adm 1.74 m   -> subir     0 mm para Hs 1,5 m ;   128 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.027 m  Hs_adm 2.05 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.050 m  Hs_adm 2.10 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.050 m  Hs_adm 2.10 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.075 m  Hs_adm 2.15 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   TF_LLENADO_B           clase N     z_inf  2.935 m  margen +1.400 m  Hs_adm 2.80 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   TF_LLENADO_E           clase N     z_inf  2.935 m  margen +1.400 m  Hs_adm 2.80 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+[C5 + E1+E2] T 1.079 m, asiento +3.50 gr, escora +0.07 gr: margen por abertura (todas, x0 y x1) [m] y Hs_adm = 2 x margen
+   ESC_POP                clase E     z_inf  2.525 m  margen +0.904 m  Hs_adm 1.81 m   -> subir     0 mm para Hs 1,5 m ;    96 mm para Hs 2,0 m
+   ESC_AUX2               clase E     z_inf  2.502 m  margen +0.951 m  Hs_adm 1.90 m   -> subir     0 mm para Hs 1,5 m ;    49 mm para Hs 2,0 m
+   ESC_AUX                clase E     z_inf  2.469 m  margen +1.087 m  Hs_adm 2.17 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_B              clase E     z_inf  2.461 m  margen +1.107 m  Hs_adm 2.21 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_MOT_E              clase E     z_inf  2.461 m  margen +1.107 m  Hs_adm 2.21 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   ESC_E3                 clase E     z_inf  2.465 m  margen +1.128 m  Hs_adm 2.26 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   TF_LLENADO_B           clase N     z_inf  2.935 m  margen +1.471 m  Hs_adm 2.94 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+   TF_LLENADO_E           clase N     z_inf  2.935 m  margen +1.471 m  Hs_adm 2.94 m   -> subir     0 mm para Hs 1,5 m ;     0 mm para Hs 2,0 m
+
+Hs post-averia (peor caso C5 E4+E5+E6): A* (no estancas) 1.68 m ; B (con escotillas) 1.61 m. v13 (A4-113): 1,74 / 1,67 m; informe_C1 declaraba 1,4 m (conservador) / 1,7 m.
+DECISION (propuesta; A5/Ana): (a) DECLARAR en el manual Hs post-averia = 1,5 m (redondeo hacia abajo de B = 1.61 m; cubre la banda habitual de F62 1,0-1,5 m y el 80 % de la boya INA, 0,6-1,4 m); 1,4 m es innecesariamente bajo y 1,7 m excede B. 
+   (b) Lectura honesta: 1,5 m COINCIDE con el tope de la banda habitual de F62 (1,0-1,5 m; sin percentil ni periodo [NV]): la lancha averiada puede volver a puerto en las olas corrientes, pero sin holgura estadistica; con Hs > 1,5 m (mar de la banda alta, talud 2,0-2,75 m) la limitacion post-averia se excede y se usa el criterio de marinero. El HSC no pide mas, y el Hs de proyecto (4 m, 4-17 4.3.2) es incompatible con el francobordo (A4-113: no cumple ni intacta).
+   (c) PALANCA (si Ana quiere Hs 2,0 m = rada 4-17 4.3.2): subir la cota inferior de las aberturas que mandan (tabla de arriba, columna 'subir mm'); la lista se agota cuando la flotacion final llega a la cubierta (E4+E5+E6 en C5: bordes). Es de A3 (brazola/escotilla), costo en peso ~ despreciable; NO se aplica sin pedido.

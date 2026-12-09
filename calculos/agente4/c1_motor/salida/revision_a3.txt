@@ -1,30 +1,29 @@
 [A3-121] Parametros de francobordo
   0,85 D = 2.0825 m; popa (espejo) x = -0.077; roda x = 20.313 => L85 = 20.390 m (A3: -0,077 / 20,313 / 20,390); 0,96 L85 = 19.574 (A3 19,574)
-  Cb(0,85 D) con L = 19.913 (L LL'66 (roda - eje de mechas 0,40 m)), B 6,00: V(0,85 D) 130.14 m3 -> Cb = 0.523 (A3: 129,9 m3; 0,522 / 0,531)
-  Cb(0,85 D) con L = 19.574 (0,96 L85), B 6,00: V(0,85 D) 130.14 m3 -> Cb = 0.532 (A3: 129,9 m3; 0,522 / 0,531)
-  Volumen del casco hasta la cubierta (plano muy alto, espejo inclinado): 181.1 m3 (A3 180,6); casilla 44.0 m3
-  GT (sin casilla) = K1 V = 0.24516 x 181.1 = 44.4  (Convenio 1969: formula de A3, fuera de fuentes [NV]; A4-98 'GT ~ 100' era una sobreestimacion de ~2x: RETIRADO)
-  GT (con casilla) = K1 V = 0.24705 x 225.1 = 55.6  (Convenio 1969: formula de A3, fuera de fuentes [NV]; A4-98 'GT ~ 100' era una sobreestimacion de ~2x: RETIRADO)
+  Cb(0,85 D) con L = 19.913 (L LL'66 (roda - eje de mechas 0,40 m)), B 6,00: V(0,85 D) 129.71 m3 -> Cb = 0.521 (A3: 129,9 m3; 0,522 / 0,531)
+  Cb(0,85 D) con L = 19.574 (0,96 L85), B 6,00: V(0,85 D) 129.71 m3 -> Cb = 0.530 (A3: 129,9 m3; 0,522 / 0,531)
+  Volumen del casco hasta la cubierta (plano muy alto, espejo inclinado): 180.7 m3 (A3 180,6); casilla 44.0 m3
+  GT (sin casilla) = K1 V = 0.24514 x 180.7 = 44.3  (Convenio 1969: formula de A3, fuera de fuentes [NV]; A4-98 'GT ~ 100' era una sobreestimacion de ~2x: RETIRADO)
+  GT (con casilla) = K1 V = 0.24703 x 224.7 = 55.5  (Convenio 1969: formula de A3, fuera de fuentes [NV]; A4-98 'GT ~ 100' era una sobreestimacion de ~2x: RETIRADO)
 
 [A3-122] Francobordo 4-17 4.3.1.2: 75 Lw + 230 = 1692.5 mm
-  C1: fb(Ppr) = 3.050 - 0.9153 = 2135 mm  >= 1692.5  (1.26x)
-  C2: fb(Ppr) = 3.050 - 0.9059 = 2144 mm  >= 1692.5  (1.27x)
-  C5: fb(Ppr) = 3.050 - 0.9613 = 2089 mm  >= 1692.5  (1.23x)
-  C7: fb(Ppr) = 3.050 - 0.9405 = 2109 mm  >= 1692.5  (1.25x)
-  C4: fb(Ppr) = 3.050 - 0.9353 = 2115 mm  >= 1692.5  (1.25x)
+  C1: fb(Ppr) = 3.050 - 0.9242 = 2126 mm  >= 1692.5  (1.26x)
+  C2: fb(Ppr) = 3.050 - 0.9148 = 2135 mm  >= 1692.5  (1.26x)
+  C5: fb(Ppr) = 3.050 - 0.9663 = 2084 mm  >= 1692.5  (1.23x)
+  C7: fb(Ppr) = 3.050 - 0.9448 = 2105 mm  >= 1692.5  (1.24x)
+  C4: fb(Ppr) = 3.050 - 0.9421 = 2108 mm  >= 1692.5  (1.25x)
   Tpr max = 1.3575 m; con asiento +7,4 cm: T medio max = 1.3945 m
-  Delta de casco a T medio 1.394 m con ese asiento (motor): 69.5 t (A3: ~69 t; plena carga 32,9 t; con forro y apendices +1,8 % -> 70.7 t)
+  Delta de casco a T medio 1.394 m con ese asiento (motor): 69.0 t (A3: ~69 t; plena carga 32,9 t; con forro y apendices +1,8 % -> 70.3 t)
 
 [A3-123] Marcas: Delta_tab + correccion de asiento vs Delta exacto (T medio a Lw/2, asiento libre)
-  C1: T 0.9517 asiento +6.74 cm: Delta_tab(T, asiento 0) 32.411 + correccion +0.481 = 32.893 t; exacto (T, asiento) 32.908 t (peso 32.908) -> dif de la 1ra correccion -0.05 %
-  C5: T 0.9165 asiento -9.28 cm: Delta_tab(T, asiento 0) 29.830 + correccion -0.624 = 29.206 t; exacto (T, asiento) 29.235 t (peso 29.235) -> dif de la 1ra correccion -0.10 %
+  C1: T 0.9738 asiento +9.91 cm: Delta_tab(T, asiento 0) 33.639 + correccion +0.732 = 34.372 t; exacto (T, asiento) 34.404 t (peso 34.4043) -> dif de la 1ra correccion -0.10 %
+  C5: T 0.9398 asiento -5.28 cm: Delta_tab(T, asiento 0) 31.091 + correccion -0.370 = 30.722 t; exacto (T, asiento) 30.731 t (peso 30.7309) -> dif de la 1ra correccion -0.03 %
   Con A3 (T 0,952; +7,3 cm; tabla A3 32,44): la dif de +0,18 % se reproduce con mi motor solo si se usa su T/asiento; la 1ra correccion es de 1er orden: 2do orden ~ +-0,05 t. No hay discrepancia de motor: usar Delta exacto (tabla Delta-LCG) en lugar de la 1ra correccion.
 
 [A3-124] Forro: S t / V = 81,96 x 0,006 / 33,708 = 1.46 %; calado -0,8 cm (c1_tablas [6])
 
 [A3-125] Angulos de inundacion de A3 (asiento fijo +0,217 gr, plena) vs motor (trim libre, C1): ver inundacion.csv
-  S_LAT_E                      A3  84,5  motor 80.3
-  S_VENT_E                     A3  84,9  motor 80.8
-  ESC_MOT_E                    A3  69,9  motor 72.7
-  TF_LLENADO_VENTEO            A3  47,9  motor 52.5
-  BORDE_CUBIERTA (trancanil)   A3  33,2  motor 32.3
+  S_LAT_E                      A3  84,5  motor 78.7
+  S_VENT_E                     A3  84,9  motor 79.6
+  ESC_MOT_E                    A3  69,9  motor 70.3
+  BORDE_CUBIERTA (trancanil)   A3  33,2  motor 31.7

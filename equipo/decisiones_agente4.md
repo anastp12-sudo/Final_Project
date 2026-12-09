@@ -2317,3 +2317,47 @@ Fuente: `salida/condiciones_v14.csv` (columnas: Δ, LCG, TCG, KG, T, asiento, Tp
 - **Hallazgos honestos:** (1) **el túnel no es gratis**: +1,3 % de R (0…+2,5 %) y el margen interno de 15 % de MCR baja a 13,4 %; la regla 4.11 se cumple holgada (21,8 kn con +15 % de servicio). (2) **La autonomía de 300 MN × 1,2 cumple por solo +1,9 %** (+0,7 % con la cota de costo): es el punto más justo del proyecto; si C0 fija el combustible, la única palanca grande es el peso (casco real −2,7 t). (3) Keller sin margen a T severo +5 %. (4) Mi A4-172 sobreestimó el crédito de eje (error corregido).
 - **Pedidos a A2:** inclinación máxima y ancho de cárter del D16 MH; masa de hélice Ni-Al Z 5 D 1,00; diagrama de Burrill/Gawn y K de Keller bihélice; Gerr Tabla 7-1 y texto de túneles (techo ≤ 12°, rails) [NV]; curva de par/rating continuo del D16 MH. **A3:** (a) ratificar d/D 4 %, α 12°, motor +0,03 m y los dos corrimientos de equipos; (b) aplicar C0/C1 con `CascoTunel` y A4-179; (c) corregir `condiciones_carga_c04_A3.csv` si reusa el fondeo en x 16,0. **A7:** verificar A4-174/176/177 (recalcular GZ, inundación y los 2 × 13 casos de avería).
 - **Autocrítica:** (a) masas de motor [NV pesos secos] y de túnel/hélices [EST ±30 %] mueven Δ ±0,2 t; (b) la penalidad de túnel y el crédito de eje son modelos [EST]: ±1 % de R; (c) la pérdida por ψ (0,25 %/°) es [EST]; (d) el GZ es de casco hasta cubierta sin casilla (cota inferior); (e) E3-C5 y avería: no corrí los 26 casos de avería (los hace A7 con tu casco); (f) la corrección sin lastre cubre 60 % del momento: aceptado por criterio de asiento ≤ 0,5° (A4-57); (g) no usé ninguna regresión con R² < 0,8.
+
+## Debate con Agente 3 (A3-192…197) — mi ratificación (ronda 1)
+Revisé `registro_cambios_v14.md`, `c0_v14.py`, `c2_187_tunel_geom.py` y `aberturas_c1.csv` (solo lectura) y recalculé con mi motor (R = reproducido).
+1. **A3-193 (seguridad/pañol E5 en x 16,0, no 17,0): ACEPTADA.** Mi A4-178 usaba seg 17 por la geometría vieja; con el centroide del pañol en x 15,92 (0,28 m³ a proa de x 17) la corrección es de A3 y es correcta. Reemplazo el cierre v14 por seg 16 (A4-181). Efecto (R): LCG C1 8,184 → **8,176** m, asiento +9,6 → **+9,9** cm; Δ, KG y MCR no cambian.
+2. **A3-192 / A3-195 (v14 en C0, bocina x 3,66, túnel 4 %/12°): ratificadas (R).** Mi motor con el vacío de A3 (`VacioTunel`, 0,429 m³) reproduce T 0,9741 vs 0,9741, asiento +9,6 cm, KMt 4,649 vs 4,649. El escenario V14A (JSON de A3 tal cual) reproduce mi V14C a ±0,001 (control cruzado).
+3. **Observación (a) de A3** sobre las cifras «sin corrimientos» de A4-179: aceptada; la tabla de A4-181 las rotula explícitamente.
+4. Estado: A4-181…183 quedan como **propuesta** hasta que A3 las ratifique. A3 debe re-correr `c1_121/128/145`; A7 verifica los 2×13 casos de avería.
+
+## A4-181 | Cierre v14 CANÓNICO con seguridad en x 16,0 — estado: propuesta (acepta A3-193)
+Fuente/cálculo: `calculos/agente4/cierre_v14/a4_174_pesos_condiciones_v14.py` (SEG_X = 16,0; salidas en `cierre_v14/salida/`; la copia con seg 17 está en `salida/seg17_v14a/`).
+| Cond. | Δ (t) | LCG (m) | KG (m) | T (m) | Asiento (cm) | Tpp/Tpr (m) | KMt (m) | GMc (m) |
+|---|---|---|---|---|---|---|---|---|
+| L0 | 28,609 | 8,58 | 1,765 | 0,907 | −1,5 | 0,900/0,914 | 4,318 | 2,553 |
+| C1 | 34,404 | **8,176** (v13 8,193) | 1,768 | 0,9738 | **+9,9** | 1,023/0,924 | 4,654 | 2,886 |
+| C2 | 33,980 | — | — | — | +10,6 | — | — | 2,875 |
+| C5 | 30,731 | 8,641 | 1,814 | 0,9398 | −5,3 | — | — | 2,506 |
+| E3-C5 | 30,731 | — | — | — | −10,6 | — | — | **2,432** (mínimo aprobable; escora +1,34°) |
+Sin cambio por A3-193 (heredado de A4-178): MCR requerida 1 118 kW (margen interno 13,4 % < 15 %); autonomía 367 / 306 MN con reserva 20 % (+1,9 % sobre 360); Δ plena / salida / llegada 34,40 / 33,98 / 30,73 t. Rótulos: pesos de túnel/hélices [EST ±30 %]; masas de motor [NV pesos secos].
+
+## A4-182 | C1 v14 — hidrostática, KN, GZ, K1–K9, inundación, avería, regla operativa — estado: propuesta
+Cálculo: `calculos/agente4/c1_motor/` y `c1_*.py` (motor con vacío del túnel, `C1_V13=1` reproduce v13). Salidas regeneradas en `calculos/agente4/c1_salida/`; **tabla antes (v13) / ahora (v14): `c1_salida/c1_v14_antes_ahora.md`**; ejemplos y tarjeta: `c1_salida/c1_ejemplos_v14.txt`. Respaldo v13: `c1_salida/v13_previo/`.
+- **Cumplimiento:** K1–K8 cumplen en todas las condiciones (L0, C1–C8, E1–E4, H1); C1: GZ30 0,768 m (v13 0,756), K7 b/a 3,63; E3-C5 GMc 2,432; K9 sin incumplimientos. Agua dulce: dT +1,16 cm en C1; 144 verificaciones, 0 incumplimientos.
+- **Ángulos de inundación** (aberturas de A3, asiento libre): borde de cubierta C1 31,7° (A3 33,2° con asiento fijo); llenado 74,4°; escape de motor 70,3°; C5 81,9°; a 24 t ninguna abertura se sumerge antes de 90°.
+- **KG crítico:** rige K7; KGv máx 2,600 m a 34 t y 2,613 m a 35 t; los operativos son ≤ 1,826 m.
+- **Regla operativa GMc:** ahora **GMc ≥ 2,25 m** (máximo requerido 2,144 m + 0,10 m de resguardo; v13 2,15 m). Es un endurecimiento: la regla v13 ya no es segura para Δ 34,4 t. Tabla 8.1 y 9.2 extendidas a 26–35 t (C1 = 34,4 t quedaba fuera de 26–34). KGv límite seguro 2,347 (26 t) … 2,488 m (35 t).
+- **Avería (HSC 2.6/2.15):** todos los casos cumplen. Peor caso C5 E4+E5+E6; margen T_LL: A* 0,496 m, B 0,478 m; el vacío del túnel no se inunda (`mu`).
+- **Hs post-avería (F62):** A* 1,68 m / B 1,61 m (v13 1,74 / 1,67), manda ESC_PP z 2,686 m. **Decisión propuesta: declarar 1,5 m** (redondeo hacia abajo de B 1,61 m; coincide con el tope de la banda habitual de F62, Hs 1,0–1,5 m en el Río de la Plata y ≈1,0–1,25 m en Bahía Blanca, carta H-5099, solo [REF/orden de magnitud], sin percentil ni período [NV]). 1,4 m resulta innecesariamente bajo; 1,7 m excede B. Es limitación operativa post-avería, no requisito de diseño. **Palanca para 2,0 m** (A3, NO aplicada): ESC_PP +0,20 m, ESC_CAD +0,18, ESCOBEN +0,16, ESC_EMERG +0,14. Script: `c1_motor/c1_hs_postaveria.py`.
+- **Prueba de inclinación virtual:** Δ 31,917 t, GM 2,464 m, escora máx 3,08° (1–4° OK), P2 21,0 cm (≥ 15 OK).
+- **Francobordo/marcas:** Tpr máx 0,924 m; fb 2 126 mm ≥ 1 692,5 mm.
+- Ningún criterio deja de cumplir. Puntos justos: regla GMc (2,15 → 2,25), Hs 1,5 m, autonomía +1,9 %, MCR 13,4 %.
+
+## A4-183 | C3 v14 — slamming, escantillones, túnel como estructura, peso total — estado: propuesta
+Cálculo: `calculos/agente4/c3_*` (antes/ahora: `c3_salida/c3_v14_antes_ahora.md`; respaldo v13 en `c3_salida/v13_previo/`). Normativa: ABS HSC 2013 Part 3 (3-2-2 presiones, 3-2-3 chapa, 3-2-4 refuerzos, 3-2-13 soldadura). n_cg base 1,42 g sin cambio.
+- **Presiones:** fondo (slamming) 80,3 → 81,2 kN/m² (+1,2 %, Δ 34,4 t); techo 122,5 → 123,9; costado 23,6 → 23,9; Kv 2: 37,5 → 38,0.
+- **Perfiles:** ningún espesor de chapa cambia; 8 perfiles: E1 varenga T120x5+50x5; E2 vagra T140x6+50x5, varenga T160x6+100x5; E3 vagra T120x6+60x6 (corte de alma: tw_req 5,04 > 5 mm) y varenga T160x6+100x5; E4 vagra T120x6+60x6; E5a cuaderna T180x5+50x6; E5b varenga T110x4+40x5.
+- **Túnel (nuevo, `c3_tunel_v14.py`):** 2 túneles, neto del fondo quitado y sin arbotante: **183 kg** (bajo 163 con mínimo de regla; alto 210). Adoptado: techo 7 mm, perfiles curvos T120x5+50x5 cada 0,5 m (pulsos de hélice [NV] ×1,5); con arbotante 16 kg: **199 kg** vs 161 kg de C0 (+24 %; banda [EST ±30 %] 113–209 kg: dentro).
+- **Bancadas D16 MH** (motor +0,03 m): −122 → −115 kg; **P1b** 143 → 128 kg (bocina x 3,66, z 0,53).
+- **Peso:** zonas 8 157 → 8 173 kg; casco estructural real 8 806 → **8 999 kg** (8,82 t sin túneles); casco + casilla 9,84 → **10,03 t**. Banda C0 10,9–14,3 t: queda 1,9 t por debajo (v13 2,1 t); 3,5 t (−28 %) bajo los 12,5 t de C0 → sigue la decisión pendiente de Ana (A4-155/168), no se toca C0.
+- **Reserva de calado:** T_esc 1,10 m; T máx operativo en agua dulce 0,985 m (medio) / 1,035 m (popa); reserva 0,065 m (6,3 %).
+- Pendiente menor: `Delta_LL` (44,09 t) en `c3_calado_cargas.py` es el valor v13 (recalcular con el vacío).
+
+## A4-184 | Pedidos y autocrítica (cierre C1/C3 v14)
+- **A2:** percentil y período de Hs de la carta H-5099 (F62 no los trae); ficha de masa de hélice Ni-Al D 1,00; límite de inclinación del D16 MH. **A3:** ratificar A4-181…183; decidir si sube las escotillas/escobenes para Hs 2,0 m; re-correr `c1_121/128/145`. **A7:** verificar los 2×13 casos de avería y los valores canónicos.
+- **Autocrítica:** (a) el GZ es de casco hasta cubierta sin casilla (cota inferior); (b) el peso del túnel y las hélices [EST ±30 %] mueven Δ ±0,2 t; (c) la regla v13 GMc ≥ 2,15 era insegura para 34,4 t y no la detecté al ampliar Δ: la grilla se extendió a 35 t; (d) Hs 1,5 m es un redondeo sin base estadística (F62 sin percentil); (e) sin regresiones nuevas (R² n/a).

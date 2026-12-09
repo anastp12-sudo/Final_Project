@@ -1,13 +1,14 @@
 pieza,central_kg,bajo_kg,alto_kg,base
-MODELO POR ZONAS (sin reserva/porcentajes),8157,8157,8157,"c3_abs_escantillones.py escenario A (n_cg 1,424; FD=FV=1)"
-"Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t",-122,-169,-71,"[3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla"
+MODELO POR ZONAS (sin reserva/porcentajes),8173,8173,8173,"c3_abs_escantillones.py escenario A (n_cg 1,424; FD=FV=1)"
+"Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t",-115,-164,-60,"[3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla"
 "Vagras de cubierta y +-1,6 (netas de LC4)",231,139,266,"[2] 3-2-4/1.3, sin credito de costados de casilla; bajo = con p interior 8,0 kPa"
 Escotillas de motor 2x: marco + tapas - corte de cubierta - baos cortados,76,61,95,[5] 3-2-3/3-2-4
 Vigas de izado (4) + cancamos (4),45,40,54,[1] SM_req 145 cm3 (doble T)
 Primarios verticales BH2 y BH3 (4 c/u),75,60,98,[6]
-"Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2)",143,71,214,[4] [EST/PH]
+"Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2)",128,64,192,[4] [EST/PH]
+"Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante",183,163,210,[4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14
 Soldadura: metal depositado (filetes + juntas a tope),93,74,130,[7] 3-2-13 tamanos
 Collares y refuerzos de aberturas (cruces long.-cuaderna),109,87,164,[7] 3-2-6
-CASCO ESTRUCTURAL REAL,8806,8521,9106,
+CASCO ESTRUCTURAL REAL,8999,8698,9322,
 CASILLA,1035,1035,1035,modelo + soldadura/collares
-CASCO + CASILLA,9841,9556,10141,"banda C0 10,9-14,3 t"
+CASCO + CASILLA,10033,9733,10356,"banda C0 10,9-14,3 t"

@@ -1,0 +1,41 @@
+id       Delta    LCG     TCG     KG      T  ast cm    KMt    GMs dGM_SL    GMc escora gr  nombre
+L0      27.112  8.633 +0.0001  1.788  0.884    -5.6  4.130  2.342 0.0000  2.342     +0.00  Rosca (referencia; no es condicion operativa)
+C1      32.908  8.193 +0.0069  1.787  0.952    +7.3  4.520  2.733 0.0000  2.733     +0.15  Plena carga de diseno: 8 practicos + 3 trip., consumibles 100 %, residuos 100 
+C2      32.484  8.181 +0.0052  1.802  0.946    +8.0  4.519  2.717 0.0000  2.717     +0.11  Salida de puerto con practicos: 11 pers., consumibles 100 %, residuos 0 %
+C3      31.724  8.155 +0.0053  1.756  0.934    +9.3  4.520  2.764 0.0000  2.764     +0.11  Salida solo tripulacion (sin practicos), consumibles 100 %, residuos 0 %
+C4      30.655  8.447 +0.0035  1.810  0.930    -1.1  4.323  2.513 0.0139  2.499     +0.08  Media carga: 11 pers., consumibles 50 %, residuos 50 % (base del francobordo 4
+C5      29.235  8.684 +0.0025  1.838  0.917    -8.9  4.160  2.322 0.0060  2.316     +0.06  Llegada / retorno con practicos: 11 pers., consumibles 10 %, residuos 100 %
+C6      28.475  8.668 +0.0026  1.787  0.905    -7.8  4.150  2.363 0.0062  2.357     +0.06  Llegada solo tripulacion (sin practicos), consumibles 10 %, residuos 100 %
+C7      27.642  8.726 +0.0001  1.818  0.894    -9.2  4.098  2.281 0.0000  2.281     +0.00  Ligera: rosca + 3 tripulantes + equipos de seguridad, tanques vacios
+C8      32.372  8.237 +0.0040  1.797  0.946    +5.9  4.483  2.686 0.0174  2.669     +0.09  Superficie libre maxima (envolvente): cada tanque al llenado que maximiza rho*
+E1-C1   32.908  8.208 +0.0168  1.786  0.953    +6.7  4.510  2.724 0.0000  2.724     +0.35  Embarco costado, 1 practico en el borde (estribor, proa) - base C1
+E2-C1   32.908  8.264 +0.0328  1.785  0.955    +4.6  4.476  2.691 0.0000  2.691     +0.70  Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C1
+E3-C1   32.908  8.327 +0.0577  1.783  0.957    +2.1  4.438  2.655 0.0000  2.655     +1.25  Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - 
+E1-C5   29.235  8.701 +0.0136  1.837  0.917    -9.5  4.151  2.314 0.0060  2.308     +0.34  Embarco costado, 1 practico en el borde (estribor, proa) - base C5
+E2-C5   29.235  8.764 +0.0316  1.835  0.919   -11.8  4.118  2.283 0.0060  2.277     +0.79  Embarco costado, 4 practicos esperando en el borde (estribor, proa) - base C5
+E3-C5   29.235  8.835 +0.0597  1.833  0.921   -14.4  4.082  2.249 0.0060  2.243     +1.52  Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, proa) - 
+E4-C5   29.235  8.591 +0.0346  1.833  0.914    -5.5  4.210  2.376 0.0060  2.370     +0.84  Embarco por la popa-costado, 4 practicos en el borde estribor de popa - base C
+H1-C5   29.355  8.661 +0.0156  1.844  0.918    -8.1  4.175  2.332 0.0060  2.326     +0.38  Recuperacion de hombre al agua: +0,12 t izados en el brazo articulado (4-17 6.
+I1      31.232  8.427 +0.1324  1.806  0.937    -0.7  4.347  2.541 0.0024  2.538     +2.99  INFORMATIVA (no aprobable): combustible ES 100 % / BR 10 %, resto como C1
+
+Validacion contra C0 v13 (condiciones_carga_v13.csv): Delta / KG / LCG / GMt c/asiento
+  C1: Delta 32.908 (v13 32.908) KG 1.787 (1.787) LCG 8.193 (8.193) GMs c/asiento 2.733 (2.733)  -> max dif 0.01 %
+  C2: Delta 32.484 (v13 32.484) KG 1.802 (1.802) LCG 8.181 (8.181) GMs c/asiento 2.717 (2.717)  -> max dif 0.01 %
+  C5: Delta 29.235 (v13 29.235) KG 1.838 (1.838) LCG 8.684 (8.684) GMs c/asiento 2.322 (2.322)  -> max dif 0.02 %
+
+Superficie libre (llenados que maximizan rho*iT, condicion C8): COMB_ES 95 %, COMB_BR 95 %, AGUA_DULCE 63 %, ACEITE_LIMPIO 5 %, AGUAS_NEGRAS 95 %, AGUAS_GRISES 95 %, ACEITE_SUCIO 5 %, SENTINAS_LODOS 36 %
+Tanques (rho*iT a esos llenados, t.m): COMB_ES 0.185, COMB_BR 0.185, AGUA_DULCE 0.049, ACEITE_LIMPIO 0.023, AGUAS_NEGRAS 0.043, AGUAS_GRISES 0.032, ACEITE_SUCIO 0.023, SENTINAS_LODOS 0.024
+
+Minimo GMt corregido (con asiento libre) entre condiciones aprobables: E3-C5 = 2.243 m (Embarco costado EXTREMO, 8 practicos + 1 trip. en el borde (estribor, )
+Maxima escora estatica (angulo chico, GMc): E3-C5 = +1.52 gr
+Maximo KG: H1-C5 = 1.844 m
+C5 con rho 1.000: T 0.927 m, KMt 4.177, GMc 2.333
+C5 con rho 1.025: T 0.917 m, KMt 4.160, GMc 2.316
+C5 con KG +0.05 m (incertidumbre del peso en rosca, margen): GMc 2.266 m
+C5 con KG +0.10 m (incertidumbre del peso en rosca, margen): GMc 2.216 m
+C5 con KG +0.20 m (incertidumbre del peso en rosca, margen): GMc 2.116 m
+
+Coherencia de personas: centro de las 11 en butacas (x, y) vs agregado v13 (9,9; 0,0)
+  butacas: x 9.745 m (dif -0.155 m = -0.48 cm de LCG), y -0.0565 m (T1 estribor 1,175; T2/T3 babor)
+Puestos en el borde (x, y, z): proa (14.0,2.38,3.50); (14.6,2.30,3.53); (15.2,2.20,3.56); (15.8,2.07,3.60) ... popa (1.2,2.45,3.42); (1.6,2.48,3.42)
+Momento escorante (de la butaca al borde de proa, m*(y_borde - y_butaca)): 1 practico 0.324 t.m; 4: 0.850; 8: 1.671 (E3 mueve solo 8 puestos B_PROA: el 9.o, T3, no se mueve, ver A4-112)  [A4-99 decia 0,226 para 1 (errata, solo m*y_borde)]

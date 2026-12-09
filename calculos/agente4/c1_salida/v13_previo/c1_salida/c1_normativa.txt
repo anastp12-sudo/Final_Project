@@ -1,0 +1,19 @@
+[1] Definicion HSC: V >= 3,7 Vol^0,1667 (m/s). Volumen = Delta/rho (rho 1,025 t/m3)
+condicion                     Delta t  Vol m3 V_lim m/s V_lim kn V=21 kn m/s  V/Vlim Vservicio
+Plena carga                     32.91   32.11      6.60    12.82       10.80    1.64 HSC
+Salida                          32.48   31.69      6.58    12.79       10.80    1.64 HSC
+Llegada 10 %                    29.23   28.52      6.47    12.57       10.80    1.67 HSC
+Rosca + 3 trip.                 27.37   26.70      6.40    12.43       10.80    1.69 HSC
+
+Umbral con exponente 0,1667 literal: 6.597 m/s = 12.82 kn (a 32,1 m3). V de servicio 21 kn = 10.80 m/s.
+Error del plan (lista_de_tareas.md, fila 'IMO HSC Code 2000'): dice 'umbral = 11,7 m/s (22,7 kn)': NO reproducible (3,7*32^(1/6) = 6,6 m/s = 12,8 kn). Con el umbral correcto la lancha ES HSC por definicion (21 kn = 1,64 veces el umbral).
+Velocidad en que deja de ser HSC: V < 6,60 m/s = 12,8 kn (en maniobra de embarco a 6-8 kn [EST A3] NO es HSC en esa condicion, pero la condicion de diseno es la de 21 kn).
+Sensibilidad: Vol 25-40 m3 -> umbral 6.33 m/s (12.3 kn), 6.60 m/s (12.8 kn), 6.84 m/s (13.3 kn)
+
+[2] Ordenes de magnitud para dimensionar la verificacion (NO son criterios; rotulados 'referencia / orden de magnitud')
+  B/d = 6.30 (IS 2.3.5 exige < 3,5) ; KG/d - 1 = 0.88 (exige -0,3..0,5) -> el criterio meteorologico del IS Code (tablas X1, X2, k, s) queda FUERA de su rango de validez (F34) -> no usar sus tablas; se usa la variante HSC (balance 15 gr, F35).
+  Periodo de rolido IS (F34, formula reconstruida del OCR; referencia): T = 2 C B / sqrt(GM) = 4.01 s con C = 0.510, GM 2.32 m (llegada). Rolido rapido: estabilidad excesiva, no insuficiente.
+  Angulo de inmersion del borde de cubierta (geometrico simple, sin cuna ni asiento): atan(fb/(B/2)) = atan(1.498/3.00) = 26.5 gr -> 80 % = 21.2 gr (> 16 gr: manda el limite de 16 gr). Lo calcula el motor C1.3.1 con el casco real.
+  Escora de giro a 21 kn (circular estacionario, angulo chico, referencia): R = 58 m (3 Lw): a = 2.00 m/s2, phi ~ atan(V2/(gR) (KG-T/2)/GM) = 6.9 gr (criterio de giro del HSC/IS Parte B: NV, no se usa como exigencia)
+  Escora de giro a 21 kn (circular estacionario, angulo chico, referencia): R = 98 m (5 Lw): a = 1.20 m/s2, phi ~ atan(V2/(gR) (KG-T/2)/GM) = 4.1 gr (criterio de giro del HSC/IS Parte B: NV, no se usa como exigencia)
+  Presion de viento: IS Code/Ord.1/16: 504 Pa (F29, F34). HSC Anexo 8 1.1: P = 500 (Vw/26)^2 (F35); con Vw = 13,8 m/s (limite superior de Beaufort 6 [escala Beaufort: conocimiento general, NV]) P = 141 Pa. Se adopta 504 Pa (mas severo, fuente F29).
