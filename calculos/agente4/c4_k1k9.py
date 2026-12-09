@@ -12,7 +12,9 @@ H = os.path.dirname(os.path.abspath(__file__)); MOT = os.path.join(H, 'c1_motor'
 import motor as MO, c1_geom as G, c1_crit as K
 import c1_run as RUN
 SAL = os.path.join(H, 'c4_salida')
-W_ = json.load(open(os.path.join(SAL, 'c4_pesos_v2.json')))
+TAG = os.environ.get('C4_TAG', '')   # '' = v2 (A4-206); 'v3' = cierre canonico A4-208+ (c4_pesos_v3.json)
+W_ = json.load(open(os.path.join(SAL, 'c4_pesos_v3.json' if TAG == 'v3' else 'c4_pesos_v2.json')))
+MAST = (1.6, 7.0) if TAG == 'v3' else (1.5, 7.0)   # v3: tubo Ø193,7 (A4-209)
 XM_, ZM_ = 8.78, 1.75
 items = W_['items']
 rows = list(csv.DictReader(open(os.path.join(H, 'c1_salida', 'c1_condiciones_resumen.csv'))))
@@ -27,7 +29,7 @@ if __name__ == '__main__':
     conds = []
     for r in rows:
         W = float(r['W']); dkg = sum(i['m']*(i['z']-ZM_) for i in items)/W; dlcg = sum(i['m']*(i['x']-XM_) for i in items)/W; dtcg = sum(i['m']*i['y'] for i in items)/W
-        conds.append(dict(id=r['id'], nombre=r['nombre'], W=W, LCG=float(r['LCG'])+dlcg, TCG=float(r['TCG'])+dtcg, KG=float(r['KG'])+dkg, FS=float(r['FS_tm']), T=float(r['T']), dkg=dkg, dlcg=dlcg, dtcg=dtcg, ref=False, mast=(1.5, 7.0)))
+        conds.append(dict(id=r['id'], nombre=r['nombre'], W=W, LCG=float(r['LCG'])+dlcg, TCG=float(r['TCG'])+dtcg, KG=float(r['KG'])+dkg, FS=float(r['FS_tm']), T=float(r['T']), dkg=dkg, dlcg=dlcg, dtcg=dtcg, ref=False, mast=MAST))
     for r in rows:
         if r['id'] in ('C1', 'C5', 'E3-C5'):
             conds.append(dict(id=r['id']+'ref', nombre='control sin cambios', W=float(r['W']), LCG=float(r['LCG']), TCG=float(r['TCG']), KG=float(r['KG']), FS=float(r['FS_tm']), T=float(r['T']), dkg=0, dlcg=0, dtcg=0, ref=True, mast=(1.0, 6.2)))
@@ -84,6 +86,6 @@ if __name__ == '__main__':
     P(f'\nCriterios que NO cumplen en las {len([c for c in conds if not c["ref"]])} condiciones: {len(nno)} ' + ('; '.join(f"{r['cond']} {r['K']}" for r in nno) if nno else '(ninguno)'))
     old_no = [k for k, v in old.items() if v['cumple'] == 'NO']
     P(f'(v14: {len(old_no)} incumplimientos en la variante A: {old_no[:6]})')
-    with open(os.path.join(SAL, 'c4_k1k9.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(SAL, 'c4_k1k9%s.csv' % (('_' + TAG) if TAG else '')), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(CSV[0].keys())); w.writeheader(); w.writerows(CSV)
-    open(os.path.join(SAL, 'c4_k1k9.txt'), 'w', encoding='utf-8').write('\n'.join(L))
+    open(os.path.join(SAL, 'c4_k1k9%s.txt' % (('_' + TAG) if TAG else '')), 'w', encoding='utf-8').write('\n'.join(L))

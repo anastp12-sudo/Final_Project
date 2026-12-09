@@ -1,0 +1,238 @@
+{
+ "masa_t": 0.9807217551869988,
+ "dLCG": 0.03517644344056921,
+ "dKG": 0.030325488519592186,
+ "dtrim_cm_proa": 1.3721205897158086,
+ "dTCG": -0.028528659458202533,
+ "sin_absorber": {
+  "dDelta": 0.9807217551869988,
+  "dKG": 0.028986100909055068,
+  "dLCG": 0.050941937956544336
+ },
+ "items": [
+  {
+   "n": "ancla HHP 90 kg",
+   "m": 0.09,
+   "x": 19.55,
+   "z": 3.05,
+   "y": 0.0
+  },
+  {
+   "n": "molinete HWC3500",
+   "m": 0.057,
+   "x": 19.3,
+   "z": 3.2,
+   "y": 0.0
+  },
+  {
+   "n": "estopor+escob\u00e9n+boza",
+   "m": 0.023,
+   "x": 19.8,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "cadena 96,25 m",
+   "m": 0.3278515625000001,
+   "x": 18.5,
+   "z": 1.8,
+   "y": 0.0
+  },
+  {
+   "n": "estachas+remolque",
+   "m": 0.055200000000000006,
+   "x": 16.1,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "cornamusas+bitas",
+   "m": 0.055,
+   "x": 10.0,
+   "z": 2.6,
+   "y": 0.0
+  },
+  {
+   "n": "balsa 12 pers. con cuna",
+   "m": 0.126,
+   "x": 15.4,
+   "z": 3.0,
+   "y": -1.95
+  },
+  {
+   "n": "17 chalecos (1,0 kg c/u [EST])",
+   "m": 0.017,
+   "x": 10.0,
+   "z": 3.6,
+   "y": 0.0
+  },
+  {
+   "n": "4 aros con rabiza/luz/humo",
+   "m": 0.018,
+   "x": 8.0,
+   "z": 3.2,
+   "y": 0.0
+  },
+  {
+   "n": "pirotecnia + estuche",
+   "m": 0.006,
+   "x": 12.0,
+   "z": 3.6,
+   "y": 0.0
+  },
+  {
+   "n": "EPIRB + zafa + 2 SART + 2 VHF + reflector",
+   "m": 0.0084,
+   "x": 11.0,
+   "z": 5.0,
+   "y": 0.0
+  },
+  {
+   "n": "botiquin + megafono + linternas + bichero",
+   "m": 0.012,
+   "x": 11.0,
+   "z": 3.4,
+   "y": 0.0
+  },
+  {
+   "n": "escalas de embarco 3,0 m (2 x 6 kg)",
+   "m": 0.012,
+   "x": 15.0,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "CO2: 2 cil. x (45+70) kg",
+   "m": 0.23,
+   "x": 4.7,
+   "z": 3.0,
+   "y": -2.6
+  },
+  {
+   "n": "cofre de CO2 1,5 m de alto + soporte (A3-218)",
+   "m": 0.038,
+   "x": 4.7,
+   "z": 3.2,
+   "y": -2.6
+  },
+  {
+   "n": "tuberia/toberas/valvulas/cajas de mando",
+   "m": 0.03,
+   "x": 7.5,
+   "z": 2.0,
+   "y": 0.0
+  },
+  {
+   "n": "aislacion A-60/A-30",
+   "m": 0.38547019268699867,
+   "x": 7.6,
+   "z": 1.9,
+   "y": 0.0
+  },
+  {
+   "n": "extintores + manta",
+   "m": 0.07680000000000001,
+   "x": 8.0,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "deteccion + 2 camaras TV + termicos (HSC 7.7.1)",
+   "m": 0.028,
+   "x": 9.0,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "2 motobombas PTO + piping + 3 hidrantes",
+   "m": 0.085,
+   "x": 7.5,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "mangueras 2 x 15 m + lanzas",
+   "m": 0.025,
+   "x": 9.0,
+   "z": 2.8,
+   "y": 0.0
+  },
+  {
+   "n": "2 equipos de bombero",
+   "m": 0.045,
+   "x": 9.5,
+   "z": 3.4,
+   "y": 0.0
+  },
+  {
+   "n": "C0 ancla+molinete",
+   "m": -0.15,
+   "x": 19.3,
+   "z": 2.8,
+   "y": 0.0
+  },
+  {
+   "n": "C0 cadena",
+   "m": -0.15,
+   "x": 18.4,
+   "z": 2.0,
+   "y": 0.0
+  },
+  {
+   "n": "C0 estachas",
+   "m": -0.05,
+   "x": 16.1,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "C0 seguridad removible (140+17+10+8+30+45+25)",
+   "m": -0.275,
+   "x": 16.0,
+   "z": 3.011,
+   "y": 0.0
+  },
+  {
+   "n": "dispositivo articulado de recuperacion (C0 lo tenia: A3-220)",
+   "m": 0.045,
+   "x": 6.2,
+   "z": 3.1,
+   "y": 0.0
+  },
+  {
+   "n": "cuna elevada + rampa 15 grados (A3-217)",
+   "m": 0.02,
+   "x": 15.4,
+   "z": 2.9,
+   "y": -1.95
+  },
+  {
+   "n": "portillos del pasamanos (2 x 2 kg)",
+   "m": 0.004,
+   "x": 15.4,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "C0: contra incendio 0,25 t (bateria CO2 E2 y lineas) -> repuesto por C4",
+   "m": -0.25,
+   "x": 1.6,
+   "z": 1.2,
+   "y": 0.0
+  },
+  {
+   "n": "bitas abatibles en zonas de embarco (A3-216; 4 x 1,5 kg) [EST]",
+   "m": 0.006,
+   "x": 10.5,
+   "z": 2.6,
+   "y": 0.0
+  },
+  {
+   "n": "mastil \u00d8193,7x5 sin riostras, +1,2 m, luces nuevas y cable (A4-209)",
+   "m": 0.03,
+   "x": 8.3,
+   "z": 7.34,
+   "y": 0.0
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+== Frecuencias propias del mastil de luces [EST +-30 %] (viga FE; base empotrada, L 4,20 m, masa de punta 20+8 kg, 6 kg en 0,8 L) ==
+  excitaciones: giro del eje 747-770 rpm = 12.4-12.8 Hz (ventana +-20 %: 10.0-15.4 Hz) ; paso de pala (4 palas) 49.8 Hz ; olas < 1 Hz ; impacto de slamming: banda ancha (respuesta transitoria amortiguada)
+  Ø168,3x5 sin riostras (A4-201)                                       f1   4.0  f2  40.3 Hz  (tubo 29.1 kg, I 856 cm4) | fuera de la ventana del eje
+  Ø193,7x5 sin riostras                                                f1   4.9  f2  47.5 Hz  (tubo 33.6 kg, I 1320 cm4) | fuera de la ventana del eje
+  Ø168,3x5 + 2 riostras laterales a z 8,05 (k 5e6 N/m c/par)           f1  16.3  f2  75.6 Hz  (tubo 29.1 kg, I 856 cm4) | fuera de la ventana del eje
+  Ø168,3x5 + 2 riostras a z 8,05 (k 2e6 N/m: cable/varilla corta)      f1  14.5  f2  60.0 Hz  (tubo 29.1 kg, I 856 cm4) | f1 dentro de la ventana del eje: EVITAR
+  Ø168,3x5 + 2 riostras a z 7,05 (k 5e6)                               f1   8.1  f2  76.3 Hz  (tubo 29.1 kg, I 856 cm4) | fuera de la ventana del eje
+  Lectura: sin riostras f1 = 4,0 (Ø168,3x5) / 4,9 Hz (Ø193,7x5), muy por debajo de la ventana del eje (10,0-15,4 Hz; relacion 2,5) y por encima de las olas. Con riostras laterales f1 salta a 8-16 Hz segun rigidez y altura de amarre y puede CAER DENTRO de la ventana del eje (k 2e6 N/m a z 8,05: 14,5 Hz): riostras = mayor incertidumbre (pretension, articulacion abatible).
+  Propuesta A4-209 (para C3): preferir SIN riostras con tubo Ø193,7x5 (f1 4,9 Hz, +4,5 kg: mastil +30 kg en total, [EST +-30 %]); si C3 prefiere riostras: amarre a z 7,05 con k >= 5e6 N/m (f1 8,1 Hz, fuera de la ventana) y f1 verificada por ensayo de golpe en la prueba de mar. La f1 es [EST +-30 %]: sirve para elegir la opcion, no es valor fino.

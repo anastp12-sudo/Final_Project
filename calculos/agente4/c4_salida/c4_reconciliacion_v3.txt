@@ -1,0 +1,62 @@
+== 1. Reconciliacion de pesos (neto vs C0 v14) ==
+  A4 v2 (A4-206): +1152 kg
+  Diferencias con A3 (A3-220: +957 kg):
+   (a) dispositivo articulado de recuperacion 45 kg: C0 lo tenia dentro de los 275 kg de seguridad (carga.py: 140+17+10+8+30+45+25 = 275); mi lista de 192 kg NO lo repuso -> A3 TIENE RAZON: +45 kg (x 6,2, z 3,1 [A3]).
+   (b) extintores+botiquin 30 kg "ya en C0": C0 los quita (275 completos) y C4 vuelve a poner 77 kg de extintores+manta (incendio) y 12 kg de botiquin etc. (salvamento): quitar 275 y agregar 77+12 es correcto. A3 deja 30 kg en pie Y suma 77+12 -> cuenta 30 kg DOS veces: NO LO ACEPTO (A3 -30 kg; neto A4 correcto).
+   (c) 250 kg de "contra incendio" de C0 (pesos.py: gobierno y contra incendio 0,25+0,25 = 0,5 t; snapshot v14: x 1,6, z 1,2): C0 incluia la bateria de CO2 de E2 y sus lineas; C4 las repone completas (CO2 230+cofre+piping 30 = 295 kg). No netear = doble cuenta. A3 TIENE RAZON: -250 kg (x 1,6, z 1,2). Incertidumbre: el 0,25/0,25 es [EST sin item]; si el 0,25 t fuera todo de gobierno (timones/servo), el neteo bajaria a 0 (+250 kg): banda reportada.
+   (d) cuna elevada 0,25 m + rampa 15 grados (A3-217): +20 kg [EST]; la balsa (126 kg, cota alta de fichas) NO incluia la estructura de cuna: ACEPTO +20 kg.
+
+  CANONICO v3: +981 kg  (A4 v2 +1152; A3 +957)
+  Puente A4 v2 +1 152 -> v3: +45 dispositivo (A3 correcto) -250 contra incendio C0 (A3 correcto) +20 cuna +6 bitas abatibles +5 mastil Ø193,7 (30 vs 25 kg) +3 cofre 1,5 m = +981 kg ; el resto (escalas 3 m, portillos, SART, TV/termicos) ya estaba en v2.
+  Puente A3 +957 -> v3: -30 (doble conteo de extintores/botiquin: no acepto) +30 mastil +3 TV/termicos +4 escalas 3 m +4 portillos +3,4 SART +3 cofre +6 bitas = +980 kg (A3-220 no incluia lo de A3-211..214 ni lo nuevo).
+
+== 2. Partidas por rama (v3) ==
+    fondeo/amarre                           +264 kg  dLCG  +6.11 cm  dKG +0.29 cm  dTCG +0.00 cm
+    salvamento                                -7 kg  dLCG  -2.80 cm  dKG +0.08 cm  dTCG -0.83 cm
+    incendio                                +693 kg  dLCG  +0.24 cm  dKG +2.17 cm  dTCG -2.03 cm
+    luces/mastil/varios                      +30 kg  dLCG  -0.04 cm  dKG +0.49 cm  dTCG +0.00 cm
+     ancla HHP 90 kg                                                           +90.0 kg  x 19.55  y +0.00  z  3.05
+     molinete HWC3500                                                          +57.0 kg  x 19.30  y +0.00  z  3.20
+     estopor+escobén+boza                                                      +23.0 kg  x 19.80  y +0.00  z  3.00
+     cadena 96,25 m                                                           +327.9 kg  x 18.50  y +0.00  z  1.80
+     estachas+remolque                                                         +55.2 kg  x 16.10  y +0.00  z  1.40
+     cornamusas+bitas                                                          +55.0 kg  x 10.00  y +0.00  z  2.60
+     balsa 12 pers. con cuna                                                  +126.0 kg  x 15.40  y -1.95  z  3.00
+     17 chalecos (1,0 kg c/u [EST])                                            +17.0 kg  x 10.00  y +0.00  z  3.60
+     4 aros con rabiza/luz/humo                                                +18.0 kg  x  8.00  y +0.00  z  3.20
+     pirotecnia + estuche                                                       +6.0 kg  x 12.00  y +0.00  z  3.60
+     EPIRB + zafa + 2 SART + 2 VHF + reflector                                  +8.4 kg  x 11.00  y +0.00  z  5.00
+     botiquin + megafono + linternas + bichero                                 +12.0 kg  x 11.00  y +0.00  z  3.40
+     escalas de embarco 3,0 m (2 x 6 kg)                                       +12.0 kg  x 15.00  y +0.00  z  2.90
+     CO2: 2 cil. x (45+70) kg                                                 +230.0 kg  x  4.70  y -2.60  z  3.00
+     cofre de CO2 1,5 m de alto + soporte (A3-218)                             +38.0 kg  x  4.70  y -2.60  z  3.20
+     tuberia/toberas/valvulas/cajas de mando                                   +30.0 kg  x  7.50  y +0.00  z  2.00
+     aislacion A-60/A-30                                                      +385.5 kg  x  7.60  y +0.00  z  1.90
+     extintores + manta                                                        +76.8 kg  x  8.00  y +0.00  z  3.00
+     deteccion + 2 camaras TV + termicos (HSC 7.7.1)                           +28.0 kg  x  9.00  y +0.00  z  3.00
+     2 motobombas PTO + piping + 3 hidrantes                                   +85.0 kg  x  7.50  y +0.00  z  1.40
+     mangueras 2 x 15 m + lanzas                                               +25.0 kg  x  9.00  y +0.00  z  2.80
+     2 equipos de bombero                                                      +45.0 kg  x  9.50  y +0.00  z  3.40
+     C0 ancla+molinete                                                        -150.0 kg  x 19.30  y +0.00  z  2.80
+     C0 cadena                                                                -150.0 kg  x 18.40  y +0.00  z  2.00
+     C0 estachas                                                               -50.0 kg  x 16.10  y +0.00  z  1.40
+     C0 seguridad removible (140+17+10+8+30+45+25)                            -275.0 kg  x 16.00  y +0.00  z  3.01
+     dispositivo articulado de recuperacion (C0 lo tenia: A3-220)              +45.0 kg  x  6.20  y +0.00  z  3.10
+     cuna elevada + rampa 15 grados (A3-217)                                   +20.0 kg  x 15.40  y -1.95  z  2.90
+     portillos del pasamanos (2 x 2 kg)                                         +4.0 kg  x 15.40  y +0.00  z  2.90
+     C0: contra incendio 0,25 t (bateria CO2 E2 y lineas) -> repuesto por C   -250.0 kg  x  1.60  y +0.00  z  1.20
+     bitas abatibles en zonas de embarco (A3-216; 4 x 1,5 kg) [EST]             +6.0 kg  x 10.50  y +0.00  z  2.60
+     mastil Ø193,7x5 sin riostras, +1,2 m, luces nuevas y cable (A4-209)       +30.0 kg  x  8.30  y +0.00  z  7.34
+
+  TOTAL v3 (margen absorbe): +981 kg = 26 % del margen de 3,73 t ; dLCG +3.52 cm ; dKG +3.03 cm ; asiento +1.37 cm (+ proa) ; dTCG -2.85 cm
+  quedan 2.75 t = 11.1 % de la rosca sin margen (criterio interno 15 %)
+  Si NO absorbe: Delta 34.404 -> 35.385 t (+2.85 %), dT +1.28 cm, dKG +2.90 cm, dLCG +5.09 cm
+  Sensibilidad (si el 0,25 t de contra incendio de C0 NO existiera como item): +1231 kg = 33 % del margen ; dLCG -1.70 cm ; dKG +2.63 cm ; sigue dentro del margen
+  LCG 8.176 -> 8.211 m ; KG 1.768 -> 1.798 m ; GMc (aprox, motor C1 en k1k9 v3 da el valor oficial) 2.886 -> 2.856 m ; asiento plena carga 9.9 -> 8.5 cm por popa (limite 17 cm)
+
+== 3. Autonomia a 21 kn: contra que exigencia ==
+  Exigencia: 300 MN (armador, CLAUDE.md/README) CON 20 % de reserva de combustible (convencion A4-04/A4-17; lista de tareas pide 10-20 %): el combustible util (4 083 L, tanques 4 315 L) debe alcanzar 300 x 1,2 = 360 MN al consumo de servicio (90 % MCR, +15 % de resistencia de servicio, sfoc 0,215). Equivale a >= 300 MN con reserva >= 20 %.
+  v14 (V14C)               R(21 kn)  40.33 kN (+0.00 %) tau 3.99 gr -> autonomia  367 MN total ; sobre 300 MN: reserva real 22.3 % ; con reserva 20 % queda  306 MN ; cumple 360: SI ; cumple 300 con reserva >= 10 %: SI
+  v3, margen absorbe       R(21 kn)  40.33 kN (-0.00 %) tau 3.99 gr -> autonomia  367 MN total ; sobre 300 MN: reserva real 22.3 % ; con reserva 20 % queda  306 MN ; cumple 360: SI ; cumple 300 con reserva >= 10 %: SI
+  v3, margen NO absorbe    R(21 kn)  41.53 kN (+2.99 %) tau 4.06 gr -> autonomia  356 MN total ; sobre 300 MN: reserva real 18.8 % ; con reserva 20 % queda  297 MN ; cumple 360: NO ; cumple 300 con reserva >= 10 %: SI
+  Rotulo [REF/orden de magnitud]: escala por R de Savitsky acotado; eta y sfoc constantes; error del modelo ~ +-10-30 % (A4-176: banda 363-381 sin cambios). La cifra NO es un valor de diseno fino.
