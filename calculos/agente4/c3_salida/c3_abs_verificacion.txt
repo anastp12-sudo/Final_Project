@@ -3,35 +3,35 @@
 -- 6.2 global: viga casco (3-2-1/1.1.1 p.45-46; 1.5 p.49-50, Tabla 2) --
    L 18.91 m; B 6.0 m; Cb 0.45 (minimo 0,45 para L<35 m; C0 0.335); C1 4.582; C2 0,01; K3 1.30 (V 22.24 kn); C 0,90 aluminio
    Q 5083-H116 1.497; Q 6082-T6 2.197 (la mas desfavorable) -> SM_req = C1 C2 L^2 B (Cb+0,7) K3 C Q = 290.8 cm2-m (con Q 5083: 198.2); I_req = (L/K) SM/(Q C), K 13,33 = 208.7 cm2-m2
-   Seccion maestra x 9,75 m (chapa fondo 7, costado 7, cubierta 6 mm + long. A3-171): A 1111 cm2; eje neutro z 1.471 m; I 930 cm2-m2; SM cubierta 950; SM fondo 646 cm2-m
-   => SM_prov/SM_req = 2.22 (>= 1 OK, 3-2-1/1.1.1) ; I_prov/I_req = 4.46 (OK). Para L<61 m no aplica 1.1.2 (momentos de ola/slamming) ni corte de viga (1.9).
-   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: cubierta s 400 / t 6 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(6/400)^2 = 55.9; sc 55.9 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/646 = 39.8 -> OK
-   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: cubierta con t 5 mm 5 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(5/400)^2 = 38.8; sc 38.8 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/646 = 39.8 -> NO CUMPLE: fija el espesor de cubierta en 6 mm
-   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: fondo E3 s 320 / t 7 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(7/320)^2 = 118.9; sc 117.8 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/646 = 39.8 -> OK
-   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: fondo E4 s 333 / t 7 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(7/333)^2 = 109.8; sc 109.7 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/646 = 39.8 -> OK
-   6.4 pandeo elastico del longitudinal 3-2-4/1.5.1 p.90 (long. cubierta E3 L60x40x4, l 1.0 m): Ia 76.6 cm4, A 25.4 cm2 -> sE = pi^2 E Ia/(A l^2) = 205 N/mm2 >= 1,2 sa = 1,2*39.8 = 47.8 N/mm2 (3-2-4/1.5.5 beta 1,2 pandeo global) -> OK [C1 impreso = 1000 da 10x el Euler fisico: se uso Euler fisico, conservador]
-   6.4 pandeo elastico del longitudinal 3-2-4/1.5.1 p.90 (long. fondo E3 T100x4+40x5, l 1.0 m): Ia 276.8 cm4, A 28.2 cm2 -> sE = pi^2 E Ia/(A l^2) = 669 N/mm2 >= 1,2 sa = 1,2*39.8 = 47.8 N/mm2 (3-2-4/1.5.5 beta 1,2 pandeo global) -> OK [C1 impreso = 1000 da 10x el Euler fisico: se uso Euler fisico, conservador]
+   Seccion maestra x 9,75 m (chapa fondo 8, costado 7, cubierta 6 mm + long. A3-171): A 1196 cm2; eje neutro z 1.401 m; I 1014 cm2-m2; SM cubierta 967; SM fondo 741 cm2-m
+   => SM_prov/SM_req = 2.55 (>= 1 OK, 3-2-1/1.1.1) ; I_prov/I_req = 4.86 (OK). Para L<61 m no aplica 1.1.2 (momentos de ola/slamming) ni corte de viga (1.9).
+   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: cubierta s 400 / t 6 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(6/400)^2 = 55.9; sc 55.9 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/741 = 34.8 -> OK
+   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: cubierta con t 5 mm 5 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(5/400)^2 = 38.8; sc 38.8 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/741 = 34.8 -> OK
+   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: fondo E3 s 320 / t 8 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(8/320)^2 = 155.3; sc 140.6 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/741 = 34.8 -> OK
+   6.4 pandeo de chapa 3-2-3/1.5.1 p.73-74: fondo E4 s 333 / t 8 mm: sE = 0,9 m1 E (t/s)^2 = 0,9*4*69000*(8/333)^2 = 143.4; sc 134.4 N/mm2 vs sa = fp/(C Q) SM_R/SM_A = 175/(0,9*1.497)*198.2/741 = 34.8 -> OK
+   6.4 pandeo elastico del longitudinal 3-2-4/1.5.1 p.90 (long. cubierta E3 L60x40x4, l 1.0 m): Ia 76.6 cm4, A 25.4 cm2 -> sE = pi^2 E Ia/(A l^2) = 205 N/mm2 >= 1,2 sa = 1,2*34.8 = 41.7 N/mm2 (3-2-4/1.5.5 beta 1,2 pandeo global) -> OK [C1 impreso = 1000 da 10x el Euler fisico: se uso Euler fisico, conservador]
+   6.4 pandeo elastico del longitudinal 3-2-4/1.5.1 p.90 (long. fondo E3 T110x5+40x6, l 1.0 m): Ia 413.3 cm4, A 33.2 cm2 -> sE = pi^2 E Ia/(A l^2) = 849 N/mm2 >= 1,2 sa = 1,2*34.8 = 41.7 N/mm2 (3-2-4/1.5.5 beta 1,2 pandeo global) -> OK [C1 impreso = 1000 da 10x el Euler fisico: se uso Euler fisico, conservador]
 
 === S1 sala de maquinas #14: x = 7.0 m (cuaderna #14), zona E3; vista hacia proa (estribor a la derecha) ===
 Geometria casco.py (C0 v13): quilla z 0.085; pantoque y 2.623 z 0.976; trancanil y 3.000 z 2.458; astilla muerta 18.8 deg; tramo de fondo 2.770 m; tramo de costado 1.529 m
-chapa fondo | 5.5-10.0 | 81.2 | 320 | 1000 | 112.5 | 6.07 mm | 7 mm | +15 %
-      k 0.500; t_pres 6.07; 0,012s 3.84; t_min 4.00; fija: presion; sigma_a 0,9 sy
+chapa fondo | 5.5-10.0 | 117.1 | 320 | 1000 | 112.5 | 7.29 mm | 8 mm | +10 %
+      k 0.500; t_pres 7.29; 0,012s 3.84; t_min 4.00; fija: presion; sigma_a 0,9 sy
 chapa costado | 5.5-10.0 | 25.8 | 453 | 1000 | 68.8 | 6.21 mm | 7 mm | +13 %
-      s = tramo inclinado/4 (A3-171); 0,012s 5.44; hidro 6.21; slam 5.44; fija: presion
+      s = tramo inclinado/4 (A3-171); 0,012s 5.44; hidro 6.21; slam 5.61; fija: presion
 chapa cubierta | 5.5-10.0 | 11.4 | 400 | 1000 | 75.0 | 4.80 mm | 6 mm | +25 %
       0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)
-long. fondo | 5.5-10.0 | 81.2 | 320 | 1000 | 81.2 | SM 26.6 cm3 | T100x4+40x5 | +16 %
-      SM_req 26.6 <= SM_prov 30.9 cm3 (+16 %); alma hw/tw 23.8 <= 27.1; corte tw_req 3.78 <= 4 mm; w_ef 320 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 3.78
-long. costado | 5.5-10.0 | 23.9 | 453 | 1000 | 62.5 | SM 14.4 cm3 | T60x4+40x5 | +10 %
-      SM_req 14.4 <= SM_prov 15.8 cm3 (+10 %); alma hw/tw 13.8 <= 36.3; corte tw_req 2.72 <= 4 mm; w_ef 420 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: cuadernas 1.0 m; el mas bajo (y 1.24-1.38 m) se adopta para los 3 de la banda
+long. fondo | 5.5-10.0 | 117.1 | 320 | 1000 | 81.2 | SM 38.4 cm3 | T110x5+40x6 | +11 %
+      SM_req 38.4 <= SM_prov 42.5 cm3 (+11 %); alma hw/tw 20.8 <= 27.1; corte tw_req 4.99 <= 5 mm; w_ef 320 mm; mat 5083-H116 sy_w 125; ala saliente 2.9 <= 13.0; fija la luz: separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 4.99
+long. costado | 5.5-10.0 | 34.5 | 453 | 1000 | 75.0 | SM 17.4 cm3 | T70x4+40x5 | +11 %
+      SM_req 17.4 <= SM_prov 19.3 cm3 (+11 %); alma hw/tw 16.2 <= 36.3; corte tw_req 3.34 <= 4 mm; w_ef 420 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: cuadernas 1.0 m; el mas bajo (y 1.24-1.38 m) se adopta para los 3 de la banda
 long. cubierta | 5.5-10.0 | 11.4 | 400 | 1000 | 38.0 | SM 10.0 cm3 | L60x40x4 | +36 %
       SM_req 10.0 <= SM_prov 13.6 cm3 (+36 %); alma hw/tw 14.0 <= 33.0; corte tw_req 1.22 <= 4 mm; w_ef 360 mm; mat 6082-T6 sy_w 115; fija la luz: cuadernas/baos 1.0 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)
-varenga (piso) | 5.5-10.0 | 81.2 | 1000 | 1238 | 100.0 | SM 103.7 cm3 | T160x6+100x5 | +16 %
-      SM_req 103.7 <= SM_prov 120.1 cm3 (+16 %); alma hw/tw 25.8 <= 27.1; corte tw_req 5.99 <= 6 mm; w_ef 409 mm; mat 5083-H116 sy_w 125; ala saliente 9.4 <= 13.0; fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.24 m; I 1528 >= 276; tw req 5.99 (0,75 tau_yw)
-vagra de fondo | 5.5-10.0 | 81.2 | 900 | 1000 | 100.0 | SM 60.9 cm3 | T120x6+60x6 | +6 %
-      SM_req 60.9 <= SM_prov 64.5 cm3 (+6 %); alma hw/tw 19.0 <= 27.1; corte tw_req 5.92 <= 6 mm; w_ef 330 mm; mat 5083-H116 sy_w 125; ala saliente 4.5 <= 13.0; fija la luz: cuadernas 1.0 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
-cuaderna de costado | 5.5-10.0 | 19.9 | 1000 | 1813 | 75.0 | SM 72.6 cm3 | T140x4+80x5 | +8 %
-      SM_req 72.6 <= SM_prov 78.1 cm3 (+8 %); alma hw/tw 33.8 <= 36.3; corte tw_req 3.70 <= 4 mm; w_ef 598 mm; mat 5083-H116 sy_w 125; ala saliente 7.6 <= 13.0; fija la luz: pantoque (varenga) - trancanil/bao: 1.81 m (sin apoyos intermedios: los long. de costado son secundarios)
+varenga (piso) | 5.5-10.0 | 117.1 | 1000 | 1238 | 100.0 | SM 149.5 cm3 | T180x8+100x5 | +6 %
+      SM_req 149.5 <= SM_prov 159.0 cm3 (+6 %); alma hw/tw 21.9 <= 27.1; corte tw_req 7.65 <= 8 mm; w_ef 409 mm; mat 5083-H116 sy_w 125; ala saliente 9.2 <= 13.0; fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.24 m; I 2252 >= 399; tw req 7.65 (0,75 tau_yw)
+vagra de fondo | 5.5-10.0 | 117.1 | 900 | 1000 | 100.0 | SM 87.8 cm3 | T140x8+50x8 | +6 %
+      SM_req 87.8 <= SM_prov 93.0 cm3 (+6 %); alma hw/tw 16.5 <= 27.1; corte tw_req 7.38 <= 8 mm; w_ef 330 mm; mat 5083-H116 sy_w 125; ala saliente 2.6 <= 13.0; fija la luz: cuadernas 1.0 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado | 5.5-10.0 | 34.5 | 1000 | 1813 | 100.0 | SM 94.5 cm3 | T180x5+50x6 | +5 %
+      SM_req 94.5 <= SM_prov 99.7 cm3 (+5 %); alma hw/tw 34.8 <= 36.3; corte tw_req 4.98 <= 5 mm; w_ef 598 mm; mat 5083-H116 sy_w 125; ala saliente 3.8 <= 13.0; fija la luz: pantoque (varenga) - trancanil/bao: 1.81 m (sin apoyos intermedios: los long. de costado son secundarios)
 bao lateral | 5.5-10.0 | 11.4 | 1000 | 1500 | 93.8 | SM 22.8 cm3 | T80x4+40x6 | +11 %
       SM_req 22.8 <= SM_prov 25.3 cm3 (+11 %); alma hw/tw 18.5 <= 36.3; corte tw_req 3.20 <= 4 mm; w_ef 495 mm; mat 5083-H116 sy_w 125; ala saliente 3.0 <= 13.0; fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 80 mm
 bao central (3,2 m sin puntales) | 5.5-10.0 | 11.4 | 1000 | 3200 | 93.8 | SM 103.6 cm3 | T200x6+70x8 | +67 %
@@ -59,24 +59,24 @@ bao central (3,2 m sin puntales) | 5.5-10.0 | 11.4 | 1000 | 3200 | 93.8 | SM 103
 
 === S2 proa/slamming #30: x = 15.0 m (cuaderna #30), zona E5a; vista hacia proa (estribor a la derecha) ===
 Geometria casco.py (C0 v13): quilla z 0.076; pantoque y 1.218 z 0.728; trancanil y 2.686 z 2.651; astilla muerta 28.2 deg; tramo de fondo 1.382 m; tramo de costado 2.419 m
-chapa fondo | 14.0-16.0 | 81.2 | 360 | 500 | 125.0 | 6.04 mm | 7 mm | +16 %
-      k 0.433; t_pres 6.04; 0,012s 4.32; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy
-chapa costado | 14.0-16.0 | 26.6 | 606 | 500 | 68.8 | 7.27 mm | 8 mm | +10 %
-      s = tramo inclinado/4 (A3-171); 0,012s 7.27; hidro 7.27; slam 7.27; fija: rigidez 0,012 s
+chapa fondo | 14.0-16.0 | 117.1 | 360 | 500 | 125.0 | 7.26 mm | 8 mm | +10 %
+      k 0.433; t_pres 7.26; 0,012s 4.32; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy
+chapa costado | 14.0-16.0 | 59.2 | 606 | 500 | 112.5 | 7.71 mm | 8 mm | +4 %
+      s = tramo inclinado/4 (A3-171); 0,012s 7.27; hidro 7.27; slam 7.71; fija: presion
 chapa cubierta | 14.0-16.0 | 11.4 | 400 | 500 | 75.0 | 4.80 mm | 6 mm | +25 %
       0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)
-long. fondo | 14.0-16.0 | 81.2 | 360 | 500 | 74.8 | SM 8.2 cm3 | L60x40x4 | +70 %
-      SM_req 8.2 <= SM_prov 13.8 cm3 (+70 %); alma hw/tw 14.0 <= 24.7; corte tw_req 3.93 <= 4 mm; w_ef 360 mm; mat 6082-T6 sy_w 115; fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 3.93
-long. costado | 14.0-16.0 | 38.0 | 606 | 500 | 69.0 | SM 6.9 cm3 | FB60x6 | +20 %
-      SM_req 6.9 <= SM_prov 8.3 cm3 (+20 %); alma hw/tw 10.0 <= 11.8; corte tw_req 2.89 <= 6 mm; w_ef 480 mm; mat 6082-T6 sy_w 115; fija la luz: cuadernas 0.5 m; el mas bajo (y 1.19-1.29 m) se adopta para los 3 de la banda
+long. fondo | 14.0-16.0 | 117.1 | 360 | 500 | 81.2 | SM 10.8 cm3 | T80x4+40x5 | +115 %
+      SM_req 10.8 <= SM_prov 23.3 cm3 (+115 %); alma hw/tw 18.8 <= 27.1; corte tw_req 3.90 <= 4 mm; w_ef 360 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 3.90
+long. costado | 14.0-16.0 | 59.2 | 606 | 500 | 75.0 | SM 9.9 cm3 | T70x4+40x5 | +98 %
+      SM_req 9.9 <= SM_prov 19.7 cm3 (+98 %); alma hw/tw 16.2 <= 36.3; corte tw_req 3.82 <= 4 mm; w_ef 480 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: cuadernas 0.5 m; el mas bajo (y 1.19-1.29 m) se adopta para los 3 de la banda
 long. cubierta | 14.0-16.0 | 11.4 | 400 | 500 | 38.0 | SM 2.5 cm3 | FB40x5 | +27 %
       SM_req 2.5 <= SM_prov 3.2 cm3 (+27 %); alma hw/tw 8.0 <= 11.8; corte tw_req 0.86 <= 5 mm; w_ef 360 mm; mat 6082-T6 sy_w 115; fija la luz: cuadernas/baos 0.5 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)
-varenga (piso) | 14.0-16.0 | 81.2 | 500 | 863 | 100.0 | SM 25.2 cm3 | T90x4+40x5 | +6 %
-      SM_req 25.2 <= SM_prov 26.7 cm3 (+6 %); alma hw/tw 21.2 <= 27.1; corte tw_req 3.81 <= 4 mm; w_ef 285 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 0.86 m; I 214 >= 47; tw req 3.81 (0,75 tau_yw)
-vagra de fondo | 14.0-16.0 | 81.2 | 900 | 500 | 100.0 | SM 15.2 cm3 | T90x4+40x5 | +71 %
-      SM_req 15.2 <= SM_prov 26.0 cm3 (+71 %); alma hw/tw 21.2 <= 27.1; corte tw_req 3.97 <= 4 mm; w_ef 165 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
-cuaderna de costado | 14.0-16.0 | 38.0 | 500 | 2423 | 100.0 | SM 92.8 cm3 | T180x5+50x6 | +8 %
-      SM_req 92.8 <= SM_prov 99.9 cm3 (+8 %); alma hw/tw 34.8 <= 36.3; corte tw_req 3.66 <= 5 mm; w_ef 500 mm; mat 5083-H116 sy_w 125; ala saliente 3.8 <= 13.0; fija la luz: pantoque (varenga) - trancanil/bao: 2.42 m (sin apoyos intermedios: los long. de costado son secundarios)
+varenga (piso) | 14.0-16.0 | 117.1 | 500 | 863 | 100.0 | SM 36.3 cm3 | T100x5+50x5 | +6 %
+      SM_req 36.3 <= SM_prov 38.7 cm3 (+6 %); alma hw/tw 19.0 <= 27.1; corte tw_req 4.91 <= 5 mm; w_ef 285 mm; mat 5083-H116 sy_w 125; ala saliente 4.5 <= 13.0; fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 0.86 m; I 338 >= 68; tw req 4.91 (0,75 tau_yw)
+vagra de fondo | 14.0-16.0 | 117.1 | 900 | 500 | 100.0 | SM 22.0 cm3 | T90x6+40x5 | +38 %
+      SM_req 22.0 <= SM_prov 30.3 cm3 (+38 %); alma hw/tw 14.2 <= 27.1; corte tw_req 5.73 <= 6 mm; w_ef 165 mm; mat 5083-H116 sy_w 125; ala saliente 3.4 <= 13.0; fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado | 14.0-16.0 | 59.2 | 500 | 2423 | 100.0 | SM 144.6 cm3 | T200x6+60x8 | +9 %
+      SM_req 144.6 <= SM_prov 158.3 cm3 (+9 %); alma hw/tw 32.0 <= 36.3; corte tw_req 5.17 <= 6 mm; w_ef 500 mm; mat 5083-H116 sy_w 125; ala saliente 3.4 <= 13.0; fija la luz: pantoque (varenga) - trancanil/bao: 2.42 m (sin apoyos intermedios: los long. de costado son secundarios)
 bao lateral | 14.0-16.0 | 11.4 | 500 | 1500 | 93.8 | SM 11.4 cm3 | T60x4+40x5 | +37 %
       SM_req 11.4 <= SM_prov 15.6 cm3 (+37 %); alma hw/tw 13.8 <= 36.3; corte tw_req 2.15 <= 4 mm; w_ef 495 mm; mat 5083-H116 sy_w 125; ala saliente 3.6 <= 13.0; fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 60 mm
 bao central (3,2 m sin puntales) | 14.0-16.0 | 11.4 | 500 | 3200 | 93.8 | SM 51.8 cm3 | T120x4+60x6 | +11 %
@@ -96,7 +96,7 @@ bao central (3,2 m sin puntales) | 14.0-16.0 | 11.4 | 500 | 3200 | 93.8 | SM 51.
     LC5  cubierta y 2.00 z 2.651
     LC6  cubierta y 2.40 z 2.651
 
-   Con n_cg techo (escenario C, 2,70 g): p fondo 122,5 kN/m2 (+53 %): espesores de fondo E3 +1 mm (8 mm), E5 8 mm; longitudinales/varengas +25-45 % de SM (ver c3_abs_pesos.csv: casco 9,39 t).
+   Con n_cg tope (escenario C, 2.68 g): p fondo 123.2 kN/m2 (+5 % vs base 2.50 g 117.1); ver c3_abs_pesos.csv.
 
 -- 6.1 Material (consigna) --
    3-1-2/1 p.12: la regla es para aluminio soldado segun Part 2 Cap.5 (NO esta en el texto: grados 5083-H116/H321, 5086, 5383, 6082-T6 son los de UR W25 [F57]); 3-1-2/Tabla 1-2 (grados de acero) NO aplican a aluminio ni a L < 61 m.
@@ -104,11 +104,11 @@ bao central (3,2 m sin puntales) | 14.0-16.0 | 11.4 | 500 | 3200 | 93.8 | SM 51.
    Temperatura: 3-2-12/7.15 p.180: >= 66 C solo aleaciones y metales de aporte designados (consistente con A4-144: < 65 C sostenida; aislar escape y cercanias del motor).
 
 -- 6.3 Continuidad (3-1-2/5.1 p.14; 3-2-5/1.1; 3-2-6/1.1) --
-   chapa fondo           : E1:6.0  E2:6.0  E3:7.0  E4:7.0  E5a:7.0  E5b:7.0  E6:10.0
+   chapa fondo           : E1:7.0  E2:7.0  E3:8.0  E4:8.0  E5a:8.0  E5b:10.0  E6:12.0
    chapa costado         : E1:5.0  E2:5.0  E3:7.0  E4:8.0  E5a:8.0  E5b:8.0  E6:7.0
    chapa cubierta        : E1:5.0  E2:6.0  E3:6.0  E4:6.0  E5a:6.0  E5b:6.0  E6:5.0
-   varenga (piso)        : E1:T120x5+50x5  E2:T160x6+100x5  E3:T160x6+100x5  E4:T160x6+50x8  E5a:T90x4+40x5  E5b:T110x4+40x5  E6:T140x5+50x6
-   cuaderna de costado   : E1:T80x4+40x6  E2:T140x4+40x5  E3:T140x4+80x5  E4:T180x5+60x8  E5a:T180x5+50x6  E5b:T160x5+50x8  E6:T140x5+50x8
+   varenga (piso)        : E1:T140x5+60x6  E2:T200x8+50x8  E3:T180x8+100x5  E4:T200x8+50x6  E5a:T100x5+50x5  E5b:T120x5+50x5  E6:T140x6+60x8
+   cuaderna de costado   : E1:T110x4+40x5  E2:T160x5+40x5  E3:T180x5+50x6  E4:T200x6+100x5  E5a:T200x6+60x8  E5b:T220x6+60x5  E6:T160x6+100x5
    Cambios de escantillon: 3-1-2/5.1 pide cambios graduales, angulo maximo 45 deg respecto de la horizontal (longitud de transicion >= salto de altura/espesor); cambios de direccion <= 45 deg.
    Saltos mayores (a resolver con transicion en el plano): fondo E5b 7 mm -> E6 10 mm (salto 3 mm, longitud >= 3 mm: trivial; pero una soldadura a tope con salto > 3 mm lleva bisel 1:3 [NV norma de soldadura]); cuaderna de costado E4 T180x5+60x8 -> E5a T180x5+50x5 (mismo alma; ala 8 -> 5 mm: conica);
    varenga E4 T160x6+60x6 -> E5a T90x4+40x5 (salto de altura 70 mm: transicion >= 70 mm; coincide con BH4 (x 14,0) donde las varengas se interrumpen: continuidad por el mamparo).

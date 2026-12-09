@@ -17,6 +17,8 @@ def P(*a):
 def wcsv(fn, hdr, rows):
     w = csv.writer(open(os.path.join(OUT, fn), 'w', newline='', encoding='utf-8')); w.writerow(hdr); [w.writerow(r) for r in rows]
 NB, NT = R.ncg_limites()
+NCGs = lambda n: f'{n:.2f}'.replace('.', ',')
+KB = f'base {NCGs(NB)} g'; KT = f'tope {NCGs(NT)} g'
 G9 = 9.80665
 SYW5 = R.MAT['5083-H116']['syw']; SYW6 = R.MAT['6082-T6']['syw']
 RHO = 2660.0        # kg/m3 chapa 5083 (F58)
@@ -27,17 +29,17 @@ def SM_solo(p):
     """SM de un perfil T SIN chapa (viga desmontable): minimo entre ambas fibras [cm3]."""
     e = R.seccion(p, 0.0, 0.0); return min(e['SM_ala'], e['SM_chapa']), e
 resA = E.total(NB, 'uno')
-P('=' * 120); P('C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base', f'{NB:.3f} g (minimo de la regla), techo {NT:.3f} g.  Sin regresiones (R2 n/a).'); P('=' * 120)
+P('=' * 120); P('C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base', f'{NB:.3f} g (modo {R.NCG_MODO}; v14 = minimo 1,424 g), tope {NT:.3f} g.  Sin regresiones (R2 n/a).'); P('=' * 120)
 
 # ======================================================================================== 1. IZADO >= 2,5 t (A3-184 objecion 4)
 P('\n[1] IZADO >= 2,5 t POR CANCAMO (A3-184 obj. 4; A4-156(3) corregido).  Viga DESMONTABLE entre vagras de escotilla (y 0,45 y 1,75): luz 1,30 m, carga al centro')
 fac_b = 1 + 0.5*NB; fac_t = 1 + 0.5*NT
 izado = {}
-for lab, fac in (('base 1,42 g', fac_b), ('techo 2,70 g', fac_t), ('izado en puerto, factor 1,5 [EST]', 1.5)):
+for lab, fac in ((KB, fac_b), (KT, fac_t), ('izado en puerto, factor 1,5 [EST]', 1.5)):
     Pc = 2.5*G9*fac; M = Pc*1.30/4.0
     izado[lab] = (Pc, M)
     P(f"   {lab:36s}: P = 2,5 t x 9,80665 x {fac:.3f} = {Pc:5.1f} kN ; M = P L/4 = {M:5.2f} kN.m ; SM_req = 1000 M/sigma_a = {1000*M/(0.75*SYW5):5.0f} cm3 (sigma_a 0,75 syw = {0.75*SYW5:.1f}) / {1000*M/(0.60*SYW5):5.0f} cm3 (0,60 syw)")
-Pc, M = izado['base 1,42 g']
+Pc, M = izado[KB]
 def I_sec(hw, tw, bf, tf):
     """Doble T simetrica (alma hw x tw, 2 alas bf x tf): SM [cm3], masa [kg/m], I [mm4]."""
     I = tw*hw**3/12.0 + 2*(bf*tf**3/12.0 + bf*tf*((hw + tf)/2.0)**2); c = hw/2.0 + tf
@@ -57,19 +59,19 @@ for hw_, tw_, bf_, tf_ in itertools.product((160, 180, 200, 220, 240, 260, 300),
 hw_, tw_, bf_, tf_ = best[3]; VIGA = f"I{hw_ + 2*tf_}: alma {hw_}x{tw_} + 2 alas {bf_}x{tf_}"
 Af = bf_*tf_; If = tf_*bf_**3/12.0; scr = math.pi**2*R.E_AL*If/(Af*1300.0**2); sig = M*1e6/(best[0]*1e3)
 smt = I_sec(hw_, tw_, bf_, tf_)[0]
-P(f"   => VIGA DE IZADO ADOPTADA (doble T armada 5083-H116, la mas liviana con SM >= 1,10 x req): {VIGA} mm: SM {best[0]:.0f} cm3 (req {1000*M/(0.75*SYW5):.0f}; margen {(best[0]/(1000*M/(0.75*SYW5))-1)*100:+.0f} %) ; {best[1]:.1f} kg/m ; sigma {sig:.0f} N/mm2 ; sigma_cr ala {scr:.0f} (coef {scr/sig:.1f}) ; con techo (req {1000*izado['techo 2,70 g'][1]/(0.75*SYW5):.0f}) {'cumple' if best[0] >= 1000*izado['techo 2,70 g'][1]/(0.75*SYW5) else 'NO cumple'}")
+P(f"   => VIGA DE IZADO ADOPTADA (doble T armada 5083-H116, la mas liviana con SM >= 1,10 x req): {VIGA} mm: SM {best[0]:.0f} cm3 (req {1000*M/(0.75*SYW5):.0f}; margen {(best[0]/(1000*M/(0.75*SYW5))-1)*100:+.0f} %) ; {best[1]:.1f} kg/m ; sigma {sig:.0f} N/mm2 ; sigma_cr ala {scr:.0f} (coef {scr/sig:.1f}) ; con techo (req {1000*izado[KT][1]/(0.75*SYW5):.0f}) {'cumple' if best[0] >= 1000*izado[KT][1]/(0.75*SYW5) else 'NO cumple'}")
 best_t = None
 for hw_, tw_, bf_, tf_ in itertools.product((160, 180, 200, 220, 240, 260, 300), (6, 8), (80, 100, 120), (8, 10, 12)):
     sm, mk, I_ = I_sec(hw_, tw_, bf_, tf_)
-    if sm >= 1.05*1000*izado['techo 2,70 g'][1]/(0.75*SYW5) and hw_/tw_ <= R.esbeltez_alma('5083-H116', False) and ((bf_ - tw_)/2.0/tf_) <= R.lim_proporciones('ala', '5083-H116', 0.75*SYW5):
+    if sm >= 1.05*1000*izado[KT][1]/(0.75*SYW5) and hw_/tw_ <= R.esbeltez_alma('5083-H116', False) and ((bf_ - tw_)/2.0/tf_) <= R.lim_proporciones('ala', '5083-H116', 0.75*SYW5):
         if best_t is None or mk < best_t[1]: best_t = (sm, mk, (hw_, tw_, bf_, tf_))
-P(f"   Alternativa si Ana elige el techo 2,70 g (req 200 cm3, margen 5 %): alma {best_t[2][0]}x{best_t[2][1]} + 2 alas {best_t[2][2]}x{best_t[2][3]}: SM {best_t[0]:.0f} cm3, {best_t[1]:.1f} kg/m")
+P(f"   Alternativa con el tope {NT:.2f} g de la regla (margen 5 %): alma {best_t[2][0]}x{best_t[2][1]} + 2 alas {best_t[2][2]}x{best_t[2][3]}: SM {best_t[0]:.0f} cm3, {best_t[1]:.1f} kg/m")
 eV = dict(masa_kgm=best[1])
 # cancamo (orejeta) [EST/PH]: chapa 2 x 8 mm (16 mm), ancho 110, agujero 36 (pasador 32)
 t_pe, b_pe, d_h = 16.0, 110.0, 36.0
 sig_pe = Pc*1e3/((b_pe-d_h)*t_pe); brg = Pc*1e3/(32.0*t_pe)
-w_pe = 8.0; sig_w = Pc*1e3/(0.7*w_pe*2*120.0)
-P(f"   Cancamo (orejeta 2x8 mm 5083, ancho {b_pe:.0f}, agujero {d_h:.0f}): traccion neta {sig_pe:.0f} N/mm2 (<= 0,6 syw {0.6*SYW5:.0f}); aplastamiento {brg:.0f} N/mm2 (<= syu 215); soldadura a la viga: 2 x 120 mm, w {w_pe:.0f} mm -> tau garganta {sig_w:.0f} N/mm2 (<= 0,5 tau_yw {0.5*SYW5/math.sqrt(3):.0f})  [EST: la regla no trata cancamos de izado]")
+w_pe = 8.0; L_w = 150.0; sig_w = Pc*1e3/(0.7*w_pe*2*L_w)    # v14.1: base de orejeta 150 mm (v14: 120 mm; con 2,25 de factor la garganta daba 41 > 36 N/mm2)
+P(f"   Cancamo (orejeta 2x8 mm 5083, ancho {b_pe:.0f}, agujero {d_h:.0f}): traccion neta {sig_pe:.0f} N/mm2 (<= 0,6 syw {0.6*SYW5:.0f}); aplastamiento {brg:.0f} N/mm2 (<= syu 215); soldadura a la viga: 2 x {L_w:.0f} mm (base de orejeta ampliada), w {w_pe:.0f} mm -> tau garganta {sig_w:.0f} N/mm2 (<= 0,5 tau_yw {0.5*SYW5/math.sqrt(3):.0f})  [EST: la regla no trata cancamos de izado]")
 # vagra de escotilla (coaming-viga) y 0,45 / 1,75: luz 2,0 m (BH2 x 5,5 -> frente de casilla x 7,5), cargas 21 kN en x 6,0 y 7,0 (A3-173)
 R_ap = Pc/2.0; M_h = R_ap*(1.5/2.0)*0.5 + R_ap*(0.5/2.0)*0.0; M_h = max(R_ap*(1.5/2.0 + 0.5/2.0)*0.5, R_ap*(1.5/2.0 + 0.5/2.0)*0.5)    # dos cargas de 21 kN a 0,5 y 1,5 m de los apoyos: R = 21 kN, M(x=0,5) = 10,5 kN.m
 Hc = Tprof('T200x6+80x8'); eh = R.seccion(Hc, 6.0, 750.0)
@@ -121,7 +123,7 @@ hy = {5.5: (0.260, 0.123), 6.0: (0.272, 0.132), 6.5: (0.283, 0.141), 7.0: (0.294
 xs = sorted(hy)
 DZ_MOT = 0.03     # v14 (A3-190, A4-175): el motor y su bancada suben 0,03 m (brida z 0,8688 -> 0,8988): la altura de vagra sobre el forro sube 0,03 m
 def h_vag(x, k): return DZ_MOT + float(np.interp(x, xs, [hy[v][k] for v in xs]))
-casos = {'base 1,42 g': NB, 'techo 2,70 g': NT}
+casos = {KB: NB, KT: NT}
 P(f"   Peso {Wl} kN/linea; par {par_F:.1f} kN por vagra [PH brazo 0,90]; BU a 1,0 m (0,5 m junto a BH2/BH3): luz de flexion l (A3-171); 2 apoyos del motor por vagra, o 1 apoyo equivalente (caso extremo, falta plano D16 MH).")
 est = [(5.75, 0.5), (6.5, 1.0), (7.5, 1.0), (8.5, 1.0), (9.5, 1.0)]
 BANC = dict(int=('T', 6, 80, 8), ext=('T', 6, 80, 8))      # [alma 6, ala 80x8] sobre h(x) variable
@@ -176,11 +178,11 @@ P('\n[4] LINEA DE EJES v14 (A3-192/194: ejes paralelos y +-1,10, hub (1,300; 1,1
 t_f2 = resA['adopt'][('fondo', 'E2')]
 d_tub = 0.150   # m diametro externo de bocina [PH: eje 105 + camisa + holgura]
 dbl = 0.50*0.50*8.0e-3*RHO                  # doblador 500x500x8 por bocina
-VL9 = (2*E.geo(3.66)['slB'])*(resA['adopt'][('fl', 'E2')][0])
+VL9 = (2*E.geo(4.0)['slB'])*(resA['adopt'][('fl', 'E2')][0])
 vl_ref = 2*E.geo(4.5)['slB']*(Tprof('T200x8+80x10')['H']*0.008 + 0.080*0.010)*RHO/1e0*0.0 + 0.0
 kg_vl_new = R.seccion(Tprof('T200x8+80x10'), 6.0, 400.0)['masa_kgm']
-d_VL9 = 2*E.geo(3.66)['slB']*(kg_vl_new - resA['adopt'][('fl', 'E2')][0])*0.5      # refuerzo a mitad de varenga (zona de la bocina, +-y 0,5 de 1,10), por banda
-P(f"   (a) Pasacasco/bocina v14 x 3,66 y +-1,10 z 0,53 (E2, forro {t_f2:.0f} mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = {dbl:.1f} kg c/u + varenga VL #9 reforzada (T200x8+80x10 {kg_vl_new:.1f} kg/m vs {resA['adopt'][('fl','E2')][0]:.2f}) tramo y 0,6-1,6: {d_VL9:.1f} kg [PH geometria; la varenga debe pasar por vagras de bancada]")
+d_VL9 = 2*E.geo(4.0)['slB']*(kg_vl_new - resA['adopt'][('fl', 'E2')][0])*0.5      # refuerzo a mitad de varenga (zona de la bocina, +-y 0,5 de 1,10), por banda
+P(f"   (a) Pasacasco/bocina v14 x 3,66 y +-1,10 z 0,53 (E2, forro {t_f2:.0f} mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = {dbl:.1f} kg c/u + varenga local VL #8 (x 4,0; A3-199b, ratificada por A4-185; sin cuaderna local #9) reforzada (T200x8+80x10 {kg_vl_new:.1f} kg/m vs {resA['adopt'][('fl','E2')][0]:.2f}) tramo y 0,6-1,6: {d_VL9:.1f} kg [PH geometria; la varenga debe pasar por vagras de bancada]")
 # (b) prensaestopa BH2 (z 0,698)
 bh2_ring = 2*(0.35*0.35 - math.pi/4*0.15**2)*(0.010*RHO)          # doble anillo 350x350 e=10 (ambas caras) por linea
 P(f"   (b) Prensaestopa en BH2 (x 5,5; y +-1,10; z 0,77 v14): BH2 chapa 5 mm; paso con doble anillo 350x350x10 (ambas caras, soldadura 0,38 DC tp 5 -> w 3,5-4) = {bh2_ring:.1f} kg c/u; el paso NO reduce el mamparo (agujero 0,15 m << s 0,40 entre refuerzos; refuerzo vertical se desvia alrededor). Prueba de estanqueidad 3-7-1 item 11a.")
@@ -201,7 +203,7 @@ dep = z_f + 0.32     # v14: la punta de pala baja a z = hub 0,230 - 0,50 = -0,27
 m_skeg = 2*(1.2*dep*0.010*RHO)*1.2
 P(f"   (d) Zapata/skeg bajo cada helice [PH, A3]: forro en y 1,10 z {z_f:.2f} m; para proteger la punta (z -0,46) la zapata baja hasta z -0,50: profundidad {dep:.2f} m x largo 1,2 m x 10 mm (+20 % rigidizadores) = {m_skeg/2:.0f} kg c/u. [EST fuerte: sin dibujo de A3]")
 m_P1b = 2*(dbl + d_VL9) + 2*bh2_ring + m_arb + m_skeg
-P(f"   Masa local P1b (2 lineas): bocina+VL9 {2*(dbl+d_VL9):.0f} + BH2 {2*bh2_ring:.0f} + arbotante {m_arb:.0f} + zapatas {m_skeg:.0f} = {m_P1b:.0f} kg  (rango bajo-alto, ver tabla de piezas)")
+P(f"   Masa local P1b (2 lineas): bocina+VL #8 {2*(dbl+d_VL9):.0f} + BH2 {2*bh2_ring:.0f} + arbotante {m_arb:.0f} + zapatas {m_skeg:.0f} = {m_P1b:.0f} kg  (rango bajo-alto, ver tabla de piezas)")
 P("   Efecto P1b sobre escantillones: ninguno en chapa/refuerzos generales (el casco no cambia); cambian: bancadas con motor casi horizontal (calzas 0,015 m: ya incluidas), huella 2,90 m, bocina x 3,66 (v14; v13 4,416), prensaestopa z 0,77 (v14; v13 0,698): sin efecto estructural salvo posicion de los refuerzos locales.")
 
 # ======================================================================================== 4b. TUNEL DE HELICE COMO ESTRUCTURA (v14, A4-182)
@@ -283,24 +285,29 @@ def w_req(tp, C, sl=1.0, thin=False):
 def redond(w): return math.ceil(w*2 - 1e-9)/2.0
 adopt = resA['adopt']
 tp_f = {z[0]: adopt[('fondo', z[0])] for z in E.ZONAS}
+def tw_(k, z): return adopt[(k, z)][1]['tw']          # espesor de alma del perfil adoptado (v14.1: los perfiles cambian con n_cg)
+TPQ = [q for q in resA['tq'] if q['clase'] == 'tanque chapa paredes'][0]['adopt']        # espesor de pared de tanque adoptado
+tp_U4 = min(tw_('fl', 'E3'), tp_f['E3']); tp_U6 = min(tw_('vg', 'E3'), tp_f['E3']); tp_U7 = min(tw_('fl', 'E3'), tw_('vg', 'E3'))
+tp_U5 = max(min(tw_('fl', z), tp_f[z]) for z in ('E1', 'E2', 'E5a', 'E5b', 'E6'))
+tp_U3 = max(min(tw_('lf', z), tp_f[z]) for z in ('E1', 'E2')) if True else 6
 J = []   # (id, union, miembros, tp, C, DC, nota/regla)
 def J_(i, un, mi, tp, C, dc, ref, nota='', adop='doble continuo (DC)'):
     w = redond(w_req(tp, C)); J.append(dict(id=i, union=un, miembros=mi, tp=tp, C=C, DC=dc, w=w, a=round(0.7*w, 2), ref=ref, nota=nota, adop=adop))
 J_('U1', 'refuerzo longitudinal de fondo a forro, proa L/4 (x >= 14,2; V 21 kn <= 25)', 'T/L/FB 4 mm a forro 7 mm', 4, 0.18, True, '3-2-13/Tabla 1 Longitudinals to Shell, bottom & side fwd L/4 V<=25: 0.18 DC', 'DC en todo el largo (zona de slamming)')
-J_('U2', 'refuerzo longitudinal a forro, resto del casco (elsewhere): fondo y costado', 'T/L/FB 4 mm a forro 6-7 mm', 4, 0.14, False, '3-2-13/Tabla 1 Longitudinals to Shell elsewhere: 0.14 (intermitente permitido por la tabla)', 'se adopta DC: la presion de slamming de fondo es la misma en toda la eslora (80,3 kPa) y 1.3.3 exige DC en los extremos y en cada transversal (longitud = altura del longitudinal)')
+J_('U2', 'refuerzo longitudinal a forro, resto del casco (elsewhere): fondo y costado', 'T/L/FB 4 mm a forro 6-7 mm', 4, 0.14, False, '3-2-13/Tabla 1 Longitudinals to Shell elsewhere: 0.14 (intermitente permitido por la tabla)', 'se adopta DC: la presion de slamming de fondo es la misma en toda la eslora (v14.1: presion de slamming de fondo) y 1.3.3 exige DC en los extremos y en cada transversal (longitud = altura del longitudinal)')
 J_('U3', 'refuerzo longitudinal a forro en zona de helices/arbotante (x <= 2,5)', 'FB60x6 / T a forro 6 mm', 6, 0.25, True, '3-2-13/Tabla 1 Longitudinals to Shell, in way of propellers and shaft struts: 0.25 DC', '')
-J_('U4', 'varenga (piso) a forro, sala de maquinas (E3)', 'varenga 6 mm a forro 7 mm', 6, 0.20, False, '3-2-13/Tabla 1 Floors... to Shell, In machinery space: 0.20', 'DC adoptado (continuo) por slamming y bancada')
-J_('U5', 'varenga a forro, proa L/4 y zona de helices', 'varenga 4-6 mm a forro 7 mm', 5, 0.25, True, '3-2-13/Tabla 1 Floors... to Shell: at bottom fwd L/4 0.18 DC / in way of propellers 0.25 DC', 'se usa 0.25 DC (cota)')
-J_('U6', 'vagra de fondo (LF2, LF5, quillote) a forro, resto', 'vagra 5 mm a forro 7 mm', 5, 0.16, False, '3-2-13/Tabla 1 Floors/Bottom Long. Girders to Shell, elsewhere: 0.16', 'DC adoptado')
-J_('U7', 'varenga a vagra de fondo y vagra a mamparo/bulcarcama (bottom girders)', 'varenga 6 mm a vagra 5 mm', 5, 0.30, True, '3-2-13/Tabla 1 Floors and Bottom Transv. to Bottom Girders 0.30 DC; Girders to Bulkheads and Deep Transv. 0.30 DC', '')
-J_('U8', 'bancada (vagra de bancada) a forro y a ala (engine foundations to plating and face bar)', 'alma 6 mm a forro 7 mm / a ala 8 mm', 6, 0.50, True, '3-2-13/Tabla 1 Engine Foundations to Plating and Face Bar: 0.50 DC', 'cordon DC en TODA la longitud')
+J_('U4', 'varenga (piso) a forro, sala de maquinas (E3)', f"varenga {tw_('fl','E3')} mm a forro {tp_f['E3']:.0f} mm", tp_U4, 0.20, False, '3-2-13/Tabla 1 Floors... to Shell, In machinery space: 0.20', 'DC adoptado (continuo) por slamming y bancada')
+J_('U5', 'varenga a forro, proa L/4 y zona de helices', f'varenga (alma max {tp_U5} mm) a forro {min(tp_f.values()):.0f}-{max(tp_f.values()):.0f} mm', tp_U5, 0.25, True, '3-2-13/Tabla 1 Floors... to Shell: at bottom fwd L/4 0.18 DC / in way of propellers 0.25 DC', 'se usa 0.25 DC (cota)')
+J_('U6', 'vagra de fondo (LF2, LF5, quillote) a forro, resto', f"vagra {tw_('vg','E3')} mm a forro {tp_f['E3']:.0f} mm", tp_U6, 0.16, False, '3-2-13/Tabla 1 Floors/Bottom Long. Girders to Shell, elsewhere: 0.16', 'DC adoptado')
+J_('U7', 'varenga a vagra de fondo y vagra a mamparo/bulcarcama (bottom girders)', f"varenga {tw_('fl','E3')} mm a vagra {tw_('vg','E3')} mm", tp_U7, 0.30, True, '3-2-13/Tabla 1 Floors and Bottom Transv. to Bottom Girders 0.30 DC; Girders to Bulkheads and Deep Transv. 0.30 DC', '')
+J_('U8', 'bancada (vagra de bancada) a forro y a ala (engine foundations to plating and face bar)', 'alma 8 mm (adoptada) a forro 8 mm / a ala 10 mm', 8, 0.50, True, '3-2-13/Tabla 1 Engine Foundations to Plating and Face Bar: 0.50 DC', 'cordon DC en TODA la longitud')
 J_('U9', 'extremos de miembros (end attachments): cuaderna a vagra/BU, cartelas, collares', 'miembro 4-6 mm', 5, 0.50, True, '3-2-13/Tabla 1 End Attachments 0.50 DC; 1.11.2 longitud >= profundidad del miembro y >= 0,125 luz o 100 mm', 'collar: soldadura continua en todo el contorno')
 J_('U10', 'cuaderna de costado a forro, proa L/4 / resto', 'T 4-5 mm a forro 8 mm / 7 mm', 5, 0.18, True, '3-2-13/Tabla 1 Longitudinals to Shell (incl. frames on transversely framed craft): fwd L/4 V<=25 0.18 DC; elsewhere 0.14', 'resto: 0.14 -> w 3,5 igual')
 J_('U11', 'baos y longitudinales de cubierta a cubierta (interior, fuera de tanque)', 'bao 4-6 mm a cubierta 6 mm', 5, 0.14, False, '3-2-13/Tabla 1 Beams, Longitudinals and Stiffeners to Deck: 0.14; 1.5 s/l; 1.9 l >= 65 mm (tp < 7), no soldado <= 32 tp; tp < 7 mm: ESCALONADO; 1.3.3 par enfrentado en cada transversal', 'unico caso con intermitente: l 65 / paso s 130 mm (s/l = 2): w = 5 x 0,14 x 2 + 1,5 = 2,9 -> 3,5 mm (minimo); DC en extremos y cruces', adop='intermitente escalonado l 65 - s 130 (s/l 2), DC en extremos y en cada transversal')
 J_('U12', 'vagra de cubierta / bao central / vagra de escotilla a cubierta', 'alma 6 mm a cubierta 6 mm', 6, 0.16, False, '3-2-13/Tabla 1 Side, Deck and Bulkhead Girders... To Deck and Bulkheads Clear of Tanks 0.16 (en tanque 0.18 DC)', 'DC adoptado')
 J_('U13', 'refuerzo de mamparo estanco (BH1-BH5) a la chapa del mamparo', 'L60x40x4 / T a chapa 5 mm', 4, 0.14, False, '3-2-13/Tabla 1 Beams, Longitudinals and Stiffeners To Watertight Bulkheads 0.14; extremos DC 1.11.2', 'extremos DC en longitud >= altura del miembro')
 J_('U14', 'mamparo estanco / perimetro al forro y a cubierta (BH1-BH5)', 'chapa 5 mm a forro 7 mm', 5, 0.38, True, '3-2-13/Tabla 1 Bulkheads: Watertight, weathertight or exposed 0.38 DC', 'DC perimetral; prueba 3-7-1 item 11a')
-J_('U15', 'tanque integral: pared al forro/cubierta/mamparos', 'pared 6 mm a forro 7 mm', 6, 0.40, True, '3-2-13/Tabla 1 Bulkheads and Tank Boundaries: Tank 0.40 DC', 'prueba hidrostatica 3-7-1')
+J_('U15', 'tanque integral: pared al forro/cubierta/mamparos', f'pared {TPQ:.0f} mm a forro {tp_f["E1"]:.0f}-{tp_f["E2"]:.0f} mm', TPQ, 0.40, True, '3-2-13/Tabla 1 Bulkheads and Tank Boundaries: Tank 0.40 DC', 'prueba hidrostatica 3-7-1')
 J_('U16', 'refuerzo de pared de tanque / mamparo de tanque', 'T80x4 a pared 6 mm', 4, 0.14, False, '3-2-13/Tabla 1 Beams... To Tank Boundaries and House Fronts 0.14', 'DC adoptado por estanqueidad')
 J_('U17', 'cubierta-costado (periferia de cubierta, trancanil)', 'cubierta 6 mm a costado 7-8 mm / barra de trancanil', 6, 0.38, True, '3-2-13/Tabla 1 Deck Peripheries: weathertight / strength deck 0.38 DC', 'junta a tope con barra de trancanil (FB/extrusion) o filete DC con barra; DC')
 J_('U18', 'casilla a cubierta (paredes) y coamings/marco de escotilla a cubierta', 'pared 5 mm a cubierta 6 mm', 5, 0.38, True, '3-2-13/Tabla 1 Deck Peripheries weathertight 0.38 DC', 'frentes de casilla: refuerzos 0.14 con DC en extremos (1.11.2)')
@@ -358,16 +365,18 @@ m_collar = n_collar*(0.10*0.10*0.006*RHO)
 P(f"   Collares (3-2-6 / 3-1-2 Tabla 3B: abertura de longitudinal en cuaderna): {nint} cruces longitudinal-cuaderna x collar 100x100x6 mm = {m_collar:.0f} kg ; frames contados {nfr}")
 
 # ======================================================================================== 8. SENSIBILIDAD a n_cg
-P('\n[8] SENSIBILIDAD A n_cg (A3-184 punto 1; decide Ana).  Base fisica del n_cg')
-P(f"   Regla (3-2-2/1.1 p.58): n_cg >= minimo {NB:.3f} g (L 18,91 m < 24 m: interpolacion 2,0 g @12 m -> 1,0 g @24 m) y <= techo 1,39 + 0,256 V/sqrt(L) = {NT:.3f} g (V 22,24 kn) / {R.ncg_limites(V=21.0)[1]:.3f} g (V 21 kn). La formula de calculo de la regla (3-2-2/1.1.1 diseno temprano) da 0,16-0,29 g [REF reconstruida, A3-184]; Savitsky-Brown (A4-147) 0,96 g con Hs 4 m a 21 kn [REF, FUERA de rango Cv 1,52 < 2, sin R2/n]; RMS 0,275 g (Ord. 4-17 4.3.3.2) x pico Rayleigh 2-3,7 = 0,55-1,0 g [REF]. Mar: Hs > 3 m en < 1 % de los casos (boya RdlP, F-perfil operacional).")
-P("   => PROPUESTA A4: n_cg BASE = 1,42 g (minimo de la regla, que supera a TODAS las estimaciones fisicas: +40...+160 %), porque (i) la regla impone el minimo; (ii) el techo es un 'no mayor que', no un requisito; (iii) cubre Hs 4 m. El techo 2,70 g queda como sensibilidad (+0,77 t) y es lo que se adoptaria si la sociedad exigiera ensayo de aceleracion o si Ana prefiere margen. Intermedios 2,0 g (minimo de la regla a 12 m).")
+P('\n[8] SENSIBILIDAD A n_cg (v14.1, A4-185).  Base: servicio de la regla (3-2-2/Tabla 1)')
+_nmin = R.ncg_limites(modo='minimo')[0]; _nc = R.ncg_limites(modo='costero')[0]; _nl12 = R.ncg_limites(modo='fluvial_L12')[0]; _nf05 = R.ncg_formula(0.5)
+P(f"   Regla (3-2-2/1.1 p.58) para el diseno temprano: n_cg = N2 (12 h1/3/Bw + 1) tau (50 - beta_cg) Vm^2 Bw^2 / Delta [REC], con h1/3 de la Tabla 1 (alta velocidad 4 m; Coastal 2,5 m; Riverine 0,5 m; nota 1: no menor que L/12 = {R.LR/12:.2f} m), tau >= 4 deg, beta_cg {R.IN['beta_cg']} deg, Vm {R.IN['V_m']} kn, Bw {R.IN['Bw']} m, Delta {R.IN['Delta_t']*1000:.0f} kg; limites: n_cg >= {_nmin:.3f} g (L {R.LR:.2f} m < 24 m) y <= {NT:.3f} g (1,39 + 0,256 Vm/sqrt(L)).")
+P(f"   Formula: Riverine h 0,5 m -> {_nf05:.2f} g (< minimo: rige {_nmin:.3f} g = v14); Riverine con nota 1 (h = L/12 = {R.LR/12:.2f} m) -> {_nl12:.2f} g; COASTAL h 2,5 m -> {_nc:.3f} g; alta velocidad h 4 m -> {R.ncg_formula(4.0):.2f} g > tope -> {NT:.2f} g.")
+P(f"   => A4-185 (propuesta; v14 usaba el minimo 1,424 g, valido solo para servicio Riverine): n_cg BASE = {NB:.3f} g = servicio COSTERO (Coastal, h1/3 2,5 m): la lancha de practico opera en el mar abierto proximo a la boya de practico (Bahia Blanca, Rio de la Plata). El texto de la regla NO permite justificar un valor menor: la nota 1 de la Tabla 1 impone h1/3 >= L/12 aun para Riverine (1,71 g). Savitsky-Brown 0,96 g [REF, A4-147, fuera de rango] y RMS x pico 0,55-1,0 g [REF] quedan como orden de magnitud: la formula de la regla es la que gobierna. Peso Delta: la carga plena es la que rige (n_cg ~ 1/Delta, pero p ~ Delta (1 + n_cg) crece con Delta).")
 sens = []
-for lab, n in (('base (minimo regla)', NB), ('1,75 g', 1.75), ('2,00 g', 2.0), ('2,35 g', 2.35), ('techo (regla)', NT)):
+for lab, n in (('v14 minimo regla (Riverine) 1,42 g', _nmin), ('Riverine con L/12 (1,71 g)', _nl12), ('2,00 g', 2.0), ('COSTERO h 2,5 m (BASE v14.1)', _nc), ('tope regla (alta velocidad)', NT)):
     r = E.total(n, 'uno')
     d = {k: r['adopt'][(k, z)] for k in ('fondo',) for z in ('E3',)}
     sens.append((lab, n, r))
 P(f"   {'caso':22s} {'n_cg':>5s} {'p fondo':>8s}  fondo E1/E3/E5b/E6 [mm]   costado E3/E4/E5a  cubierta  baos central E3   varenga E3   casco modelado [t]   delta vs base [t]")
-mb0 = sens[0][2]['casco_kg']
+mb0 = sens[0][2]['casco_kg']   # referencia: v14 (n_cg 1,424)
 for lab, n, r in sens:
     a = r['adopt']
     P(f"   {lab:22s} {n:5.2f} {R.p_fondo_slam(n):8.1f}  {a[('fondo','E1')]:.0f}/{a[('fondo','E3')]:.0f}/{a[('fondo','E5b')]:.0f}/{a[('fondo','E6')]:.0f}            {a[('costado','E3')]:.0f}/{a[('costado','E4')]:.0f}/{a[('costado','E5a')]:.0f}        {a[('cubierta','E3')]:.0f}   {a[('bao_cen','E3')][1]['nom']:14s}  {a[('fl','E3')][1]['nom']:14s}  {r['casco_kg']/1000:6.2f}   {(r['casco_kg']-mb0)/1000:+.2f}")
@@ -375,7 +384,7 @@ wcsv('c3_sensibilidad_ncg.csv', ['caso', 'n_cg', 'p_fondo_kPa', 'fondo_E1', 'fon
      [[lab, f'{n:.3f}', f'{R.p_fondo_slam(n):.1f}'] + [f"{r['adopt'][(c, z)]:.0f}" for (c, z) in (('fondo', 'E1'), ('fondo', 'E3'), ('fondo', 'E5b'), ('fondo', 'E6'), ('costado', 'E3'), ('costado', 'E4'), ('costado', 'E5a'), ('cubierta', 'E3'))] + [r['adopt'][('fl', 'E3')][1]['nom'], f"{r['casco_kg']/1000:.3f}", f"{(r['casco_kg']-mb0)/1000:+.3f}"] for lab, n, r in sens])
 
 # ======================================================================================== 9. PESO ESTRUCTURAL REAL
-P('\n[9] PESO ESTRUCTURAL REAL (escenario A: n_cg 1,42 g, FD = FV = 1,0) = modelo por zonas SIN reserva/porcentajes + piezas no modeladas CALCULADAS')
+P(f'\n[9] PESO ESTRUCTURAL REAL (escenario A: n_cg base {NCGs(NB)} g, FD = FV = 1,0) = modelo por zonas SIN reserva/porcentajes + piezas no modeladas CALCULADAS')
 comp = dict(resA['comp'])
 base_modelo = sum(v for k, v in comp.items() if k not in ('bancadas_reserva_C38', 'accesorios_4pct', 'soldadura', 'arbotante_local'))
 P(f"   Modelo por zonas (planchaje, longitudinales, cuadernas, baos 3,2 m, mamparos, tanque, espejo, cartelas, roda, barra de pantoque, trancanil, sin reserva de bancadas, sin 4 % de accesorios, sin soldadura [EST 70 kg], sin arbotante_local [EST 8 kg]) = {base_modelo:.0f} kg")
@@ -385,9 +394,9 @@ items = [
  ('Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t', D_banc, D_banc_l, D_banc_h, '[3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla'),
  ('Vagras de cubierta y +-1,6 (netas de LC4)', m_vag, m_vag*0.6, m_vag*1.15, '[2] 3-2-4/1.3, sin credito de costados de casilla; bajo = con p interior 8,0 kPa'),
  ('Escotillas de motor 2x: marco + tapas - corte de cubierta - baos cortados', m_esc, m_esc*0.8, m_esc*1.25, '[5] 3-2-3/3-2-4'),
- ('Vigas de izado (4) + cancamos (4)', m_izado, m_izado*0.9, m_izado*1.2, '[1] SM_req 145 cm3 (doble T)'),
+ ('Vigas de izado (4) + cancamos (4)', m_izado, m_izado*0.9, m_izado*1.2, f"[1] SM_req {1000*M/(0.75*SYW5):.0f} cm3 (doble T), n_cg {NB:.2f} g"),
  ('Primarios verticales BH2 y BH3 (4 c/u)', m_prim2, m_prim2*0.8, m_prim2*1.3, '[6]'),
- ('Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2)', m_P1b, 0.5*m_P1b, 1.5*m_P1b, '[4] [EST/PH]'),
+ ('Apoyo de ejes P1b: bocina + VL #8, anillos BH2, arbotante (2), zapatas (2)', m_P1b, 0.5*m_P1b, 1.5*m_P1b, '[4] [EST/PH]'),
  ('Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante', m_tunel, m_tunel_l, m_tunel_h, '[4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14'),
  ('Soldadura: metal depositado (filetes + juntas a tope)', m_sold, 0.8*m_sold, 1.4*m_sold, '[7] 3-2-13 tamanos'),
  ('Collares y refuerzos de aberturas (cruces long.-cuaderna)', m_collar, 0.8*m_collar, 1.5*m_collar, '[7] 3-2-6'),
@@ -395,7 +404,7 @@ items = [
 tot_c = base_modelo + sum(i[1] for i in items); tot_l = base_modelo + sum(i[2] for i in items); tot_h = base_modelo + sum(i[3] for i in items)
 P(f"   {'pieza no modelada / ajuste':100s} {'central':>8s} {'bajo':>8s} {'alto':>8s} [kg]")
 for nm, c, l_, h_, b in items: P(f"   {nm:100s} {c:8.0f} {l_:8.0f} {h_:8.0f}   {b}")
-P(f"   {'CASCO ESTRUCTURAL REAL (n_cg 1,42 g)':100s} {tot_c:8.0f} {tot_l:8.0f} {tot_h:8.0f}  -> {tot_c/1000:.2f} t  [{tot_l/1000:.2f} ... {tot_h/1000:.2f}] t")
+P(f"   {'CASCO ESTRUCTURAL REAL (n_cg '+NCGs(NB)+' g)':100s} {tot_c:8.0f} {tot_l:8.0f} {tot_h:8.0f}  -> {tot_c/1000:.2f} t  [{tot_l/1000:.2f} ... {tot_h/1000:.2f}] t")
 # casilla
 cas = resA['casilla_kg']; frac = (m_sold + m_collar)/base_modelo
 cas_tot = cas*(1.0 + frac)
@@ -403,9 +412,9 @@ P(f"   CASILLA (paredes+techo 60 m2 [PH A3], Tabla 4 interpolada [NV], 5-6 mm): 
 P(f"   TOTAL casco + casilla = {(tot_c + cas_tot)/1000:.2f} t [{(tot_l + cas_tot)/1000:.2f} ... {(tot_h + cas_tot)/1000:.2f}] t ; banda C0 10,9-14,3 t (12,5 t, [EST/NV] ISO 12215-5 / A3): casco solo {'DENTRO' if tot_c/1000 >= 10.9 else 'BAJO'} la banda (-{10.9 - tot_c/1000:.1f} t del limite inferior)")
 # techo n_cg
 rC = E.total(NT, 'uno'); dC = (rC['casco_kg'] - resA['casco_kg'])
-P(f"   Con n_cg techo (2,70 g): + {dC:.0f} kg de modelo (planchaje/refuerzos) -> casco real {(tot_c + dC)/1000:.2f} t (banda 10,9-14,3: sigue BAJO)")
+P(f"   Con n_cg tope ({NT:.2f} g): + {dC:.0f} kg de modelo (planchaje/refuerzos) -> casco real {(tot_c + dC)/1000:.2f} t (banda 10,9-14,3: sigue BAJO)")
 P(f"   Lectura: el casco estructural REAL por regla ({tot_c/1000:.1f} t) queda ~{(12.5 - tot_c/1000):.1f} t bajo los 12,5 t de C0 (-{(1 - tot_c/1000/12.5)*100:.0f} %). La banda de C0 es [EST/NV] (sin regla); NO se rellena con peso: se registra el peso real + margenes con base fisica (arriba). La diferencia (de ~{(10.9 - tot_h/1000):.1f} a {(12.5 - tot_c/1000):.1f} t) debe ser absorbida por el control de pesos de C0 v14 (A3): equipos no modelados NO estructurales (piso/cielorraso de casilla, aislacion, tuberias, defensas, cabrestante) estan fuera de este valor.")
-wcsv('c3_cierre_pesos.csv', ['pieza', 'central_kg', 'bajo_kg', 'alto_kg', 'base'], [['MODELO POR ZONAS (sin reserva/porcentajes)', f'{base_modelo:.0f}', f'{base_modelo:.0f}', f'{base_modelo:.0f}', 'c3_abs_escantillones.py escenario A (n_cg 1,424; FD=FV=1)']] + [[n, f'{c:.0f}', f'{l_:.0f}', f'{h_:.0f}', b] for n, c, l_, h_, b in items] +
+wcsv('c3_cierre_pesos.csv', ['pieza', 'central_kg', 'bajo_kg', 'alto_kg', 'base'], [['MODELO POR ZONAS (sin reserva/porcentajes)', f'{base_modelo:.0f}', f'{base_modelo:.0f}', f'{base_modelo:.0f}', f'c3_abs_escantillones.py escenario A (n_cg {NB:.3f}; FD=FV=1)']] + [[n, f'{c:.0f}', f'{l_:.0f}', f'{h_:.0f}', b] for n, c, l_, h_, b in items] +
      [['CASCO ESTRUCTURAL REAL', f'{tot_c:.0f}', f'{tot_l:.0f}', f'{tot_h:.0f}', ''], ['CASILLA', f'{cas_tot:.0f}', f'{cas_tot:.0f}', f'{cas_tot:.0f}', 'modelo + soldadura/collares'], ['CASCO + CASILLA', f'{tot_c+cas_tot:.0f}', f'{tot_l+cas_tot:.0f}', f'{tot_h+cas_tot:.0f}', 'banda C0 10,9-14,3 t']])
 
 # ======================================================================================== 10. CENTROS (LCG/KG) aproximados de la estructura
@@ -420,7 +429,7 @@ mt = sum(m for _, _, m, _ in mz); xg = sum(x*m for _, x, m, _ in mz)/mt; zg = su
 P(f"   Centro del planchaje (x desde popa, z sobre linea base): x {xg:.2f} m ; z {zg:.2f} m (sin refuerzos: refuerzos y bancadas desplazan x hacia popa ~0,1-0,3 m y z hacia abajo ~0,05 m [EST]); ver c3_abs_pesos.csv")
 
 # ======================================================================================== 11. VALORES CANONICOS: perfiles por zona y comparacion con A3-185
-P('\n[11] ESCANTILLONES CANONICOS POR ZONA (n_cg 1,42 g; margen de seleccion SM >= 1,05) y diferencias con c3_185_miembros.csv de A3')
+P(f'\n[11] ESCANTILLONES CANONICOS POR ZONA (n_cg {NCGs(NB)} g; margen de seleccion SM >= 1,05) y diferencias con c3_185_miembros.csv de A3')
 import re
 A3M = {r['id']: r['escantillon'] for r in csv.DictReader(open(os.path.join(HERE, '..', 'agente3', 'salida_c3', 'c3_185_miembros.csv'), encoding='utf-8'))}
 zfr = {'E1': '#1', 'E2': '#6', 'E3': '#12', 'E4': '#22', 'E5a': '#29', 'E5b': '#33', 'E6': '#37'}
@@ -442,10 +451,10 @@ adic = []
 for (nm, x0, x1, l, hd, s_, w, b) in vag:
     smr = 83.3*pb*s_*l**2/(R.SIG_ST['cubierta_trans']*SYW5); smp = min(b[2]['SM_ala'], b[2]['SM_chapa'])
     adic.append([f'vagra de cubierta y +-1,6 {nm}', f'{l:.1f}', 'BH adyacentes (mamparos estancos)', f'{pb:.1f}', f'SM {smr:.0f} cm3', b[1]['nom'], f'{smp:.0f} cm3', f'{(smp/smr-1)*100:+.0f} %', '[alas > 8 mm: catalogo NV]'])
-adic.append(['viga de izado desmontable', '1.30', 'vagras/coaming de escotilla y 0,45 y 1,75', f'{izado["base 1,42 g"][0]:.1f} kN', f'SM {1000*izado["base 1,42 g"][1]/(0.75*SYW5):.0f} cm3', VIGA, f'{best[0]:.0f} cm3', f'{(best[0]/(1000*izado["base 1,42 g"][1]/(0.75*SYW5))-1)*100:+.0f} %', 'T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple'])
+adic.append(['viga de izado desmontable', '1.30', 'vagras/coaming de escotilla y 0,45 y 1,75', f'{izado[KB][0]:.1f} kN', f'SM {1000*izado[KB][1]/(0.75*SYW5):.0f} cm3', VIGA, f'{best[0]:.0f} cm3', f'{(best[0]/(1000*izado[KB][1]/(0.75*SYW5))-1)*100:+.0f} %', 'T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple'])
 adic.append(['vagra de escotilla (marco) y 0,45 / 1,75', '2.0', 'BH2 (x 5,5) - frente de casilla (x 7,5)', f'2 x {R_ap:.1f} kN', f'SM {1000*M_h/(0.75*SYW5):.0f} cm3', 'T200x6+80x8', f'{min(eh["SM_ala"], eh["SM_chapa"]):.0f} cm3', f'{(min(eh["SM_ala"], eh["SM_chapa"])/(1000*M_h/(0.75*SYW5))-1)*100:+.0f} %', ''])
-adic.append(['vagra de bancada interior y +-0,65 (BH2-BH3)', '0.5-1.0 (BU)', 'BU #12-#18, BH2, BH3', f'{worst[("techo 2,70 g", 1, "interior y 0,65")][5]:.1f} kN (techo, 1 apoyo)', f'SM {worst[("techo 2,70 g", 1, "interior y 0,65")][3]:.0f} cm3', 'T alma 8 + ala 100x10, h 0,26-0,33 m', f'>= {worst[("techo 2,70 g", 1, "interior y 0,65")][4]:.0f} cm3 (min. regla alma 6/ala 80x8)', f'{(worst[("techo 2,70 g", 1, "interior y 0,65")][0]-1)*100:+.0f} % (min. regla)', 'techo y 1 apoyo equivalente = peor caso'])
-adic.append(['vagra de bancada exterior y +-1,55 (BH2-BH3)', '0.5-1.0 (BU)', 'BU #12-#18, BH2, BH3', f'{worst[("techo 2,70 g", 1, "exterior y 1,55")][5]:.1f} kN (techo, 1 apoyo)', f'SM {worst[("techo 2,70 g", 1, "exterior y 1,55")][3]:.0f} cm3', 'T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76)', f'>= {worst[("techo 2,70 g", 1, "exterior y 1,55")][4]:.0f} cm3 (min. regla alma 6/ala 80x8)', f'{(worst[("techo 2,70 g", 1, "exterior y 1,55")][0]-1)*100:+.0f} % (min. regla)', 'SM calculado a h minima (x 6,5)'])
+adic.append(['vagra de bancada interior y +-0,65 (BH2-BH3)', '0.5-1.0 (BU)', 'BU #12-#18, BH2, BH3', f'{worst[(KT, 1, "interior y 0,65")][5]:.1f} kN (techo, 1 apoyo)', f'SM {worst[(KT, 1, "interior y 0,65")][3]:.0f} cm3', 'T alma 8 + ala 100x10, h 0,26-0,33 m', f'>= {worst[(KT, 1, "interior y 0,65")][4]:.0f} cm3 (min. regla alma 6/ala 80x8)', f'{(worst[(KT, 1, "interior y 0,65")][0]-1)*100:+.0f} % (min. regla)', 'techo y 1 apoyo equivalente = peor caso'])
+adic.append(['vagra de bancada exterior y +-1,55 (BH2-BH3)', '0.5-1.0 (BU)', 'BU #12-#18, BH2, BH3', f'{worst[(KT, 1, "exterior y 1,55")][5]:.1f} kN (techo, 1 apoyo)', f'SM {worst[(KT, 1, "exterior y 1,55")][3]:.0f} cm3', 'T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76)', f'>= {worst[(KT, 1, "exterior y 1,55")][4]:.0f} cm3 (min. regla alma 6/ala 80x8)', f'{(worst[(KT, 1, "exterior y 1,55")][0]-1)*100:+.0f} % (min. regla)', 'SM calculado a h minima (x 6,5)'])
 adic.append(['primario vertical BH3/BH2 exterior y +-1,55', f'{l_pr:.2f}', 'cubierta de mamparos - forro', f'p {p_pr:.1f} kPa + {R_bh3:.0f} kN axial', f'SM {SM_req_pr:.0f} cm3; interaccion <= 1', PR, f'{sel[1]:.0f} cm3', f'{(sel[1]/SM_req_pr-1)*100:+.0f} %', ''])
 adic.append(['primario vertical BH3/BH2 interior y +-0,65', f'{l_pr:.2f}', 'cubierta de mamparos - forro', f'p {p_pr:.1f} kPa', f'SM {SM_req_pr:.0f} cm3', PRi, f'{sel_i[1]:.0f} cm3', f'{(sel_i[1]/SM_req_pr-1)*100:+.0f} %', ''])
 adic.append(['pata unica del arbotante (cartela/zapata)', '0.51 (brazo)', 'forro V 16,8 deg + cuaderna local #3,5 + BH1', f'F {F_un:.1f} kN (perdida de 1 pala) x 0,508 m', f'Z {F_un*0.508*1e3/(0.9*SYW5):.0f} cm3 (22,8 kN) / {35.3*0.508*1e3/(0.9*SYW5):.0f} cm3 (35,3 kN)', 'chapa 5083 20 x 220 mm (full penetration)', '161 cm3', f'{(161/(F_un*0.508*1e3/(0.9*SYW5))-1)*100:+.0f} % (35,3 kN: {(161/(35.3*0.508*1e3/(0.9*SYW5))-1)*100:+.0f} %)', '[EST; regla de ejes NV; catalogo > 8 mm NV]'])

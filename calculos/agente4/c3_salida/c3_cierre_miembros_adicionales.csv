@@ -3,10 +3,10 @@ miembro,luz_m,apoyos,carga,requerido,adoptado,provisto,margen,nota
 "vagra de cubierta y +-1,6 BH2-BH3",4.5,BH adyacentes (mamparos estancos),11.4,SM 471 cm3,T300x8+100x12,515 cm3,+9 %,[alas > 8 mm: catalogo NV]
 "vagra de cubierta y +-1,6 BH3-BH4",4.0,BH adyacentes (mamparos estancos),11.4,SM 368 cm3,T250x8+100x12,402 cm3,+9 %,[alas > 8 mm: catalogo NV]
 "vagra de cubierta y +-1,6 BH4-BH5",4.0,BH adyacentes (mamparos estancos),11.4,SM 324 cm3,T250x8+150x6,352 cm3,+9 %,[alas > 8 mm: catalogo NV]
-viga de izado desmontable,1.30,"vagras/coaming de escotilla y 0,45 y 1,75",42.0 kN,SM 145 cm3,I216: alma 200x6 + 2 alas 80x8,165 cm3,+14 %,T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple
-"vagra de escotilla (marco) y 0,45 / 1,75",2.0,"BH2 (x 5,5) - frente de casilla (x 7,5)",2 x 21.0 kN,SM 112 cm3,T200x6+80x8,188 cm3,+68 %,
-"vagra de bancada interior y +-0,65 (BH2-BH3)",0.5-1.0 (BU),"BU #12-#18, BH2, BH3","31.8 kN (techo, 1 apoyo)",SM 79 cm3,"T alma 8 + ala 100x10, h 0,26-0,33 m",>= 335 cm3 (min. regla alma 6/ala 80x8),+321 % (min. regla),techo y 1 apoyo equivalente = peor caso
-"vagra de bancada exterior y +-1,55 (BH2-BH3)",0.5-1.0 (BU),"BU #12-#18, BH2, BH3","31.8 kN (techo, 1 apoyo)",SM 79 cm3,"T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76)",>= 147 cm3 (min. regla alma 6/ala 80x8),+85 % (min. regla),"SM calculado a h minima (x 6,5)"
+viga de izado desmontable,1.30,"vagras/coaming de escotilla y 0,45 y 1,75",55.1 kN,SM 191 cm3,I224: alma 200x6 + 2 alas 80x12,229 cm3,+20 %,T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple
+"vagra de escotilla (marco) y 0,45 / 1,75",2.0,"BH2 (x 5,5) - frente de casilla (x 7,5)",2 x 27.6 kN,SM 147 cm3,T200x6+80x8,188 cm3,+28 %,
+"vagra de bancada interior y +-0,65 (BH2-BH3)",0.5-1.0 (BU),"BU #12-#18, BH2, BH3","31.7 kN (techo, 1 apoyo)",SM 79 cm3,"T alma 8 + ala 100x10, h 0,26-0,33 m",>= 340 cm3 (min. regla alma 6/ala 80x8),+329 % (min. regla),techo y 1 apoyo equivalente = peor caso
+"vagra de bancada exterior y +-1,55 (BH2-BH3)",0.5-1.0 (BU),"BU #12-#18, BH2, BH3","31.7 kN (techo, 1 apoyo)",SM 79 cm3,"T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76)",>= 149 cm3 (min. regla alma 6/ala 80x8),+88 % (min. regla),"SM calculado a h minima (x 6,5)"
 "primario vertical BH3/BH2 exterior y +-1,55",2.42,cubierta de mamparos - forro,p 11.9 kPa + 111 kN axial,SM 71 cm3; interaccion <= 1,T180x6+70x8,147 cm3,+108 %,
 "primario vertical BH3/BH2 interior y +-0,65",2.42,cubierta de mamparos - forro,p 11.9 kPa,SM 71 cm3,T160x6+60x6,98 cm3,+39 %,
 pata unica del arbotante (cartela/zapata),0.51 (brazo),"forro V 16,8 deg + cuaderna local #3,5 + BH1","F 22.8 kN (perdida de 1 pala) x 0,508 m","Z 103 cm3 (22,8 kN) / 159 cm3 (35,3 kN)",chapa 5083 20 x 220 mm (full penetration),161 cm3,"+57 % (35,3 kN: +1 %)",[EST; regla de ejes NV; catalogo > 8 mm NV]

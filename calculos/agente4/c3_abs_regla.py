@@ -37,11 +37,35 @@ LR = IN['L_rule']
 # ---------------------------------------------------------------- 3-2-2 presiones (p.57-66)
 N1, N2, N3 = 0.1, 0.0078, 9.8
 
-def ncg_limites(L=LR, V=IN['V_max']):
-    """3-2-2/1.1 p.58: n_cg no menor que 1,0 g (L<24 m) ni 2,0 g (L<12 m), interpolado; no mayor que 1,39+kn*V/sqrt(L), kn=0,256 (SI)."""
+# --- v14.1 (A4-185): n_cg segun el servicio.  Tabla 1 de 3-2-2 (p.59): h1/3 = 4 m (alta velocidad), 2,5 m (Coastal), 0,5 m (Riverine); nota 1: h1/3 no menor que L/12 [texto extraido: la marca (1) queda en la columna h1/3].
+H13 = {'alta_velocidad': 4.0, 'costero': 2.5, 'fluvial_L12': None, 'fluvial_05': 0.5}
+IN['V_m'] = 21.9      # kn, Vm de 3-2-2/Tabla 1 = Vmax de la lancha v14 (A4-176: 21,9 kn a MCR; la v13 era 22,24: IN['V_max'] se conserva para K3 y proa, cota conservadora)
+IN['tau_ncg'] = 4.0   # grados: tau de 3-2-2/1.1 'no menor que 4 deg para L < 50 m' (calculado a 21 kn: 3,99)
+
+def ncg_formula(h13, V=None, tau=None, beta=None, Bw=None, Delta_t=None):
+    """3-2-2/1.1 p.58 [REC] (diseno temprano, promedio de 1/100 de las aceleraciones mayores en el LCG):
+    n_cg = N2 (12 h1/3/Bw + 1) tau (50 - beta_cg) V^2 Bw^2 / Delta   [g]; Delta en kg, V en nudos, Bw en m, tau y beta en grados (SI de la regla: N2 = 0,0078)."""
+    V = V or IN['V_m']; tau = tau or IN['tau_ncg']; beta = beta or IN['beta_cg']; Bw = Bw or IN['Bw']; D = (Delta_t or IN['Delta_t'])*1000.0
+    return N2*(12.0*h13/Bw + 1.0)*tau*(50.0 - beta)*V**2*Bw**2/D
+
+def h13_servicio(modo, L=None):
+    L = L or LR
+    if modo == 'fluvial_L12': return max(0.5, L/12.0)          # Riverine con la nota 1 (>= L/12)
+    return H13[modo]
+
+import os as _os
+NCG_MODO = _os.environ.get('C3_NCG', 'costero')    # 'costero' (BASE v14.1) | 'minimo' (v14: 1,424 g) | 'fluvial_L12' | 'fluvial_05' | 'alta_velocidad'
+
+def ncg_limites(L=LR, V=None, modo=None):
+    """3-2-2/1.1 p.58: n_cg no menor que 1,0 g (L<24 m) ni 2,0 g (L<12 m), interpolado; no mayor que 1,39 + kn V/sqrt(L), kn = 0,256 (SI).
+    Devuelve (n_base, n_tope).  n_base = max(minimo de la regla, min(formula del servicio, tope)); modo 'minimo' = v14 (el minimo).
+    v14.1: BASE = servicio COSTERO (h1/3 2,5 m, Coastal Craft): 2,50 g (la lancha opera en el mar abierto proximo a la boya de practico)."""
+    V = V or IN['V_m']; modo = modo or NCG_MODO
     nmin = 2.0 if L <= 12 else (1.0 if L >= 24 else 2.0 - (L-12.0)/12.0)
     nmax = 1.39 + 0.256*V/math.sqrt(L)
-    return nmin, nmax
+    if modo == 'minimo': return nmin, nmax
+    nf = ncg_formula(h13_servicio(modo, L))
+    return max(nmin, min(nf, nmax)), nmax
 
 def FD_piso(s_mm):
     """3-2-2/Tabla 2 p.59 (L <= 24 m): FD minimo vs separacion s (interpolacion lineal)."""

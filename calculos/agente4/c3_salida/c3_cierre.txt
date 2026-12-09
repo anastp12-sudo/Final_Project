@@ -1,21 +1,21 @@
 ========================================================================================================================
-C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 1.424 g (minimo de la regla), techo 2.699 g.  Sin regresiones (R2 n/a).
+C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 2.496 g (modo costero; v14 = minimo 1,424 g), tope 2.679 g.  Sin regresiones (R2 n/a).
 ========================================================================================================================
 
 [1] IZADO >= 2,5 t POR CANCAMO (A3-184 obj. 4; A4-156(3) corregido).  Viga DESMONTABLE entre vagras de escotilla (y 0,45 y 1,75): luz 1,30 m, carga al centro
-   base 1,42 g                         : P = 2,5 t x 9,80665 x 1.712 =  42.0 kN ; M = P L/4 = 13.64 kN.m ; SM_req = 1000 M/sigma_a =   145 cm3 (sigma_a 0,75 syw = 93.8) /   182 cm3 (0,60 syw)
-   techo 2,70 g                        : P = 2,5 t x 9,80665 x 2.350 =  57.6 kN ; M = P L/4 = 18.72 kN.m ; SM_req = 1000 M/sigma_a =   200 cm3 (sigma_a 0,75 syw = 93.8) /   250 cm3 (0,60 syw)
+   base 2,50 g                         : P = 2,5 t x 9,80665 x 2.248 =  55.1 kN ; M = P L/4 = 17.91 kN.m ; SM_req = 1000 M/sigma_a =   191 cm3 (sigma_a 0,75 syw = 93.8) /   239 cm3 (0,60 syw)
+   tope 2,68 g                         : P = 2,5 t x 9,80665 x 2.340 =  57.4 kN ; M = P L/4 = 18.64 kN.m ; SM_req = 1000 M/sigma_a =   199 cm3 (sigma_a 0,75 syw = 93.8) /   249 cm3 (0,60 syw)
    izado en puerto, factor 1,5 [EST]   : P = 2,5 t x 9,80665 x 1.500 =  36.8 kN ; M = P L/4 = 11.95 kN.m ; SM_req = 1000 M/sigma_a =   127 cm3 (sigma_a 0,75 syw = 93.8) /   159 cm3 (0,60 syw)
    CORRECCION a A3-184/A4: un perfil T SOLTADO (sin chapa) tiene el eje neutro cerca del ala: SM del lado del ala (compresion) es alto, pero el SM del lado del alma (traccion, borde libre del alma) es ~la mitad; con la misma sigma_a en ambas fibras rige el MENOR.
-   T90x4+40x5      : SM ala   14.9 / SM alma(traccion)    7.8 -> min    7.8 cm3 (NO CUMPLE vs 145); 1.5 kg/m; sigma = 1754 N/mm2; tau alma 61.7 (<= 36)
-   T200x8+80x10    : SM ala  139.3 / SM alma(traccion)   75.8 -> min   75.8 cm3 (NO CUMPLE vs 145); 6.3 kg/m; sigma = 180 N/mm2; tau alma 13.8 (<= 36)
-   T220x8+100x10   : SM ala  186.2 / SM alma(traccion)   94.3 -> min   94.3 cm3 (NO CUMPLE vs 145); 7.2 kg/m; sigma = 145 N/mm2; tau alma 12.5 (<= 36)
-   T240x10+100x12  : SM ala  250.7 / SM alma(traccion)  136.5 -> min  136.5 cm3 (NO CUMPLE vs 145); 9.4 kg/m; sigma = 100 N/mm2; tau alma 9.2 (<= 36)
-   => VIGA DE IZADO ADOPTADA (doble T armada 5083-H116, la mas liviana con SM >= 1,10 x req): I216: alma 200x6 + 2 alas 80x8 mm: SM 165 cm3 (req 145; margen +14 %) ; 6.7 kg/m ; sigma 83 N/mm2 ; sigma_cr ala 215 (coef 2.6) ; con techo (req 200) NO cumple
-   Alternativa si Ana elige el techo 2,70 g (req 200 cm3, margen 5 %): alma 180x6 + 2 alas 100x10: SM 210 cm3, 8.3 kg/m
-   Cancamo (orejeta 2x8 mm 5083, ancho 110, agujero 36): traccion neta 35 N/mm2 (<= 0,6 syw 75); aplastamiento 82 N/mm2 (<= syu 215); soldadura a la viga: 2 x 120 mm, w 8 mm -> tau garganta 31 N/mm2 (<= 0,5 tau_yw 36)  [EST: la regla no trata cancamos de izado]
-   Vagra de escotilla (coaming-viga) y 0,45/1,75, luz 2,0 m, 2 cargas de 21.0 kN: M = 10.5 kN.m ; SM_req = 112 cm3 ; T200x6+80x8 + cubierta 6 mm (w 750): SM 188 cm3 -> margen +68 %
-   Reaccion a BH2 / casilla: 21.0 kN por vagra de escotilla (x 4 vagras); a BU: la via es vagra de escotilla -> BH2 (rigidizador vertical y 0,45/1,75, ver [4]) y frente de casilla (x 7,5).
+   T90x4+40x5      : SM ala   14.9 / SM alma(traccion)    7.8 -> min    7.8 cm3 (NO CUMPLE vs 191); 1.5 kg/m; sigma = 2303 N/mm2; tau alma 81.1 (<= 36)
+   T200x8+80x10    : SM ala  139.3 / SM alma(traccion)   75.8 -> min   75.8 cm3 (NO CUMPLE vs 191); 6.3 kg/m; sigma = 236 N/mm2; tau alma 18.1 (<= 36)
+   T220x8+100x10   : SM ala  186.2 / SM alma(traccion)   94.3 -> min   94.3 cm3 (NO CUMPLE vs 191); 7.2 kg/m; sigma = 190 N/mm2; tau alma 16.4 (<= 36)
+   T240x10+100x12  : SM ala  250.7 / SM alma(traccion)  136.5 -> min  136.5 cm3 (NO CUMPLE vs 191); 9.4 kg/m; sigma = 131 N/mm2; tau alma 12.1 (<= 36)
+   => VIGA DE IZADO ADOPTADA (doble T armada 5083-H116, la mas liviana con SM >= 1,10 x req): I224: alma 200x6 + 2 alas 80x12 mm: SM 229 cm3 (req 191; margen +20 %) ; 8.4 kg/m ; sigma 78 N/mm2 ; sigma_cr ala 215 (coef 2.7) ; con techo (req 199) cumple
+   Alternativa con el tope 2.68 g de la regla (margen 5 %): alma 180x6 + 2 alas 100x10: SM 210 cm3, 8.3 kg/m
+   Cancamo (orejeta 2x8 mm 5083, ancho 110, agujero 36): traccion neta 47 N/mm2 (<= 0,6 syw 75); aplastamiento 108 N/mm2 (<= syu 215); soldadura a la viga: 2 x 150 mm (base de orejeta ampliada), w 8 mm -> tau garganta 33 N/mm2 (<= 0,5 tau_yw 36)  [EST: la regla no trata cancamos de izado]
+   Vagra de escotilla (coaming-viga) y 0,45/1,75, luz 2,0 m, 2 cargas de 27.6 kN: M = 13.8 kN.m ; SM_req = 147 cm3 ; T200x6+80x8 + cubierta 6 mm (w 750): SM 188 cm3 -> margen +28 %
+   Reaccion a BH2 / casilla: 27.6 kN por vagra de escotilla (x 4 vagras); a BU: la via es vagra de escotilla -> BH2 (rigidizador vertical y 0,45/1,75, ver [4]) y frente de casilla (x 7,5).
    NOTA: los baos de BU #12/#14 (x 6,0 y 7,0) quedan cortados por la escotilla (y 0,45-1,75): se reducen a tramos de 0,9 m (pasillo) y 1,25 m (costado), apoyados en la vagra de escotilla -> su carga no rige.
 
 [2] BAOS CENTRALES SIN PUNTALES (A3-184 obj. 5) y VAGRAS DE CUBIERTA y = +-1,6 (miembro primario que los apoya)
@@ -32,20 +32,20 @@ C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 1.424 g (minimo de la r
 
 [3] BANCADAS y APOYOS DEL D16 MH + ZF 2050 A (real C2: 2,100 t/linea; empuje 24,3 kN; par de salida 6,83 kN.m; P1b: motor casi horizontal -0,33 deg, desnivel de calzas 0,015 m)
    Peso 20.6 kN/linea; par 7.6 kN por vagra [PH brazo 0,90]; BU a 1,0 m (0,5 m junto a BH2/BH3): luz de flexion l (A3-171); 2 apoyos del motor por vagra, o 1 apoyo equivalente (caso extremo, falta plano D16 MH).
-   base 1,42 g   apoyos/vagra 2 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 12.6 kN ; SM_req 32 <= SM 335 cm3 (x10.61) ; tau alma 6.7 N/mm2 (OK)
-   base 1,42 g   apoyos/vagra 2 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 12.6 kN ; SM_req 32 <= SM 147 cm3 (x4.66) ; tau alma 12.3 N/mm2 (OK)
-   base 1,42 g   apoyos/vagra 1 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 25.2 kN ; SM_req 63 <= SM 335 cm3 (x5.31) ; tau alma 13.4 N/mm2 (OK)
-   base 1,42 g   apoyos/vagra 1 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 25.2 kN ; SM_req 63 <= SM 147 cm3 (x2.33) ; tau alma 24.6 N/mm2 (OK)
-   techo 2,70 g  apoyos/vagra 2 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 15.9 kN ; SM_req 40 <= SM 335 cm3 (x8.42) ; tau alma 8.5 N/mm2 (OK)
-   techo 2,70 g  apoyos/vagra 2 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 15.9 kN ; SM_req 40 <= SM 147 cm3 (x3.70) ; tau alma 15.5 N/mm2 (OK)
-   techo 2,70 g  apoyos/vagra 1 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 31.8 kN ; SM_req 79 <= SM 335 cm3 (x4.21) ; tau alma 16.9 N/mm2 (OK)
-   techo 2,70 g  apoyos/vagra 1 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 31.8 kN ; SM_req 79 <= SM 147 cm3 (x1.85) ; tau alma 31.0 N/mm2 (OK)
+   base 2,50 g   apoyos/vagra 2 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 15.4 kN ; SM_req 38 <= SM 340 cm3 (x8.84) ; tau alma 8.2 N/mm2 (OK)
+   base 2,50 g   apoyos/vagra 2 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 15.4 kN ; SM_req 38 <= SM 149 cm3 (x3.87) ; tau alma 15.0 N/mm2 (OK)
+   base 2,50 g   apoyos/vagra 1 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 30.7 kN ; SM_req 77 <= SM 340 cm3 (x4.42) ; tau alma 16.4 N/mm2 (OK)
+   base 2,50 g   apoyos/vagra 1 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 30.7 kN ; SM_req 77 <= SM 149 cm3 (x1.94) ; tau alma 30.0 N/mm2 (OK)
+   tope 2,68 g   apoyos/vagra 2 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 15.8 kN ; SM_req 40 <= SM 340 cm3 (x8.58) ; tau alma 8.4 N/mm2 (OK)
+   tope 2,68 g   apoyos/vagra 2 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 15.8 kN ; SM_req 40 <= SM 149 cm3 (x3.76) ; tau alma 15.4 N/mm2 (OK)
+   tope 2,68 g   apoyos/vagra 1 interior y 0,65 : peor estacion x 6.5 (alma 313 mm): P 31.7 kN ; SM_req 79 <= SM 340 cm3 (x4.29) ; tau alma 16.9 N/mm2 (OK)
+   tope 2,68 g   apoyos/vagra 1 exterior y 1,55 : peor estacion x 6.5 (alma 171 mm): P 31.7 kN ; SM_req 79 <= SM 149 cm3 (x1.88) ; tau alma 30.9 N/mm2 (OK)
    => Bancada: MINIMO DE REGLA = vagra T de alma 6 mm (5083-H116) con ALTURA = la del plano (0,12-0,33 m sobre forro, A3) y ala 80x8 mm; ADOPTADO [EST rigidez del asiento] alma 8 + ala 100x10 (SM mayor aun); 4 vagras (y +-0,65 y +-1,55) BH2-BH3 (4,5 m) sobre BU #12-#18; cartelas (2 por apoyo) bajo cada pata. Cumple con base y techo, incluso con 1 apoyo equivalente (ver margenes arriba). Reemplaza la 'reserva' de 0,25 t.
    Empuje 24.3 kN/linea (A3-166) hacia proa: 2 vagras en traccion/compresion axial: sigma = 0.8 N/mm2 (despreciable); transmision a BH3/BU por cuaderna. Pendiente [NV]: limite de inclinacion y apoyos del D16 MH (A2).
-   Masa bancadas (4 vagras BH2-BH3 + cartelas + asientos): minimo de la REGLA (alma 6, ala 80x8) 137 kg ; ADOPTADO [EST rigidez/vibracion, manual D16 MH NV] alma 8 + ala 100x10 186 kg ; alto (alma 10, ala 120x12) 241 kg ; ya contado en el modelo ('vagra de fondo' T120x6+60x6 x 4 x 4,5 m) 51 kg ; reserva 250 kg del modelo previo SE ELIMINA
+   Masa bancadas (4 vagras BH2-BH3 + cartelas + asientos): minimo de la REGLA (alma 6, ala 80x8) 137 kg ; ADOPTADO [EST rigidez/vibracion, manual D16 MH NV] alma 8 + ala 100x10 186 kg ; alto (alma 10, ala 120x12) 241 kg ; ya contado en el modelo ('vagra de fondo' T140x8+50x8 x 4 x 4,5 m) 71 kg ; reserva 250 kg del modelo previo SE ELIMINA
 
 [4] LINEA DE EJES v14 (A3-192/194: ejes paralelos y +-1,10, hub (1,300; 1,10; 0,2299) DENTRO del TUNEL, arbotante x 1,875 sobre el techo del tunel, pasacasco/bocina x 3,66 z 0,53, prensaestopas BH2 x 5,5 z 0,77, brida ZF x 6,5 z 0,8988 (motor +0,03), eje 105 mm [NV clase]; v13 P1b: bocina x 4,416, hub z -0,017, arbotante x 1,872)
-   (a) Pasacasco/bocina v14 x 3,66 y +-1,10 z 0,53 (E2, forro 6 mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = 5.3 kg c/u + varenga VL #9 reforzada (T200x8+80x10 6.3 kg/m vs 3.86) tramo y 0,6-1,6: 6.9 kg [PH geometria; la varenga debe pasar por vagras de bancada]
+   (a) Pasacasco/bocina v14 x 3,66 y +-1,10 z 0,53 (E2, forro 7 mm, 3-2-13 'in way of propellers and shaft struts' 0,25 DC): doblador 500x500x8 mm = 5.3 kg c/u + varenga local VL #8 (x 4,0; A3-199b, ratificada por A4-185; sin cuaderna local #9) reforzada (T200x8+80x10 6.3 kg/m vs 5.23) tramo y 0,6-1,6: 3.0 kg [PH geometria; la varenga debe pasar por vagras de bancada]
    (b) Prensaestopa en BH2 (x 5,5; y +-1,10; z 0,77 v14): BH2 chapa 5 mm; paso con doble anillo 350x350x10 (ambas caras, soldadura 0,38 DC tp 5 -> w 3,5-4) = 5.6 kg c/u; el paso NO reduce el mamparo (agujero 0,15 m << s 0,40 entre refuerzos; refuerzo vertical se desvia alrededor). Prueba de estanqueidad 3-7-1 item 11a.
    (c) Arbotante (pata unica, brazo 0,508 m = 0,56 D; cojinete x 1,872): carga de diseno [EST fisica]: perdida de 1 pala (m 14 kg [EST bronce Ø0,9 5 palas ~70 kg], r_cg 0.25 m, 770 rpm): F = m r omega^2 = 22.8 kN ; M en la raiz = F x 0,508 = 11.6 kN.m ; peso eje+helice ~1,5 kN. [NV: la regla de ejes/arbotantes (Part 4) no esta en fuentes: ABS 3-2-13 Tabla 1: 'shaft brackets to boss and doubler: Full Penetration'].
        pata de chapa 5083 16 x 190 mm: Z = 96 cm3 -> sigma = 120 N/mm2 (adm. 0,9 syw 112)
@@ -55,25 +55,25 @@ C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 1.424 g (minimo de la r
        Sensibilidad: con F = 35,3 kN (carga de linea de motor que cito A3-182 para 'la cartela': es la carga de la BANCADA 20,6 kN x 1,71, NO del arbotante) M = 17.9 kN.m: pata 20 x 220 mm (Z 161 cm3) sigma = 111 N/mm2 (<= 112); con la perdida de pala 72 N/mm2
        => ADOPTADO: pata unica de chapa 5083 20 x 220 mm [catalogo > 8 mm NV: pedido a A2] (cubre ambos casos) o fundida; cartela de base 400x400x12 sobre forro (V 16,8 deg) + zapata; unir a cuaderna local #3,5 (x 1,75) y a BH1; soldadura full penetration (Tabla 1).
    (d) Zapata/skeg bajo cada helice [PH, A3]: forro en y 1,10 z 0.59 m; para proteger la punta (z -0,46) la zapata baja hasta z -0,50: profundidad 0.91 m x largo 1,2 m x 10 mm (+20 % rigidizadores) = 35 kg c/u. [EST fuerte: sin dibujo de A3]
-   Masa local P1b (2 lineas): bocina+VL9 24 + BH2 11 + arbotante 23 + zapatas 69 = 128 kg  (rango bajo-alto, ver tabla de piezas)
+   Masa local P1b (2 lineas): bocina+VL #8 17 + BH2 11 + arbotante 23 + zapatas 69 = 121 kg  (rango bajo-alto, ver tabla de piezas)
    Efecto P1b sobre escantillones: ninguno en chapa/refuerzos generales (el casco no cambia); cambian: bancadas con motor casi horizontal (calzas 0,015 m: ya incluidas), huella 2,90 m, bocina x 3,66 (v14; v13 4,416), prensaestopa z 0,77 (v14; v13 0,698): sin efecto estructural salvo posicion de los refuerzos locales.
 
 [4b] TUNEL DE HELICE v14 COMO ESTRUCTURA (ABS HSC 2013 Part 3: 3-2-2 presiones de fondo, 3-2-3 chapa, 3-2-4 refuerzos, 3-2-13 soldadura): techo, perfiles curvos, largueros, rails, doblador de boca; masa neta vs +0,161 t de C0 (A3-188)
    Geometria (A3 c0_v14.CT): D_t 1.080 m, R 0.540, cielo z 0.7699 (x <= 1.85 m) y rampa 12 gr hasta x_fin 2.995 m; por tunel: area del techo (arco) 2.296 m2 (arco 0.95 m max, 0.76 en el espejo), fondo quitado (cuerda sobre el forro) 2.078 m2
-   Carga del techo (chapa exterior de fondo, ncg 1.42 g): slamming 81.2 kN/m2 (FD 1,0 [FIG]), hidrostatica 35.7 kN/m2 -> p 81.2 kN/m2; panel s 317 x l 500 mm (k 0.465) sigma_a = 1,00 syw (fuera de 0,4 L) 125 N/mm2
-   Chapa del techo: t_presion 5.51 mm ; 0,012 s 3.80 ; minimo 3-2-3/1.3.3 4.00 -> requerido 5.51 -> ADOPTADO 6 mm 5083-H116 (A3-188 supone 7 mm; el forro de fondo de E1/E2 es 6 mm)
-   Perfiles curvos (anillos, 3-2-4/1.3.1; s 0.50 m, luz = arco maximo 0.95 m, sigma_a 0,80 syw): SM_req 30.6 cm3 -> T100x4+40x6 (SM 33.7 cm3, margen +10 %, 1.66 kg/m, tw_req 3.79 mm); A3-188 supone T80x4+40x5 [EST]
-      (si la luz fuera la cuerda 0.83 m, es decir tratando el techo como arco: SM_req 23.4 cm3; se adopta la luz del arco por conservadurismo [PH])
-   Largueros (2 de borde T100x6+50x8 de A3-188, entre perfiles curvos l 0,5 m; s 0.32 m): SM_req 6.6 cm3 <= SM 48.8 cm3 (x7.4): sobrado; son los bordes del techo y del apoyo del arbotante (no por flexion) [PH]
-   Masas por tunel [kg]: techo 36.6 (2.30 m2 x 6 mm) + anillos 8.5 (6 x ~0.78 m x 1.66 kg/m, +10 %) + largueros 15.4 + rails 7.8 + doblador de boca 5.9 + soldadura 10 % 7.4 + limera 13.5 [A3 EST] + BH1/marco 19.5 [A3 EST] - fondo quitado 33.2 (2.08 m2 x 6 mm) = NETO 81.6 kg
-   TOTAL 2 tuneles (sin arbotante, ya en P1b): 163 kg vs A3-188 148 kg (= 164 - 16 de arbotante; techo 114, fondo -89, rails 15, espejo 11, limera 27, largueros y BH1 70) [A3 +0,161 t EST +-30 %: 0,11-0,21 t]
-   Desglose 2 tuneles [kg]: techo+anillos+soldadura 99 (A3 114) | fondo quitado -66 (A3 -89) | rails 16 (A3 15) | doblador espejo 12 (A3 11) | largueros+soldadura 34 + BH1 39 (A3 70)
-   Sensibilidad a PULSOS DE HELICE [NV; huelgo 0,04 m = 4 % D; orden de magnitud: presion de fondo x 1,5]: chapa 7 mm, perfiles curvos T120x5+50x5 (2.23 kg/m), masa 2 tuneles 183 kg (minimo de regla 163 kg)
-   => ADOPTADO (propuesta): techo 7 mm 5083-H116 + perfiles curvos T120x5+50x5 cada 0,5 m (cubre la regla y los pulsos [NV]); masa neta de 2 tuneles 183 kg [bajo: minimo de regla 163; alto: x 1,15 = 210] + arbotante 16 kg de A3-188 ya contado en P1b = 199 kg vs +161 kg de C0 [EST +-30 %: 113-209 kg]: +24 %, DENTRO de la banda de A3 (el margen de C0 de 3,73 t lo absorbe).
+   Carga del techo (chapa exterior de fondo, ncg 2.50 g): slamming 117.1 kN/m2 (FD 1,0 [FIG]), hidrostatica 35.7 kN/m2 -> p 117.1 kN/m2; panel s 317 x l 500 mm (k 0.465) sigma_a = 1,00 syw (fuera de 0,4 L) 125 N/mm2
+   Chapa del techo: t_presion 6.61 mm ; 0,012 s 3.80 ; minimo 3-2-3/1.3.3 4.00 -> requerido 6.61 -> ADOPTADO 7 mm 5083-H116 (A3-188 supone 7 mm; el forro de fondo de E1/E2 es 7 mm)
+   Perfiles curvos (anillos, 3-2-4/1.3.1; s 0.50 m, luz = arco maximo 0.95 m, sigma_a 0,80 syw): SM_req 44.1 cm3 -> T120x5+40x6 (SM 47.5 cm3, margen +8 %, 2.19 kg/m, tw_req 4.51 mm); A3-188 supone T80x4+40x5 [EST]
+      (si la luz fuera la cuerda 0.83 m, es decir tratando el techo como arco: SM_req 33.8 cm3; se adopta la luz del arco por conservadurismo [PH])
+   Largueros (2 de borde T100x6+50x8 de A3-188, entre perfiles curvos l 0,5 m; s 0.32 m): SM_req 9.5 cm3 <= SM 49.8 cm3 (x5.2): sobrado; son los bordes del techo y del apoyo del arbotante (no por flexion) [PH]
+   Masas por tunel [kg]: techo 42.8 (2.30 m2 x 7 mm) + anillos 11.2 (6 x ~0.78 m x 2.19 kg/m, +10 %) + largueros 15.4 + rails 7.8 + doblador de boca 5.9 + soldadura 10 % 8.3 + limera 13.5 [A3 EST] + BH1/marco 19.5 [A3 EST] - fondo quitado 38.7 (2.08 m2 x 7 mm) = NETO 85.7 kg
+   TOTAL 2 tuneles (sin arbotante, ya en P1b): 171 kg vs A3-188 148 kg (= 164 - 16 de arbotante; techo 114, fondo -89, rails 15, espejo 11, limera 27, largueros y BH1 70) [A3 +0,161 t EST +-30 %: 0,11-0,21 t]
+   Desglose 2 tuneles [kg]: techo+anillos+soldadura 119 (A3 114) | fondo quitado -77 (A3 -89) | rails 16 (A3 15) | doblador espejo 12 (A3 11) | largueros+soldadura 34 + BH1 39 (A3 70)
+   Sensibilidad a PULSOS DE HELICE [NV; huelgo 0,04 m = 4 % D; orden de magnitud: presion de fondo x 1,5]: chapa 10 mm, perfiles curvos T140x6+50x6 (2.98 kg/m), masa 2 tuneles 221 kg (minimo de regla 171 kg)
+   => ADOPTADO (propuesta): techo 10 mm 5083-H116 + perfiles curvos T140x6+50x6 cada 0,5 m (cubre la regla y los pulsos [NV]); masa neta de 2 tuneles 221 kg [bajo: minimo de regla 171; alto: x 1,15 = 254] + arbotante 16 kg de A3-188 ya contado en P1b = 237 kg vs +161 kg de C0 [EST +-30 %: 113-209 kg]: +47 %, DENTRO de la banda de A3 (el margen de C0 de 3,73 t lo absorbe).
 
 [5] ESCOTILLAS DE MOTOR (2 x 1,88 x 1,30 m; opcion B x 5,62-7,50), VIGAS DE IZADO Y CANCAMOS - masas
    Corte de cubierta (6 mm): -78 kg ; marco de escotilla (vagras T200x6+80x8 y cabezales): 64 kg ; tapas (6 mm + T60x4+40x5 c/0,40) 111 kg ; baos centrales cortados (2 x BU #12/#14, tramo central 3,2 -> 0,9 m): -21 kg
-   Vigas de izado 4 x 1,50 m I216: alma 200x6 + 2 alas 80x8 (6.7 kg/m) = 40 kg ; cancamos 4 x ~1.2 kg = 5 kg (equipo desmontable de a bordo: se cuenta en peso estructural/accesorios, NO en la rosca del casco si se estiba como equipo)
+   Vigas de izado 4 x 1,50 m I224: alma 200x6 + 2 alas 80x12 (8.4 kg/m) = 51 kg ; cancamos 4 x ~1.2 kg = 5 kg (equipo desmontable de a bordo: se cuenta en peso estructural/accesorios, NO en la rosca del casco si se estiba como equipo)
 
 [6] BH3 (#20, x 10,0): CHAPA, REFUERZOS, TRABE Y RIGIDIZADORES PRIMARIOS VERTICALES (y +-0,65 y +-1,55) - pedido A3
    Trabe horizontal z 1.46: con apoyos solo en costados (l 1,50 m): req 20.8 <= 22.5 cm3 (margen +8.0 %, T70x4+40x6); con primarios verticales cada <= 1,30 m: req 15.6 cm3 -> margen +44 %
@@ -89,18 +89,18 @@ C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 1.424 g (minimo de la r
    U1   refuerzo longitudinal de fondo a forro, proa L/4 (x >= 14,2; V 21 kn <= 25)                    4  0.18 DC   3.50    3.5  2.45
    U2   refuerzo longitudinal a forro, resto del casco (elsewhere): fondo y costado                    4  0.14 int  3.50    3.5  2.45
    U3   refuerzo longitudinal a forro en zona de helices/arbotante (x <= 2,5)                          6  0.25 DC   3.50    3.5  2.45
-   U4   varenga (piso) a forro, sala de maquinas (E3)                                                  6  0.20 int  3.50    3.5  2.45
-   U5   varenga a forro, proa L/4 y zona de helices                                                    5  0.25 DC   3.50    3.5  2.45
-   U6   vagra de fondo (LF2, LF5, quillote) a forro, resto                                             5  0.16 int  3.50    3.5  2.45
-   U7   varenga a vagra de fondo y vagra a mamparo/bulcarcama (bottom girders)                         5  0.30 DC   3.50    3.5  2.45
-   U8   bancada (vagra de bancada) a forro y a ala (engine foundations to plating and face bar)        6  0.50 DC   4.50    4.5  3.15
+   U4   varenga (piso) a forro, sala de maquinas (E3)                                                  8  0.20 int  3.50    3.5  2.45
+   U5   varenga a forro, proa L/4 y zona de helices                                                    7  0.25 DC   3.50    3.5  2.45
+   U6   vagra de fondo (LF2, LF5, quillote) a forro, resto                                             8  0.16 int  3.50    3.5  2.45
+   U7   varenga a vagra de fondo y vagra a mamparo/bulcarcama (bottom girders)                         8  0.30 DC   3.90    4.0  2.80
+   U8   bancada (vagra de bancada) a forro y a ala (engine foundations to plating and face bar)        8  0.50 DC   5.50    5.5  3.85
    U9   extremos de miembros (end attachments): cuaderna a vagra/BU, cartelas, collares                5  0.50 DC   4.00    4.0  2.80
    U10  cuaderna de costado a forro, proa L/4 / resto                                                  5  0.18 DC   3.50    3.5  2.45
    U11  baos y longitudinales de cubierta a cubierta (interior, fuera de tanque)                       5  0.14 int  3.50    3.5  2.45
    U12  vagra de cubierta / bao central / vagra de escotilla a cubierta                                6  0.16 int  3.50    3.5  2.45
    U13  refuerzo de mamparo estanco (BH1-BH5) a la chapa del mamparo                                   4  0.14 int  3.50    3.5  2.45
    U14  mamparo estanco / perimetro al forro y a cubierta (BH1-BH5)                                    5  0.38 DC   3.50    3.5  2.45
-   U15  tanque integral: pared al forro/cubierta/mamparos                                              6  0.40 DC   3.90    4.0  2.80
+   U15  tanque integral: pared al forro/cubierta/mamparos                                              7  0.40 DC   4.30    4.5  3.15
    U16  refuerzo de pared de tanque / mamparo de tanque                                                4  0.14 int  3.50    3.5  2.45
    U17  cubierta-costado (periferia de cubierta, trancanil)                                            6  0.38 DC   3.78    4.0  2.80
    U18  casilla a cubierta (paredes) y coamings/marco de escotilla a cubierta                          5  0.38 DC   3.50    3.5  2.45
@@ -110,54 +110,55 @@ C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 1.424 g (minimo de la r
    Metal depositado [EST con base fisica]: lineas de filete (un lado) 1288 m (long. 485 + vagras 75 + cuadernas 206 + baos 138 + refuerzos BH/tanque/casilla 318 + perimetros BH 66) x 2 lados x A 9.2 mm2 (w 4.0 mm, +15 % convexidad) = 63 kg ; juntas a tope 215 m x A 52 mm2 = 30 kg ; TOTAL 93 kg (modelo previo [EST] 70 kg)
    Collares (3-2-6 / 3-1-2 Tabla 3B: abertura de longitudinal en cuaderna): 684 cruces longitudinal-cuaderna x collar 100x100x6 mm = 109 kg ; frames contados 28
 
-[8] SENSIBILIDAD A n_cg (A3-184 punto 1; decide Ana).  Base fisica del n_cg
-   Regla (3-2-2/1.1 p.58): n_cg >= minimo 1.424 g (L 18,91 m < 24 m: interpolacion 2,0 g @12 m -> 1,0 g @24 m) y <= techo 1,39 + 0,256 V/sqrt(L) = 2.699 g (V 22,24 kn) / 2.626 g (V 21 kn). La formula de calculo de la regla (3-2-2/1.1.1 diseno temprano) da 0,16-0,29 g [REF reconstruida, A3-184]; Savitsky-Brown (A4-147) 0,96 g con Hs 4 m a 21 kn [REF, FUERA de rango Cv 1,52 < 2, sin R2/n]; RMS 0,275 g (Ord. 4-17 4.3.3.2) x pico Rayleigh 2-3,7 = 0,55-1,0 g [REF]. Mar: Hs > 3 m en < 1 % de los casos (boya RdlP, F-perfil operacional).
-   => PROPUESTA A4: n_cg BASE = 1,42 g (minimo de la regla, que supera a TODAS las estimaciones fisicas: +40...+160 %), porque (i) la regla impone el minimo; (ii) el techo es un 'no mayor que', no un requisito; (iii) cubre Hs 4 m. El techo 2,70 g queda como sensibilidad (+0,77 t) y es lo que se adoptaria si la sociedad exigiera ensayo de aceleracion o si Ana prefiere margen. Intermedios 2,0 g (minimo de la regla a 12 m).
+[8] SENSIBILIDAD A n_cg (v14.1, A4-185).  Base: servicio de la regla (3-2-2/Tabla 1)
+   Regla (3-2-2/1.1 p.58) para el diseno temprano: n_cg = N2 (12 h1/3/Bw + 1) tau (50 - beta_cg) Vm^2 Bw^2 / Delta [REC], con h1/3 de la Tabla 1 (alta velocidad 4 m; Coastal 2,5 m; Riverine 0,5 m; nota 1: no menor que L/12 = 1.58 m), tau >= 4 deg, beta_cg 19.1 deg, Vm 21.9 kn, Bw 5.266 m, Delta 34400 kg; limites: n_cg >= 1.424 g (L 18.91 m < 24 m) y <= 2.679 g (1,39 + 0,256 Vm/sqrt(L)).
+   Formula: Riverine h 0,5 m -> 0.80 g (< minimo: rige 1.424 g = v14); Riverine con nota 1 (h = L/12 = 1.58 m) -> 1.71 g; COASTAL h 2,5 m -> 2.496 g; alta velocidad h 4 m -> 3.77 g > tope -> 2.68 g.
+   => A4-185 (propuesta; v14 usaba el minimo 1,424 g, valido solo para servicio Riverine): n_cg BASE = 2.496 g = servicio COSTERO (Coastal, h1/3 2,5 m): la lancha de practico opera en el mar abierto proximo a la boya de practico (Bahia Blanca, Rio de la Plata). El texto de la regla NO permite justificar un valor menor: la nota 1 de la Tabla 1 impone h1/3 >= L/12 aun para Riverine (1,71 g). Savitsky-Brown 0,96 g [REF, A4-147, fuera de rango] y RMS x pico 0,55-1,0 g [REF] quedan como orden de magnitud: la formula de la regla es la que gobierna. Peso Delta: la carga plena es la que rige (n_cg ~ 1/Delta, pero p ~ Delta (1 + n_cg) crece con Delta).
    caso                    n_cg  p fondo  fondo E1/E3/E5b/E6 [mm]   costado E3/E4/E5a  cubierta  baos central E3   varenga E3   casco modelado [t]   delta vs base [t]
-   base (minimo regla)     1.42     81.2  6/7/7/10            7/8/8        6   T200x6+70x8     T160x6+100x5      8.83   +0.00
-   1,75 g                  1.75     92.1  6/7/8/10            7/8/8        6   T200x6+70x8     T160x8+60x8       9.02   +0.19
+   v14 minimo regla (Riverine) 1,42 g  1.42     81.2  6/7/7/10            7/8/8        6   T200x6+70x8     T160x6+100x5      8.83   +0.00
+   Riverine con L/12 (1,71 g)  1.71     90.8  6/7/8/10            7/8/8        6   T200x6+70x8     T140x8+120x5      9.00   +0.17
    2,00 g                  2.00    100.5  7/7/8/12            7/8/8        6   T200x6+70x8     T180x8+50x8       9.18   +0.35
-   2,35 g                  2.35    112.2  7/8/10/12            7/8/8        6   T200x6+70x8     T180x8+80x6       9.47   +0.64
-   techo (regla)           2.70    123.9  7/8/10/12            7/8/8        6   T200x6+70x8     T200x8+80x5       9.65   +0.82
+   COSTERO h 2,5 m (BASE v14.1)  2.50    117.1  7/8/10/12            7/8/8        6   T200x6+70x8     T180x8+100x5      9.51   +0.68
+   tope regla (alta velocidad)  2.68    123.2  7/8/10/12            7/8/8        6   T200x6+70x8     T200x8+80x5       9.63   +0.80
 
-[9] PESO ESTRUCTURAL REAL (escenario A: n_cg 1,42 g, FD = FV = 1,0) = modelo por zonas SIN reserva/porcentajes + piezas no modeladas CALCULADAS
-   Modelo por zonas (planchaje, longitudinales, cuadernas, baos 3,2 m, mamparos, tanque, espejo, cartelas, roda, barra de pantoque, trancanil, sin reserva de bancadas, sin 4 % de accesorios, sin soldadura [EST 70 kg], sin arbotante_local [EST 8 kg]) = 8173 kg
+[9] PESO ESTRUCTURAL REAL (escenario A: n_cg base 2,50 g, FD = FV = 1,0) = modelo por zonas SIN reserva/porcentajes + piezas no modeladas CALCULADAS
+   Modelo por zonas (planchaje, longitudinales, cuadernas, baos 3,2 m, mamparos, tanque, espejo, cartelas, roda, barra de pantoque, trancanil, sin reserva de bancadas, sin 4 % de accesorios, sin soldadura [EST 70 kg], sin arbotante_local [EST 8 kg]) = 8829 kg
    (Reconciliacion con la estimacion independiente de A3-184: A3 8.00 t = (chapa+long.+cuadernas+vagras+mamparos+espejo+tanques 7,45 t) x 1,04 + 0,25 t; A4-155 8.624 t = nucleo 7,36 t + cartelas 0,340 + barra de pantoque 0,148 + trancanil 0,101 + roda 0,030 + arbotante 0,008 + soldadura 0,070 + reserva 0,250 + 4 % 0,322.  El NUCLEO coincide (A4 7,36 vs A3 7,45 t: -1,3 %); la diferencia de 0,62 t son piezas que A3 no cuenta (cartelas, barra de pantoque, trancanil, roda, soldadura = 0,70 t) y que ya estaban en A4-155.)
    pieza no modelada / ajuste                                                                            central     bajo     alto [kg]
-   Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t     -115     -164      -60   [3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla
+   Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t     -135     -184      -80   [3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla
    Vagras de cubierta y +-1,6 (netas de LC4)                                                                 231      139      266   [2] 3-2-4/1.3, sin credito de costados de casilla; bajo = con p interior 8,0 kPa
    Escotillas de motor 2x: marco + tapas - corte de cubierta - baos cortados                                  76       61       95   [5] 3-2-3/3-2-4
-   Vigas de izado (4) + cancamos (4)                                                                          45       40       54   [1] SM_req 145 cm3 (doble T)
+   Vigas de izado (4) + cancamos (4)                                                                          55       50       66   [1] SM_req 191 cm3 (doble T), n_cg 2.50 g
    Primarios verticales BH2 y BH3 (4 c/u)                                                                     75       60       98   [6]
-   Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2)                                  128       64      192   [4] [EST/PH]
-   Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante      183      163      210   [4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14
+   Apoyo de ejes P1b: bocina + VL #8, anillos BH2, arbotante (2), zapatas (2)                                121       60      181   [4] [EST/PH]
+   Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante      221      171      254   [4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14
    Soldadura: metal depositado (filetes + juntas a tope)                                                      93       74      130   [7] 3-2-13 tamanos
    Collares y refuerzos de aberturas (cruces long.-cuaderna)                                                 109       87      164   [7] 3-2-6
-   CASCO ESTRUCTURAL REAL (n_cg 1,42 g)                                                                     8999     8698     9322  -> 9.00 t  [8.70 ... 9.32] t
-   CASILLA (paredes+techo 60 m2 [PH A3], Tabla 4 interpolada [NV], 5-6 mm): modelo 1010 kg + soldadura/collares (2.5 % como el casco) = 1035 kg
-   TOTAL casco + casilla = 10.03 t [9.73 ... 10.36] t ; banda C0 10,9-14,3 t (12,5 t, [EST/NV] ISO 12215-5 / A3): casco solo BAJO la banda (-1.9 t del limite inferior)
-   Con n_cg techo (2,70 g): + 817 kg de modelo (planchaje/refuerzos) -> casco real 9.82 t (banda 10,9-14,3: sigue BAJO)
-   Lectura: el casco estructural REAL por regla (9.0 t) queda ~3.5 t bajo los 12,5 t de C0 (-28 %). La banda de C0 es [EST/NV] (sin regla); NO se rellena con peso: se registra el peso real + margenes con base fisica (arriba). La diferencia (de ~1.6 a 3.5 t) debe ser absorbida por el control de pesos de C0 v14 (A3): equipos no modelados NO estructurales (piso/cielorraso de casilla, aislacion, tuberias, defensas, cabrestante) estan fuera de este valor.
+   CASCO ESTRUCTURAL REAL (n_cg 2,50 g)                                                                     9675     9348    10002  -> 9.67 t  [9.35 ... 10.00] t
+   CASILLA (paredes+techo 60 m2 [PH A3], Tabla 4 interpolada [NV], 5-6 mm): modelo 1010 kg + soldadura/collares (2.3 % como el casco) = 1033 kg
+   TOTAL casco + casilla = 10.71 t [10.38 ... 11.03] t ; banda C0 10,9-14,3 t (12,5 t, [EST/NV] ISO 12215-5 / A3): casco solo BAJO la banda (-1.2 t del limite inferior)
+   Con n_cg tope (2.68 g): + 118 kg de modelo (planchaje/refuerzos) -> casco real 9.79 t (banda 10,9-14,3: sigue BAJO)
+   Lectura: el casco estructural REAL por regla (9.7 t) queda ~2.8 t bajo los 12,5 t de C0 (-23 %). La banda de C0 es [EST/NV] (sin regla); NO se rellena con peso: se registra el peso real + margenes con base fisica (arriba). La diferencia (de ~0.9 a 2.8 t) debe ser absorbida por el control de pesos de C0 v14 (A3): equipos no modelados NO estructurales (piso/cielorraso de casilla, aislacion, tuberias, defensas, cabrestante) estan fuera de este valor.
 
 [10] CENTROS del casco estructural [EST: por zona, no por pieza]
-   Centro del planchaje (x desde popa, z sobre linea base): x 9.80 m ; z 1.54 m (sin refuerzos: refuerzos y bancadas desplazan x hacia popa ~0,1-0,3 m y z hacia abajo ~0,05 m [EST]); ver c3_abs_pesos.csv
+   Centro del planchaje (x desde popa, z sobre linea base): x 9.76 m ; z 1.47 m (sin refuerzos: refuerzos y bancadas desplazan x hacia popa ~0,1-0,3 m y z hacia abajo ~0,05 m [EST]); ver c3_abs_pesos.csv
 
-[11] ESCANTILLONES CANONICOS POR ZONA (n_cg 1,42 g; margen de seleccion SM >= 1,05) y diferencias con c3_185_miembros.csv de A3
-   E1 | 0.0-2.0 | 6 | 5 | 5 | FB60x6 | FB40x6 | FB40x5 | T90x4+40x5 | T120x5+50x5 | T80x4+40x6 | T60x4+40x5 | T140x4+50x6 | varenga: T120x5+40x6 -> T120x5+50x5; bao central: T..(puntales) -> T140x4+50x6
-   E2 | 2.0-5.5 | 6 | 5 | 6 | T100x4+40x5 | L60x40x4 | L60x40x4 | T140x6+50x5 | T160x6+100x5 | T140x4+40x5 | T80x4+40x6 | T140x4+120x6 | varenga: T160x6+80x5 -> T160x6+100x5; bao_lat: T80x4+40x5 -> T80x4+40x6; bao central: T..(puntales) -> T140x4+120x6
-   E3 | 5.5-10.0 | 7 | 7 | 6 | T100x4+40x5 | T60x4+40x5 | L60x40x4 | T120x6+60x6 | T160x6+100x5 | T140x4+80x5 | T80x4+40x6 | T200x6+70x8 | varenga: T160x6+80x5 -> T160x6+100x5; cuad: T140x4+50x8 -> T140x4+80x5; bao_lat: T80x4+40x5 -> T80x4+40x6; bao central: T..(puntales) -> T200x6+70x8
-   E4 | 10.0-14.0 | 7 | 8 | 6 | T100x4+40x5 | T70x4+40x6 | L60x40x4 | T120x6+60x6 | T160x6+50x8 | T180x5+60x8 | T80x4+40x6 | T200x6+70x8 | varenga: T160x6+60x6 -> T160x6+50x8; bao_lat: T80x4+40x5 -> T80x4+40x6; bao central: T..(puntales) -> T200x6+70x8
-   E5a | 14.0-16.0 | 7 | 8 | 6 | L60x40x4 | FB60x6 | FB40x5 | T90x4+40x5 | T90x4+40x5 | T180x5+50x6 | T60x4+40x5 | T120x4+60x6 | cuad: T180x5+50x5 -> T180x5+50x6; bao central: T..(puntales) -> T120x4+60x6
-   E5b | 16.0-18.0 | 7 | 8 | 6 | T70x4+40x5 | FB60x6 | FB40x5 | T90x4+40x5 | T110x4+40x5 | T160x5+50x8 | T60x4+40x5 | T120x4+60x6 | varenga: T100x4+40x6 -> T110x4+40x5; cuad: T180x5+50x5 -> T160x5+50x8; bao central: T..(puntales) -> T120x4+60x6
-   E6 | 18.0-20.89 | 10 | 7 | 5 | T80x5+40x5 | FB60x6 | FB40x5 | T90x4+40x5 | T140x5+50x6 | T140x5+50x8 | T60x4+40x5 | T140x4+50x6 | varenga: T140x5+50x5 -> T140x5+50x6; cuad: T160x5+40x6 -> T140x5+50x8; bao central: T..(puntales) -> T140x4+50x6
+[11] ESCANTILLONES CANONICOS POR ZONA (n_cg 2,50 g; margen de seleccion SM >= 1,05) y diferencias con c3_185_miembros.csv de A3
+   E1 | 0.0-2.0 | 7 | 5 | 5 | T70x4+40x5 | FB50x5 | FB40x5 | T90x6+40x5 | T140x5+60x6 | T110x4+40x5 | T60x4+40x5 | T140x4+50x6 | varenga: T120x5+50x5 -> T140x5+60x6; cuad: T80x4+40x6 -> T110x4+40x5; bao central: T..(puntales) -> T140x4+50x6
+   E2 | 2.0-5.5 | 7 | 5 | 6 | T110x5+40x6 | T60x4+40x5 | L60x40x4 | T140x8+80x5 | T200x8+50x8 | T160x5+40x5 | T80x4+40x6 | T140x4+120x6 | varenga: T160x6+100x5 -> T200x8+50x8; cuad: T140x4+40x5 -> T160x5+40x5; bao central: T..(puntales) -> T140x4+120x6
+   E3 | 5.5-10.0 | 8 | 7 | 6 | T110x5+40x6 | T70x4+40x5 | L60x40x4 | T140x8+50x8 | T180x8+100x5 | T180x5+50x6 | T80x4+40x6 | T200x6+70x8 | varenga: T160x6+100x5 -> T180x8+100x5; cuad: T140x4+80x5 -> T180x5+50x6; bao central: T..(puntales) -> T200x6+70x8
+   E4 | 10.0-14.0 | 8 | 8 | 6 | T120x5+40x5 | T80x4+40x6 | L60x40x4 | T140x8+50x8 | T200x8+50x6 | T200x6+100x5 | T80x4+40x6 | T200x6+70x8 | varenga: T160x6+50x8 -> T200x8+50x6; cuad: T180x5+60x8 -> T200x6+100x5; bao central: T..(puntales) -> T200x6+70x8
+   E5a | 14.0-16.0 | 8 | 8 | 6 | T80x4+40x5 | T70x4+40x5 | FB40x5 | T90x6+40x5 | T100x5+50x5 | T200x6+60x8 | T60x4+40x5 | T120x4+60x6 | varenga: T90x4+40x5 -> T100x5+50x5; cuad: T180x5+50x6 -> T200x6+60x8; bao central: T..(puntales) -> T120x4+60x6
+   E5b | 16.0-18.0 | 10 | 8 | 6 | T80x5+40x5 | T70x4+40x5 | FB40x5 | T90x6+40x5 | T120x5+50x5 | T220x6+60x5 | T60x4+40x5 | T120x4+60x6 | varenga: T110x4+40x5 -> T120x5+50x5; cuad: T160x5+50x8 -> T220x6+60x5; bao central: T..(puntales) -> T120x4+60x6
+   E6 | 18.0-20.89 | 12 | 7 | 5 | T70x8+40x5 | T70x4+40x5 | FB40x5 | T90x6+40x5 | T140x6+60x8 | T160x6+100x5 | T60x4+40x5 | T140x4+50x6 | varenga: T140x5+50x6 -> T140x6+60x8; cuad: T140x5+50x8 -> T160x6+100x5; bao central: T..(puntales) -> T140x4+50x6
    ADIC | vagra de cubierta y +-1,6 BH1-BH2 | 3.5 | BH adyacentes (mamparos estancos) | 11.4 | SM 284 cm3 | T250x8+120x6 | 310 cm3 | +9 % | [alas > 8 mm: catalogo NV]
    ADIC | vagra de cubierta y +-1,6 BH2-BH3 | 4.5 | BH adyacentes (mamparos estancos) | 11.4 | SM 471 cm3 | T300x8+100x12 | 515 cm3 | +9 % | [alas > 8 mm: catalogo NV]
    ADIC | vagra de cubierta y +-1,6 BH3-BH4 | 4.0 | BH adyacentes (mamparos estancos) | 11.4 | SM 368 cm3 | T250x8+100x12 | 402 cm3 | +9 % | [alas > 8 mm: catalogo NV]
    ADIC | vagra de cubierta y +-1,6 BH4-BH5 | 4.0 | BH adyacentes (mamparos estancos) | 11.4 | SM 324 cm3 | T250x8+150x6 | 352 cm3 | +9 % | [alas > 8 mm: catalogo NV]
-   ADIC | viga de izado desmontable | 1.30 | vagras/coaming de escotilla y 0,45 y 1,75 | 42.0 kN | SM 145 cm3 | I216: alma 200x6 + 2 alas 80x8 | 165 cm3 | +14 % | T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple
-   ADIC | vagra de escotilla (marco) y 0,45 / 1,75 | 2.0 | BH2 (x 5,5) - frente de casilla (x 7,5) | 2 x 21.0 kN | SM 112 cm3 | T200x6+80x8 | 188 cm3 | +68 % | 
-   ADIC | vagra de bancada interior y +-0,65 (BH2-BH3) | 0.5-1.0 (BU) | BU #12-#18, BH2, BH3 | 31.8 kN (techo, 1 apoyo) | SM 79 cm3 | T alma 8 + ala 100x10, h 0,26-0,33 m | >= 335 cm3 (min. regla alma 6/ala 80x8) | +321 % (min. regla) | techo y 1 apoyo equivalente = peor caso
-   ADIC | vagra de bancada exterior y +-1,55 (BH2-BH3) | 0.5-1.0 (BU) | BU #12-#18, BH2, BH3 | 31.8 kN (techo, 1 apoyo) | SM 79 cm3 | T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76) | >= 147 cm3 (min. regla alma 6/ala 80x8) | +85 % (min. regla) | SM calculado a h minima (x 6,5)
+   ADIC | viga de izado desmontable | 1.30 | vagras/coaming de escotilla y 0,45 y 1,75 | 55.1 kN | SM 191 cm3 | I224: alma 200x6 + 2 alas 80x12 | 229 cm3 | +20 % | T220x8+100x10 de A3: SM minimo 94 cm3 (alma en traccion): NO cumple
+   ADIC | vagra de escotilla (marco) y 0,45 / 1,75 | 2.0 | BH2 (x 5,5) - frente de casilla (x 7,5) | 2 x 27.6 kN | SM 147 cm3 | T200x6+80x8 | 188 cm3 | +28 % | 
+   ADIC | vagra de bancada interior y +-0,65 (BH2-BH3) | 0.5-1.0 (BU) | BU #12-#18, BH2, BH3 | 31.7 kN (techo, 1 apoyo) | SM 79 cm3 | T alma 8 + ala 100x10, h 0,26-0,33 m | >= 340 cm3 (min. regla alma 6/ala 80x8) | +329 % (min. regla) | techo y 1 apoyo equivalente = peor caso
+   ADIC | vagra de bancada exterior y +-1,55 (BH2-BH3) | 0.5-1.0 (BU) | BU #12-#18, BH2, BH3 | 31.7 kN (techo, 1 apoyo) | SM 79 cm3 | T alma 8 + ala 100x10, h 0,12-0,17 m (pata alta z 0,76) | >= 149 cm3 (min. regla alma 6/ala 80x8) | +88 % (min. regla) | SM calculado a h minima (x 6,5)
    ADIC | primario vertical BH3/BH2 exterior y +-1,55 | 2.42 | cubierta de mamparos - forro | p 11.9 kPa + 111 kN axial | SM 71 cm3; interaccion <= 1 | T180x6+70x8 | 147 cm3 | +108 % | 
    ADIC | primario vertical BH3/BH2 interior y +-0,65 | 2.42 | cubierta de mamparos - forro | p 11.9 kPa | SM 71 cm3 | T160x6+60x6 | 98 cm3 | +39 % | 
    ADIC | pata unica del arbotante (cartela/zapata) | 0.51 (brazo) | forro V 16,8 deg + cuaderna local #3,5 + BH1 | F 22.8 kN (perdida de 1 pala) x 0,508 m | Z 103 cm3 (22,8 kN) / 159 cm3 (35,3 kN) | chapa 5083 20 x 220 mm (full penetration) | 161 cm3 | +57 % (35,3 kN: +1 %) | [EST; regla de ejes NV; catalogo > 8 mm NV]

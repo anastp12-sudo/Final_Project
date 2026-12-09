@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """C3.6 / C3.9.2 (A4, tarea 4) Verificacion 6.1-6.5 de la consigna: secciones S1 (#14 sala de maquinas, x 7,0, zona E3), S2 (#30 proa, x 15,0, zona E5a) y mamparo estanco BH3 (#20, x 10,0).
 Reproducir: python3 -I c3_abs_verificacion.py -> c3_salida/c3_abs_verificacion.txt, c3_abs_seccion_S1.csv, c3_abs_seccion_S2.csv, c3_abs_BH3.csv
-Escenario ADOPTADO = A (n_cg minimo de la regla 1,42 g; FD=FV=1,0 conservador); se informa tambien el escenario C (n_cg techo 2,70 g)."""
+Escenario ADOPTADO = A (v14.1: n_cg base del servicio costero 2,50 g; v14 = minimo de la regla 1,42 g; FD=FV=1,0 conservador); se informa tambien el escenario C (n_cg tope 2,68 g)."""
 import os, sys, io, csv, math
 import numpy as np
 if not hasattr(np, 'trapz'): np.trapz = np.trapezoid
@@ -85,7 +85,7 @@ for cl in ('long. cubierta', 'long. fondo'):
     P(f"   6.4 pandeo elastico del longitudinal 3-2-4/1.5.1 p.90 ({cl} E3 {n}, l {l} m): Ia {Ia:.1f} cm4, A {A:.1f} cm2 -> sE = pi^2 E Ia/(A l^2) = {sE:.0f} N/mm2 >= 1,2 sa = 1,2*{sa_l:.1f} = {1.2*sa_l:.1f} N/mm2 (3-2-4/1.5.5 beta 1,2 pandeo global) -> {'OK' if sE >= 1.2*sa_l else 'NO CUMPLE'} [C1 impreso = 1000 da 10x el Euler fisico: se uso Euler fisico, conservador]")
 tabla_seccion('S1 sala de maquinas #14', 7.0, 'E3', resA, 'c3_abs_seccion_S1.csv'); posiciones(7.0, E.geo(7.0), 'E3')
 tabla_seccion('S2 proa/slamming #30', 15.0, 'E5a', resA, 'c3_abs_seccion_S2.csv'); posiciones(15.0, E.geo(15.0), 'E5a')
-P("\n   Con n_cg techo (escenario C, 2,70 g): p fondo 122,5 kN/m2 (+53 %): espesores de fondo E3 +1 mm (8 mm), E5 8 mm; longitudinales/varengas +25-45 % de SM (ver c3_abs_pesos.csv: casco 9,39 t).")
+P(f"\n   Con n_cg tope (escenario C, {nmax:.2f} g): p fondo {R.p_fondo_slam(nmax):.1f} kN/m2 ({(R.p_fondo_slam(nmax)/R.p_fondo_slam(nmin)-1)*100:+.0f} % vs base {nmin:.2f} g {R.p_fondo_slam(nmin):.1f}); ver c3_abs_pesos.csv.")
 # ---------------------------------------------------------------- 6.1 / 6.3 / 6.5
 P('\n-- 6.1 Material (consigna) --')
 P("   3-1-2/1 p.12: la regla es para aluminio soldado segun Part 2 Cap.5 (NO esta en el texto: grados 5083-H116/H321, 5086, 5383, 6082-T6 son los de UR W25 [F57]); 3-1-2/Tabla 1-2 (grados de acero) NO aplican a aluminio ni a L < 61 m.")

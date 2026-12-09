@@ -1,0 +1,50 @@
+== ABS HSC 2013 Part 3 - CARGAS DE DISENO (3-2-2) ==
+Entradas: L (3-1-1/3.1 p.4: 97 % de Lw 19.5) = 18.91 m ; Lw 19.5 m ; Bw 5.266 m ; B 6.0 m ; D 2.45 m ; d = T_esc 1.1 m (3-1-1/9 p.5; A4-143) ;
+         Delta 34.4 t (3-1-1/17.1; plena carga C1 v14 (A4-179), NO 44,09 t) ; beta_CG 19.1 deg ; V_serv 21.0 kn ; V_max 22.24 kn (C2: Vmax libre calma 22,24 kn; 3-1-1/25 p.6 'velocidad de diseno')
+
+1) Aceleracion vertical n_cg (3-2-2/1.1 p.58): formula de la regla ilegible en el texto extraido [FIG/REC] (Savitsky-Brown equivalente da 0,96 g a Hs 4 m [REF, A4-147] < minimo)
+   n_cg minimo (L 18.91 m < 24 m, interpolado 2,0 g a 12 m -> 1,0 g a 24 m) = 1.424 g ; maximo 1,39 + 0,256 V/sqrt(L) = 2.699 g (V 22.24 kn) ; con V 21 kn = 2.626 g
+   => n_cg DE DISENO (base) = 1.42 g (el minimo de la regla gobierna: los metodos fisicos dan < 1,0 g) ; cota alta (techo de la regla) = 2.70 g. DECISION DE ANA: elegir base o techo (ensayo/calculo 3-1-3 no disponible)
+
+--- Caso n_cg base = 1.424 g ---
+2) Fondo, slamming 3-2-2/1.1.2 p.57 [REC]: pbxx = N1 Delta/(Lw Bw) (1+ncg) FD FV = 0,1*34400/(19.5*5.266) * 2.424 * FD*FV = 81.2 kN/m2 con FD=FV=1,0 [FIG: fig.3 y fig.5 no legibles; 1,0 es el maximo]
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 300 mm: 0.83 -> pbxx(FD piso, FV=1) = 67.4 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 450 mm: 0.77 -> pbxx(FD piso, FV=1) = 62.5 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 500 mm: 0.75 -> pbxx(FD piso, FV=1) = 60.9 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 1000 mm: 0.50 -> pbxx(FD piso, FV=1) = 40.6 kN/m2
+   Fondo, hidrostatica 3-2-2/1.1.3 p.57: H = 0,0172 L + 3,653 = 3.978 m ; pd = N3 (0,64 H + d) = 9,8*(0,64*3.978 + 1.1) = 35.7 kN/m2
+   Costado: Hs = max(0,083 L + d ; D + 1,22) = max(2.67 ; 3.67) = 3.67 m (3-2-2/1.3 p.61)
+     ps(y=0.7 m) = N3 (Hs - y) = 29.1 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=1.0 m) = N3 (Hs - y) = 26.2 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=1.5 m) = N3 (Hs - y) = 21.3 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=2.45 m) = N3 (Hs - y) = 12.0 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     costado slamming 3-2-2/1.3.1 p.60 [REC] (bsx 55 deg, nxx = ncg Kv, Kv 1.0 [FIG fig.4: 0,8 a 2,0], FD 1): 23.9 kN/m2  (solo bajo L/12 = 1.58 m sobre la base y a proa de 0,125 L)
+     costado slamming 3-2-2/1.3.1 p.60 [REC] (bsx 55 deg, nxx = ncg Kv, Kv 2.0 [FIG fig.4: 0,8 a 2,0], FD 1): 38.0 kN/m2  (solo bajo L/12 = 1.58 m sobre la base y a proa de 0,125 L)
+     costado proa 3-2-2/1.3.3 p.60: alpha 37 deg (casco.py x 16-18), beta 19,6 deg (entrada de la flotacion x 17-18), L>=30 m: psf(chapa Fa 3,25) = 43.8 ; (refuerzo Fa 1,0) = 13.5 kN/m2
+3) Cubierta Tabla 3 p.66: expuesta 0,20L+7,6 = 11.38 ; interior/casilla 0,10L+6,1 = 7.99 ; alojamiento 5,0 kN/m2 ; sala de maquinas rho h (1+0,5 nxx) (rho>=7,04 kN/m3)
+4) Casilla Tabla 4 p.66 (interpolada en L=18.9 m entre 12,2 y 30,5 m [NV]): frente chapa 29.2 ; frente refuerzo 24.1 ; lados chapa 11.6 / refuerzo 10.3 ; techo proa 7.5 ; techo popa 4.7 kN/m2
+5) Tanque combustible (z 0-1,857; tapa 1,857; venteo 2,93 [A4-104]; cubierta 2,46), 3-2-2/9.1 p.64: borde inferior z 0,2: h 2.37 m, h2 1.66 m -> pt = max(N3 h = 23.2 ; rho g(1+0,5 nxx)h2, rho g>=10,05 = 28.5) = 28.5 kN/m2 ;  z 1,0: pt = 15.4 kN/m2
+6) Mamparo estanco 3-2-2/9.3 p.64: pw = N3 h ; BH3 (x 10, cubierta de mamparos z 2,45 en crujia): pie z 0,05 -> 23.5 ; BH5 colision (x 18, z 2,87 crujia; fondo z 0,48): 23.4 kN/m2 (en el pie)
+
+--- Caso n_cg techo = 2.699 g ---
+2) Fondo, slamming 3-2-2/1.1.2 p.57 [REC]: pbxx = N1 Delta/(Lw Bw) (1+ncg) FD FV = 0,1*34400/(19.5*5.266) * 3.699 * FD*FV = 123.9 kN/m2 con FD=FV=1,0 [FIG: fig.3 y fig.5 no legibles; 1,0 es el maximo]
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 300 mm: 0.83 -> pbxx(FD piso, FV=1) = 102.9 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 450 mm: 0.77 -> pbxx(FD piso, FV=1) = 95.4 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 500 mm: 0.75 -> pbxx(FD piso, FV=1) = 92.9 kN/m2
+     piso de FD (Tabla 2 p.59, L<=24 m) a s = 1000 mm: 0.50 -> pbxx(FD piso, FV=1) = 62.0 kN/m2
+   Fondo, hidrostatica 3-2-2/1.1.3 p.57: H = 0,0172 L + 3,653 = 3.978 m ; pd = N3 (0,64 H + d) = 9,8*(0,64*3.978 + 1.1) = 35.7 kN/m2
+   Costado: Hs = max(0,083 L + d ; D + 1,22) = max(2.67 ; 3.67) = 3.67 m (3-2-2/1.3 p.61)
+     ps(y=0.7 m) = N3 (Hs - y) = 29.1 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=1.0 m) = N3 (Hs - y) = 26.2 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=1.5 m) = N3 (Hs - y) = 21.3 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     ps(y=2.45 m) = N3 (Hs - y) = 12.0 kN/m2 (min 9.3 bajo L/15=1.26 m ; 6.1 resto)
+     costado slamming 3-2-2/1.3.1 p.60 [REC] (bsx 55 deg, nxx = ncg Kv, Kv 1.0 [FIG fig.4: 0,8 a 2,0], FD 1): 36.5 kN/m2  (solo bajo L/12 = 1.58 m sobre la base y a proa de 0,125 L)
+     costado slamming 3-2-2/1.3.1 p.60 [REC] (bsx 55 deg, nxx = ncg Kv, Kv 2.0 [FIG fig.4: 0,8 a 2,0], FD 1): 63.2 kN/m2  (solo bajo L/12 = 1.58 m sobre la base y a proa de 0,125 L)
+     costado proa 3-2-2/1.3.3 p.60: alpha 37 deg (casco.py x 16-18), beta 19,6 deg (entrada de la flotacion x 17-18), L>=30 m: psf(chapa Fa 3,25) = 43.8 ; (refuerzo Fa 1,0) = 13.5 kN/m2
+3) Cubierta Tabla 3 p.66: expuesta 0,20L+7,6 = 11.38 ; interior/casilla 0,10L+6,1 = 7.99 ; alojamiento 5,0 kN/m2 ; sala de maquinas rho h (1+0,5 nxx) (rho>=7,04 kN/m3)
+4) Casilla Tabla 4 p.66 (interpolada en L=18.9 m entre 12,2 y 30,5 m [NV]): frente chapa 29.2 ; frente refuerzo 24.1 ; lados chapa 11.6 / refuerzo 10.3 ; techo proa 7.5 ; techo popa 4.7 kN/m2
+5) Tanque combustible (z 0-1,857; tapa 1,857; venteo 2,93 [A4-104]; cubierta 2,46), 3-2-2/9.1 p.64: borde inferior z 0,2: h 2.37 m, h2 1.66 m -> pt = max(N3 h = 23.2 ; rho g(1+0,5 nxx)h2, rho g>=10,05 = 39.1) = 39.1 kN/m2 ;  z 1,0: pt = 20.2 kN/m2
+6) Mamparo estanco 3-2-2/9.3 p.64: pw = N3 h ; BH3 (x 10, cubierta de mamparos z 2,45 en crujia): pie z 0,05 -> 23.5 ; BH5 colision (x 18, z 2,87 crujia; fondo z 0,48): 23.4 kN/m2 (en el pie)
+
+7) Fuerza de izado (A3-173): 2,5 t por cancamo = 24.5 kN: carga concentrada 3-2-2 Tabla 3 'equipment foundations W(1+0,5 nxx)' = 42.0 kN (base) / 57.6 kN (techo) [factor dinamico de izado: lo fija A3/C4; ver impactos]
+   Reaccion de motor+reductor por linea (A3-177: 1,974-2,100 t, 19,4-20,6 kN) x (1+0,5 nxx) = 35.3 kN (base) / 48.4 kN (techo) [3-2-2 Tabla 3; C3.8.1 completa]

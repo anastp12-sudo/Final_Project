@@ -2,7 +2,7 @@
 """C3.6.4-6.6 / C3.9 (A4, tarea 3 y 5) Escantillonado ABS HSC 2013 Part 3 con la disposicion de A3 (A3-171...178; calculos/agente3/salida_c3/*.csv).
 Reproducir: python3 -I c3_abs_escantillones.py -> c3_salida/c3_abs_escantillones.txt, c3_abs_miembros.csv, c3_abs_pesos.csv
 Aluminio: chapa 5083-H116 (sigma_y soldado 125 N/mm2), perfiles extruidos 6082-T6 (soldado 115) y T armadas de chapa 5083-H116; [NV Part 2]. Espesores/perfiles comerciales: F58 (chapa 3-8 mm; escalones enteros [NV]).
-Escenarios: A = n_cg base (minimo de la regla), FD=FV=1,0 (ADOPTADO, cota conservadora); B = n_cg base, FD piso Tabla 2 3-2-2; C = n_cg techo, FD=1; D = techo, FD piso."""
+Escenarios: A = n_cg base (v14.1: servicio costero; v14: minimo de la regla), FD=FV=1,0 (ADOPTADO, cota conservadora); B = n_cg base, FD piso Tabla 2 3-2-2; C = n_cg techo, FD=1; D = techo, FD piso."""
 import os, sys, io, csv, math, itertools, json
 import numpy as np
 if not hasattr(np,"trapz"): np.trapz = np.trapezoid
@@ -371,7 +371,7 @@ def pandeo_chapa(s_mm, l_mm, t, SM_A, SM_R, mat='5083-H116', Q=None):
     return sE, sc, sa
 
 def correr_todo():
-    nmin, nmax = R.ncg_limites()
+    nmin, nmax = R.ncg_limites()   # nmin = n_cg BASE segun el servicio (v14.1: costero 2,50 g; modo 'minimo' = v14 1,424 g)
     esc = {'A': (nmin, 'uno'), 'B': (nmin, 'piso'), 'C': (nmax, 'uno'), 'D': (nmax, 'piso')}
     res = {k: total(*v) for k, v in esc.items()}
     return esc, res

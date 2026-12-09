@@ -13,12 +13,13 @@ I = R.IN; L = R.LR
 P('== ABS HSC 2013 Part 3 - CARGAS DE DISENO (3-2-2) ==')
 P(f"Entradas: L (3-1-1/3.1 p.4: 97 % de Lw {I['L_load_line']}) = {L:.2f} m ; Lw {I['L_load_line']} m ; Bw {I['Bw']} m ; B {I['B']} m ; D {I['D']} m ; d = T_esc {I['d']} m (3-1-1/9 p.5; A4-143) ;")
 P(f"         Delta {I['Delta_t']} t (3-1-1/17.1; plena carga C1 v14 (A4-179), NO 44,09 t) ; beta_CG {I['beta_cg']} deg ; V_serv {I['V_serv']} kn ; V_max {I['V_max']} kn (C2: Vmax libre calma 22,24 kn; 3-1-1/25 p.6 'velocidad de diseno')")
-nmin, nmax = R.ncg_limites()
-P(f"\n1) Aceleracion vertical n_cg (3-2-2/1.1 p.58): formula de la regla ilegible en el texto extraido [FIG/REC] (Savitsky-Brown equivalente da 0,96 g a Hs 4 m [REF, A4-147] < minimo)")
-P(f"   n_cg minimo (L {L:.2f} m < 24 m, interpolado 2,0 g a 12 m -> 1,0 g a 24 m) = {nmin:.3f} g ; maximo 1,39 + 0,256 V/sqrt(L) = {nmax:.3f} g (V {I['V_max']} kn) ; con V 21 kn = {R.ncg_limites(L,21.0)[1]:.3f} g")
-P(f"   => n_cg DE DISENO (base) = {nmin:.2f} g (el minimo de la regla gobierna: los metodos fisicos dan < 1,0 g) ; cota alta (techo de la regla) = {nmax:.2f} g. DECISION DE ANA: elegir base o techo (ensayo/calculo 3-1-3 no disponible)")
+nbase, nmax = R.ncg_limites(); nmin = R.ncg_limites(modo='minimo')[0]
+P(f"\n1) Aceleracion vertical n_cg (3-2-2/1.1 p.58): formula de diseno temprano [REC] n_cg = N2 (12 h1/3/Bw + 1) tau (50 - beta_cg) Vm^2 Bw^2/Delta con h1/3 de la Tabla 1 (p.59): Coastal 2,5 m, Riverine 0,5 m (nota 1: >= L/12 = {L/12:.2f} m), alta velocidad 4 m; tau {I['tau_ncg']} deg; beta_cg {I['beta_cg']} deg; Vm {I['V_m']} kn; Bw {I['Bw']} m; Delta {I['Delta_t']*1000:.0f} kg")
+for m in ('fluvial_05', 'fluvial_L12', 'costero', 'alta_velocidad'):
+    P(f"   servicio {m:15s}: h1/3 {R.h13_servicio(m):.2f} m -> formula {R.ncg_formula(R.h13_servicio(m)):.3f} g -> n_cg = {R.ncg_limites(modo=m)[0]:.3f} g (limites: minimo {nmin:.3f} g [L {L:.2f} m < 24 m, interpolado 2,0 g a 12 m -> 1,0 g a 24 m]; tope 1,39 + 0,256 Vm/sqrt(L) = {nmax:.3f} g)")
+P(f"   => n_cg DE DISENO (BASE v14.1, modo '{R.NCG_MODO}') = {nbase:.3f} g (servicio COSTERO: la lancha opera en el mar abierto proximo a la boya de practico); v14 usaba el minimo {nmin:.3f} g (solo valido para Riverine); tope {nmax:.2f} g")
 res = {}
-for nombre, ncg in (('base', nmin), ('techo', nmax)):
+for nombre, ncg in (('base', nbase), ('tope', nmax)):
     P(f"\n--- Caso n_cg {nombre} = {ncg:.3f} g ---")
     pfs = R.p_fondo_slam(ncg)
     P(f"2) Fondo, slamming 3-2-2/1.1.2 p.57 [REC]: pbxx = N1 Delta/(Lw Bw) (1+ncg) FD FV = 0,1*{I['Delta_t']*1000:.0f}/({I['L_load_line']}*{I['Bw']}) * {1+ncg:.3f} * FD*FV = {pfs:.1f} kN/m2 con FD=FV=1,0 [FIG: fig.3 y fig.5 no legibles; 1,0 es el maximo]")
@@ -41,6 +42,6 @@ for nombre, ncg in (('base', nmin), ('techo', nmax)):
     P(f"5) Tanque combustible (z 0-1,857; tapa 1,857; venteo 2,93 [A4-104]; cubierta 2,46), 3-2-2/9.1 p.64: borde inferior z 0,2: h {h0:.2f} m, h2 {h20:.2f} m -> pt = max(N3 h = {R.N3*h0:.1f} ; rho g(1+0,5 nxx)h2, rho g>=10,05 = {10.05*(1+0.5*ncg)*h20:.1f}) = {pt0:.1f} kN/m2 ;  z 1,0: pt = {pt1:.1f} kN/m2")
     P(f"6) Mamparo estanco 3-2-2/9.3 p.64: pw = N3 h ; BH3 (x 10, cubierta de mamparos z 2,45 en crujia): pie z 0,05 -> {R.p_estanco(0.05,2.45):.1f} ; BH5 colision (x 18, z 2,87 crujia; fondo z 0,48): {R.p_estanco(0.48,2.87):.1f} kN/m2 (en el pie)")
     res[nombre] = dict(ncg=ncg, p_fondo_slam=pfs)
-P(f"\n7) Fuerza de izado (A3-173): 2,5 t por cancamo = {2.5*9.81:.1f} kN: carga concentrada 3-2-2 Tabla 3 'equipment foundations W(1+0,5 nxx)' = {2.5*9.81*(1+0.5*nmin):.1f} kN (base) / {2.5*9.81*(1+0.5*nmax):.1f} kN (techo) [factor dinamico de izado: lo fija A3/C4; ver impactos]")
-P(f"   Reaccion de motor+reductor por linea (A3-177: 1,974-2,100 t, 19,4-20,6 kN) x (1+0,5 nxx) = {20.6*(1+0.5*nmin):.1f} kN (base) / {20.6*(1+0.5*nmax):.1f} kN (techo) [3-2-2 Tabla 3; C3.8.1 completa]")
+P(f"\n7) Fuerza de izado (A3-173): 2,5 t por cancamo = {2.5*9.81:.1f} kN: carga concentrada 3-2-2 Tabla 3 'equipment foundations W(1+0,5 nxx)' = {2.5*9.81*(1+0.5*nbase):.1f} kN (base) / {2.5*9.81*(1+0.5*nmax):.1f} kN (tope) [factor dinamico de izado: lo fija A3/C4; ver impactos]")
+P(f"   Reaccion de motor+reductor por linea (A3-177: 1,974-2,100 t, 19,4-20,6 kN) x (1+0,5 nxx) = {20.6*(1+0.5*nbase):.1f} kN (base) / {20.6*(1+0.5*nmax):.1f} kN (techo) [3-2-2 Tabla 3; C3.8.1 completa]")
 open(os.path.join(OUT, 'c3_abs_cargas.txt'), 'w').write(buf.getvalue())
