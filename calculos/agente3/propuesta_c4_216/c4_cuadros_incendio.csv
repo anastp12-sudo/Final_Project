@@ -1,0 +1,15 @@
+N,Simbolo (codigo IMO),Cant.,Descripcion,Ubicacion a bordo
+1,SIS052 / A.952 2.38 (panel),1,"Panel con zonas E1, E2, E3, E4, cabina, cocina, panol; alimentacion 24 V + emergencia; alarm...","Cabina, consola (x 12,1 / y +1,3)"
+2,A.952 2.41 (detector de humo),8,"E1 (x 1,0), E2 (x 4,0), E3 (x 7,0 y 9,2), E4 (x 11,6 y 12,9), cabina (x 7,9 y 9,6) [A4-199: ...",ver planta bajo cubierta
+3,A.952 2.41 var. (calor/llama/gas),8,"termicos: E3 x2, E2, E1, cocina E4, panol E5; llama E3; gas E2 (A4-199: 21 elementos con 8 h...",ver planta bajo cubierta
+4,FES004 (A.1116) / A.952 2.40,5,"en cada salida (HSC 7.7.1; A4-199): S_POP, S_LAT_E, S_LAT_B, pie de ESC_EMERG (E4) y cubiert...",ver planta
+5,FES001 / A.952 2.28 (CO2 5 kg),1,puesto de gobierno/equipo electronico (HSC 7.7.4: agente no conductor); A4-199: 7 extintores...,"cabina x 11,9 y -1,4"
+6,FES001 / A.952 2.28 (polvo ABC 6 kg),5,"timonera junto a ESC_SM (x 10,1), alojamiento E4 (x 13,8), cubierta junto a ESC_E3/AUX (x 5,...",ver planta
+7,A.952 2.22 (botella fija) / 2.32,2,"cofre ventilado de aluminio FUERA de E2 (HSC 7.7.3.3.11/14), babor x 4,3-5,1 / |y| 2,35-2,85...","cubierta de popa, babor x 4,7 / y -2,6"
+8,FES011 / A.952 2.13,1,activacion desde el puesto de gobierno (HSC 7.7.3.1) y local en E2; con parada de ventilador...,"cabina, consola x 12,5 / y -1,3"
+9,SIS026/SIS030/A.952 2.6-2.10,1,tablero de emergencia agrupado junto a la consola; valvulas de cierre de TF_E y TF_B en el t...,"cabina, consola x 12,5 / y -0,9"
+10,SIS023 / A.952 2.3 (bomba),1,bomba accionada electrica/por motor >= 25 m3/h [HSC 7.7.5 si aplica],"E2, x 4,6 / y 0"
+11,SIS034 + A.952 2.27 (boca/manguera),3,"x 5,6 (entrada a maquinas), x 13,3 (proa de la casilla) y x 18,5","cubierta y +1,9"
+12,"A.952 1.1 (division clase A, BH2/BH3/cubierta E3)",1,"tiempos de proteccion 60 min (alto riesgo; HSC 7.4.2.2, cuadros 7.4-1/2 NV); aislamiento: A4...","BH2 x 5,5; BH3 x 10,0"
+13,EES... manta (A.952 2.31),1,cocina electrica de induccion (sin gas); manta en pared de la cocina,"E4, x 13,6 / y +0,6"
+14,A.952 / HSC 7.9.2 (plano de incendio),1,"senalizado, junto a S_POP (HSC 7.9.2)","exterior de la casilla x 7,45 / y +1,0"

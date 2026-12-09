@@ -1,0 +1,63 @@
+== A4: K1-K9 de C1 con pesos C4 v2 (variante A, motor propio c1_motor) ==
+Items C4 v2: 31 partidas, neto +1152 kg absorbido por el margen (W de cada condicion sin cambio). Viento del mastil nuevo 1,5 m2 a z 7,0.
+L0       KGv 1.7910 (dKG +2.63 cm) LCG 8.5589 TCG -0.0203 GMc 2.539 T 0.9063 thf 83.9 thcub 33.5 lw1 18.25 cm  K1-K9: CUMPLEN
+C1       KGv 1.7899 (dKG +2.18 cm) LCG 8.1580 TCG -0.0103 GMc 2.876 T 0.9731 thf 74.3 thcub 31.7 lw1 14.83 cm  K1-K9: CUMPLEN
+C2       KGv 1.8046 (dKG +2.21 cm) LCG 8.1467 TCG -0.0122 GMc 2.864 T 0.9669 thf 74.7 thcub 31.9 lw1 15.05 cm  K1-K9: CUMPLEN
+C3       KGv 1.7601 (dKG +2.26 cm) LCG 8.1210 TCG -0.0124 GMc 2.916 T 0.9555 thf 75.4 thcub 32.2 lw1 15.45 cm  K1-K9: CUMPLEN
+C4       KGv 1.8253 (dKG +2.34 cm) LCG 8.3980 TCG -0.0147 GMc 2.663 T 0.9514 thf 78.8 thcub 32.3 lw1 15.99 cm  K1-K9: CUMPLEN
+C5       KGv 1.8444 (dKG +2.44 cm) LCG 8.6210 TCG -0.0166 GMc 2.493 T 0.9391 thf 81.8 thcub 32.6 lw1 16.80 cm  K1-K9: CUMPLEN
+C6       KGv 1.7960 (dKG +2.51 cm) LCG 8.6045 TCG -0.0171 GMc 2.537 T 0.9276 thf 82.5 thcub 32.9 lw1 17.29 cm  K1-K9: CUMPLEN
+C7       KGv 1.8196 (dKG +2.58 cm) LCG 8.6573 TCG -0.0199 GMc 2.468 T 0.9172 thf 83.9 thcub 33.2 lw1 17.85 cm  K1-K9: CUMPLEN
+C8       KGv 1.8163 (dKG +2.22 cm) LCG 8.1993 TCG -0.0134 GMc 2.817 T 0.9675 thf 75.2 thcub 31.9 lw1 15.10 cm  K1-K9: CUMPLEN
+E1-C1    KGv 1.7893 (dKG +2.18 cm) LCG 8.1726 TCG -0.0009 GMc 2.867 T 0.9737 thf 74.4 thcub 31.7 lw1 14.83 cm  K1-K9: CUMPLEN
+E2-C1    KGv 1.7877 (dKG +2.18 cm) LCG 8.2263 TCG +0.0144 GMc 2.834 T 0.9758 thf 74.8 thcub 31.6 lw1 14.82 cm  K1-K9: CUMPLEN
+E3-C1    KGv 1.7857 (dKG +2.18 cm) LCG 8.2865 TCG +0.0383 GMc 2.798 T 0.9782 thf 75.2 thcub 31.6 lw1 14.81 cm  K1-K9: CUMPLEN
+E1-C5    KGv 1.8436 (dKG +2.44 cm) LCG 8.6374 TCG -0.0061 GMc 2.484 T 0.9397 thf 81.9 thcub 32.6 lw1 16.80 cm  K1-K9: CUMPLEN
+E2-C5    KGv 1.8419 (dKG +2.44 cm) LCG 8.6975 TCG +0.0110 GMc 2.453 T 0.9417 thf 82.2 thcub 32.5 lw1 16.79 cm  K1-K9: CUMPLEN
+E3-C5    KGv 1.8396 (dKG +2.44 cm) LCG 8.7649 TCG +0.0378 GMc 2.418 T 0.9439 thf 82.6 thcub 32.4 lw1 16.77 cm  K1-K9: CUMPLEN
+E4-C5    KGv 1.8403 (dKG +2.44 cm) LCG 8.5325 TCG +0.0139 GMc 2.547 T 0.9361 thf 81.2 thcub 32.7 lw1 16.82 cm  K1-K9: CUMPLEN
+H1-C5    KGv 1.8499 (dKG +2.44 cm) LCG 8.5992 TCG -0.0041 GMc 2.501 T 0.9401 thf 81.5 thcub 32.6 lw1 16.73 cm  K1-K9: CUMPLEN
+I1       KGv 1.8104 (dKG +2.30 cm) LCG 8.3795 TCG +0.1086 GMc 2.697 T 0.9588 thf 78.0 thcub 32.1 lw1 15.67 cm  K1-K9: CUMPLEN
+C1ref    KGv 1.7681 (dKG +0.00 cm) LCG 8.1756 TCG +0.0066 GMc 2.886 T 0.9738 thf 74.4 thcub 31.7 lw1 14.23 cm  K1-K9: CUMPLEN
+C5ref    KGv 1.8199 (dKG +0.00 cm) LCG 8.6407 TCG +0.0024 GMc 2.506 T 0.9398 thf 81.9 thcub 32.6 lw1 16.12 cm  K1-K9: CUMPLEN
+E3-C5ref KGv 1.8151 (dKG +0.00 cm) LCG 8.7846 TCG +0.0568 GMc 2.432 T 0.9445 thf 82.7 thcub 32.4 lw1 16.09 cm  K1-K9: CUMPLEN
+
+== Control: condiciones sin cambios vs criterios_condiciones.csv (variante A) ==
+  C1ref   K1: margen recalculado +2.7362 vs publicado 2.7362  (d -0.0)
+  C1ref   K2: margen recalculado +0.5684 vs publicado 0.5684  (d -0.0)
+  C1ref   K3: margen recalculado +30.0000 vs publicado 30.0  (d 0.0)
+  C1ref   K4: margen recalculado +0.1891 vs publicado 0.1891  (d 0.0)
+  C1ref   K5: margen recalculado +0.1188 vs publicado 0.1188  (d -0.0)
+  C1ref   K6: margen recalculado +0.3029 vs publicado 0.3029  (d -0.0)
+  C1ref   K7: margen recalculado +0.2700 vs publicado 0.27  (d -0.0)
+  C1ref   K8: margen recalculado +34.4107 vs publicado 34.41  (d 0.0007)
+  C5ref   K1: margen recalculado +2.3562 vs publicado 2.3562  (d -0.0)
+  C5ref   K2: margen recalculado +0.5307 vs publicado 0.5307  (d 0.0)
+  C5ref   K3: margen recalculado +30.0000 vs publicado 30.0  (d 0.0)
+  C5ref   K4: margen recalculado +0.1748 vs publicado 0.1748  (d -0.0)
+  C5ref   K5: margen recalculado +0.1126 vs publicado 0.1126  (d -0.0)
+  C5ref   K6: margen recalculado +0.2824 vs publicado 0.2824  (d -0.0)
+  C5ref   K7: margen recalculado +0.2279 vs publicado 0.2279  (d 0.0)
+  C5ref   K8: margen recalculado +41.8765 vs publicado 41.88  (d -0.0035)
+  E3-C5ref K1: margen recalculado +2.2821 vs publicado 2.2821  (d 0.0)
+  E3-C5ref K2: margen recalculado +0.5273 vs publicado 0.5273  (d 0.0)
+  E3-C5ref K3: margen recalculado +30.0000 vs publicado 30.0  (d 0.0)
+  E3-C5ref K4: margen recalculado +0.1722 vs publicado 0.1722  (d 0.0)
+  E3-C5ref K5: margen recalculado +0.1120 vs publicado 0.112  (d -0.0)
+  E3-C5ref K6: margen recalculado +0.2792 vs publicado 0.2792  (d -0.0)
+  E3-C5ref K9: margen recalculado +3.6598 vs publicado 3.6598  (d -0.0)
+  E3-C5ref K8: margen recalculado +42.7482 vs publicado 42.75  (d -0.0018)
+
+== Diferencias por criterio (peor caso entre condiciones C4 v2 vs v14), K1-K9 ==
+  K1: mayor perdida de margen -0.0148 en L0 (margen resultante +2.3890)
+  K2: mayor perdida de margen -0.0122 en L0 (margen resultante +0.5537)
+  K3: mayor perdida de margen -1.0000 en C8 (margen resultante +29.0000)
+  K4: mayor perdida de margen -0.0030 en L0 (margen resultante +0.1816)
+  K5: mayor perdida de margen -0.0025 en L0 (margen resultante +0.1173)
+  K6: mayor perdida de margen -0.0055 en L0 (margen resultante +0.2939)
+  K7: mayor perdida de margen -0.0239 en L0 (margen resultante +0.2111)
+  K8: mayor perdida de margen -0.1403 en C3 (margen resultante +35.4497)
+  K9: mayor perdida de margen +0.1560 en E1-C5 (margen resultante +4.8599)
+
+Criterios que NO cumplen en las 18 condiciones: 0 (ninguno)
+(v14: 0 incumplimientos en la variante A: [])

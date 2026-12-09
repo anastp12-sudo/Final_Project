@@ -1,0 +1,246 @@
+--- c04_arreglo.py	2026-12-08 22:13:52.899407739 +0000
++++ /tmp/proj/calculos/agente3/c04_arreglo.py	2026-12-09 21:13:58.171997077 +0000
+@@ -387,8 +387,11 @@
+ A_pop = area_cub(0.0, XC0 - 0.5)       # hasta 0,5 m del mamparo de popa
+ A_pro = area_cub(XC1 + 0.5, 20.0)
+ p('area libre de embarco de popa x=0..%.1f: %.1f m2 ; de proa x=%.1f..20,0: %.1f m2' % (XC0 - 0.5, A_pop, XC1 + 0.5, A_pro))
+-RAFT = dict(nombre='Balsa salvavidas 12 personas en cuna con zafa hidrostatica (estiba)', x0=14.6, x1=16.0, y0=-0.35, y1=0.35, z0=zd(15.3), z1=zd(15.3) + 0.45, nota='sobre cubierta de proa, centrada; masa ~140 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)')
+-REUNION = dict(nombre='Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2)', x0=14.0, x1=16.0, y0=-2.35, y1=-0.40, nota='junto a la balsa, a babor', )
++# A3-216 (propuesta, debate A4-196): cuna elevada 0,25 m al COSTADO de babor (|y| 1,60-2,30) con rampa de 0,80 m a 15 grados hacia el portillo; antes en crujia (|y| <= 0,35), sobre cubierta, sin salida lateral
++RAFT = dict(nombre='Balsa salvavidas 12 personas (126 kg, contenedor 1,156 x 0,612 x 0,584 m) en cuna elevada 0,25 m, babor, con rampa 15 grados y zafa hidrostatica', x0=14.75, x1=16.0, y0=-2.30, y1=-1.60, z0=zd(15.4) + 0.25, z1=zd(15.4) + 0.25 + 0.60,
++            rampa=dict(y0=-3.07, y1=-2.30, largo_m=0.80, ang_deg=15.0, z_fin=zd(15.4) + 0.25 - 0.80 * math.sin(math.radians(15.0))),
++            nota='A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)')
++REUNION = dict(nombre='Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2) en crujia, junto a la balsa (cuna a babor)', x0=14.0, x1=16.0, y0=-1.50, y1=0.45, nota='A3-216: sobre el lugar liberado por la cuna de crujia; antes y -2,35...-0,40', )
+ REUNION['area'] = r2((REUNION['x1'] - REUNION['x0']) * (REUNION['y1'] - REUNION['y0']))
+ yoff = REUNION['y0']
+ ok_borde = all(abs(REUNION['y0']) <= hd(x) - 0.10 for x in np.linspace(REUNION['x0'], REUNION['x1'], 20))
+@@ -409,7 +412,7 @@
+     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
+     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
+     dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.45, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15); A3-100 (A4-73a): cara de proa 3,54 -> 3,45 (fondo 0,81 m): 0,10 m a TAC_S (x 3,55); el huelgo de 0,64 m a BH1 no cambia
+-    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.70, x1=3.50, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
++    dict(id='CO2', nombre='Cofre de CO2 (2 cilindros 45 kg) en cubierta de popa, babor, ventilado, puerta hacia el interior de la cubierta (A3-216; HSC 7.7.3.3.11/14: fuera del espacio protegido)', x0=4.30, x1=5.10, y0=-2.85, y1=-2.35, z0=zd(4.7), z1=zd(4.7) + 1.50, esp='cubierta'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
+     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=0.85, y1=1.65, z0=1.00, z1=1.60, esp='E1'),
+     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-1.65, y1=-0.85, z0=1.00, z1=1.60, esp='E1'),
+     # A3-96: estiba en 3 modulos con pasillo central 0,90 m y pozo 0,90 x 0,60 bajo ESC_PP (v10: una caja y -1,0...1,0 sobre la escala)
+@@ -685,7 +688,7 @@
+           dict(id='BH_TF_B', tanque='TF_B', cara='interior (y -1,95), vertical', x=3.80, y=-1.95, z0=1.15, z1=1.70, ancho=0.40, alto=0.55)]
+ M['bocas_hombre'] = list(_bocas)
+ for b_ in _bocas:
+-    _lado = ('BAT_E', 'TAB', 'TAC_S') if b_['tanque'] == 'TF_E' else ('BAT_B', 'TAC_L', 'CO2')      # bloques de E2 que enfrentan la cara de pasillo del tanque
++    _lado = ('BAT_E', 'TAB', 'TAC_S') if b_['tanque'] == 'TF_E' else ('BAT_B', 'TAC_L')      # bloques de E2 que enfrentan la cara de pasillo del tanque
+     cor = min(gy(EQ[k] if k in EQ else TK[k], TK[b_['tanque']]) for k in _lado)
+     b_['pasaje_frente'] = r2(cor)
+     ver3('MANT E2: boca de hombre %s en la cara de pasillo del %s' % (b_['id'], b_['tanque']), 'boca %.2f x %.2f m a z %.2f-%.2f (%.2f-%.2f m sobre el piso z 0,90); corredor frente a la boca %.2f m' % (b_['ancho'], b_['alto'], b_['z0'], b_['z1'], b_['z0'] - 0.90, b_['z1'] - 0.90, cor),
+@@ -694,7 +697,7 @@
+ M['TF_hueco_cubierta'] = r2(hueco_cub(TK['TF_E']))
+ ver3('MANT E2: hueco sobre el tanque de combustible (tapa z %.3f - viga de cubierta)' % TK['TF_E'][5], '%.2f m (cubierta %.2f-%.2f, viga %.2f)' % (M['TF_hueco_cubierta'], min(zd(x) for x in np.linspace(2.5, 5.05, 20)), max(zd(x) for x in np.linspace(2.5, 5.05, 20)), viga),
+      '>= 0,5 m para tuberias de venteo/sonda/retorno (pedido de la alumna; la nota de A3 "0,5 m a cubierta" no descontaba la viga de 0,09 m)', M['TF_hueco_cubierta'] >= HUECO_TQ)
+-_cor = {nm: r2(gy(EQ[nm] if nm in EQ else TK[nm], TK[k])) for nm, k in (('BAT_E', 'TF_E'), ('BAT_B', 'TF_B'), ('TAC_S', 'TF_E'), ('TAC_L', 'TF_B'), ('TAB', 'TF_E'), ('CO2', 'TF_B'))}
++_cor = {nm: r2(gy(EQ[nm] if nm in EQ else TK[nm], TK[k])) for nm, k in (('BAT_E', 'TF_E'), ('BAT_B', 'TF_B'), ('TAC_S', 'TF_E'), ('TAC_L', 'TF_B'), ('TAB', 'TF_E'))}
+ M['corredor_exterior_E2'] = _cor
+ ver3('MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2', ' ; '.join('%s %.2f' % (k, v) for k, v in _cor.items()) + ' m', '>= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno', min(_cor.values()) >= SERV - 1e-9)
+ _aceite = [('TAC_L', 'TAC_S')]
+@@ -702,8 +705,8 @@
+ _bb = r2(gy(EQ['BAT_E'], EQ['BAT_B']))
+ ver3('MANT E2: baterias (BAT_E/BAT_B): entre ellas, al mamparo y hueco', 'entre bancos %.2f m; a BH2 %.2f m; hueco sobre la bateria %.2f m' % (_bb, X_BH['BH2'] - EQ['BAT_E'][1], hueco_cub(EQ['BAT_E'])), 'cara de servicio (corredor exterior %.2f m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST]' % _cor['BAT_E'], _cor['BAT_E'] >= SERV and hueco_cub(EQ['BAT_E']) >= 0.30)
+ _co2 = EQ['CO2']
+-ver3('MANT E2: botellas de CO2 (reubicadas a x %.1f-%.1f, babor): cara libre y mamparo' % (_co2[0], _co2[1]), 'a BH1 %.2f m; al tanque %.2f m; cara interior libre %.2f m (hasta TAB), ESC_AUX2 a %.2f m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX' % (_co2[0] - X_BH['BH1'], _cor['CO2'], EQ['TAB'][2] - _co2[3], abs(_co2[3]) - 0.35),
+-     '>= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)', (_co2[0] - X_BH['BH1']) >= SERV - 1e-9 and (EQ['TAB'][2] - _co2[3]) >= SERV)
++ver3('A3-216: cofre de CO2 en cubierta de popa (babor)', 'x %.2f-%.2f, y %.2f..%.2f, z %.2f-%.2f; a BH2 %.2f m; a la baranda (y 2,90) %.2f m; libre hasta ESC_AUX/ESC_E3 (|y| 0,35) %.2f m; fuera de E2 (libera 0,56 m3) y de la abertura de embarco x 1,0-2,2' % (_co2[0], _co2[1], _co2[2], _co2[3], _co2[4], _co2[5], X_BH['BH2'] - _co2[1], 2.90 - abs(_co2[2]), abs(_co2[3]) - 0.35),
++     'fuera del espacio protegido, accesible y ventilado (HSC 7.7.3.3.11/14); sin invadir el pasillo de embarco (>= 0,70 m, 4.4.2.3)', abs(_co2[3]) - 0.35 >= 0.70 and _co2[0] >= 2.2)
+ # ---- E4: tanques de agua/aguas servidas bajo cuchetas
+ _tp = {k: TK[k] for k in ('TAD', 'TAN', 'TAG')}
+ M['E4_tanques'] = {k: dict(face_pasillo=r2(abs(v[2]) if v[2] > 0 else abs(v[3])), hueco_sobre=r2(Z_BASE_CUCH - v[5])) for k, v in _tp.items()}
+--- c06_circulacion.py	2026-12-08 22:06:55.501714023 +0000
++++ /tmp/proj/calculos/agente3/c06_circulacion.py	2026-12-09 21:14:09.521099290 +0000
+@@ -235,6 +235,8 @@
+     # A3-104: la cocina y el toilette ya NO estan en la cabina (van bajo cubierta, en E4: ver build_N1); el vestibulo de popa (x 7,50-8,40) queda libre
+     # --- obstaculos de cubierta
+     rf = J['cubierta']['balsa']; L.add_obst(L.m_rect(rf['x0'], rf['x1'], rf['y0'], rf['y1']), 'balsa (cuna)', 'rect', (rf['x0'], rf['y0'], rf['x1'] - rf['x0'], rf['y1'] - rf['y0']), '#f2a65a')
++    # A3-216: cofre de CO2 en cubierta de popa (babor) y rampa de la cuna (fuera de la cubierta: solo se dibuja el cofre)
++    co = [e for e in J['equipos'] if e['id'] == 'CO2'][0]; L.add_obst(L.m_rect(co['x0'], co['x1'], co['y0'], co['y1']), 'cofre CO2', 'rect', (co['x0'], co['y0'], co['x1'] - co['x0'], co['y1'] - co['y0']), '#d9534f')
+     mo = [e for e in J['equipos'] if e['id'] == 'MOLINETE'][0]; L.add_obst(L.m_rect(mo['x0'], mo['x1'], mo['y0'], mo['y1']), 'molinete', 'rect', (mo['x0'], mo['y0'], mo['x1'] - mo['x0'], mo['y1'] - mo['y0']), '#777777')
+     L.add_obst(L.m_rect(7.20, 7.50, -1.475, -1.025), 'escala exterior al techo (peldanos)', 'rect', (7.20, -1.475, 0.30, 0.45), '#b0b0b0')
+     L.add_obst(L.m_rect(6.80, 7.50, 0.35, 0.39), 'hoja S_POP abierta 90 grados', 'rect', (6.80, 0.35, 0.70, 0.04), '#444444')
+@@ -618,7 +620,7 @@
+          'S_LAT_B': dict(ins=(10.55, -1.38), out=(10.55, -1.90), w=0.70, tipo='puerta'), 'S_VENT_E': dict(ins=(11.80, 1.38), out=(11.80, 1.85), w=0.60, tipo='ventana'),
+          'S_VENT_B': dict(ins=(11.80, -1.38), out=(11.80, -1.85), w=0.60, tipo='ventana')}
+ ASIGN = {'P1': 'S_POP', 'P2': 'S_POP', 'P3': 'S_POP', 'P4': 'S_POP', 'P5': 'S_LAT_B', 'P6': 'S_LAT_B', 'P7': 'S_LAT_E', 'P8': 'S_LAT_E', 'T1': 'S_VENT_E', 'T2': 'S_VENT_B', 'T3': 'S_VENT_B'}
+-REUNION = (14.0, -1.375); BALSA = (14.35, 0.0)
++REUNION = (14.0, -1.375); BALSA = (15.35, -1.50)   # A3-216: BALSA = acceso a la cuna (borde interior, y -1,60), dentro del puesto de reunion (y -1,50...+0,45)
+ SCEN = dict(EV.PAR); SCEN['pesim_bloqueo_lat_E'] = dict(EV.PAR['pesimista'], bloqueo='S_LAT_E')
+ ALT = {'S_LAT_B': 'S_LAT_E', 'S_LAT_E': 'S_LAT_B', 'S_POP': 'S_LAT_E', 'S_VENT_E': 'S_LAT_E', 'S_VENT_B': 'S_LAT_B'}
+ 
+--- c4_cubierta_seguridad.py	2026-12-09 21:06:01.462891844 +0000
++++ /tmp/proj/calculos/agente3/c4_cubierta_seguridad.py	2026-12-09 21:17:16.667474463 +0000
+@@ -70,8 +70,8 @@
+ # ============================================================ C4-01 FONDEO Y AMARRE
+ W, H = 36.0, 24.0
+ L = Lamina("C4-01 Fondeo y amarre", W, H)
+-L.text((0.6, H - 0.8), "PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14)  [PROPUESTA A3: dimensionado normativo = A4, pendiente]", 0.3, bold=True)
+-L.text((0.6, H - 1.4), "Elementos numerados (1-20) para la descripcion de la maniobra. Equipo base de C0 [EST]: ancla HHP ~60 kg, cadena 40 m Ø12 mm; numeral de equipo (Ord. 7/94 NE2 / ABS EN), anclas, cadena y cabos: A4 (C4.1.3, A4-190+). Muelle ilustrativo a babor.", 0.15)
++L.text((0.6, H - 0.8), "PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14)  [A3-216: equipo segun A4-190...200 (propuesta; pendiente de ratificacion de A4 y de Prefectura)]", 0.3, bold=True)
++L.text((0.6, H - 1.4), "Elementos numerados (1-20) para la descripcion de la maniobra. Equipo A4-192 (propuesta B1): UN ancla HHP 90 kg + 96,25 m de cadena Ø12,5 gr.1 (ABS EN 50,6 -> UA3: 2 x 120 kg + 192,5 m = tabla literal, no adoptada); molinete Maxwell HWC3500; estopor. Muelle ilustrativo a babor.", 0.15)
+ oxp, oyp = 1.2, 17.2
+ X, Y = planta(L, oxp, oyp)
+ Q = lambda x, y: (X(x), Y(y))
+@@ -81,23 +81,23 @@
+ # proa
+ zc = lambda x: zd(x)
+ x_anc = 20.15
+-el(1, "Ancla HHP ~60 kg [EST] estibada en la gatera de proa", 20.25, 0.0, zc(20.25) , "FONDEO")
++el(1, "Ancla HHP 90 kg (un solo ancla; A4-192 B1) estibada en la gatera de proa", 20.25, 0.0, zc(20.25) , "FONDEO")
+ el(2, "Escobén / gatera de proa (doblante y bordes redondeados)", 20.0, 0.0, zc(20.0), "FONDEO")
+ el(3, "Estopor de cadena (entre escobén y molinete)", 19.75, 0.0, zc(19.75), "FONDEO")
+-el(4, "Molinete eléctrico con barbotín (x 19,0-19,6) y freno", 19.30, 0.0, zc(19.3) + 0.2, "FONDEO")
++el(4, "Molinete eléctrico Maxwell HWC3500 (0,515 x 0,549 x 0,316 m; 57 kg; 15,6 kN) con barbotín y freno (x 19,0-19,6)", 19.30, 0.0, zc(19.3) + 0.2, "FONDEO")
+ el(5, "Tubo de cadena (hawse pipe) cubierta a caja de cadenas", 18.98, 0.0, 2.9, "FONDEO")
+-el(6, "Caja de cadenas (|y| <= 0,5 hasta x 18,6; nicho x 19,0)", 18.45, 0.0, 2.1, "FONDEO")
++el(6, "Caja de cadenas 0,97 m3 (|y| <= 0,5 hasta x 18,6; nicho x 19,0): 96,25 m ocupan 0,17 m3", 18.45, 0.0, 2.1, "FONDEO")
+ el(7, "Escotilla ESC_CAD 0,60 x 0,60 enrasada (inspección/limpieza)", 18.65, 0.0, zc(18.65), "FONDEO")
+ el(8, "Boza/fijación de zafada rápida del chicote (fuera de la caja, accesible desde ESC_CAD)", 18.1, 0.0, zc(18.1), "FONDEO")
+ for sg, nm in ((+1, "E"), (-1, "B")):
+     pass
+-el(9, "Bita de amarre de proa estribor (par con 10)", 17.6, +1.0, zc(17.6), "AMARRE"); el(10, "Bita de amarre de proa babor", 17.6, -1.0, zc(17.6), "AMARRE")
++el(9, "Bita de proa estribor ABATIBLE (zona de embarco; par con 10); remolque: brida de 2 ramales", 17.6, +1.0, zc(17.6), "AMARRE"); el(10, "Bita de proa babor ABATIBLE", 17.6, -1.0, zc(17.6), "AMARRE")
+ el(11, "Guía/pasacabos de proa estribor (cierre de amarre)", 18.5, +1.25, zc(18.5), "AMARRE"); el(12, "Guía/pasacabos de proa babor", 18.5, -1.25, zc(18.5), "AMARRE")
+ el(13, "Cornamusa de través de proa estribor (spring/través)", 14.2, +2.78, zc(14.2), "AMARRE"); el(14, "Cornamusa de través de proa babor", 14.2, -2.78, zc(14.2), "AMARRE")
+ el(15, "Cornamusa de través de popa estribor (spring/través)", 6.0, +2.95, zc(6.0), "AMARRE"); el(16, "Cornamusa de través de popa babor", 6.0, -2.95, zc(6.0), "AMARRE")
+-el(17, "Bita de popa estribor (par con 18)", 2.9, +2.75, zc(2.9), "AMARRE"); el(18, "Bita de popa babor", 2.9, -2.75, zc(2.9), "AMARRE")
++el(17, "Bita de popa estribor ABATIBLE (zona de embarco; par con 18)", 2.9, +2.75, zc(2.9), "AMARRE"); el(18, "Bita de popa babor ABATIBLE", 2.9, -2.75, zc(2.9), "AMARRE")
+ el(19, "Guías de popa (pasacabos cerrados, 2; en regala x 0,6)", 0.6, +2.55, zc(0.6), "AMARRE");
+-el(20, "Bitón de remolque central (carga de rotura de remolque: A4)", 3.7, 0.0, zc(3.7), "AMARRE")
++el(20, "Biton de remolque central ABATIBLE (cabo BS >= 65 kN, 70 m; bita tubo Al Ø193,7 x 8: A4-194)", 3.7, 0.0, zc(3.7), "AMARRE")
+ L.text((X(0.6) + 0.2, Y(-2.55)), "19", 0.0)
+ L.rect(X(0.6) - .1, Y(-2.55) - .1, X(0.6) + .1, Y(-2.55) + .1, "AMARRE", relleno="#b8c8f8")
+ L.text((X(0.6), Y(-2.55) - 0.035), "19", 0.1, "AMARRE", ha="center", va="center", bold=True)
+@@ -129,11 +129,11 @@
+ L.poly([(Xp(20.25), Zp(zd(20.25))), (Xp(19.75), Zp(zd(19.75) + 0.3)), (Xp(19.3), Zp(zd(19.3) + 0.3)), (Xp(18.98), Zp(zd(18.98) + 0.2)), (Xp(18.98), Zp(1.9))], "FONDEO", lw=2.0)
+ L.text((Xp(0.0), Zp(5.9)), "PERFIL DE PROA: escobén - estopor - molinete - tubo de cadena - caja (z 1,4-2,8, BH5 x 18,0)", 0.13, bold=True)
+ L.dim((Xp(18.0), Zp(-0.3)), (Xp(20.89), Zp(-0.3)), 0.0, "pique/caja x 18,0-20,89", "COTAS", 0.1)
+-L.text((0.6, 1.2), "Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque por 20 y 9/10 (carga de rotura = A4). Bitas/cornamusas: >= 2 a proa y 2 a popa (Ord. 7/94 B 4.1.5, V-web); SWL marcado (ABS 3-5-1/19).", 0.11)
+-L.text((0.6, 0.8), "Refuerzos locales de cubierta (molinete, bitas, cornamusas, escoben, estopor, biton): carga de rotura/45-80 % B.S. (ABS 3-5-1/11.3): A4 (C4.1.7) -> C3.", 0.11)
++L.text((0.6, 1.2), "Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque BS >= 65 kN (70 m): a proa por brida de 2 ramales a las bitas 9/10 via guias 11/12 (la bita central de proa x 19,9 de A4-194 choca con molinete/estopor/ancla: no se adopta), a popa por el biton 20. Bitas/cornamusas abatibles en las zonas de embarco (4.4.2.1); estachas 4 x 40 m Ø20 (BS >= 24,4 kN); SWL marcado (ABS 3-5-1/19).", 0.11)
++L.text((0.6, 0.8), "Refuerzos locales (A4-193/194): chapa insertada Al 5083 10 mm de 0,9 x 0,9 m bajo molinete/estopor/escoben, 4 pernos M16 8.8 + 2 calzas; bitas 78 kN: refuerzo bajo cubierta -> C3.", 0.11)
+ # cuadro
+ filas = [["N", "Elemento", "Funcion en la maniobra", "x / y (m)"]]
+-fun = {1: "se suelta por gravedad al largar; sujeta la embarcacion en el fondo", 2: "guia la cadena por el casco sin angulo vivo", 3: "retiene la cadena con el ancla estibada y descarga al molinete", 4: "iza (levado) y frena (largada) la cadena; barbotin", 5: "conduce la cadena a la caja", 6: "estiba la cadena (40 m [EST])", 7: "acceso a la caja; el fondeo no se hace por aqui", 8: "fija el chicote; se suelta desde cubierta en emergencia", 9: "amarre de proa: largo A", 10: "amarre de proa babor", 11: "guia el cabo desde la bita al muelle", 12: "idem babor", 13: "spring B / cabo de traves", 14: "idem babor", 15: "spring C / cabo de traves", 16: "idem babor", 17: "largo de popa D", 18: "idem babor", 19: "guias de popa", 20: "punto de remolque central"}
++fun = {1: "se suelta por gravedad al largar; sujeta la embarcacion en el fondo", 2: "guia la cadena por el casco sin angulo vivo", 3: "retiene la cadena con el ancla estibada y descarga al molinete", 4: "iza (levado) y frena (largada) la cadena; barbotin", 5: "conduce la cadena a la caja", 6: "estiba la cadena de 96,25 m (Ø12,5 gr.1, 328 kg)", 7: "acceso a la caja; el fondeo no se hace por aqui", 8: "fija el chicote; se suelta desde cubierta en emergencia", 9: "amarre de proa: largo A", 10: "amarre de proa babor", 11: "guia el cabo desde la bita al muelle", 12: "idem babor", 13: "spring B / cabo de traves", 14: "idem babor", 15: "spring C / cabo de traves", 16: "idem babor", 17: "largo de popa D", 18: "idem babor", 19: "guias de popa", 20: "punto de remolque central"}
+ for n in range(1, 21):
+     d, x, y, z = E[n]; filas.append([str(n), d, fun[n], "%.2f / %+.2f" % (x, y)])
+ L.tabla(0.6, 13.1, [0.5, 6.4, 6.4, 1.5], filas, 0.085, 0.16, titulo="CUADRO DE ELEMENTOS Y FUNCION (maniobra: largada, garreo, levado, atraque)")
+@@ -156,9 +156,9 @@
+ P("\n== Verificaciones de disposicion de proa/popa ==")
+ sm18 = semi(18.5); P("Semimanga de cubierta x 18,5: %.3f m; guias 11/12 a |y| 1,25 -> %.2f m del borde; bitas 9/10 (x 17,6): |y| 1,0 con semimanga %.2f." % (sm18, sm18 - 1.25, semi(17.6)))
+ P("Molinete x 19,0-19,6 (JSON: |y| <= 0,3) -> el tubo de cadena a x 18,98 queda sobre el nicho de caja (|y| <= 0,37 en x 19,0): OK; ESC_CAD x 18,35-18,95 contigua al tubo (0,03 m): [PH] revisar con A4 el refuerzo/brazola.")
+-P("Cadena 40 m Ø12 (3,7 kg/m [EST]): volumen de caja x 18,2-19,0 x 1,0 x 1,4 = %.2f m3 (cadena ~ 0,02 m3 por 40 m con factor de estiba 3: %.2f m3): holgado; con 110 m (7/94 NE2 1000) / 192 m (ABS) hay que re-verificar (A4)." % (0.8 * 1.0 * 1.4, 40 * 3.7e-3 / 7.8 * 3 * 1.0))
++P("Cadena 96,25 m Ø12,5 gr.1 (A4-192 B1; 3,41 kg/m): volumen requerido 1,1 d2 L/1e5 = %.3f m3 de 0,97 m3 de caja (x 18,2-19,0): %.0f %%; la opcion A literal (192,5 m) ocuparia %.0f %%." % (1.1*12.5**2*96.25/1e5, 100*1.1*12.5**2*96.25/1e5/0.974, 100*1.1*12.5**2*192.5/1e5/0.974))
+ P("Area de embarco de popa x 0-7: bitas 17/18 a x 2,9, |y| 2,75 (dentro de la banda del pasamanos a y 2,9), guias 19 en regala x 0,6; aberturas de pasamanos x 1,0-2,2 libres. Zona de embarco de proa: bitas 9/10 a x 17,6 |y| 1,0 (fuera de la abertura del pasamanos desde x 17,0: ver nota: la escala de practico por la amura queda entre 9 y 10 -> separacion 2,0 m).")
+-P("Balsa (x 14,6-16,0, |y| <= 0,35): las cornamusas 13/14 (x 14,2) estan a 2,78 m del eje; no interfieren con la cuna ni con el portillo de lanzamiento (x 14,8-16,0).")
++P("Balsa en cuna elevada de babor (x 14,75-16,0, |y| 1,60-2,30; rampa a |y| 3,07): cornamusas 13/14 (x 14,2) a 0,55 m a popa de la cuna, fuera del portillo (x 14,8-16,0); la crujia queda libre para el puesto de reunion (3,90 m2, y -1,50...+0,45).")
+ 
+ # ============================================================ datos de seguridad (incendio y salvamento)
+ def sheet_seg(titulo, fname, items, rutas, extra=None, subt=""):
+@@ -188,12 +188,12 @@
+ pr = A["cubierta"]["puesto_reunion"]; ba = A["cubierta"]["balsa"]
+ # --- rutas de evacuacion (C0: 174,9 s pesimista / 125,4 s central, margen 5,1 s) [A3-109]
+ RUT = [
+-    dict(nivel="cub", capa="RUTA", pts=[(9.3, 0.3), (7.9, 0.3), (7.5, 0.0), (6.6, -1.0), (6.6, -2.4), (13.0, -2.4), (14.6, -1.8)]),     # cabina -> S_POP -> lateral babor -> puesto
+-    dict(nivel="cub", capa="RUTA", pts=[(10.3, -1.0), (10.55, -1.6), (11.5, -2.4), (14.0, -2.0)]),                                         # S_LAT_B
+-    dict(nivel="cub", capa="RUTA2", ls="--", pts=[(10.3, 1.0), (10.55, 1.6), (11.5, 2.4), (14.0, 2.4), (14.6, 1.0), (14.6, -0.5)]),         # S_LAT_E (secundaria)
++    dict(nivel="cub", capa="RUTA", pts=[(9.3, 0.3), (7.9, 0.3), (7.5, 0.0), (6.6, -1.0), (6.6, -2.4), (13.0, -2.4), (14.3, -1.3)]),     # cabina -> S_POP -> lateral babor -> puesto
++    dict(nivel="cub", capa="RUTA", pts=[(10.3, -1.0), (10.55, -1.6), (11.5, -2.4), (14.1, -1.3)]),                                         # S_LAT_B
++    dict(nivel="cub", capa="RUTA2", ls="--", pts=[(10.3, 1.0), (10.55, 1.6), (11.5, 2.4), (14.0, 2.4), (14.6, 1.0), (14.6, -0.3)]),         # S_LAT_E (secundaria)
+     dict(nivel="cub", capa="RUTA2", ls="--", pts=[(9.1, 0.0), (9.1, 0.0), (8.6, -1.0), (8.6, -2.5)]),                                      # techo (S_TECHO) -> escala exterior babor
+     dict(nivel="cub", capa="RUTA", pts=[(5.7, 0.0), (5.9, -1.2), (6.6, -2.4)]),                                                            # E3 ESC_E3 -> cubierta popa
+-    dict(nivel="cub", capa="RUTA", pts=[(13.8, 0.0), (14.2, -0.8), (14.3, -1.6)]),                                                         # E4 ESC_EMERG -> proa
++    dict(nivel="cub", capa="RUTA", pts=[(13.8, 0.0), (14.2, -0.8), (14.4, -1.2)]),                                                         # E4 ESC_EMERG -> proa
+     dict(nivel="bajo", capa="RUTA", pts=[(12.5, 0.0), (13.8, 0.0)]),                                                                        # E4 pasillo -> escotilla de escape
+     dict(nivel="bajo", capa="RUTA2", ls="--", pts=[(12.5, 0.0), (11.2, 0.0), (10.55, -0.1)]),                                              # E4 -> ESC_ALOJ -> cabina
+     dict(nivel="bajo", capa="RUTA", pts=[(7.6, 0.0), (8.4, 0.0), (9.95, 0.0)]),                                                            # E3 -> ESC_SM -> cabina
+@@ -206,16 +206,16 @@
+ # ============================================================ C4-03 INCENDIO
+ INC = [
+     mk("1", "SIS052 / A.952 2.38 (panel)", "Panel de deteccion y alarma de incendio", 1, "Panel con zonas E1, E2, E3, E4, cabina, cocina, panol; alimentacion 24 V + emergencia; alarma sonora/visual en puente", "Cabina, consola (x 12,1 / y +1,3)", "INCENDIO", [(12.1, 1.3, 3.5, "cub")]),
+-    mk("2", "A.952 2.41 (detector de humo)", "Detector de humo optico", 7, "E1 (x 1,0), E2 (x 4,0), E3 (x 7,0 y 9,2), E4 (x 11,6), cabina (x 9,6), panol E5 (x 16,0)", "ver planta bajo cubierta", "INCENDIO", [(1.0, 0.4, 1.8, "bajo"), (4.0, 0.4, 1.8, "bajo"), (7.0, 0.4, 2.0, "bajo"), (9.2, 0.4, 2.0, "bajo"), (11.6, 0.4, 2.2, "bajo"), (9.6, 0.9, 4.8, "cub"), (16.0, 0.4, 1.7, "bajo")]),
+-    mk("3", "A.952 2.41 var. (calor/llama)", "Detector de calor (cocina) y de llama (E3)", 2, "calor sobre anafe (cocina electrica, E4 x 13,3); llama en E3 (HSC 7.7.1: otros factores en maquinas)", "E4 x 13,3 / E3 x 8,0", "INCENDIO", [(13.3, 0.8, 2.2, "bajo"), (8.0, -0.4, 2.0, "bajo")]),
+-    mk("4", "FES004 (A.1116) / A.952 2.40", "Pulsador manual de alarma", 6, "en cada salida de espacios de riesgo (HSC 7.7.1): cabina popa S_POP, cabina lateral S_LAT_E, tope de ESC_SM, cubierta junto a ESC_E3/ESC_AUX, cubierta ESC_AUX2/ESC_POP, pie de ESC_EMERG (E4)", "ver planta", "INCENDIO", [(7.6, 0.45, 3.6, "cub"), (10.4, 1.45, 3.6, "cub"), (9.8, 0.5, 3.6, "cub"), (6.0, 0.55, 2.9, "cub"), (2.4, 0.55, 2.9, "cub"), (13.6, 0.35, 1.6, "bajo")]),
+-    mk("5", "FES001 / A.952 2.28 (CO2 5 kg)", "Extintor portatil CO2 5 kg (no conductor)", 2, "puesto de gobierno/equipo electronico (HSC 7.7.4: agente no conductor) y entrada a maquinas por ESC_SM", "cabina x 11,9 y -1,4; cabina x 10,1 y -0,45", "INCENDIO", [(11.9, -1.4, 3.5, "cub"), (10.1, -0.45, 3.5, "cub")]),
+-    mk("6", "FES001 / A.952 2.28 (polvo ABC 6 kg)", "Extintor portatil polvo ABC 6 kg", 5, "cabina popa (x 7,7), E4 alojamiento/cocina (x 13,8), cubierta junto a ESC_E3/AUX (x 5,9), cubierta popa ESC_AUX2 (x 1,7), panol de proa/cubierta proa (x 15,0)", "ver planta", "INCENDIO", [(7.7, -0.9, 3.5, "cub"), (13.8, -0.45, 1.4, "bajo"), (5.9, -0.5, 2.9, "cub"), (1.7, -0.5, 2.9, "cub"), (15.0, 0.9, 2.9, "cub")]),
+-    mk("7", "A.952 2.22 (botella fija) / 2.32", "Botellas de CO2 fijas, espacio protegido E3 (y E2?)", 1, "bateria de botellas existente en E2 (x 2,7-3,5; |y| 0,55-1,25); CO2 manual, NO descarga automatica (HSC 7.7.3.3.9); alarma previa >= 20 s; cantidad y volumen: A4 (C4.3.3)", "E2, x 3,1 / y -0,9", "INCENDIO", [(3.1, -0.9, 1.4, "bajo")]),
++    mk("2", "A.952 2.41 (detector de humo)", "Detector de humo optico", 8, "E1 (x 1,0), E2 (x 4,0), E3 (x 7,0 y 9,2), E4 (x 11,6 y 12,9), cabina (x 7,9 y 9,6) [A4-199: 8 humo]", "ver planta bajo cubierta", "INCENDIO", [(1.0, 0.4, 1.8, "bajo"), (4.0, 0.4, 1.8, "bajo"), (7.0, 0.4, 2.0, "bajo"), (9.2, 0.4, 2.0, "bajo"), (11.6, 0.4, 2.2, "bajo"), (12.9, 0.4, 2.2, "bajo"), (9.6, 0.9, 4.8, "cub"), (7.9, 0.9, 4.8, "cub")]),
++    mk("3", "A.952 2.41 var. (calor/llama/gas)", "Detectores termicos (6), de llama UV/IR en E3 (1) y de gas de baterias en E2 (1)", 8, "termicos: E3 x2, E2, E1, cocina E4, panol E5; llama E3; gas E2 (A4-199: 21 elementos con 8 humo y 5 pulsadores)", "ver planta bajo cubierta", "INCENDIO", [(7.0, -0.4, 2.0, "bajo"), (9.2, -0.4, 2.0, "bajo"), (4.0, -0.4, 1.8, "bajo"), (1.0, -0.4, 1.8, "bajo"), (13.3, 0.8, 2.2, "bajo"), (16.0, -0.4, 1.7, "bajo"), (8.0, 0.0, 2.0, "bajo"), (4.6, 0.9, 1.8, "bajo")]),
++    mk("4", "FES004 (A.1116) / A.952 2.40", "Pulsador manual de alarma", 5, "en cada salida (HSC 7.7.1; A4-199): S_POP, S_LAT_E, S_LAT_B, pie de ESC_EMERG (E4) y cubierta junto a ESC_E3", "ver planta", "INCENDIO", [(7.6, 0.45, 3.6, "cub"), (10.4, 1.45, 3.6, "cub"), (10.4, -1.45, 3.6, "cub"), (13.6, 0.35, 1.6, "bajo"), (6.0, 0.55, 2.9, "cub")]),
++    mk("5", "FES001 / A.952 2.28 (CO2 5 kg)", "Extintor portatil CO2 5 kg (no conductor)", 1, "puesto de gobierno/equipo electronico (HSC 7.7.4: agente no conductor); A4-199: 7 extintores = 1 CO2 + 5 polvo + 1 espuma 9 L", "cabina x 11,9 y -1,4", "INCENDIO", [(11.9, -1.4, 3.5, "cub")]),
++    mk("6", "FES001 / A.952 2.28 (polvo ABC 6 kg)", "Extintor portatil polvo ABC 6 kg", 5, "timonera junto a ESC_SM (x 10,1), alojamiento E4 (x 13,8), cubierta junto a ESC_E3/AUX (x 5,9), cubierta popa ESC_AUX2 (x 1,7), proa (x 15,0); espuma 9 L + manta en cocina", "ver planta", "INCENDIO", [(10.1, -0.45, 3.5, "cub"), (13.8, -0.45, 1.4, "bajo"), (5.9, -0.5, 2.9, "cub"), (1.7, -0.5, 2.9, "cub"), (15.0, 0.9, 2.9, "cub")]),
++    mk("7", "A.952 2.22 (botella fija) / 2.32", "Cofre de CO2 fijo en cubierta: 2 cilindros de 45 kg (A4-198)", 2, "cofre ventilado de aluminio FUERA de E2 (HSC 7.7.3.3.11/14), babor x 4,3-5,1 / |y| 2,35-2,85, h 1,5 m, puerta hacia cubierta; 34,4 kg por descarga (40 % de 48,2 m3 de E3), 2 descargas independientes; valvula selectora E3/E2; NO descarga automatica (7.7.3.3.9); alarma >= 20 s", "cubierta de popa, babor x 4,7 / y -2,6", "INCENDIO", [(4.7, -2.6, 3.2, "cub")]),
+     mk("8", "FES011 / A.952 2.13", "Estacion de descarga remota de CO2 + alarma previa", 1, "activacion desde el puesto de gobierno (HSC 7.7.3.1) y local en E2; con parada de ventiladores y cierre de mariposas", "cabina, consola x 12,5 / y -1,3", "INCENDIO", [(12.5, -1.3, 3.5, "cub")]),
+     mk("9", "SIS026/SIS030/A.952 2.6-2.10", "Parada remota de combustible/ventiladores y cierre de valvula de tanque (HSC 7.5.3, 7.6.2)", 1, "tablero de emergencia agrupado junto a la consola; valvulas de cierre de TF_E y TF_B en el tanque", "cabina, consola x 12,5 / y -0,9", "INCENDIO", [(12.5, -0.75, 3.5, "cub")]),
+     mk("10", "SIS023 / A.952 2.3 (bomba)", "Bomba contraincendios (condicional [A4]: aplicabilidad HSC 7.7.5 a 21 m NV)", 1, "bomba accionada electrica/por motor >= 25 m3/h [HSC 7.7.5 si aplica]", "E2, x 4,6 / y 0", "INCENDIO", [(4.6, 0.0, 1.4, "bajo")]),
+-    mk("11", "SIS034 + A.952 2.27 (boca/manguera)", "Boca contraincendios con manguera 15 m y lanza (condicional [A4])", 2, "una cerca de la entrada a maquinas (cubierta x 5,9) y otra a proa de la casilla (x 13,4)", "cubierta y +1,9", "INCENDIO", [(5.9, 1.9, 2.9, "cub"), (13.4, 2.0, 2.9, "cub")]),
++    mk("11", "SIS034 + A.952 2.27 (boca/manguera)", "Boca contraincendios con manguera 15 m y lanza (A4-199: 3 hidrantes, 2 chorros alcanzan todo punto)", 3, "x 5,6 (entrada a maquinas), x 13,3 (proa de la casilla) y x 18,5", "cubierta y +1,9", "INCENDIO", [(5.9, 1.9, 2.9, "cub"), (13.4, 2.0, 2.9, "cub"), (18.5, 1.3, 3.0, "cub")]),
+     mk("12", "A.952 1.1 (division clase A, BH2/BH3/cubierta E3)", "Divisiones pirorresistentes en torno a E3 (aluminio con aislamiento): BH2, BH3, cubierta y costados", 1, "tiempos de proteccion 60 min (alto riesgo; HSC 7.4.2.2, cuadros 7.4-1/2 NV); aislamiento: A4 (C4.3.2); prolongar >= 450 mm en las intersecciones", "BH2 x 5,5; BH3 x 10,0", "INCENDIO", [(5.5, 0.0, 1.6, "bajo"), (10.0, 0.0, 1.6, "bajo")]),
+     mk("13", "EES... manta (A.952 2.31)", "Manta antifuego + revestimiento incombustible 0,30 m alrededor del anafe", 1, "cocina electrica de induccion (sin gas); manta en pared de la cocina", "E4, x 13,6 / y +0,6", "INCENDIO", [(13.6, 0.55, 1.6, "bajo")]),
+     mk("14", "A.952 / HSC 7.9.2 (plano de incendio)", "Estuche estanco con duplicado del plano de incendio, fuera de la casilla", 1, "senalizado, junto a S_POP (HSC 7.9.2)", "exterior de la casilla x 7,45 / y +1,0", "INCENDIO", [(7.45, 1.0, 3.5, "cub")]),
+@@ -224,19 +224,19 @@
+     for r, tx in ((1.0, "ruta primaria"), ):
+         pass
+     L.arrow((X1(14.6), Y1(1.0)), (X1(14.6), Y1(-0.5)), "RUTA2", 0.17, 1.4)
+-    L.rect(X1(pr["x0"]), Y1(pr["y1"]), X1(pr["x1"]), Y1(pr["y0"]), "RUTA", relleno="#b0f0c8"); L.text((X1(15.0), Y1(-1.4)), "MES001\npuesto de\nreunion 3,9 m2", 0.1, "RUTA", ha="center")
+-    L.rect(X1(ba["x0"]), Y1(ba["y1"]), X1(ba["x1"]), Y1(ba["y0"]), "SALVAM", ls="--"); L.text((X1(15.3), Y1(0.55)), "balsa", 0.09, "SALVAM", ha="center")
++    L.rect(X1(pr["x0"]), Y1(pr["y1"]), X1(pr["x1"]), Y1(pr["y0"]), "RUTA", relleno="#b0f0c8"); L.text((X1(15.0), Y1(-0.5)), "MES001\npuesto de\nreunion 3,9 m2", 0.1, "RUTA", ha="center")
++    L.rect(X1(ba["x0"]), Y1(ba["y1"]), X1(ba["x1"]), Y1(ba["y0"]), "SALVAM", ls="--"); L.text((X1(15.4), Y1(-1.95)), "balsa", 0.09, "SALVAM", ha="center")
+     L.text((0.6, 4.4), "Ruta primaria (verde continua) y secundaria (violeta discontinua): 2 vias por local (Ord. 4-17 4.6.2; HSC 4.7.17); evacuacion C0: 174,9 s pesimista / 125,4 s central <= 180 s (A3-109, c06; margen 5,1 s: sin cambio de puertas/escotillas en C4).", 0.1, "RUTA")
+-    L.text((X2(10.0), Y2(3.4)), "BH2 y BH3: division A (E3 alto riesgo) | tanques TF a ambos lados de E2 fuera del contorno de E3 (HSC 7.5.2)", 0.1, "INCENDIO", ha="center")
+-sh = sheet_seg("PLANO C4-03  SEGURIDAD CONTRA INCENDIO Y EVACUACION - PLANTA Y PERFIL (v14) [PROPUESTA A3; A4 define sistemas y cantidades: C4.3.1-3]", "C4_03", INC, RUT, extra_inc,
++    L.text((X2(10.0), Y2(3.4)), "BH2/BH3: A-60 (E3 alto riesgo, 75 mm lado E3) | E2 = auxiliar sin motores de combustion (B): tanques TF a x 2,5-5,15, a 0,35 m de BH2 (HSC 7.5.2; A3-216)", 0.1, "INCENDIO", ha="center")
++sh = sheet_seg("PLANO C4-03  SEGURIDAD CONTRA INCENDIO Y EVACUACION - PLANTA Y PERFIL (v14) [A3-216: sistemas y cantidades A4-197...199 (propuesta); CO2 en cofre de cubierta fuera de E2]", "C4_03", INC, RUT, extra_inc,
+                "Simbolos: A.1116(30) / A.952(23) por codigo (F71); figura esquematica [NV: PDF con dibujos pendiente, F72]. Aplicabilidad: HSC cap. 7 (analogia/OM 3/79) + Ord. 4-17; Ord. 3/05 [NV]. Numero en el cuadrado = fila del cuadro.")
+ filasI = [["N", "Simbolo (codigo IMO)", "Cant.", "Descripcion", "Ubicacion a bordo"]] + [[it["n"], it["code"], str(len(it["pos"]) if it["n"] not in ("7", "8", "9", "10", "12", "13", "14", "1") else it["cant"]), it["desc"] if len(it["desc"]) < 95 else it["desc"][:92] + "...", it["ubic"]] for it in INC]
+-nI = {"2": 7, "3": 2, "4": 6, "5": 2, "6": 5, "11": 2}
++nI = {"2": 8, "3": 8, "4": 5, "5": 1, "6": 5, "7": 2, "11": 3}
+ for f in filasI[1:]:
+     if f[0] in nI: f[2] = str(nI[f[0]])
+ sh.tabla(0.6, 3.9, [0.5, 5.2, 0.6, 20.5, 8.6], filasI, 0.085, 0.145, titulo="CUADRO DE REFERENCIA - SEGURIDAD CONTRA INCENDIO (simbolo - cantidad - descripcion - ubicacion)")
+ sh.save(os.path.join(OUT, "C4_03_incendio")); tabla_csv("c4_cuadros_incendio.csv", [r for r in filasI])
+-n_ext = 2 + 5
++n_ext = 1 + 5 + 1
+ P("\nIncendio: extintores %d (>= 5 y >= 1 fuera de cada entrada a maquinas: ESC_SM cabina + ESC_E3/AUX cubierta: CUMPLE por disposicion, HSC 7.7.4); polvo 6 kg >= 5 kg; CO2 no en alojamientos (E4 lleva polvo)." % n_ext)
+ P("Extinguidores: ninguno a > 10 m de recorrido de otro dentro de la casilla (cabina 5,5 m de largo)." )
+ 
+@@ -244,7 +244,7 @@
+ bu = A["cabina"]["butacas"]
+ fb = zd(15.3) - T
+ SAL = [
+-    mk("1", "LSS003 (E038)", "Balsa salvavidas 12 personas, en cuna con zafa hidrostatica y boza", 1, "100 % de 11 personas (Ord. 4-17 Ag. 3, balsa de zafa); masa 85-126 kg segun hoja (F70) vs 140 kg [EST] de C0; HSC 8.10.1.1 (2 balsas) = analogia [A4]", "cubierta de proa x 14,6-16,0 / |y| <= 0,35", "SALVAM", [(15.3, 0.0, 3.0, "cub")]),
++    mk("1", "LSS003 (E038)", "Balsa salvavidas 12 personas (126 kg) en CUNA ELEVADA 0,25 m con rampa 15 grados al portillo de babor, zafa hidrostatica y boza", 1, "100 % de 11 personas (Ord. 4-17 Ag. 3); 1 balsa (2 = analogia HSC 8.10.1.1, decision de Ana); lanzamiento a mano 34-57 kgf (A4-196); A3-216: cuna movida de crujia al costado", "cubierta de proa, babor x 14,75-16,0 / |y| 1,60-2,30", "SALVAM", [(15.4, -1.95, 3.0, "cub")]),
+     mk("2", "MSS026 (arriar balsa) / sin simbolo propio", "Portillo del pasamanos para lanzamiento y embarco (cadena/pestillo), ambas bandas", 2, "abertura 1,20 m en x 14,8-16,0 (4.4.3: pasamanos continuo; portillo con cierre); freibord en x 15,3: %.2f m > 1,5 m (HSC 8.7.5): embarco por escala/red [A4]" % fb, "costados x 14,8-16,0", "SALVAM", [(15.4, 2.55, 2.9, "cub"), (15.4, -2.55, 2.9, "cub")]),
+     mk("3", "LSS009 (E044)", "Chalecos salvavidas SOLAS con luz, bajo cada butaca (11)", 11, "uno por persona bajo P1-P8 y T1-T3 (4.6.2.3)", "cabina, bajo butacas", "SALVAM", [(b["x_respaldo"] + 0.3, b["yc"], 3.3, "cub") for b in bu]),
+     mk("4", "LSS009 (E044)", "Chalecos de reserva (6) en cofre estanco, hasta 17 = 150 % (analogia Ord. 3/18 2.2 carga; cantidad: A4)", 6, "cofre junto al puesto de reunion", "cubierta de proa x 14,3 / y -2,0", "SALVAM", [(14.3, -2.1, 2.9, "cub")]),
+@@ -256,13 +256,13 @@
+     mk("10", "EES006 (E027)", "Botiquin de primeros auxilios", 1, "pared de cabina; accesible desde la ruta de evacuacion", "cabina x 7,9 / y -1,2", "SALVAM", [(7.9, -1.25, 3.5, "cub")]),
+     mk("11", "(sin simbolo en F71)", "Dispositivo articulado de rescate de hombre al agua (Ord. 4-17 6.1) con luz propia", 1, "estribor, pasillo libre 2,9 m; comando desde cubierta y comunicacion con timonera", "cubierta x 6,2 / y +2,9", "SALVAM", [(6.2, 2.8, 2.9, "cub")]),
+     mk("12", "(sin simbolo en F71)", "Reflector orientable 360 deg (25 m alrededor del espejo, 6.1.3), megafono y 2 linternas", 1, "reflector en techo; megafono y linternas en consola", "techo x 12,6 / y 0", "SALVAM", [(12.6, 0.0, 5.3, "cub")]),
+-    mk("13", "LSS018 (E053)", "Escala de embarco/practico y red de recuperacion", 2, "popa (abertura x 1,0-2,2) y proa (amura)", "x 1,6 / y +-3,0 ; proa", "SALVAM", [(1.6, -2.85, 2.9, "cub"), (18.7, 1.4, 3.0, "cub")]),
++    mk("13", "LSS018 (E053)", "Escalas de embarco de 2 m en los portillos de la balsa (francobordo 1,70 m > 1,5 m, HSC 8.7.5) y escala de popa", 3, "2 escalas en los portillos x 14,8-16,0 (ambas bandas) y 1 de popa (abertura x 1,0-2,2)", "x 14,9 / y +-2,6 ; popa x 1,6", "SALVAM", [(14.9, 2.6, 2.9, "cub"), (14.9, -2.6, 2.9, "cub"), (1.6, -2.85, 2.9, "cub")]),
+     mk("14", "EES012 (E031)", "Alarma general (pulsador) y megafonia", 1, "consola", "cabina x 12,5 / y -1,0", "SALVAM", [(12.5, -1.0, 3.5, "cub")]),
+     mk("15", "MES002 / MES003 (E001/E002)", "Senales de salida de emergencia y de rutas (fotoluminiscentes)", 8, "S_POP, S_LAT_E/B, S_TECHO, S_VENT_E/B, ESC_EMERG, ESC_E3", "salidas de cabina y escotillas", "SALVAM", [(7.55, 0.0, 3.6, "cub"), (10.55, 1.5, 3.6, "cub"), (10.55, -1.5, 3.6, "cub"), (9.1, 0.2, 4.9, "cub"), (11.8, 1.5, 3.6, "cub"), (11.8, -1.5, 3.6, "cub"), (13.8, 0.4, 2.6, "cub"), (5.7, 0.4, 2.5, "cub")]),
+ ]
+ def extra_sal(L, X1, Y1, X2, Y2, Xp, Zp):
+-    L.rect(X1(pr["x0"]), Y1(pr["y1"]), X1(pr["x1"]), Y1(pr["y0"]), "RUTA", relleno="#b0f0c8"); L.text((X1(15.0), Y1(-1.1)), "MES001  puesto de reunion 3,90 m2 (>= 0,35 x 11 = 3,85)", 0.1, "RUTA", ha="center")
+-    L.rect(X1(ba["x0"]), Y1(ba["y1"]), X1(ba["x1"]), Y1(ba["y0"]), "SALVAM", relleno="#b0f0c8")
++    L.rect(X1(pr["x0"]), Y1(pr["y1"]), X1(pr["x1"]), Y1(pr["y0"]), "RUTA", relleno="#b0f0c8"); L.text((X1(15.0), Y1(-0.5)), "MES001  puesto de reunion 3,90 m2 (>= 0,35 x 11 = 3,85)", 0.1, "RUTA", ha="center")
++    L.rect(X1(ba["x0"]), Y1(ba["y1"]), X1(ba["x1"]), Y1(ba["y0"]), "SALVAM", relleno="#b0f0c8"); L.rect(X1(ba["x0"]), Y1(ba["rampa"]["y1"]), X1(ba["x1"]), Y1(ba["rampa"]["y0"]), "SALVAM", ls="--"); L.text((X1(14.8), Y1(-3.25)), "rampa 0,80 m a 15 grados", 0.09, "SALVAM")
+     L.rect(X1(14.0), Y1(2.75), X1(17.0), Y1(-2.75), "ZONA", ls="--", lw=1.0); L.text((X1(14.1), Y1(2.45)), "ZONA DE LANZAMIENTO (3,0 x 5,5 m, sin obstaculos; portillos x 14,8-16,0)", 0.1, "ZONA")
+     for sg in (1, -1):
+         L.poly([(X1(14.0), Y1(sg * 2.75)), (X1(17.0), Y1(sg * 2.75)), (X1(17.0), Y1(sg * 4.25)), (X1(14.0), Y1(sg * 4.25))], "ZONA", True, ls="--", lw=0.8)
+@@ -270,7 +270,7 @@
+     L.text((0.6, 4.4), "Helices a x 0-3 (tuneles): la zona de lanzamiento (x 14-17) queda a >= 11 m: HSC 8.6.6. Motores/tanques a >= 4 m de BH3 (balsa x 14,6). Ruta: puertas laterales y popa -> pasillo de babor 1,3 m -> puesto de reunion; tiempo 174,9 s / 125,4 s (A3-109).", 0.1, "RUTA")
+     for r in (1, 2, 3):
+         pass
+-sh = sheet_seg("PLANO C4-04  MEDIOS Y DISPOSITIVOS DE SALVAMENTO Y EVACUACION - PLANTA Y PERFIL (v14) [PROPUESTA A3; A4 define cantidades: C4.4.1-2]", "C4_04", SAL, RUT, extra_sal,
++sh = sheet_seg("PLANO C4-04  MEDIOS Y DISPOSITIVOS DE SALVAMENTO Y EVACUACION - PLANTA Y PERFIL (v14) [A3-216: cantidades A4-195/196 (propuesta); cuna de balsa movida al costado de babor]", "C4_04", SAL, RUT, extra_sal,
+                "Simbolos A.1116(30) Tabla 1 por codigo (F71); figura esquematica [NV, F72]. Ord. 4-17 Ag. 3 zona I (marítima/Rio de la Plata) manda; Ord. 3/18 y HSC cap. 8 = analogia. Numero en el cuadrado = fila del cuadro.")
+ filasS = [["N", "Simbolo (codigo IMO)", "Cant.", "Descripcion", "Ubicacion a bordo"]] + [[it["n"], it["code"], str(it["cant"]), it["desc"] if len(it["desc"]) < 100 else it["desc"][:97] + "...", it["ubic"]] for it in SAL]
+ sh.tabla(0.6, 3.9, [0.5, 5.2, 0.6, 21.5, 7.6], [[c if len(c) < 130 else c[:127] + "..." for c in r] for r in [[it["n"], it["code"] + " - " + it["nombre"][:60], str(it["cant"]), it["desc"], it["ubic"]] for it in SAL]] and [["N", "Simbolo (codigo IMO) - dispositivo", "Cant.", "Descripcion", "Ubicacion a bordo"]] + [[it["n"], (it["code"] + " - " + it["nombre"])[:70], str(it["cant"]), it["desc"][:128], it["ubic"]] for it in SAL], 0.085, 0.145, titulo="CUADRO DE REFERENCIA - MEDIOS Y DISPOSITIVOS DE SALVAMENTO (simbolo - cantidad - descripcion - ubicacion)")

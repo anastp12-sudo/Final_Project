@@ -1,0 +1,60 @@
+== A4 revisa A3-211: luces COLREG (recalculo independiente) ==
+Cubierta continua bajo el mastil x 8.3: z = 2.452 m ; manga maxima con cinton BOA = 6.55 m (Regla 3: "breadth" = manga maxima).
+
+-- 1. Reconciliacion del tope del mastil --
+  JSON 8,05: luz de tope (a la cota del tope) a 5.598 m s/cubierta; exigido max(6,00; B): B 6,00 -> 6,00 ; BOA -> 6.55  => faltan 0.40 / 0.95 m  NO CUMPLE
+  encargo 8,15: luz de tope (a la cota del tope) a 5.698 m s/cubierta; exigido max(6,00; B): B 6,00 -> 6,00 ; BOA -> 6.55  => faltan 0.30 / 0.85 m  NO CUMPLE
+  Origen del 0,10 m: techo 5,15 (v6) vs 5,05 (v10+) + 3,0 m de palo: coincide con A3 (A3-33/35). Ambas cotas son anteriores a la verificacion COLREG y quedan SUPERADAS por A3-211 (tope 9,25).
+  L1 propuesta z 9.15: 6.698 m s/cubierta >= 6.55 (BOA) -> margen +0.148 m (2.3 %); con B 6,00: +0.698 m.  Tolerancia de construccion [EST] +-0,05 m: sigue cumpliendo.
+  Sensibilidad: si el cinton final fuera 0,35 m (BOA 6,70) el margen seria -0.002 m (limite: cinton <= 349 mm por banda). Reglas: mantener el tope en 9,25 como minimo.
+
+-- 2. Separaciones verticales (Anexo I 2) --
+  R01 L3 (practico inferior) s/cubierta                       req >= 4,00 m              real 4.098 m                    SI 
+  R02 L2-L3 separacion                                        req >= 2,00 m              real 2.10 m                     SI 
+  R03 L1-L8 separacion (2 luces de tope, remolque)            req >= 2,00 m [NV]         real 2.05 m                     SI 
+  R04 costados <= 3/4 h(L1)                                   req <= 5.023 m             real 3.847 m                    SI 
+  R05 costados no a proa de L1                                req x <= 8.30              real x 8.00                     SI 
+  R06 costados sobre baranda del techo                        req > 5.95 m               real 6.30 m                     SI 
+  R07 L7 (remolque) sobre L6 (popa), separacion               req >= 2,00 m si rige 2(i) [NV] real 1.00 m                     NO <- A3 usa 1,00 m [PH]
+     L7: si el Anexo I 2(i) (>= 2 m entre luces en linea vertical) rige tambien para popa + remolque, L7 debe subir a z 5.75 (poste de 3.21 m s/cubierta en el espejo). Pedido a A2: texto de Regla 24(a)(iii) y Anexo I 2(i). Mientras tanto: adoptar 2,00 m (conservador; costo ~1 kg).
+
+-- 3. Alcances (Regla 22, L = 21,00 m: 20 <= L < 50) e intensidad minima (Anexo I 8: I = 3,43e6 T D^2 K^-D, T 2e-7 lux, K 0,8) --
+  tope 5 MN: 52.3 cd ; costado/popa/remolque/todo horizonte 2 MN: 4.29 cd  (F65: 52 / 4,3) -> A3 correcto (el plan C4.2.1 con 3 MN era incorrecto; la lista de tareas debe corregirse).
+
+-- 4. Apantallamientos --
+  L4 (verde 0..+112,5)   -> mastil        marcacion   -79.0 gr a 1.58 m: fuera del sector: no tapa
+  L4 (verde 0..+112,5)   -> palo L9       marcacion   -17.9 gr a 5.04 m: fuera del sector: no tapa
+  L4 (verde 0..+112,5)   -> antena VHF E  marcacion  -143.1 gr a 0.25 m: fuera del sector: no tapa
+  L4 (verde 0..+112,5)   -> antena VHF B  marcacion   -93.9 gr a 2.96 m: fuera del sector: no tapa
+  L5 (roja -112,5..0)    -> mastil        marcacion    79.0 gr a 1.58 m: fuera del sector: no tapa
+  L5 (roja -112,5..0)    -> palo L9       marcacion    17.9 gr a 5.04 m: fuera del sector: no tapa
+  L5 (roja -112,5..0)    -> antena VHF E  marcacion    93.9 gr a 2.96 m: fuera del sector: no tapa
+  L5 (roja -112,5..0)    -> antena VHF B  marcacion   143.1 gr a 0.25 m: fuera del sector: no tapa
+  L2/L3: un farol solo a 0.30 m del eje del palo (D 0.16) queda tapado 30.9 gr (A3: 29.9 con atan; exacto 2 asin(r/d) = 30.9) > 6 gr (Anexo I 9(b)): gemelos (9(c)) necesarios; con el gemelo opuesto el sector tapado se cubre y no queda sector sin luz.
+  Gemelos a 0.60 m: 1.11 minutos de arco a 1 MN (limite del ojo ~1'): "parecen una" a >= 1 MN [NV criterio exacto 9(c)]; A 0,5 MN se ven separados: aceptable (la distancia de decision de un cruce es > 1 MN).
+
+-- 5. Sector vertical (Anexo I 10: 100 % de -5 a +5 gr; >= 60 % hasta +-7,5 gr) --
+  Horizonte visto desde la lampara (eje a 0 gr): estatico -0.29 gr ; a 21 kn -3.99 gr (trim 3.99 gr por popa -> proa arriba).
+  Lampara con eje a +0.0 gr (proa-abajo = negativo): margen de cabeceo con 100 % de intensidad: estatico 4.7 gr, 21 kn 1.0 gr ; con 60 %: 7.2 / 3.5 gr
+  Lampara con eje a -2.0 gr (proa-abajo = negativo): margen de cabeceo con 100 % de intensidad: estatico 3.3 gr, 21 kn 3.0 gr ; con 60 %: 5.8 / 5.5 gr
+  => Con eje horizontal el margen de cabeceo a 21 kn es solo 1,0 gr (A3 lo admite). PROPUESTA A4: base de las lamparas L1/L8 y de los faroles de costado con CUÑA de -2 gr (proa-abajo): margen 3,0 gr a 21 kn y 3,3 gr en reposo (antes 1,0 y 4,7); costo ~0. [NV: que el fabricante admita inclinacion; la optica certificada es de +-5 gr]
+
+-- 6. Area de viento del mastil nuevo (para K7, 504 Pa) --
+  C1 actual v14 (1,0 m2 a z 6,2)                                        : A  47.91 m2, Zw  1.99 m, lw1 14.22 cm (C1)
+  A3: 1,0 m2 a z 7,0                                                    : A  47.91 m2, Zw  2.00 m, lw1 14.34 cm (C1)
+  A4 conservador: 1,5 m2 a z 7,0 (palo +0,19 m2, faroles gemelos, brazos): A  48.41 m2, Zw  2.05 m, lw1 14.83 cm (C1)
+
+-- 7. Mastil nuevo: peso, centro, frecuencia propia y tension en el pie [EST; diseño de C3] --
+  Tubo Al Ø168.3x5: 6.82 kg/m ; palo 4.2 m = 28.7 kg (C0: 3,0 m = 20.5 kg) -> +8.2 kg del tramo nuevo
+    tramo +1,2 m de palo                                 8.2 kg  x 8.30 z 8.65
+    articulacion/pie reforzados + 2 riostras             5.0 kg  x 8.30 z 5.35
+    faroles gemelos L2/L3 (4), L8, L9, L10 y brazos      8.0 kg  x 8.30 z 7.55
+    cable 24 V 6 mm2 extra + conectores                  3.0 kg  x 8.30 z 6.55
+  TOTAL +24.2 kg [EST +-30 %] en x 8,30, z 7.34: se adopta +25 kg (dato de pesos); respaldo: C0 "navegacion y comunicaciones" 0,150 t a z 5,9 ya incluia palo, radar y luces.
+  Frecuencia propia (voladizo Ø168,3x5, masa de punta 20 kg [EST: radar 12 + luces 8], L 4,2 m): f1 = 4.8 Hz ; excitaciones: eje 770 rpm = 12,8 Hz (1x), palas Z 5 = 64 Hz, motor 1 800 rpm [NV] 30 Hz. f1 < 1x eje: sin resonancia directa, pero 2,5x debajo del eje: slamming (impulsivo) puede excitarlo -> riostras o tubo mayor [C3].
+  Viento 50 kn (q = 486 Pa con Cd 1,2): momento en el pie 1.93 kN m (en la articulacion, +0,55 m: 2.36); + inercial 0.37 kN m ; W = 102 cm3 -> sigma = 27 N/mm2 (adm. 0,8 x 125 = 100 HAZ): 27 % del admisible. NO rige; rige la rigidez (f1).
+
+-- 8. Calado aereo [dato para el cuadernillo / Ana] --
+  Tope del palo z 9,25 m s/linea base = 8.28 m s/flotacion de diseno (antes 7,07). Con el palo abatido: 5.80 m s/linea base (roof 5,05 + brazola); requisito de calado aereo: no hay en el repo [NV: pedir a Ana puentes/gruas del puerto].
+
+RESUMEN: 7 verificaciones recalculadas, 1 no cumplen (R07 solo bajo lectura conservadora del Anexo I 2(i)).

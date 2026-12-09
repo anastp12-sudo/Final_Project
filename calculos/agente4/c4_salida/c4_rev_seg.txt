@@ -1,0 +1,64 @@
+== A4 revisa A3-212 / A3-213 / A3-214 ==
+
+-- 1. Extintores portatiles (HSC 7.7.4 [V-local]): >= 5 en total, >= 1 fuera de cada entrada a maquinas, >= 5 kg (polvo/CO2) o >= 9 L (espuma), <= 23 kg, CO2 no en alojamientos --
+  entrada ESC_SM (x ~10,1)                : extintor mas cercano a 0.5 m (<= ~3 m "fuera de cada entrada")  SI
+  entrada ESC_E3/ESC_AUX (x 5,3-5,7)      : extintor mas cercano a 0.6 m (<= ~3 m "fuera de cada entrada")  SI
+  entrada ESC_AUX2/ESC_POP (x 1,2-2,15)   : extintor mas cercano a 0.5 m (<= ~3 m "fuera de cada entrada")  SI
+  Total 7 >= 5: SI ; polvo/CO2 >= 5 kg: SI ; CO2 en espacios de alojamiento: el de x 10,1 esta en la CABINA de practicos (espacio publico/puesto de control, no "alojamiento de tripulacion" E4): se acepta CON OBSERVACION (5 kg = 2,8 m3 en ~49 m3 de cabina = 5.7 % si se descarga entero: >5 % es peligroso -> cartel de ventilar; alternativa: polvo, +0 kg).
+
+-- 2. Deteccion (HSC 7.7.1/7.7.2): humo + avisadores manuales en riesgo elevado/moderado; en espacios de maquinas principales ADEMAS otros factores y supervision con camara de TV desde el puesto de gobierno; 7.7.2: no basta deteccion termica en espacios sin dotacion --
+  A3-213: 7 humo + 2 calor/llama + 6 pulsadores + panel = 15 elementos. Faltan segun HSC 7.7.1: (a) 1 detector TERMICO en E3 y 1 en E2 (otros factores; A3 solo tiene llama en E3), (b) 2 CAMARAS de TV (E3 y E2) con monitor en la consola. Tras eso: 7 humo + 4 calor/llama (E3 llama + E3 termico, E2 termico, E4 anafe) + 6 pulsadores (cada salida: A3 6 >= 5 de A4-199) + 2 camaras + panel = 20 elementos. Peso detectores+camaras+panel+cableado [EST] 28 kg (A4-199: 25).
+
+-- 3. Bocas contra incendio (HSC 7.7.5): 2 chorros de 2 mangueras en 2 bocas DISTINTAS alcanzan cualquier punto; manguera 15 m + chorro 8 m [EST] (A4-199) --
+  A3-213 (x 5,9 y +1,9; x 13,4 y +1,9): 115/115 puntos de cubierta alcanzados por >= 2 bocas distintas (camino alrededor de la casilla <= 23 m) ; fallan: []
+  A4 v2 (x 5,9; 13,4 y +1,9; x 1,8 y -1,9): 115/115 puntos de cubierta alcanzados por >= 2 bocas distintas (camino alrededor de la casilla <= 23 m) ; fallan: []
+  Lectura: las 2 bocas de A3 YA dan doble cobertura de toda la cubierta (el tercer hidrante de proa x 18,5 de A4-199 NO hace falta: se retira). HSC 7.7.5 pide ademas una boca fuera cerca de CADA entrada a maquinas: ESC_SM y ESC_E3/AUX quedan servidas por x 5,9 y x 13,4; ESC_AUX2/ESC_POP (x 1,2-2,15) NO -> tercera boca en popa x ~1,8 (babor). Total 3 bocas, mismo peso (85 kg de bombas y piping incluidos).
+
+-- 4. CO2 fijo (HSC 7.7.3.3.11/.14): recipientes FUERA del espacio protegido, en espacio accesible y ventilado --
+  A3-213 conserva "bateria de botellas existente en E2 (x 2,7-3,5)": E2 es parte del espacio protegido por A4-197/198 -> NO cumple 7.7.3.3.11. Propuesta A4-198 (cofre de cubierta de popa, babor, x 4,2-5,1, |y| 1,9-2,5) verificada:
+    semimanga de cubierta en x 4,2-5,1: 3.00-3.00 m; cofre hasta |y| 2,5 -> faltan 0.50 m hasta el borde (pasamanos en y 2,9): paso libre exterior 0,40 m (< 0,70) pero el paso principal es INTERIOR: crujia a y 1,9 = 1,9 m (A3: ancho libre de banda 2,90 m en x 3,5-6,0): SI cumple el paso de evacuacion (>= 0,70 m) y el pasillo de embarco de popa (x 1,0-2,2) queda libre (cofre a 2 m de la abertura).
+    carga: 265 kg a y -2,2 m -> dTCG = -1.69 cm por babor (C1 TCG +0,66 cm -> -1,0 cm): escora 0.21 gr hacia babor, efecto favorable en E1-E4 (embarco por estribor).
+
+-- 5. Salvamento (Ord. 4-17 Ag. 3 zona I; analogia HSC cap. 8, Ord. 3/18) --
+  Balsa 12 pers.                         adoptado    12  | req: >= 11 = 100 % (Ord. 4-17: 1 balsa)                                     | HSC 8.10.1.1: 2 (analogia)
+  Chalecos SOLAS                         adoptado    17  | req: 11 (100 %); 16,5 -> 17 (150 % Ord. 3/18 2.2)                           | ok
+  Aros                                   adoptado     4  | req: 4 (2 simples) Ord. 4-17; HSC 8.3.1: 1 por banda con luz y humo; 8.3.2: 1 en cada salida y >= 2 | ok (A3: 2 popa con rabiza + 2 laterales con luz y humo)
+  Cohetes paracaidas                     adoptado     6  | req: Ord. 3/18 1.4: 3 ; HSC 8.2.3: 12 [analogia]                            | A3 3 -> A4 6 (A4-195)
+  Bengalas de mano                       adoptado     6  | req: Ord. 3/18 1.4: 4                                                       | A3 4 -> A4 6
+  Fumigenas                              adoptado     2  | req: Ord. 3/18 1.4: 2                                                       | ok
+  EPIRB 406                              adoptado     1  | req: >= 1                                                                   | ok
+  SART/AIS-SART                          adoptado     2  | req: Ord. 3/18 1.2 "1 por banda" [NV literal]                               | A3 1 -> A4 2 (+0,4 kg)
+  VHF portatil                           adoptado     2  | req: Ord. 3/18 1.1: 2                                                       | ok
+  Dispositivo articulado hombre al agua  adoptado     1  | req: Ord. 4-17 6.1                                                          | ok (H1 de C1: 0,12 t)
+  Puesto de reunion 0,35 m2/pers         adoptado   3.9  | req: 3,85 m2                                                                | ok (x 14-16, y -2,35..-0,4)
+
+-- 6. Escala de embarco: francobordo local en x 15,3 por condicion (HSC 8.7.5: directo solo si <= 1,5 m) --
+  C1 1.722 ; C2 1.731 ; C3 1.746 ; C4 1.722 ; C5 1.713 ; C6 1.728 ; C7 1.735 ; C8 1.724 ; E1-C1 1.720 ; E2-C1 1.712 ; E3-C1 1.703 ; E1-C5 1.711 ; E2-C5 1.703 ; E3-C5 1.693 ; E4-C5 1.725 ; H1-C5 1.714
+  Francobordo: 1.693 - 1.746 m > 1,5 m en TODAS las condiciones -> no hay embarco directo (A3 1,69 = plena carga de otra version; vigente v14: 1.722 m).
+  Escala (A4-196 proponia 2 m): L >= francobordo max 1.75 + semiamplitud de ola Hs/2 = 0.75 + gancho sobre cubierta 0,15 + penetracion bajo el agua 0,40 = 3.05 m -> 3,0 m (10 peldaños de 0,30 m, ancho >= 0,40 m [NV]); masa ~6 kg c/u [EST] x 2 (una por banda, junto a cada portillo).  A3 la ubica en los portillos x 14,8-16,0.
+  Evacuacion (Ord. 4-17 4.6.2.11 / Ag. 4 p.6): la prueba termina con las personas "en el punto de reunion listas para embarcar": NO incluye el embarco a la balsa -> se RETIRA el pedido de A4-196 de sumar t_balsa; los 174,9 s pesimistas (margen 5,1 s) de A3-109 siguen vigentes (los portillos no cambian puertas ni recorrido). No recalculado (c04_evacuacion es de A3).
+
+-- 7. Fondeo y amarre (A3-212) --
+  Tubo de cadena Ø114 (cadena Ø12,5: pasa con holgura 8x d = 100 mm) centrado en x 18,98: cara de proa 19.037 (nicho termina en 19,00 -> sobresale 0.037 m) ; cara de popa 18.923 vs borde de proa de ESC_CAD 18,95 -> SOLAPE 0.027 m: CONFIRMA el hallazgo de A3 (0,03 m solo entre ejes). PROPUESTA: ESC_CAD x 18,20-18,80 (0,60 m) y tubo en x 18,96 con nicho hasta 19,06: separacion libre tubo-escotilla 0.103 m (>= 0,10 para brida y brazola).
+  Volumen de caja: A3 1.12 m3 (prisma 0,8 x 1,0 x 1,4) vs casco.py 0.974 m3 (A4-193): se adopta 0,974. Necesario 0,165 m3 (96 m, Ø12,5): 17 %; con 192,5 m 0,331 m3 (34 %).
+  bitas proa 9/10            x  17.6: semimanga de cubierta 1.950 m
+  guias proa 11/12           x  18.5: semimanga de cubierta 1.546 m
+  cornamusas traves 13/14    x  14.2: semimanga de cubierta 2.809 m
+  cornamusas traves 15/16    x   6.0: semimanga de cubierta 3.000 m
+  bitas popa 17/18           x   2.9: semimanga de cubierta 2.986 m
+  guias popa 19              x   0.6: semimanga de cubierta 2.850 m
+  Remolque: A3 solo tiene el biton central x 3,7 (popa). A4-194: 2 puntos de remolque (proa y popa) para 78 kN (1,2 x 65 kN). PROPUESTA: biton 20 (x 3,7) Ø193,7x8 (78 kN a 0,20 m: sigma 75 N/mm2) y, para ser remolcada de proa, las bitas 9/10 con malla/pie de gallo: carga por bita 1,2 x 65 / (2 cos 30 gr) = 45 kN -> M = 9,0 kN m: tubo Ø168,3x8 (W 154 cm3): sigma = 58 N/mm2 <= 100.
+
+-- 8. Pesos y centros C4 v2 (A4-200 + lo agregado por A3-211..214) --
+  Neto vs C0: +1152 kg (A4-200: +1112 kg; +40 kg por lo de A3-211..214).
+    fondeo/amarre                                     +258 kg  dLCG +6.08 cm  dKG +0.28 cm
+    salvamento                                         -83 kg  dLCG -3.05 cm  dKG -0.26 cm
+    incendio                                          +937 kg  dLCG -4.94 cm  dKG +1.69 cm
+    A3 (mastil, camaras, escalas, portillos, SART)     +39 kg  dLCG +0.15 cm  dKG +0.47 cm
+  TOTAL (margen absorbe): dLCG -1.76 cm, dKG +2.18 cm, asiento -0.69 cm (+ proa), dTCG -1.69 cm ; uso del margen 31 % (quedan 2.58 t = 10.4 % de la rosca sin margen 24,88 t; criterio interno 15 %).
+  Si NO absorbe: Delta 34.404 -> 35.556 t (+3.35 %), T +1.51 cm, dKG +2.05 cm.
+
+-- 9. Autonomia a 21 kn (A4-175/176: 367 / 306 MN [REF], banda 363-381 / 302-317; exigido 300 MN x 1,2 = 360 MN) --
+  v14 (V14C)                         Delta  34.404 LCG  8.184 KG 1.768: R(21 kn)  40.33 kN (+0.00 %), tau 3.99 gr -> autonomia   367 /   306 MN (reserva 20 %) vs 360 requeridos [REF: escala por R, eta y sfoc constantes]
+  C4 con margen que absorbe          Delta  34.404 LCG  8.166 KG 1.790: R(21 kn)  40.33 kN (+0.00 %), tau 3.99 gr -> autonomia   367 /   306 MN (reserva 20 %) vs 360 requeridos [REF: escala por R, eta y sfoc constantes]
+  C4 SIN absorber (Delta +1.15 t)    Delta  35.556 LCG  8.187 KG 1.789: R(21 kn)  41.75 kN (+3.51 %), tau 4.07 gr -> autonomia   355 /   296 MN (reserva 20 %) vs 360 requeridos [REF: escala por R, eta y sfoc constantes]
