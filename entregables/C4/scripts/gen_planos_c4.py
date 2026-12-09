@@ -13,13 +13,25 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 SRC = os.path.join(RAIZ, 'calculos', 'agente3', 'salida_c4s'); OUT = os.path.join(RAIZ, 'entregables', 'C4', 'planos')
 os.makedirs(OUT, exist_ok=True)
 NOTA = {
- 'C4_01_fondeo_amarre': 'Equipo de fondeo: 1 ancla HHP 90 kg + 96,25 m cadena Ø12,5 gr.1 [cond. a Prefectura]; Maxwell HWC3500 (F64). Masas de cadena y B.S. [EST/NV].',
- 'C4_02_luces_marcas': 'COLREG 72 Anexo I (F65); luces Lopolight 300-037B (tope, F66); luces de costado/popa/remolque: modelo con COLREG/MED [NV: sin hoja en F66].',
+ 'C4_01_fondeo_amarre': 'Equipo de fondeo: 1 ancla HHP 90 kg + 96,25 m cadena Ø12,5 gr.1 [cond. a Prefectura]; Maxwell HWC3500 (F64). Masas de cadena y B.S. [EST/NV]. 90 kg: Ap. 3-5-A1, HP certificado >= 1,65 t PENDIENTE; EN 50,1-50,6 (UA2/UA3).',
+ 'C4_02_luces_marcas': 'COLREG 72 Anexo I (F65); luces Lopolight 300-037B (tope, F66); luces de costado/popa/remolque: modelo con COLREG/MED [NV: sin hoja en F66]. L6 4,15 / L7 6,15: criterio conservador (no por el cofre). Remolque > 200 m: 3 luces de tope (Regla 24(a)(i)).',
  'C4_03_incendio': 'Simbolos: codigos A.1116(30)/A.952(23) segun F71; las FIGURAS no se obtuvieron (F72): dibujo esquematico [NV: reemplazar por los simbolos oficiales].',
  'C4_04_salvamento': 'Simbolos: codigos A.1116(30) (LSS/MES/EES) segun F71; FIGURAS esquematicas [NV: reemplazar por simbolos oficiales]. Sin simbolo en F71 = dibujo propio.'}
+# correcciones de texto de A7 (C4-V25, C4-V27) sobre el dibujo de A3: se aplican a los TEXT/MTEXT al copiar
+def _fix(ms):
+    for e in ms.query('TEXT MTEXT'):
+        s = e.dxf.text if e.dxftype() == 'TEXT' else e.text
+        n = s
+        if s.startswith('Luz de popa L6 libre del cofre'): n = 'Luz de popa L6 a z 4,15 m (criterio conservador/de altura; cofre fuera del sector de popa, C4-V25)'
+        elif s.startswith('L6 z 4.15 = 0.18 m sobre el cofre'): n = 'L6 z 4.15 (conservador, sin causa de cofre)'
+        elif s.startswith('Remolcando, remolque > 200 m'): n = s + ' [> 200 m: 3 luces de tope, Regla 24(a)(i); cabo de 70 m no lo alcanza]'
+        if n != s:
+            if e.dxftype() == 'TEXT': e.dxf.text = n
+            else: e.text = n
 for f in sorted(glob.glob(os.path.join(SRC, 'C4_0*.dxf'))):
     base = os.path.basename(f)[:-4]
     doc = ezdxf.readfile(f); ms = doc.modelspace()
+    _fix(ms)
     bb = bbox.extents(ms); (x0, y0, _), (x1, y1, _) = bb.extmin, bb.extmax
     h = max((x1 - x0) / 400, 1.0)
     # franja de rotulo inferior

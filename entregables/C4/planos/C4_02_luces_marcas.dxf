@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.907002315
+2461384.9187037037
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.907002315
+2461384.9187037037
   9
 $TDUUPDATE
  40
@@ -933,7 +933,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{D584E00E-581D-4278-9903-90385BE91F99}
+{F6811AC4-4B1C-4F49-B6A0-58AFCE7DF018}
   9
 $EXTNAMES
 290
@@ -18385,7 +18385,7 @@ AcDbText
  40
 115.0
   1
-Remolcando, remolque > 200 m (Regla 24(a)(v))
+Remolcando, remolque > 200 m (Regla 24(a)(v)) [> 200 m: 3 luces de tope, Regla 24(a)(i); cabo de 70 m no lo alcanza]
  11
 21740.0
  21
@@ -20553,7 +20553,7 @@ AcDbText
  40
 105.0
   1
-Luz de popa L6 libre del cofre de CO2 (tope z 
+Luz de popa L6 a z 4,15 m (criterio conservador/de altura; cofre fuera del sector de popa, C4-V25)
  11
 22340.0
  21
@@ -20617,7 +20617,7 @@ AcDbText
  40
 105.0
   1
-L6 z 4.15 = 0.18 m sobre el cofre
+L6 z 4.15 (conservador, sin causa de cofre)
  11
 32740.000000000004
  21
@@ -21091,7 +21091,7 @@ AcDbText
  40
 100.0
   1
-NOTA [NV]: COLREG 72 Anexo I (F65); luces Lopolight 300-037B (tope, F66); luces de costado/popa/remolque: modelo con COLREG/MED [NV: sin hoja en F66].
+NOTA [NV]: COLREG 72 Anexo I (F65); luces Lopolight 300-037B (tope, F66); luces de costado/popa/remolque: modelo con COLREG/MED [NV: sin hoja en F66]. L6 4,15 / L7 6,15: criterio conservador (no por el cofre). Remolque > 200 m: 3 luces de tope (Regla 24(a)(i)).
 100
 AcDbText
   0
@@ -22909,7 +22909,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:46:05.123232+00:00
+1.4.5 @ 2026-12-09T22:02:56.516206+00:00
   0
 ENDSEC
   0

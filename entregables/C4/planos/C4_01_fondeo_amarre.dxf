@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.9069560184
+2461384.9186574076
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.9069560184
+2461384.9186574076
   9
 $TDUUPDATE
  40
@@ -933,7 +933,7 @@ $FINGERPRINTGUID
   9
 $VERSIONGUID
   2
-{867B243D-ACE0-4172-B592-0FB7DBC7163E}
+{41FFCF80-3EA9-4062-B112-82D2B38CF4F3}
   9
 $EXTNAMES
 290
@@ -20411,7 +20411,7 @@ AcDbText
  40
 97.95060281312793
   1
-NOTA [NV]: Equipo de fondeo: 1 ancla HHP 90 kg + 96,25 m cadena Ø12,5 gr.1 [cond. a Prefectura]; Maxwell HWC3500 (F64). Masas de cadena y B.S. [EST/NV].
+NOTA [NV]: Equipo de fondeo: 1 ancla HHP 90 kg + 96,25 m cadena Ø12,5 gr.1 [cond. a Prefectura]; Maxwell HWC3500 (F64). Masas de cadena y B.S. [EST/NV]. 90 kg: Ap. 3-5-A1, HP certificado >= 1,65 t PENDIENTE; EN 50,1-50,6 (UA2/UA3).
 100
 AcDbText
   0
@@ -22229,7 +22229,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:46:01.649191+00:00
+1.4.5 @ 2026-12-09T22:02:52.792118+00:00
   0
 ENDSEC
   0

@@ -36,7 +36,7 @@ TABLA|Simbología utilizada en el informe
 
 Este informe determina y verifica el equipo de seguridad de la lancha de prácticos (L_{OA} 21,00 m, B 6,00 m, Δ 34,404 t, 8 prácticos + 3 tripulantes, 21 kn, 300 MN) en las cuatro áreas de la consigna C4. Las cifras de cálculo son las canónicas de `valores_canonicos_C4.md` (v3) y las decisiones de los Agentes 3 y 4 que figuran como «acordadas» (protocolo de debate A3–A4). Resultados principales:
 
-- **C4.1 Amarre y fondeo.** Numeral de equipo EN = 50,6 (ABS HSC 3-5-1, tabla de la UA3: 2 anclas sin cepo de 120 kg y 192,5 m de cadena de Ø12,5 mm). Se **propone** un solo ancla HHP de 90 kg con 96,25 m de cadena Ø12,5 mm grado 1, molinete Maxwell HWC3500, remolque con B.S. ≥ 65 kN y 4 estachas de 40 m; esto es la mitad de la tabla literal y queda **condicionado a Prefectura y a la alumna**. El equipo anterior de C0 (40 m de cadena, ancla de 60 kg) **no cumple** la tabla.
+- **C4.1 Amarre y fondeo.** Numeral de equipo EN = 50,6 (ABS HSC 3-5-1, tabla de la UA3: 2 anclas sin cepo de 120 kg y 192,5 m de cadena de Ø12,5 mm). Se **propone** un solo ancla HHP de 90 kg con 96,25 m de cadena Ø12,5 mm grado 1, molinete Maxwell HWC3500, remolque con B.S. ≥ 65 kN y 4 estachas de 40 m; esto es la mitad de la cadena de la tabla literal y se justifica por el Apéndice 3-5-A1 (poder de agarre certificado ≥ 1,65 t, **certificado pendiente**; EN en la frontera UA2/UA3); queda **condicionado a Prefectura y a la alumna**. El equipo anterior de C0 (40 m de cadena, ancla de 60 kg) **no cumple** la tabla.
 - **C4.2 Luces y marcas.** 10 luces (L1…L10) y 3 marcas (M1…M3) según COLREG 72. El mástil de C0 (tope a 8,05 m) no cumplía la altura mínima de 6,55 m de la luz de tope; se rediseñó: tubo de Al Ø193,7 × 5 mm, tope a z = 9,25 m, L1 a 6,70 m sobre la cubierta. Las 22 verificaciones de distancias cumplen.
 - **C4.3 Incendio.** La lancha es «nave de carga» (11 personas < 12 pasajeros): HSC cap. 7, partes A y C. Sala de máquinas E3 espacio de categoría A con CO_{2} fijo (2 cilindros de 45 kg ≥ 68,9 kg por dos descargas), aislación A-60/A-30 (≈ 385 kg), detección de 21 elementos + 2 cámaras, 7 extintores, 2 motobombas y 3 bocas. Evacuación de 174,9 s (límite 180 s).
 - **C4.4 Salvamento.** Una balsa de 12 personas con zafa hidrostática (100 % de 11 personas, Ord. 4-17 Agregado 3), 17 chalecos, 4 aros, pirotecnia 6/6/2, EPIRB, 2 SART, 2 VHF portátiles, dispositivo articulado de recuperación y 2 escalas de embarco de 3,0 m. Cuna elevada de balsa a babor con rampa de 15° (empuje de lanzamiento de 45–57 kgf).
@@ -95,6 +95,8 @@ TABLA#t21|Sensibilidad del numeral de equipo (A4, `c4_fondeo.txt`)
 | Techo a 5,6 m (con baranda) | 54,47 | UA3 |
 | EN < 50 (si Δ y áreas fueran menores) | < 50 | UA2: 2 × 100 kg, misma cadena de 192,5 m |
 
+**Frontera UA2/UA3:** el EN calculado (50,6 por A4; 50,07 por A7, que mide h desde la cubierta de crujía y T de rosca 0,908 m; 50,27 con Δ 35,385 t) queda a 0,07–0,64 de la frontera 50. Ambos casos dan 2 anclas, 192,5 m, Ø12,5 mm gr. 1; solo cambia la masa de tabla (UA2 100 kg, UA3 120 kg). Se cita **EN 50,1–50,6 (UA2/UA3)** (C4-V15).
+
 **Tabla 1 de ABS 3-5-1 [V-local]:** para EN 50–59 (UA3) corresponden **2 anclas sin cepo de 120 kg** y **192,5 m de cadena de Ø12,5 mm grado 1** (el grado 2 no figura para ese numeral). La tabla no tiene filas para EN < 30 y da 192,5 m ya desde EN 30; por lo tanto el equipo de C0 (ancla de 60 kg y 40 m de cadena [EST]) **no cumple la tabla literal**: es un hallazgo corregido en C4.
 
 ## 2.2 Contraste con la Ordenanza 7/94 (referencia)
@@ -114,17 +116,17 @@ TABLA#t23|Opciones de equipo de fondeo y su masa (A4, `c4_fondeo.txt` 2)
 |---|---|---|---|---|---|
 | A: Tabla 1 literal | 2 × 120 kg | 192,5 m (656 kg) | 953 kg | +856 kg | cumple la tabla; LCG +23,7 cm |
 | A2: Tabla 1 con 2 HHP (−25 %) | 2 × 90 kg | 192,5 m | 893 kg | – | reducción de 25 % si el agarre es ≥ 2× (ABS 9.3) |
-| **B1: propuesta adoptada** | **1 HHP 90 kg** | **96,25 m (328 kg)** | **475 kg** | **+264 kg (canónico v3)** | mitad de la Tabla 1; condicionada |
+| **B1: propuesta adoptada** | **1 HHP 90 kg** | **96,25 m (328 kg)** | **475 kg** | **+264 kg (canónico v3)** | Ap. 3-5-A1 con HP certificado ≥ 1,65 t (pendiente); condicionada |
 | B2: liviana | 1 HHP 90 kg | 20 m + 144 m poliamida | 256 kg | +39 kg | cabo ≥ 1,5 × 96,25 m (ABS 5.5) |
 | C: C0 (referencia) | 1 HHP 60 kg | 40 m [EST] | 253 kg | 0 | no cumple |
 
-La **propuesta B1** (un ancla HHP de 90 kg y 96,25 m, mitad de la Tabla 1 según ABS 3-5-1/5.1 y HSC 6.1.1/6.2.1) es la decisión acordada entre A3 y A4 (A3-216, A4-192), **condicionada** a que la Prefectura acepte un solo ancla para una lancha de servicio de prácticos y a la decisión de la alumna. Si no la aceptaran, la opción A2 es el plan B (+~490 kg, absorbibles por el margen de 3,73 t pero consumiría otro 13 %).
+La **propuesta B1** (un ancla HHP de 90 kg y 96,25 m de cadena, mitad de la de la Tabla 1, según el Apéndice 3-5-A1 de ABS y HSC 6.1.1/6.2.1) es la decisión acordada entre A3 y A4 (A3-216, A4-192), **condicionada** al certificado de poder de agarre del ancla (≥ 1,65 t; ver más abajo), a que la Prefectura acepte un solo ancla para una lancha de servicio de prácticos y a la decisión de la alumna. Si no la aceptaran, la opción A2 es el plan B (+~490 kg, absorbibles por el margen de 3,73 t pero consumiría otro 13 %).
 
 La validez de un ancla de 90 kg se apoya en el poder de agarre requerido (ABS Ap. 3-5-A1):
 
 EQ|4|HP = 0,0195 · A_{f} · V_{w}^{2} + 0,114 · D · L · V_{c}^{1,825} + 7,74 · N_{p} · A_{p} · V_{c}^{2} = 1 005 + 568 + 109 = 1 683 kgf ≈ 16,5 kN
 
-con A_{f} = 20,6 m^{2}, V_{w} = 50 kn, V_{c} = 3 kn, N_{p} = 2 y A_{p} = 0,785 m^{2} [fórmula y unidades NV]. Control físico: la fuerza de viento a 50 kn es F = 0,5 · 1,225 · 25,7^{2} · 1,2 · 20,6 = 10,0 kN, del mismo orden que HP. Un ancla de 90 kg exige entonces un factor de agarre (HP/masa) ≥ 19, propio de un ancla HHP certificada (típicos 15–30); es un dato del fabricante [NV: certificado].
+con A_{f} = 20,6 m^{2}, V_{w} = 50 kn, V_{c} = 3 kn, N_{p} = 2 y A_{p} = 0,785 m^{2} [fórmula y unidades NV]. Control físico: la fuerza de viento a 50 kn es F = 0,5 · 1,225 · 25,7^{2} · 1,2 · 20,6 = 10,0 kN, del mismo orden que HP. **Aclaración de la vía normativa (C4-V17):** la masa de 90 kg **no** sale de la Tabla 1 (que da 2 × 120 kg para EN 50–59) ni de la rebaja de 25 % de ABS 3-5-1/9 (120 → 90 kg), que ABS 3-5-1/5.1 declara **no aplicable** cuando se usa el Apéndice 3-5-A1. La única vía es el **Apéndice 3-5-A1** (un ancla, con 96,25 m = ½ de 192,5 m de cadena): el ancla debe tener un **poder de agarre certificado (HP) ≥ 1,65 t** (A7: 1 652 kg con A_{f} = 20,0 m²; A4: 1 683 kgf con 20,6 m²; dentro de 1,8 %), es decir **18–19 veces su masa** de 90 kg. Los «HHP típicos 15–30» son referencia sin fuente [NV]. **Falta el certificado del fabricante**: los 90 kg son una **propuesta a certificar** con HP ≥ 1,65 t (con V_{w} = 60 kn: ≈ 2,08 t); si el ancla elegida no lo certifica, corresponde la Tabla 1 (120 kg o 2 × 120 kg). Pedido a A2: ficha de poder de agarre del ancla.
 
 ## 2.4 Cadena, caja de cadenas y molinete (consigna 2.1)
 
@@ -247,6 +249,8 @@ NOTA|L2, L3, L7, L9 y L10 sin hoja de fabricante en F66: faroles de 2 MN [NV]. L
 TABLA#t34b|Cuadro 2 del plano C4_02: condición de navegación y luces visibles simultáneamente (A3)
 @@CU2@@
 
+NOTA|Remolque > 200 m: la Regla 24(a)(i) exige **tres** luces de tope en línea vertical (en vez de dos) más las de costado, popa y remolque (L7), y el rombo diurno (Regla 24(a)(v)). La fila «> 200 m» del cuadro 2 (heredada de A3: L1 + L8 + … + M3) **no incluye la tercera luz de tope**. Con el cabo de remolque de **70 m** (sección 2.6) la lancha **no alcanza** los 200 m (longitud del remolque medida desde la popa de la lancha a la popa del remolcado): el caso > 200 m no está previsto y, si se presentara, requiere una 3.ª luz de tope (C4-V27; pendiente de A3).
+
 TABLA#t34c|Marcas diurnas (A3)
 @@MARCAS@@
 
@@ -261,10 +265,10 @@ TABLA#t35|Verificaciones COLREG de A3 (`c4_luces_verificacion.csv`)
 
 Observaciones:
 
-- **Distancias verticales:** L1 a 6,698 m ≥ 6,55 m; L3 a 4,098 m ≥ 4,00 m; separaciones L2–L3 = 2,10 m, L1–L8 = 2,05 m (≥ 2,00 m); luces de costado a 3,847 m ≤ 3/4 · h(L1) = 5,02 m (margen 1,18 m).
+- **Distancias verticales:** L1 a 6,698 m ≥ 6,55 m; L3 a 4,098 m ≥ 4,00 m (medido desde el trancanil, z 2,452 m; **desde la cubierta de crujía, z 2,512 m, la más alta bajo el mástil, L1 queda a 6,638 m y L3 a 4,038 m: solo 0,04 m sobre el mínimo**, C4-V24: A3 debe medir desde la cubierta continua más alta; con el mástil sin margen para bajar L3); separaciones L2–L3 = 2,10 m, L1–L8 = 2,05 m (≥ 2,00 m); luces de costado a 3,847 m ≤ 3/4 · h(L1) = 5,02 m (margen 1,18 m).
 - **Distancias longitudinales:** luces de costado a 8,00 m, 0,30 m a popa de L1 (Anexo I 3(b)); L6/L7 a 0,40 m del espejo; L9 de fondeo en x 12,80 m (4,50 m a proa de L1).
 - **Distancias transversales:** luces de costado a y = ±1,55 m (borde del techo), separación 3,10 m; 1,45 m del costado del casco (limitado por el techo de la cabina; alternativa con alas de puente: no hay [NV]).
-- **L6 y L7:** el cofre de CO_{2} (tope z 3,97 m) tapaba ≈ 10° del sector de popa a marcaciones de 26,6–36,2°; se subió **L6 de z 3,75 a 4,15 m** (el rayo pasa 0,18 m sobre el cofre) y **L7 queda a 2,00 m de L6 (z 6,15 m)** sobre un poste abatible de 3,61 m (A3 usaba 4,75 m; Anexo I 2(i) [NV literal]).
+- **L6 y L7:** se adopta **L6 en z = 4,15 m** (1,61 m sobre la cubierta; 0,40 m del espejo) y **L7 a 2,00 m de L6 (z = 6,15 m)** sobre un poste abatible de 3,61 m (A3 usaba 4,75 m; Anexo I 2(i) [NV literal]). Es un criterio **conservador y de altura** (luz de popa y de remolque bien despejadas de la baranda y de los equipos de la cubierta de popa y visibles desde atrás sin obstáculos); no es un requisito derivado de un obstáculo. **Corrección (hallazgo C4-V25 del Agente 7):** el registro de A3/A4 (A3-222, A4-209) y el cuadro V14b atribuían la elevación a que el cofre de CO_{2} (tope z 3,97 m) «tapaba ≈ 10° del sector de popa» a marcaciones de 26,6–36,2°. Esa causa es **geométricamente errónea**: el cofre está en x 4,30–5,10 m, a **proa** de L6 (x 0,40 m), y esas marcaciones son desde el eje de **proa** (143,8–153,4° desde el eje de popa), fuera del sector de ±67,5° de la luz de popa; el cofre tampoco obstruye L4/L5 (miran a proa desde x 8,0 y z 6,30 m). Elevar la luz es conservador y no incumple nada, y no tiene efecto en pesos ni en K1–K9. **A3 y A4 deben corregir su registro** (`c4_luces.py` V14b, A3-222, A4-209, C4-41); la decisión de mantener 4,15/6,15 m o volver a 3,75/5,75 m es de ellos. Este informe ya no usa esa causa.
 - **Apantallamientos:** el mástil visto desde L4 está a −79,0° (fuera del sector verde 0–112,5°) y desde L5 a +79,0°; L2/L3 con faroles gemelos a proa y popa quedan sin zona ciega (el palo de 0,19 m a 0,30 m tapa 35,8° a un solo farol).
 - **Sector vertical:** el trim dinámico de 4,0° [EST] queda dentro de ±5° con la cuña de −2° y el cabeceo de ±1,0°.
 
@@ -316,7 +320,7 @@ Adoptado el 40 % (cota alta; con 35 % darían 30,1 kg por descarga). Un cilindro
 
 ## 4.3 Sistemas pasivos (consigna 6)
 
-- **Aislación de divisiones** (Al de 4 mm + lana mineral, F68): A-60 en BH2, BH3 y cubierta de E3 (45,6 m^{2}, Rockwool SeaRox FM 6050 ALU, 75 mm, 5,3 kg/m^{2} por un lado: 242 kg) y A-30 en BH1 y cubierta de E2 (29,9 m^{2}, ISOVER U SeaProtect Slab 66, certificado LR23165765SF, ≈ 4,0 kg/m^{2}: 119 kg); con la prolongación de 450 mm (7.3.4) el total es **385 kg** [EST −30/+40 %]. El núcleo de la estructura de Al no supera +200 °C sobre el ambiente a los 30/60 min (HSC 7.4.2.4); el aislante va del lado de E3 («Restricted Application»). Paneles desmontables en ESC_MOT (x 5,3–7,5 m).
+- **Aislación de divisiones** (Al de 4 mm + lana mineral, F68): A-60 en BH2, BH3 y cubierta de E3 (45,6 m^{2}, Rockwool SeaRox FM 6050 ALU, 75 mm, 5,3 kg/m^{2} por un lado: 242 kg) y A-30 en BH1 y cubierta de E2 (29,9 m^{2}, ISOVER U SeaProtect Slab 66, certificado LR23165765SF, ≈ 4,0 kg/m^{2}: 119 kg); con la prolongación de 450 mm (7.3.4: +10 % sobre el A-60, 242 → 266 kg) el total es 266 + 119 = **385 kg** sobre **75,5 m²** (45,6 + 29,9) [EST −30/+40 %; 5,1 kg/m² medio]. El «≈ 54 m²» del cuadro canónico C4-10 está desactualizado: este informe usa 75,5 m² (pendiente 11); con 54 m² la masa sería 216–286 kg (C4-V23), por lo que 385 kg es una cota conservadora. El núcleo de la estructura de Al no supera +200 °C sobre el ambiente a los 30/60 min (HSC 7.4.2.4); el aislante va del lado de E3 («Restricted Application»). Paneles desmontables en ESC_MOT (x 5,3–7,5 m).
 - **Combustible:** tuberías de acero (7.5.4), flexibles mínimos y cortos; válvula de cierre en cada tanque accionable desde fuera de E2/E3 (7.5.3); sin amianto.
 - **Ventilación:** todas las aberturas de E2/E3 (tomas de aire de motores, escotillas ESC_E3/ESC_AUX/ESC_SM con burlete) cerrables desde afuera; ventiladores detenibles desde fuera (7.6.2, 7.6.4–6).
 
@@ -437,17 +441,19 @@ TABLA#t61|Peso neto de C4 respecto de C0 v14 (A4, `c4_reconciliacion_v3.txt`)
 | Mástil y luces | +30 | tubo Ø193,7 × 5 |
 | **Total** | **+981** | 26 % del margen de 3,73 t; quedan 2,75 t (11,1 % de la rosca sin margen; criterio interno 15 %) |
 
-Las cifras de A3 (+957 kg) y de A4 en v2 (+1 152 kg) **no son canónicas**; la cifra canónica es +981 kg (C4-30/31, A4-213). Con el margen absorbiendo (Δ = 34,404 t sin cambio): LCG 8,176 → **8,211 m** (+3,52 cm); KG 1,768 → **1,798 m** (+3,03 cm); asiento 9,9 → **8,5 cm por popa**; TCG +0,66 → −2,19 cm. Si el margen no absorbiera: Δ = 35,385 t (+2,85 %), T +1,28 cm, dKG +2,90 cm (informativo).
+**Observación (C4-V04):** el remanente de 2,75 t (11,1 %) queda por debajo del criterio interno de 15 % (A4-213, A3-222); no es un error de cálculo y decide la alumna. Con masas C4 +30 % [EST] el remanente baja a 8,8 % (C4-V13).
+
+Las cifras de A3 (+957 kg) y de A4 en v2 (+1 152 kg) **no son canónicas**; la cifra canónica es +981 kg (C4-30/31, A4-213; reproducida por A7: +980,3 kg). Con el margen absorbiendo (Δ = 34,404 t sin cambio): LCG 8,176 → **8,211 m** (+3,52 cm); KG 1,768 → **1,798 m** (+3,03 cm); asiento 9,9 → **8,5 cm por popa**; TCG +0,66 → −2,19 cm. Si el margen no absorbiera: Δ = 35,385 t (+2,85 %), T +1,28 cm, dKG +2,90 cm (informativo).
 
 ## 6.2 Estabilidad (motor C1 con los pesos de C4)
 
 - GM_{c} en plena carga (C1) = **2,833 m** (v14: 2,886 m); mínimos de las condiciones: E3-C5 2,377 m, C7 2,425 m, E1-C5 2,442 m, C5 2,450 m (regla ≥ 2,25–2,30 m: **cumple**).
 - Escora estática en C1: 0,44° a babor (TCG −2,19 cm / GM_{c} 2,833 m); K9 (≤ 5°) mínimo +2,90° en I1.
-- **K1–K9 (18 condiciones, variante A, mástil de 1,6 m^{2} a z 7,0 m): cumplen todas.** Peores márgenes: K1 +2,227 (E3-C5), K2 +0,509 (E3-C5), K3 29,0° (C1), K4 +0,167, K5 +0,108, K6 +0,270 (E3-C5), K7 +0,193 (C7; v14 +0,227), K8 +34,7° (C1, θ_{f} 74,7°), K9 +2,90 (I1). Fuente: `c4_k1k9_v3.csv`.
+- **K1–K9 (18 condiciones, variante A, mástil de 1,6 m^{2} a z 7,0 m): cumplen todas.** Peores márgenes: K1 +2,227 (E3-C5), K2 +0,509 (E3-C5), K3 +29,0° sobre el mínimo de 15° (ángulo 44° en C1; HSC A8 1.5), K4 +0,167, K5 +0,108, K6 +0,270 (E3-C5), K7 +0,193 (C7; v14 +0,227), K8 +34,7° (C1, θ_{f} 74,7°), K9 +2,90 (I1). Fuente: `c4_k1k9_v3.csv`.
 
 ## 6.3 Autonomía [REF / orden de magnitud]
 
-A 21 kn con los pesos de C4 el alcance es **367 MN**, es decir **306 MN con reserva de 20 %** (exigencia: 300 MN + 20 % = 360 MN: cumple +1,9 %; la reserva real sobre 300 MN es 22,3 %). Si el margen no absorbiera, 356 MN (reserva 18,8 %): cumpliría 300 MN con reserva ≥ 10 % pero **no** el 20 % de convención. La cifra se basa en cadena propulsiva y consumo estimados (serie B, penalidad del túnel [EST]; sin regresión): se rotula **referencia / orden de magnitud**, no valor adoptado.
+A 21 kn con los pesos de C4 el alcance es **367 MN**, es decir **306 MN con reserva de 20 %** (exigencia: 300 MN + 20 % = 360 MN: cumple +1,9 %; la reserva real sobre 300 MN es 22,3 %). Si el margen no absorbiera, 356 MN (reserva 18,8 %): cumpliría 300 MN con reserva ≥ 10 % pero **no** el 20 % de convención. La cifra se basa en cadena propulsiva y consumo estimados (serie B, penalidad del túnel [EST]; sin regresión): se rotula **referencia / orden de magnitud**, no valor adoptado. El margen de +1,9 % sobre 360 MN está **dentro del error de ±3 %** del modelo (C4-V14): el cumplimiento de 300 MN con 20 % de reserva **no es demostrable**; es el punto más justo del proyecto y, si la alumna exige una reserva firme, hay que recurrir a las palancas de A4-215. La resistencia de aire de los apéndices C4 (mástil, balsa y cuna, cofre) suma ΔR ≈ 0,05 kN (+0,12 %, −0,4 MN): despreciable frente a ese error.
 
 ## 6.4 Otras interfaces
 
@@ -459,7 +465,7 @@ A 21 kn con los pesos de C4 el alcance es **367 MN**, es decir **306 MN con rese
 
 ## 7.1 Supuestos principales
 
-- Un solo ancla HHP de 90 kg con 96,25 m de cadena (mitad de la Tabla 1); **condicionado a Prefectura y a la alumna**.
+- Un solo ancla HHP de 90 kg con 96,25 m de cadena (Apéndice 3-5-A1, HP certificado ≥ 1,65 t; **falta el certificado**); **condicionado a Prefectura y a la alumna**.
 - La lancha se trata como nave de carga con HSC cap. 7 y 8 por analogía (OM 3/79, F42; no es nave HSC certificada).
 - CO_{2} al 40 % del volumen bruto de E3 (cota alta); E3 y E2 separados por BH2 estanco con ejes sellados.
 - Balsa de 12 personas (1): 2 balsas (HSC 8.10.1.1) solo si lo decide la alumna (+126 kg).
@@ -472,7 +478,7 @@ TABLA#t72|Pendientes de C4
 |---|---|---|---|
 | 1 | Ord. 7/94 sin texto literal (F63, solo paráfrasis) | numeral NE_{2}, Tabla C4, B.S. de remolque | Alumna / A2 |
 | 2 | Aceptación de la Prefectura: un solo ancla y E2 como B para tanques | equipo de fondeo (+490 kg si se exigen 2) | Alumna / Prefectura |
-| 3 | Hoja del ancla HHP 90 kg (poder de agarre, dimensiones) y de la cadena (masa, B.S. de catálogo) | factor de agarre ≥ 19; 3,41 kg/m [EST] | A2 |
+| 3 | **Certificado de poder de agarre del ancla HHP de 90 kg (HP ≥ 1,65 t, 18–19 × masa; Ap. 3-5-A1)**, dimensiones, y hoja de la cadena (masa, B.S.) | sin certificado, vale la Tabla 1 (120 kg); 3,41 kg/m [EST] | A2 |
 | 4 | Símbolos oficiales A.1116(30) y A.952(23): solo códigos, sin figuras (F71, F72) | planos C4_03 y C4_04 | Alumna |
 | 5 | Cuadros 7.4-1/2 del HSC (imagen) | tiempos de protección A-60/A-30 | Alumna |
 | 6 | Hojas de luces de costado, popa y remolque; modelo con COLREG/MED | alcance de 2 MN (4,29 cd) | A2 |
@@ -480,10 +486,15 @@ TABLA#t72|Pendientes de C4
 | 8 | Ficha del cilindro de CO_{2} (tara ≈ 70 kg [EST]) y modelos de detección | 230 kg de CO_{2}; 28 kg de detección | A2 |
 | 9 | PTO del motor D16 MH para las motobombas | bomba contraincendio | A2 / A4 |
 | 10 | Ord. 3/05 (extintores) y Ord. 2/87 (pirotecnia) sin texto | cantidades 7 y 6/6/2 | Alumna |
-| 11 | Superficie de aislación: el cuadro canónico C4-10 dice ≈ 54 m² para 385 kg, pero el cálculo de A4 es 45,6 + 29,9 = 75,5 m² (242 + 119 kg + 10 % = 385 kg); este informe usa 75,5 m² | descripción del cuadro C4-10 | A4 |
+| 11 | Superficie de aislación: el cuadro canónico C4-10 dice ≈ 54 m² para 385 kg, pero el cálculo de A4 es 45,6 + 29,9 = 75,5 m² (242 kg + 10 % = 266 kg, más 119 kg = 385 kg); este informe usa 75,5 m² y lo registra (C4-V23) | descripción del cuadro C4-10 | A4 |
 | 12 | Cuadros de los planos C4_03 y C4_04: el CSV de A3 trunca las descripciones (…); el texto completo está en este informe | legibilidad del plano | A3 |
 | 13 | Frecuencia del mástil: A4 4,9 Hz, A3 6,9 Hz (ambas [EST], sin resonancia); validación por C3 | mástil sin riostras | C3 / A4 |
 | 14 | Aplicabilidad de HSC 7.10 (equipos de bombero) a una lancha de 21 m | 45 kg | Alumna |
+| 15 | Guías 11/12: carga lateral ≈ 19,3 kN (23,1 kN con ×1,2) de la brida de remolque, a 0,30 m del borde y con la cuerda bajo el ancla; **no verificadas** (C4-V21) | base de las guías y chapa insertada de proa | A3 / A4 / C3 |
+| 16 | L3 a 0,04 m sobre el mínimo de 4,00 m al medir desde la cubierta de crujía (C4-V24); regla de medición de A3 por corregir | luz inferior de práctico | A3 |
+| 17 | Rampa de balsa: sobresale 0,07–0,33 m del cinturón (C4-V32); confirmar o acortar | lanzamiento de la balsa | A3 |
+| 18 | Remanente de margen 11,1 % < 15 % interno (C4-V04) y autonomía +1,9 % dentro del error de ±3 % [REF] (C4-V14) | criterio de aceptación | Alumna / A4 |
+| 19 | Registro de A3/A4 con la causa errónea de L6/L7 (cofre; C4-V25) | trazabilidad del diseño de luces | A3 / A4 |
 
 # 8. Fuentes consultadas
 
@@ -505,6 +516,26 @@ TABLA#t8|Fuentes de C4 (carpeta `fuentes/`)
 Decisiones y cálculos: `equipo/decisiones_agente3.md` (A3-216…224), `equipo/decisiones_agente4.md` (A4-191…215), `calculos/agente4/c4_salida/valores_canonicos_C4.md` v3, `calculos/agente3/salida_c4s/` y `equipo/registro_cambios_v14.md` §7.
 
 # 9. Hallazgos de la verificación (Agente 7)
+
+## 9.1 Tratamiento de los hallazgos en este informe (Agente 5)
+
+TABLA#t91|Incorporación de los hallazgos C4-V01…V33
+| Hallazgo | Tratamiento en el informe | Pendiente de |
+|---|---|---|
+| C4-V25 (L6/L7 «tapados por el cofre») | Justificación reescrita como criterio conservador/de altura, sin esa causa (sección 3.5; cuadro V14b y plano C4_02 anotados). **Aviso: A3 y A4 deben corregir su registro** (A3-222, A4-209, C4-41, `c4_luces.py` V14b). | A3 / A4 |
+| C4-V27 (remolque > 200 m) | Nota en el cuadro 2 (sección 3.4): Regla 24(a)(i), tres luces de tope; el cabo de 70 m no alcanza los 200 m. | A3 (si se prevé el caso) |
+| C4-V23 (aislación) | Se usa **75,5 m²** (45,6 + 29,9) y 385 kg [EST −30/+40 %]; el «≈ 54 m²» del cuadro canónico C4-10 está desactualizado (pendiente 11). | A4 (corregir C4-10) |
+| C4-V17 (ancla 90 kg) | Aclarada la vía: Apéndice 3-5-A1, HP certificado ≥ 1,65 t (18–19 × masa); la rebaja 3-5-1/9 no aplica; **falta certificado** (sección 2.3, pendiente 3). | A4 / A2 |
+| C4-V15 (EN) | EN 50,1–50,6, frontera UA2/UA3; mismo equipo salvo la masa de tabla (sección 2.1). | A4 |
+| C4-V21 (guías 11/12) | **Observación:** la brida carga cada guía con ≈ 19,3 kN (23,1 kN con ×1,2) hacia crujía; guía a 0,30 m del borde y con la cuerda bajo el ancla. **No verificada** en A3/A4. | A3 / A4 / C3 |
+| C4-V24 (L3) | **Observación:** medido desde la cubierta de crujía (z 2,512 m), L3 queda a 4,038 m, **0,04 m sobre el mínimo** de 4,00 m (L1 a 6,638 m). | A3 |
+| C4-V32 (rampa de balsa) | **Observación:** a x 14,75–16,0 m la rampa de 0,80 m sobresale 0,07–0,33 m del cinturón (trancanil a |y| 2,73–2,47 m; cinturón a 3,00–2,75 m): confirmar o acortar. | A3 |
+| C4-V04, V13 (margen) | **Observación:** remanente de margen de 2,75 t = **11,1 % < 15 %** (criterio interno); con masas C4 +30 % [EST] baja a 8,8 %; ninguna variante cumple 15 %. No es error de cálculo: decide la alumna (sección 6.1). | Alumna |
+| C4-V14 (autonomía) | **[REF / orden de magnitud]:** +1,9 % sobre 360 MN está dentro del error de ±3 % del modelo; el cumplimiento no es demostrable (sección 6.3). | A4 / alumna |
+| C4-V19, V20, V22, V26, V28…V31, V33 | Observaciones menores recogidas en 7.2 o sin cambio (caja de cadenas con margen de 0,009–0,015 m; archivo `aberturas_c1.csv` de C1 a actualizar por A3; masa en punta del mástil a documentar; hoja de la óptica y texto del Anexo I 2(i) [NV]). | A2 / A3 |
+| Resto (V01–V03, V05–V12, V16, V18) | Coinciden (OK). | – |
+
+## 9.2 Informe del Agente 7 (texto completo)
 
 @@A7@@
 

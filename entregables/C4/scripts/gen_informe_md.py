@@ -20,13 +20,16 @@ lu = rd('c4_luces_cuadros.csv')
 i2 = next(i for i, r in enumerate(lu) if r and r[0].startswith('Condicion')); i3 = next(i for i, r in enumerate(lu) if r and r[0] == 'Marca')
 cu1 = [['Nro. de luz', 'Función', 'Color', 'Alcance', 'Ángulo de visión', 'Posición x / y / z [m]', 'h s/cubierta [m]']] + [[coma(c) for c in r] for r in lu[1:i2 - 1]]
 cu2 = [['Condición de navegación', 'Nros. de luces visibles simultáneamente']] + [r for r in lu[i2 + 1:i3 - 1] if r]
+cu2 = [[c.replace('Regla 24(a)(v))', 'Regla 24(a)(v)): nota: > 200 m exige 3 luces de tope, Regla 24(a)(i); cabo de 70 m no lo alcanza') if 'remolque > 200' in c else c for c in r] for r in cu2]
 mar = [['Marca', 'Descripción']] + [r for r in lu[i3 + 1:] if r and len(r) == 2]
 vl = rd('c4_luces_verificacion.csv')
 print(vl[0])
 ver = [['ID', 'Verificación', 'Regla y valor exigido', 'Resultado', 'Cumple']]
 for r in vl[1:]:
     if r[0] in ('V01','V04','V05','V06','V09','V10','V11','V12','V13','V14','V15b','V14b','V16','V17','V18','V19b','V20','V21','V22','V23','V24','V25'):
-        ver.append([r[0], coma(r[1]), coma(r[2] + ' → ' + r[3]), coma(r[4]), r[5]])
+        fila = [r[0], coma(r[1]), coma(r[2] + ' → ' + r[3]), coma(r[4]), r[5]]
+        if r[0] == 'V14b': fila[1] = 'Luz de popa L6 elevada a z 4,15 m (criterio conservador/de altura; la causa "cofre de CO2" del registro de A3/A4 es errónea: el cofre está a proa de L6 y fuera del sector de ±67,5°, C4-V25)'
+        ver.append(fila)
 
 # ---- cuadros de incendio y salvamento: texto completo (A3 trunca la descripcion en el CSV; cantidades = canonicas A4 v3)
 inc = [['N', 'Símbolo (dispositivo) [A.1116(30) / A.952(23), códigos F71]', 'Cant.', 'Descripción', 'Ubicación a bordo'],
