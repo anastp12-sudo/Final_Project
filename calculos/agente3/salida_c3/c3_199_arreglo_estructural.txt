@@ -1,0 +1,108 @@
+== 1. Reticula de cuadernas (numeracion C0: #n en x = 0,5 n) ==
+Paso de cuadernas: 0,5 m (E1, x 0-2), 1,0 m (E2-E4, x 2-14), 0,5 m (E5 + E6, x 14-20,5). BH2 (#11, x 5,5) cae fuera de la grilla de 1,0 m: tramos 0,5 m a cada lado.
+  # 0  x= 0.00 m  C       E1 pique de popa (servo/timones)
+  # 1  x= 0.50 m  C       E1 pique de popa (servo/timones)
+  # 2  x= 1.00 m  BU      E1 pique de popa (servo/timones)
+  # 3  x= 1.50 m  C       E1 pique de popa (servo/timones)
+  # 4  x= 2.00 m  BH BH1  E2 auxiliares/tanques
+  # 6  x= 3.00 m  C       E2 auxiliares/tanques
+  # 8  x= 4.00 m  VL      E2 auxiliares/tanques
+  #10  x= 5.00 m  C       E2 auxiliares/tanques
+  #11  x= 5.50 m  BH BH2  E3 sala de maquinas
+  #12  x= 6.00 m  BU      E3 sala de maquinas
+  #14  x= 7.00 m  BU      E3 sala de maquinas
+  #16  x= 8.00 m  BU      E3 sala de maquinas
+  #18  x= 9.00 m  BU      E3 sala de maquinas
+  #20  x=10.00 m  BH BH3  E4 alojamiento
+  #22  x=11.00 m  C       E4 alojamiento
+  #24  x=12.00 m  C       E4 alojamiento
+  #26  x=13.00 m  C       E4 alojamiento
+  #28  x=14.00 m  BH BH4  E5 panol (zona de slamming)
+  #29  x=14.50 m  C       E5 panol (zona de slamming)
+  #30  x=15.00 m  C       E5 panol (zona de slamming)
+  #31  x=15.50 m  C       E5 panol (zona de slamming)
+  #32  x=16.00 m  C       E5 panol (zona de slamming)
+  #33  x=16.50 m  C       E5 panol (zona de slamming)
+  #34  x=17.00 m  C       E5 panol (zona de slamming)
+  #35  x=17.50 m  C       E5 panol (zona de slamming)
+  #36  x=18.00 m  BH BH5  E6 pique de proa (colision)
+  #37  x=18.50 m  C       E6 pique de proa (colision)
+  #38  x=19.00 m  C       E6 pique de proa (colision)
+  #39  x=19.50 m  C       E6 pique de proa (colision)
+  #40  x=20.00 m  C       E6 pique de proa (colision)
+  #41  x=20.50 m  C       E6 pique de proa (colision)
+Luz entre cuadernas (= luz de los longitudinales): min 0.50, max 1.00 m; cuadernas totales 31 (de ellas mamparos 5, BU 5, local VL 1).
+
+== 2. Longitudinales ==
+Fondo: paso proyectado 0.3 m (9 por banda max.); paso verdadero a lo largo del fondo = 0,30/cos(beta): 
+   x= 0.00: beta  16.0 deg, paso verdadero 0.312 m, ancho de fondo (quilla-pantoque) 2.608 m, altura de costado (pantoque-trancanil) 1.516 m -> paso costado 0.379 m
+   x= 2.00: beta  16.8 deg, paso verdadero 0.313 m, ancho de fondo (quilla-pantoque) 2.793 m, altura de costado (pantoque-trancanil) 1.476 m -> paso costado 0.369 m
+   x= 5.50: beta  18.2 deg, paso verdadero 0.316 m, ancho de fondo (quilla-pantoque) 2.869 m, altura de costado (pantoque-trancanil) 1.469 m -> paso costado 0.367 m
+   x= 8.00: beta  19.1 deg, paso verdadero 0.318 m, ancho de fondo (quilla-pantoque) 2.641 m, altura de costado (pantoque-trancanil) 1.607 m -> paso costado 0.402 m
+   x=10.00: beta  20.2 deg, paso verdadero 0.320 m, ancho de fondo (quilla-pantoque) 2.329 m, altura de costado (pantoque-trancanil) 1.813 m -> paso costado 0.453 m
+   x=14.00: beta  25.6 deg, paso verdadero 0.333 m, ancho de fondo (quilla-pantoque) 1.584 m, altura de costado (pantoque-trancanil) 2.349 m -> paso costado 0.587 m
+   x=16.00: beta  33.6 deg, paso verdadero 0.360 m, ancho de fondo (quilla-pantoque) 1.201 m, altura de costado (pantoque-trancanil) 2.398 m -> paso costado 0.599 m
+   x=18.00: beta  48.6 deg, paso verdadero 0.453 m, ancho de fondo (quilla-pantoque) 0.825 m, altura de costado (pantoque-trancanil) 2.165 m -> paso costado 0.541 m
+Longitudinales de fondo (y = 0,30 k; k=2 y k=5 desplazados a 0,65 y 1,55 = vagras de bancada en E3):
+   LF1  y=0.30  x   0.0 ->  18.0 (cuadernas #0 -> #36)
+   LF2  y=0.65  x   0.0 ->  16.5 (cuadernas #0 -> #33)  [VAGRA DE BANCADA entre BH2 y BH3]
+   LF3  y=0.90  x   0.0 ->  15.5 (cuadernas #0 -> #31)
+   LF4  y=1.20  x   0.0 ->  14.0 (cuadernas #0 -> #28)
+   LF5  y=1.55  x   0.0 ->  12.0 (cuadernas #0 -> #24)  [VAGRA DE BANCADA entre BH2 y BH3]
+   LF6  y=1.80  x   0.0 ->  11.0 (cuadernas #0 -> #22)
+   LF7  y=2.10  x   0.0 ->   9.0 (cuadernas #0 -> #18)
+   LF8  y=2.40  x   0.5 ->   7.0 (cuadernas #1 -> #14)
+Metros de longitudinal (ambas bandas): fondo 205.0, costado 108.0, cubierta 229.0
+
+== 3. Sala de maquinas (E3 x 5,5-10,0) ==
+Vagras de bancada (motor y +-1,10; patas a +-0,45 m [PH, NV]): y = +-0.65 y +-1.55, x 5.5-10.0 (continuas BH2->BH3; continuan como longitudinales ordinarios fuera de E3). Cara superior z 0.63 (interior) / 0.79 (exterior) [PH].
+   ALERTA GEOMETRICA: con carter a z 0,699 y semiancho 0,535 (A3-150) el forro a y 1,55 esta a z ~0,61-0,64: la pata exterior NO puede apoyar a z 0,60 (altura de vagra <= 0): hace falta pata alta (z >= 0,76) o motor mas hacia crujia / inclinado; depende del plano del D16 MH [NV, pedir a A2].
+   x  5.5: altura de vagra de bancada sobre el forro = 0.290 (y 0,65) / 0.153 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.574 m
+   x  6.0: altura de vagra de bancada sobre el forro = 0.302 (y 0,65) / 0.162 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.588 m
+   x  6.5: altura de vagra de bancada sobre el forro = 0.313 (y 0,65) / 0.171 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.602 m
+   x  7.0: altura de vagra de bancada sobre el forro = 0.324 (y 0,65) / 0.178 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.615 m
+   x  8.0: altura de vagra de bancada sobre el forro = 0.342 (y 0,65) / 0.190 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.637 m
+   x  9.0: altura de vagra de bancada sobre el forro = 0.355 (y 0,65) / 0.195 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.656 m
+   x  9.5: altura de vagra de bancada sobre el forro = 0.360 (y 0,65) / 0.195 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.665 m
+   x 10.0: altura de vagra de bancada sobre el forro = 0.363 (y 0,65) / 0.193 m (y 1,55); profundidad bajo el piso (z 0,70) en crujia = 0.672 m
+Bancadas con motor inclinado 2,15 deg (A3-150 opcion A): sobre 2,5 m de largo el plano de apoyo sube/baja 0.094 m: la cara superior de la vagra NO es horizontal (calzas/chocks o vagra inclinada).
+Pasacasco/bocina: x 3.66, y 1.1, z 0.534 (v14; v13 x 4,416; el eje, paralelo a crujia, sale por el forro a x 3,66 a proa del fin del tunel x 2,995; plancha/doblador 500x500x8 [A4-183]; varenga local VL en #8, x 4,00: el eje la cruza a 0,053 m sobre el forro: abertura con collar [A3-199]); eje 105 mm [NV clase]; BH2: la linea de ejes P1b (A3-182, paralela a crujia) cruza a y 1,10, z 0,770 (v14; prensaestopa en BH2: refuerzo local del mamparo); bocina/pasacasco x 3,66 (entre #6 y #8: doblador local + varenga VL #8 reforzada T200x8+80x10, y 0,6-1,6).
+Arbotante (P1b: y 1,10, pata unica ARRIBA hasta el TECHO DEL TUNEL (cielo z 0,77; pata ~0,47 m; v14): cartela 400x400x12 sobre el techo; cojinete x 1.875, y 1.1, z 0.304: pie sobre el techo del tunel entre el anillo de x 1,75 (= cuaderna local #3.5) y BH1 (x 2,0): cuaderna extra VL#3.5 [coherente con A4-183].
+Escotilla de motor C0: x 5.3-7.5 (y 0,45-1,75; 2,2 x 1,3 m). BH2 (x 5,5) cae DENTRO del vano (0,2 m): el mamparo estanco quedaria interrumpido por una tapa abulonada.
+   Opcion A (C0, A3-83): viga/cuaderno de BH2 desmontable en el parche [C3, NV]: mala (el mamparo estanco depende de una junta abulonada).
+   Opcion B (propuesta A3-173): escotilla x 5,62-7,50 (largo 1,88 m, ancho 1,30): BH2 + 0,12 m de ala; el motor solo (L ~ 1,70 m [NV]) pasa con 0,09 m a cada lado; limite de proa = mamparo de popa de cabina (x 7,5).
+   Cancamos C0 x 6,1 y 6,9 (y +-1,10): se proponen en x 6,0 (#12) y 7,0 (#14) = cuadernas BU, para cargar directo a bulárcamas; con vigas de izado DESMONTABLES apoyadas en vagras de escotilla (y 0,45 y 1,75).
+   Carga de diseno por cancamo (conservadora, uno solo toma la linea): 2.5 t = 24.5 kN (regla fija factores; A4).
+
+== 4. Luces de carga y miembro que las fija (geometria; el valor lo da la regla) ==
+  - Plancha de fondo: s = 0.30 m (lado menor: separacion de longitudinales) x l = 1,0 m (E2-E4; 0,5 m junto a BH2) / 0,5 m (E1, E5, E6) | fija: panel largo (l/s >= 3,3): flexion en una direccion (secundario fija s) | ISO/ABS usan s y l (regla pendiente)
+  - Plancha de costado: s = 0,29-0,37 m x l = 1,0 m (0,5 m en E1, E5, E6) | fija: idem | paso verdadero: ver seccion 2
+  - Plancha de cubierta: s = 0.40 m x l = 1,0 m (0,5 m en E1, E5, E6) | fija: idem | 
+  - Longitudinal de fondo (secundario): l = distancia entre cuadernas = 0,5 m (E1, E5-E6, slamming) / 1,0 m (E2-E4) / 0,5 m junto a BH2 (E2: #6,#8,#10 c/1,0 m) | fija: apoyos = cuadernas; los longitudinales pasan por las cuadernas con collar; terminan en BH5 | la luz NO es la distancia entre mamparos
+  - Longitudinal de costado (secundario): igual al de fondo | fija:  | 
+  - Longitudinal de cubierta (secundario): igual; interrumpido por escotillas (marco de escotilla) | fija:  | 
+  - Cuaderna de fondo (varenga) y costado: varenga: de quillote (y 0) a vagra de bancada (0,65), a la 2.a (1,55) y al pantoque: tramos 0,65 / 0,90 / ~hc-1,55 (E3); sin vagras: quillote->pantoque (hasta 2,7 m) a 2,4 m | fija: luz de la varenga = entre vagras de apoyo; costado: pantoque -> trancanil (~1,4-2,0 m) | miembro principal (A4 verifica)
+  - Bao de cubierta / cuaderna de cubierta: de trancanil a vagra de escotilla/cabina (y 1,6 en cabina x 7,5-13) o a crujia con puntal/vagra central | fija: 6,0 m manga sin apoyos intermedios NO es razonable: puntales o vagra central [A4] | E4: altura de bao <= 0,09 m bajo cubierta (C0 A3-51, margen 21 mm): bao fuerte sobre cubierta dentro de la huella de cabina (escalon 0,494 m) o puntales
+  - Vagra de bancada: BH2 -> BH3 (4,5 m) apoyada en las cuadernas BU a 1,0 m | fija: luz de flexion 1,0 m; el empuje (22-24 kN) y la reaccion de par recorren los 4,5 m (axial) | A4 (C3.8.1)
+  - Mamparo estanco (rigidizador vertical): altura del mamparo ~2,45 m, con 1 trabe horizontal ~z 1,45 [PH] -> luz 1,0-1,4 m | fija: BH3: separacion de rigidizadores 0,40 m [PH] | A4 (C3.9.2)
+  - Cartela de arbotante: pie de 0,28-0,40 m entre #3.5 y BH1 | fija:  | A4 (C3.8.2)
+
+== 5. Peso estructural: AREAS y METROS (geometria real) y ENVOLVENTE con espesores PLACEHOLDER ==
+Area de forro (superficie desarrollada, incluye pendiente longitudinal): fondo 82.5 m2; costado 76.0 m2; cubierta 108.1 m2 (sin descontar escotillas, ~6.1 m2); espejo 9.9 m2
+Areas de mamparo (hasta cubierta): BH1 10.49, BH2 10.89, BH3 10.34, BH4 9.16, BH5 4.54 m2; paredes de 2 tanques integrales 21.8 m2 [EST]; casilla (paredes+techo) 60.0 m2 (aparte: superestructura 1,4 t C0).
+Metros: longitudinales fondo 205, costado 108, cubierta 229 m (tot. 542); perimetros de cuadernas 395 m (32 cuadernas); vagras de bancada 18 m; quillote 18 m.
+Perfiles placeholder (area x 2700 kg/m3): longitudinal T 80x5+40x6 = 640 mm2 = 1,7 kg/m; 100x6+50x8 = 1 000 mm2 = 2,7; 120x6+60x8 = 1 200 mm2 -> 3,2 kg/m (3,5 redondeado). Cuaderna T 150x6+60x8 -> 1 380 mm2 = 3,7 kg/m; 200x6+60x8 = 1 680 mm2 = 4,5; 250x8+80x10 = 2 800 mm2 = 7,6 kg/m.
+  Escenario bajo    (t fondo/cost/cub/BH = 7/6/5/5 mm; kg/m long 1.7, cuad 3.0): planchaje 5.38 t + refuerzos 2.48 t, +8 % (soldadura, cartelas, desperdicio [EST]) = 8.48 t
+  Escenario central (t fondo/cost/cub/BH = 8/7/6/6 mm; kg/m long 2.4, cuad 4.5): planchaje 6.39 t + refuerzos 3.61 t, +10 % (soldadura, cartelas, desperdicio [EST]) = 11.00 t
+  Escenario alto    (t fondo/cost/cub/BH = 10/8/7/7 mm; kg/m long 3.5, cuad 7.0): planchaje 7.63 t + refuerzos 5.48 t, +14 % (soldadura, cartelas, desperdicio [EST]) = 14.94 t
+  Banda C0 10,9-14,3 t (12,5 t): el escenario central (11.0 t) equivale a un multiplicador de masa 1,0; la banda corresponde a multiplicadores 0.99-1.30 (el 12,5 t = 1.14).
+  SENSIBILIDAD (geometria pura): superficie de chapa 344 m2 -> +1 mm de espesor uniforme = +0.93 t (+7.4 % de 12,5 t): la banda 10,9-14,3 t equivale a +-1.8 mm de espesor medio.
+  LECTURA: con los refuerzos de este arreglo, el escenario central (fondo/costado/cubierta 8/7/6 mm) cae en la banda de C0 y el 'alto' (10/8/7 mm con perfiles mas pesados) la supera (>14,3 t). NO es un resultado: es el rango de espesores que la regla debera 'entregar' para que C0 siga valido. Rotulo: referencia / orden de magnitud (error esperado >30 %).
+
+== 6. Impactos del motor real (D16 MH rating 2 + ZF 2050 A, i 2,467) sobre la estructura ==
+Peso por linea (A3-150): 1.974-2.100 t vs C0 1.479 t: +33 a +42 % ; carga estatica por linea 19.4-20.6 kN (C0 14.5 kN); por vagra de bancada (2 por linea) 9.7-10.3 kN a 1 g; la regla da el factor de aceleracion (n_CG/a_v) [falta regla].
+Empuje de la helice: 22-24,3 kN por linea (A3-166), hacia proa, via cojinete de empuje del ZF a las vagras de bancada y de ahi a BH3/cuadernas: carga AXIAL en el apoyo de proa (4 vagras: ~6.1 kN c/u).
+Reaccion de par: entrada 2.77 kN.m / salida 6,83 kN.m; con brazo de patas 0,90 m [PH]: +-3.1 a +-7.6 kN por vagra (orden de magnitud; A4 define el par externo real).
+Izado: SWL 2.5 t/linea (C0: 2 t, +25 %): 24.5 kN por cancamo; motor solo 1.624-1.750 t (15.9-17.2 kN); 2 cancamos -> 8.0-8.6 kN estaticos c/u.
+Cota del motor: carter min z 0,729 (v14, motor +0,03 m), semiancho de carter 0,535 m -> huelgo vertical al forro ver tabla de alturas de vagra; inclinacion motor -2,67 deg proa abajo con ZF 2050 A 10 gr (v14: eje eps 7,33 gr, calzas segun A3-192) [NV limite D16 MH]; huella 2,90 m (BH2+0,6 ... BH3-0,6).
+Calado v14: T +2,2 cm (0,952 -> 0,974 m) y Delta 34,4 t: no cambia la disposicion; si la presion de slamming (+1,2 %, 81,2 kPa) y 8 perfiles (A4-183).

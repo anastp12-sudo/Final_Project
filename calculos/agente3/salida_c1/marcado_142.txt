@@ -25,9 +25,9 @@ Anillo radio 0,150 m centrado en la flotacion de plena carga T(x) = 0.989 + (0.9
    13.00   0.940      0.790          0.730          +59
    13.50   0.938      0.788          0.722          +65
    14.00   0.936      0.786          0.718          +68
-=> El anillo queda libre del pantoque solo para x >= 11.0 m. En el centro de flotacion (HSC 2.9: x = 7.72) la flotacion esta a 18 mm sobre el pantoque: el anillo caeria casi entero sobre el fondo en V; en el centro de L (5/03: x = 10.36) hay -15 mm.
+=> El anillo queda libre del pantoque solo para x >= 11.0 m. En el centro de flotacion (HSC 2.9: x = 7.71) la flotacion esta a 18 mm sobre el pantoque: el anillo caeria casi entero sobre el fondo en V; en el centro de L (5/03: x = 10.36) hay -15 mm.
 PROPUESTA (A3-142.2): UNA marca de francobordo (anillo + linea 450 x 25) a cada banda en x = 10,36 m (centro de L, 5/03 8.3-8.4 y Anexo 1) con barra/linea de cubierta 300 x 25 en el mismo x; el anillo rozaria el pantoque (15 mm del trazo de 25 mm, tolerable; o subir 20 mm la linea de calado asignada = no). Justificar ante la Administracion el apartamiento de HSC 2.9.2.1 (abscisa del LCF 7,78 m): el 'centro de flotacion' de una lancha planeante con pantoque duro cae donde la flotacion toca el pantoque; con asiento/escora se reconoce el FB igual (T(x) conocido). [NV: aceptacion de Prefectura]. Alternativa literal HSC: anillo en x 7,78 con chapa de marca plana soldada de 0,50 x 0,60 m (no recomendada: deforma el pantoque).
-Datos: ver francobordo_141.txt (5): anillo z centro = 0.971 m (plena carga en x_c); barra de cubierta borde sup. z = 2.455 m; marca de Autoridad: <= 4 iniciales 115 x 75 mm sobre la linea horizontal (HSC 2.9.2.4; en 5/03 'R-A' 8.4.2).
+Datos: ver francobordo_141.txt (5): anillo z centro = 0.970 m (plena carga en x_c); barra de cubierta borde sup. z = 2.455 m; marca de Autoridad: <= 4 iniciales 115 x 75 mm sobre la linea horizontal (HSC 2.9.2.4; en 5/03 'R-A' 8.4.2).
 
 == 3. Nombre, numero de matricula y puerto (OM 29/71 Arts. 3o-5o, imagen F44) ==
 Altura minima segun eslora E (Art. 5.2): >100 m 0,30/0,15; 50-100 m 0,20/0,10; 20-50 m 0,15/0,07; 10-20 m 0,10/0,05; <10 m 0,07/0,05 (letras/numeros). E no esta definida en la imagen:

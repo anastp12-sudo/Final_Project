@@ -1,0 +1,12 @@
+miembro,luz_o_panel,miembro_que_fija_la_luz,comentario
+Plancha de fondo,"s = 0.30 m (lado menor: separacion de longitudinales) x l = 1,0 m (E2-E4; 0,5 m junto a BH2) / 0,5 m (E1, E5, E6)","panel largo (l/s >= 3,3): flexion en una direccion (secundario fija s)",ISO/ABS usan s y l (regla pendiente)
+Plancha de costado,"s = 0,29-0,37 m x l = 1,0 m (0,5 m en E1, E5, E6)",idem,paso verdadero: ver seccion 2
+Plancha de cubierta,"s = 0.40 m x l = 1,0 m (0,5 m en E1, E5, E6)",idem,
+Longitudinal de fondo (secundario),"l = distancia entre cuadernas = 0,5 m (E1, E5-E6, slamming) / 1,0 m (E2-E4) / 0,5 m junto a BH2 (E2: #6,#8,#10 c/1,0 m)",apoyos = cuadernas; los longitudinales pasan por las cuadernas con collar; terminan en BH5,la luz NO es la distancia entre mamparos
+Longitudinal de costado (secundario),igual al de fondo,,
+Longitudinal de cubierta (secundario),igual; interrumpido por escotillas (marco de escotilla),,
+Cuaderna de fondo (varenga) y costado,"varenga: de quillote (y 0) a vagra de bancada (0,65), a la 2.a (1,55) y al pantoque: tramos 0,65 / 0,90 / ~hc-1,55 (E3); sin vagras: quillote->pantoque (hasta 2,7 m) a 2,4 m","luz de la varenga = entre vagras de apoyo; costado: pantoque -> trancanil (~1,4-2,0 m)",miembro principal (A4 verifica)
+Bao de cubierta / cuaderna de cubierta,"de trancanil a vagra de escotilla/cabina (y 1,6 en cabina x 7,5-13) o a crujia con puntal/vagra central","6,0 m manga sin apoyos intermedios NO es razonable: puntales o vagra central [A4]","E4: altura de bao <= 0,09 m bajo cubierta (C0 A3-51, margen 21 mm): bao fuerte sobre cubierta dentro de la huella de cabina (escalon 0,494 m) o puntales"
+Vagra de bancada,"BH2 -> BH3 (4,5 m) apoyada en las cuadernas BU a 1,0 m","luz de flexion 1,0 m; el empuje (22-24 kN) y la reaccion de par recorren los 4,5 m (axial)",A4 (C3.8.1)
+Mamparo estanco (rigidizador vertical),"altura del mamparo ~2,45 m, con 1 trabe horizontal ~z 1,45 [PH] -> luz 1,0-1,4 m","BH3: separacion de rigidizadores 0,40 m [PH]",A4 (C3.9.2)
+Cartela de arbotante,"pie de 0,28-0,40 m entre #3.5 y BH1",,A4 (C3.8.2)

@@ -2001,3 +2001,21 @@ Ratifico v14 (geometría y hidrostática de A4 reproducidas al 0,1 mm); una obje
 
 ### Pedidos al Agente 2
 Sin cambios: inclinación máxima y ancho de cárter del D16 MH; masa de hélice Ni-Al Z 5 D 1,00; diagrama de Burrill/Gawn y K de Keller bihélice; Gerr Tabla 7-1/texto de túneles; curva de par/rating continuo del D16 MH.
+
+## Debate con Agente 4 (A3-198…) — revisión de A4-181…184 (C1 y C3 v14), ronda 1 (2026-12-09)
+Recalculé con mi casco + vacío del túnel (`calculos/agente3/c1_199_recalculo_v14.py`, `c3_199_tunel_verificacion.py`; salidas `salida_c1/recalculo_199.txt`, `salida_c3/c3_199_tunel_verificacion.txt`).
+
+## A3-198 | Ratificación de A4-181 y A4-182 (C1 v14) — estado: **acordada con Agente 4** (con la salvedad de A3-199)
+- Reproducido (R): C1 T 0,9738 / asiento +9,9 cm / Tpp-Tpr 1,023/0,924 / KMt 4,6544 / GMc 2,886; L0 y C5 (GMc 2,511 vs 2,506); GZ30 C1 0,768 (A4 0,768), C5 0,733 (0,731); borde de cubierta ≈31,6° con asiento libre (A4 31,7°; mi cálculo de asiento fijo da 32,5°, coherente con el 33,2° de A4 para asiento fijo v13).
+- Avería C5 E4+E5+E6: mi flotabilidad perdida da margen a ESC_PP 0,873 m (A4 0,803): A4 es más severo en 0,07 m (tanques/escora); **adopto el de A4** (conservador). Hs declarado 1,5 m: ratificado (mi cota 1,75 m, A4 1,61 m; es limitación operativa, no requisito). Palanca a 2,0 m: A4 +0,20/+0,18/+0,16/+0,14 m (mía +0,13/0,09/0,07/0,08); **no se aplica**, queda para decisión de Ana.
+- Regla GMc ≥ 2,25 m (máx. requerido 2,144 + 0,10) y tablas a 35 t: ratificadas (más segura que 2,15 m). Seguridad x 16,0 incorporada.
+- Reproceso A3: `c1_122` (T 0,9738, asiento +0,099), `c1_141/143` (Tpp/Tpr 1,023/0,924), `c1_128` (ahora con `V14.equilibrio/hid`, antes usaba casco v13), `c1_121/142` regenerados. `c1_145` queda como histórico v13 (sustituido por `c1_199`).
+
+## A3-199 | Ratificación de A4-183 (C3 v14) y correcciones de geometría de A3 — estado: acordada con Agente 4 salvo (b), propuesta
+- Slamming 81,2 kPa: ratio 81,2/80,3 = 1,011 = ratio de Δ (34,4/34,0 = 1,012): coherente; tw_req 4,98×81,2/80,3 = 5,04 > 5 mm (corte de alma): confirma T140x5+50x6 → T120x6+60x6 en E3/E4. Los 8 perfiles v14 ya se leen del `c3_abs_miembros.csv` en mis planos.
+- **Túnel 199 kg vs 161 kg:** mi recálculo (arco 2,283 m², cuerda 2,078 m², techo 7 mm, anillos, largueros, rails, doblador, soldadura, limera/BH1 de A3-188, menos fondo quitado) da 199 kg netos (A4 183; +9 %), +16 kg de arbotante → 199–215 kg: +24…+33 % sobre 161 kg [EST ±30 %]; Δ +0,04…0,05 t, LCG <1 cm: sin consecuencia. Mi 161 kg omitía los anillos (23 kg). Ratificado como orden de magnitud.
+- Casco estructural 9,00 t + casilla = 10,03 t vs banda 10,9–14,3 t (C0 usa 12,5 + 1,4 t): coincido en NO rellenar con peso; la diferencia de ~3,9 t es de estimación por proporciones de C0 (rotulada referencia/orden de magnitud). Pendiente de Ana (A4-155/168); no cambio C0.
+- **(b) Objeción geométrica (propuesta):** A4-183 menciona la «varenga local VL #9 reforzada» (T200x8+80x10) para el pasacasco, pero v14 lleva la salida del eje a x 3,66; el eje cruza el forro a 0,053 m sobre él en x 4,0. **Propongo VL en #8 (x 4,0)** con abertura y collar para el eje, y eliminar la cuaderna local #9 (x 4,5); sin cambio de masa (6,9 kg). A4 debe ratificar.
+- Otras coherencias verificadas: túnel pleno hasta x 1,85 y rampa hasta 2,995; arbotante x 1,875 (pata ≈0,47 m al techo, cartela entre anillo x 1,75 = #3,5 y BH1 x 2,0); bancadas con motor +0,03 m: cara superior z 0,63/0,79, alturas de vagra 0,29–0,36 m (int.) y 0,15–0,20 m (ext.) (A4 usó 0,26–0,33 de v13: conservador); viga de izado I216 (SM 165 cm³, req. 145) y baos centrales sin puntales T200x6+70x8 coherentes con mis A3-184 (reemplazan mi T220x8+100x10: acepto la de A4); libre bajo cubierta sobre el motor ≈0,21 m.
+- Planos regenerados (`calculos/agente3/c3_199_planos_v14.py` → `salida_c3/C3_199_{plan_de_fondo,plan_de_cubierta,seccion_S1_sala_de_maquinas,seccion_S2_proa_slamming,mamparo_estanco_BH3,tunel_estructura}_v14.{png,dxf}`): escantillones v14, P1b v14 (hub 0,230, bocina 3,66, BH2 z 0,770, brida z 0,899), túneles en planta con anillos, primarios BH3 (T180x6+70x8 / T160x6+60x6).
+- Límite honesto: los planos C3_185_*_v2 quedan obsoletos (v13). Sin regresiones (R² n/a).

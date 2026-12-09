@@ -12,7 +12,7 @@ J = json.load(open(os.path.join(OUT, "arreglo_general_c1.json"), encoding="utf-8
 out = []
 def P(s=""):
     print(s); out.append(s)
-Tpp, Tpr = 1.022, 0.926      # A3-192 (v14): C1 de A4-179 (v13: 0,989 / 0,915)
+Tpp, Tpr = 1.023, 0.924      # A3-192 (v14): C1 de A4-179 (v13: 0,989 / 0,915)
 asi = math.degrees(math.atan((Tpp - Tpr) / Lw)); Tm = (Tpp + Tpr) / 2
 def vol(x0, x1, calado, asiento=0.0, n=41):
     x = np.linspace(x0, x1, n); A = np.array([c.area_sumergida(xx, calado, 0.0, asiento)['area'] for xx in x])

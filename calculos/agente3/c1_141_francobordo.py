@@ -62,7 +62,7 @@ P(f"  H_B = 0,09 x {L:.3f} x (1 - {L:.3f}/270) = {hb:.3f} m   (con L 19,574: {HB
 z_fp = float(c.zd(min(x_f, c.x_top)))
 P(f"  Altura medida en la perpendicular de proa (x {x_f:.3f}) desde la maxima flotacion hasta la cubierta en el costado: cubierta z = {z_fp:.3f} m")
 # condiciones de A4 (cierre v14, A4-179 V14C: Tpp/Tpr con asiento, casco con tunel; A3-192). v13: C1 0,989/0,915; C2 0,985/0,906; C5 0,872/0,961
-cond = {"Plena carga (C1)": (1.022, 0.926), "Salida (C2)": (1.019, 0.917), "Llegada 10 % (C5)": (0.912, 0.968), "Media carga (C0)": (0.959, 0.959)}
+cond = {"Plena carga (C1)": (1.023, 0.924), "Salida (C2)": (1.019, 0.917), "Llegada 10 % (C5)": (0.912, 0.968), "Media carga (C0)": (0.959, 0.959)}
 def Tx(tpp, tpr, x): return tpp + (tpr - tpp) * x / Lw
 P(f"  {'condicion':20s} T(FP) [m]  altura proa [m]  / H_B     Fb centro (x {x_c:.2f}) [mm]  / Fb_geom   Fb Ppr [mm] (4-17: 1692,5)")
 fbreq417 = 75 * Lw + 230
@@ -81,7 +81,7 @@ P(f"  4-17 4.3.1.2 (costera) 75 Lw + 230       = {fbreq417:7.1f} mm  (fb de proa
 P(f"  Real (plena carga, centro x {x_c:.2f})        = {tab['Plena carga (C1)']['Fb_centro_mm']:7.0f} mm  = {tab['Plena carga (C1)']['Fb_centro_mm']/Fb:.1f} x Fb_geom ; (Ppr) {tab['Plena carga (C1)']['Fb_Ppr_mm']:.0f} mm = {tab['Plena carga (C1)']['Fb_Ppr_mm']/fbreq417:.2f} x 4-17")
 P(f"  7.2: Fb >= 50 mm: cumple")
 # calado maximo por cada criterio (calado medio Lw/2 con asiento +7,4 cm por popa de plena carga)
-t_asiento = 0.096      # A3-192 (v14): C1 +9,6 cm por popa (v13: 0,074)
+t_asiento = 0.099      # A3-192 (v14): C1 +9,6 cm por popa (v13: 0,074)
 def Tm_from_T_at(x, T_x, t=t_asiento):
     # T(x) = Tm - t (x - Lw/2)/Lw   -> Tm = T(x) + t (x - Lw/2)/Lw
     return T_x + t * (x - Lw / 2) / Lw

@@ -1,0 +1,20 @@
+T | dif % (A7 - A3) para V LCB KB Awp LCF KMt KMl TPC MTC
+0.80  -0.005  +0.004  -0.003  -0.069  +0.069  -0.042  -0.201  +0.029  -0.210   (V 20.949 Delta 21.472 KMt 4.015)
+0.90  -0.014  +0.014  +0.003  -0.071  +0.078  -0.044  -0.179  -0.045  -0.194   (V 27.517 Delta 28.204 KMt 4.325)
+0.95  -0.010  +0.011  -0.007  +0.030  -0.018  +0.027  +0.107  +0.053  +0.093   (V 31.068 Delta 31.845 KMt 4.439)
+1.00  -0.004  +0.005  +0.008  +0.030  -0.019  +0.025  +0.100  +0.031  +0.102   (V 34.781 Delta 35.650 KMt 4.519)
+1.10  +0.002  +0.000  +0.009  +0.028  -0.025  +0.022  +0.074  +0.032  +0.074   (V 42.582 Delta 43.646 KMt 4.308)
+max|dif| % 0.014 0.014 0.009 0.071 0.078 0.044 0.201 0.053 0.210
+A4 tabla T 0.80: V 20.95 vs 20.949 (-0.01 %), LCB 8.707 vs 8.708, KB 0.565 vs 0.565, KMt 4.015 vs 4.015 (+0.01 %)
+A4 tabla T 0.90: V 27.519 vs 27.517 (-0.01 %), LCB 8.547 vs 8.548, KB 0.634 vs 0.634, KMt 4.327 vs 4.325 (-0.05 %)
+A4 tabla T 0.95: V 31.072 vs 31.068 (-0.01 %), LCB 8.476 vs 8.477, KB 0.667 vs 0.667, KMt 4.438 vs 4.439 (+0.03 %)
+A4 tabla T 1.00: V 34.783 vs 34.781 (-0.01 %), LCB 8.409 vs 8.410, KB 0.7 vs 0.700, KMt 4.518 vs 4.519 (+0.02 %)
+A4 tabla T 1.10: V 42.584 vs 42.582 (-0.01 %), LCB 8.295 vs 8.296, KB 0.764 vs 0.764, KMt 4.309 vs 4.308 (-0.03 %)
+  T 0.7: cielo 0,770 sobre flotacion: Awp 53.19 (A4 nota: aproximado para T < 0,77)
+  T 0.76: cielo 0,770 sobre flotacion: Awp 58.60 (A4 nota: aproximado para T < 0,77)
+  T 0.78: cielo 0,770 bajo flotacion: Awp 60.27 (A4 nota: aproximado para T < 0,77)
+C1 mar: T 0.9736 m asiento 10.14 cm
+C1 dulce: T 0.9852 m asiento 9.68 cm
+dT agua dulce con igual Delta 34.404 t: +1.16 cm (A4 1,16 cm)
+TPC a T 0,95 (mar) 0.7452 t/cm (A4 0,771 en C1 'x 10,36'); FWA = Delta/(40 TPC) = 11.54 mm (A4 11,2 mm; adoptado 11 mm)
+TPC en C1 (T 0.9736, trim): 0.7716 -> FWA 11.15 mm

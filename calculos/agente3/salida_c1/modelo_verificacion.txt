@@ -11,13 +11,13 @@ El modelo es de superficie MOLDEADA (cara interior del forro), SIN apendices, SI
 
 == 3. Apendices y elementos del casco (item 6b del cuadernillo: nombre, volumen, centro de volumen) ==
 apendice                                          n V c/u [m3]  V total      x      y      z
-Helice 5 palas D 0,90 (paso fijo)                 2     0.0094   0.0188   1.30   1.75   0.15   [EST] Ae/A0 0,6, espesor medio 10 mm, cubo D 0,18 x 0,22; C2 fija geometria; y = +/- 1,75
-Eje de cola expuesto D 90 mm (x 1.3-4.50)         2     0.0205   0.0411   2.90   1.55   0.37   [EST] D_eje ~ 90 mm (torque 551 kW a ~850 rpm, tau 40 MPa: orden de magnitud); L = 3.23 m; inclinacion 7.85 gr
-Soporte/botella de eje (x 2,4)                    2     0.0080   0.0160   2.40   1.61   0.25   [EST] arbotante + bossing, 0,008 m3 c/u; A3-25: soporte en x 2,4
-Timon compensado (x mecha 0,40)                   2     0.0230   0.0459   0.10   1.75   0.15   [EST] cuerda 0,5 m, altura 0,9 m, t/c 15 %; detras de la helice; C2 fija
+Helice 5 palas D 0,90 (paso fijo)                 2     0.0094   0.0188   1.30   1.10   0.23   [EST] Ae/A0 0,6, espesor medio 10 mm, cubo D 0,18 x 0,22; C2 fija geometria; y = +/- 1,75
+Eje de cola expuesto D 90 mm (x 1.3-3.66)         2     0.0151   0.0303   2.48   1.10   0.38   [EST] D_eje ~ 90 mm (torque 551 kW a ~850 rpm, tau 40 MPa: orden de magnitud); L = 2.38 m; inclinacion 7.33 gr
+Soporte/botella de eje (x 2,4)                    2     0.0080   0.0160   1.88   1.10   0.25   [EST] arbotante + bossing, 0,008 m3 c/u; A3-25: soporte en x 2,4
+Timon compensado (x mecha 0,40)                   2     0.0230   0.0459   0.10   1.75   0.23   [EST] cuerda 0,5 m, altura 0,9 m, t/c 15 %; detras de la helice; C2 fija
 Quillas de alivio / spray rails                   0     0.0000   0.0000   0.00   0.00   0.00   DESCARTADOS (A3-79/A4-53): no hay; pantoque duro sin quilla de balance (IS 2.3 k = 0,7)
 Cinton y defensas (0,275 m por banda)             0     0.0000   0.0000   0.00   0.00   0.00   A nivel de cubierta, por encima de flotacion y no estanco: NO se incluye como volumen en GZ
-TOTAL apendices [EST] = 0.122 m3 (0.36 % de nabla; +0.12 t; calado +0.16 cm), centro x 1.53, z 0.24 (y = 0 por simetria)
+TOTAL apendices [EST] = 0.111 m3 (0.33 % de nabla; +0.11 t; calado +0.15 cm), centro x 1.21, z 0.27 (y = 0 por simetria)
   => ORDEN DE MAGNITUD (< 0,5 % de nabla, +/- 50 % de error): NO se usa como dato de diseno (regla de regresiones/30 %); se declara en 6b como 'incluido en el modelo de calculo como volumenes aparte [EST]' y su efecto en GZ es < 0,05 %.
   Reemplaza la estimacion de 0,3-0,5 m3 de A3-23 (skeg/bocinas/timones; era conservadora); si C2 agrega skeg o tunel, se recalcula.
 

@@ -1,0 +1,11 @@
+Geometria (recalculada con circulo R 0.540 y fondo en V): area del techo (arco) por tunel 2.283 m2 (A4 2,296); fondo quitado (cuerda) 2.078 m2 (A4 2,078); arco max 0.95 m; x_fin 2.995 m
+Masa (2 tuneles) [kg]: techo 7 mm 85 + anillos T120x5+50x5 (2,23 kg/m, 6 c/0,5 m, +10 %) 23 + largueros T100x6+50x8 (~3,85 kg/m [EST]) 46 + rails 16 + doblador 12 + soldadura 10 % 18 + limera/BH1 66 [A3-188 EST] - fondo quitado (6 mm) 66 = NETO 199 kg
+  A4-183: 183 kg (+16 arbotante en P1b = 199 kg). Diferencia mia - A4: +16 kg (+8.8 %): coincide dentro del [EST] (+-30 %).
+  Comparacion con C0 (A3-188): 161 kg -> 199 kg: +38 kg (+24 %), dentro de la banda [113-209] kg ([EST +-30 %]). Causa del aumento: A3-188 no contaba los perfiles curvos (anillos 23 kg), usaba techo 6-7 mm y largueros con menos soldadura.
+  Efecto en Delta: +0.038 t sobre C0 (ya dentro de los 4,058... el margen SUMA 0,195 t de v14 lo cubre); LCG: el tunel esta en x ~1,5 (a popa): 0,038 t x (8,18-1,5) = 0.25 t.m = 0.74 cm de LCG (despreciable).
+COHERENCIA GEOMETRICA con la estructura (v14):
+  - Cielo del tunel z 0.770 hasta x 1.85 m y rampa 12 gr hasta x 2.995 m; BH1 en x 2,0 queda DENTRO del tunel (recorte de BH1: pasaje de 2 x D_t 1.08 m de ancho en y +-1,10, cielo z 0,77): refuerzo anular alrededor (A4 'BH1 recortado').
+  - Luz de los perfiles curvos: s 0,5 m = cuadernas de E1 (#1,#2,#3,#3,5 en x 0,5 / 1,0 / 1,5 / 1,75): coincide; pasado x 2,0 (E2, cuadernas c/1,0 m) los anillos a 0,5 m se alinean con cuadernas SOLO en x 2,0 y 3,0 (anillo intermedio en x 2,5: cuaderna local [PH]).
+  - Arbotante x 1,875 apoya SOBRE el techo del tunel (z techo 0.770): cartela y zapata 400x400x12 caen en la zona de tunel pleno (x <= 1,85) y rampa: refuerzo de techo 'in way of' (3-2-13); coincide con #3,5 (x 1,75) y BH1 (x 2,0) +- 0,25 m.
+  - Bocina/pasacasco x 3,66 > x_fin 2.995: el eje sale por el forro DESPUES de la rampa (0,67 m a proa del fin del tunel); coincide con cuaderna local #7 (x 3,5)/#8 (x 4,0): se coloca la varenga local en #7 [A3-199, ver c3_199].
+Regresiones: ninguna (R2 n/a).

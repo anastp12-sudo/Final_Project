@@ -1,0 +1,57 @@
+L ABS (3-1-1/3.1, 97 % de Lw) = 18.915 m ; Bw mi motor a T 0,9736 5.312 m (A4 usa 5,266 de C0 v13); Delta 34404 kg
+n_cg minimo de la regla (3-2-2/1.1: 2,0 g a 12 m -> 1,0 g a 24 m, interpolado) = 1.4238 g (A4 1,424)
+n_cg maximo (1,39 + kn V/sqrt(L), kn 0,256) a V 21.0 kn = 2.626 g (A4 techo 2,70 con Vmax 22,24 kn)
+n_cg maximo (1,39 + kn V/sqrt(L), kn 0,256) a V 21.9 kn = 2.679 g (A4 techo 2,70 con Vmax 22,24 kn)
+p fondo slamming = N1 Delta/(Lw Bw) (1+ncg) FD FV [REC] : Bw 5,266: 81.2 kN/m2 (A4 81,2) ; Bw mio 5.312: 80.5 ; v13 con 34 000 kg: 80.3 (A4 80,3) ; cociente v14/v13 1.0119
+p fondo hidrostatica = N3 (0,64 H + d), H = 0,0172 L + 3,653 = 3.978 m, d = T_esc 1,10: 35.7 kN/m2 (<< slamming)
+p costado slamming [REC] bsx 55: Kv 1,0 23.9 (A4 23,9) ; Kv 2,0 38.0 (A4 38,0)
+n_cg por la formula de la regla [REC: ncg = N2 (12 h1/3/Bw + 1,0) tau (50 - beta_cg) V^2 Bw^2/Delta, N2 0,0078; texto garbled pero con todos los terminos], tau >= 4 gr, beta_cg 19,14 gr, V = Vm 21,9 kn (3-2-2 Tabla 1):
+   Riverine 0,5 m          : formula 0.80 g -> n_cg efectivo 1.42 g -> p fondo 81.2 kN/m2 (+0 % vs base 1,42 g)
+   L/12 (nota 1) 1,576 m   : formula 1.71 g -> n_cg efectivo 1.71 g -> p fondo 90.8 kN/m2 (+12 % vs base 1,42 g)
+   Coastal 2,5 m           : formula 2.49 g -> n_cg efectivo 2.49 g -> p fondo 117.0 kN/m2 (+44 % vs base 1,42 g)
+   High-speed 4 m          : formula 3.76 g -> n_cg efectivo 2.68 g -> p fondo 123.3 kN/m2 (+52 % vs base 1,42 g)
+
+Chapa de fondo 3-2-3/1.3.1: t = s sqrt(k p /(1000 sigma_a)); sigma_a = sigma_y soldado 125 N/mm2 (fuera de 0,4L, Tabla 2 nota 2) [NV Part 2]; minimo 1.3.3(a) 4.00 mm; rigidez 0,012 s
+zona      s     l     k | t pres 1,42g  0,012s   req -> com | t pres 2,70g -> com | A4 req / adoptado
+E1      313   500 0.468 |         5.46    3.76  5.46 ->   6 |         6.74 ->   7 | 5.46 / 6 mm
+E2      316  1000 0.500 |         5.70    3.79  5.70 ->   6 |         7.04 ->   8 | 5.69 / 6 mm
+E3      320  1000 0.500 |         6.08    3.84  6.08 ->   7 |         7.51 ->   8 | 6.07 / 7 mm
+E4      333  1000 0.500 |         6.33    4.00  6.33 ->   7 |         7.82 ->   8 | 6.32 / 7 mm
+E5a     360   500 0.433 |         6.04    4.32  6.04 ->   7 |         7.46 ->   8 | 6.04 / 7 mm
+E5b     453   500 0.349 |         6.82    5.44  6.82 ->   7 |         8.43 ->   9 | 6.83 / 7 mm
+
+Perfiles (3-2-4/1.3.1: SM = 83,3 p s l^2 / sigma_a ; transversales/vagras de fondo slamming 0,80 sigma_y, sigma_y soldado 115 N/mm2 [NV Part 2]). SM_prov con chapa asociada b = 30 tp [EST]; corte de alma tw >= ...
+miembro           SMreq  1,05x | v13 SMprov | v14 SMprov | v13/req v14/req (A7, b_ef 30t) | v13 cumple 1,05? v14?
+E1 varenga         46.5   48.9 | T110x5+60x5    49.3 | T120x5+50x5    49.5 | 1.059 1.064 | SI SI
+E2 vagra fondo     60.9   63.9 | T140x5+50x6    67.2 | T140x6+50x5    65.5 | 1.103 1.076 | SI SI
+E2 varenga        103.5  108.7 | T160x6+80x6   111.7 | T160x6+100x5  115.1 | 1.079 1.112 | SI SI
+E3 vagra fondo     60.9   63.9 | T140x5+50x6    69.3 | T120x6+60x6    66.9 | 1.139 1.099 | SI SI
+E3 varenga        103.7  108.9 | T160x6+80x6   115.7 | T160x6+100x5  119.1 | 1.116 1.149 | SI SI
+E4 vagra fondo     60.9   63.9 | T140x5+50x6    69.3 | T120x6+60x6    66.9 | 1.139 1.099 | SI SI
+  corte de alma vagra E3/E4 T140x5+50x6 (v13) con p 80,3: dw 134 mm, tau_a 54.1 N/mm2 -> tw_req 4.98 mm vs tw 5 (cumple, margen +0.4 %) (A4: 5,04 > 5 a 81,2 kPa; 4,98 a 80,3)
+  corte de alma vagra E3/E4 T140x5+50x6 (v13) con p 81,2: dw 134 mm, tau_a 54.1 N/mm2 -> tw_req 5.04 mm vs tw 5 (NO cumple, margen -0.8 %) (A4: 5,04 > 5 a 81,2 kPa; 4,98 a 80,3)
+  corte de alma vagra E3/E4 T120x6+60x6 (v14) con p 81,2: dw 114 mm, tau_a 54.1 N/mm2 -> tw_req 5.92 mm vs tw 6 (cumple, margen +1.3 %) (A4: 5,04 > 5 a 81,2 kPa; 4,98 a 80,3)
+
+Viga de izado I216: P 36.8 kN, M = P L/4 = 11.95 kN.m ; SM_prov 165.3 cm3 ; sigma = 72.3 N/mm2 ; SM_req con 0,75 syw (93,75): 127 cm3 ; con 0,60 syw (75): 159 cm3 (A4 SM_req 145; prov 165; sigma 83) ; masa 40.2 kg + 5 kg ancamos
+  T220x8+100x10 (A3): SM minimo 102 cm3 (A4 94) -> NO cumple (req 127-159)
+
+Tunel (por tunel, poligonos A3): superficie del techo (arco) 2.291 m2 ; 'cuerda'/fondo quitado 2.088 m2 (A3/A4: 4,48 techo; 4,06-4,16 fondo ambos tuneles); 2 tuneles: techo 4.58 m2, fondo quitado 4.18 m2
+  techo 7 mm x factor 1.35: 117 kg ; fondo quitado 6 mm: 91 kg ; neto 26 kg (A4: 114 - 89 = 25 kg)
+  techo 7 mm x factor 1.0: 87 kg ; fondo quitado 6 mm: 68 kg ; neto 19 kg (A4: 114 - 89 = 25 kg)
+  Resto de la estructura del tunel (anillos cada 0,5 m, 2 largueros T100x6+50x8 por tunel, rails 2x60x8, doblador 10 mm, limera, BH1, soldadura): A4 183 kg netos total [163-210]; el aporte de A3 EST 161 kg (113-209). 183 + arbotante 16 kg (ya en P1b) = 199 kg: aritmetica OK; 199/161 = +24 % (dentro de la banda +-30 %).
+
+Peso de casco (A4 c3_cierre_pesos.csv): suma de partidas
+pieza | central_kg | bajo_kg | alto_kg | base
+MODELO POR ZONAS (sin reserva/porcentajes) | 8173 | 8173 | 8173 | c3_abs_escantillones.py escenario A (n_cg 1,424; FD=FV=1)
+Bancadas D16 MH (alma 8 + ala 100x10, cartelas, asientos) menos vagras ya contadas y menos reserva 0,25 t | -115 | -164 | -60 | [3] geometria A3 (alturas), cargas real C2; bajo = minimo de la regla
+Vagras de cubierta y +-1,6 (netas de LC4) | 231 | 139 | 266 | [2] 3-2-4/1.3, sin credito de costados de casilla; bajo = con p interior 8,0 kPa
+Escotillas de motor 2x: marco + tapas - corte de cubierta - baos cortados | 76 | 61 | 95 | [5] 3-2-3/3-2-4
+Vigas de izado (4) + cancamos (4) | 45 | 40 | 54 | [1] SM_req 145 cm3 (doble T)
+Primarios verticales BH2 y BH3 (4 c/u) | 75 | 60 | 98 | [6]
+Apoyo de ejes P1b: bocina + VL9, anillos BH2, arbotante (2), zapatas (2) | 128 | 64 | 192 | [4] [EST/PH]
+Tuneles de helice v14 (techo, perfiles curvos, largueros, rails, doblador de boca, limera, BH1) netos del fondo quitado, sin arbotante | 183 | 163 | 210 | [4b] 3-2-2/3-2-3/3-2-4/3-2-13; geometria A3 c0_v14
+Soldadura: metal depositado (filetes + juntas a tope) | 93 | 74 | 130 | [7] 3-2-13 tamanos
+Collares y refuerzos de aberturas (cruces long.-cuaderna) | 109 | 87 | 164 | [7] 3-2-6
+CASCO ESTRUCTURAL REAL | 8999 | 8698 | 9322 | 
+CASILLA | 1035 | 1035 | 1035 | modelo + soldadura/collares
+CASCO + CASILLA | 10033 | 9733 | 10356 | banda C0 10,9-14,3 t

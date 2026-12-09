@@ -8,7 +8,7 @@ import numpy as np
 from scipy.optimize import brentq
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 A4 = os.path.join(H, "..", "agente4", "c1_salida"); OUT = os.path.join(H, "salida_c1")
-import casco as C, c04_cierre_trim as T3
+import casco as C, c04_cierre_trim as T3, c0_v14 as V14
 cc = C.Casco(C.cargar_params()); T3.c = cc; Lw = cc.p.Lw; RHO = 1.025; T3.RHO = RHO
 J = json.load(open(os.path.join(H, "salida_c04", "arreglo_general.json")))
 per = J["cubierta"]["perfil"]
@@ -34,7 +34,7 @@ def estado(it, W, ys):
     return sum(i[0]*i[2] for i in it[:-4]) + 0  # (solo para TCG de la parte fija)
 def resolver(w):
     it, W = cond(w); LCG = sum(i[0]*i[1] for i in it)/W; KG = sum(i[0]*i[3] for i in it)/W
-    T, th = T3.equilibrio(W, LCG); h = cc.hidrostaticas(T, RHO, asiento_deg=th)
+    T, th = V14.equilibrio(W, LCG); h = V14.hid(T, th)   # A3-199: casco con vacio del tunel (v14)
     return dict(W=W, LCG=LCG, KG=KG, T=T, th=th, KMt=h["KMt"], GM=h["KMt"]-KG, it=it)
 PHI = 2.5
 def f(w):

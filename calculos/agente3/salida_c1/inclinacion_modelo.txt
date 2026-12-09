@@ -1,26 +1,26 @@
 == A. Condicion de prueba (propuesta; A4 fija el KG y la lista final de pesos faltantes/sobrantes, Ord. 2/16) ==
-  Base: rosca L0 de A4 = 27.112 t (tanques vacios, sin personas ni equipos de seguridad removibles).
-  Dimensionamiento: |Sum y| max = 2 pasos x 2.2 m = 4.4 m ; w d = D GM tan(phi) con phi_max = 2.5 gr (1 a 4 gr, F31) -> w = 0.687 t por peso (4 pesos = 2.75 t = 10.1 % de la rosca).
-  Condicion de prueba provisoria: D = 30.42 t, LCG 8.678, KG 1.912 (PROVISORIO), T = 0.934 m, asiento -9.6 cm (+ por popa), KMt 4.189, GM 2.28 m (>= 0,20 m F31: OK).
+  Base: rosca L0 de A4 = 28.608 t (tanques vacios, sin personas ni equipos de seguridad removibles).
+  Dimensionamiento: |Sum y| max = 2 pasos x 2.2 m = 4.4 m ; w d = D GM tan(phi) con phi_max = 2.5 gr (1 a 4 gr, F31) -> w = 0.788 t por peso (4 pesos = 3.15 t = 11.0 % de la rosca).
+  Condicion de prueba provisoria: D = 32.32 t, LCG 8.628, KG 1.898 (PROVISORIO), T = 0.962 m, asiento -6.1 cm (+ por popa), KMt 4.356, GM 2.46 m (>= 0,20 m F31: OK).
   Nota: el limite de 2 %/4 % de F31 es para pesos FALTANTES/SOBRANTES de la rosca; los pesos de prueba no estan acotados por esa regla (si por la capacidad de la cubierta: w sobre 0,16 m2 ~ 43 kPa [EST], C3).
-  Calados en las marcas (A3-123: POPA x -0,00..0,01 y 0,9 ; PROA x 16,0 y 0,98-1,45): popa 0.886 m (plano de la flotacion en x = 0) ; proa en x = 16,0: 0.965 m ; Tpp/Tpr en perpendiculares 0.886 / 0.982 ; a leer los 4 (2 por banda, ambas bandas) y promediar (F31: las flotaciones leidas deben coincidir).
+  Calados en las marcas (A3-123: POPA x -0,00..0,01 y 0,9 ; PROA x 16,0 y 0,98-1,45): popa 0.932 m (plano de la flotacion en x = 0) ; proa en x = 16,0: 0.982 m ; Tpp/Tpr en perpendiculares 0.932 / 0.992 ; a leer los 4 (2 por banda, ambas bandas) y promediar (F31: las flotaciones leidas deben coincidir).
 
-== B. Secuencia de 8 movimientos (9 lecturas) con 4 pesos de w = 0.687 t en 2 estaciones (x 3.0 popa, x 14.3 proa), y = -2.2 / 0 / +2.2 ==
+== B. Secuencia de 8 movimientos (9 lecturas) con 4 pesos de w = 0.788 t en 2 estaciones (x 3.0 popa, x 14.3 proa), y = -2.2 / 0 / +2.2 ==
   Todos los movimientos son TRANSVERSALES (x constante): el asiento no cambia durante la prueba. Estacion popa y proa simetricas respecto del LCG (centro de pesos de prueba x = 8.65 vs LCG de rosca 8,633).
 estado                 Sum y m    TCG m  tan phi  phi gr  dP1 cm  dP2 cm   dU cm
-0 inicial                  0.0  -0.0018  -0.0008   -0.05    -0.4    -0.3    -0.2
-1 w1 (popa) S->C          -2.2  -0.0515  -0.0226   -1.30   -10.4    -8.8    -6.3
-2 w2 (proa) S->C          -4.4  -0.1012  -0.0445   -2.55   -20.4   -17.3   -12.4
-3 w2 C->S                 -2.2  -0.0515  -0.0226   -1.30   -10.4    -8.8    -6.3
-4 w1 C->S                  0.0  -0.0018  -0.0008   -0.05    -0.4    -0.3    -0.2
-5 w3 (popa) P->C           2.2  +0.0479  +0.0210   +1.21    +9.7    +8.2    +5.9
-6 w4 (proa) P->C           4.4  +0.0976  +0.0429   +2.45   +19.7   +16.7   +12.0
-7 w4 C->P                  2.2  +0.0479  +0.0210   +1.21    +9.7    +8.2    +5.9
-8 w3 C->P                  0.0  -0.0018  -0.0008   -0.05    -0.4    -0.3    -0.2
-  Escora inicial (estado 0): TCG -0.0018 m -> -0.05 gr (limite 0,5 gr, F31): OK (los 3 tripulantes en butacas y los 3 tecnicos en crujia; la compensacion fina es con los pesos).
+0 inicial                  0.0  -0.0017  -0.0007   -0.04    -0.3    -0.3    -0.2
+1 w1 (popa) S->C          -2.2  -0.0554  -0.0225   -1.29   -10.4    -8.8    -6.3
+2 w2 (proa) S->C          -4.4  -0.1090  -0.0443   -2.54   -20.4   -17.3   -12.4
+3 w2 C->S                 -2.2  -0.0554  -0.0225   -1.29   -10.4    -8.8    -6.3
+4 w1 C->S                  0.0  -0.0017  -0.0007   -0.04    -0.3    -0.3    -0.2
+5 w3 (popa) P->C           2.2  +0.0520  +0.0211   +1.21    +9.7    +8.2    +5.9
+6 w4 (proa) P->C           4.4  +0.1056  +0.0430   +2.46   +19.8   +16.8   +12.0
+7 w4 C->P                  2.2  +0.0520  +0.0211   +1.21    +9.7    +8.2    +5.9
+8 w3 C->P                  0.0  -0.0017  -0.0007   -0.04    -0.3    -0.3    -0.2
+  Escora inicial (estado 0): TCG -0.0017 m -> -0.04 gr (limite 0,5 gr, F31): OK (los 3 tripulantes en butacas y los 3 tecnicos en crujia; la compensacion fina es con los pesos).
   Deflexiones maximas por banda: P1 20.4 cm, P2 17.3 cm (>= 15 cm: OK) ; tubo en U (L = 2.8 m) 12.4 cm (< 15 cm: instrumento de control, no de calculo).
-  Incertidumbre orden de magnitud: resolucion de lectura 1 mm sobre la deflexion de 20 cm = 0.50 % -> GM +- 0.011 m (A4 lo acota en C1.4.4; sin fuente = [EST]).
-  Escora maxima 2.5 gr: borde de cubierta (z 2.45) libre 1.39 m > 0 (sin sumergir; fb 1.52 m).
+  Incertidumbre orden de magnitud: resolucion de lectura 1 mm sobre la deflexion de 20 cm = 0.50 % -> GM +- 0.012 m (A4 lo acota en C1.4.4; sin fuente = [EST]).
+  Escora maxima 2.5 gr: borde de cubierta (z 2.45) libre 1.36 m > 0 (sin sumergir; fb 1.49 m).
 
 == C. Pendulos / instrumentos y ACCESOS LIBRES (arreglo_general.json) ==
   P1 (principal) en la vertical x = 9,1 ; y = 0 : punto de suspension en el tope de la brazola de S_TECHO (z = 5,05 + 0,45 = 5,50), baja por la abertura de S_TECHO (x 8,8-9,4; 0,6 x 0,6), el cielorraso, la abertura de piso/trunk de ESC_SM (x 7,95-9,95; y +-0,35; con la tapa abierta y la escala REBATIDA contra x 9,70-9,95, A3-96) y llega al piso de E3 (z 0,70) -> tabla de lectura a z 0,90 ; L = 5,50 - 0,90 = 4.6 m. Pasillo central de E3 libre (|y| < 0,55 entre motores).

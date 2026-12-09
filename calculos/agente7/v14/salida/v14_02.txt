@@ -1,0 +1,27 @@
+R casco+12 %+aire (eps 9.25): tau 3.99  Rt 40.33 kN  PE 436 kW  (A4: 40,33 kN / 436 kW / 3,99 gr)
+R casco+12 %+aire (eps 7.33): tau 4.00  Rt 40.48 kN  PE 437 kW  (A4: 40,33 kN / 436 kW / 3,99 gr)
+control v13: Rt 38.53 (A4 38,53); cociente v14/v13 1.0468 (A4 1,0468)
+A_plan 2 tuneles (ancho de poligono x largo, trapecios): 3.99 m2 (A4/A3 3,98)
+perdida de sustentacion f = 0,5*A_plan/84,7 = 2.35 % ; dR_sust = 1,05 f R = 0.995 kN (A4 0,996)  [modelo A4-33 EST; solo aritmetica]
+credito de eje v14 (11,32; 2,38 vs 13,8; 3,11): -0.192 kN (A4 -0,463; modelo Morison+Cf, d 0,105 NV: reproduccion de orden de magnitud)
+R_tot con tunel = 40.33+0.53 = 40.86 kN (A4 40,86) ; costo neto 1.32 % (A4 1,32 %)
+canonica v13 (B5-100 D 0,90 P/D 1,309): n 733 rpm J 0.982 eta0 0.689 P_B por linea 367 kW (A4: eta0 0,6776)
+v14 (B5-90 D 1,00 P/D 1,076): a 21 kn el empuje pide n 740 rpm (770 nominal) J 0.876 eta0 0.689 P_B por linea 375 kW (A4: J 0,856, eta0 0,687)
+razon P_B v14/canonica [t 0,026 w 0 etaR 0,95] = 1.0216 -> MCR 1118 kW (A4 1 118, razon 1,0219) ; eta0 0.689 -> 0.689
+razon P_B v14/canonica [NPL t 0,020 w -0,017 etaR 0,882] = 1.0253 -> MCR 1122 kW (A4 1 118, razon 1,0219) ; eta0 0.691 -> 0.689
+serie B Z5 Ae 0,90 P/D 1,076 J 0,856: KT 0.1459 10KQ 0.2894 eta0 0.6868 (A4 0,687); empuje a 770,2 rpm 24.64 kN/helice (A4 T severo 24,68); P_D por helice a 770 rpm/J 0,856: 394 kW
+rango serie B: Z 5 in [2,7], Ae/A0 0,90 in [0,30;1,05], P/D 1,076 in [0,5;1,4]: OK; Re0,75R = 5.76e+06 (c0,75R ~ 0,213 m [EST])
+Keller Z 5 K 0,2 h 0.378 m T 24,68: Ae/A0 >= 0.868 ; K 0,1: 0.768 (A4 0,872 / 0,906; 0,772)
+Keller Z 5 K 0,2 h 0.378 m T +5 %: Ae/A0 >= 0.902 ; K 0,1: 0.802 (A4 0,872 / 0,906; 0,772)
+Keller Z 5 K 0,2 h 0.664 m T 24,68: Ae/A0 >= 0.850 ; K 0,1: 0.750 (A4 0,872 / 0,906; 0,772)
+Keller Z 5 K 0,2 h 0.664 m T +5 %: Ae/A0 >= 0.883 ; K 0,1: 0.783 (A4 0,872 / 0,906; 0,772)
+P_B 21 kn calma por linea (t 0,026 w 0): 375 kW = 68.0 % de 551 ; NPL: 408 kW = 74.1 % (A4: 74,0 %)
+4.11 V a 90 % MCR instalada [w 0; mar 0.00]: 25.2 kn (A4 23,9 calma / 21,8 con +15 %)
+4.11 V a 90 % MCR instalada [w 0; mar 0.15]: 23.1 kn (A4 23,9 calma / 21,8 con +15 %)
+4.11 V a 90 % MCR instalada [NPL w -0,017; mar 0.00]: 23.9 kn (A4 23,9 calma / 21,8 con +15 %)
+4.11 V a 90 % MCR instalada [NPL w -0,017; mar 0.15]: 21.8 kn (A4 23,9 calma / 21,8 con +15 %)
+Vmax libre a 100 % rpm [w 0], calma limpia: 22.20 kn, P_B/linea 407 kW (= 74 % de 551) (A4 21,91 con envolvente D16 [EST])
+Vmax libre a 100 % rpm [NPL], calma limpia: 21.90 kn, P_B/linea 403 kW (= 73 % de 551) (A4 21,91 con envolvente D16 [EST])
+consumo con P_B serv 977 kW: 247.1 L/h = 11.77 L/MN ; autonomia 367 MN / 306 MN (20 %) ; reserva real 22.2 % ; vs 360 MN: +1.9 %  (A4 11,77 / 367 / 306 / 22,3 % / +1,9 %)
+P_B servicio (R +15 %, NPL) por linea 470 kW (2 lineas 941; 85.4 % de 551) ; A4 P_B serv 977 kW (2 lineas, 88,7 % de 1 102; convencion A4: canonica 956 x razon)
+T severo con la penalidad del tunel (RS 1,0606, no 1,0468): 25.00 kN/helice (A4 24,68) -> Keller K 0,2 (mi formula, h 0,378 m) 0.877 (+0,004 de offset de mi formula vs A4 -> ~0.881); T +5 %: 0.915

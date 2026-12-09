@@ -1,0 +1,25 @@
+== A3-199 (1) Hidrostatica v14: equilibrio con CascoTunel (n = 801) vs A4-181 ==
+  C1: W 34.4043 LCG 8.1756 KG 1.7681 -> T 0.9738 (A4 0.9738), asiento +9.9 cm, Tpp/Tpr 1.023/0.924, KMt 4.6544, GMc 2.886 (A4 2.886)
+  C5: W 30.731 LCG 8.641 KG 1.814 -> T 0.9398 (A4 0.9398), asiento -5.3 cm, Tpp/Tpr 0.913/0.966, KMt 4.3253, GMc 2.511 (A4 2.506)
+  L0: W 28.6085 LCG 8.5801 KG 1.7647 -> T 0.9070 (A4 0.907), asiento -1.5 cm, Tpp/Tpr 0.900/0.914, KMt 4.3177, GMc 2.553 (A4 2.553)
+
+== (2) GZ con asiento libre, C1 y C5 (casco hasta cubierta SIN casilla; A4 variante A) ==
+  C1: GZ10 0.389  GZ20 0.598  GZ30 0.768 (A4 0.768)  GZ40 0.917 m; GZ10/sin10 = 2.238 (~GMc)
+  C5: GZ10 0.362  GZ20 0.567  GZ30 0.733 (A4 0.731)  GZ40 0.891 m; GZ10/sin10 = 2.088 (~GMc)
+
+== (3) Averia y Hs post-averia (flotabilidad perdida con casco+vacio; E5 mu 0,60; E1 mu 0,95 = A4) ==
+  (columnas aberturas_c1.csv: id, tipo, x0, x1, y0, y1, z_inf, area_m2, brazola_m)
+  C5 + E4+E5+E6: T 1.360 asiento -4.21 gr Tpp 0.642   (A4 1.392 / -4.56)
+  C1 + E4+E5+E6: T 1.399 asiento -3.68 gr Tpp 0.772   (A4 1.431 / -4.00)
+  C1 + E1+E2: T 1.150 asiento +5.61 gr Tpp 2.108   (A4 Tpp 1,76 est.)
+  margen = z_inf - z_flot(x_abertura) (x al borde mas desfavorable); Hs_adm = 2 x margen; subir para Hs 2,0 m = 1,0 - margen
+   ESC_PP          x 15.3-15.9 z_inf 2.686  z_flot 1.813  margen 0.873  Hs_adm 1.75 m  subir p/ 2,0 m: 127 mm  (A4: margen 0,803/0,818/0,841/0,863 (PP/CAD/ESCOBEN/EMERG)  )
+   ESC_CAD         x 18.4-18.9 z_inf 2.943  z_flot 2.037  margen 0.906  Hs_adm 1.81 m  subir p/ 2,0 m: 94 mm  (A4: margen 0,803/0,818/0,841/0,863 (PP/CAD/ESCOBEN/EMERG)  )
+   ESCOBEN_CADENA  x 19.0-19.5 z_inf 3.010  z_flot 2.078  margen 0.932  Hs_adm 1.86 m  subir p/ 2,0 m: 68 mm  (A4: margen 0,803/0,818/0,841/0,863 (PP/CAD/ESCOBEN/EMERG)  )
+   ESC_EMERG       x 13.2-13.9 z_inf 2.590  z_flot 1.669  margen 0.921  Hs_adm 1.84 m  subir p/ 2,0 m: 79 mm  (A4: margen 0,803/0,818/0,841/0,863 (PP/CAD/ESCOBEN/EMERG)  )
+
+== (4) Angulo de inundacion del borde de cubierta (trancanil), C1, asiento libre ==
+  phi 28: franco minimo del trancanil sobre el agua (aprox.) +0.170 m
+  phi 30: franco minimo del trancanil sobre el agua (aprox.) +0.078 m
+  phi 32: franco minimo del trancanil sobre el agua (aprox.) -0.014 m
+  phi 34: franco minimo del trancanil sobre el agua (aprox.) -0.108 m
