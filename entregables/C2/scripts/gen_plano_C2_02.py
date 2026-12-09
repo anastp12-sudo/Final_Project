@@ -8,12 +8,15 @@ RAIZ = os.path.abspath(os.path.join(HERE, '..', '..', '..')); OUT = os.path.join
 SRC = os.path.join(RAIZ, 'calculos', 'agente3', 'salida_c2', 'C2_02_linea_ejes_tunel_v14.dxf')
 ESC = 50.0; e = ESC; h = Hoja(420, 297, ESC); h.marco()
 ox, oy = 20 * e, 200 * e
-importar(h, SRC, ox, oy, th_mm=2.2)
+importar(h, SRC, ox, oy, th_mm=2.4, keep_text=lambda t: len(t) < 40 and not t.startswith(('brida z', 'eje hub-brida')))
+# rótulos reubicados para que no se superpongan con otros textos ni con cotas
+h.T((ox + 6500, oy - 6800), 'brida z 0.899 (+0.030 m)', 2.4, 'TEXTO', 'l')
+h.T((ox + 3900, oy - 2250), 'eje hub-brida (planta) 5,20 m', 2.4, 'TEXTO', 'l')
 # escala humana: persona sobre el piso E2 (z 0,90) de la sala de maquinas, en el perfil (cero de z en y = -7000)
 persona(h, ox + 4200.0, oy - 7000.0 + 900.0)
 # niveles de piso rotulados
 for z, t in ((1000, 'E1 +1,00'), (900, 'E2 +0,90')):
-    h.L((ox + 8300, oy - 7000 + z), (ox + 9500, oy - 7000 + z), 'NIVELES'); h.T((ox + 9550, oy - 7000 + z), t, 2.2, 'NIVELES', 'l')
+    h.L((ox + 8300, oy - 7000 + z), (ox + 9500, oy - 7000 + z), 'NIVELES'); h.T((ox + 9550, oy - 7000 + z + (110 if z == 1000 else -230)), t, 2.4, 'NIVELES', 'l')
 h.T((15 * e, 285 * e), 'LÍNEA DE EJES PARALELA A CRUJÍA CON TÚNEL: PLANTA (arriba) Y PERFIL EN y +1,10 (abajo, desplazado -7,0 m)', 3.6, 'TEXTO', 'l')
 h.T((15 * e, 278 * e), 'x desde el espejo (+ proa); en planta y + a estribor; en perfil z desde la línea base. Mamparos BH0 (espejo), BH1 #4 (x 2,0), BH2 #11 (x 5,5). Cotas en m.', 2.4)
 filas = [('Dato', 'Valor'),

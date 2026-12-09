@@ -37,6 +37,8 @@ Aclaración de alcance: en este equipo no se dispuso de Maxsurf; el casco y los 
 ## Reproducción del paquete
 `cd calculos/agente3 && python3 c03_genera.py` (casco con astilla de proa P1 y p_c 1,3, salida_c03; NO correr `c03_ajuste.py`: pisaría `casco_params.json` con p_c 1,6, A3-118); `cd entregables/C0/scripts/casco && python3 genera_iges_casco.py` (IGES v14 y su verificación); `cd entregables/C0/scripts && python3 tanques_dxf_c0.py` (tanques 3D v14, escribe en modelo/tanques; `python3 actualiza_modelo_c0.py` copia casco, arreglo y scripts fuente).
 
+Refresco 2026-12-09: `arreglo/valores_finales_C0.md` copiado de `calculos/agente3/salida_c04/` (LCG 8,176 / 8,164 / 8,641 m; asiento +9,9 / +10,6 / −5,3 cm; Tpp/Tpr 1,023 / 0,924 m; GMc 2,89 m); `arreglo_general.json` y `verificaciones_c04.csv` verificados idénticos (cmp) a salida_c04.
+
 ## Limitaciones
 - `casco/casco_C0_v14.igs` (IGES del casco v14: casco sin túnel más vacío del túnel como superficies aparte, sin recortes booleanos; no probado en Maxsurf); el DXF 3D sigue siendo solo curvas (capa TUNEL con las secciones del túnel); sin apéndices, skeg ni spray rails (descartados, A3-79).
 - Casco de pantoques duros con p_c 1,3 (iE 14,5°): `beta_pts` sin cambio; la V profunda NO se adopta (queda como propuesta separada, sin crédito de resistencia; A3-118). El pañol E5 tiene la esquina inferior exterior recortada desde x 16,35 (chaflán, volumen 2,64 m³, −1 %; se ve en `arreglo/C0_arreglo_general.dxf`; el espacio `ESP_E5` de `tanques/` es la caja intersectada con el casco) y la caja de cadenas es de dos cajas (|y| ≤ 0,5 hasta x 18,6 y nicho |y| ≤ 0,37 hasta x 19,0).

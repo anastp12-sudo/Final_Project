@@ -1,0 +1,28 @@
+A. TRABE BH3 (#20): p 9,7 kPa, s 1,211 m; chapa 5 mm, w colaborante 400 mm [A4: 400 s/ mismo criterio]
+  l 1,50 sin primarios, sigma_a 0.65 syw = 81.2: SM_req 27.1 cm3; T80x4+40x5: SM 22.3 -> -17.6 %
+  l 1,50 sin primarios, sigma_a 0.65 syw = 81.2: SM_req 27.1 cm3; T70x4+40x6: SM 20.8 -> -23.2 %
+  l 1,50 sin primarios, sigma_a 0.80 syw = 100.0: SM_req 22.0 cm3; T80x4+40x5: SM 22.3 -> +1.4 %
+  l 1,50 sin primarios, sigma_a 0.80 syw = 100.0: SM_req 22.0 cm3; T70x4+40x6: SM 20.8 -> -5.5 %
+  l 1,50 sin primarios, sigma_a 0.85 syw = 106.2: SM_req 20.7 cm3; T80x4+40x5: SM 22.3 -> +7.7 %
+  l 1,50 sin primarios, sigma_a 0.85 syw = 106.2: SM_req 20.7 cm3; T70x4+40x6: SM 20.8 -> +0.4 %
+  l 1,30 con primarios, sigma_a 0.65 syw = 81.2: SM_req 20.4 cm3; T80x4+40x5: SM 22.3 -> +9.7 %
+  l 1,30 con primarios, sigma_a 0.65 syw = 81.2: SM_req 20.4 cm3; T70x4+40x6: SM 20.8 -> +2.2 %
+  l 1,30 con primarios, sigma_a 0.80 syw = 100.0: SM_req 16.5 cm3; T80x4+40x5: SM 22.3 -> +35.0 %
+  l 1,30 con primarios, sigma_a 0.80 syw = 100.0: SM_req 16.5 cm3; T70x4+40x6: SM 20.8 -> +25.8 %
+  l 1,30 con primarios, sigma_a 0.85 syw = 106.2: SM_req 15.6 cm3; T80x4+40x5: SM 22.3 -> +43.4 %
+  l 1,30 con primarios, sigma_a 0.85 syw = 106.2: SM_req 15.6 cm3; T70x4+40x6: SM 20.8 -> +33.6 %
+  (A4: req 20,80 con sigma_a 105,8 N/mm2 [= 0,85 syw 125]; T80x4+40x5 SM 22,48: +8,0 %; con l 1,30: req 15,63, +43 %)
+B. ANILLOS DEL TUNEL (s 0,5 m, arco max 0,95 m, chapa de techo 10 mm w 500, p 117,1 kPa x 1,5 [NV])
+  T140x6+50x6 (SM 76.3 cm3, 2.98 kg/m) sigma_a 0.65 syw, pulsos 1.0: SM_req 54.2 -> +40.9 %
+  T140x6+50x6 (SM 76.3 cm3, 2.98 kg/m) sigma_a 0.65 syw, pulsos 1.5: SM_req 81.3 -> -6.1 %
+  T140x6+50x6 (SM 76.3 cm3, 2.98 kg/m) sigma_a 0.80 syw, pulsos 1.0: SM_req 44.0 -> +73.4 %
+  T140x6+50x6 (SM 76.3 cm3, 2.98 kg/m) sigma_a 0.80 syw, pulsos 1.5: SM_req 66.0 -> +15.6 %
+  T140x6+50x8 (SM 87.5 cm3, 3.22 kg/m) sigma_a 0.65 syw, pulsos 1.0: SM_req 54.2 -> +61.4 %
+  T140x6+50x8 (SM 87.5 cm3, 3.22 kg/m) sigma_a 0.65 syw, pulsos 1.5: SM_req 81.3 -> +7.6 %
+  T140x6+50x8 (SM 87.5 cm3, 3.22 kg/m) sigma_a 0.80 syw, pulsos 1.0: SM_req 44.0 -> +98.7 %
+  T140x6+50x8 (SM 87.5 cm3, 3.22 kg/m) sigma_a 0.80 syw, pulsos 1.5: SM_req 66.0 -> +32.5 %
+  T140x6+60x6 (SM 84.4 cm3, 3.14 kg/m) sigma_a 0.65 syw, pulsos 1.0: SM_req 54.2 -> +55.8 %
+  T140x6+60x6 (SM 84.4 cm3, 3.14 kg/m) sigma_a 0.65 syw, pulsos 1.5: SM_req 81.3 -> +3.9 %
+  T140x6+60x6 (SM 84.4 cm3, 3.14 kg/m) sigma_a 0.80 syw, pulsos 1.0: SM_req 44.0 -> +91.7 %
+  T140x6+60x6 (SM 84.4 cm3, 3.14 kg/m) sigma_a 0.80 syw, pulsos 1.5: SM_req 66.0 -> +27.8 %
+  Masa: longitud total de anillos 9.1 m (2 tuneles); +2.4 kg por pasar a ala 50x8 (A4: +2,7 kg) -> tunel 239 kg con mi modelo (A4 223: ver A3-204 por la diferencia de modelo)

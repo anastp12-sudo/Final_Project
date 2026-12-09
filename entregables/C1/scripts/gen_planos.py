@@ -87,7 +87,7 @@ def propulsion_perfil(ms):
     t = PR['tunel']; e = PR['eje']; h = PR['helice']; cielo = t['cielo_z']; xp = t['x_pleno']; xf = t['x_fin']
     pts = [P(0.02, cielo), P(xp, cielo)] + [P(xp + k * (xf - xp) / 12, cielo - math.tan(math.radians(t['alfa_deg'])) * k * (xf - xp) / 12) for k in range(1, 13)]
     ms.add_lwpolyline(pts, dxfattribs={'layer': 'TUNEL'})
-    txt(ms, f"TUNEL DE HELICE (d/D 4 %, rampa {t['alfa_deg']:.0f} gr, cielo z {cielo:.3f}; x 0-{xf:.2f})".replace('.', ','), 0.1, cielo + .12, T_N, 'TUNEL')
+    txt(ms, f"TUNEL DE HELICE (d/D 4 %, rampa {t['alfa_deg']:.0f} gr, cielo z {cielo:.3f}; x 0-{xf:.2f})".replace('.', ','), 0.3, 3.10, T_N, 'TUNEL'); ln(ms, P(0.55, 3.0), P(0.55, cielo), 'TUNEL')
     hx, hz = h['hub'][0], h['hub'][2]; ms.add_lwpolyline([P(hx, hz - h['D'] / 2 * 0.99), P(hx, hz + h['D'] / 2 * 0.99)], dxfattribs={'layer': 'EJES'})
     ln(ms, P(hx, hz), P(e['brida'][0], e['brida'][2]), 'EJES')
     txt(ms, f"EJE y = +-1,10 (paralelos a crujia), eps {e['eps_deg']:.2f} gr; helice D {h['D']:.2f}".replace('.', ','), 2.2, hz - .55, T_N, 'EJES')
@@ -110,7 +110,7 @@ def perfil(ms, fx=11.5, pers=None):
     zt = np.linspace(float(c.zk(0)), 2.55, 20); ms.add_lwpolyline([P(float(c.x_transom(z)), z) for z in zt], dxfattribs={'layer': 'CASCO'})
     ms.add_lwpolyline([P(x, float(c.zd(x))) for x in xs], dxfattribs={'layer': 'CUBIERTA'})
     ln(ms, P(-1, 0), P(21.2, 0), 'NIVELES')
-    txt(ms, 'LINEA BASE z = 0', -1.0, 0.10, T_N, 'NIVELES')
+    txt(ms, 'LINEA BASE z = 0', 19.7, 0.10, T_N, 'NIVELES')
     # flotacion de plena carga C1 v14: Tpp 1,023 / Tpr 0,924
     ln(ms, P(-0.5, TPP + (TPP - TPR) * 0.5 / Lw), P(20.3, TPP - (TPP - TPR) * 20.3 / Lw), 'FLOTACION')
     propulsion_perfil(ms)
@@ -180,9 +180,9 @@ def hoja_marcado(path):
         txt(ms, r['cifra'], x + .12, z + .02, T_N, 'ESC_CALADO')
     # rotulos de las escalas con llamada
     ln(ms, P(0.1, 1.45), P(1.0, 2.12), 'ESC_CALADO'); txt(ms, 'ESCALA DE POPA (espejo, |y| 0,90): cifras 8-10-12-14 dm', 1.05, 2.12, T_N, 'ESC_CALADO')
-    ln(ms, P(16.0, 0.95), P(15.0, -0.2), 'ESC_CALADO'); txt(ms, 'ESCALA DE PROA x = 16,00: cifras 10-12-14 dm', 14.9, -0.3, T_N, 'ESC_CALADO', al='RIGHT')
+    ln(ms, P(16.0, 0.95), P(15.6, -0.15), 'ESC_CALADO'); txt(ms, 'ESCALA DE PROA x = 16,00', 15.65, -0.25, T_N, 'ESC_CALADO'); txt(ms, 'cifras 10-12-14 dm', 15.65, -0.58, T_N, 'ESC_CALADO')
     # flotacion
-    txt(ms, 'Flotacion plena carga C1 (v14)', 3.2, 0.62, T_N, 'FLOTACION'); txt(ms, '(Tpp 1,023 / Tpr 0,924; T medio 0,974)', 3.2, 0.37, T_N, 'FLOTACION')
+    txt(ms, 'Flotacion plena carga C1 (v14)', 13.6, 3.35, T_N, 'FLOTACION'); txt(ms, '(Tpp 1,023 / Tpr 0,924; T medio 0,974)', 13.6, 3.10, T_N, 'FLOTACION'); ln(ms, P(13.8, 3.0), P(13.8, 0.93), 'FLOTACION')
     # marca de francobordo (x 10,356; z 0,970 = T_LL de C1 v14) y linea D (z 0,981)
     xf, zf = 10.356, 0.970
     ms.add_circle(P(xf, zf), 150, dxfattribs={'layer': 'MARCA_FB'}); ms.add_circle(P(xf, zf), 125, dxfattribs={'layer': 'MARCA_FB'})

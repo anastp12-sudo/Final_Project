@@ -239,7 +239,7 @@ trb = BH['mamparo estanco trabe|BH3']; tc3 = BH['mamparo estanco chapa|BH3']['ad
 z_tr = zb + 0.59*H3
 l_tr_old, l_tr_new = 1.5, 1.30
 SMtr_new = 83.3*trb['p']*(trb['s_mm']/1000)*l_tr_new**2/trb['sigma_a']
-P(f"   Trabe horizontal z {z_tr:.2f}: con apoyos solo en costados (l 1,50 m): req {trb['req']:.1f} <= {trb['prov']:.1f} cm3 (margen {(trb['prov']/trb['req']-1)*100:+.1f} %, T70x4+40x6); con primarios verticales cada <= 1,30 m: req {SMtr_new:.1f} cm3 -> margen {(trb['prov']/SMtr_new-1)*100:+.0f} %")
+P(f"   Trabe horizontal z {z_tr:.2f}: con apoyos solo en costados (l 1,50 m): req {trb['req']:.1f} <= {trb['prov']:.1f} cm3 (margen {(trb['prov']/trb['req']-1)*100:+.1f} %, {trb['adopt']}); con primarios verticales cada <= 1,30 m: req {SMtr_new:.1f} cm3 -> margen {(trb['prov']/SMtr_new-1)*100:+.0f} %")
 # primario vertical: l = H3 (sin trabe como apoyo; la trabe se apoya EN ellos), s = separacion entre primarios 1,3 m (0,65-+0,65), p centro (ABS 9.3: al centro del area)
 s_pr, l_pr = 1.30, H3
 p_pr = R.p_estanco(zb + H3/2.0, zd)
@@ -273,8 +273,8 @@ wcsv('c3_cierre_BH3.csv', ['miembro', 'p_kPa', 's_mm', 'l_mm', 'requerido', 'ado
   ['chapa (3-2-3/1.3; 0,012 s rige)', f"{BH['mamparo estanco chapa|BH3']['p']:.1f}", 400, 1000, '4.80 mm', f"{tc3:.0f} mm", f"{(tc3/4.8-1)*100:+.0f} %"],
   ['refuerzo vertical inferior (z zb-trabe)', f"{BH['mamparo estanco refuerzo inferior|BH3']['p']:.1f}", 400, f"{BH['mamparo estanco refuerzo inferior|BH3']['l_mm']:.0f}", f"{BH['mamparo estanco refuerzo inferior|BH3']['req']:.1f} cm3", 'L60x40x4', f"{(BH['mamparo estanco refuerzo inferior|BH3']['prov']/BH['mamparo estanco refuerzo inferior|BH3']['req']-1)*100:+.0f} %"],
   ['refuerzo vertical superior (trabe-cubierta)', f"{BH['mamparo estanco refuerzo superior|BH3']['p']:.1f}", 400, f"{BH['mamparo estanco refuerzo superior|BH3']['l_mm']:.0f}", f"{BH['mamparo estanco refuerzo superior|BH3']['req']:.1f} cm3", 'FB30x5', f"{(BH['mamparo estanco refuerzo superior|BH3']['prov']/BH['mamparo estanco refuerzo superior|BH3']['req']-1)*100:+.0f} %"],
-  ['trabe horizontal (l 1,50: sin primarios)', f"{trb['p']:.1f}", f"{trb['s_mm']:.0f}", 1500, f"{trb['req']:.1f} cm3", 'T70x4+40x6', f"{(trb['prov']/trb['req']-1)*100:+.1f} %"],
-  ['trabe horizontal (l 1,30: con primarios)', f"{trb['p']:.1f}", f"{trb['s_mm']:.0f}", 1300, f"{SMtr_new:.1f} cm3", 'T70x4+40x6', f"{(trb['prov']/SMtr_new-1)*100:+.0f} %"],
+  ['trabe horizontal (l 1,50: sin primarios)', f"{trb['p']:.1f}", f"{trb['s_mm']:.0f}", 1500, f"{trb['req']:.1f} cm3", trb['adopt'], f"{(trb['prov']/trb['req']-1)*100:+.1f} %"],
+  ['trabe horizontal (l 1,30: con primarios)', f"{trb['p']:.1f}", f"{trb['s_mm']:.0f}", 1300, f"{SMtr_new:.1f} cm3", trb['adopt'], f"{(trb['prov']/SMtr_new-1)*100:+.0f} %"],
   ['primario vertical exterior y +-1,55 (axial+flexion)', f"{p_pr:.1f}", 1300, f"{l_pr*1000:.0f}", f"SM {SM_req_pr:.1f} cm3; interaccion <= 1", PR, f"{(sel[1]/SM_req_pr-1)*100:+.0f} %"],
   ['primario vertical interior y +-0,65 (flexion)', f"{p_pr:.1f}", 1300, f"{l_pr*1000:.0f}", f"SM {SM_req_pr:.1f} cm3", PRi, f"{(sel_i[1]/SM_req_pr-1)*100:+.0f} %"]])
 # ======================================================================================== 7. SOLDADURA: tamanos (regla) y metal depositado

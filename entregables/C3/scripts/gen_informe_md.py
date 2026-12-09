@@ -7,6 +7,12 @@ def rd(f): return list(csv.DictReader(open(os.path.join(A4, f), encoding='utf-8'
 def c(s): return str(s).replace('.', ',')
 def tab(head, rows): return '\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(str(x) for x in r) + ' |' for r in rows])
 ZON = rd('c3_valores_canonicos_zonas.csv'); PES = rd('c3_cierre_pesos.csv'); SEN = rd('c3_sensibilidad_ncg.csv'); UN = rd('c3_cuaderno_uniones.csv'); ADI = rd('c3_cierre_miembros_adicionales.csv')
+# v14.2 (A4-189, ratificado por A3-210): c3_cierre_pesos.csv de A4 conserva v14.1; se aplica el canonico v14.2 (c3_valores_canonicos_v142.md, punto 3)
+for _p in PES:
+    if _p['pieza'].startswith('Tuneles de helice'): _p['central_kg'], _p['alto_kg'] = '223', '257'
+    elif _p['pieza'] == 'CASCO ESTRUCTURAL REAL': _p['central_kg'], _p['alto_kg'] = '9678', '10005'
+    elif _p['pieza'] == 'CASCO + CASILLA': _p['central_kg'], _p['alto_kg'] = '10711', '11038'
+
 
 def tabla_sec(csvname):
     rows = []
@@ -93,7 +99,7 @@ Se resuelven los nueve resultados de la consigna C.3: selección de regla, calad
 
 ## 1.2 Fuentes de verdad
 
-1. Cálculos canónicos del Agente 4 (v14.1): decisiones A4-142 a A4-188 y archivos `calculos/agente4/c3_salida/` (copiados en `modelo/datos/`).
+1. Cálculos canónicos del Agente 4 (v14.1 con las correcciones de v14.2): decisiones A4-142 a A4-189 (A4-189 ratificada por A3-210), `calculos/agente4/c3_salida/c3_valores_canonicos_v142.md` y archivos `calculos/agente4/c3_salida/` (copiados en `modelo/datos/`).
 2. Arreglo estructural y planos base del Agente 3: A3-171 a A3-178 y A3-200 a A3-208; `calculos/agente3/salida_c3/`.
 3. Verificaciones del Agente 7 (V14-26 a V14-32; V14-27 originó el cambio de n_{cg} de 1,42 g a 2,496 g).
 4. Fuentes F55 a F60 y F62 (`modelo/fuentes_adjuntas/`) y el texto de la regla (`modelo/normativa_adjunta/`).
@@ -119,7 +125,7 @@ Este informe se apoya en la versión v14, que difiere de lo que se usó en C0, C
 
 - **Motor real:** se usa el motor D16 MH con caja ZF 2050 A (1,974 a 2,100 t por línea, 19,4 a 20,6 kN estáticos y 24,3 kN de empuje) en lugar del valor de C0 (1,479 t por línea, 14,5 kN): +33 a +42 %. Cambian las bancadas, el izado (2,5 t por cáncamo en lugar de 2 t) y la elevación del motor (+0,03 m).
 - **Ejes paralelos a crujía (y = ±1,10 m en toda la línea):** en las versiones originales las hélices estaban a |y| = 1,75 m con ejes divergentes (toe-out 7,13°); en v14 el eje es recto, sale por el forro en x = 3,66 m (varenga local #8, sin cuaderna #9) y el arbotante está en x = 1,875 m.
-- **Túnel parcial de hélice** (d/D 4 %, techo y mamparo BH1 recortados): es estructura nueva que no existía en C0 (161 kg estimados en la propuesta v14; aquí 221 kg más 16 kg de arbotante, ver sección 10.1).
+- **Túnel parcial de hélice** (d/D 4 %, techo y mamparo BH1 recortados): es estructura nueva que no existía en C0 (161 kg estimados en la propuesta v14; aquí 223 kg más 16 kg de arbotante = 239 kg, ver sección 10.1).
 - **Δ de plena carga 34,4 t** (en C1 original 32,9 t) y n_{cg} de servicio costero (v14.1), no el mínimo de la regla que se había adoptado en v14.
 
 Ninguno de estos cambios se retrotrae a C0, C1 o C2: son propuesta de la v14 aplicada por la alumna, y este entregable no los modifica.
@@ -221,7 +227,7 @@ El catálogo con dimensiones de chapas y perfiles está resumido en la Tabla 5.1
 
 ## 5.3 Faltantes
 
-- **Espesores comerciales > 8 mm [NV]:** fondo E5b (10 mm), E6 (12 mm), techo de túnel (10 mm), alas de vagras de cubierta (10 y 12 mm) y pata del arbotante (20 mm): sin catálogo verificado; no se inventaron escalones. Los escalones 4-5-6-8-10-12 mm son los habituales [NV].
+- **Espesores comerciales > 8 mm [NV]:** fondo E5b (10 mm), E6 (12 mm), techo de túnel (10 mm), alas de vagras de cubierta (10 y 12 mm) y pata del arbotante (20 mm): sin catálogo verificado; no se inventaron escalones. Los escalones 4-5-6-8-10-12 mm son los habituales [NV]. Para cada una existe una alternativa con piezas ≤ 8 mm (sección 10.5, A4-189).
 - Plazo y costo: [NV]. La alumna debe adjuntar el catálogo real de chapa 5083-H116 cotizado.
 - Los perfiles T de la tabla de zonas son armados (alma y ala cortadas de chapa 5083 de 4 a 8 mm); los ángulos y planchuelas son de catálogo 6082-T6.
 
@@ -395,18 +401,18 @@ El margen más fino de las secciones es la chapa de costado de #30 (+4 %: 7,71 m
 
 Presión (3-2-2/9.3): p_{w} = N_{3} h = 9,8 · 2,42 = 23,7 kN/m^{2} en el pie de la chapa (no depende de n_{cg}; BH3 no cambia entre v14 y v14.1).
 
-TABLA#bh3|Verificación del mamparo BH3 (A4-186). La trabe adoptada en v14.1 es T80×4+40×5 (c3_abs_BH3.csv, A3-208)
+TABLA#bh3|Verificación del mamparo BH3 (A4-186, corregida por A4-189 y ratificada por A3-210). La trabe adoptada es T80×4+40×5 (c3_abs_BH3.csv y c3_cierre_BH3.csv v14.2)
 | Miembro | p [kN/m^{2}] | s / ℓ [mm] | Requerido | Adoptado | Margen |
 |---|---|---|---|---|---|
 | Chapa (0,012 s rige) | 23,7 | 400 / 1 000 | 4,80 mm | 5 mm | +4 % |
 | Refuerzo vertical inferior | 16,7 | 400 / 1 429 | 11,7 cm^{3} | L60×40×4 | +14 % |
 | Refuerzo vertical superior | 4,9 | 400 / 993 | 1,6 cm^{3} | FB30×5 | +11 % |
-| Trabe horizontal (ℓ 1,50 m sin primarios) | 9,7 | 1 211 / 1 500 | 20,8 cm^{3} | T80×4+40×5 | verificar [A4: +8 % con T70×4+40×6] |
-| Trabe horizontal (ℓ 1,30 m con primarios) | 9,7 | 1 211 / 1 300 | 15,6 cm^{3} | T80×4+40×5 | +44 % [A4, con T70×4+40×6] |
+| Trabe horizontal (ℓ 1,50 m sin primarios) | 9,7 | 1 211 / 1 500 | 20,8 cm^{3} | T80×4+40×5 (SM 22,48 cm^{3}) | +8,0 % |
+| Trabe horizontal (ℓ 1,30 m con primarios) | 9,7 | 1 211 / 1 300 | 15,6 cm^{3} | T80×4+40×5 (SM 22,38 cm^{3}) | +43 % |
 | Primario vertical exterior y = ±1,55 | 11,9 | 1 300 / 2 423 | SM 71,0 cm^{3}; interacción ≤ 1 | T180×6+70×8 | +108 % |
 | Primario vertical interior y = ±0,65 | 11,9 | 1 300 / 2 423 | SM 71,0 cm^{3} | T160×6+60×6 | +39 % |
 
-NOTA|Los CSV de A4 muestran la trabe como T70×4+40×6 (c3_cierre_BH3.csv, cierre) y T80×4+40×5 (c3_abs_BH3.csv, A3-208 y v14.1). El margen de la tabla corresponde al perfil de c3_cierre_BH3.csv; con T80×4+40×5 el margen no fue recalculado por A4: se deja señalado como pendiente de confirmar (sección 13).
+NOTA|Trabe de BH3 (A4-189, ratificada por A3-210): T80×4+40×5 con SM 22,48 cm^{3} contra 20,80 cm^{3} requeridos (ℓ 1,50 m: +8,0 %; I 164 ≥ 71 cm^{4}; t_{w,req} 3,27 ≤ 4 mm; h_{w}/t_{w} 18,8 ≤ 36,3). Con los primarios verticales (ℓ 1,30 m, w_{ef} 429 mm) el requerido baja a 15,63 cm^{3} y el margen es +43 %. El perfil T70×4+40×6 (SM 20,94 cm^{3}, +0,6 %) queda descartado por no alcanzar SM ≥ 1,05 del requerido; su rótulo en el CSV de cierre anterior era un texto desactualizado. Condición de A3-210: el margen depende de σ_{a} = 0,85 σ_{yw} (106 N/mm^{2}, criterio de A4 para mamparo estanco [NV, no contrastado con la tabla de la regla]); con los primarios verticales cumple con cualquier criterio.
 
 Primarios y vagras de cubierta: la reacción de las vagras de cubierta sobre BH3 es 111 kN por lado (axial en los primarios, interacción 0,76 en T180×6+70×8, Euler 959 N/mm^{2} ≥ 1,2 σ_{ax}).
 
@@ -420,9 +426,9 @@ Primarios y vagras de cubierta: la reacción de las vagras de cubierta sobre BH3
 
 ## 9.4 Estabilidad local (6.4; 3-2-3/1.5.1; 3-2-4/1.5.1, 1.5.6, 1.9.1)
 
-EQ|10|σ_{E} = 0,9 m_{1} E (t/s)^{2} = 0,9 · 4 · 69 000 · (6/400)^{2} = 55,9 N/mm^{2} ≥ σ_{a} = 34,8 a 40,2 N/mm^{2}  (chapa de cubierta, 3-2-3/1.5.1)
+EQ|10|σ_{E} = 0,9 m_{1} E (t/s)^{2} = 0,9 · 4 · 69 000 · (6/400)^{2} = 55,9 N/mm^{2} ≥ σ_{a} = 34,8 N/mm^{2}  (chapa de cubierta, 3-2-3/1.5.1)
 
-- **Chapa de cubierta:** con 6 mm σ_{E} = 55,9 N/mm^{2} cumple; con 5 mm es 38,8 N/mm^{2}, que queda entre los dos valores de σ_{a} que dan los cálculos de A4 (34,8 N/mm^{2} en `c3_abs_verificacion.txt` y 40,2 N/mm^{2} en A4-169); por esa ambigüedad, y porque A4-169 declara que 5 mm no cumple, se mantienen 6 mm en E2 a E5 (el pandeo de viga casco decide el espesor). La discrepancia entre ambos σ_{a} se eleva a A4 (sección 13.2).
+- **Chapa de cubierta:** σ_{a} = 175/(0,9 · 1,497) · 198,2/741 = 34,8 N/mm^{2} (v14.1; SM_A = 741 cm²·m con chapa de fondo de 8 mm en E3 a E5a; A4-189). Con 6 mm σ_{E} = 55,9 N/mm^{2} cumple (+61 %); con 5 mm (SM_A 719, σ_{a} 35,8) σ_{E} = 38,8 N/mm^{2} también cumpliría (+8 %). El valor de 40,2 N/mm^{2} pertenecía a v14 (SM_A 641 con fondo de 7 mm, A4-169) y está superado: no debe mezclarse. **Se mantienen 6 mm** en E2 a E5 (propuesta: +61 % contra +8 %; con 5 mm el pandeo de cubierta sería el miembro más fino); el ahorro posible de 242 kg [EST, bruto] no se adopta y su decisión es de A3 (A3-210 de acuerdo con 6 mm).
 - **Chapa de fondo** E3 (s 320, t 8): σ_{E} = 155,3 N/mm^{2}; E4 (s 333, t 8): 143,4 N/mm^{2}: cumplen.
 - **Longitudinales (3-2-4/1.5.5, β 1,2):**
 
@@ -444,9 +450,9 @@ EQ|11|σ_{E} = π^{2} E I_{a} / (A ℓ^{2}) = π^{2} · 69 000 · 76,6 cm^{4} / 
 Los dos túneles parciales (D_{t} 1,08 m, cielo a z = 0,770 m hasta x = 1,85 m y rampa de 12° hasta x = 2,995 m) son estructura nueva respecto de C0:
 
 - **Techo:** por la regla, 7 mm (requerido 6,61 mm con 117,1 kN/m^{2}); **adoptado 10 mm** por los pulsos de presión de la hélice (huelgo de 0,04 m = 4 % D; factor ×1,5 sobre la presión de fondo, orden de magnitud [NV]).
-- **Perfiles curvos** (anillos) T140×6+50×6 cada 0,5 m (arco 0,95 m máximo); largueros T100×6+50×8; rails 60×8; doblador de boca de 10 mm; BH1 recortado (cielo z 0,770 m; techo y perfiles hasta z 0,87 m bajo el piso de E1).
-- **Masa neta de los dos túneles:** 221 kg [171 mínimo de la regla; 254 alto] más 16 kg de arbotante: **237 kg**, contra 161 kg de C0 [EST ±30 %: 113 a 209 kg]: +47 %, **fuera de la banda** por 28 kg (el mínimo de regla daría 187 kg, +16 %). El efecto en Δ es +0,04 a +0,09 t, absorbido por el margen del 15 % de C1 (no se toca Δ). A3 obtiene 237 kg para el túnel solo (A3-204), +7 % sobre los 221 kg de A4.
-- **Observación abierta (A3-204):** el anillo T140×6+50×6 con pulsos ×1,5 y arco máximo de 0,95 m da SM 76 < 81 cm^{3} (−6 %); cumple con el arco medio de 0,78 m; propuesta: ala 60×6 o 50×8 (+0,3 kg por anillo). Pendiente de decisión.
+- **Perfiles curvos** (anillos) **T140×6+50×8** cada 0,5 m (arco 0,95 m máximo; SM 85,7 cm^{3}; 3,22 kg/m; h_{w}/t_{w} 22 ≤ 36,3); largueros T100×6+50×8; rails 60×8; doblador de boca de 10 mm; BH1 recortado (cielo z 0,770 m; techo y perfiles hasta z 0,87 m bajo el piso de E1).
+- **Masa neta de los dos túneles:** 223 kg [171 mínimo de la regla; 257 alto] más 16 kg de arbotante: **239 kg**, contra 161 kg de C0 [EST ±30 %: 113 a 209 kg]: +48 %, **fuera de la banda** por 30 kg (el mínimo de regla daría 187 kg, +16 %). El efecto en Δ es +0,04 a +0,09 t, absorbido por el margen del 15 % de C1 (no se toca Δ). A3 obtiene 239 kg para el túnel solo (A3-204 con A3-210), +7 % sobre los 223 kg de A4: diferencia de modelo, ambos dentro de la banda [EST ±30 %].
+- **Anillos (A4-189, ratificada por A3-210):** el −6 % de A3-204 salía de aplicar a un anillo (transversal) el σ_{a} = 0,65 σ_{yw} de un longitudinal de fondo. Con pulsos ×1,5 [NV] (p 175,7 kN/m^{2}, arco máximo 0,95 m, w_{ef} 314 mm), SM_{req} = 66,1 cm^{3} con 0,80 σ_{yw} (transversal) y 81,4 cm^{3} con 0,65 σ_{yw}. El T140×6+50×6 (SM 74,7) da +13 % y −8 %; el **T140×6+50×8** (SM 85,7) da **+30 % y +5,3 %**: cumple ambos criterios (+2,7 kg en los dos túneles; A3 verifica SM 87,5 cm^{3}, +7,6 % / +32,5 %).
 - **Arbotante (pata única):** pérdida de una pala 22,8 kN × brazo 0,508 m; Z_{req} 103 cm^{3} (159 con 35,3 kN); pata 20×220 mm 5083 con penetración completa: Z 161 cm^{3} (+57 %; +1 % con 35,3 kN) [EST; Part 4 NV].
 
 La Figura 12.7 reproduce el plano de referencia del Agente 3 (sin re-rotular).
@@ -482,16 +488,36 @@ TABLA|Miembros adicionales de v14.1 (c3_cierre_miembros_adicionales.csv; las ala
 
 La reacción de 111 kN por lado sobre BH2 y BH3 se transfiere a los primarios verticales; masa neta de las vagras de cubierta 231 kg (139 a 266 kg).
 
+## 10.5 Alternativas con piezas de espesor ≤ 8 mm (A4-189, ratificada por A3-210)
+
+El catálogo verificado (F58) llega a 8 mm. La base conserva las piezas de 10 y 12 mm con proveedor [NV]; cada una tiene una alternativa ≤ 8 mm calculada por A4 (`c3_v142_correcciones.txt`, punto 4) y aceptada por A3 solo como alternativa condicionada al proveedor (A3-210, cifras no recalculadas pieza por pieza salvo el techo del túnel).
+
+TABLA|Alternativas ≤ 8 mm frente a la base (A4-189; masas [EST])
+| Pieza | Base [NV] | Alternativa ≤ 8 mm | Resultado |
+|---|---|---|---|
+| Chapa de fondo E5b (p 117,1 kN/m^{2}, ℓ 500 mm) | 10 mm, s 453 mm | 8 mm, s ≤ 429 mm | +6 % de longitudinales; −22 kg de chapa |
+| Chapa de fondo E6 | 12 mm, s 639 mm | 8 mm, s ≤ 429 mm | ~1,5× longitudinales; −23 kg de chapa, +2 kg de perfiles |
+| Vagra de cubierta BH1-2 y BH4-5 | T250×8+120×6 y T250×8+150×6 | sin cambio (ya ≤ 8 mm) | SM 310 y 352 cm^{3}: +9 % |
+| Vagra de cubierta BH2-3 | T300×8+100×12 | T250×8+200×8 | SM 505 cm^{3}, +7 % |
+| Vagra de cubierta BH3-4 | T250×8+100×12 | T250×8+150×8 | SM 414 cm^{3}, +13 %; +1 kg en total de las cuatro |
+| Viga de izado | alma 200×6 + alas 80×12 | alma 200×6 + alas 120×8 | SM 229 cm^{3} (+20 %), 8,3 kg/m igual; σ_{cr} del ala 484 N/mm^{2} (coef. 6,2 contra 2,7) |
+| Bancada del motor | alma 8 + ala 100×10 | ala 100×8 | cumple la regla (pide 80×8); −4 kg en 4 vagras |
+| Techo del túnel (pulsos ×1,5 [NV]) | 10 mm, 2 largueros (s 317 mm) | 8 mm con 3 largueros (s 238 mm; 7 mm alcanzan) | −6 kg (−18 kg con 7 mm) |
+| Pata del arbotante | chapa 20×220 mm (Z 161 cm^{3}) | cajón soldado 76×236 mm, paredes 8 mm | Z 254 cm^{3} (≥ 161, +58 %); +0,45 kg |
+| Dobladores y anillos de prensaestopa de 10 mm | 10 mm | 8 mm | −2 kg en total |
+
+Las partidas de la sección 11 corresponden a la base; las alternativas cambian la masa en pocos kilogramos (orden de magnitud [EST]). Sin regresiones (R² n/a).
+
 # 11. Peso estructural y banda de C0
 
 TABLA#pesos|Peso estructural real del casco, por partidas (A4-186/188; central y rango bajo–alto) [REF ±5 a 30 % según partida]
 ''' + T_PES + '''
 
-- **Casco estructural real: 9 675 kg [9 348 a 10 002]**; casco más casilla 10 708 kg [10 381 a 11 035]. Banda de C0 (casco 12,5 t + casilla 1,4 t): 10,9 a 14,3 t. El valor v14.1 queda **0,19 t por debajo del límite inferior**, y el extremo alto del rango (11,04 t) ya entra en la banda; contra los 13,9 t de C0 la diferencia es −3,2 t (−23 %).
-- v14 (n_{cg} 1,424 g) daba 10 033 kg, 0,87 t por debajo; el aumento a 2,496 g agrega 0,68 t (+7,5 %).
+- **Casco estructural real: 9 678 kg [9 348 a 10 005]**; casco más casilla 10 711 kg [10 381 a 11 038] (v14.2: +3 kg por los anillos del túnel; túnel neto 223 kg). Banda de C0 (casco 12,5 t + casilla 1,4 t): 10,9 a 14,3 t. El valor queda **0,19 t por debajo del límite inferior**, y el extremo alto del rango (11,04 t) ya entra en la banda; contra los 13,9 t de C0 la diferencia es −3,2 t (−23 %).
+- v14 (n_{cg} 1,424 g) daba 10 033 kg, 0,88 t por debajo de la cifra actual; el aumento a 2,496 g agrega 0,68 t (+7,5 %).
 - A3 reproduce el peso con su geometría: 9 365 kg de casco (−3,2 %) y 10,40 t con casilla (A3-202).
 - **No se rellena con peso ni se modifica C0 o Δ:** la diferencia se atribuye a que C0 estimó por proporciones de eslora y manga; Δ de C1 (34,4 t) y la presión de slamming siguen siendo conservadores. La decisión sobre C0 corresponde a la alumna (A4-155/168).
-- Las partidas de piezas no modeladas (soldadura 93 kg, collares 109 kg, apoyo de ejes 121 kg, túnel 221 kg) son [EST] con base física pero sin planos de detalle.
+- Las partidas de piezas no modeladas (soldadura 93 kg, collares 109 kg, apoyo de ejes 121 kg, túnel 223 kg) son [EST] con base física pero sin planos de detalle.
 
 # 12. Planos y cuaderno de uniones por soldadura (resultados 8 y 9)
 
@@ -547,18 +573,18 @@ TABLA|Uniones por soldadura U1 a U24 (A4-170; c3_cuaderno_uniones.csv)
 - **n_{cg}:** de 1,42 a 2,50 g sube la chapa de fondo 1 a 2 mm y 35 de 56 perfiles; el costero a la cota de la regla agrega solo 0,12 t.
 - **F_{D} = F_{V} = 1,0:** cota alta; el piso de la Tabla 2 baja 0,6 t.
 - **Calado:** definición literal 0,974 m contra T_{esc} 1,10 m: −3,4 % en la hidrostática; sin efecto en el slamming.
-- **E5b:** 8,20 mm requeridos se redondean a 10 mm (8 mm falta por 2,5 %); bajar la separación de longitudinales de E5b de 453 a ≲ 430 mm permitiría 8 mm (≈ 14 kg netos; A3 recomienda no adoptarlo).
-- **E6:** A4 usa s = 639 mm (10,86 → 12 mm); con el lado corto 500 mm bastarían 10 mm (≈ 22 kg): conservador.
-- **Túnel:** techo de 10 mm por pulsos ×1,5 [NV] sobre una presión de +44 %: doble conservadurismo; el mínimo de regla da 187 kg (con arbotante).
+- **E5b:** 8,20 mm requeridos se redondean a 10 mm (8 mm falta por 2,5 %); con separación ≤ 429 mm la chapa de 8 mm cumple (A4-189, sección 10.5: +6 % de longitudinales, −22 kg de chapa).
+- **E6:** A4 usa s = 639 mm (10,86 → 12 mm); con s ≤ 429 mm cumple 8 mm (~1,5× longitudinales; −23 kg de chapa, +2 kg de perfiles; sección 10.5); con el lado corto 500 mm bastarían 10 mm.
+- **Túnel:** techo de 10 mm por pulsos ×1,5 [NV] sobre una presión de +44 %: doble conservadurismo; el mínimo de regla da 187 kg (con arbotante). Con 3 largueros el techo cumple con 7 u 8 mm (sección 10.5).
 
 ## 13.2 Pendientes y datos que faltan (a la alumna / A2)
 
-- Catálogo de chapa 5083-H116 / H321 con espesores 10 y 12 mm y alas de 10 a 12 mm, y plazo de entrega (F58).
+- Catálogo de chapa 5083-H116 / H321 con espesores 10 y 12 mm y alas de 10 a 12 mm, y plazo de entrega (F58). Hay alternativa ≤ 8 mm para cada pieza (sección 10.5).
 - Part 2 Cap. 5 de ABS (grado mínimo y propiedades soldadas), Part 4 (eje y arbotante) y las figuras 3 a 5 de 3-2-2 (F_{D}, K_{v}, F_{V}).
 - Plano y manual del motor D16 MH (apoyos, rigidez del asiento, ancho real del cárter, límite de inclinación).
 - Ranuras de soldadura (ISO 9692-3 / AWS D3.7 [NV]) y dimensiones de aberturas.
-- **Confirmar la trabe de BH3:** T80×4+40×5 (v14.1) contra T70×4+40×6 (cierre) y recalcular su margen.
-- **Aclarar σ_{a} del pandeo de viga casco** (34,8 contra 40,2 N/mm^{2}) y el margen de la chapa de cubierta de 5 mm.
+- **Resueltos en v14.2 (A4-189, ratificada por A3-210):** trabe de BH3 T80×4+40×5 (+8,0 %), σ_{a} de pandeo de cubierta 34,8 N/mm^{2} (el 40,2 era de v14), anillos del túnel T140×6+50×8 y alternativas ≤ 8 mm (sección 10.5). Queda por decidir si la chapa de cubierta baja a 5 mm (−242 kg [EST]); se mantienen 6 mm.
+- **Criterio de σ_{a} de mamparo estanco (0,85 σ_{yw}) [NV]:** confirmar con la regla; la trabe de BH3 tiene +8,0 % solo con ese criterio (A3-210).
 - Revalidar la línea de francobordo con T = 0,974 m (A3-207) y la regla GMc ≥ 2,30 m en C1.
 - Verificar el huelgo del cárter D16 MH con las varengas de 200 mm y el anillo del túnel (A3-204/205).
 - Sin cálculo directo, fatiga ni vibración.
@@ -588,6 +614,7 @@ TABLA|Trazabilidad de decisiones (estado: A4 = propuesta; ratificación de A3 do
 | Túnel | A4-183, A4-186; A3-199, A3-204 | propuesta (observación de anillos) |
 | Varenga local #8 | A3-199(b), A3-206; A4 ratifica | acordada con Agente 3 (con condición) |
 | Cárter D16 MH – varengas | A3-205; A4-188 | propuesta |
+| Trabe BH3, σ_{a} de cubierta, anillos del túnel, alternativas ≤ 8 mm, pesos v14.2 | A4-189; A3-210 | acordada con Agente 3 (A3-210) |
 | Arreglo y planos | A3-171 a A3-178, A3-208 | propuesta |
 | Verificaciones independientes | A7: V14-26 a V14-32 | – |
 

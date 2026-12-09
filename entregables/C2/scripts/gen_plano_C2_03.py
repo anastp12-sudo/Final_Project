@@ -6,7 +6,7 @@ from planos_comun import Hoja, importar, cuadro
 RAIZ = os.path.abspath(os.path.join(HERE, '..', '..', '..')); OUT = os.path.join(RAIZ, 'entregables', 'C2', 'planos')
 SRC = os.path.join(RAIZ, 'calculos', 'agente3', 'salida_c2', 'C2_03_tunel_secciones_v14.dxf')
 ESC = 40.0; e = ESC; h = Hoja(420, 297, ESC); h.marco()
-importar(h, SRC, 62 * e, 190 * e, th_mm=1.7, keep_text=lambda t: len(t) < 90 and not t.startswith('SECCIONES') and not t.startswith('arco'))
+importar(h, SRC, 62 * e, 190 * e, th_mm=2.2, keep_text=lambda t: len(t) < 90 and not t.startswith('SECCIONES') and not t.startswith('arco'))
 h.T((15 * e, 285 * e), 'SECCIONES TRANSVERSALES DEL TÚNEL PARCIAL DE HÉLICE (vista hacia proa; y + a estribor; disco D 1,00 punteado)', 3.6, 'TEXTO', 'l')
 h.T((15 * e, 278 * e), 'Círculo R_t 0,54 m (D_t 1,08) en (y ±1,10; z 0,230) recortado por el fondo en V: arco asimétrico, más alto del lado de crujía. x ≤ 1,85: sección plena; 1,85-2,99: rampa 12°.', 2.4)
 filas = [('Parámetro', 'Valor', 'Fuente'),

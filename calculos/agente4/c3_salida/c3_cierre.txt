@@ -76,7 +76,7 @@ C3 CIERRE (A4-163...) - valores canonicos C3.  n_cg base 2.496 g (modo costero; 
    Vigas de izado 4 x 1,50 m I224: alma 200x6 + 2 alas 80x12 (8.4 kg/m) = 51 kg ; cancamos 4 x ~1.2 kg = 5 kg (equipo desmontable de a bordo: se cuenta en peso estructural/accesorios, NO en la rosca del casco si se estiba como equipo)
 
 [6] BH3 (#20, x 10,0): CHAPA, REFUERZOS, TRABE Y RIGIDIZADORES PRIMARIOS VERTICALES (y +-0,65 y +-1,55) - pedido A3
-   Trabe horizontal z 1.46: con apoyos solo en costados (l 1,50 m): req 20.8 <= 22.5 cm3 (margen +8.0 %, T70x4+40x6); con primarios verticales cada <= 1,30 m: req 15.6 cm3 -> margen +44 %
+   Trabe horizontal z 1.46: con apoyos solo en costados (l 1,50 m): req 20.8 <= 22.5 cm3 (margen +8.0 %, T80x4+40x5); con primarios verticales cada <= 1,30 m: req 15.6 cm3 -> margen +44 %
    primario vertical T140x5+50x5  : SM  62.4 (req 71.0); A 46.8 cm2; axial 111 kN -> sigma_ax 24; flexion 121; interaccion 1.45; Euler 395 >= 1,2 sigma_ax -> NO
    primario vertical T160x6+60x6  : SM  98.4 (req 71.0); A 50.3 cm2; axial 111 kN -> sigma_ax 22; flexion 77; interaccion 1.02; Euler 632 >= 1,2 sigma_ax -> NO
    primario vertical T180x6+70x8  : SM 147.5 (req 71.0); A 53.4 cm2; axial 111 kN -> sigma_ax 21; flexion 51; interaccion 0.76; Euler 959 >= 1,2 sigma_ax -> CUMPLE

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.2426967593
+2461384.2653935184
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.2426967593
+2461384.2653935184
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{099F8C64-8CB2-4174-974F-CBAFAEAF6601}
+{EEA0462D-9A9E-4C1E-9CA5-07E186F78573}
   9
 $VERSIONGUID
   2
-{A1B58AA4-4326-4FAB-9E17-3537AB78E5AB}
+{72BC30E7-4E2F-419B-A1CA-3D3A3EEBE493}
   9
 $EXTNAMES
 290
@@ -7539,7 +7539,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 0.05 m  (cuaderna #0.1)  cielo z 0.770  A_vacio 0.063 m2 c/u
  11
@@ -9395,7 +9395,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 0.50 m  (cuaderna #1.0)  cielo z 0.770  A_vacio 0.076 m2 c/u
  11
@@ -11283,7 +11283,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 1.30 m  (cuaderna #2.6)  cielo z 0.770  A_vacio 0.098 m2 c/u
  11
@@ -13195,7 +13195,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 1.85 m  (cuaderna #3.7)  cielo z 0.770  A_vacio 0.114 m2 c/u
  11
@@ -15011,7 +15011,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 2.30 m  (cuaderna #4.6)  cielo z 0.674  A_vacio 0.055 m2 c/u
  11
@@ -16715,7 +16715,7 @@ AcDbText
  30
 0.0
  40
-68.0
+88.0
   1
 x = 2.70 m  (cuaderna #5.4)  cielo z 0.589  A_vacio 0.016 m2 c/u
  11
@@ -19931,7 +19931,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T05:49:29.491294+00:00
+1.4.5 @ 2026-12-09T06:22:10.138832+00:00
   0
 VISUALSTYLE
   5
@@ -20643,7 +20643,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T05:49:29.535266+00:00
+1.4.5 @ 2026-12-09T06:22:10.165361+00:00
   0
 ENDSEC
   0

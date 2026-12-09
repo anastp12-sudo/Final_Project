@@ -60,3 +60,10 @@ Convenciones: x desde el espejo (+proa), y + estribor, z desde la línea base. v
 - `verificaciones_c04.csv`: 143 filas; las filas no-«True» son las mismas 12 de v13 (aceptadas/«falta dato»), salvo «cobertura de hélice» que pasa a ser el cielo del túnel (0,124 m bajo C7 ≥ 0,05 m: cumple).
 - Evacuación: central 125,4 s, pesimista 174,9 s (≤ 180 s; margen 5,1 s, igual que v13). Pasillos de 0,70 m, escapes (E3/E4/E2) y alojamiento sin cambio; R6e (servos) cumple (0,70 m).
 - Huelgo punta–techo del túnel 0,042 m (nominal 0,040; tolerancia ±0,010 m: 20–33 %).
+
+## 6. Corrección C0 «valores finales = V14C» (A3-209, 2026-12-09; pendientes_a3_v14.md)
+- `calculos/agente3/c04_valores_finales.py`: l. 109 (LCG 8,176 m, asiento +9,9 cm, GMc 2,89 m) y rótulo de la fila «KB / BMt / KMt» (T 0,98 m sin asiento; el KMt con asiento del cierre es 4,654 m). `c1_141_francobordo.py` l. 84: solo comentario (+9,9 cm).
+- `salida_c04/valores_finales_C0.md` regenerado: LCG 8,176 / 8,164 / 8,641 m; LCG-LCB -1,31 / -1,40 / +0,74 % Lw; asiento +9,9 / +10,6 / -5,3 cm; Tpp/Tpr 1,023/0,924 (plena), 0,915/1,020 (salida). Todo igual a `condiciones_v14.json` V14C.
+- `arreglo_general.json`, `verificaciones_c04.csv` y circulación: sin cambios (ya con seguridad x 16,0; no dependen del cierre de A4).
+- A5 debe refrescar en `entregables/C0/modelo/arreglo/`: `valores_finales_C0.md` (obligatorio); `verificaciones_c04.csv` y `arreglo_general.json` (sin cambio de contenido; confirmar identidad); `informe_C0.md` ya correcto (l. 326); revisar solo LEEME.
+- A3-210: ratificación de A4-189 (trabe BH3 T80x4+40x5; anillos T140x6+50x8) en `decisiones_agente3.md`.

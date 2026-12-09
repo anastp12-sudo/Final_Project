@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Planos C3_01 (plan de fondo), C3_02 (plan de cubierta), C3_05 (mamparo estanco BH3 #20): DXF + PDF + PNG en entregables/C3/planos/.
-Datos: A4 c3_salida v14.1 y casco.py / c3_200_arreglo.json (A3), solo lectura. Planta: proa a la derecha; estribor (+y) arriba. BH3: vista hacia proa."""
+Datos: A4 c3_salida v14.1/v14.2 y casco.py / c3_200_arreglo.json (A3), solo lectura. Planta: proa a la derecha; estribor (+y) arriba. BH3: vista hacia proa."""
 import os, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 from c3_comun import *
@@ -240,15 +240,15 @@ def mamparo_BH3():
     h.line(P(-3.3, 0), P(3.3, 0), 'C3-NIVELES', lt='DASHED'); h.text(P(3.35, 0), 'LB z = 0', 2.0, 'C3-NIVELES')
     h.text((900, 6950), 'BH3 — MAMPARO ESTANCO · CUADERNA #20 · x = 10,00 m · cara de popa, VISTA HACIA PROA · zona E3/E4', 3.4, 'C3-TEXTO')
     ref = ['CHAPA 5 mm 5083-H116 (0,012 s = 4,80 mm rige; p 23,7 kPa, h = 2,42 m; 3-2-2/9.3, 3-2-3/1.3)', 'refuerzos verticales inferiores L60x40x4 c/400 (z base – 1 460), ℓ 1 429', 'refuerzos superiores FB30x5 c/400 (z 1 460 – cubierta), ℓ 993',
-           'trabe horizontal T80x4+40x5 a z 1 460, luz 1 300 entre primarios', 'primarios verticales: y ±1 550 T180x6+70x8 (111 kN axial) · y ±650 T160x6+60x6 · ℓ 2 423',
+           'trabe horizontal T80x4+40x5 a z 1 460 (SM 22,5 cm3; luz 1 500 sin primarios +8,0 %, 1 300 con primarios +43 %)', 'primarios verticales: y ±1 550 T180x6+70x8 (111 kN axial) · y ±650 T160x6+60x6 · ℓ 2 423',
            'apoyo de las 4 vagras de bancada (y ±650, ±1 550; alma 8 + ala 100x10) alineadas con BU #18 – BH3', 'vagras de cubierta y ±1 600 BH2–BH3 y BH3–BH4 apoyan en los primarios (reacción 111 kN por lado)',
            'soldadura: chapa–forro DC w 3,5 (U14); refuerzos–chapa DC w 3,5 (U13); prueba 3-7-1 Tabla 1 ítem 11a']
     for i, t in enumerate(ref): h.text((900, 6600 - i * 2.9 * S), t, 2.2, 'C3-TEXTO')
     NOM = ['chapa 5 mm', 'refuerzo inferior', 'refuerzo superior', 'trabe (l 1,50 sin primarios)', 'trabe (l 1,30 con primarios)', 'primario ext. y ±1,55', 'primario int. y ±0,65']
     rows = [[NOM[k], r['adoptado'], r['requerido'], r['margen'], r['s_mm'] + '/' + r['l_mm']] for k, r in enumerate(rd(os.path.join(A4, 'c3_cierre_BH3.csv')))]
-    rows[3][1] = 'T80x4+40x5'; rows[4][1] = 'T80x4+40x5'
+    rows[3][1] = 'T80x4+40x5'; rows[4][1] = 'T80x4+40x5'; rows[4][3] = '+43 %'  # canonico v14.2 (A4-189)
     yb = tabla_miembros(h, 900, 3900, rows, ['Miembro', 'Escantillón', 'Requerido', 'Margen', 's / ℓ [mm]'], [60, 48, 52, 14, 22], hh=1.9, dy=7.2)
-    h.text((900, 3900 + 6 * S), 'Verificación ABS HSC 2013 Part 3 en BH3 (A4-186/188; trabe T80x4+40x5 de v14.1: ver nota)', 2.8, 'C3-TEXTO')
+    h.text((900, 3900 + 6 * S), 'Verificación ABS HSC 2013 Part 3 en BH3 (A4-186/189; A3-210)', 2.8, 'C3-TEXTO')
     h.simbologia(900, yb - 5 * S, ['línea gruesa violeta: chapa del mamparo (contorno)', 'azul: refuerzo vertical (llena = L, trazos = FB)', 'rojo: primario vertical T (ancho de ala a escala)', 'naranja: trabe y apoyos de bancada', 'cotas en mm; vista hacia proa, estribor a la derecha'], w=110)
     h.guardar(os.path.join(OUT_PL, 'C3_05_mamparo_estanco_BH3_cuaderna20'))
 

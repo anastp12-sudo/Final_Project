@@ -1,6 +1,6 @@
 # Entregable C3 – Diseño de la Estructura (independiente de C0, C1 y C2)
 
-Estado: propuesta preliminar para la alumna. Regla ABS HSC 2013 Part 3; valores canónicos v14.1 de A4-188 (n_cg 2,496 g, servicio costero) sobre la base C0 v14 (motor D16 MH real, ejes paralelos, túnel parcial). Carátula y rótulos con [completar].
+Estado: propuesta preliminar para la alumna. Regla ABS HSC 2013 Part 3; valores canónicos v14.1 de A4-188 (n_cg 2,496 g, servicio costero) con las correcciones v14.2 de A4-189 (ratificada por A3-210) sobre la base C0 v14 (motor D16 MH real, ejes paralelos, túnel parcial). Carátula y rótulos con [completar].
 
 | Carpeta | Contenido |
 |---|---|
@@ -17,4 +17,4 @@ Regenerar (desde `scripts/`): `python3 gen_secciones.py && python3 gen_planos_ge
 
 Declaración de método: fórmulas de la regla aplicadas en Python; sin elementos finitos. Limitaciones: Part 2 y Part 4 de ABS no disponibles; propiedades de ZAT de F57; figuras 3–5 de 3-2-2 ilegibles (F_D = F_V = 1,0 como cota); espesores comerciales > 8 mm sin catálogo [NV]. Todo [NV]/[EST]/[REF] está rotulado; no se usó ninguna regresión con R² < 0,8.
 
-Pendientes señalados en el informe (sección 13): trabe de BH3 (T80x4+40x5 en v14.1 contra T70x4+40x6 en el CSV de cierre), σa del pandeo de cubierta (34,8 contra 40,2 N/mm²), anillos del túnel (−6 %), catálogo > 8 mm.
+Correcciones v14.2 (A4-189 / A3-210) aplicadas: trabe de BH3 T80×4+40×5 (+8,0 % con ℓ 1,50 m; +43 % con ℓ 1,30 m); σa del pandeo de cubierta 34,8 N/mm² (el 40,2 era de v14; se mantienen 6 mm); anillos del túnel T140×6+50×8 (túnel 223 kg, con arbotante 239 kg); casco 9 678 kg y casco + casilla 10 711 kg; alternativas ≤ 8 mm para cada pieza de 10/12 mm (informe sección 10.5). Pendientes (sección 13): criterio σa 0,85 σyw de mamparo [NV], decisión de cubierta 5 mm (−242 kg [EST], no adoptada), catálogo > 8 mm.
