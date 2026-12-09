@@ -2019,3 +2019,51 @@ Recalculé con mi casco + vacío del túnel (`calculos/agente3/c1_199_recalculo_
 - Otras coherencias verificadas: túnel pleno hasta x 1,85 y rampa hasta 2,995; arbotante x 1,875 (pata ≈0,47 m al techo, cartela entre anillo x 1,75 = #3,5 y BH1 x 2,0); bancadas con motor +0,03 m: cara superior z 0,63/0,79, alturas de vagra 0,29–0,36 m (int.) y 0,15–0,20 m (ext.) (A4 usó 0,26–0,33 de v13: conservador); viga de izado I216 (SM 165 cm³, req. 145) y baos centrales sin puntales T200x6+70x8 coherentes con mis A3-184 (reemplazan mi T220x8+100x10: acepto la de A4); libre bajo cubierta sobre el motor ≈0,21 m.
 - Planos regenerados (`calculos/agente3/c3_199_planos_v14.py` → `salida_c3/C3_199_{plan_de_fondo,plan_de_cubierta,seccion_S1_sala_de_maquinas,seccion_S2_proa_slamming,mamparo_estanco_BH3,tunel_estructura}_v14.{png,dxf}`): escantillones v14, P1b v14 (hub 0,230, bocina 3,66, BH2 z 0,770, brida z 0,899), túneles en planta con anillos, primarios BH3 (T180x6+70x8 / T160x6+60x6).
 - Límite honesto: los planos C3_185_*_v2 quedan obsoletos (v13). Sin regresiones (R² n/a).
+
+## Debate con Agente 4 (A3-200…) — revisión de A4-185…188 (cierre C3 v14.1), ronda 1 (2026-12-09)
+Cálculo: `calculos/agente3/c3_200_revision_a4_141.py` → `salida_c3/c3_200_revision_a4_141.txt`, `c3_200_peso_independiente.csv`. Planos: `c3_200_planos_v141.py` → `salida_c3/C3_200_*_v141.{png,dxf}`. Sin regresiones (R² n/a).
+
+## A3-200 | n_cg 2,496 g (Coastal) y p fondo 117,1 kPa — estado: acordada con Agente 4
+- Reproducido: n_cg = N2(12 h/Bw+1)τ(50−β)V²Bw²/Δ = 0,797 / 1,711 / **2,496** / 3,770 g (Riverine / L/12 / Coastal / alta vel.); p = 33,50 × 3,496 = **117,1 kPa**. Ratifico Coastal.
+- **Autocrítica A3:** en A3-184 reconstruí la fórmula sin el factor 12 (h/Bw+0,084) y concluí que regía el mínimo 1,42 g. Error mío; A7 y A4 tenían razón. **Retiro la ratificación de 1,42 g.**
+- Abierto (no objeción): FD = FV = 1 es cota (−0,6 t con el piso de la Tabla 2); V 22,24 kn daría 2,574 g (+3 %).
+
+## A3-201 | Chapas, perfiles #14/#30 — estado: acordada con Agente 4
+- Las 7 chapas de fondo recalculadas coinciden (≤ 0,01 mm) y las 21 cumplen. Margen más fino: costado E4 7,99 → 8 mm (+0,1 %, ya en v14) y #30 costado +4 %.
+- SM propios (T + chapa) de long./varenga/vagra/cuaderna en #14 y #30: ≥ SM_req en los 8 casos (±2 % vs A4).
+- E6 fondo: con el lado corto (500 mm, k 0,406) mi t = 9,75 mm → bastaría 10 mm; A4 usa s = 639 mm (10,86 → 12). Conservador (≈ 22 kg), no objeto. E5b a 8 mm exige s ≤ 0,42 m: neto ~14 kg (0,15 % del casco) por +8 m de cordón: **no se adopta** (respuesta a A4-185 c).
+
+## A3-202 | Peso por piezas — estado: acordada con Agente 4 (orden de magnitud)
+- Modelo por zonas con mi geometría: 8 549 kg vs A4 8 829 (−3,2 %). Vagras de cubierta 231 (=), izado 55 (=), primarios 75 (=), bancadas −181 vs −135, túnel 237 vs 221 (+7 %). Casco estructural **9 365 kg vs 9 675 (−3,2 %)**; con casilla 10,40 vs 10,71 t: ambos 0,5/0,2 t bajo la banda C0 10,9–14,3 t. [REF ±5–10 %; túnel/apoyos ±30 %]. Coincido en NO rellenar con peso (decide Ana).
+- Sin recalcular (tomados de A4): escotillas 76, apoyo de ejes 121, soldadura 93, collares 109, casilla 1 033.
+
+## A3-203 | Bancadas, izado — estado: acordada con Agente 4
+- Factor (1+0,5 n_cg) = 2,248. Bancada con 1 apoyo equivalente: 27,0 kN, SM_req 67 cm³; vagra exterior mínima (h 0,171 m) SM 212 cm³: margen ×3,1 (A4 ×1,9, conservador). Alturas v14.1: 0,31–0,36 m int. / 0,17–0,20 m ext.
+- Viga I224: SM 229 cm³ (=A4), req 191 (0,75 σy) → +20 %; **a 0,60 σy (239) queda −4 %**: observación (A4 usó 0,75). Corte 22,9 N/mm² OK. Vagra de escotilla T200x6+80x8: req 147, propio 181 OK. La **orejeta (base 150 mm) no la recalculé** (falta detalle): pendiente A4.
+
+## A3-204 | Túnel con 117 kPa — estado: propuesta (A4 revisa la observación de anillos)
+- Mi masa: 237 kg (techo 10 mm 121 + anillos T140x6+50x6 30 + largueros 46 + rails 16 + doblador 12 + soldadura 23 + limera/BH1 66 − fondo 77) vs 221 de A4 (+7 %); mínimo de regla 188 vs 171. +arbotante 16: 253 vs 161 kg de C0 [EST ±30 %]: fuera de banda; Δ +0,04–0,09 t absorbido por el margen.
+- Techo: regla con 2 largueros (s = arco/3 = 0,32) → 6,6 mm (8,1 con pulsos ×1,5 [NV]); como panel completo entre anillos (sin largueros) 10,8 mm (13,2 con pulsos). 10 mm = límite. El techo no recibe slamming directo [PH].
+- **Observación:** anillo T140x6+50x6 con pulsos ×1,5 y arco máx. 0,95 m: SM 76 < 81 cm³ (−6 %); cumple con arco medio 0,78 m. Propongo ala 60x6 o 50x8 (+0,3 kg/anillo).
+
+## A3-205 | Cárter D16 MH – varengas/forro (pedido A4-188/A7 V14-24) — estado: propuesta
+- Las varengas de 200 mm (E2, E4) están fuera de la huella del motor (x 6,5–9,0); en el motor rige E3 (T180x8+100x5, 180 mm; v14 160 mm).
+- Con el motor +0,03 m (v14, ya aplicado) el huelgo cárter–forro (carter horizontal z 0,7288, y hasta 1,635) es **0,081 m (x 6,5) – 0,104 m (x 9,0) ≥ 0,05**; sin la elevación sería 0,051. El −7 mm de A7 corresponde al modelo plano de A3-190 (semiancho 0,30, forro +0,03 [EST]), no reproducible con la malla actual.
+- Cárter–tope de varenga (180 mm + 1 mm de chapa): en y 1,10 huelgo 0,070–0,113 m (OK); cumple 50 mm solo hasta y ≈ 1,21 (x 7) / 1,25 (x 8) (v14: 1,28/1,32). Más afuera hay que **recortar la varenga** (altura residual en y 1,55: 66–78 mm). Propuesta: varenga E3 discontinua entre vagras y 0,65–1,55 bajo el carter; la vagra de bancada (alma 8 + ala 100x10) toma la carga. No hace falta elevar más el motor.
+- Límite honesto: la vagra exterior (y 1,55, z 0,79) queda sobre el fondo del carter (0,729): el semiancho 0,535 es de la caja envolvente [NV]. Pedido a A2: plano/ancho real del cárter D16 MH.
+
+## A3-206 | Varenga local #8 con eje Ø105 — estado: acordada con Agente 4 (con condición)
+- Eje a 0,053 m sobre el forro en x 4,0. Abertura con collar Ø145 = **entalla** abierta hasta el forro hasta z_rel 125 mm: alma restante 75 mm de 200; SM en la entalla 61 cm³ < 79 requerido (luz 0,9 m). **Condición:** bocina tubular soldada al alma y al forro + doblador 500x500x8 (sección hueca); no basta un collar. Ratificada VL #8 sin cuaderna local #9.
+
+## A3-207 | Regla GMc ≥ 2,30 m y línea FB/«D» — estado: propuesta (pendiente: revalidar con T 0,974)
+- Ratifico GMc ≥ 2,30 m (A4-187: agua dulce 2,254–2,272). La línea FB/«D» con T 0,974 m la revalido en el próximo pase de `c1_*` (no incluida en esta ronda).
+
+## A3-208 | Lista para A5 (consigna 8) — planos `C3_200_*_v141` (dxf en mm, png)
+Común a todos: título con versión v14.1, n_cg 2,496 g / p fondo 117,1 kPa, material (5083-H116 chapas / 6082-T6 perfiles), vista (proa/popa, sentido), numeración de cuadernas (#n en x = 0,5 n m; BH1–BH5 = #4, #11, #20, #28, #36), zonas E1–E6 con x, tabla de espesores 7/7/8/8/8/10/12 (fondo), 5/5/7/8/8/8/7 (costado), 5/6/6/6/6/6/5 (cubierta), uniones (soldadura de filete mín. 3,5 mm, `c3_cuaderno_uniones.csv`; U7 4,0, U8 5,5, U15 4,5 mm), unidades mm.
+1. **Plan de fondo:** cotas entre mamparos (2000/3500/4500/4000/4000/2500) y paso de cuadernas (1000/500); quillote y vagras y 0,65/1,55 (BH2–BH3) con perfil; longitudinales c/300; varengas por zona; BU #2,#12,#14,#16,#18; VL #3,5 y #8; túneles (anillos c/0,5 m); varengas E3 discontinuas bajo el cárter; bocina x 3,66 + doblador; arbotante x 1,875; tanques TF; POPA/PROA.
+2. **Plan de cubierta:** cuadernas/baos, longitudinales c/400, vagras y ±1,6 (tramos y perfiles T250x8+120x6, T300x8+100x12, T250x8+100x12, T250x8+150x6), escotillas 5,62–7,50 (1,88×1,30) con vagras y 0,45/1,75 (T200x6+80x8), vigas de izado I224 y cáncamos en #12/#14 (y ±1,10, 55,1 kN, orejeta base 150), baos centrales T200x6+70x8 sin puntales (no hay puntales en crujía), casilla x 7,5–13.
+3. **S1 #14:** cotas (semimanga 2 623, altura, costado 1 529), vagras de bancada con alturas 0,31–0,36 / 0,17–0,20 m, perfiles de E3 (varenga T180x8+100x5, vagra T140x8+50x8, cuaderna T180x5+50x6, long. T110x5+40x6), recorte de varenga bajo el cárter, huelgo ≥ 0,05, izado, motor y ZF; sin puntales.
+4. **S2 #30:** E5a (fondo 8, costado 8), varenga T100x5+50x5, cuaderna T200x6+60x8, long. T80x4+40x5 (paso 0,36), nota de slamming y E5b 10 mm / E6 12 mm, balsa.
+5. **BH3 (#20):** chapa 5, L60x40x4 c/400, trabe T80x4+40x5 a z 1,46, primarios T180x6+70x8 (y ±1,55) y T160x6+60x6 (±0,65), apoyo de 4 vagras de bancada, vista hacia proa (cara de popa).
+6. **Túnel:** perfil longitudinal y secciones x 0,5/1,5/2,5; techo 10 mm, anillos T140x6+50x6 c/0,5 m, largueros T100x6+50x8, rails 60x8, doblador 10 mm, BH1 recortado, arbotante x 1,875 con cartela 400x400x12 y pata 20x220; masa 221 (A3: 237) + 16 kg [EST ±30 %].
+Límites: planos son esquemáticos [PH] en bancadas (plano D16 MH [NV]); los C3_199/C3_185 quedan obsoletos.

@@ -1,0 +1,110 @@
+A3-200 | Revision independiente de A4-185...188 (C3 v14.1, ABS HSC 2013 Part 3). Unidades SI.
+
+(1) n_cg 3-2-2/1.1 (texto ABS_HSC_estructura.txt ~l.2615-2700, formula desordenada en la extraccion): n = N2 (12 h1/3/Bw + 1) tau (50 - beta_cg) V^2 Bw^2 / Delta; N2 0,0078; V 21.9 kn; tau 4.0; beta 19.1; Bw 5.266; Delta 34404 kg.
+    h1/3 0.50 m (Riverine 0,5): n_cg = 0.797 g
+    h1/3 1.58 m (Riverine con nota 1 (L/12)): n_cg = 1.711 g
+    h1/3 2.50 m (COASTAL 2,5): n_cg = 2.496 g
+    h1/3 4.00 m (alta velocidad 4,0): n_cg = 3.770 g
+    minimo por interpolacion (L 18.91 m) 1.424 g; tope 1,39 + 0,256 V/sqrt(L) (V 22,24) = 2.70 g -> Coastal 2.496 g (A4: 2,496 OK).
+    AUTOCRITICA A3: en A3-184 reconstrui la formula como N2 (h/Bw + 0,084) ... y obtuve 0,16-0,29 g: FALTABA EL FACTOR 12 (12 h/Bw + 1 = 12 (h/Bw + 0,0833)). Con ese error afirme que 'rige el minimo 1,42 g' y ratifique la base; A7 (V14-27) y A4 tenian razon. La ratificacion de 1,42 g queda RETIRADA.
+    p fondo slamming (FD = FV = 1): N1 Delta/(Lw Bw) (1 + ncg) = 33.50 x 3.496 = 117.1 kPa (A4 117,1: OK; +44 % sobre 81,2).
+    Tabla 1: 'Coastal' h1/3 2,5 m: la lancha opera en la zona de practico (mar abierto cercano); RATIFICO Coastal. Lo que queda abierto es FD = FV = 1 (figuras 3 y 5 ilegibles: cota alta) y que Vm se tome 21,9 kn: sensibilidad d(p)/p = d(V^2)/V^2 -> con 22,24 kn n_cg 2.574 g (+3.1 %).
+
+(2) CHAPAS (3-2-3/1.3): t = s sqrt(k p / (1000 sigma_a)) con p, s, l, sigma_a de A4 (ya incluidos en el csv) y k de la tabla de la regla (R.k_aspect): recalculo de las 21 chapas y margen del espesor adoptado
+    chapa fondo   E1   p  117.1 s  313 l   500 sig 125.0 k 0.468 -> t mio  6.55 (A4  6.56) adopt    7 mm: margen  +6.7 %
+    chapa fondo   E2   p  117.1 s  316 l  1000 sig 125.0 k 0.500 -> t mio  6.84 (A4  6.84) adopt    7 mm: margen  +2.3 %
+    chapa fondo   E3   p  117.1 s  320 l  1000 sig 112.5 k 0.500 -> t mio  7.30 (A4  7.29) adopt    8 mm: margen  +9.6 %
+    chapa fondo   E4   p  117.1 s  333 l  1000 sig 112.5 k 0.500 -> t mio  7.60 (A4  7.59) adopt    8 mm: margen  +5.3 %
+    chapa fondo   E5a  p  117.1 s  360 l   500 sig 125.0 k 0.433 -> t mio  7.25 (A4  7.26) adopt    8 mm: margen +10.2 %
+    chapa fondo   E5b  p  117.1 s  453 l   500 sig 125.0 k 0.349 -> t mio  8.19 (A4  8.20) adopt   10 mm: margen +22.0 %
+    chapa fondo   E6   p  117.1 s  639 l   500 sig 125.0 k 0.406 -> t mio  9.75 (A4 10.86) adopt   12 mm: margen +10.5 %
+    Costado y cubierta (sin cambio de p en cubierta; costado slamming Kv 1,0 34,5 kPa): margen minimo +0.0 % (('chapa costado', 'E4'))
+    Espesores con t_adoptado < t_requerido (mio): NINGUNO -> las 21 chapas cumplen.
+    E5b fondo (pregunta A4-185 c): s 453 mm, l 500 mm, k 0.349 -> 8.19 mm (adopt 10).
+       s = 453 mm -> k 0.349, t_req 8.19 mm -> 9 mm
+       s = 430 mm -> k 0.370, t_req 8.01 mm -> 9 mm
+       s = 420 mm -> k 0.380, t_req 7.92 mm -> 8 mm cumple
+       s = 400 mm -> k 0.397, t_req 7.72 mm -> 8 mm cumple
+       s = 380 mm -> k 0.416, t_req 7.50 mm -> 8 mm cumple
+       s = 360 mm -> k 0.433, t_req 7.25 mm -> 8 mm cumple
+       s = 340 mm -> k 0.449, t_req 6.97 mm -> 8 mm cumple
+       s = 320 mm -> k 0.463, t_req 6.66 mm -> 8 mm cumple
+       s = 300 mm -> k 0.475, t_req 6.33 mm -> 8 mm cumple
+    ancho de fondo (quilla-pantoque, lado) en E5b: 1.02 m; con paso proyectado 0,30 m (E1-E4) el panel verdadero seria 0,30/cos(beta); en E5b A4 usa 453 mm (3 longitudinales por lado en un ancho verdadero que crece a proa). Para volver a 8 mm hace falta s <= ~0,40 m (ver tabla): +1 longitudinal de fondo por banda en E5b (x 16-18, 2 m) = 4 m x 1.90 kg/m = 8 kg vs ahorro de chapa 2 mm x 2.66 x (A_E5b 4.1 m2) = 22 kg: NETO 14 kg.
+    => propuesta A3: con s <= 0,42 m (+1 longitudinal de fondo por banda en E5b) la chapa baja a 8 mm y el neto es solo ~14 kg (0,15 % del casco), a costa de 8 m de cordon y 2 piezas: BENEFICIO MARGINAL, NO se adopta; E5b queda 10 mm (A4 ratificado). Ademas el salto 8->10->12 (E5a-E5b-E6) ya cumple 6.3 (<= 2 mm).
+    E6 fondo: mi t = 9,75 mm (lado corto 500 mm, l/s 1,28, k 0,406) vs A4 10,86 mm (usa s = 639 mm, lado largo, k 0,308): con el lado corto bastan 10 mm; 12 mm es CONSERVADOR (peso 12 vs 10 mm: 2 x 2,1 m2 x 2,66 x 2 mm = 22 kg). Observacion, no objecion: [NV] el catalogo de chapas > 8 mm (pedido A2).
+    Margen minimo de costado: E4 t 7.99 -> 8 mm (+0.0 %, v14 igual: sin cambio por n_cg); #30 costado E5a 7,71 -> 8 mm (+4 %): los margenes mas finos son de costado, no de fondo.
+
+(3) PERFILES con SM propio (T + chapa colaborante) vs SM requerido (83,3 p s l^2/sigma_a) en #14 (S1, E3) y #30 (S2, E5a):
+    #14  long. fondo          T110x5+40x6    p  117.1 s 0.32 l 1.00 sig  81.2: SM_req   38.4 (A4   38.4) | SM mio (w 320, t 8)   42.5 vs A4 prov   42.5 cm3 -> OK
+    #14  varenga (piso)       T180x8+100x5   p  117.1 s 1.00 l 1.24 sig 100.0: SM_req  149.5 (A4  149.5) | SM mio (w 495, t 8)  161.0 vs A4 prov  159.0 cm3 -> OK
+    #14  vagra de fondo       T140x8+50x8    p  117.1 s 0.90 l 1.00 sig 100.0: SM_req   87.8 (A4   87.8) | SM mio (w 400, t 8)   94.2 vs A4 prov   93.0 cm3 -> OK
+    #14  cuaderna de costado  T180x5+50x6    p   34.5 s 1.00 l 1.81 sig 100.0: SM_req   94.5 (A4   94.5) | SM mio (w 725, t 7)  100.4 vs A4 prov   99.7 cm3 -> OK
+    #30  long. fondo          T80x4+40x5     p  117.1 s 0.36 l 0.50 sig  81.2: SM_req   10.8 (A4   10.8) | SM mio (w 200, t 8)   22.8 vs A4 prov   23.3 cm3 -> OK
+    #30  varenga (piso)       T100x5+50x5    p  117.1 s 0.50 l 0.86 sig 100.0: SM_req   36.3 (A4   36.3) | SM mio (w 345, t 8)   39.0 vs A4 prov   38.7 cm3 -> OK
+    #30  vagra de fondo       T90x6+40x5     p  117.1 s 0.90 l 0.50 sig 100.0: SM_req   21.9 (A4   21.9) | SM mio (w 200, t 8)   30.7 vs A4 prov   30.3 cm3 -> OK
+    #30  cuaderna de costado  T200x6+60x8    p   59.2 s 0.50 l 2.42 sig 100.0: SM_req  144.8 (A4  144.6) | SM mio (w 500, t 8)  158.3 vs A4 prov  158.3 cm3 -> OK
+    Nota: mi ancho colaborante es min(s, 0,4 l); A4 usa R.seccion con la regla de 3-2-4/1.5. Diferencias <= 5 % por w; el criterio de aceptacion es el de A4 (misma regla).
+
+(4) PESO ESTRUCTURAL POR PIEZAS, geometria de A3 (casco.py) x escantillones v14.1 (A4) [kg]
+    E1   fondo  10.8 m2 costado   6.0 cubierta  11.5 (t 7/5/5 mm): chapa 434 kg, long. 60, cuadernas/baos 121
+    E2   fondo  19.9 m2 costado  10.3 cubierta  20.9 (t 7/5/6 mm): chapa 842 kg, long. 190, cuadernas/baos 183
+    E3   fondo  23.9 m2 costado  14.4 cubierta  27.0 (t 8/7/6 mm): chapa 1208 kg, long. 235, cuadernas/baos 253
+    E4   fondo  15.7 m2 costado  16.7 cubierta  23.6 (t 8/8/6 mm): chapa 1068 kg, long. 175, cuadernas/baos 229
+    E5a  fondo   5.6 m2 costado   9.6 cubierta  10.7 (t 8/8/6 mm): chapa 494 kg, long. 44, cuadernas/baos 144
+    E5b  fondo   4.1 m2 costado   9.2 cubierta   8.6 (t 10/8/6 mm): chapa 443 kg, long. 34, cuadernas/baos 130
+    E6   fondo   2.1 m2 costado   9.7 cubierta   5.7 (t 12/7/5 mm): chapa 324 kg, long. 0, cuadernas/baos 131
+    chapa+long.+cuadernas 6741 + vagras de fondo/quillote 177 + mamparos 604 (+refuerzos 99) + espejo 184 + tanques 415 = 8220 kg [subtotal A3]
+    x 1,04 (accesorios) = 8549 kg; A4 'modelo por zonas' 8829 kg -> diferencia -3.2 %
+    Vagras de cubierta y +-1,6 (netas de LC4): 231 kg (A4 231) | vigas de izado I224 x4 (8,4 kg/m x 1,3 m) + 4 cancamos: 55 kg (A4 55) | primarios BH2/BH3 (8 piezas): 75 kg (A4 75) | bancadas netas (h 0,30 int./0,17 ext. - vagra E3 - reserva 250): -181 kg (A4 -135) | escotillas 76 [A4, no recalculado]
+    TUNEL v14.1 (2 tuneles; techo 2.283 m2 por tunel, fondo quitado 2.078 m2): techo 10 mm 121 + anillos T140x6+50x6 (6, +10 %) 30 + largueros 46 + rails 16 + doblador 12 + soldadura 23 + limera/BH1 66 [EST A3-188] - fondo quitado 7 mm 77 = NETO 237 kg (A4 221: +7.0 %); con el minimo (techo 7 / T120x5+50x5) 188 kg (A4 171).
+    CASCO ESTRUCTURAL REAL (A3) = modelo 8549 + vagras cub. 231 + izado 55 + primarios 75 + bancadas -181 + escotillas 76 + apoyo de ejes 121 [A4, no recalculado] + tunel 237 + soldadura 93 + collares 109 [A4, no recalculados] = 9365 kg  (A4 9675: -3.2 %).
+    + casilla 1033 [A4, no recalculada] = 10398 kg; banda C0 10,9-14,3 t: fuera, bajo el limite inferior en 0.50 t. Rotulo: referencia / orden de magnitud (error esperado 5-10 % por redondeo de perfiles y 30 % en tunel/apoyos).
+
+(5) BANCADAS D16 MH con n_cg 2,496 g: factor (1 + 0,5 n_cg) = 2.248 (A4: 2,25)
+    2 apoyo(s) por vagra: carga 13.5 kN (peso 11.6 + par 3,8); M = P l/4 (l 1,0) = 3.37 kN.m; SM_req (sigma_a 100) = 34 cm3
+    1 apoyo(s) por vagra: carga 27.0 kN (peso 23.2 + par 3,8); M = P l/4 (l 1,0) = 6.74 kN.m; SM_req (sigma_a 100) = 67 cm3
+    x 6.5: altura de vagra interior 0.313 m (SM 474 cm3), exterior 0.171 m (SM 212 cm3) vs SM_req 1 apoyo = 67 cm3
+    x 7.0: altura de vagra interior 0.324 m (SM 496 cm3), exterior 0.178 m (SM 224 cm3) vs SM_req 1 apoyo = 67 cm3
+    x 8.0: altura de vagra interior 0.342 m (SM 534 cm3), exterior 0.190 m (SM 243 cm3) vs SM_req 1 apoyo = 67 cm3
+    x 9.0: altura de vagra interior 0.355 m (SM 564 cm3), exterior 0.195 m (SM 252 cm3) vs SM_req 1 apoyo = 67 cm3
+    altura minima de la vagra exterior 0.171 m: SM 212 cm3 >= 67 (margen x3.1): CUMPLE (A4: min. margen x1,9).
+    Con el empuje (24,3 kN, axial) la tension en 2 vagras T alma 8 + ala 100x10 es 5.1 N/mm2 (despreciable). Ratifico bancadas.
+
+(6) VIGAS DE IZADO desmontables, 2,5 t/linea, factor (1 + 0,5 n_cg) = 2.248: P = 55.1 kN; luz 1,30 m; M = P l/4 = 17.9 kN.m
+    SM_req (sigma_a 93.8 = 0,75 syw) = 191 cm3
+    SM_req (sigma_a 75.0 = 0,60 syw) = 239 cm3
+    I224 (alma 200x6 + 2 alas 80x12, simetrica): I = 25.60 x 10^6 mm4, c = 112 mm, SM = 229 cm3 (A4 229), 8.4 kg/m (A4 8,4). Margen sobre 191: +20 % (sobre 239 a 0,60 syw: -4 %).
+    Corte: V = P/2 = 27.5 kN; tau = V/(alma 200x6) = 22.9 N/mm2 (limite 0,5 tau_yw 62): OK. Pandeo lateral/torsional: viga corta (1,30 m) y arriostrada por el vano: despreciable [EST].
+    Reaccion 27.5 kN por apoyo; vagra de escotilla (luz 2,0 m, 2 cargas a 0,5 m de cada apoyo): M = 13.8 kN.m, SM_req 147 cm3 vs T200x6+80x8 (A4 188): propio 181 cm3 (sin chapa; con chapa de cubierta w 400 mm sube): cumple.
+    La orejeta (base 150 mm, tau de garganta 33 <= 36 N/mm2) NO la recalcule: depende del detalle de la orejeta y la soldadura (no esta en el csv) [pendiente A4 detalle].
+
+(7) TUNEL con p = 117.1 kPa (pedido de A4): techo y perfiles
+    panel entre largueros: s = arco_max/3 = 0.32 m, l = anillos 0,5 m p 117,1 (slamming aplicado al techo) k 0.466 -> t_req 6.60 mm (sigma_a 125)
+    panel entre largueros: s = arco_max/3 = 0.32 m, l = anillos 0,5 m p 117,1 x 1,5 [pulsos, NV]         k 0.466 -> t_req 8.08 mm (sigma_a 125)
+    panel s = 0,5 m (anillos) x arco 0,95 m (SIN largueros)    p 117,1 (slamming aplicado al techo) k 0.493 -> t_req 10.75 mm (sigma_a 125)
+    panel s = 0,5 m (anillos) x arco 0,95 m (SIN largueros)    p 117,1 x 1,5 [pulsos, NV]         k 0.493 -> t_req 13.16 mm (sigma_a 125)
+    anillo (s 0,5, l = arco 0,95 m, sigma_a 81,2): fp 1.0 -> SM_req 54 cm3 vs T140x6+50x6 + chapa 10 mm (w 500): propio 76 cm3 -> OK
+    anillo (s 0,5, l = arco 0,95 m, sigma_a 81,2): fp 1.5 -> SM_req 81 cm3 vs T140x6+50x6 + chapa 10 mm (w 500): propio 76 cm3 -> NO
+    Lectura: el 10 mm de A4 sale de (regla con 2 largueros por tunel, s = arco/3) x pulsos 1,5 [NV]; si el techo se tratara como panel completo entre anillos (sin largueros) la regla pide 10,8 mm (13,2 con pulsos): 10 mm es el limite. El techo no recibe slamming directo (esta bajo la flotacion en reposo, el flujo lo ventila) [PH]. OBSERVACION: el anillo T140x6+50x6 con pulsos x 1,5 y arco maximo 0,95 m queda 6 % corto (76 vs 81 cm3); con arco medio 0,78 m cumple; subir el ala a 60x6 o 50x8 lo cierra (+0,3 kg/anillo). Ratifico 10 mm + T140x6+50x6 como orden de magnitud [EST +-30 %] (lo que usa C0 es la masa). Mi masa 237 kg vs A4 221 kg (+7.0 %).
+
+(8) CARTER D16 MH - VARENGAS (E3 T180x8+100x5, 180 mm; v14: T160x6+100x5, 160 mm) con motor +0,03 m (v14: carter z 0,7288; semiancho 0,535 [NV]; huella x 6,5-9,0). Criterio A3-150: huelgo >= 0,05 m.
+    Las varengas de 200 mm (E2 x 2-5,5 y E4 x 10-14) quedan FUERA de la huella del motor (x 6,5-9,0); el motor esta en E3 (180 mm). La brida/ZF a x 6,5 esta en E3 (BH2 x 5,5; BH3 x 10,0).
+    huelgo carter-FORRO (carter horizontal z 0.7288, y hasta 1,635): x 6.5: 0.081 m; x 7.0: 0.088 m; x 8.0: 0.099 m; x 9.0: 0.104 m  (>= 0,05: OK; sin la elevacion de +0,03 m serian 0.051 m al x 6,5 y el modelo plano de A3-190 daba -0,007 con semiancho 0,30 y forro +0,03 [EST]: referencia de A7)
+    huelgo carter-TOPE DE VARENGA (zf + 0,001 [chapa 8 vs 7] + h): y crujia del motor 1,10 / y 1,40 / y 1,635
+       varenga en x 6.0: y 1.100: tope z 0.659, huelgo +0.070 m (v14 +0.091) | y 1.400: tope z 0.759, huelgo -0.030 m (v14 -0.009) | y 1.635: tope z 0.837, huelgo -0.108 m (v14 -0.087)
+       varenga en x 7.0: y 1.100: tope z 0.640, huelgo +0.089 m (v14 +0.110) | y 1.400: tope z 0.742, huelgo -0.013 m (v14 +0.008) | y 1.635: tope z 0.822, huelgo -0.093 m (v14 -0.072)
+       varenga en x 8.0: y 1.100: tope z 0.625, huelgo +0.104 m (v14 +0.125) | y 1.400: tope z 0.729, huelgo -0.000 m (v14 +0.021) | y 1.635: tope z 0.811, huelgo -0.082 m (v14 -0.061)
+       varenga en x 9.0: y 1.100: tope z 0.616, huelgo +0.113 m (v14 +0.134) | y 1.400: tope z 0.722, huelgo +0.006 m (v14 +0.027) | y 1.635: tope z 0.806, huelgo -0.077 m (v14 -0.056)
+    x 7.0: la varenga de 180 mm cumple 0,05 hasta y = 1.21 m (v14, 160 mm: 1.28 m); mas afuera hay que RECORTAR el alma: altura residual en y 1,55 = 66 mm (37 % de 180) -> limber/recorte entre vagras y 0,65-1,55 (luz de varenga 0,90 m)
+    x 8.0: la varenga de 180 mm cumple 0,05 hasta y = 1.25 m (v14, 160 mm: 1.32 m); mas afuera hay que RECORTAR el alma: altura residual en y 1,55 = 78 mm (43 % de 180) -> limber/recorte entre vagras y 0,65-1,55 (luz de varenga 0,90 m)
+    SM de la varenga en el recorte (T h 78 mm: alma 8, ala 100x5, chapa 8 w 330) = 51 cm3 vs requerido en luz 0,90 m entre vagras = 79 cm3 -> NO CUMPLE: sin sector completo; el esfuerzo lo toma la vagra de bancada (alma 8 + ala 100x10) y la varenga se interrumpe entre vagras 0,65-1,55 con collar/soldadura a ambas vagras
+    Observacion de geometria: la vagra exterior de bancada (y 1,55, cara superior z 0,79) queda por ENCIMA del fondo del carter (z 0,7288) y dentro del ancho 0,535 supuesto: el semiancho 0,535 es el de la caja envolvente [NV], no el del carter real (A3-172); sin el plano del D16 MH (pedido A2) el huelgo real no se puede cerrar.
+    => CONCLUSION: (a) huelgo carter-forro positivo (>= 0,081 m) con el motor +0,03 m; (b) la varenga E3 de 180 mm cumple 0,05 m solo hasta y ~1,2; entre vagras (y 0,65-1,55) la varenga debe ser DISCONTINUA (se corta bajo el carter; la luz de varenga pasa a ser vagra-vagra de bancada, ya soportada por la vagra de alma 8 + ala 100x10) [propuesta A3: la varenga se interrumpe entre las vagras de bancada bajo el carter; sin efecto de peso apreciable]. (c) No hace falta elevar el motor de nuevo ni bajar la altura de varenga; hay que pedir a A2 el ancho/forma real del carter D16 MH [NV].
+
+(9) VARENGA LOCAL #8 (x 4,0, E2: T200x8+50x8 ordinaria; VL = T200x8+80x10) por el paso del eje (105 mm [NV clase]): eje z 0.577, forro z 0.524 -> eje a 0.053 m sobre el forro (centro).
+    abertura con collar (diam. 105 + 2 x 20 = 145 mm): del forro (z_rel 0 mm: SE ABRE HASTA EL FORRO: entalla, no agujero) hasta 125 mm; alma restante sobre la entalla = 75 mm de 200 (37 %).
+    Resultado: la entalla elimina la mitad inferior del alma; SM del VL en la entalla (T h 75 + ala 80x10 + chapa 7 w 330) = 61 cm3 vs requerido luz 0,90 m = 79 cm3 -> NO cumple sin el tubo. Con la entalla cerrada por el TUBO DE BOCINA (pasacasco soldado al alma y al forro; doblador 500x500x8 [A4-183]) la seccion se recupera como seccion hueca.
+    Si se pasa la VL a x 3,66 (salida): el eje esta a z forro (0,000 m): la entalla llega al borde del forro. A x 4,0 el desnivel del eje (0,053 m) es lo que permite que quede alma sobre la entalla. Ratifico VL #8 (A3-199 b) con la CONDICION: bocina tubular soldada al alma + doblador, no un simple collar.
+
+Regresiones: ninguna (R2 n/a).
