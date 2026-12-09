@@ -26,7 +26,7 @@ def cuadro_zonas(h, x0, y0, titulo, S):
 
 def plan_fondo():
     S = 30
-    h = hoja_plano('A1', 'Plan de fondo — estructura, v14.1', 'C3_01', S)
+    h = hoja_plano('A1', 'Plan de fondo — estructura, C3 v14.2', 'C3_01', S)
     # contorno
     contorno(h, hc, 'C3-CASCO', lw=60)
     contorno(h, hd, 'C3-CASCO', lw=25, lt='DASHED')
@@ -120,7 +120,7 @@ def plan_fondo():
 
 def plan_cubierta():
     S = 30
-    h = hoja_plano('A1', 'Plan de cubierta — estructura, v14.1', 'C3_02', S)
+    h = hoja_plano('A1', 'Plan de cubierta — estructura, C3 v14.2', 'C3_02', S)
     contorno(h, hd, 'C3-CASCO', lw=60)
     h.line((-400, 0), (XTOP * MM + 400, 0), 'C3-EJES', lt='CENTER')
     h.line((0, -hd(0) * MM), (0, hd(0) * MM), 'C3-CASCO', lw=60)
@@ -238,6 +238,18 @@ def mamparo_BH3():
     h.dim_v((cx + hd(x) * MM, 0), (cx + hd(x) * MM, ztr * MM), xr + 260, 'trabe z 1 460', h=2.0)
     h.text(P(0, zk(x) - 0.12), f'quilla z {fm(zk(x)*1000)}', 2.0, 'C3-COTAS', 'C')
     h.line(P(-3.3, 0), P(3.3, 0), 'C3-NIVELES', lt='DASHED'); h.text(P(3.35, 0), 'LB z = 0', 2.0, 'C3-NIVELES')
+    # consigna 8: uniones del enchapado del mamparo (juntas de chapa a tope) y de los miembros
+    from c3_uniones import marca, junta, tabla_marcas, perfil_tipo
+    yj = 0.9; junta(h, P(yj, 0.5 * (zbase(yj) + ztr)), None, (0, 1), 260); marca(h, P(yj, 0.5 * (zbase(yj) + ztr)), 1, (230, 120))
+    zj = 1.9; junta(h, P(-0.25, zj), None, (1, 0), 300); marca(h, P(0.0, zj), 2, (0, 230))
+    marca(h, P(hc(x), zc(x)), 3, (230, -200)); marca(h, P(hd(x), zd(x)), 4, (260, 150))
+    marca(h, P(-1.2, zbase(1.2) + 0.05), 5, (-260, 200)); marca(h, P(1.0, ztr), 6, (250, 220)); marca(h, P(-1.55, 1.1), 7, (-260, 0))
+    h.text(P(-3.1, 2.0), 'chapa del mamparo t = 5 mm (juntas J1, J2 a tope; ancho de plancha según proveedor)', 2.0, 'C3-COTAS', 'L')
+    filas = [(1, 'junta vertical a tope de chapa del mamparo', 'U21', 'D8'), (2, 'junta horizontal a tope de chapa del mamparo', 'U21', 'D8'),
+             (3, 'mamparo al forro en el pantoque (perímetro)', 'U14', 'D7'), (4, 'mamparo a cubierta/trancanil (perímetro)', 'U14', 'D7'),
+             (5, 'refuerzo vertical a chapa del mamparo', 'U13', 'D7'), (6, 'trabe horizontal a chapa (extremos DC, 1.11.2)', 'U9', 'D5'), (7, 'primario vertical a chapa', 'U13', 'D7')]
+    tabla_marcas(h, -6500, 6500, filas, 'UNIONES DEL ENCHAPADO Y DE LOS MIEMBROS DE BH3 (marcas J; detalles D en C3_07; w en mm, a = 0,7 w)')
+    perfil_tipo(h, -5200, 4300, 'T80x4+40x5', 'trabe BH3', 3.0)
     h.text((900, 6950), 'BH3 — MAMPARO ESTANCO · CUADERNA #20 · x = 10,00 m · cara de popa, VISTA HACIA PROA · zona E3/E4', 3.4, 'C3-TEXTO')
     ref = ['CHAPA 5 mm 5083-H116 (0,012 s = 4,80 mm rige; p 23,7 kPa, h = 2,42 m; 3-2-2/9.3, 3-2-3/1.3)', 'refuerzos verticales inferiores L60x40x4 c/400 (z base – 1 460), ℓ 1 429', 'refuerzos superiores FB30x5 c/400 (z 1 460 – cubierta), ℓ 993',
            'trabe horizontal T80x4+40x5 a z 1 460 (SM 22,5 cm3; luz 1 500 sin primarios +8,0 %, 1 300 con primarios +43 %)', 'primarios verticales: y ±1 550 T180x6+70x8 (111 kN axial) · y ±650 T160x6+60x6 · ℓ 2 423',
@@ -246,9 +258,9 @@ def mamparo_BH3():
     for i, t in enumerate(ref): h.text((900, 6600 - i * 2.9 * S), t, 2.2, 'C3-TEXTO')
     NOM = ['chapa 5 mm', 'refuerzo inferior', 'refuerzo superior', 'trabe (l 1,50 sin primarios)', 'trabe (l 1,30 con primarios)', 'primario ext. y ±1,55', 'primario int. y ±0,65']
     rows = [[NOM[k], r['adoptado'], r['requerido'], r['margen'], r['s_mm'] + '/' + r['l_mm']] for k, r in enumerate(rd(os.path.join(A4, 'c3_cierre_BH3.csv')))]
-    rows[3][1] = 'T80x4+40x5'; rows[4][1] = 'T80x4+40x5'; rows[4][3] = '+43 %'  # canonico v14.2 (A4-189)
+    rows[3][1] = 'T80x4+40x5'; rows[4][1] = 'T80x4+40x5'; rows[4][3] = '+43 %'  # canonico v14.2
     yb = tabla_miembros(h, 900, 3900, rows, ['Miembro', 'Escantillón', 'Requerido', 'Margen', 's / ℓ [mm]'], [60, 48, 52, 14, 22], hh=1.9, dy=7.2)
-    h.text((900, 3900 + 6 * S), 'Verificación ABS HSC 2013 Part 3 en BH3 (A4-186/189; A3-210)', 2.8, 'C3-TEXTO')
+    h.text((900, 3900 + 6 * S), 'Verificación ABS HSC 2013 Part 3 en BH3 (v14.2)', 2.8, 'C3-TEXTO')
     h.simbologia(900, yb - 5 * S, ['línea gruesa violeta: chapa del mamparo (contorno)', 'azul: refuerzo vertical (llena = L, trazos = FB)', 'rojo: primario vertical T (ancho de ala a escala)', 'naranja: trabe y apoyos de bancada', 'cotas en mm; vista hacia proa, estribor a la derecha'], w=110)
     h.guardar(os.path.join(OUT_PL, 'C3_05_mamparo_estanco_BH3_cuaderna20'))
 

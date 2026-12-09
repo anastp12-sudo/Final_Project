@@ -157,7 +157,7 @@ TABLA#mapa|Correspondencia entre los resultados esperados de la consigna y este 
 
 ## 1.5 Base de proyecto y lectura de las cifras
 
-1.5.1 Base: C0 v14 y C1 v14 (casco, condiciones de carga, Δ de plena carga 34,404 t, T 0,974 m, LCG 8,184 m, KG 1,768 m; túnel y grupo motor-reductor real incluidos). El casco exterior no cambió respecto de la emisión anterior: el túnel es un vacío local restado del casco (A3-187). Los métodos de resistencia de los apartados 3.2 a 3.5 se desarrollaron sobre la condición C1 de la emisión anterior (Δ 32,908 t); el apartado 3.13 los lleva a v14.
+1.5.1 Base: C0 v14 y C1 v14 (casco, condiciones de carga, Δ de plena carga 34,404 t, T 0,974 m, LCG 8,176 m, KG 1,768 m; túnel y grupo motor-reductor real incluidos). El casco exterior no cambió respecto de la emisión anterior: el túnel es un vacío local restado del casco (A3-187). Los métodos de resistencia de los apartados 3.2 a 3.5 se desarrollaron sobre la condición C1 de la emisión anterior (Δ 32,908 t); el apartado 3.13 los lleva a v14.
 
 1.5.2 Lectura de las cifras: todo valor absoluto que dependa de la serie B, de Keller, de la pérdida por inclinación de eje (0,25 %/°) o de la penalidad del túnel se lee como **referencia / orden de magnitud**; se informan diferencias entre opciones, que son más confiables que los valores absolutos. La hélice, la MCR, la autonomía y la velocidad máxima son por lo tanto valores de proyecto preliminar con banda y no valores garantizados.
 
@@ -172,7 +172,7 @@ TABLA#mapa|Correspondencia entre los resultados esperados de la consigna y este 
 TABLA#cond|Condiciones de carga usadas en C2 v14 (de C1 v14; calados en la mitad de L_{w}, asiento + por popa)
 | Condición | Δ [t] | LCG [m] | KG [m] | T [m] | Asiento [cm] | Tpp / Tpr [m] |
 |---|---|---|---|---|---|---|
-| C1 plena (carga completa, salida) | 34,404 | 8,184 | 1,768 | 0,974 | +9,6 | 1,022 / 0,926 |
+| C1 plena (carga completa, salida) | 34,404 | 8,176 | 1,768 | 0,974 | +9,9 | 1,023 / 0,924 |
 | C5 llegada (consumibles al 10 %) | 30,731 | 8,650 | 1,814 | 0,940 | −5,6 | 0,912 / 0,968 |
 | C7 ligera | 29,139 | 8,688 | 1,793 | 0,918 | −5,7 | 0,890 / 0,947 |
 
@@ -818,14 +818,14 @@ TABLA#c0|Cambios de C0 / C1 / C3 originados en C2 (v14 vigente; fuente A4-178, A
 | Inclinación ε / ψ | 7,79° / 13,8° | 7,33° / 11,32° |
 | Motor + reductor | 2,958 t (clase menor) | D16 MH + ZF 2050 A: 4,058 t (+1,10 t), elevado 0,03 m |
 | Salida del eje | x 4,50 m | x 3,66 m (tramo expuesto 2,38 m) |
-| Δ de plena carga / T / asiento (C1) | 32,908 t / 0,952 m / +7,3 cm | 34,404 t / 0,974 m / +9,6 cm |
-| KG / LCG (C1) | 1,787 / 8,193 m | 1,768 / 8,184 m |
+| Δ de plena carga / T / asiento (C1) | 32,908 t / 0,952 m / +7,3 cm | 34,404 t / 0,974 m / +9,9 cm |
+| KG / LCG (C1) | 1,787 / 8,193 m | 1,768 / 8,176 m |
 | GM_{c} (C1 / C5) | 2,73 / 2,32 m | 2,88 / 2,50 m (cota sin crédito del túnel: C5 2,39) |
 | MCR requerida / margen | 1 094 kW / +0,7 % cubierto | 1 118 kW / la requerida supera 1,4 % a la instalada; margen 13,4 % |
 | Consumo / autonomía a 21 kn | 11,50 L/MN / 375-313 MN | 11,77 L/MN / 367-306 MN (banda 363-381 / 302-317) |
 | Equipos | fondeo móvil x 16,0 m; seguridad x 15,0 m | x 18,2 m; x 16,0 m (A3-193; A4 proponía 17,0) |
 | Regla de GM de C1 | GMc ≥ 2,15 m | GMc ≥ 2,30 m (A4-187: el agua dulce exige 2,254-2,272 m) |
-| C3: n_cg / túnel como estructura | 1,42 g / - | 2,50 g (costero; A4-185) / techo 10 mm, 221 kg + arbotante 16 kg [EST ±30 %] |
+| C3: n_cg / túnel como estructura | 1,42 g / - | 2,50 g (costero) / techo 10 mm, 223 kg + arbotante 16 kg [EST ±30 %] |
 
 11.1.2 Izado: el grupo D16 MH + ZF pesa 1,97-2,10 t (RC 2,30 t); con +5 % de fluidos 2,42 t < 2,5 t: el cáncamo de 2,5 t (A4-164) se mantiene. La elevación del motor 0,03 m deja 0,216 m entre la tapa y la viga de cubierta (A3-190). Quedan abiertos del lado de C3 (A4-188, A3-205): huelgo del cárter D16 MH con las varengas y el forro, y el recálculo del techo del túnel con 117 kPa.
 

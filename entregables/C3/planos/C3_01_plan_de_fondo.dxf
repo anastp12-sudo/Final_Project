@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.2639583335
+2461384.2754282407
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.2639583335
+2461384.2754282407
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{9E0B11E3-4635-43E4-B75B-72FCB2287D37}
+{69D1D5F9-277E-4FB6-A27C-FC3826BEB095}
   9
 $VERSIONGUID
   2
-{2954AC9E-339A-45EE-BFA4-9234035E20EB}
+{C77BB214-11CA-4603-BB6B-BEDBEB600426}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -5833,7 +5833,7 @@ AcDbText
  40
 81.0
   1
-Plan de fondo — estructura, v14.1
+Plan de fondo — estructura, C3 v14.2
  11
 17290.0
  21
@@ -5865,7 +5865,7 @@ AcDbText
  40
 66.0
   1
-Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, v14.1)
+Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, C3 v14.2)
  11
 17290.0
  21
@@ -18941,7 +18941,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T06:20:06.556563+00:00
+1.4.5 @ 2026-12-09T06:36:37.118156+00:00
   0
 VISUALSTYLE
   5
@@ -19653,7 +19653,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T06:20:06.581356+00:00
+1.4.5 @ 2026-12-09T06:36:37.142909+00:00
   0
 ENDSEC
   0

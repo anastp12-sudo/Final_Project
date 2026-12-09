@@ -20,6 +20,19 @@ def rd(p):
 ZONAS = rd(os.path.join(A4, 'c3_valores_canonicos_zonas.csv'))
 MIEM = rd(os.path.join(A4, 'c3_abs_miembros.csv'))
 UNIONES = rd(os.path.join(A4, 'c3_cuaderno_uniones.csv'))
+
+def aplicar_U20(rows):
+    """U20 (orejeta de izado): la regla (3-2-13/1.5 con C = 0,50 DC) da w = 5,5 mm, pero la verificacion por tension de garganta exige w >= 8 mm: se adopta w = 8 mm (a = 0,7 w = 5,6 mm)."""
+    for u in rows:
+        if u['id'] == 'U20':
+            u['soldadura_adoptada'] = 'doble continuo (DC), w 8 mm (exige la tensión de garganta; la fórmula de la regla da 5,5 mm)'
+            u['w_pierna_mm'] = '8'; u['a_garganta_mm'] = '5.6'
+            u['simbolo_regla_(3-2-13_Fig1)'] = 'w 8 (t = 5.6), ambos lados, DC'
+            u['simbolo_ISO2553'] = 'z8 (a5.6) ambos lados, continuo'
+            u['ref_regla'] = '[no tratado por la regla]: 3-2-13/Tabla 1 End Attachments 0.50 DC (w 5.5 mm) como cota inferior; verificado por tension de garganta (informe, 10.3)'
+            u['nota'] = 'w >= 8 mm adoptado (tension de garganta 33 <= 36 N/mm2 con base 150 mm; informe 10.3); el minimo de la formula (5,5 mm) no alcanza'
+    return rows
+UNIONES = aplicar_U20(UNIONES)
 ZX = {'E1': (0, 2), 'E2': (2, 5.5), 'E3': (5.5, 10), 'E4': (10, 14), 'E5a': (14, 16), 'E5b': (16, 18), 'E6': (18, 20.89)}
 ZD = {z['zona']: z for z in ZONAS}
 def zona(x):
@@ -149,7 +162,7 @@ class Hoja:
         s.line((x0 + 100 * S, y0), (x0 + 100 * S, y0 + hh / 2), 'C3-ROTULO')
         t = lambda dx, dy, txt, h=2.5, ha='L': s.text((x0 + dx * S, y0 + dy * hh), txt, h, 'C3-ROTULO', ha)
         t(2, 0.875, s.titulo, 2.7)
-        t(2, 0.625, 'Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, v14.1)', 2.2)
+        t(2, 0.625, 'Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, C3 v14.2)', 2.2)
         t(2, 0.375, f'Plano {s.plano_id} · Escala 1:{s.S} · Hoja {s.nombre} · unidades: mm', 2.3)
         t(2, 0.125, 'Alumna: [completar] · Docente: [completar] · Fecha: [completar]', 2.2)
         t(102, 0.125, 'Al 5083-H116 chapas · 6082-T6 perfiles · n_cg 2,496 g', 2.0)

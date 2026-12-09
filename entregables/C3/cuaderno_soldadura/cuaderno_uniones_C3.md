@@ -1,4 +1,4 @@
-CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Autoría: [completar: nombre de la alumna]|Base: C0 v14 aplicada por la alumna (A3-194), C1 v14 y C2 v14 (ejes paralelos, túnel parcial, motor D16 MH real); valores canónicos C3 v14.1 de A4-188 con n_{cg} = 2,496 g (servicio costero)|Estado: propuesta preliminar; el entregable C3 es independiente de los de C0, C1 y C2
+CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Autoría: [completar: nombre de la alumna]|Base: C0 v14, C1 v14 y C2 v14 (ejes paralelos, túnel parcial, motor D16 MH real); C3 v14.2 con n_{cg} = 2,496 g (servicio costero)|Estado: propuesta preliminar (versión C3 v14.2, 2026-12-09); el entregable C3 es independiente de los de C0, C1 y C2
 
 # Índice
 
@@ -32,6 +32,9 @@ EQ|1|w = t_{p} · C · (s/ℓ) + 1,5 mm  (3-2-13/1.5; continuo: s/ℓ = 1)
 - **Intermitente:** ℓ ≥ 75 mm (t_{p} ≥ 7 mm) o 65 mm; sin soldar ≤ 32 t_{p}; escalonado si t_{p} < 7 mm (1.9 y 1.5). Se adopta solo para baos y longitudinales de cubierta interiores (ℓ 65, s 130).
 - **Extremos sin cartela:** DC en longitud ≥ altura del miembro y ≥ 0,125 de la luz o 100 mm (1.11.2).
 - **Prohibido:** lapados > 6 mm (1.11.4); soldaduras de tapón o ranura sin aprobación (1.11.5).
+- **Pieza más delgada t_{p}:** la regla usa la pieza más delgada de la unión; en U3, U5 y U15 la columna indica el espesor del miembro y el resultado no cambia, pues rige el mínimo de 3,5 mm.
+- **Zona de proa (U1):** «proa L/4» es la zona a proa de 0,75 L = 0,75 · 18,91 = 14,18 m ≈ 14,2 m medidos desde el extremo popel de L (x = 0 de C0), es decir 0,25 L = 4,73 m hacia popa desde la roda.
+- **Cáncamo de izado (U20):** la fórmula de la regla con C = 0,50 DC daría w = 8 · 0,50 + 1,5 = 5,5 mm, pero la tensión de garganta del cáncamo (33 ≤ 36 N/mm^{2} con base de 150 mm; informe 10.3) exige **w ≥ 8 mm** (a = 5,6 mm): se adopta w = 8 mm.
 
 ## 1.2 Proceso y consumibles
 
@@ -39,7 +42,7 @@ GMAW pulsado (131) en argón 100 % y TIG (141) para raíces y reparaciones; ER51
 
 # 2. Tabla de uniones U1 a U24
 
-TABLA|Uniones por soldadura (A4-170, `c3_cuaderno_uniones.csv`)
+TABLA|Uniones por soldadura (`c3_cuaderno_uniones.csv`)
 | Id | Unión | tp [mm] | C (Tabla 1) | Soldadura adoptada | w [mm] | a [mm] | Referencia de la regla |
 |---|---|---|---|---|---|---|---|
 | U1 | refuerzo longitudinal de fondo a forro, proa L/4 (x >= 14,2; V 21 kn <= 25) | 4 | 0.18 | doble continuo (DC) | 3.5 | 2.45 | 3-2-13/Tabla 1 Longitudinals to Shell, bottom & side fwd L/4 V<=25: 0.18 DC |
@@ -61,7 +64,7 @@ TABLA|Uniones por soldadura (A4-170, `c3_cuaderno_uniones.csv`)
 | U17 | cubierta-costado (periferia de cubierta, trancanil) | 6 | 0.38 | doble continuo (DC) | 4.0 | 2.80 | 3-2-13/Tabla 1 Deck Peripheries: weathertight / strength deck 0.38 DC |
 | U18 | casilla a cubierta (paredes) y coamings/marco de escotilla a cubierta | 5 | 0.38 | doble continuo (DC) | 3.5 | 2.45 | 3-2-13/Tabla 1 Deck Peripheries weathertight 0.38 DC |
 | U19 | cartela/doblador de bocina y prensaestopa (anillos BH2) | 5 | 0.38 | doble continuo (DC) | 3.5 | 2.45 | 3-2-13/Tabla 1 (in way of propellers and shaft struts 0.25 DC; BH watertight 0.38 DC) |
-| U20 | cancamo de izado a viga desmontable / viga de izado | 8 | 0.5 | doble continuo (DC) | 5.5 | 3.85 | [no tratado por la regla]: 3-2-13/Tabla 1 End Attachments 0.50 DC como cota; verificado por tension en [1] |
+| U20 | cancamo de izado a viga desmontable / viga de izado | 8 | 0.5 | doble continuo (DC), w 8 mm (exige la tensión de garganta; la fórmula de la regla da 5,5 mm) | 8 | 5.6 | [no tratado por la regla]: 3-2-13/Tabla 1 End Attachments 0.50 DC (w 5.5 mm) como cota inferior; verificado por tension de garganta (informe, 10.3) |
 | U21 | chapa-chapa a tope (forro, cubierta, mamparos): juntas longitudinales y transversales | – | – | penetracion completa | – | – | Part 3 no da dimensiones de ranura (solo filetes): AWS D3.7 / ISO 9692-3 [NV, F59]; abertura > 1,0 mm entre piezas de filete: ver 1.1.2 |
 | U22 | pantoque (chine): union fondo-costado | – | – | penetracion completa | – | – | La regla no tabula; 3-2-13/5 permite alternativas aprobadas; en slamming: penetracion completa + ensayo (3-7-1) |
 | U23 | espejo (transom) a fondo y costados; roda a forro | – | – | penetracion completa | – | – | idem [NV dimensiones de ranura] |
@@ -91,7 +94,7 @@ TABLA|Símbolo de la regla (3-2-13 Fig. 1) e ISO 2553 por unión
 | U17 | w 4.0 (t = 2.80), ambos lados, DC | z4.0 (a2.8) ambos lados, continuo | junta a tope con barra de trancanil (FB/extrusion) o filete DC con barra; DC |
 | U18 | w 3.5 (t = 2.45), ambos lados, DC | z3.5 (a2.5) ambos lados, continuo | frentes de casilla: refuerzos 0.14 con DC en extremos (1.11.2) |
 | U19 | w 3.5 (t = 2.45), ambos lados, DC | z3.5 (a2.5) ambos lados, continuo | contorno continuo; soldaduras de tapon/ranura solo con aprobacion (1.11.5) |
-| U20 | w 5.5 (t = 3.85), ambos lados, DC | z5.5 (a3.9) ambos lados, continuo | w >= 8 mm (calculado en [1]) |
+| U20 | w 8 (t = 5.6), ambos lados, DC | z8 (a5.6) ambos lados, continuo | w >= 8 mm adoptado (tension de garganta 33 <= 36 N/mm2 con base 150 mm; informe 10.3); el minimo de la formula (5,5 mm) no alcanza |
 | U21 | full penetration | V (ISO 9692-3) / doble V |  |
 | U22 | full penetration | V (ISO 9692-3) / doble V |  |
 | U23 | full penetration | V (ISO 9692-3) / doble V |  |
@@ -110,6 +113,7 @@ VERTICAL
 # 5. Límites
 
 - La Parte 3 de la regla no da dimensiones de ranura para juntas a tope: se usa ISO 9692-3 / AWS D3.7 [NV].
+- **Preparación de ranura típica [NV; ISO 9692-3 / AWS D3.7]** para U21 a U24 (juntas a tope de penetración completa): ranura en V simple de 60° de ángulo incluido, talón de 2 mm y abertura de raíz de 2 a 3 mm para chapas de 6 a 8 mm; doble V (60°/60°, talón 2 mm) para espesores mayores; contra-soldadura de raíz con TIG. Son valores usuales del oficio, no de la regla.
 - Parámetros de soldadura (corriente, tensión, alambre) [NV]; cáncamo de izado [EST] fuera de la regla.
 - Las uniones de zonas con espesores > 8 mm dependen del catálogo de chapa, aún no cotizado [NV].
 - El cuaderno es de propuesta; los detalles son esquemáticos [PH] y no reemplazan la especificación de procedimiento de soldadura (WPS) del astillero.

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.2634259257
+2461384.274826389
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.2634259257
+2461384.274826389
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{FA3C63AD-7981-4943-A5E0-137596563831}
+{A08EEBB9-5857-4596-B5E4-93B50962D125}
   9
 $VERSIONGUID
   2
-{4701A56A-5B84-4052-A048-A65416063E12}
+{095AFDED-4EC5-420B-846A-4B648E446148}
   9
 $EXTNAMES
 290
@@ -5865,7 +5865,7 @@ AcDbText
  40
 2.2
   1
-Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, v14.1)
+Lancha de prácticos 8+3 · 21 kn · 300 MN — C3 Diseño de la estructura (ABS HSC 2013 Part 3, C3 v14.2)
  11
 406.0
  21
@@ -13383,7 +13383,7 @@ AcDbText
  40
 1.9
   1
-tensión de garganta 33 ≤ 36 N/mm² con base 150 mm y w ≥ 8 mm [A4-186]
+tensión de garganta 33 ≤ 36 N/mm² con base 150 mm y w ≥ 8 mm (informe 10.3)
  11
 292.0
  21
@@ -15849,7 +15849,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T06:19:20.176884+00:00
+1.4.5 @ 2026-12-09T06:35:45.295532+00:00
   0
 VISUALSTYLE
   5
@@ -16561,7 +16561,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T06:19:20.189372+00:00
+1.4.5 @ 2026-12-09T06:35:45.304896+00:00
   0
 ENDSEC
   0

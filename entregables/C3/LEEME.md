@@ -1,6 +1,6 @@
 # Entregable C3 – Diseño de la Estructura (independiente de C0, C1 y C2)
 
-Estado: propuesta preliminar para la alumna. Regla ABS HSC 2013 Part 3; valores canónicos v14.1 de A4-188 (n_cg 2,496 g, servicio costero) con las correcciones v14.2 de A4-189 (ratificada por A3-210) sobre la base C0 v14 (motor D16 MH real, ejes paralelos, túnel parcial). Carátula y rótulos con [completar].
+Estado: propuesta preliminar para la alumna. Regla ABS HSC 2013 Part 3; resultados canónicos C3 v14.2 (n_cg 2,496 g, servicio costero) sobre la base C0 v14, C1 v14 y C2 v14 (motor D16 MH real, ejes paralelos, túnel parcial). Carátula y rótulos con [completar].
 
 | Carpeta | Contenido |
 |---|---|
@@ -8,7 +8,7 @@ Estado: propuesta preliminar para la alumna. Regla ABS HSC 2013 Part 3; valores 
 | `planos/` | `C3_01` plan de fondo (A1 1:30), `C3_02` plan de cubierta (A1 1:30), `C3_03` sección #14 (A2 1:20), `C3_04` sección #30 (A2 1:20), `C3_05` mamparo BH3 #20 (A2 1:20), `C3_07` detalles de soldadura (A2 1:1): cada uno en `.dxf` (AutoCAD, capas `C3-*`), `.pdf` y `.png` |
 | `cuaderno_soldadura/` | `cuaderno_uniones_C3.docx/.pdf/.md` (informe del cuaderno), `cuaderno_uniones_C3.csv` (U1–U24) |
 | `modelo/normativa_adjunta/` | texto de la regla ABS HSC 2013 (`ABS_HSC_estructura.txt`) |
-| `modelo/datos/` | resultados canónicos de A4 (`c3_salida`, v14.1) y del A3 (arreglo, plano de túnel de referencia) |
+| `modelo/datos/` | resultados canónicos de cálculo (v14.2, copia de la ruta de cálculo del proyecto) y plano de túnel de referencia; no es autocontenido: los programas se ejecutan desde el proyecto |
 | `modelo/programas/` | copia de los programas de A4 (`c3_*.py`); se ejecutan desde `calculos/agente4/` |
 | `modelo/fuentes_adjuntas/` | fichas F55–F60 y F62 |
 | `scripts/` | generadores de planos e informe |

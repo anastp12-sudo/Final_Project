@@ -4,6 +4,7 @@ Datos: A4 c3_salida v14.1 y casco.py (A3, solo lectura). Vista HACIA PROA (estri
 import os, sys, math
 sys.path.insert(0, os.path.dirname(__file__))
 from c3_comun import *
+from c3_uniones import marca, junta, tabla_marcas, perfil_tipo, lerp
 MM = 1000.0
 def P(y, z): return (y * MM, z * MM)
 
@@ -89,7 +90,20 @@ def fila_sec(csvname, clases):
             if r['miembro'] == c: out.append(r)
     return rows
 
-def resumen_sec(csvname):
+def luz_corta(miembro, l_mm, zona):
+    l = f"{int(l_mm)} mm"; m = miembro.lower()
+    if m.startswith('chapa'): return 'lado menor s (separación de refuerzos)'
+    if m.startswith('long. fondo'): return f'cuadernas, ℓ {l}'
+    if m.startswith('long. costado'): return f'cuadernas, ℓ {l}'
+    if m.startswith('long. cubierta'): return f'cuadernas o baos, ℓ {l}'
+    if m.startswith('varenga'): return f'vagras de fondo y 0,65/1,55, ℓ {l}'
+    if m.startswith('vagra'): return f'cuadernas (BU en {zona}), ℓ {l}'
+    if m.startswith('cuaderna'): return f'pantoque y trancanil/bao, ℓ {l}'
+    if m.startswith('bao lateral'): return f'costado y vagra cub. y 1,6, ℓ {l}'
+    if m.startswith('bao central'): return f'vagras cub. y ±1,6, sin puntales, ℓ {l}'
+    return ''
+
+def resumen_sec(csvname, zonaid=''):
     rows = rd(os.path.join(A4, csvname)); out = []
     for r in rows:
         det = r['verificacion_y_miembro_que_fija_la_luz']
@@ -98,8 +112,47 @@ def resumen_sec(csvname):
         if m: fija = m.group(1)
         m2 = re.search(r'SM_req ([\d.]+) <= SM_prov ([\d.]+)', det)
         req = f"{r['requerido']}"; prov = (m2.group(2) + ' cm3') if m2 else ''
-        out.append((r['miembro'], r['adoptado'], req, prov, r['margen'], r['s_mm'] + '/' + r['l_mm'], fija.split('(')[0].strip()[:46]))
+        out.append((r['miembro'], r['adoptado'], req, prov, r['margen'], r['s_mm'] + '/' + r['l_mm'], luz_corta(r['miembro'], r['l_mm'], zonaid)))
     return out
+
+def uniones_seccion(h, x, sec, cx, perf):
+    """consigna 8: uniones del enchapado (juntas a tope de chapas) y de los miembros, con marcas J, espesores de chapa por tramo y perfil tipo acotado"""
+    S = h.S; f = forro(h, x, 1); k, c_, d, m = f['k'], f['c'], f['d'], f['m']
+    nfd = unit(k, c_)[0]; nfd = (-nfd[1], nfd[0])
+    if nfd[1] < 0: nfd = (-nfd[0], -nfd[1])           # normal al fondo, hacia arriba (interior)
+    nco = unit(c_, d)[0]; nco = (-nco[1], nco[0])
+    if nco[0] > 0: nco = (-nco[0], -nco[1])           # normal al costado, hacia el interior
+    ncu = (0, -1)
+    t = lambda v: fm(float(v))
+    # J1 junta a tope de fondo, J2 pantoque, J3 junta a tope de costado, J4 trancanil, J5 junta a tope de cubierta
+    p1 = lerp(k, c_, 0.62); junta(h, p1, None, nfd); marca(h, p1, 1, (140, 560))
+    marca(h, c_, 2, (-330, 250))
+    p3 = lerp(c_, d, 0.55); junta(h, p3, None, nco); marca(h, p3, 3, (-520, 80))
+    marca(h, d, 4, (-300, -300))
+    p5 = lerp(d, m, 0.55); junta(h, p5, None, ncu); marca(h, p5, 5, (0, -330))
+    # J6 longitudinal a forro, J7 varenga a forro, J8 cuaderna a forro, J9 bao a cubierta, J10 vagra/quillote a forro
+    y6 = 0.9; marca(h, P(y6, base_pos(x, y6)), 6, (130, 640 if sec == 'S1' else 520))
+    y7 = 1.3 if sec == 'S1' else 1.15; marca(h, P(y7, base_pos(x, y7)), 7, (-90, 820 if sec == 'S1' else 700))
+    marca(h, lerp(c_, d, 0.2), 8, (-420, 160))
+    y9 = 2.3; marca(h, P(y9, zd(x) + cb(x) * (1 - y9 / hd(x))), 9, (0, -300))
+    marca(h, k, 10, (0, 330))
+    # espesores de chapa por tramo [mm] (fuera del casco, borde izquierdo)
+    f2 = forro(h, x, -1)
+    h.text((f2['k'][0] - 1900, f2['k'][1] - 150), f"chapa de fondo t = {t(perf['tf'])} mm (junta J1 a tope, penetración completa)", 2.0, 'C3-COTAS')
+    h.text(((f2['c'][0] + f2['d'][0]) / 2 - 2150, (f2['c'][1] + f2['d'][1]) / 2), f"chapa de costado t = {t(perf['tc'])} mm (J3)", 2.0, 'C3-COTAS')
+    h.text((f2['m'][0] - 3700, f2['d'][1] + 220), f"chapa de cubierta t = {t(perf['tcu'])} mm (J5)", 2.0, 'C3-COTAS')
+    filas = [(1, 'junta a tope de chapa de fondo (juntas long. y transv.)', 'U21', 'D8'),
+             (2, 'pantoque: unión fondo-costado', 'U22', 'D8'),
+             (3, 'junta a tope de chapa de costado', 'U21', 'D8'),
+             (4, 'trancanil: cubierta-costado', 'U17', 'D9'),
+             (5, 'junta a tope de chapa de cubierta', 'U21', 'D8'),
+             (6, 'longitudinal de fondo a forro', 'U2' if sec == 'S1' else 'U1', 'D1'),
+             (7, 'varenga (piso) a forro', 'U4' if sec == 'S1' else 'U5', 'D2'),
+             (8, 'cuaderna de costado a forro', 'U10', 'D1'),
+             (9, 'bao a cubierta (interior)', 'U11', 'D6'),
+             (10, 'vagra de fondo / quillote a forro', 'U6', 'D2')]
+    tabla_marcas(h, -6500, 6500, filas, 'UNIONES DEL ENCHAPADO Y DE LOS MIEMBROS (marcas J en la sección; detalles D en C3_07; w en mm, a = 0,7 w)')
+    perfil_tipo(h, -5200, 3700, perf['long_fondo'], 'long. de fondo', 3.0)
 
 def seccion_S(nombre, x, sec, cuaderna, zonaid):
     S = 20; W, H = 594, 420
@@ -231,7 +284,7 @@ def seccion_S(nombre, x, sec, cuaderna, zonaid):
     h.text((cx + hc(x) * MM + 60, zc(x) * MM - 110), f"pantoque z {fm(zc(x)*1000)}", 2.0, 'C3-COTAS')
     h.text((cx + 60, zk(x) * MM - 110), f"quilla z {fm(zk(x)*1000)}", 2.0, 'C3-COTAS')
     h.text((cx + hd(x) * MM + 60, zd(x) * MM + 90), f"trancanil z {fm(zd(x)*1000)}", 2.0, 'C3-COTAS')
-    # flecha de proa
+    uniones_seccion(h, x, sec, cx, perf)
     return h, perf, cx
 
 def anotar_S1(h, perf, cx, x, sec):
@@ -259,14 +312,14 @@ def dibuja_S1():
         f"bao central {perf['baoc']} (ℓ 3 200) · long. cubierta {perf['long_cubierta']} c/400",
         'vagras de bancada y ±650 / ±1 550: alma 8 + ala 100x10 (h 324 / 178) sobre BU #12–#18',
         'vagras de cubierta y ±1 600 T300x8+100x12 (BH2–BH3) · vagras de escotilla y 0,45/1,75 T200x6+80x8',
-        'viga de izado desmontable I224 (alma 200x6 + 2 alas 80x12) · cáncamo SWL ≥ 2,5 t = 24,5 kN; 55,1 kN de cálculo [A4-186]',
-        'varenga E3 interrumpida (trazos) bajo el cárter entre y 0,65 y 1,65 (huelgo ≥ 50 mm, A3-205)',
+        'viga de izado desmontable I224 (alma 200x6 + 2 alas 80x12) · cáncamo SWL ≥ 2,5 t = 24,5 kN; 55,1 kN de cálculo',
+        'varenga E3 interrumpida (trazos) bajo el cárter entre y 0,65 y 1,65 (huelgo ≥ 50 mm)',
     ]
     ytxt = 6400
     h.text((900, 7150), 'S1 — SALA DE MÁQUINAS · CUADERNA #14 (BU) · x = 7,00 m · zona E3 · VISTA HACIA PROA', 3.4, 'C3-TEXTO')
     for i, t in enumerate(ref): h.text((900, 6700 - i * 2.9 * S * 1.0), t, 2.2, 'C3-TEXTO')
-    rows = resumen_sec('../../../calculos/agente4/c3_salida/c3_abs_seccion_S1.csv') if False else resumen_sec('c3_abs_seccion_S1.csv')
-    yb = tabla_derecha(h, rows, 900, 4300, 'Verificación ABS HSC 2013 Part 3 en #14 (A4-186/188)')
+    rows = resumen_sec('../../../calculos/agente4/c3_salida/c3_abs_seccion_S1.csv') if False else resumen_sec('c3_abs_seccion_S1.csv', 'E3')
+    yb = tabla_derecha(h, rows, 900, 4300, 'Verificación ABS HSC 2013 Part 3 en #14')
     h.simbologia(900, yb - 5 * S, ['—— forro (chapa), línea gruesa', 'perfiles T/L/FB a escala real (1:20)', '- - - elemento interrumpido / desmontable / proyección', 'ⓝ marcas: ver tabla; cotas en mm', 'DC = doble continuo (ver cuaderno de soldadura)', 'Vista hacia proa: estribor a la derecha'], w=95)
     h.text((-6500, -1330), 'Soldadura: filete DC w 3,5 mm (a 2,5) salvo bancada w 5,5 (a 3,85), U8 · ver C3_07 y cuaderno', 2.0, 'C3-SOLDADURA')
     h.guardar(os.path.join(OUT_PL, 'C3_03_seccion_S1_sala_de_maquinas_cuaderna14'))
@@ -286,8 +339,8 @@ def dibuja_S2():
     ]
     h.text((900, 7150), 'S2 — ZONA DE PROA / SLAMMING · CUADERNA #30 · x = 15,00 m · zona E5a · VISTA HACIA PROA', 3.4, 'C3-TEXTO')
     for i, t in enumerate(ref): h.text((900, 6700 - i * 2.9 * S), t, 2.2, 'C3-TEXTO')
-    rows = resumen_sec('c3_abs_seccion_S2.csv')
-    yb = tabla_derecha(h, rows, 900, 4800, 'Verificación ABS HSC 2013 Part 3 en #30 (A4-186/188)')
+    rows = resumen_sec('c3_abs_seccion_S2.csv', 'E5a')
+    yb = tabla_derecha(h, rows, 900, 4800, 'Verificación ABS HSC 2013 Part 3 en #30')
     h.simbologia(900, yb - 5 * S, ['—— forro (chapa), línea gruesa', 'perfiles T/L/FB a escala real (1:20)', '- - - elemento proyectado / estiba', 'cotas en mm', 'DC = doble continuo (cuaderno de soldadura)', 'Vista hacia proa: estribor a la derecha'], w=95)
     h.guardar(os.path.join(OUT_PL, 'C3_04_seccion_S2_proa_slamming_cuaderna30'))
     return h

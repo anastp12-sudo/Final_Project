@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Cuaderno de uniones por soldadura C3 (consigna 9): plano C3_07 (detalles tipicos, A2 1:2, dxf+pdf+png) y
-cuaderno_soldadura/cuaderno_uniones_C3.csv/.md (tabla U1-U24 de A4-170 con simbolo de la regla ABS 3-2-13 Fig. 1 y ISO 2553)."""
+cuaderno_soldadura/cuaderno_uniones_C3.csv/.md (tabla U1-U24 con simbolo de la regla ABS 3-2-13 Fig. 1 y ISO 2553)."""
 import os, sys, csv
 sys.path.insert(0, os.path.dirname(__file__))
 from c3_comun import *
@@ -138,7 +138,7 @@ def hoja():
     h.text((bx + 8, by + 45), 'pared de tanque 7 mm', 2.0, 'C3-TEXTO')
     simbolo(h, (bx + 3.5, by + 8), (ox + 85 * S, oy + 80 * S), 'z 4,5 (a 3,15) DC', 'prueba hidrostática', side='both')
     # ---- D11 orejeta de izado (U20)
-    ox, oy = c(2, 2, 'D11 · U20 · cáncamo/orejeta a ala de la viga de izado', ['fuera de la regla (3-2-13 Tabla 1 End Attachments 0,50 DC como cota)', 'tensión de garganta 33 ≤ 36 N/mm² con base 150 mm y w ≥ 8 mm [A4-186]'])
+    ox, oy = c(2, 2, 'D11 · U20 · cáncamo/orejeta a ala de la viga de izado', ['fuera de la regla (3-2-13 Tabla 1 End Attachments 0,50 DC como cota)', 'tensión de garganta 33 ≤ 36 N/mm² con base 150 mm y w ≥ 8 mm (informe 10.3)'])
     bx, by = ox + 60 * S, oy + 30 * S
     rect(h, bx - 60 * S + 15, by, bx + 60 * S - 15, by + 12)       # ala 80x12
     rect(h, bx - 4, by + 12, bx + 4, by + 62)
