@@ -104,7 +104,7 @@ for z in ZLEV + [T]:
     pts = [(float(a), float(b)) for a, b in zip(xx, yy) if not np.isnan(b)]
     if len(pts) < 3: continue
     hv.poly(pts, 'LINEAS_AGUA' if not dw else 'COTAS', lt='DASHDOT' if dw else None, lw=35 if dw else 18)
-    hv.text(pts[-1][0] + 0.12 if dw is False else pts[-1][0] + 0.12, pts[-1][1] + (0.05 if dw else 0.0), 'DWL' if dw else 'LA %.1f' % z, 1.5, 'TEXTO', 'L')
+    hv.text(pts[-1][0] + 0.12 if dw is False else pts[-1][0] + 0.12, pts[-1][1] + (-0.50 if dw else {1.0: -0.28, 1.5: -0.08, 2.0: 0.14, 2.5: 0.38}.get(z, 0.0)), 'DWL' if dw else 'LA %.1f' % z, 1.5, 'TEXTO', 'L')
 for y in YBUT:
     hv.line(-0.6, y, 21.0, y, 'BUTTOCKS', lw=9, lt='DASHED')
     hv.text(21.1, y - 0.05, 'B %.1f' % y, 1.5, 'TEXTO', 'L')

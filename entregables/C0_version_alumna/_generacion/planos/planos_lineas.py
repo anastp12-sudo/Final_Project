@@ -40,6 +40,8 @@ pv.poly([(x, float(c.zd(x))) for x in xs2], 'CASCO', lw=50)                    #
 pv.poly([(x, float(c.zd(x) + c.comb(x))) for x in xs2], 'CASCO', lt='DASHED', lw=18)  # cubierta en crujía
 pv.line(XA, float(c.zd(0)), c.x_transom(float(c.zk(0))), float(c.zk(0)), 'CASCO', lw=70)   # espejo
 pv.line(0, 0, 0, 0, 'CASCO')
+VT = tunel_v14()
+x_fin_t = dibuja_tunel_perfil(pv, VT); pv.text(1.0, 1.35, 'TÚNEL (vacío local, y = ±1,10)', 1.5, 'TEXTO', 'L')
 # línea base
 pv.line(-1.2, 0, 22.2, 0, 'EJES'); pv.text(22.3, -0.05, 'LÍNEA BASE (z = 0)', 1.8, 'TEXTO', 'L')
 # líneas de agua en perfil
@@ -89,6 +91,7 @@ hv.line(-1.2, 0, 22.2, 0, 'EJES'); hv.text(22.3, -0.05, 'CRUJÍA', 1.8, 'TEXTO',
 xsw = np.arange(XA, XT + 0.005, 0.05)
 hv.poly([(x, float(c.hd(x))) for x in xs2], 'CASCO', lw=60)  # trancanil
 hv.text(2.5, 3.08, 'TRANCANIL', 1.7, 'TEXTO', 'L')
+dibuja_tunel_planta(hv, VT, (1,)); hv.text(0.6, 0.45, 'TÚNEL', 1.4, 'TEXTO', 'L')
 hv.line(XA, float(c.hd(0)), XA, 0, 'CASCO', lw=60)            # espejo en cubierta
 hv.poly([(x, float(c.hc(x))) for x in xs2 if c.hc(x) > 0.003], 'CASCO', lt='DASHED', lw=35)
 hv.text(15.3, 1.5, 'LÍNEA DE PANTOQUE', 1.7, 'TEXTO', 'L')
@@ -101,7 +104,7 @@ for z in ZLEV + [T]:
     pts = [(float(a), float(b)) for a, b in zip(xx, yy) if not np.isnan(b)]
     if len(pts) < 3: continue
     hv.poly(pts, 'LINEAS_AGUA' if not dw else 'COTAS', lt='DASHDOT' if dw else None, lw=35 if dw else 18)
-    hv.text(pts[-1][0] + 0.12 if dw is False else pts[-1][0] + 0.12, pts[-1][1] + (0.05 if dw else 0.0), 'DWL' if dw else 'LA %.1f' % z, 1.5, 'TEXTO', 'L')
+    hv.text(pts[-1][0] + 0.12 if dw is False else pts[-1][0] + 0.12, pts[-1][1] + (-0.50 if dw else {1.0: -0.28, 1.5: -0.08, 2.0: 0.14, 2.5: 0.38}.get(z, 0.0)), 'DWL' if dw else 'LA %.1f' % z, 1.5, 'TEXTO', 'L')
 for y in YBUT:
     hv.line(-0.6, y, 21.0, y, 'BUTTOCKS', lw=9, lt='DASHED')
     hv.text(21.1, y - 0.05, 'B %.1f' % y, 1.5, 'TEXTO', 'L')
@@ -130,6 +133,9 @@ for x in list(range(0, 21)):
     sec = c.seccion(float(x)); sg = -1 if x < 10 else 1
     pts = [(sg * sec[0][0], sec[0][1]), (sg * sec[1][0], sec[1][1]), (sg * sec[2][0], sec[2][1]), (0, sec[3][1])]
     bv.poly(pts, 'CASCO' if x % 2 == 0 else 'CUADERNAS', lw=25 if x % 2 == 0 else 13)
+    if x <= 6:
+        q = VT.CT.vacio_poly(float(x), sg)
+        if len(q) > 2: bv.poly([(float(a), float(b)) for a, b in q], 'TUNEL', close=True, lw=25)
     if x % 4 == 0:
         bv.text(sg * (sec[2][0] + 0.05), sec[2][1] + 0.05 + 0.2 * ((x // 4) % 2) + (0.22 if x >= 36 else 0), '#%d' % (2 * x), 1.5, 'TEXTO', 'C')
 bv.text(-1.6, 4.0, 'ESTACIONES #0 a #18 (popa)', 1.8, 'TEXTO', 'C')
@@ -169,16 +175,16 @@ dx, dy = 245, 100
 paper_rect(msp, dx, dy, dx + 196, dy + 54, 'TABLA', 25)
 paper(msp, dx + 3, dy + 48, 'DATOS DE FORMA (referencia T = 0,980 m, mar 1,025, asiento 0: no es condición de carga)', 2.6, 'TEXTO')
 datos = ['LOA 21,00 m   Lw = Lpp 19,50 m   B 6,00 m   D 2,45 m   T 0,98 m',
-         'Hidrostática de referencia T 0,980 m: 34,55 t (33,71 m3)  CB 0,335  CP 0,712  CM 0,471  CWP 0,726',
-         'LCB 8,345 m (0,428 Lw)  LCF 7,846 m  KB 0,686  BMt 3,755  KMt 4,441 m (sin asiento)',
-         'Condición de diseño (plena carga v13): 32,91 t, T 0,952 m en Lw/2 (asiento 7,3 cm por popa)',
-         'KMt de plena carga 4,39 m (4,52 m con asiento); KMt a T 0,98 m sin asiento: 4,441 m',
+         'Casco sin túnel, T 0,980 m: 34,55 t (33,71 m3)  CB 0,335  CP 0,712  CM 0,471  CWP 0,726 (offsets del casco sin cambio en v14)',
+         'Casco sin túnel: LCB 8,345 m (0,428 Lw)  LCF 7,846 m  KB 0,686  BMt 3,755  KMt 4,441 m (sin asiento)',
+         'Condición de diseño (plena carga v14): 34,40 t, T 0,974 m en Lw/2 (asiento 9,9 cm por popa)',
+         'Con el vacío del túnel (0,429 m3), T 0,98 m: 34,11 t, LCB 8,435 m, KB 0,687, BMt 3,803, KMt 4,490 m; plena carga: KMt 4,654 m (con asiento)',
          'TPC 0,764 t/cm   MTC 0,882 t·m/cm   Awp 74,5 m2   S mojada 82,0 m2',
-         'Deadrise 16 grados (espejo) / 20 (media nave); astilla de proa P1: 52 grados a 0,95 Lw y 62 en la roda; p_c 1,3 (A3-118)',
+         'Deadrise 16 grados (espejo) / 20 (media nave); astilla de proa P1: 52 grados a 0,95 Lw y 62 en la roda; p_c 1,3',
          'Ppp x = 0;  Ppr x = 19,50 m;  origen y = 0 en crujía; y positivo a estribor']
 for i, t in enumerate(datos):
     paper(msp, dx + 3, dy + 42 - 5.0 * i, t.replace('Z Ppp', 'Ppp'), 2.3, 'TEXTO')
-paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03, valores_finales_C0.md; A3-35, valores C0 FINAL v13).', 2.0, 'TEXTO')
+paper(msp, dx, dy - 6, 'Fuente: calculos/agente3 (casco.py, casco_params.json, salida_c03, valores_finales_C0.md; A3-187...197, valores C0 FINAL v14).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 10, 'Casco de forma preliminar C0: a refinar con Maxsurf (C1). Todas las cotas de líneas en m.', 2.0, 'TEXTO')
 paper(msp, dx, dy - 14, 'Casco de pantoques duros: 3 puntos por sección (quilla, pantoque, trancanil).', 2.0, 'TEXTO')
 paper(msp, dx, dy - 18, 'Offsets cada 0,5 m: offsets_semimangas.csv / offsets_puntos.csv (entregables/C0/modelo/).', 2.0, 'TEXTO')

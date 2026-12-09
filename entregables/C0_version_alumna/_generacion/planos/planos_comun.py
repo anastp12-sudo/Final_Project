@@ -33,10 +33,11 @@ CAPAS = {
     'TABLA':      (7, 18, 'Continuous'),
     'ESCALERAS':  (40, 35, 'Continuous'),
     'SEGURIDAD':  (2, 35, 'Continuous'),
+    'TUNEL':      (4, 50, 'Continuous'),
 }
 
 RGB = {'CASCO': (0, 0, 170), 'ESTRUCTURA': (160, 70, 0), 'EQUIPOS': (0, 120, 0), 'TANQUES': (0, 110, 175), 'COTAS': (200, 0, 0),
-       'PERSONAS': (190, 0, 190), 'ESCALERAS': (120, 85, 0), 'SEGURIDAD': (190, 0, 90), 'LINEAS_AGUA': (0, 130, 60), 'BUTTOCKS': (210, 40, 40),
+       'PERSONAS': (190, 0, 190), 'ESCALERAS': (120, 85, 0), 'SEGURIDAD': (190, 0, 90), 'TUNEL': (0, 150, 150), 'LINEAS_AGUA': (0, 130, 60), 'BUTTOCKS': (210, 40, 40),
        'EJES': (110, 110, 110), 'CUADERNAS': (150, 150, 150)}
 
 def nuevo_doc():
@@ -115,7 +116,7 @@ def marco(msp, W, H, borde=10):
     paper_rect(msp, 0, 0, W, H, 'MARCO', 25)
     paper_rect(msp, borde, borde, W - 5, H - 5, 'MARCO', 70)
 
-def rotulo(msp, x1, y0, titulo, subt, num, escala='1:50', rev='v13 (C0 FINAL)', fecha='2026-12-06', w=180, h=62, hoja=''):
+def rotulo(msp, x1, y0, titulo, subt, num, escala='1:50', rev='v14 (C0 FINAL)', fecha='2026-12-09', w=180, h=62, hoja=''):
     """Rótulo con esquina inferior derecha en (x1, y0)."""
     x0 = x1 - w; y1 = y0 + h
     paper_rect(msp, x0, y0, x1, y1, 'MARCO', 50)
@@ -251,3 +252,32 @@ def triangulo_nivel(v, a, b, txt, h=2.0, lado=1):
 
 def zig(cs, arr):
     return np.interp(arr, cs[0], cs[1])
+
+# ------------------------------------------------------------------ tunel de helice v14 (vacio local restado del casco; calculos/agente3/c0_v14.py, solo lectura)
+def tunel_v14():
+    """Devuelve (CT, parametros). Importa c0_v14 sin escribir bytecode en calculos/."""
+    sys.dont_write_bytecode = True
+    import c0_v14 as V
+    return V
+
+def dibuja_tunel_perfil(v, V, lado_y=None):
+    """Perfil longitudinal: techo (cielo) del tunel en y = 1,10 (linea llena), tramo plano hasta x_full y rampa a alfa 12 gr hasta que corta el fondo;
+    disco de helice D 1,00 (linea de trazos) en x 1,30."""
+    t = V.CT.tun
+    xs_ = np.arange(t.x0, V.CT.x_fin() + 0.001, 0.02)
+    v.poly([(float(x), float(t.crown_z(x))) for x in xs_], 'TUNEL', lw=50)
+    zh = V.HUB
+    v.line(V.X_HUB, zh - V.D_PROP / 2, V.X_HUB, zh + V.D_PROP / 2, 'EQUIPOS', lw=90)
+    return float(xs_[-1])
+
+def dibuja_tunel_planta(v, V, lados=(1, -1)):
+    """Planta: contorno del vacio del tunel en el fondo (y_min e y_max de cada seccion), ambas bandas."""
+    CT_ = V.CT; xs_ = np.arange(CT_.tun.x0, CT_.x_fin(), 0.05)
+    for lado in lados:
+        lo, hi = [], []
+        for x in xs_:
+            q = CT_.vacio_poly(float(x), lado)
+            if len(q) < 3: continue
+            lo.append((float(x), float(q[:, 0].min()))); hi.append((float(x), float(q[:, 0].max())))
+        pts = lo + hi[::-1]
+        if len(pts) > 3: v.poly(pts, 'TUNEL', close=True, lw=35)

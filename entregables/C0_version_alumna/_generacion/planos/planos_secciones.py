@@ -22,7 +22,7 @@ def corte(px, py, x, titulo, sub):
         v.poly([(0, zk), (sg * hc, zc), (sg * hd, zd), (0, zcen)], 'CASCO', lw=70)
         v.line(sg * hd, zd, sg * (hd + 0.275), zd - 0.2, 'ESTRUCTURA', lt='DASHED', lw=25)
     v.line(-3.4, 0, 3.4, 0, 'EJES'); v.text(3.45, -0.05, 'LB z=0', 1.4, 'TEXTO', 'L')
-    v.line(-3.4, T, 3.4, T, 'COTAS', lt='DASHDOT', lw=25); v.text(3.45, T - 0.05, 'FD ref. 0,98 (T dis. 0,952)', 1.4, 'TEXTO', 'L')
+    v.line(-3.4, T, 3.4, T, 'COTAS', lt='DASHDOT', lw=25); v.text(3.45, T - 0.05, 'FD ref. 0,98 (T dis. 0,974)', 1.4, 'TEXTO', 'L')
     v.line(0, -0.3, 0, 8.0, 'EJES')
     # cabina
     yi = 1.5; ye = 1.6
@@ -42,7 +42,7 @@ A, hd, zd, zk = corte(100, 235, xa, 'CORTE A-A  (x = 8,2 m, mirando a proa)', 'E
 A.line(-2.9, 0.7, 2.9, 0.7, 'ESTRUCTURA', lw=50)
 for m in d['sala_maquinas']['motores']:
     A.rect(m['y0'], m['z0'], m['y1'], m['z1'], 'EQUIPOS', lw=50)
-    A.text((m['y0'] + m['y1']) / 2, (m['z0'] + m['z1']) / 2, 'MOTOR 551 kW', 1.2, 'TEXTO', 'C'); A.text((m['y0'] + m['y1']) / 2, m['z0'] + 0.1, 'caja base z 0,70', 0.9, 'TEXTO', 'C')
+    A.text((m['y0'] + m['y1']) / 2, (m['z0'] + m['z1']) / 2, 'D16 MH 551 kW', 1.2, 'TEXTO', 'C'); A.text((m['y0'] + m['y1']) / 2, m['z0'] + 0.1, 'caja base z 0,73', 0.9, 'TEXTO', 'C')
 A.text(0, 0.8, 'pasillo 1 100', 1.3, 'COTAS', 'C'); cota_h(A, -0.55, 0.55, 0.7, '1 100', 0.0)
 A.rect(-0.3, 0.9, 0.3, 1.0, 'ESCALERAS', lt='DASHED', lw=25); A.text(0, 1.1, 'ESC_SM (peldaño)', 1.1, 'ESCALERAS', 'C'); A.rect(-0.35, ZC - 0.05, 0.35, ZC, 'ESCALERAS', lw=25); A.text(0, ZC - 0.25, 'abertura ESC_SM', 1.0, 'ESCALERAS', 'C')
 A.rect(-0.35, ZC, 0.35, ZC + 0.02, 'SEGURIDAD', lw=50)
@@ -98,7 +98,7 @@ notas = ['NOTAS', '1. Cortes mirando a proa; y + estribor, z desde la línea bas
          '3. Puertas 0,70 x 1,95 m, abren hacia afuera (ruta de evacuación). Cabina: altura neta 2,00 m >= 1,98 m (4.6.2.8); pasillos = puertas = 700 mm.',
          '4. ESC_SM: 51,3 grados, 10 contrahuellas de 0,225 m, huella 0,18 m, g+2h = 0,630 m; ESC_ALOJ: 59,3 grados; pasamanos 0,95 m a ambos lados.',
          '5. Alojamiento E4: cuchetas 2,00 x 0,75 m; altura neta del pasillo 2,001 m; tanques de agua bajo cuchetas; cocina (estribor) y toilette (babor) en x 12,5-13,9 m, a proa de este corte (A3-104); sin motores ni combustible debajo (4.8.3).',
-         '6. Planos de referencia: C0-AG-01 (arreglo general). Valores canónicos C0 FINAL v13 (Δ plena carga 32,91 t, T 0,952 m; casco p_c 1,3; motor-reductor en caja con base z 0,70 m, A3-88).']
+         '6. Planos de referencia: C0-AG-01 (arreglo general). Valores canónicos C0 FINAL v14 (Δ plena carga 34,40 t, T 0,974 m; casco p_c 1,3; motor D16 MH + ZF 2050 A en caja con base z 0,729 m, ejes paralelos y = ±1,10; A3-192).']
 for i, t in enumerate(notas): paper(msp, 40, 70 - 5.5 * i, t, 2.4 if i else 3.2, 'TEXTO')
 barra_escala(msp, 40, 22)
 rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Cortes transversales', 'Cortes A-A (sala de máquinas / cabina), B-B (cabina) y C-C (alojamiento)', 'C0-AG-02', hoja='Hoja 1/1', w=190)

@@ -51,13 +51,22 @@ def parse_perfil(s):
 LAYERS = {'C3-CASCO': (0, 0, 0), 'C3-CUADERNAS': (0, 110, 50), 'C3-LONGITUDINALES': (0, 90, 160), 'C3-VARENGAS-VAGRAS': (190, 30, 30), 'C3-MAMPAROS': (110, 40, 150),
           'C3-BANCADAS': (200, 90, 0), 'C3-TUNEL': (120, 80, 20), 'C3-EQUIPOS': (110, 110, 110), 'C3-COTAS': (20, 20, 20), 'C3-TEXTO': (0, 0, 0), 'C3-SIMBOLOS': (0, 0, 0),
           'C3-NIVELES': (90, 90, 90), 'C3-EJES': (160, 0, 0), 'C3-SOLDADURA': (170, 60, 0), 'C3-ROTULO': (0, 0, 0), 'C3-NUMERACION': (0, 110, 50), 'C3-TANQUES': (0, 120, 160)}
+def aci_cercano(rgb):
+    """indice ACI (10..249) mas cercano al RGB pedido (el render de ezdxf aclara los true_color de capa)"""
+    if sum(rgb) < 40: return 7
+    best, bd = 7, 1e9
+    for i in range(10, 250):
+        r, g, b = ezdxf.colors.DXF_DEFAULT_COLORS[i] >> 16 & 255, ezdxf.colors.DXF_DEFAULT_COLORS[i] >> 8 & 255, ezdxf.colors.DXF_DEFAULT_COLORS[i] & 255
+        d = (r - rgb[0]) ** 2 + (g - rgb[1]) ** 2 + (b - rgb[2]) ** 2
+        if d < bd: best, bd = i, d
+    return best
 class Hoja:
     """Hoja de dibujo en espacio modelo (mm reales). Hoja de W x H mm de papel a escala 1:S: el marco se dibuja en coordenadas modelo.
     p(x,y): coordenadas de dibujo (mm modelo). Origen de la hoja = (ox, oy) (esquina inferior izquierda del marco)."""
     def __init__(s, nombre, W, H, S, titulo, plano_id, ox=0.0, oy=0.0):
         s.nombre, s.W, s.H, s.S, s.ox, s.oy = nombre, W, H, S, ox, oy
         s.doc = ezdxf.new('R2010', setup=True); s.doc.units = 4; s.ms = s.doc.modelspace()
-        for k, c in LAYERS.items(): s.doc.layers.add(k, true_color=ezdxf.colors.rgb2int(c))
+        for k, c in LAYERS.items(): s.doc.layers.add(k, color=aci_cercano(c))
         for k in ('C3-EJES', 'C3-NIVELES'): s.doc.layers.get(k).dxf.linetype = 'CENTER' if k == 'C3-EJES' else 'DASHED'
         s.titulo, s.plano_id = titulo, plano_id
     # papel -> modelo
@@ -144,10 +153,10 @@ class Hoja:
         t(2, 0.375, f'Plano {s.plano_id} · Escala 1:{s.S} · Hoja {s.nombre} · unidades: mm', 2.3)
         t(2, 0.125, 'Alumna: [completar] · Docente: [completar] · Fecha: [completar]', 2.2)
         t(102, 0.125, 'Al 5083-H116 chapas · 6082-T6 perfiles · n_cg 2,496 g', 2.0)
-        sx = x0 + 104 * S; sy = y0 + 0.40 * hh
+        sx = x0 + 112 * S; sy = y0 + 0.285 * hh
         s.poly([(sx, sy), (sx + 50 * S, sy)], 'C3-ROTULO')
         for k in range(0, 6): s.line((sx + 10 * k * S, sy), (sx + 10 * k * S, sy + 2.5 * S), 'C3-ROTULO')
-        s.text((sx - 1 * S, sy + 5 * S), '0', 2, 'C3-ROTULO', 'C'); s.text((sx + 50 * S, sy + 5 * S), f'{50 * s.S / 1000:g} m (50 mm de papel)', 2, 'C3-ROTULO', 'L')
+        s.text((sx - 1 * S, sy + 5 * S), '0', 2, 'C3-ROTULO', 'C'); s.text((sx + 50 * S, sy + 5 * S), f"{50 * s.S / 1000:g} m".replace('.', ','), 2, 'C3-ROTULO', 'L')
     def simbologia(s, x, y, items, w=95):
         S = s.S; hh = (len(items) + 1.6) * 3.6
         s.poly([(x, y), (x + w * S, y), (x + w * S, y - hh * S), (x, y - hh * S)], 'C3-SIMBOLOS', True)

@@ -1,0 +1,6 @@
+caso,n_cg,p_fondo_kPa,fondo_E1,fondo_E3,fondo_E5b,fondo_E6,costado_E3,costado_E4,costado_E5a,cubierta_E3,varenga_E3,casco_modelado_t,delta_t
+"v14 minimo regla (Riverine) 1,42 g",1.424,81.2,6,7,7,10,7,8,8,6,T160x6+100x5,8.831,+0.000
+"Riverine con L/12 (1,71 g)",1.712,90.8,6,7,8,10,7,8,8,6,T140x8+120x5,8.999,+0.168
+"2,00 g",2.000,100.5,7,7,8,12,7,8,8,6,T180x8+50x8,9.181,+0.350
+"COSTERO h 2,5 m (BASE v14.1)",2.496,117.1,7,8,10,12,7,8,8,6,T180x8+100x5,9.513,+0.682
+tope regla (alta velocidad),2.679,123.2,7,8,10,12,7,8,8,6,T200x8+80x5,9.631,+0.800

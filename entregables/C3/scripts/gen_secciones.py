@@ -98,12 +98,12 @@ def resumen_sec(csvname):
         if m: fija = m.group(1)
         m2 = re.search(r'SM_req ([\d.]+) <= SM_prov ([\d.]+)', det)
         req = f"{r['requerido']}"; prov = (m2.group(2) + ' cm3') if m2 else ''
-        out.append((r['miembro'], r['adoptado'], req, prov, r['margen'], r['s_mm'] + '/' + r['l_mm'], fija[:58]))
+        out.append((r['miembro'], r['adoptado'], req, prov, r['margen'], r['s_mm'] + '/' + r['l_mm'], fija.split('(')[0].strip()[:46]))
     return out
 
 def seccion_S(nombre, x, sec, cuaderna, zonaid):
     S = 20; W, H = 594, 420
-    h = Hoja('A2', W, H, S, f"Sección típica {sec} — cuaderna #{cuaderna} (x = {fm(x,2)} m), vista hacia proa (estribor a la derecha)", f'C3_0{3 if sec=="S1" else 4}', ox=-6800, oy=-1500)
+    h = Hoja('A2', W, H, S, f"Sección típica {sec} — cuaderna #{cuaderna} (x {fm(x,2)} m) — vista hacia proa", f'C3_0{3 if sec=="S1" else 4}', ox=-6800, oy=-1500)
     h.marco()
     cx = -2900
     # desplazamiento: el dibujo se centra en cx: usamos funcion local
@@ -244,7 +244,7 @@ def tabla_derecha(h, rows, x0, y0, titulo):
     S = h.S
     h.text((x0, y0 + 6 * S), titulo, 2.8, 'C3-TEXTO')
     enc = ['Miembro', 'Escantillón', 'Requerido', 'Provisto', 'Margen', 's / ℓ [mm]', 'Miembro que fija la luz ℓ']
-    an = [40, 32, 24, 18, 13, 22, 82]
+    an = [38, 32, 22, 17, 12, 20, 60]
     return tabla_miembros(h, x0, y0, [list(r) for r in rows], enc, an, hh=1.9, dy=7.2)
 
 def dibuja_S1():
@@ -268,7 +268,7 @@ def dibuja_S1():
     rows = resumen_sec('../../../calculos/agente4/c3_salida/c3_abs_seccion_S1.csv') if False else resumen_sec('c3_abs_seccion_S1.csv')
     yb = tabla_derecha(h, rows, 900, 4300, 'Verificación ABS HSC 2013 Part 3 en #14 (A4-186/188)')
     h.simbologia(900, yb - 5 * S, ['—— forro (chapa), línea gruesa', 'perfiles T/L/FB a escala real (1:20)', '- - - elemento interrumpido / desmontable / proyección', 'ⓝ marcas: ver tabla; cotas en mm', 'DC = doble continuo (ver cuaderno de soldadura)', 'Vista hacia proa: estribor a la derecha'], w=95)
-    h.text((900, -1180), 'Soldadura: filete DC w 3,5 mm (a 2,5) salvo bancada w 5,5 (a 3,85), U8 · ver C3_07/C3_08 y cuaderno', 2.0, 'C3-SOLDADURA')
+    h.text((-6500, -1330), 'Soldadura: filete DC w 3,5 mm (a 2,5) salvo bancada w 5,5 (a 3,85), U8 · ver C3_07 y cuaderno', 2.0, 'C3-SOLDADURA')
     h.guardar(os.path.join(OUT_PL, 'C3_03_seccion_S1_sala_de_maquinas_cuaderna14'))
     return h
 

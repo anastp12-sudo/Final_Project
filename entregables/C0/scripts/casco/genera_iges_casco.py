@@ -1,4 +1,4 @@
-"""genera_iges_casco.py - Casco C0 v14 (sin tunel) y superficies del tunel como superficies NURBS (IGES 128) para Maxsurf + verificacion.
+"""genera_iges_casco.py - Casco C0 v14 (sin tunel: los offsets no cambian, A3-187) + 2 superficies del vacio del tunel (TUNEL_E/B) como superficies NURBS (IGES 128) para Maxsurf + verificacion.
 C0.  Fuente geometrica: calculos/agente3/casco.py + casco_params.json (solo lectura).
 Ejes: x desde Ppp (+proa), y a estribor, z desde linea base (+arriba), unidades m.
 Uso: python3 genera_iges_casco.py   (escribe modelo/casco/casco_C0_v14.igs y verificacion_iges_C0_v14.txt)
@@ -10,7 +10,7 @@ from scipy.optimize import brentq
 from scipy.spatial import cKDTree
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
-sys.path.insert(0, os.path.join(RAIZ, "calculos", "agente3"))
+sys.path.insert(0, os.path.join(RAIZ, "calculos", "agente3")); sys.dont_write_bytecode = True
 from casco import Casco            # noqa: E402
 import c08_iges as ig              # noqa: E402
 
@@ -124,6 +124,60 @@ def _params(s):
     return a
 
 
+# ------------------------------------------------------------------ superficies del tunel (vacio local, v14)
+NUM_RAYOS = 360    # puntos por seccion (v, lineal cerrado)
+NUM_X = 90         # secciones en x (u, cubico)
+
+
+def seccion_rayos(Q, M):
+    """Poligono convexo Q (n,2) -> M puntos por rayos de igual angulo desde el baricentro (parametrizacion continua en x)."""
+    c0 = Q.mean(axis=0); th = np.linspace(0, 2 * np.pi, M, endpoint=False)
+    d = np.c_[np.cos(th), np.sin(th)]; out = np.empty((M, 2))
+    a, b = Q, np.roll(Q, -1, axis=0); e = b - a
+    for k in range(M):
+        # c0 + t d = a + s e
+        den = d[k, 0] * (-e[:, 1]) - d[k, 1] * (-e[:, 0])
+        with np.errstate(divide="ignore", invalid="ignore"):
+            t = ((a[:, 0] - c0[0]) * (-e[:, 1]) - (a[:, 1] - c0[1]) * (-e[:, 0])) / den
+            sg = (d[k, 0] * (a[:, 1] - c0[1]) - d[k, 1] * (a[:, 0] - c0[0])) / den
+        ok = (t > 0) & (sg >= -1e-9) & (sg <= 1 + 1e-9)
+        out[k] = c0 + t[ok].min() * d[k]
+    return out
+
+
+def superficies_tunel():
+    """Vacio de cada tunel de helice como tubo B-spline (IGES 128): u = x (cubico, NUM_X secciones), v = contorno (lineal, cerrado).
+    Fuente: calculos/agente3/c0_v14.py (CascoTunel.vacio_poly). Normal hacia afuera del vacio (hacia el material del casco)."""
+    import c0_v14 as V
+    CT = V.CT; xf = CT.x_fin(); xs = np.linspace(CT.tun.x0, xf - 0.004, NUM_X)
+    sup = []
+    for lado, nm in ((+1, "TUNEL_E"), (-1, "TUNEL_B")):
+        P = np.empty((NUM_X, NUM_RAYOS + 1, 3))
+        for i, x in enumerate(xs):
+            Q = CT.vacio_poly(float(x), lado)
+            assert len(Q) >= 3, (x, lado)
+            R = seccion_rayos(Q, NUM_RAYOS); R = np.vstack([R, R[:1]])
+            P[i, :, 0] = x; P[i, :, 1:] = R
+        t = (xs - xs[0]) / (xs[-1] - xs[0])
+        sp = make_interp_spline(t, P.reshape(NUM_X, -1), k=3)
+        CPu = sp.c.reshape(len(sp.c), NUM_RAYOS + 1, 3)      # [u][v]
+        CP = np.transpose(CPu, (1, 0, 2)).copy()             # [v][u]
+        tv = np.linspace(0, 1, NUM_RAYOS + 1); V_ = np.r_[0.0, tv, 1.0]   # lineal sujeto: N+2 nudos (extremos repetidos)
+        s = dict(nombre=nm, color=4, p=3, q=1, U=sp.t, V=V_, CP=CP, curvas=None)
+        S_ = ig.Superficie(_params(s)); u = np.linspace(0.1, 0.9, 5); sg = 0
+        c0 = np.array([xs[NUM_X // 2], lado * CT.tun.y, CT.tun.centro_z(float(xs[NUM_X // 2]))])
+        for uu in u:
+            for vv in (0.2, 0.55, 0.8):
+                uq = S_.u0 + uu * (S_.u1 - S_.u0); vq = S_.v0 + vv * (S_.v1 - S_.v0); e = 1e-5
+                p0 = S_.eval(uq, vq)[0]; a_ = S_.eval(uq + e, vq)[0] - p0; b_ = S_.eval(uq, vq + e)[0] - p0
+                sg += np.sign(np.dot(np.cross(a_, b_), p0 - np.array([p0[0], c0[1], c0[2]])))
+        s["flip"] = sg < 0
+        if s["flip"]: s["CP"] = s["CP"][::-1].copy()
+        s["xs"] = xs; s["lado"] = lado
+        sup.append(s)
+    return CT, sup
+
+
 # ------------------------------------------------------------------ escritura IGES
 def _fmt(v, ent=False):
     return str(int(v)) if ent else "%.10E" % v
@@ -208,11 +262,12 @@ def recortar(tri, T):
     return np.array(out), np.array(seg)
 
 
-def verificar(c, g, sup):
+def verificar(c, g, sup, tun):
     L = []; pr = lambda s="": (L.append(s), print(s))
     sp = ig.leer(IGS); G_, ents, par = sp
     S = {ents[de]["nombre"]: ig.Superficie(par[de]) for de in ents if ents[de]["tipo"] == 128}
-    pr("VERIFICACION IGES casco_C0_v14.igs (relectura con calculos/agente3/c08_iges.py)")
+    ST = {n: S.pop(n) for n in [n for n in S if n.startswith("TUNEL")]}
+    pr("VERIFICACION IGES casco_C0_v14.igs (relectura con calculos/agente3/c08_iges.py): casco SIN tunel (10 superficies) + 2 superficies de tunel (vacio)")
     pr("Entidades 128 leidas: %d (%s)" % (len(S), ", ".join(S)))
     # --- secciones vs offsets
     nu, nv = 1600, 6
@@ -308,16 +363,32 @@ def verificar(c, g, sup):
             if d.max() > gap: gap, peor = d.max(), (n, i)
     pr("Cierre: %d aristas no degeneradas, cada una coincide con la arista de otra superficie; hueco max = %.3f mm (%s arista %d)" % (nb, 1e3 * gap, peor[0], peor[1]))
     pr("Casco cerrado y normales hacia afuera: V por divergencia con origen desplazado = %.3f m3 (invariante, dif. %.1e m3)" % (V2, V2 - V))
+    # --- tunel (vacio): secciones de la superficie releida contra vacio_poly de CascoTunel
+    CT = tun[0]; xs = tun[1][0]["xs"]; ex = []; Vt = {}
+    for n, Sg in ST.items():
+        lado = +1 if n.endswith("_E") else -1; A_s = []; A_r = []
+        for x in xs[::3]:
+            u = Sg.u0 + (x - xs[0]) / (xs[-1] - xs[0]) * (Sg.u1 - Sg.u0)
+            vv = np.linspace(Sg.v0, Sg.v1, 721); Q = Sg.eval(np.full_like(vv, u), vv)
+            assert abs(Q[:, 0].mean() - x) < 2e-4
+            y, z = Q[:, 1], Q[:, 2]; A_s.append(0.5 * abs(np.sum(y[:-1] * z[1:] - y[1:] * z[:-1])))
+            R = CT.vacio_poly(float(x), lado); yr, zr = R[:, 0], R[:, 1]; A_r.append(0.5 * abs(np.sum(yr * np.roll(zr, -1) - np.roll(yr, -1) * zr)))
+            d = seg_dist(Q[::6, 1:], np.vstack([R, R[:1]])); ex.append(d.max())
+        A_s = np.array(A_s); A_r = np.array(A_r); Vt[n] = (np.trapezoid(A_s, xs[::3]), np.trapezoid(A_r, xs[::3]))
+    pr("Tunel (vacio) vs CascoTunel.vacio_poly (c0_v14): %d secciones por tunel; desvio max punto->poligono = %.2f mm; V_IGES = %.4f / %.4f m3 (E / B) vs %.4f / %.4f m3 de la integral de vacio_poly (x %.2f a %.2f m); V de ambos = %.3f m3 (CascoTunel.volumen_vacio T 0,98: %.3f m3)" % (
+        len(xs[::3]), 1e3 * max(ex), Vt["TUNEL_E"][0], Vt["TUNEL_B"][0], Vt["TUNEL_E"][1], Vt["TUNEL_B"][1], xs[0], xs[-1], Vt["TUNEL_E"][0] + Vt["TUNEL_B"][0], CT.volumen_vacio(0.98, 0.0, 0.0)["V"]))
     pr("Criterios: error secciones < 10 mm: %s; V y S dentro de +-1 %%: %s; hueco < 1 mm: %s" % (
         "CUMPLE" if max(e_pt.max(), e_hd, es.max()) < 0.01 else "NO CUMPLE",
         "CUMPLE" if abs(V / h["V"] - 1) < .01 and abs(A_m / h["S"] - 1) < .01 else "NO CUMPLE",
         "CUMPLE" if gap < 1e-3 else "NO CUMPLE"))
+    pr("Tunel: desvio de secciones < 2 mm y V dentro de +-1 %% de la integral de referencia: %s" % ("CUMPLE" if max(ex) < 2e-3 and all(abs(a / b - 1) < .01 for a, b in Vt.values()) else "NO CUMPLE"))
     open(REP, "w", encoding="utf-8").write("\n".join(L) + "\n")
 
 
 if __name__ == "__main__":
     c = Casco(); g, sup = superficies(c)
+    tun = superficies_tunel()
     os.makedirs(OUT, exist_ok=True)
-    escribir(sup, IGS)
-    print("IGES:", IGS, [ (s["nombre"], "flip" if s.get("flip") else "") for s in sup])
-    verificar(c, g, sup)
+    escribir(sup + tun[1], IGS)
+    print("IGES:", IGS, [ (s["nombre"], "flip" if s.get("flip") else "") for s in sup + tun[1]])
+    verificar(c, g, sup, tun)

@@ -1,0 +1,110 @@
+clase,zona,x,mat,caso,p_kPa,s_mm,l_mm,sigma_a,req,adopt,prov,kg_m,nota
+chapa fondo,E1,0.0-2.0,5083-H116,slamming 3-2-2/1.1.2,117.1,313,500,125.0,6.56,7.0,,,"k 0.467; t_pres 6.56; 0,012s 3.76; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy"
+chapa costado,E1,0.0-2.0,5083-H116,hidrostatica 1.3.2,23.8,379,500,68.8,4.55,5.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 4.55; hidro 4.55; slam 4.55; fija: presion"
+chapa cubierta,E1,0.0-2.0,5083-H116,cubierta expuesta Tabla 3,11.4,400,500,75.0,4.80,5.0,,,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E1,0.0-2.0,5083-H116,slamming,117.1,313,500,81.2,9.41,T70x4+40x5,19.1,1.24,fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 3.91
+long. costado,E1,0.0-2.0,6082-T6,slamming,34.5,379,500,69.0,3.95,FB50x5,4.5,0.68,fija la luz: cuadernas 0.5 m; el mas bajo (y 1.42-1.43 m) se adopta para los 3 de la banda
+long. cubierta,E1,0.0-2.0,6082-T6,cubierta expuesta,11.4,400,500,38.0,2.50,FB40x5,3.0,0.54,"fija la luz: cuadernas/baos 0.5 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E1,0.0-2.0,5083-H116,slamming,117.1,500,1173,100.0,67.17,T140x5+60x6,75.8,2.78,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.17 m; I 889 >= 170; tw req 4.74 (0,75 tau_yw)"
+vagra de fondo,E1,0.0-2.0,5083-H116,slamming,117.1,900,500,100.0,21.95,T90x6+40x5,29.7,1.92,fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E1,0.0-2.0,5083-H116,slamming,34.5,500,1516,100.0,33.03,T110x4+40x5,35.0,1.67,fija la luz: pantoque (varenga) - trancanil/bao: 1.52 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E1,0.0-2.0,5083-H116,cubierta expuesta,11.4,500,1500,93.8,11.38,T60x4+40x5,15.3,1.13,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 60 mm"
+"bao central (3,2 m sin puntales)",E1,0.0-2.0,5083-H116,cubierta expuesta,11.4,500,3200,93.8,51.78,T140x4+50x6,62.0,2.26,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 140 mm"
+chapa fondo,E2,2.0-5.5,5083-H116,slamming 3-2-2/1.1.2,117.1,316,1000,125.0,6.84,7.0,,,"k 0.500; t_pres 6.84; 0,012s 3.79; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy"
+chapa costado,E2,2.0-5.5,5083-H116,hidrostatica 1.3.2,24.2,369,1000,68.8,4.89,5.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 4.43; hidro 4.89; slam 4.57; fija: presion"
+chapa cubierta,E2,2.0-5.5,5083-H116,cubierta expuesta Tabla 3,11.4,400,1000,75.0,4.80,6.0,,,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E2,2.0-5.5,5083-H116,slamming,117.1,316,1000,81.2,37.93,T110x5+40x6,41.9,2.05,fija la luz: separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 4.93
+long. costado,E2,2.0-5.5,5083-H116,slamming,34.5,369,1000,75.0,14.15,T60x4+40x5,15.1,1.13,fija la luz: cuadernas 1.0 m; el mas bajo (y 1.38-1.42 m) se adopta para los 3 de la banda
+long. cubierta,E2,2.0-5.5,6082-T6,cubierta expuesta,11.4,400,1000,38.0,9.99,L60x40x4,13.6,1.04,"fija la luz: cuadernas/baos 1.0 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E2,2.0-5.5,5083-H116,slamming,117.1,1000,1237,100.0,149.33,T200x8+50x8,158.5,5.23,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.24 m; I 2457 >= 398; tw req 6.97 (0,75 tau_yw)"
+vagra de fondo,E2,2.0-5.5,5083-H116,slamming,117.1,900,1000,100.0,87.81,T140x8+80x5,95.7,4.00,fija la luz: cuadernas 1.0 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E2,2.0-5.5,5083-H116,slamming,34.5,1000,1476,100.0,62.64,T160x5+40x5,67.0,2.63,fija la luz: pantoque (varenga) - trancanil/bao: 1.48 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E2,2.0-5.5,5083-H116,cubierta expuesta,11.4,1000,1500,93.8,22.76,T80x4+40x6,25.3,1.45,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 80 mm"
+"bao central (3,2 m sin puntales)",E2,2.0-5.5,5083-H116,cubierta expuesta,11.4,1000,3200,93.8,103.57,T140x4+120x6,119.6,3.39,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 140 mm"
+chapa fondo,E3,5.5-10.0,5083-H116,slamming 3-2-2/1.1.2,117.1,320,1000,112.5,7.29,8.0,,,"k 0.500; t_pres 7.29; 0,012s 3.84; t_min 4.00; fija: presion; sigma_a 0,9 sy"
+chapa costado,E3,5.5-10.0,5083-H116,hidrostatica 1.3.2,25.8,453,1000,68.8,6.21,7.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 5.44; hidro 6.21; slam 5.61; fija: presion"
+chapa cubierta,E3,5.5-10.0,5083-H116,cubierta expuesta Tabla 3,11.4,400,1000,75.0,4.80,6.0,,,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E3,5.5-10.0,5083-H116,slamming,117.1,320,1000,81.2,38.38,T110x5+40x6,42.5,2.05,fija la luz: separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 4.99
+long. costado,E3,5.5-10.0,5083-H116,slamming,34.5,453,1000,75.0,17.38,T70x4+40x5,19.3,1.24,fija la luz: cuadernas 1.0 m; el mas bajo (y 1.24-1.38 m) se adopta para los 3 de la banda
+long. cubierta,E3,5.5-10.0,6082-T6,cubierta expuesta,11.4,400,1000,38.0,9.99,L60x40x4,13.6,1.04,"fija la luz: cuadernas/baos 1.0 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E3,5.5-10.0,5083-H116,slamming,117.1,1000,1238,100.0,149.53,T180x8+100x5,159.0,5.13,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.24 m; I 2252 >= 399; tw req 7.65 (0,75 tau_yw)"
+vagra de fondo,E3,5.5-10.0,5083-H116,slamming,117.1,900,1000,100.0,87.81,T140x8+50x8,93.0,3.93,fija la luz: cuadernas 1.0 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E3,5.5-10.0,5083-H116,slamming,34.5,1000,1813,100.0,94.52,T180x5+50x6,99.7,3.16,fija la luz: pantoque (varenga) - trancanil/bao: 1.81 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E3,5.5-10.0,5083-H116,cubierta expuesta,11.4,1000,1500,93.8,22.76,T80x4+40x6,25.3,1.45,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 80 mm"
+"bao central (3,2 m sin puntales)",E3,5.5-10.0,5083-H116,cubierta expuesta,11.4,1000,3200,93.8,103.57,T200x6+70x8,173.0,4.62,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 200 mm"
+chapa fondo,E4,10.0-14.0,5083-H116,slamming 3-2-2/1.1.2,117.1,333,1000,112.5,7.59,8.0,,,"k 0.500; t_pres 7.59; 0,012s 3.99; t_min 4.00; fija: presion; sigma_a 0,9 sy"
+chapa costado,E4,10.0-14.0,5083-H116,hidrostatica 1.3.2,26.6,587,1000,68.8,8.00,8.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 7.05; hidro 8.00; slam 7.12; fija: presion"
+chapa cubierta,E4,10.0-14.0,5083-H116,cubierta expuesta Tabla 3,11.4,400,1000,75.0,4.80,6.0,,,"0,012 s = 4.80 FIJA; presion 3.48; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E4,10.0-14.0,5083-H116,slamming,117.1,333,1000,81.2,39.94,T120x5+40x5,44.4,2.09,fija la luz: separacion de cuadernas 1.0 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 4.69
+long. costado,E4,10.0-14.0,5083-H116,slamming,34.5,587,1000,75.0,22.51,T80x4+40x6,26.1,1.45,fija la luz: cuadernas 1.0 m; el mas bajo (y 1.19-1.24 m) se adopta para los 3 de la banda
+long. cubierta,E4,10.0-14.0,6082-T6,cubierta expuesta,11.4,400,1000,38.0,9.99,L60x40x4,13.6,1.04,"fija la luz: cuadernas/baos 1.0 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E4,10.0-14.0,5083-H116,slamming,117.1,1000,1192,100.0,138.52,T200x8+50x6,145.8,5.00,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.19 m; I 2341 >= 356; tw req 6.65 (0,75 tau_yw)"
+vagra de fondo,E4,10.0-14.0,5083-H116,slamming,117.1,900,1000,100.0,87.81,T140x8+50x8,93.0,3.93,fija la luz: cuadernas 1.0 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E4,10.0-14.0,5083-H116,slamming,34.5,1000,2349,100.0,158.60,T200x6+100x5,170.0,4.51,fija la luz: pantoque (varenga) - trancanil/bao: 2.35 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E4,10.0-14.0,5083-H116,cubierta expuesta,11.4,1000,1500,93.8,22.76,T80x4+40x6,25.3,1.45,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 80 mm"
+"bao central (3,2 m sin puntales)",E4,10.0-14.0,5083-H116,cubierta expuesta,11.4,1000,3200,93.8,103.57,T200x6+70x8,173.0,4.62,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 200 mm"
+chapa fondo,E5a,14.0-16.0,5083-H116,slamming 3-2-2/1.1.2,117.1,360,500,125.0,7.26,8.0,,,"k 0.433; t_pres 7.26; 0,012s 4.32; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy"
+chapa costado,E5a,14.0-16.0,5083-H116,slamming/proa 1.3.1/1.3.3,59.2,606,500,112.5,7.71,8.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 7.27; hidro 7.27; slam 7.71; fija: presion"
+chapa cubierta,E5a,14.0-16.0,5083-H116,cubierta expuesta Tabla 3,11.4,400,500,75.0,4.80,6.0,,,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E5a,14.0-16.0,5083-H116,slamming,117.1,360,500,81.2,10.82,T80x4+40x5,23.3,1.35,fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 3.90
+long. costado,E5a,14.0-16.0,5083-H116,slamming,59.2,606,500,75.0,9.95,T70x4+40x5,19.7,1.24,fija la luz: cuadernas 0.5 m; el mas bajo (y 1.19-1.29 m) se adopta para los 3 de la banda
+long. cubierta,E5a,14.0-16.0,6082-T6,cubierta expuesta,11.4,400,500,38.0,2.50,FB40x5,3.2,0.54,"fija la luz: cuadernas/baos 0.5 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E5a,14.0-16.0,5083-H116,slamming,117.1,500,863,100.0,36.33,T100x5+50x5,38.7,1.96,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 0.86 m; I 338 >= 68; tw req 4.91 (0,75 tau_yw)"
+vagra de fondo,E5a,14.0-16.0,5083-H116,slamming,117.1,900,500,100.0,21.95,T90x6+40x5,30.3,1.92,fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E5a,14.0-16.0,5083-H116,slamming,59.2,500,2423,100.0,144.61,T200x6+60x8,158.3,4.41,fija la luz: pantoque (varenga) - trancanil/bao: 2.42 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E5a,14.0-16.0,5083-H116,cubierta expuesta,11.4,500,1500,93.8,11.38,T60x4+40x5,15.6,1.13,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 60 mm"
+"bao central (3,2 m sin puntales)",E5a,14.0-16.0,5083-H116,cubierta expuesta,11.4,500,3200,93.8,51.78,T120x4+60x6,57.6,2.20,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 120 mm"
+chapa fondo,E5b,16.0-18.0,5083-H116,slamming 3-2-2/1.1.2,117.1,453,500,125.0,8.20,10.0,,,"k 0.349; t_pres 8.20; 0,012s 5.44; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy"
+chapa costado,E5b,16.0-18.0,5083-H116,slamming/proa 1.3.1/1.3.3,59.2,599,500,112.5,7.63,8.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 7.19; hidro 7.19; slam 7.63; fija: presion"
+chapa cubierta,E5b,16.0-18.0,5083-H116,cubierta expuesta Tabla 3,11.4,400,500,75.0,4.80,6.0,,,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E5b,16.0-18.0,5083-H116,slamming,117.1,453,500,81.2,13.61,T80x5+40x5,26.0,1.55,fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 4.90
+long. costado,E5b,16.0-18.0,5083-H116,slamming,59.2,599,500,75.0,9.85,T70x4+40x5,19.7,1.24,fija la luz: cuadernas 0.5 m; el mas bajo (y 1.29-1.54 m) se adopta para los 3 de la banda
+long. cubierta,E5b,16.0-18.0,6082-T6,cubierta expuesta,11.4,400,500,38.0,2.50,FB40x5,3.2,0.54,"fija la luz: cuadernas/baos 0.5 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E5b,16.0-18.0,5083-H116,slamming,117.1,500,982,100.0,47.04,T120x5+50x5,51.3,2.23,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 0.98 m; I 557 >= 100; tw req 4.62 (0,75 tau_yw)"
+vagra de fondo,E5b,16.0-18.0,5083-H116,slamming,117.1,900,500,100.0,21.95,T90x6+40x5,31.3,1.92,fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E5b,16.0-18.0,5083-H116,slamming,59.2,500,2398,100.0,141.67,T220x6+60x5,149.4,4.29,fija la luz: pantoque (varenga) - trancanil/bao: 2.40 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E5b,16.0-18.0,5083-H116,cubierta expuesta,11.4,500,1500,93.8,11.38,T60x4+40x5,15.6,1.13,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 60 mm"
+"bao central (3,2 m sin puntales)",E5b,16.0-18.0,5083-H116,cubierta expuesta,11.4,500,3200,93.8,51.78,T120x4+60x6,57.6,2.20,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 120 mm"
+chapa fondo,E6,18.0-20.89,5083-H116,slamming 3-2-2/1.1.2,117.1,639,500,125.0,10.86,12.0,,,"k 0.308; t_pres 10.86; 0,012s 7.67; t_min 4.00; fija: presion; sigma_a 1,0 (fuera de 0,4L, Tabla 2 nota 2) sy"
+chapa costado,E6,18.0-20.89,5083-H116,slamming/proa 1.3.1/1.3.3,59.2,541,500,112.5,6.89,7.0,,,"s = tramo inclinado/4 (A3-171); 0,012s 6.49; hidro 6.49; slam 6.89; fija: presion"
+chapa cubierta,E6,18.0-20.89,5083-H116,cubierta expuesta Tabla 3,11.4,400,500,75.0,4.80,5.0,,,"0,012 s = 4.80 FIJA; presion 3.11; minimo 3.50; PANDEO hull girder puede subirla (ver verificacion)"
+long. fondo,E6,18.0-20.89,5083-H116,slamming,117.1,639,500,81.2,19.18,T70x8+40x5,27.6,1.94,fija la luz: separacion de cuadernas 0.5 m (los longitudinales atraviesan las cuadernas con collar; NO los mamparos); t_alma_req 7.98
+long. costado,E6,18.0-20.89,5083-H116,slamming,59.2,541,500,75.0,8.89,T70x4+40x5,19.3,1.24,fija la luz: cuadernas 0.5 m; el mas bajo (y 1.54-3.40 m) se adopta para los 3 de la banda
+long. cubierta,E6,18.0-20.89,6082-T6,cubierta expuesta,11.4,400,500,38.0,2.50,FB40x5,3.0,0.54,"fija la luz: cuadernas/baos 0.5 m; sigma_a = 0,33 sy (cubierta resistente, Tabla 1 3-2-4)"
+varenga (piso),E6,18.0-20.89,5083-H116,slamming,117.1,500,1385,100.0,93.51,T140x6+60x8,99.5,3.43,"fija la luz: vagras de fondo (y 0,65 / 1,55; quillote) -> tramo mayor 1.38 m; I 1268 >= 279; tw req 5.67 (0,75 tau_yw)"
+vagra de fondo,E6,18.0-20.89,5083-H116,slamming,117.1,900,500,100.0,21.95,T90x6+40x5,32.3,1.92,fija la luz: cuadernas 0.5 m (bulárcamas BU en E3); SIN cargas de motor (C3.8.1 las suma)
+cuaderna de costado,E6,18.0-20.89,5083-H116,slamming,59.2,500,2165,100.0,115.47,T160x6+100x5,121.4,3.86,fija la luz: pantoque (varenga) - trancanil/bao: 2.16 m (sin apoyos intermedios: los long. de costado son secundarios)
+bao lateral,E6,18.0-20.89,5083-H116,cubierta expuesta,11.4,500,1500,93.8,11.38,T60x4+40x5,15.3,1.13,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 1.50 m); altura 60 mm"
+"bao central (3,2 m sin puntales)",E6,18.0-20.89,5083-H116,cubierta expuesta,11.4,500,3200,93.8,51.78,T140x4+50x6,62.0,2.26,"fija la luz: costado - vagra de cubierta (y 1,6) / vagra de cubierta y -1,6 a +1,6 SIN puntales (luz 3.20 m); altura 140 mm"
+mamparo estanco refuerzo inferior,BH1,2.0,6082-T6,,15.6,400,1332,97.8,9.44,L60x40x4,13.2,1.04,fija la luz: trabe horizontal z 1.58 - fondo ; p al centro del area (3-2-2/9.3)
+mamparo estanco refuerzo superior,BH1,2.0,6082-T6,,4.5,400,926,97.8,1.33,FB30x4,1.5,0.32,fija la luz: trabe - cubierta de mamparos ; p al centro del area (3-2-2/9.3)
+mamparo estanco trabe,BH1,2.0,5083-H116,,9.1,1129,1500,106.2,18.07,T70x4+40x6,20.9,1.34,"[PH luz 1,5 m: hasta puntal/crujia]; fija la luz: costado - apoyo central (A3 define)"
+mamparo estanco chapa,BH1,2.0,5083-H116,,22.1,400,1000,118.8,4.80,5.0,,,"4.80 (0,012 s) fija; presion 3.86; minimo 3.50; H 2.26 m"
+mamparo estanco refuerzo inferior,BH2,5.5,6082-T6,,16.2,400,1381,97.8,10.51,L60x40x4,13.2,1.04,fija la luz: trabe horizontal z 1.51 - fondo ; p al centro del area (3-2-2/9.3)
+mamparo estanco refuerzo superior,BH2,5.5,6082-T6,,4.7,400,960,97.8,1.48,FB30x5,1.8,0.40,fija la luz: trabe - cubierta de mamparos ; p al centro del area (3-2-2/9.3)
+mamparo estanco trabe,BH2,5.5,5083-H116,,9.4,1170,1500,106.2,19.42,T70x4+40x6,20.9,1.34,"[PH luz 1,5 m: hasta puntal/crujia]; fija la luz: costado - apoyo central (A3 define)"
+mamparo estanco chapa,BH2,5.5,5083-H116,,22.9,400,1000,118.8,4.80,5.0,,,"4.80 (0,012 s) fija; presion 3.93; minimo 3.50; H 2.34 m"
+mamparo estanco refuerzo inferior,BH3,10.0,6082-T6,,16.7,400,1429,97.8,11.66,L60x40x4,13.2,1.04,fija la luz: trabe horizontal z 1.46 - fondo ; p al centro del area (3-2-2/9.3)
+mamparo estanco refuerzo superior,BH3,10.0,6082-T6,,4.9,400,993,97.8,1.64,FB30x5,1.8,0.40,fija la luz: trabe - cubierta de mamparos ; p al centro del area (3-2-2/9.3)
+mamparo estanco trabe,BH3,10.0,5083-H116,,9.7,1211,1500,106.2,20.80,T80x4+40x5,22.5,1.35,"[PH luz 1,5 m: hasta puntal/crujia]; fija la luz: costado - apoyo central (A3 define)"
+mamparo estanco chapa,BH3,10.0,5083-H116,,23.7,400,1000,118.8,4.80,5.0,,,"4.80 (0,012 s) fija; presion 4.00; minimo 3.50; H 2.42 m"
+mamparo estanco refuerzo inferior,BH4,14.0,5083-H116,,17.7,400,1514,106.2,12.74,T60x4+40x5,15.1,1.13,fija la luz: trabe horizontal z 1.55 - fondo ; p al centro del area (3-2-2/9.3)
+mamparo estanco refuerzo superior,BH4,14.0,6082-T6,,5.2,400,1052,97.8,1.94,FB40x4,2.4,0.43,fija la luz: trabe - cubierta de mamparos ; p al centro del area (3-2-2/9.3)
+mamparo estanco trabe,BH4,14.0,5083-H116,,10.3,1283,1500,106.2,23.33,T80x4+40x6,25.0,1.45,"[PH luz 1,5 m: hasta puntal/crujia]; fija la luz: costado - apoyo central (A3 define)"
+mamparo estanco chapa,BH4,14.0,5083-H116,,25.1,400,1000,118.8,4.80,5.0,,,"4.80 (0,012 s) fija; presion 4.12; minimo 3.50; H 2.57 m"
+mamparo estanco refuerzo inferior,BH5 colision,18.0,6082-T6,,16.6,400,1414,97.8,11.27,L60x40x4,13.2,1.04,fija la luz: trabe horizontal z 1.89 - fondo ; p al centro del area (3-2-2/9.3)
+mamparo estanco refuerzo superior,BH5 colision,18.0,6082-T6,,4.8,400,982,97.8,1.58,FB30x5,1.8,0.40,fija la luz: trabe - cubierta de mamparos ; p al centro del area (3-2-2/9.3)
+mamparo estanco trabe,BH5 colision,18.0,5083-H116,,9.6,1198,1500,106.2,20.34,T80x4+40x5,22.5,1.35,"[PH luz 1,5 m: hasta puntal/crujia]; fija la luz: costado - apoyo central (A3 define)"
+mamparo estanco chapa,BH5 colision,18.0,5083-H116,,23.5,400,1000,118.8,4.80,5.0,,,"4.80 (0,012 s) fija; presion 3.98; minimo 3.50; H 2.40 m"
+tanque chapa paredes,COMB 2x,"2,5-5,15",5083-H116,,37.4,400,1000,75.0,6.32,7.0,,,"pt = max(N3 h 23.2; rho g (1+0,5 nxx) h2 37.4); 0,012 s 4.80; presion 6.32"
+tanque refuerzo sin trabe,COMB 2x,"2,5-5,15",5083-H116,,20.9,400,1857,75.0,32.09,T100x4+40x6,34.4,1.66,fija la luz: altura del tanque / trabe (A3)
+tanque refuerzo con trabe a media altura,COMB 2x,"2,5-5,15",6082-T6,,11.5,400,930,69.0,4.80,FB50x6,5.8,0.81,fija la luz: altura del tanque / trabe (A3)
+chapa espejo,transom,0.0,5083-H116,,31.1,400,1000,68.8,6.01,7.0,,,"3-2-2/1.3 Lado y espejo: hidrostatica Hs (p. 60-61); s 0,40 [PH]"
+casilla frente chapa,casilla,"7,5-13",5083-H116,,29.2,400,1000,75.0,5.58,6.0,,,"0,012 s 4.80; presion 5.58; [PH reparto de area y s 0,40 m, A3]"
+casilla frente refuerzo,casilla,"7,5-13",5083-H116,,24.1,400,2000,87.5,36.71,T110x4+40x6,38.6,1.77,"fija la luz: piso-techo de casilla 2.0 m [PH, A3]"
+casilla lados chapa,casilla,"7,5-13",5083-H116,,11.6,400,1000,75.0,4.80,5.0,,,"0,012 s 4.80; presion 3.52; [PH reparto de area y s 0,40 m, A3]"
+casilla lados refuerzo,casilla,"7,5-13",5083-H116,,10.3,400,2000,87.5,15.69,T60x4+40x6,16.9,1.23,"fija la luz: piso-techo de casilla 2.0 m [PH, A3]"
+casilla popa chapa,casilla,"7,5-13",5083-H116,,11.6,400,1000,75.0,4.80,5.0,,,"0,012 s 4.80; presion 3.52; [PH reparto de area y s 0,40 m, A3]"
+casilla popa refuerzo,casilla,"7,5-13",5083-H116,,10.3,400,2000,87.5,15.69,T60x4+40x6,16.9,1.23,"fija la luz: piso-techo de casilla 2.0 m [PH, A3]"
+casilla techo chapa,casilla,"7,5-13",5083-H116,,7.5,400,1000,75.0,4.80,5.0,,,"0,012 s 4.80; presion 2.83; [PH reparto de area y s 0,40 m, A3]"
+casilla techo refuerzo,casilla,"7,5-13",6082-T6,,7.5,400,1600,80.5,7.97,L60x40x4,13.2,1.04,"fija la luz: piso-techo de casilla 1.6 m [PH, A3]"

@@ -1,0 +1,7 @@
+Helice v14: Z 5, Ae/A0 0.9, D 1.0, P/D 1.076, n_nom 770 rpm, J0 1.123, T_sev (A4-175, sin penalidad de tunel) 24.68 kN/helice, psi 11.32 => f_psi 0.9717
+Control a 21 kn (prueba, calma): n_helice 747 rpm (96.9 % de 1 900 en el motor), P_B 407.8 kW = 74.0 % de 551 kW [A4-175: 74,0 %; 747 rpm]
+Vmax libre (Tn = R, envolvente [EST]): calma 21.91 kn; +15 % 21.16 kn; +15 % y sucio 20.92 kn  [A4-175: 21,91 kn]
+Regimen prueba: R 40.9 kN; T/helice 20.8 kN; n_hel 747 rpm; n_motor 1842 (96.9 %); P_B 408 kW = 74 % MCR; Q 2114 N.m; eta0 (con psi) 0.670
+Regimen servicio: R 47.0 kN; T/helice 24.0 kN; n_hel 766 rpm; n_motor 1890 (99.4 %); P_B 470 kW = 85 % MCR; Q 2376 N.m; eta0 (con psi) 0.668
+Regimen severo: R 48.9 kN; T/helice 24.9 kN; n_hel 772 rpm; n_motor 1904 (100.2 %); P_B 490 kW = 89 % MCR; Q 2457 N.m; eta0 (con psi) 0.667
+Bollard (V=0): n_hel 547 rpm (par); T por helice 45.1 kN; Q_mot 3162 N.m; P_B 447 kW; K_T0 0.531; 10 K_Q0 0.847

@@ -10,10 +10,10 @@ CAPAS = {  # nombre: (color ACI, lineweight 1/100 mm, linetype)
     'HELICE': (1, 35, 'Continuous'), 'EJE': (3, 35, 'Continuous'), 'ARBOTANTE': (6, 35, 'Continuous'), 'TIMON': (30, 25, 'Continuous'),
     'MOTOR': (2, 35, 'DASHED'), 'REDUCTOR': (2, 50, 'Continuous'), 'EQUIPOS': (3, 25, 'Continuous'), 'NIVELES': (8, 13, 'DASHDOT'),
     'PERSONAS': (6, 25, 'Continuous'), 'COTAS': (1, 13, 'Continuous'), 'TEXTO': (7, 18, 'Continuous'), 'MARCO': (7, 50, 'Continuous'),
-    'TABLA': (7, 18, 'Continuous'), 'EJES_CL': (8, 13, 'DASHDOT')}
+    'TABLA': (7, 18, 'Continuous'), 'EJES_CL': (8, 13, 'DASHDOT'), 'TUNEL': (4, 35, 'Continuous'), 'ESTRUCT': (30, 25, 'Continuous')}
 RGB = {'CASCO': (0, 0, 170), 'FLOTACION': (0, 120, 200), 'MAMPAROS': (160, 70, 0), 'HELICE': (200, 0, 0), 'EJE': (0, 130, 0), 'ARBOTANTE': (130, 0, 170),
        'TIMON': (220, 120, 0), 'MOTOR': (0, 90, 90), 'REDUCTOR': (0, 90, 90), 'EQUIPOS': (0, 120, 0), 'NIVELES': (110, 110, 110), 'PERSONAS': (190, 0, 190),
-       'COTAS': (200, 0, 0), 'TEXTO': (0, 0, 0), 'MARCO': (0, 0, 0), 'TABLA': (0, 0, 0), 'EJES_CL': (110, 110, 110)}
+       'TUNEL': (0, 170, 190), 'ESTRUCT': (160, 70, 0), 'COTAS': (200, 0, 0), 'TEXTO': (0, 0, 0), 'MARCO': (0, 0, 0), 'TABLA': (0, 0, 0), 'EJES_CL': (110, 110, 110)}
 AL = {'l': TA.MIDDLE_LEFT, 'c': TA.MIDDLE_CENTER, 'r': TA.MIDDLE_RIGHT, 'bl': TA.BOTTOM_LEFT, 'bc': TA.BOTTOM_CENTER, 'br': TA.BOTTOM_RIGHT, 'tl': TA.TOP_LEFT}
 
 def nuevo(W, Hh, esc):
@@ -52,7 +52,7 @@ class Hoja:
             s.T((xb, yb + 4 * e), '0', 1.6, al='c'); s.T((xb + 20 * e, yb + 4 * e), f'{Lr:g} m'.replace('.', ','), 1.6, al='c'); s.T((x0 + 123 * e, y0 + 8 * e), 'Fecha: [completar]', 2.2)
         s.T((x0 + 153 * e, y0 + 8 * e), 'Hoja ' + hoja_n, 2.2); s.T((x0 + 3 * e, y0 + 16.6 * e - 0.0), '', 2)
         s.T((x0 + 123 * e, y0 + 33.5 * e), 'Dibujo: [completar]', 2.0)
-        s.T((x0 + 3 * e, y0 + 3.6 * e), 'Unidades: mm. [NV] no verificado, [EST] estimado. Preliminar; base C0 v13 (v14 no aplicada).', 1.8)
+        s.T((x0 + 3 * e, y0 + 3.6 * e), 'Unidades: mm. [NV] no verificado, [EST] estimado. Version v14: ejes paralelos + tunel (A3-179...199, A4-172...188).', 1.8)
         return x0, y0, x1, y1
     def guardar(s, base, solo_dxf=False):
         s.doc.saveas(base + '.dxf')
@@ -66,3 +66,44 @@ def render(doc, W, Hh, esc, base, dpi=130):
     Frontend(ctx, be, config=cfg).draw_layout(doc.modelspace(), finalize=False)
     ax.set_xlim(0, W * esc); ax.set_ylim(0, Hh * esc); fig.patch.set_facecolor('white')
     fig.savefig(base + '.pdf', facecolor='white'); fig.savefig(base + '.png', dpi=dpi, facecolor='white', metadata=None); __import__('PIL.Image', fromlist=['x']).open(base + '.png').save(base + '.png', dpi=(dpi, dpi)); plt.close(fig)
+
+
+def importar(h, path, ox, oy, skip_layers=('ALT_S1', 'C0_REF'), keep_text=lambda t: len(t) < 40, th_mm=2.4, layer_map=None):
+    """Copia (A3, en mm de modelo) las entidades de un DXF de A3 a la hoja h, trasladadas (ox, oy) en mm de modelo; textos con altura de papel th_mm.
+    No se copian las capas descartadas ni los textos largos (se vuelcan a cuadros del plano). Devuelve (xmin, ymin, xmax, ymax) del contenido copiado."""
+    src = ezdxf.readfile(path); lm = layer_map or {}; xs, ys = [], []
+    for e in src.modelspace():
+        ly = lm.get(e.dxf.layer, e.dxf.layer)
+        if e.dxf.layer in skip_layers: continue
+        if ly not in h.doc.layers: ly = 'TEXTO'
+        t = e.dxftype()
+        if t == 'LINE':
+            a, b = e.dxf.start, e.dxf.end; h.L((a[0] + ox, a[1] + oy), (b[0] + ox, b[1] + oy), ly); xs += [a[0], b[0]]; ys += [a[1], b[1]]
+        elif t == 'LWPOLYLINE':
+            pts = [(p[0] + ox, p[1] + oy) for p in e.get_points('xy')]; h.PL(pts, ly, close=e.closed); xs += [p[0] - ox for p in pts]; ys += [p[1] - oy for p in pts]
+        elif t == 'CIRCLE':
+            c = e.dxf.center; h.C((c[0] + ox, c[1] + oy), e.dxf.radius, ly); xs += [c[0] - e.dxf.radius, c[0] + e.dxf.radius]; ys += [c[1] - e.dxf.radius, c[1] + e.dxf.radius]
+        elif t == 'TEXT':
+            if not keep_text(e.dxf.text) or not e.dxf.text.strip(): continue
+            p = e.dxf.insert; h.T((p[0] + ox, p[1] + oy), e.dxf.text, th_mm, ly if ly in ('COTAS', 'TEXTO') else 'TEXTO', 'l')
+    return (min(xs), min(ys), max(xs), max(ys))
+
+def persona(h, x, y, alto=1750.0, layer='PERSONAS'):
+    """Figura humana esquematica de 1,75 m con los pies en (x, y) (mm de modelo): escala humana."""
+    r = alto * 0.065; cy = y + alto - r
+    h.C((x, cy), r, layer); h.L((x, cy - r), (x, y + alto * 0.50), layer)
+    h.L((x - alto * 0.2, y + alto * 0.80), (x + alto * 0.2, y + alto * 0.80), layer)
+    h.L((x, y + alto * 0.50), (x - alto * 0.10, y), layer); h.L((x, y + alto * 0.50), (x + alto * 0.10, y), layer)
+    h.T((x + alto * 0.28, y + alto * 0.55), 'persona 1,75 m', 2.2, layer, 'l')
+
+def cuadro(h, x0_mm, ytop_mm, anchos, filas, rh=7.0, th=2.4):
+    """Tabla en papel (mm): anchos de columna, filas (la primera es encabezado)."""
+    e = h.esc; W = sum(anchos); n = len(filas)
+    h.rect(x0_mm * e, (ytop_mm - rh * n) * e, (x0_mm + W) * e, ytop_mm * e, 'TABLA')
+    for i, f in enumerate(filas):
+        yy = ytop_mm - (i + 0.62) * rh; x = x0_mm
+        for j, t in enumerate(f): h.T(((x + 1.5) * e, yy * e), t, th, 'TEXTO', 'l'); x += anchos[j]
+        if i: h.L((x0_mm * e, (ytop_mm - i * rh) * e), ((x0_mm + W) * e, (ytop_mm - i * rh) * e), 'TABLA', lineweight=35 if i == 1 else 13)
+    x = x0_mm
+    for a in anchos[:-1]:
+        x += a; h.L((x * e, ytop_mm * e), (x * e, (ytop_mm - rh * n) * e), 'TABLA')

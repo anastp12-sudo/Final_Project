@@ -21,6 +21,9 @@ if faltan:
     print('REGLAS SIN COINCIDENCIA (%d):' % len(faltan))
     for f in faltan: print('  -', f)
 
+from reglas_v14 import R14
+for a, b in R14:
+    txt = a.sub(b, txt)
 lin = txt.split('\n')
 def idx(prefijo):
     for i, l in enumerate(lin):
@@ -50,24 +53,24 @@ nr.append(re.sub(r'^- \[7\] fuentes/\S+ \(F05\): ', '- [7] Métodos de ampliaci�
 for n in (8, 9, 10):
     nr.append(re.sub(r' \(contexto/material_ana/[^)]*\)', '', ref(n)))
 nr.append('- [11] Planilla de lanchas de prácticos de partida (Datos_Proyecto_Final.xlsx); no se usan las columnas de combustible ni de autonomía.')
-nr.append('- [12] Programas de cálculo propios en Python (no se utilizaron Maxsurf ni AutoCAD): modelo del casco y tanques (`casco.py`, `c04_cierre_trim.py`), selección de modelos (`seleccion_modelos.py`), cierre v13 de pesos, potencia y combustible (`cierre_v13.py`), circulación (`c06_circulacion.py`) y cifras de este informe (`calc_c0_v13.py`).')
-nr.append('- [13] Salidas de los programas anteriores: `valores_finales_C0.md`, `cierre_v13.txt` y `verificaciones_c04.csv`; verificación independiente con un segundo cálculo.')
+nr.append('- [12] Programas de cálculo propios en Python (no se utilizaron Maxsurf ni AutoCAD): modelo del casco y tanques (`casco.py`, `c04_cierre_trim.py`), selección de modelos (`seleccion_modelos.py`), cierre v14 de pesos, potencia y combustible (`a4_174_pesos_condiciones_v14.py`), casco con túnel de hélice (`c0_v14.py`), circulación (`c06_circulacion.py`) y cifras de este informe (`calc_c0_v14.py`).')
+nr.append('- [13] Salidas de los programas anteriores: `valores_finales_C0.md`, `a4_174.txt` y `verificaciones_c04.csv`; verificación independiente con un segundo cálculo.')
 nr.append('- [14] Serie NTUA de doble pantoque: Grigoropoulos, G. y Loukakis, T., resistencia de la serie sistemática (1999, SNAME Trans. 110, 2002; olas regulares, 2010).')
 nr.append('- [15] Normas usadas solo por analogía (extractos verificados): HSC Code 2000 cap. 4.7 (escape); SOLAS II-2/13; ISO 14122-3 (solo 600 ≤ g + 2h ≤ 660 mm verificado), ISO 9094 e ISO 15085 (parcial). Ordenanzas 3-19 y 3-02 de la PNA y Workboat Code: no pudieron leerse.')
 nr.append('- [16] Túnel y huelgos de hélice: Blount, Design of Propeller Tunnels for High-Speed Craft (leído con figuras 1 y 3); Gerr, huelgos de hélice y túneles (texto no accesible: solo los huelgos de una captura, sin verificar el texto); huelgos de otros fabricantes (no verificados); Borda (1982, túnel de 40 % D, DTNSRDC) y Ellis y Alder (1977, túnel profundo, DTNSRDC), solo como cota cualitativa.')
-nr.append('- [17] Auditoría de la regla R² ≥ 0,8: `c0_regresiones.json` y cierre v13 (`cierre_v13/`).')
+nr.append('- [17] Auditoría de la regla R² ≥ 0,8: `c0_regresiones.json` y cierre v14 (`cierre_v14/`).')
 nr.append('')
 nr.append('')
 
 # ------------------------------------------------------------------ anexo C (reproduccion)
 anexoC = '''# Anexo C. Reproducción de los cálculos y del informe
-Los cálculos se realizaron con programas propios en Python (no se utilizaron Maxsurf ni AutoCAD). Cálculo del casco v13 (astilla de proa P1 y p_c 1,3 en `casco_params.json`): `python3 c03_genera.py` (**no correr `c03_ajuste.py`**: tiene p_c = 1,6 fijo y pisaría `casco_params.json`); arreglo, trimado y valores finales, en este orden: `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c06_circulacion.py && python3 c04_valores_finales.py` (evacuación: `c04_evacuacion.py`, llamado por `c04_arreglo.py`).
+Los cálculos se realizaron con programas propios en Python (no se utilizaron Maxsurf ni AutoCAD). Cálculo del casco (v13 sin cambio en v14; astilla de proa P1 y p_c 1,3 en `casco_params.json`): `python3 c03_genera.py` (**no correr `c03_ajuste.py`**: tiene p_c = 1,6 fijo y pisaría `casco_params.json`); arreglo, trimado y valores finales, en este orden: `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c06_circulacion.py && python3 c04_valores_finales.py` (evacuación: `c04_evacuacion.py`, llamado por `c04_arreglo.py`).
 
 Selección de modelos: `python3 seleccion_modelos.py`. Contraste NTUA: `c0_ntua_contraste.py`, `c0_ntua_aceleracion.py`, `c0_ntua_variantes.py`. Casco de referencia de partida: `c08_iges.py`, `c08_casco_ana.py`, `c08_analisis.py`, `c08_variante_proa.py` (salida en `salida_c08/`).
 
-Cierre v13 de pesos, potencia y combustible: `python3 -I cierre_v13.py` (salida en `salida/`; los cierres v11 y v12 quedan como historia). Hélice y túnel: `python3 helice_tunel.py`. Cifras de este informe recalculadas: `python3 calc_c0_v13.py` (resistencia, NTUA, Mercier–Savitsky, consumo) y `python3 figuras_c0.py` (figuras v13 de calado, coeficientes, curva R–PE y perfil de misión).
+Cierre v14 de pesos, potencia y combustible: `python3 -I a4_174_pesos_condiciones_v14.py`, luego `a4_175_helice_tunel_v14.py`, `a4_176_gz_v14.py` y `a4_177_complementos_v14.py` (salida en `salida/`; los cierres v11 a v13 quedan como historia). Geometría del túnel: `c0_v14.py` y `c2_187_tunel_geom.py`. Cifras de este informe recalculadas: `python3 calc_c0_v14.py` (resistencia, NTUA, Mercier–Savitsky, consumo) y `python3 figuras_c0.py` (figuras v14 de calado, coeficientes, curva R–PE y perfil de misión).
 
-DXF 3D de tanques: `python3 tanques_dxf_c0.py`; actualización del paquete del modelo: `python3 actualiza_modelo_c0.py`. Planos: `python3 planos_lineas.py && python3 planos_arreglo.py && python3 planos_secciones.py && python3 planos_circulacion.py` (DXF, PDF y PNG a 220 dpi, más recortes en `planos/vistas/`).
+IGES del casco v14 (con el vacío del túnel): `python3 casco/genera_iges_casco.py`; DXF 3D de tanques: `python3 tanques_dxf_c0.py`; actualización del paquete del modelo: `python3 actualiza_modelo_c0.py`. Planos: `python3 planos_lineas.py && python3 planos_arreglo.py && python3 planos_secciones.py && python3 planos_circulacion.py` (DXF, PDF y PNG a 220 dpi, más recortes en `planos/vistas/`).
 
 Informe: `python3 genera_informe_c0.py` (genera el .docx desde el .md). Paquete del modelo para Maxsurf: carpeta `modelo/` (ver `LEEME.md`).
 '''.split('\n')
@@ -86,7 +89,7 @@ anexoE = t.split('\n')
 anexoG[0] = '# Anexo E. Evolución del diseño: valores de versiones previas del cálculo'
 t = '\n'.join(anexoG)
 t = t.replace('Los valores de esta tabla **no están vigentes**: corresponden a cierres anteriores y se conservan para trazabilidad de la evolución del proyecto.',
-              'Los valores de esta tabla **no están vigentes**: corresponden a cierres anteriores del cálculo y se conservan para trazabilidad de la evolución del proyecto, que avanzó por iteraciones entre el arreglo y las formas, por un lado, y los pesos, la potencia y los tanques, por otro (en v10 se incorporó el escantillonado del casco de aluminio; en v11, la prueba de circulación; en v12, la habilitación bajo cubierta; en v13, el casillaje de 1,4 t, el fondeo a x 16,0 y p_c 1,3).')
+              'Los valores de esta tabla **no están vigentes**: corresponden a cierres anteriores del cálculo y se conservan para trazabilidad de la evolución del proyecto, que avanzó por iteraciones entre el arreglo y las formas, por un lado, y los pesos, la potencia y los tanques, por otro (en v10 se incorporó el escantillonado del casco de aluminio; en v11, la prueba de circulación; en v12, la habilitación bajo cubierta; en v13, el casillaje de 1,4 t, el fondeo a x 16,0 y p_c 1,3; en v14, el túnel parcial de hélice, los ejes paralelos y el motor real, Anexo F).')
 t = t.replace('menos las 2 filas nuevas de A3-119.', 'menos las 2 filas nuevas incorporadas en v13.')
 anexoG = t.split('\n')
 
@@ -147,5 +150,7 @@ out = res
 G='entregables/C0_version_alumna/_generacion/figuras/'
 txt = '\n'.join(out).replace('entregables/C0/informe/figuras/', G).replace('calculos/agente3/reg_', G+'reg_').replace('calculos/agente3/salida_c08/comparacion_cascos_c08.png', 'entregables/C0_version_alumna/_generacion/figuras/comparacion_cascos_c08.png').replace('No hay C_R de la serie para nuestro punto', 'No hay C_R de la serie para el punto de diseño')
 txt = txt.replace('Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).', 'Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).\n\n**Herramientas utilizadas.** Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación.', 1)  # herramientas (pedido de la alumna)
+for a, b in R14:
+    txt = a.sub(b, txt)
 open(DST, 'w', encoding='utf-8').write(txt)
 print('escrito', DST, len(out), 'lineas')

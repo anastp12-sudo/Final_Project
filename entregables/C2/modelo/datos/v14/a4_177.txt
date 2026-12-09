@@ -1,0 +1,24 @@
+A4-177 (1) Descomposicion de C1 (plena carga), SOLO sumas de pesos (la hidrostatica con tunel esta en a4_174):
+paso                                                                 Delta  dDelta     LCG    dLCG      KG     dKG
+v13 (control)                                                       32.908  +0.000   8.193  +0.000   1.787 +0.0000
++ motor+reductor reales +1,10 t (x 7,75; z 1,299)                   34.173  +1.265   8.181  -0.011   1.771 -0.0159
++ motor elevado 0,03 m                                              34.173  +0.000   8.181  +0.000   1.775 +0.0036
++ tunel 0,161 t (x 1,38; z 0,66)                                    34.358  +0.185   8.150  -0.031   1.769 -0.0052
++ helices D 1,00 Z 5 +0,040 t (x 1,30; z 0,230)                     34.404  +0.046   8.142  -0.008   1.768 -0.0018
+   (margen 15 % SUMA ya incluido arriba en cada paso)
++ corrimiento ancla/cadena 16,0 -> 18,2 (centro fisico A3-118)      34.404  +0.000   8.168  +0.026   1.768 +0.0000
++ equipos de seguridad 15,0 -> 17,0 (A3-116)                        34.404  +0.000   8.184  +0.016   1.768 +0.0000
+   margen de diseno 15 % (SUMA): v13 3.536 t -> v14 3.732 t (+0.195 t sobre motor+tunel+helices 1,30 t); alternativa FIJO (margen v13 3,536 t sin crecer): Delta C1 34.209 t
+
+A4-177 (2) Bandas (C1 plena, modo SUMA, con corrimientos de equipos):
+   motor 1,00 t                                 Delta 34.289 LCG 8.185 KG 1.769
+   motor 1,24 t (HE 1 750 + ZF)                 Delta 34.565 LCG 8.182 KG 1.766
+   motor 1,00 t + tunel 0,112 t                 Delta 34.233 LCG 8.194 KG 1.771
+   motor 1,24 t + tunel 0,209 t (extremo)       Delta 34.621 LCG 8.173 KG 1.764
+
+A4-177 (3) Corrimientos de equipos (efecto sobre LCG de C1; sin lastre): ancla/cadena 0,4 t 16,0 -> 18,2: +0.026 m; seguridad 0,275 t 15,0 -> 17,0: +0.016 m; TAD 0,21 t 10,7 -> 14,5 (NO adoptado, A4-93): +0.023 m
+   Momento corrido total = 1.43 t.m de 2,73 t.m (vacio del tunel, A3-189) + 0,5 t.m (peso del tunel/helices a popa); asiento C1: v13 +6,7 cm; v14 sin corr. +11,5; con corr. +9,6 cm (0,28 gr <= 0,5 gr).
+
+A4-177 (4) Escora estatica: plena carga (C1) +0.13 gr (v13 +0,15); peor de 54 combinaciones (TAD,TAN,TAG; comb 100/10 %): +0.28 gr con (1.0, 0.5, 1.0), comb 0.10, TCG +0.0124 m, GMc 2.51 (aprox.: KMt de C1/C5) (v13 +0,30; criterio <= 1 gr [EST A4]); combustible 100/10 %: I1 +2.68 gr (v13 +3,0) -> consumo alternado obligatorio, sin cambio.
+
+A4-177 (5) Izado (A4-164: cancamo >= 2,5 t): D16 MH 1 624-1 750 kg (RC 1 945) + ZF 2050 A 350 kg = 1,97-2,10 t (RC 2,30 t); +5 % de fluidos [EST] = 2,07-2,42 t < 2,5 t: la cota de A4-164 sigue cubriendo (margen >= 3 % con RC). El motor elevado 0,03 m y el tunel no cambian la carga de izado ni la luz de la viga (1,30 m); la tapa-viga libre pasa de 0,259 (sin elevar) a 0,216 m [A3-190].

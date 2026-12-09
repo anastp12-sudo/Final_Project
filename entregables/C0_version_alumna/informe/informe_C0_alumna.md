@@ -1,4 +1,4 @@
-CARATULA|Universidad: [completar]|Cátedra y docentes: [completar]|Alumna: Ana [completar apellido]|Legajo: [completar]|Fecha de emisión: 6 de diciembre de 2026|Etapa: C0 – Proyecto básico (perfil operacional, características principales, formas del casco y arreglo general preliminar)|Versión: v13 – C0 FINAL (valores canónicos v13: casco p_c 1,3, casillaje 1,4 t, habitabilidad bajo cubierta, auditoría de pesos y pruebas de circulación)
+CARATULA|Universidad: [completar]|Cátedra y docentes: [completar]|Alumna: Ana [completar apellido]|Legajo: [completar]|Fecha de emisión: 9 de diciembre de 2026|Etapa: C0 – Proyecto básico (perfil operacional, características principales, formas del casco y arreglo general preliminar)|Versión: v14 – C0 FINAL (valores canónicos v14: túnel parcial en el casco, ejes paralelos a crujía, motor real Volvo Penta D16 MH + reductor ZF 2050 A, hélice Ø 1,00 m; sobre la base v13 de casco p_c 1,3, casillaje 1,4 t, habitabilidad bajo cubierta y pruebas de circulación)
 
 # Índice
 INDICE
@@ -6,30 +6,31 @@ INDICE
 # Resumen ejecutivo
 Se desarrolla el proyecto básico de una lancha de prácticos de 21 m de eslora total, con puerto de asiento en Bahía Blanca y operación también en el Río de la Plata, para 8 prácticos y 3 tripulantes. El armador exige una velocidad de servicio de 21 kn, una autonomía de 300 MN, dos motores diésel con hélices de paso fijo y casco de aluminio naval.
 
-La condición de diseño es la plena carga. La {@clave} reúne las cifras principales; todas provienen de la tabla única de valores canónicos v13 (sección 2.1.1).
+La condición de diseño es la plena carga. La {@clave} reúne las cifras principales; todas provienen de la tabla única de valores canónicos v14 (sección 2.1.1). El Anexo F resume qué cambió respecto de la v13 y por qué.
 
-TABLA#clave|Cifras clave de C0 (valores canónicos v13)
-| Magnitud | Valor v13 |
+TABLA#clave|Cifras clave de C0 (valores canónicos v14)
+| Magnitud | Valor v14 |
 |---|---|
-| Desplazamiento a plena carga | Δ = 32,91 t (con el casco de 10,9–14,3 t: 31,07–34,98 t) |
-| Calado de diseño | T = 0,952 m (referencia hidrostática 0,98 m; navegacional con hélices 1,28 m) |
-| Rosca / porte bruto | 27,11 t (casco de aluminio 12,5 t [NV]; margen del 15 % = 3,54 t) / 5,80 t |
-| Centro de gravedad y asiento | LCG = 8,193 m; asiento 7,3 cm por popa; KG = 1,787 m |
-| Estabilidad inicial | GMt = 2,60 m (2,73 m con asiento) |
-| Resistencia a 21 kn | 38,5 kN (Savitsky acotado; serie NTUA: 37,05 kN) |
-| Potencia | P_B de servicio 868 kW; MCR requerida 965 kW (η_{o} 0,58, banda 0,55–0,65, [NV]); instalada 2 × 551 kW = 1 102 kW |
-| Hélices y ejes | Ø 0,90 m; ε = 7,79°; ψ = 13,66°; sin túnel |
-| Consumo de diseño | 220 L/h (10,46 L/MN) |
-| Combustible y autonomía | 4 315 L útiles: 413 MN a 21 kn (344 MN con 20 % de reserva; reserva real 37,6 % sobre los 300 MN) |
+| Desplazamiento a plena carga | Δ = 34,40 t (con el casco de 10,9–14,3 t: 32,56–36,47 t) |
+| Calado de diseño | T = 0,974 m (referencia hidrostática 0,98 m; navegacional con hélices 1,28 m) |
+| Rosca / porte bruto | 28,61 t (casco de aluminio 12,5 t [NV]; margen del 15 % = 3,73 t) / 5,80 t |
+| Centro de gravedad y asiento | LCG = 8,176 m; asiento 9,9 cm por popa (0,29°); KG = 1,768 m |
+| Estabilidad inicial | GMt = 2,71 m (2,89 m con asiento) |
+| Resistencia a 21 kn | 40,3 kN (Savitsky acotado, incluido el túnel [EST] ⇒ 40,9 kN; serie NTUA: 39,3 kN) |
+| Potencia | P_B de servicio 977 kW; MCR requerida 1 118 kW (η_{o} 0,687 de la serie B con túnel, [REF / orden de magnitud] ±1 %); instalada 2 × 551 kW = 1 102 kW (+1,4 % de déficit sobre la requerida; criterio 4.11 cumple) |
+| Hélices y ejes | Ø 1,00 m, 5 palas, Ae/A0 0,90, P/D 1,076, 770 rpm, en túnel parcial (d/D 4 %); ejes paralelos a crujía (y = ±1,10 m); ε = 7,33°; ψ = 11,32° |
+| Consumo de diseño | 247 L/h (11,77 L/MN) [REF / orden de magnitud] |
+| Combustible y autonomía | 4 315 L útiles: 367 MN a 21 kn (306 MN con 20 % de reserva; reserva real 22,3 % sobre los 300 MN) [REF / orden de magnitud] |
 | Circulación (plano C0-CI-01) | 85 rutas: 76 cumplen y 9 filas (4 situaciones) se aceptan con justificación; evacuación 125 s (central) y 175 s (pesimista) frente a 180 s [EST] |
-| Verificación normativa del arreglo | 142 filas: 129 cumplen, 12 con falta de dato y 1 no cumple (cobertura de hélice, para C2) |
+| Verificación normativa del arreglo | 142 filas: 130 cumplen y 12 con falta de dato; ninguna no cumple (la cobertura de hélice pasa a ser el cielo del túnel: cumple) |
 
 Los resultados principales son los siguientes:
-- **Ninguna dimensión ni potencia se toma de una regresión con R² < 0,8** (criterio de proyecto, 2.2): surgen del cálculo (pesos por grupos, escantillonado, Savitsky, consumo).
+- La v14 incorpora un **túnel parcial de hélice dentro del casco** (vacío local, d/D 4 %), **ejes paralelos a crujía** (y = ±1,10 m) y el **motor real Volvo Penta D16 MH + reductor ZF 2050 A** (+1,10 t); el casco (offsets) no cambia (Anexo F).
+- **Ninguna dimensión ni potencia se toma de una regresión con R² < 0,8** (criterio de proyecto, 2.2): surgen del cálculo (pesos por grupos, escantillonado, Savitsky, consumo). La potencia, el consumo y la autonomía de la v14 se rotulan además “referencia / orden de magnitud” (serie B, criterio de Keller y penalidad del túnel [EST]; sin regresiones nuevas).
 - El peso del casco de 12,5 t se contrastó con la predicción de Grubišić y Begović (cota inferior de 8,5–9,1 t, sección 2.6.3).
 - El casco de la lancha de referencia de partida (modelo previo propio) aportó una sola adopción: el exponente p_c = 1,3 del cierre del pantoque en planta a proa (sección 3.2).
 - El arreglo incluye 2 cuchetas, toilette y cocina eléctrica bajo cubierta, en el local E4; la cabina queda solo con las 11 butacas, la consola y los pasillos.
-- Los valores se cerraron por iteración entre el cálculo de arreglo y formas y el de pesos, potencia y tanques, hasta lograr la coherencia de todas las cifras (2.13 y Anexo E).
+- Los valores se cerraron por iteración entre el cálculo de arreglo y formas y el de pesos, potencia y tanques; la v14 (túnel, ejes paralelos, motor real) se incorporó como cambio de proyecto (2.13 y Anexo F).
 
 # Cuadro de simbología y unidades
 Todas las magnitudes están en el Sistema Internacional (SI). Las velocidades se expresan además en nudos (1 kn = 0,5144 m/s) y las distancias de navegación en millas náuticas (1 MN = 1,852 km), por ser la práctica del servicio. Ejes del modelo: x desde la perpendicular de popa (espejo en flotación), positivo hacia proa; y positivo a estribor; z desde la línea base (canto inferior de la quilla), positivo hacia arriba.
@@ -78,13 +79,13 @@ El informe cubre las cuatro partes de la consigna C0: perfil operacional, caract
 
 Los buques modelo se eligieron por una matriz multicriterio (BWB Pilot 20 WP, BWB Pilot 22 WP y Hart ORC 181 para el arreglo).
 
-La condición de diseño es la plena carga: Δ = 32,91 t (con el casco de 10,9–14,3 t: 31,07–34,98 t), T = 0,952 m (calado en Lw/2 con asiento; referencia hidrostática 0,98 m; calado navegacional con hélices 1,28 m), con rosca de 27,11 t (casco de aluminio 12,5 t, [NV] hasta el escantillonado de C3; margen del 15 % = 3,54 t) y porte bruto de 5,80 t.
+La condición de diseño es la plena carga: Δ = 34,40 t (con el casco de 10,9–14,3 t: 32,56–36,47 t), T = 0,974 m (calado en Lw/2 con asiento; referencia hidrostática 0,98 m; calado navegacional con hélices 1,28 m), con rosca de 28,61 t (casco de aluminio 12,5 t, [NV] hasta el escantillonado de C3; margen del 15 % = 3,73 t) y porte bruto de 5,80 t.
 
 Los demás resultados de diseño son:
-- LCG = 8,193 m, asiento 7,3 cm por popa, KG = 1,787 m y GMt = 2,60 m (2,73 m con asiento);
-- resistencia a 21 kn de 38,5 kN (Savitsky acotado, contrastado con la serie NTUA: 37,05 kN);
-- potencia de freno de servicio de 868 kW y MCR requerida de 965 kW (η_{o} de diseño 0,58, banda 0,55–0,65, [NV]), cubierta por 2 × 551 kW instalados (1 102 kW; hélices de 0,90 m, ejes con ε = 7,79° y ψ = 13,66°, sin túnel);
-- consumo de diseño de 220 L/h (10,46 L/MN) y 4 315 L útiles, que dan 413 MN a 21 kn (344 MN con 20 % de reserva; reserva real 37,6 % sobre los 300 MN).
+- LCG = 8,176 m, asiento 9,9 cm por popa (0,29°), KG = 1,768 m y GMt = 2,71 m (2,89 m con asiento);
+- resistencia a 21 kn de 40,3 kN (Savitsky acotado, contrastado con la serie NTUA: 39,3 kN);
+- potencia de freno de servicio de 977 kW y MCR requerida de 1 118 kW (η_{o} 0,687 de la serie B con túnel, [REF / orden de magnitud]), contra 2 × 551 kW instalados (1 102 kW; 4.11 cumple); hélices de 1,00 m en túnel parcial, ejes paralelos con ε = 7,33° y ψ = 11,32°;
+- consumo de diseño de 247 L/h (11,77 L/MN) y 4 315 L útiles, que dan 367 MN a 21 kn (306 MN con 20 % de reserva; reserva real 22,3 % sobre los 300 MN: cumple por solo +1,9 % sobre los 360 MN exigidos; [REF / orden de magnitud]).
 
 ## Regla de regresiones
 **Ninguna dimensión ni potencia se toma de una regresión con R² < 0,8** (criterio de proyecto, 2.2). Las dimensiones principales, el desplazamiento, la potencia y el combustible surgen del cálculo (pesos por grupos, escantillonado, Savitsky, consumo).
@@ -98,30 +99,30 @@ Los valores se cerraron por iteraciones sucesivas entre el cálculo de arreglo y
 ## Arreglo y pruebas de circulación
 El arreglo incluye 2 cuchetas, toilette y cocina eléctrica **bajo cubierta, en el local E4** (la cabina queda solo con las 11 butacas, la consola y los pasillos), parabrisas inclinado 15° con visera y vidrio 12+12 mm, casillaje de 1,4 t y condiciones de mantenimiento de la sala de máquinas (parche de cubierta de 2,20 × 1,30 m con cáncamos de ≥ 2 t).
 
-El arreglo fue corregido tras una auditoría normativa y se sometió a una **prueba de circulación** por cubierta, cabina/casillaje, alojamiento, sala de máquinas, pañoles y techo (sección 5, plano C0-CI-01):
+El arreglo fue corregido tras una revisión normativa y se sometió a una **prueba de circulación** por cubierta, cabina/casillaje, alojamiento, sala de máquinas, pañoles y techo (sección 5, plano C0-CI-01):
 - 85 rutas, 76 cumplen y 9 filas (4 situaciones) se aceptan con justificación;
 - evacuación estimada de 125 s (central) y 175 s (pesimista) frente a 180 s [EST];
-- la verificación normativa del arreglo tiene 142 filas (129 cumplen, 12 con falta de dato y 1 no cumple: la cobertura de hélice, para C2).
+- la verificación normativa del arreglo tiene 142 filas (130 cumplen y 12 con falta de dato; ninguna no cumple).
 
-Todos los valores del informe provienen de la tabla única de valores canónicos v13 de la sección 2.1.1.
+Todos los valores del informe provienen de la tabla única de valores canónicos v14 de la sección 2.1.1.
 
 ## Nota de metodología sobre las herramientas
 La consigna prevé Maxsurf Modeler/Stability para formas y espacios y AutoCAD para el arreglo general. No se utilizaron esos programas; los cálculos se realizaron con programas propios escritos en Python:
 - un modelo paramétrico propio en Python (`casco.py`), que genera la superficie del casco por cuadernas y calcula las hidrostáticas por integración de áreas seccionales;
-- un programa propio de cierre de trimado y tanques v13 (`c04_cierre_trim.py`), que intersecta cajas de espacio con las cuadernas del casco.
+- el cierre de trimado y tanques v14 (`c04_cierre_trim.py`, con el casco con túnel de `c0_v14.py`), que intersecta cajas de espacio con las cuadernas del casco.
 
 Los planos se producen en DXF (ezdxf) con exportación a PDF y PNG de alta resolución (220 dpi).
 
 **Herramientas utilizadas.** Python (numpy, ezdxf, python-docx), LibreOffice y Claude (Anthropic), este último como asistencia en la redacción, el cálculo y la verificación.
 
 **El paquete del modelo** (archivos de apoyo, entregados por separado) contiene:
-- el DXF 3D del casco con astilla de proa P1 (`casco/casco_3d.dxf`: 42 secciones de 3 puntos y las capas SECCIONES, CUBIERTA, LINEAS_AGUA, LONGITUDINALES, QUILLA_RODA, PANTOQUE, TRANCANIL, ESPEJO, PERPENDICULARES y FLOTACION_DISENO);
+- el DXF 3D del casco con astilla de proa P1 (`casco/casco_3d.dxf`: 42 secciones de 3 puntos y las capas SECCIONES, TUNEL, CUBIERTA, LINEAS_AGUA, LONGITUDINALES, QUILLA_RODA, PANTOQUE, TRANCANIL, ESPEJO, PERPENDICULARES y FLOTACION_DISENO);
 - offsets e hidrostáticas;
-- el DXF 3D de tanques y espacios regenerado para los tanques v13 (combustible 2 × 2 305 L geométricos, 4 315 L útiles) (`tanques/tanques_espacios_3d.dxf`) y la tabla de tanques con permeabilidades (`tanques/tanques_maxsurf.csv`);
+- el DXF 3D de tanques y espacios regenerado para los tanques v14 (combustible 2 × 2 305 L geométricos, 4 315 L útiles) (`tanques/tanques_espacios_3d.dxf`) y la tabla de tanques con permeabilidades (`tanques/tanques_maxsurf.csv`);
 - el arreglo general en JSON y CSV (con la verificación normativa y la evacuación) y los DXF de los planos, que incluyen el chaflán del pañol E5 y la caja de cadenas;
 - los scripts generadores y un `LEEME.md` con los pasos para cargarlo en Maxsurf (*Data > Frame of Reference*: perpendicular de popa en 0,000 m, de proa en 19,500 m y línea base en 0,000 m; *Data > Coefficients*: longitud 19,50 m y calado 0,98 m; recrear los tanques en Maxsurf Stability, ver 3.1).
 
-El DXF contiene curvas, no una superficie ni un IGES. La corrida final en Maxsurf/AutoCAD queda como tarea pendiente con esos archivos; los valores aquí informados deben reproducirse allí dentro de las tolerancias usuales.
+El DXF contiene curvas, no una superficie. Se entrega además el casco en IGES (`casco/casco_C0_v14.igs`; contenido y verificación en `casco/LEEME_IGES.md`). La corrida final en Maxsurf/AutoCAD queda como tarea pendiente con esos archivos; los valores aquí informados deben reproducirse allí dentro de las tolerancias usuales.
 
 ## Estado de los resultados y convenciones
 Los valores marcados [EST] son estimaciones de ingeniería sin fuente verificable; los marcados [NV] dependen de un dato no verificado (ficha del fabricante, norma no leída, escantillonado de C3). Ambos se enumeran en la sección 6. Los valores canónicos llevan su banda de incertidumbre y su base (2.1.1).
@@ -210,24 +211,24 @@ TABLA|Zona de operación, normativa y distancias (V = verificado en fuente; E = 
 | Bahía Blanca – Buenos Aires, distancia lineal entre puertos | ≈ 320 MN (findaport; no es una derrota de lancha) | V | [4] |
 | Buenos Aires – estacionario de Recalada | ≈ 130 MN (Km 239,1) | V | [4] |
 | Boya Waverider Río de la Plata exterior | Hs 0,6–1,4 m en el 80 % de los casos; Hs máx. 4,89 m (ago. 2005); Hs > 3 m en < 1 % | V | [4] (INA) |
-| Ciclo en Bahía Blanca (estación a 50 MN, ida y vuelta 100 MN) | 6,3 h; ≈ 1 056 L por ciclo (10,6 L/MN medio con maniobras) | cálculo propio | Tabla 5 |
+| Ciclo en Bahía Blanca (estación a 50 MN, ida y vuelta 100 MN) | 6,3 h; ≈ 1 179 L por ciclo (11,8 L/MN medio con maniobras) | cálculo propio | Tabla 5 |
 
-El estado de mar de la boya del Río de la Plata exterior (Hs ≤ 1,4 m en el 80 % del tiempo, Hs > 3 m en menos del 1 %, máximo 4,89 m) es consistente con el criterio normativo de Hs 4 m (Beaufort 6), que se adopta para el comportamiento marinero. No hay estadística de olas ni de corrientes de Bahía Blanca en las fuentes disponibles; se la declara pendiente (sección 6).
+El estado de mar de la boya del Río de la Plata exterior (Hs ≤ 1,4 m en el 80 % del tiempo, Hs > 3 m en menos del 1 %, máximo 4,89 m) es consistente con el criterio normativo de Hs 4 m (Beaufort 6), que se adopta para el comportamiento marinero. Se dispone además de la carta H-5099 con isolíneas de Hs rotuladas ( lectura visual de una imagen sin leyenda: **referencia / orden de magnitud, no dato de diseño** [NV]): lee Hs ≈ 1,0–1,25 m en la rada y zona costera de Bahía Blanca, ≈ 1,0–1,5 m en el Río de la Plata exterior, 1,5–2,0 m en la plataforma y hasta 2,75 m en el borde de plataforma; para el Río de la Plata interno la carta no da dato. Es coherente con la boya (misma magnitud, sugiere un valor medio y no un extremo) y sustenta que el Hs 4 m normativo es una condición extrema; no se informan período, percentil ni fuente de la carta (Anexo F). No hay estadística de olas ni de corrientes de Bahía Blanca en las fuentes disponibles; se la declara pendiente (sección 6).
 
-El canal principal de Bahía Blanca tiene fondos someros y corrientes de marea, por lo que el calado reducido (0,95 m de casco y 1,28 m con hélices) es una ventaja frente a los 1,4 m del BWB 20 WP.
+El canal principal de Bahía Blanca tiene fondos someros y corrientes de marea, por lo que el calado reducido (0,97 m de casco y 1,28 m con hélices) es una ventaja frente a los 1,4 m del BWB 20 WP.
 
-**Perfil de misión por zona.** El perfil se resume en ciclos de misión ({@ciclos}), calculados con el consumo de diseño de 220 L/h (10,46 L/MN) a 21 kn y 4 315 L útiles. En Bahía Blanca, con la estación de embarque a 50 MN [EST] del puerto de asiento, el ciclo de 100 MN dura 6,3 h y consume ≈ 1 056 L (24 % del combustible útil): 71 % del tiempo a 21 kn, 9 % a 10 kn en canal, 8 % en maniobras de embarco y 12 % en esperas y atraque.
+**Perfil de misión por zona.** El perfil se resume en ciclos de misión ({@ciclos}), calculados con el consumo de diseño de 247 L/h (11,77 L/MN) a 21 kn y 4 315 L útiles. En Bahía Blanca, con la estación de embarque a 50 MN [EST] del puerto de asiento, el ciclo de 100 MN dura 6,3 h y consume ≈ 1 179 L (27 % del combustible útil): 71 % del tiempo a 21 kn, 9 % a 10 kn en canal, 8 % en maniobras de embarco y 12 % en esperas y atraque.
 
-Con la estación a 20–35 MN [EST] el porcentaje a 21 kn baja a 47–62 %. En el Río de la Plata, el ciclo Buenos Aires–Recalada (130 MN según la ruta de control, Km 239,1)–Buenos Aires es de 260 MN, 15,5 h y ≈ 2 674 L (62 % del combustible útil), con el 71 % del tiempo a 21 kn.
-TABLA#ciclos|Ciclos de misión (duración, consumo y porcentaje del tiempo; consumos con 220 L/h a 21 kn; regímenes bajos [EST]: canal 10 kn 80 L/h, maniobra ≈ 5 kn 35 L/h, espera 15 L/h, atraque 8 L/h)
+Con la estación a 20–35 MN [EST] el porcentaje a 21 kn baja a 47–62 %. En el Río de la Plata, el ciclo Buenos Aires–Recalada (130 MN según la ruta de control, Km 239,1)–Buenos Aires es de 260 MN, 15,5 h y ≈ 2 976 L (69 % del combustible útil), con el 71 % del tiempo a 21 kn.
+TABLA#ciclos|Ciclos de misión (duración, consumo y porcentaje del tiempo; consumos con 247 L/h a 21 kn; regímenes bajos [EST]: canal 10 kn 80 L/h, maniobra ≈ 5 kn 35 L/h, espera 15 L/h, atraque 8 L/h)
 | Ciclo | Distancia | Tiempo | Consumo | % del tiempo: 21 kn / 10 kn (canal) / 5 kn (maniobra) / espera y atraque | Estado |
 |---|---|---|---|---|---|
-| Bahía Blanca, estación a 50 MN (caso base) | 100 MN | 6,3 h | 1 056 L (24 % del útil) | 71 / 9 / 8 / 12 | distancia [EST] |
-| Bahía Blanca, estación a 35 MN | 70 MN | 4,9 h | 742 L | 62 / 12 / 10 / 15 | [EST] |
-| Bahía Blanca, estación a 20 MN | 40 MN | 3,5 h | 429 L | 47 / 17 / 14 / 21 | [EST] |
-| Río de la Plata, Buenos Aires–Recalada–Buenos Aires | 260 MN | 15,5 h | 2 674 L (62 % del útil) | 71 / 19 / 3 / 6 | 130 MN V; canal 15 MN a 10 kn [EST] |
-| Río de la Plata, lanzadera local en Recalada (buques a 10 MN) | 20 MN | 2,0 h | 234 L | 49 / 0 / 26 / 26 | [EST] |
-FIG|entregables/C0_version_alumna/_generacion/figuras/v13_perfil.png|15.5|Perfil operacional: ciclos de misión por zona, distribución del tiempo y consumo (v13; figuras_c0.py).
+| Bahía Blanca, estación a 50 MN (caso base) | 100 MN | 6,3 h | 1 179 L (27 % del útil) | 71 / 9 / 8 / 12 | distancia [EST] |
+| Bahía Blanca, estación a 35 MN | 70 MN | 4,9 h | 826 L | 62 / 12 / 10 / 15 | [EST] |
+| Bahía Blanca, estación a 20 MN | 40 MN | 3,5 h | 473 L | 47 / 17 / 14 / 21 | [EST] |
+| Río de la Plata, Buenos Aires–Recalada–Buenos Aires | 260 MN | 15,5 h | 2 976 L (69 % del útil) | 71 / 19 / 3 / 6 | 130 MN V; canal 15 MN a 10 kn [EST] |
+| Río de la Plata, lanzadera local en Recalada (buques a 10 MN) | 20 MN | 2,0 h | 260 L | 49 / 0 / 26 / 26 | [EST] |
+FIG|entregables/C0_version_alumna/_generacion/figuras/v14_perfil.png|15.5|Perfil operacional: ciclos de misión por zona, distribución del tiempo y consumo (v14; figuras_c0.py).
 TABLA|Servicio, turnos y condiciones de mar (V = verificado en fuente; resto [EST])
 | Concepto | Valor | Estado / fuente |
 |---|---|---|
@@ -240,17 +241,18 @@ TABLA|Servicio, turnos y condiciones de mar (V = verificado en fuente; resto [ES
 | Embarques por día en Recalada | 10–20 (lanzadera de 2 h, 8–10 ciclos/día) | [EST]; el pontón fondeado transfiere prácticos por escala con ambos buques en movimiento [4] |
 | Condiciones de mar de diseño | Beaufort 6 / Hs 4 m (4.3.2) | V: [1] |
 | Olas del Río de la Plata exterior | Hs 0,6–1,4 m en 80 %; Hs > 3 m en < 1 %; máx. 4,89 m | V: boya Waverider (INA) [4] |
-| Olas y corrientes de Bahía Blanca | no disponible | limitación (efecto acotado: el criterio Hs 4 m y el margen de servicio del 15 % ya cubren el caso) |
+| Olas de Bahía Blanca y del Río de la Plata (carta H-5099) | Hs ≈ 1,0–1,25 m (rada y costa de Bahía Blanca); ≈ 1,0–1,5 m (Río de la Plata exterior); sin dato en el interno | referencia / orden de magnitud: lectura visual de imagen, sin leyenda, período ni percentil [NV] |
+| Corrientes de Bahía Blanca | no disponible | limitación (efecto acotado: el criterio Hs 4 m y el margen de servicio del 15 % ya cubren el caso) |
 | Límite de operación de embarco | suspender con Hs > 2,5–3 m; con Hs 2–3 m bajar a 14–16 kn (mínimo del Agregado 2: 14 kn) | [EST]; el margen de servicio del 15 % cubre mar de hasta Hs ≈ 2 m a 21 kn |
-Los números de embarques por día y los turnos son estimaciones que dimensionan el reabastecimiento, no el casco. De Bahía Blanca no hay estadística de olas ni de corrientes en las fuentes: se declara como limitación.
+Los números de embarques por día y los turnos son estimaciones que dimensionan el reabastecimiento, no el casco. De Bahía Blanca no hay estadística de olas (solo la lectura de la carta H-5099, referencia / orden de magnitud) ni de corrientes en las fuentes: se declara como limitación.
 
-**Autonomía y traslado entre zonas.** El servicio normal en Bahía Blanca (100 MN por ciclo) permite 2,5 a 3 ciclos con los 300 MN pedidos y unos 4 con el combustible útil de 4 315 L (413 MN a 21 kn).
+**Autonomía y traslado entre zonas.** El servicio normal en Bahía Blanca (100 MN por ciclo) permite 2,5 a 3 ciclos con los 300 MN pedidos y unos 3,5 con el combustible útil de 4 315 L (367 MN a 21 kn).
 
-El traslado entre Bahía Blanca y la Recalada no es un tramo único: el círculo máximo de 352 MN cruza tierra y la derrota costera por Quequén y Mar del Plata mide ≈ 398 MN (≈ 420 MN con resguardo) [EST]; a 21 kn son ≈ 19 h y ≈ 4 163 L (96 % del combustible útil; ≈ 4 393 L, 102 %, con resguardo; la autonomía total es de 413 MN), de modo que sin reserva es posible solo al límite y requiere reabastecer en Quequén (152 MN) o Mar del Plata (217 MN), o cargar ≈ +2 %.
+El traslado entre Bahía Blanca y la Recalada no es un tramo único: el círculo máximo de 352 MN cruza tierra y la derrota costera por Quequén y Mar del Plata mide ≈ 398 MN (≈ 420 MN con resguardo) [EST]; a 21 kn son ≈ 19 h y ≈ 4 684 L (109 % del combustible útil; ≈ 4 943 L, 115 %, con resguardo; la autonomía total es de 367 MN), de modo que **no es posible sin reabastecer** en Quequén (152 MN) o Mar del Plata (217 MN) [REF / orden de magnitud].
 
-A 15,5 kn la autonomía total sube a 442 MN (368 MN con 20 % de reserva; 9,77 L/MN; valor orientativo ±20–30 %): un tramo de 350 MN en una sola navegación consume ≈ 85 % del combustible útil a 21 kn (reserva ≈ 15 %) y ≈ 79 % a 15,5 kn (reserva ≈ 21 %) (cálculo propio), así que sigue requiriendo escala.
+A 15,5 kn la autonomía total sube a 418 MN (349 MN con 20 % de reserva; 10,31 L/MN; valor orientativo ±20–30 %, cadena η_{o} 0,58 de C0: solo orden de magnitud): un tramo de 350 MN en una sola navegación consume ≈ 95 % del combustible útil a 21 kn (reserva ≈ 5 %) y ≈ 84 % a 15,5 kn (reserva ≈ 16 %) (cálculo propio), así que sigue requiriendo escala.
 
-Se declara el traslado **operación especial de baja frecuencia** (hipótesis [EST]: ≤ 1–2 por año, a confirmar) y no dimensiona el tanque: la regla de diseño es 300 MN a 21 kn + 20 % de reserva (3 764 L necesarios; 4 315 L útiles dan una reserva real del 37,6 %). Limitaciones declaradas: no se dispuso de la distancia del SHN a Recalada, las profundidades y la velocidad máxima del canal de Bahía Blanca, la ubicación de la estación de prácticos ni las mareas; mientras no se obtengan, los valores marcados [EST] son hipótesis de trabajo.
+Se declara el traslado **operación especial de baja frecuencia** (hipótesis [EST]: ≤ 1–2 por año, a confirmar) y no dimensiona el tanque: la regla de diseño es 300 MN a 21 kn + 20 % de reserva (4 237 L necesarios; 4 315 L útiles dan una reserva real del 22,3 %). Limitaciones declaradas: no se dispuso de la distancia del SHN a Recalada, las profundidades y la velocidad máxima del canal de Bahía Blanca, la ubicación de la estación de prácticos ni las mareas; mientras no se obtengan, los valores marcados [EST] son hipótesis de trabajo.
 
 **Prácticas locales de embarco.** La escala de práctico del buque se coloca entre el primer tercio y la mitad de su eslora (referencia del Decreto 405/2007 de Uruguay, usable como práctica regional [4]); los propulsores del buque no se mueven hasta que la lancha queda libre. De ahí la necesidad de una proa reforzada con defensa perimetral, cubierta de embarco continua y visibilidad total de la zona de embarco desde la timonera (art. 4.6.1).
 
@@ -262,12 +264,12 @@ TABLA|Especificación técnica ampliada: requisitos de cátedra/armador y adicio
 | Dotación y capacidad | 8 prácticos + 3 tripulantes = 11 personas sentadas, 75 kg/persona + 20 kg (prácticos) o 10 kg (tripulantes) de equipaje | Armador; [7] (75 kg) |
 | Velocidad de servicio | 21 kn con carga completa, mar calmo y 90 % de la potencia máxima continua (4.11) | Armador; [1] |
 | Autonomía | 300 MN a 21 kn + 20 % de reserva de combustible; combustible no tomado de la planilla de partida | Armador; decisión de proyecto |
-| Propulsión | 2 motores diésel (≥ 2 vectores, 4.7.1), 2 reductores angulares, 2 líneas de ejes (ε = 7,79°), 2 hélices de paso fijo (5 palas, Ø 0,90 m, ≈ 850 rpm, sin túnel), 2 timones telecomandados (4.10) | Armador; [1] |
+| Propulsión | 2 motores diésel Volvo Penta D16 MH (551 kW a 1 900 rpm, rating [NV]) (≥ 2 vectores, 4.7.1), 2 reductores ZF 2050 A (i 2,467, ángulo entrada–salida 10°), 2 líneas de ejes paralelas a crujía (ε = 7,33°), 2 hélices de paso fijo (5 palas, Ø 1,00 m, Ae/A0 0,90, 770 rpm, en túnel parcial d/D 4 %), 2 timones telecomandados (4.10) | Armador; [1] (v14) |
 | Eslora y zona | LOA = 21,00 m (Agregado 2); Bahía Blanca + Río de la Plata; navegación costera/marítima; Beaufort 6 / Hs 4 m | [1]; decisión de proyecto |
 | Material | Aluminio naval (5083-H116/H321 chapa, 6082-T6 perfiles) [EST: aleaciones por práctica de astilleros]; no madera (4.1.2) | Cálculo propio |
 | Casco | Monocasco semiplaneante de pantoques duros en V, deadrise 16° espejo, 20° media nave, 52° a 0,95 Lw y 62° en la roda (astilla de proa P1), quilla elevada (rocker) a popa, sin spray rails (nota para C2) | Cálculo propio |
 | Cubierta | Cubierta de embarco corrida de proa a popa, sin borda (regala 100 mm ≤ 150 mm), pasillos ≥ 700 mm, barandas ≥ 900 mm, tapas enrasadas estancas | [1] 4.4 |
-| Acomodación | Cabina cerrada y ventilada con 11 butacas de 450 × 620 mm; altura libre ≥ 1,98 m; ≥ 2 salidas (proa y popa); inodoro y lavamanos (viaje redondo > 1 h; en v13, toilette bajo cubierta en E4, de uso eventual:); puesto de reunión ≥ 0,35 m²/persona | [1] 4.6 |
+| Acomodación | Cabina cerrada y ventilada con 11 butacas de 450 × 620 mm; altura libre ≥ 1,98 m; ≥ 2 salidas (proa y popa); inodoro y lavamanos (viaje redondo > 1 h; toilette bajo cubierta en E4, de uso eventual:); puesto de reunión ≥ 0,35 m²/persona | [1] 4.6 |
 | Habitabilidad (decisión de proyecto) | 2 cuchetas de 2,00 × 0,75 m, toilette con inodoro marino y lavamanos y cocina con anafe de inducción eléctrico (sin gas) y heladera de 60 L, todo bajo cubierta en el local E4 | Cálculo propio |
 | Seguridad | Balsa inflable para el 100 % de las personas con zafa hidrostática, chalecos SOLAS 100 %, 4 aros, dispositivo de recuperación de hombre al agua | [1] Agregado 3 |
 | Pintura y señales | Casco amarillo RAL 1003; superestructura blanca RAL 9010; cubierta de señales naranja RAL 2005; letra “P” en amuras; “PRACTICAJE” en cabina | [1] 4.2 |
@@ -280,23 +282,23 @@ TABLA|Aspectos adoptados de los modelos y de las referencias
 | Aspecto | Modelo | Motivo |
 |---|---|---|
 | Relaciones principales: LOA/B = 3,38 (20 WP) y 3,44 (22 WP); adoptado 3,50; B interpolada a 21 m = 6,16 m (adoptado 6,00 m, cálculo de 2.4) | BWB 20 WP y 22 WP | Únicos modelos de aluminio con dos hélices de paso fijo que encuadran los 21 m |
-| Material aluminio y dos hélices de paso fijo con reductor ZF 665 | BWB 20 WP y 22 WP | Coincide con el requisito del armador y con la práctica de las lanchas de 20–22 m |
-| Potencia y calado como control: 956 kW instalados (adoptado 2 × 551 = 1 102 kW; MCR requerida 965 kW); calado máximo 1,4–1,6 m (calado navegacional con hélices 1,28 m) | BWB 20 WP y 22 WP | Verificación de orden de magnitud |
-| Autonomía y consumo de referencia: 150 L/h a 22 kn = 6,8 L/MN, > 400 MN con 3 000 L | BWB 20 WP | Contraste de consumo (ver 2.9): el valor adoptado, 10,46 L/MN, es de servicio con margen |
+| Material aluminio y dos hélices de paso fijo con reductor angular ZF | BWB 20 WP y 22 WP | Coincide con el requisito del armador y con la práctica de las lanchas de 20–22 m (el BWB usa ZF 665V; el proyecto adopta el ZF 2050 A por el motor D16 MH) |
+| Potencia y calado como control: 956 kW instalados (adoptado 2 × 551 = 1 102 kW; MCR requerida 1 118 kW); calado máximo 1,4–1,6 m (calado navegacional con hélices 1,28 m) | BWB 20 WP y 22 WP | Verificación de orden de magnitud |
+| Autonomía y consumo de referencia: 150 L/h a 22 kn = 6,8 L/MN, > 400 MN con 3 000 L | BWB 20 WP | Contraste de consumo (ver 2.9): el valor adoptado, 11,77 L/MN, es de servicio con margen |
 | Arreglo: cabina única de 11 butacas (3 + 8), motores en sala central, auxiliares y gobierno a popa, tanques de aguas bajo piso, cubierta de proa sin borda con defensa perimetral, dos salidas | Hart ORC 181 | Misma dotación que el armador; única fuente de arreglo general completo |
 | Cubierta enrasada sin obstáculos, circulación por pasillos laterales, escotillas estancas de maquinaria | Defiant 64 (ref.) | Respalda 4.4 de la Ordenanza y la extracción de motores por escotillas de cubierta |
 | Eslora de 21 m y dos hélices de paso fijo en uso en la región | ZEYA LP, Damen 2205 (ref.) | Contexto local y de tamaño |
 | No se adopta: eslora ≤ 16 m | ORC 156, Cheoy Lee 15 m | Lw < 16 m (4.3.3.4); borda alta en el Cheoy Lee (contradice 4.4) |
 | No se adopta: waterjets o una sola hélice | Damen 1905, Couach 2200, BWB 180 | Requisito de hélice de paso fijo y dos vectores (4.7.1) |
-| No se adopta: reductor directo ni túnel de hélice | – | Ver 2.8.3 |
+| No se adopta: reductor directo; el túnel total o profundo (en v14 se adopta un túnel parcial, d/D 4 %) | – | Ver 2.8.3 |
 
 Las dimensiones principales no se escalan de un modelo ni se toman de una regresión (las de la muestra tienen R² < 0,8 y quedan como referencia de orden de magnitud, 2.2): se obtienen del cálculo (cierre por pesos, escantillonado y resistencia de la sección 2) y se contrastan con la interpolación de los BWB 20 y 22 WP (B = 6,16 m contra 6,00 m adoptado) y con el ORC 181 (escalado isométricamente a 21 m daría B = 6,95 m y T = 1,75 m, valores que no se adoptan).
 
 El arreglo general sigue la disposición del ORC 181; la ubicación de la cabina (x = 7,5–13,0 m) y las áreas de embarco son propias, para cumplir la cubierta corrida sin borda de la Ordenanza. La extracción de motores por escotillas de cubierta se respalda en el Defiant 64.
 
 Las diferencias respecto de los BWB son:
-- potencia por motor de 551 kW contra 478 kW (porque el proyecto desplaza ≈ 32,9 t y exige 21 kn al 90 % de la potencia con un margen de servicio del 15 %);
-- calado de casco de 0,95 m (1,28 m con hélices) contra 1,4–1,6 m;
+- potencia por motor de 551 kW contra 478 kW (porque el proyecto desplaza ≈ 34,4 t y exige 21 kn al 90 % de la potencia con un margen de servicio del 15 %);
+- calado de casco de 0,97 m (1,28 m con hélices) contra 1,4–1,6 m;
 - habitabilidad ampliada (cuchetas, toilette, cocina bajo cubierta) por decisión de proyecto.
 
 
@@ -309,51 +311,53 @@ El método tiene tres pasos:
 - (a) el criterio de régimen de Radojčić et al. [5] y el cálculo de resistencia de Savitsky [5] con la geometría real del casco, contrastado con la serie sistemática NTUA de doble pantoque [14] y con Mercier–Savitsky [7] como cota;
 - (b) un cierre ascendente por pesos por grupos (rosca más porte bruto) que fija el desplazamiento y los centros;
 - (c) la forma del casco modelada (sección 3), que cierra el calado para ese desplazamiento.
-Las dimensiones principales son las de la Opción B (LOA 21 m): LOA surge de la Ordenanza, B y D son decisiones de diseño con fundamento físico (2.2), y Lw sale de la geometría del casco. Los valores se cerraron por iteraciones sucesivas del cálculo (2.13 y Anexo E). Los supuestos de diseño que no tienen fuente (rendimiento propulsivo, margen de servicio, peso del casco de aluminio) se rotulan [EST] y se acompañan de su banda de incertidumbre.
+Las dimensiones principales son las de la Opción B (LOA 21 m): LOA surge de la Ordenanza, B y D son decisiones de diseño con fundamento físico (2.2), y Lw sale de la geometría del casco. Los valores se cerraron por iteraciones sucesivas del cálculo (2.13) y, para la v14, con la revisión del Anexo F. Los supuestos de diseño que no tienen fuente (rendimiento propulsivo, margen de servicio, peso del casco de aluminio) se rotulan [EST] y se acompañan de su banda de incertidumbre.
 
 ### 2.1.1 Condición de diseño y valores canónicos
 Se adopta como **condición de diseño la plena carga**: 11 personas, consumibles al 100 % y residuos (aguas negras, grises, aceite sucio y sentinas) al 100 %. Es la “condición de máxima carga” de la Ordenanza 4.3.1.1 y la que se usa para las verificaciones normativas, para el método de Savitsky y para la potencia.
 
-La condición de **salida** (consumibles al 100 % y residuos en cero) se usa para GMt, trimado y planos. El casco a T = 0,980 m (Anexo B) es solo una hidrostática de referencia sin asiento, no una condición de carga. **El calado de diseño T es el calado en Lw/2 con asiento** (media de los calados en las perpendiculares); el **calado de referencia hidrostático** es el de quilla paralela (T0 ≈ 0,955 m para Δ = 32,91 t con el casco base [0,958 m con un recálculo independiente simplificado], o 0,98 m en la tabla del Anexo B), y el **calado navegacional** es el de la punta inferior de la hélice.
+La condición de **salida** (consumibles al 100 % y residuos en cero) se usa para GMt, trimado y planos. El casco a T = 0,980 m (Anexo B) es solo una hidrostática de referencia sin asiento, no una condición de carga. **El calado de diseño T es el calado en Lw/2 con asiento** (media de los calados en las perpendiculares); el **calado de referencia hidrostático** es el de quilla paralela (T0 ≈ 0,984 m para Δ = 34,40 t con el casco con túnel, por TPC 0,764 t/cm desde los 34,11 t de la tabla del Anexo B; con el casco sin túnel serían 34,55 t a 0,98 m), y el **calado navegacional** es el de la punta inferior de la hélice.
 
-Los 3 mm entre T0 y T (0,955 y 0,952 m) no son de pesos: el LCF está a popa de Lw/2 y con asiento por popa T(Lw/2) < T0 (es una diferencia de definición y no de cálculo). Cada valor del informe proviene de la tabla siguiente (versión 13 y final; reemplaza a todas las anteriores, v1–v12).
-TABLA|Valores canónicos C0 v13 (FINAL; tabla única; cierre_v13.txt). Incluye la banda de incertidumbre
-| ID | Variable | Valor v13 (diseño) | Banda y base |
+Los 10 mm entre T0 y T (0,984 y 0,974 m) no son de pesos: el LCF (7,85 m) está a popa de Lw/2 y con asiento por popa T(Lw/2) < T0 (es una diferencia de definición y no de cálculo). Cada valor del informe proviene de la tabla siguiente (versión 14 y final; reemplaza a todas las anteriores, v1–v13; las cifras de v13 solo aparecen en el Anexo F, rotuladas como históricas).
+TABLA|Valores canónicos C0 v14 (FINAL; tabla única; cierre v14: valores_finales_C0.md y cierre_trim_c04.txt). Incluye la banda de incertidumbre
+| ID | Variable | Valor v14 (diseño) | Banda y base |
 |---|---|---|---|
-| C0-01 | Δ plena carga / salida / llegada (10 %) | **32,91 / 32,48 / 29,24 t** (∇ plena carga = 32,11 m³, ρ = 1,025) | casco 10,9–14,3 t: 31,07–34,98 t; cota inferior Grubišić corregida 9,1 t: 29,00 t; casillaje 1,0–1,7 t: 32,45–33,25 t; casco 12,5 t y rosca +10 %: 35,49 t; rosca +13,2 % (1σ): 36,32 t; casco 14,33 t y rosca +10 %: 37,81 t (extremo). Cierre por pesos [EST P y omisiones] |
-| C0-02 | Rosca (margen 15 %) / porte bruto | **27,11 t** (sin margen 23,58 t + margen 3,54 t) / **5,80 t** (salida 5,37 t) | rosca 23,20 (casco 9,1 t) – 29,18 t (casco 14,3 t) |
-| C0-03 | Calado de diseño T (Lw/2, con asiento); Tpp / Tpr | **0,952 m**; 0,989 / 0,915 m (referencia hidrostática 0,98 m sin asiento; a asiento 0: 0,955 m) | 0,925–0,982 m según el casco; 1,021 m extremo |
-| C0-04 | Asiento (plena / salida / llegada) | **+7,3 cm (0,21°) / +8,0 cm (0,23°) por popa; −8,9 cm (−0,26°) por proa en llegada** | criterio ≤ 0,5°; casco 10,9 t: +9,8 cm; 14,3 t: +4,6 cm; 9,1 t: +12,8 cm (0,38°) |
-| C0-05 | LCG (plena) / LCG − LCB | **8,193 m = 0,420 Lw** / −0,183 m = −0,94 % Lw (salida 8,181 m, −1,04 %; llegada 8,684 m, +1,37 %) | LCG 8,09 (casco 9,1 t) – 8,26 m |
-| C0-06 | KG plena / salida / llegada | **1,787 / 1,802 / 1,838 m** (KG/D = 0,73) | 1,754–1,811 m (casillaje); 1,761–1,839 m (casco y rosca) |
-| C0-07 | GMt sólido sin asiento (plena / salida / llegada); con asiento | **2,60 / 2,58 / 2,47 m**; 2,73 / 2,72 / **2,32 m** (KMt 4,390 m con p_c 1,3) | banda 2,41 (casco 9,1 t) – 2,73 m; para C1 el menor es 2,32 m (llegada con asiento) |
-| C0-08 | Resistencia a 21 kn / PE / τ | **R 38,5 kN / PE 416 kW / τ = 3,89°** (Savitsky acotado; R = 1,12 × R_casco 33,1 kN + aire 1,4 kN; sin crédito por la entrada p_c 1,3) | casco 10,9–14,3 t: 36,4–41,0 kN; Mercier–Savitsky y NTUA como cota de +20–30 % (referencia / orden de magnitud) |
-| C0-09 | MCR **requerida** (η_o 0,58; margen de servicio 15 %) | **965 kW** (±30 %, referencia / orden de magnitud; P_B calma 755 kW, de servicio 868 kW) | η_o 0,55–0,65: 1 017–861 kW; casco 10,9–14,3 t: 911–1 027 kW; casco 12,5 t y rosca +10 %: 1 043 kW; peor razonable (14,3 t, η_o 0,55): 1 083 kW; 14,33 t y rosca +10 %: 1 116 kW (η_o 0,55: 1 177 kW) |
-| C0-10 | Potencia **instalada** | **2 × 551 kW = 1 102 kW** [rating NV] (+14,2 % sobre la requerida; sin cambio) | cubre todo salvo 14,33 t con rosca +10 % (−1,3 %; con η_o 0,55: −6,4 %); C2 decide si se baja |
-| C0-11 | V al 90 % de 1 102 kW | **25,1 kn en calma / 22,9 kn con +15 % de servicio** (η_o 0,58) | η_o 0,55: 24,3 / 22,2 kn ≥ 21 kn (4.11 cumple) |
-| C0-12 | Consumo a 21 kn: diseño / esperado | **10,46 L/MN = 220 L/h** (±30 %, referencia / orden de magnitud; P_B 868 kW = 79 % de 1 102 kW; sfoc 0,215 kg/kWh) / 8,11 L/MN = 170 L/h (solo con η_o 0,62 [objetivo de C2], sfoc 0,205 y sin margen de servicio; con η_o 0,58 daría 8,67 L/MN: orden de magnitud) | casco 10,9–14,3 t: 9,87–11,14 L/MN |
-| C0-13 | Combustible útil / autonomía a 21 kn | **4 315 L (sin cambio) / 413 MN (344 MN con reserva del 20 %); reserva real 37,6 %** (necesarios 3 764 L) | casco 12,5 t y rosca +10 %: 27,2 %; rosca +13,2 %: 24,1 %; 14,33 t y rosca +10 %: 18,8 % (**< 20 %**, caso extremo); casco 10,9–14,3 t: 45,7–29,2 % |
-| C0-14 | Casillaje / habilitación / electricidad / parabrisas 12+12 | **casillaje 1,4 t en (x 10,0; z 4,5) con vidrios laterales** (antes 2,935 t); habilitación, electricidad y parabrisas sin cambio (0,581 t + 0,100 t + 0,30 t, más 15 ajustes de circulación +0,077 t y cocina/toilette/cuchetas bajo cubierta +0,078 t, sin margen) | casillaje 1,0–1,7 t [NV: espesores, ISO 12215-5/-8 sin consultar] |
-| C0-15 | Tanques de agua, combustible, hélice/eje, rails | TAD x 10,3–11,1 m (197 L útiles), TAN x 11,2–12,0 m (118 L), TAG x 11,2–12,0 m (98,5 L), **sin recorte con p_c 1,3**; combustible x 2,5–5,15 m sin cambio; fondeo/defensas 0,4 t movidos a x 16,0 (grupo de 0,65 t con centro en x 14,65) | pañol E5 2,64 m³ (−1 %) con la esquina exterior cortada desde x 16,35 |
-| C0-16 | Escora estática | **+0,152° a estribor en plena carga; peor combinación +0,30°** (≤ 1° [EST]); combustible 100/10 %: +3,1° ⇒ consumo alternado obligatorio | – |
-| C0-17 | Eje: ε (3D) / ε dinámico / ψ | **7,79° / 11,68° / 13,66°** (límite 15° de Gerr [16], NV; margen 1,34°) | ε sin cambio; ψ −0,10° respecto de v12 |
+| C0-01 | Δ plena carga / salida / llegada (10 %) | **34,40 / 33,98 / 30,73 t** (∇ plena carga = 33,56 m³, ρ = 1,025) | casco 10,9–14,3 t: 32,56–36,47 t (por diferencia, con el margen de 15 %); motor 1,0–1,24 t y túnel 0,11–0,21 t: 34,23–34,62 t; casillaje 1,0–1,7 t: 33,94–34,75 t. Las bandas extremas de rosca +10 % / +13,2 % y casco de 14,33 t de la v13 (35,49 / 36,32 / 37,81 t sobre 32,91 t) no se recorrieron en v14 (orden de magnitud: +1,5 t). Cierre por pesos [EST P y omisiones] |
+| C0-02 | Rosca (margen 15 %) / porte bruto | **28,61 t** (sin margen 24,88 t + margen 3,73 t) / **5,80 t** (salida 5,37 t) | rosca 24,70 (casco 9,1 t) – 30,68 t (casco 14,3 t), por diferencia |
+| C0-03 | Calado de diseño T (Lw/2, con asiento); Tpp / Tpr | **0,974 m**; 1,023 / 0,924 m (referencia hidrostática 0,98 m sin asiento, con túnel; a asiento 0: 0,984 m) | 0,950–1,001 m según el casco (TPC 0,764 t/cm) |
+| C0-04 | Asiento (plena / salida / llegada) | **+9,9 cm (0,29°) / +10,6 cm (0,31°) por popa; −5,3 cm (−0,15°) por proa en llegada** | criterio ≤ 0,5° (17 cm); sin los corrimientos de fondeo (x 18,2) y seguridad (x 16,0): +11,5 cm; con seguridad a x 17,0 (alternativa no adoptada) +9,6 cm |
+| C0-05 | LCG (plena) / LCG − LCB | **8,176 m = 0,419 Lw** / −1,31 % Lw (salida 8,164 m, −1,40 %; llegada 8,641 m, +0,74 %) | LCG 8,07 (casco 9,1 t) – 8,22 m (14,3 t), estimación por momentos |
+| C0-06 | KG plena / salida / llegada | **1,768 / 1,782 / 1,814 m** (KG/D = 0,72) | 1,731–1,795 m (casillaje 1,0–1,7 t); 1,744–1,822 m (casco 14,3–9,1 t), por momentos |
+| C0-07 | GMt sólido sin asiento (plena / salida / llegada); con asiento | **2,71 / 2,69 / 2,60 m**; 2,89 / 2,88 / **2,51 m** (KMt 4,476 m sin asiento y 4,654 m con asiento en plena carga, con el vacío del túnel) | mínimo operativo (C7) 2,48 m; cota sin crédito del túnel/asiento −0,11 m: C5 2,39 m ≫ 0,15 m; para C1 el menor es 2,48 m |
+| C0-08 | Resistencia a 21 kn / PE / τ | **R 40,3 kN / PE 436 kW / τ = 3,99°** (Savitsky acotado; R = 1,12 × R_casco 34,75 kN + aire 1,41 kN; sin crédito por la entrada p_c 1,3); con el túnel (+0,53 kN [EST]): R 40,9 kN / PE 442 kW | túnel 0 … +1,0 kN; Δ 34,2–34,6 t: 40,1–40,6 kN; Mercier–Savitsky y NTUA como cota (referencia / orden de magnitud) [REF] |
+| C0-09 | MCR **requerida** (cadena de C2: η_o serie B 0,687, margen de servicio 15 %, 90 % de MCR) | **1 118 kW** (+1,4 % sobre 1 102; ±1 % de R por el túnel [EST]; referencia / orden de magnitud; P_B calma 815 kW, de servicio 977 kW) | 1 103 (túnel sin costo) – 1 130 kW (cota sin crédito de eje); margen fijo de pesos 1 112; Ae/A0 0,85: 1 108 kW [REF] |
+| C0-10 | Potencia **instalada** | **2 × 551 kW = 1 102 kW** [rating NV] (Volvo Penta D16 MH, rating 2 a 1 900 rpm); déficit de +1,4 % frente a la requerida; margen de servicio disponible 13,4 % (< 15 % de criterio interno; la regla 4.11 sí cumple) | C2 decide si se sube a un rating mayor o se aplica alguna palanca de (Ae/A0 0,85, margen fijo de pesos, casco real de α 15°) |
+| C0-11 | V al 90 % de 1 102 kW (4.11) | **23,9 kn en calma / 21,8 kn con +15 % de servicio**; P_B(21 kn) = 74,0 % de 551 kW por motor | Vmax 21,9 kn (envolvente del D16 [EST]); n de hélice a 21 kn 747 rpm = 96,9 % de 1 900 [REF] |
+| C0-12 | Consumo a 21 kn: diseño | **11,77 L/MN = 247 L/h** (±30 %, referencia / orden de magnitud; P_B serv. 977 kW = 88,7 % de 1 102 kW; sfoc 0,215 kg/kWh) | 11,61–11,90 L/MN (túnel sin costo / cota sin crédito) [REF] |
+| C0-13 | Combustible útil / autonomía a 21 kn | **4 315 L (sin cambio) / 367 MN (306 MN con reserva del 20 %); reserva real 22,3 %** (necesarios 4 237 L = 300 MN × 11,77 L/MN × 1,2); cumple por solo +1,9 % sobre los 360 MN exigidos | 372 / 310 MN (túnel sin costo) – 363 / 302 MN (cota sin crédito): el margen se agota en la cota superior [REF / orden de magnitud] |
+| C0-14 | Casillaje / habilitación / electricidad / parabrisas 12+12 | **casillaje 1,4 t en (x 10,0; z 4,5) con vidrios laterales** (sin cambio); habilitación, electricidad y parabrisas sin cambio (0,581 t + 0,100 t + 0,30 t, más 15 ajustes de circulación +0,077 t y cocina/toilette/cuchetas bajo cubierta +0,078 t, sin margen) | casillaje 1,0–1,7 t [NV: espesores, ISO 12215-5/-8 sin consultar] |
+| C0-15 | Tanques de agua y combustible; fondeo y seguridad | TAD x 10,3–11,1 m (197 L útiles), TAN x 11,2–12,0 m (118 L), TAG x 11,2–12,0 m (98,5 L), **sin recorte con p_c 1,3**; combustible x 2,5–5,15 m sin cambio (libre del túnel: x ≤ 3,0 m, y 0,56–1,64 m); **fondeo/defensas 0,4 t móviles en su centro físico x 18,2 m** (v14; grupo de 0,65 t); **equipos de seguridad 0,275 t a x 16,0 m** (alternativa 17,0 no adoptada) | pañol E5 2,64 m³ (−1 %) con la esquina exterior cortada desde x 16,35 |
+| C0-16 | Escora estática | **+0,13° a estribor en plena carga; peor combinación +0,28°** (≤ 1° [EST]); combustible 100/10 %: +2,68° ⇒ consumo alternado obligatorio | – |
+| C0-17 | Eje: ε (3D) / ε dinámico = ψ | **7,33° / 11,32°** (ejes paralelos a crujía: sin divergencia en planta; ψ = ε + τ = 7,33° + 3,99°; límite de 15° de Gerr [16], NV; margen 3,68°; límite del reductor ZF 2050 A: 10° entrada–salida [NV]) | ε 7,25° con d/D 3 % |
 | C0-18 | Eléctrico (sin cambio) | media 1,9 kW navegando; cocina 2,4 kW de pico; 2 alternadores 24 V de 100 A; inversor 3 kVA; banco 24 V 200 Ah; sin grupo electrógeno | [EST] |
-| C0-19 | Hélice, cobertura y huelgo (sin túnel) | D 0,90 m, 5 palas, ≈ 850 rpm; centro (x 1,30; y ±1,75; z 0,152); motores en y = ±1,10 m; huelgo punta–casco 0,181 m = 0,20 D; **cobertura 0,38 m = 0,42 D en plena carga (0,374 m en salida y 0,273 m = 0,30 D en llegada)**; caja del motor con base z 0,70 m; descenso del reductor 0,38 m [NV] | cálculo propio (2.8.3) |
+| C0-19 | Hélice y túnel parcial | D 1,00 m, 5 palas, Ae/A0 0,90, P/D 1,076, 770 rpm (i 2,467), η_o 0,687 [REF]; centro (x 1,30; **y ±1,10**; z 0,2299); túnel d/D 4 % (D_t 1,08 m), p 15 %, α 12°, largo 2,99 m, rampa 1,14 m, cielo z 0,770, vacío 0,429 m³ (2 túneles); **huelgo punta–techo 0,042 m** (nominal 0,040 m ± 0,010); cielo 0,246 m bajo la flotación de C1 y **0,124 m bajo la de C7** (≥ 0,05 m: cumple); calado navegacional 1,282 m; caja del motor con base z 0,70 m y brida elevada 0,03 m (z 0,8988 m); descenso del reductor 0,38 m [NV]; Keller (K 0,2): Ae/A0 ≥ 0,872 [REF; sin margen si T +5 %] | – |
 | C0-20 | Hueco sobre el tanque de combustible / cofferdam a BH2 | 0,52 m / 0,35 m [EST, sin dato normativo] | – |
 | C0-21 | Parabrisas, vidrio, spray rails | inclinado 15° con tope a proa y visera de 0,31 m; vidrio laminado 12+12 mm; **sin spray rails** (nota para C2 en 3.5) | – |
-Los valores de resistencia, potencia y consumo de este informe se recalculan con los mismos modelos (`calc_c0_v13.py`) y reproducen la tabla v13 (R 38,5 kN, PE 416 kW, PB 755/868 kW, MCR 965 kW). Un segundo cálculo independiente de verificación (Δ, LCG, KG, GMt, R, MCR, consumo y autonomía) coincide dentro de ±1 %; el asiento de ese cálculo es 6,6 cm contra 7,3 cm por discretización, ambos ≪ 0,5°.
+| C0-22 | Motor y reductor reales (v14) | **2 × Volvo Penta D16 MH (551 kW a 1 900 rpm, rating 2 [NV]) + 2 × reductor ZF 2050 A (i 2,467; ángulo entrada–salida 10°): 4,058 t (+1,10 t sobre la clase DI13 + ZF 665 de la v13; banda 3,95–4,20 t, pesos secos [NV])** en x 7,75 m, z 1,329 m; motores y = ±1,10 m, ejes paralelos; motor 2,67° proa abajo; caja elevada +0,03 m | masas de ficha del fabricante (secas) [NV]; izado ≤ 2,5 t: 2,07–2,42 t con fluidos |
+Los valores de resistencia de este informe se recalculan con los mismos modelos de cálculo (`calc_c0_v14.py`) y reproducen la tabla v14 (R 40,33 kN, PE 436 kW); las cifras de potencia, consumo y autonomía provienen de la cadena de C2 y se rotulan [REF / orden de magnitud]. La v14 se verificó con un segundo cálculo independiente (32 comprobaciones: Δ, LCG, KG, GMt, R, MCR, consumo y autonomía dentro de ±1 %; el asiento de las dos cadenas de cálculo difiere en pocos milímetros por la discretización, ambos ≪ 0,5°).
 
-**Puntos no cerrados de v13** [NV]:
+**Puntos no cerrados de v14** [NV]:
 - (1) espesores del casillaje y peso del casco 12,5 t hasta ISO 12215-5/-8/12216 en C3;
-- (2) desglose [EST] de los 0,4 t de fondeo/defensas (centro físico ≈ x 18,2: x 16,0 es conservador; si las defensas no se corren el asiento sería de 8–9 cm, siempre ≤ 0,5°);
-- (3) rating de 551 kW de un motor concreto, reductor y η_o 0,55–0,65 (diagrama de la hélice en C2);
-- (4) en llegada LCG − LCB = +1,37 % Lw (> 1 %, objetivo blando [EST]; asiento 0,26° ≤ 0,5° cumple): excepción documentada;
+- (2) desglose [EST] de los 0,4 t de fondeo/defensas (centro físico ≈ x 18,2, adoptado en v14; si las defensas no se corren el asiento sería de 11–12 cm, a 0,33°, siempre ≤ 0,5°);
+- (3) rating de 551 kW del D16 MH, masas secas del conjunto motor + ZF 2050 A, límite de inclinación del motor y rendimiento η_{o} 0,687 de la serie B con túnel (diagrama de hélice y ensayo/CFD en C2);
+- (4) en llegada LCG − LCB = +0,74 % Lw (< 1 %: cumple el objetivo blando [EST]; asiento 0,15° por proa ≤ 0,5°), pero en plena carga y salida es −1,31 / −1,40 % Lw (> 1 % en valor absoluto; asiento 0,29° / 0,31° ≤ 0,5°): excepción documentada;
 - (5) criterio de escora ≤ 1° [EST];
 - (6) la V profunda de proa queda como propuesta separada sin crédito (3.2);
 - (7) masas [EST] de los ajustes de circulación y de la habilitación bajo cubierta (≈ 0,3 % de Δ);
 - (8) T con asiento y T0 sin asiento son definiciones distintas, no una discrepancia;
 - (9) la cota de Grubišić de 8,5–9,1 t es solo cota inferior [NV] (2.6.3);
-- (10) cobertura de hélice en llegada de 0,30 D (riesgo de ventilación, para C2).
+- (10) margen de autonomía de solo +1,9 % sobre los 360 MN exigidos (se agota con la cota sin crédito de eje, 363 / 302 MN), MCR requerida 1 118 kW contra 1 102 kW instalados (margen de servicio 13,4 % < 15 %) y holgura de Keller nula si el calado sube 5 %: temas de C2 [REF];
+- (11) huelgo punta–techo del túnel de 0,042 m (tolerancia constructiva ±0,010 m = 20–33 %) y ensayo o CFD del túnel (±1 % de R es incertidumbre del modelo).
 
 ## 2.2 Origen de las dimensiones principales y regresiones de referencia
 **Las dimensiones principales no se obtienen de regresiones.** LOA = 21,00 m viene del Agregado 2 de la Ordenanza 4-17; Lw = 19,50 m se fija con Lw/LOA = 0,93 (muestra de lanchas de 14–23,5 m, R² = 0,93, n = 12, pequeña y solo de respaldo) y con la geometría del casco modelado (casco.py mide Lw en la flotación).
@@ -361,12 +365,12 @@ Los valores de resistencia, potencia y consumo de este informe se recalculan con
 La manga B = 6,00 m (b = 5,45 m) es una **decisión de diseño** con tres fundamentos independientes:
 - (i) la Ordenanza 4.3.1.3 exige 3 < Lw/b < 5, que acota b entre 3,9 y 6,5 m (con b = 5,45 m, Lw/b = 3,58; con bwl = 5,27 m, Lw/bwl = 3,70);
 - (ii) el arreglo físico: cabina con 11 butacas de 450 mm y pasillo central de 0,70 m (ancho interior mínimo de cabina más pasillos de embarco ≥ 0,70 m: B mínimo ≈ 4,60 m, de modo que la cabina cabe con holgura y no gobierna B), motores a y = ±1,10 m, tanques hasta |y| = 3,20 m y escaleras;
-- (iii) la estabilidad, con GMt = 2,60 m (KMt 4,390 m − KG 1,787 m) y el régimen de Fn y Cv a 21 kn.
-Como contraste (referencia, n pequeño) el BWB 20 WP tiene BOA 6,0 m y los modelos de la muestra, 5,50–6,14 m. El **calado** (T = 0,952 m en Lw/2 y 0,98 m en la referencia hidrostática) resulta del cierre de desplazamiento Δ = 32,91 t con el casco modelado; la hélice de Ø 0,90 m y el huelgo punta–casco de Gerr [16] fijan el calado navegacional de 1,28 m, compatible con el canal de ≤ 1,5 m [EST].
+- (iii) la estabilidad, con GMt = 2,71 m (KMt 4,476 m − KG 1,768 m) y el régimen de Fn y Cv a 21 kn.
+Como contraste (referencia, n pequeño) el BWB 20 WP tiene BOA 6,0 m y los modelos de la muestra, 5,50–6,14 m. El **calado** (T = 0,974 m en Lw/2 y 0,98 m en la referencia hidrostática) resulta del cierre de desplazamiento Δ = 34,40 t con el casco modelado; la hélice de Ø 1,00 m en su túnel parcial y el huelgo punta–casco o punta–techo (Gerr, Blount [16]) fijan el calado navegacional de 1,28 m, compatible con el canal de ≤ 1,5 m [EST].
 
-El **puntal** D = 2,45 m sale del francobordo de 4.3.1.2 (1 692 mm exigidos, 2 091 mm obtenidos en la perpendicular de proa; un recálculo independiente da 2 112 mm con otra definición de la línea de flotación) y de las alturas libres de alojamiento (1,98 m netos), sala de máquinas y cabina (piso z = 2,95 m con 2,00 m libres), con un arrufo de 0,6 m. El **desplazamiento** sale del cierre ascendente por pesos (2.6 y 2.7), con el peso del casco de aluminio estimado por escantillonado preliminar (2.6, banda 10,9–14,3 t).
+El **puntal** D = 2,45 m sale del francobordo de 4.3.1.2 (1 692 mm exigidos, 2 105 mm obtenidos en la perpendicular de proa a media carga v14; otra definición de la línea de flotación da un valor similar) y de las alturas libres de alojamiento (1,98 m netos), sala de máquinas y cabina (piso z = 2,95 m con 2,00 m libres), con un arrufo de 0,6 m. El **desplazamiento** sale del cierre ascendente por pesos (2.6 y 2.7), con el peso del casco de aluminio estimado por escantillonado preliminar (2.6, banda 10,9–14,3 t).
 
-La **potencia** (Savitsky, 2 × 551 kW) y el **combustible** (4 315 L, sfoc de fichas de fabricante) se calculan, no se estiman por regresión (2.8 y 2.9). La astilla de pantoque (16° en el espejo, 20° en la sección media) es una decisión de diseño con sensibilidad declarada: ±2° cambian la resistencia y la MCR ±3 %, T ±0,04 m y GMt −0,31/+0,11 m; no gobierna.
+La **potencia** (Savitsky y cadena de hélice serie B, 2 × 551 kW) y el **combustible** (4 315 L, sfoc de fichas de fabricante) se calculan, no se estiman por regresión (2.8 y 2.9). La astilla de pantoque (16° en el espejo, 20° en la sección media) es una decisión de diseño con sensibilidad declarada: ±2° cambian la resistencia y la MCR ±3 %, T ±0,04 m y GMt −0,31/+0,11 m; no gobierna.
 
 Las regresiones de la muestra se conservan **solo como referencia / orden de magnitud**, para ubicar el rango de las lanchas existentes. Muestra: 34 lanchas de la planilla de partida y 12 filas adicionales de fichas de fabricante [3], con 14 m ≤ LOA ≤ 23,5 m. Se excluyeron Kitset (12 m, waterjet), Rubani 1, Pilot 19 m y HD 200 F (acero, desplazamiento), NASAI P14 (T y D incoherentes), Safehaven 42 (13,2 m), BWB Pilot 160 (hielo, 58 t), calados nulos o incoherentes, T < 0,9 m (waterjets) en la regresión de T, y BWB 180 (un motor) en la de potencia.
 
@@ -376,19 +380,19 @@ TABLA|Regresiones de la muestra (LOA en m): REFERENCIA / ORDEN DE MAGNITUD, no s
 | Relación | Ecuación | R² | n | σ | Rango (LOA) | Valor en 21 m (referencia) | Valor adoptado y base real |
 |---|---|---|---|---|---|---|---|
 | B–LOA | B = 0,2425·LOA + 1,021 | 0,54 | 45 | 0,50 m | 14–23,5 m | 6,11 m | 6,00 m: decisión de diseño (Lw/b, arreglo, estabilidad) |
-| T–LOA | T = 0,0501·LOA + 0,523 | 0,26 | 33 | 0,21 m | 14–23,5 m | 1,57 m | 0,952 m (1,28 m navegacional): cierre por pesos y forma del casco |
+| T–LOA | T = 0,0501·LOA + 0,523 | 0,26 | 33 | 0,21 m | 14–23,5 m | 1,57 m | 0,974 m (1,28 m navegacional): cierre por pesos y forma del casco |
 | D–LOA | D = 0,0589·LOA + 1,203 | 0,28 | 12 | 0,20 m | 15–23,5 m | 2,44 m | 2,45 m: francobordo 4.3.1.2 y alturas libres |
 | Lw–LOA | Lw = 1,1095·LOA − 3,488 | 0,93 | 12 | 0,72 m | 14–23,5 m | 19,81 m | 19,50 m: geometría del casco; respaldo Lw/LOA = 0,93 |
-| Δ–LOA | Δ = 0,0734·LOA^{2,061} | 0,72 | 13 | 4,6 t | 15–23,5 m | 38,96 t (+13 %) | 32,91 t: cierre por pesos |
-| P–LOA (instalada) | P = 89,94·LOA − 558,2 | 0,45 | 37 | 242 kW | 15–23,5 m | 1 331 kW | 2 × 551 kW: Savitsky con margen y η_o (2.8.1) |
+| Δ–LOA | Δ = 0,0734·LOA^{2,061} | 0,72 | 13 | 4,6 t | 15–23,5 m | 38,96 t (+13 %) | 34,40 t: cierre por pesos (v14) |
+| P–LOA (instalada) | P = 89,94·LOA − 558,2 | 0,45 | 37 | 242 kW | 15–23,5 m | 1 331 kW | 2 × 551 kW: Savitsky y cadena de hélice con margen (2.8.1) [REF] |
 | Combustible–LOA (fichas) | C = 290,1·LOA − 2 375 | 0,36 | 16 | 976 L | 15–23,5 m | 3 717 L | 4 315 L: consumo calculado (2.9) |
 | Autonomía–combustible (fichas) | Aut = 0,0808·C + 60,6 | 0,63 | 7 | 99 MN | 15–23,5 m | 4 315 L → ≈ 410 MN a vmax | no se usa para dimensionar |
 | Relaciones medias | B/LOA = 0,300 ± 0,026 (n = 45); Lw/LOA = 0,906 ± 0,047 (n = 12) | – | – | – | – | B/LOA = 0,286; Lw/LOA = 0,929 | – |
-Se ensayaron además dos regresiones propias, también solo de referencia: Δ = k·(LOA·B)^a (n = 17, R² = 0,55, σ_ln = 0,18) y P_inst = k·(Δ·V)^a (n = 45, R² = 0,29, σ_ln = 0,26; muestra de 15–22 m, 22–30 kn, mezcla de materiales); la segunda daría ≈ 1 039 kW para Δ = 32,9 t y 21 kn (referencia / orden de magnitud; la MCR requerida de 965 kW sale del cálculo de Savitsky), y se cita únicamente como orden de magnitud (la muestra instala 2 × 380–600 kW para 22–28 kn).
+Se ensayaron además dos regresiones propias, también solo de referencia: Δ = k·(LOA·B)^a (n = 17, R² = 0,55, σ_ln = 0,18) y P_inst = k·(Δ·V)^a (n = 45, R² = 0,29, σ_ln = 0,26; muestra de 15–22 m, 22–30 kn, mezcla de materiales); la segunda daría ≈ 1 069 kW para Δ = 34,4 t y 21 kn (referencia / orden de magnitud; la MCR requerida de 1 118 kW sale del cálculo de Savitsky y de la cadena de hélice), y se cita únicamente como orden de magnitud (la muestra instala 2 × 380–600 kW para 22–28 kn).
 
 Una versión previa de la muestra dio valores de R² algo distintos (B 0,62; Δ 0,38; P 0,42); todos son < 0,8 y la conclusión no cambia. Las regresiones tienen un error de 20–40 % y se usaron solo para ubicar el rango.
 
-**Regla de uso:** ninguna regresión con R² < 0,8 es dato de diseño; los resultados con ≈ 30 % de error o más (regresiones, Mercier–Savitsky, fórmulas de rosca por grupo, la resistencia del casco de la lancha de referencia) se rotulan en todo el informe “referencia / orden de magnitud”, y toda regresión citada informa R², n y rango de validez (auditoría de regresiones, Referencia [17]).
+**Regla de uso:** ninguna regresión con R² < 0,8 es dato de diseño; los resultados con ≈ 30 % de error o más (regresiones, Mercier–Savitsky, fórmulas de rosca por grupo, la resistencia del casco de la lancha de referencia) se rotulan en todo el informe “referencia / orden de magnitud”, y toda regresión citada informa R², n y rango de validez (revisión de regresiones, Referencia [17]).
 
 FIG2|entregables/C0_version_alumna/_generacion/figuras/reg_LOA_B.png|entregables/C0_version_alumna/_generacion/figuras/reg_LOA_Lw.png|Referencia / orden de magnitud: regresiones B–LOA (R² = 0,54, izquierda) y Lw–LOA (R² = 0,93, derecha).
 
@@ -398,21 +402,21 @@ FIG2|entregables/C0_version_alumna/_generacion/figuras/reg_LOA_disp.png|entregab
 
 FIG2|entregables/C0_version_alumna/_generacion/figuras/reg_LOA_comb.png|entregables/C0_version_alumna/_generacion/figuras/reg_comb_autonomia.png|Referencia / orden de magnitud: combustible–LOA (R² = 0,36) y autonomía–combustible (R² = 0,63), fichas de fabricante sin datos de la planilla de partida.
 
-Lectura: la muestra confirma B/LOA ≈ 0,30 y Lw/LOA ≈ 0,91–0,93; el resto tiene dispersión alta por mezclar plena carga y rosca, materiales, velocidades de 22–30 kn y calados con o sin hélices. Los BWB 20 y 22 WP interpolados a 21 m dan B = 6,16 m, T = 1,48 m y 956 kW instalados (cálculo propio): contraste de orden de magnitud, coherente con los valores adoptados (6,00 m; 1 102 kW con η_o y margen declarados).
+Lectura: la muestra confirma B/LOA ≈ 0,30 y Lw/LOA ≈ 0,91–0,93; el resto tiene dispersión alta por mezclar plena carga y rosca, materiales, velocidades de 22–30 kn y calados con o sin hélices. Los BWB 20 y 22 WP interpolados a 21 m dan B = 6,16 m, T = 1,48 m y 956 kW instalados (cálculo propio): contraste de orden de magnitud, coherente con los valores adoptados (6,00 m; 1 102 kW con η_o y margen declarados; el proyecto es más pesado, 34,4 t, que los BWB).
 
 El número de personas no correlaciona con la eslora (R² = 0,14): lo fija el servicio (8 + 3). El consumo medio de las fichas es 10,5 L/MN (rango 7,5–16,7), unos 3 150 L por 300 MN: referencia consistente con el cálculo de 2.9.
 
 ## 2.3 Régimen de navegación a 21 kn
-Con Lw = 19,50 m, ∇ = 32,11 m³ (plena carga), V = 21 kn = 10,80 m/s y b = 5,15 m (manga de pantoque media entre 0 y 0,6 Lw), se calculan los números adimensionales:
+Con Lw = 19,50 m, ∇ = 33,56 m³ (plena carga), V = 21 kn = 10,80 m/s y b = 5,15 m (manga de pantoque media entre 0 y 0,6 Lw), se calculan los números adimensionales:
 EQ|1|Fn = V / √(g·Lw) = 10,80 / √(9,81 × 19,50) = **0,78**
-EQ|2|Fn_{∇} = V / √(g·∇^{1/3}) = 10,80 / √(9,81 × 3,178) = **1,93**
+EQ|2|Fn_{∇} = V / √(g·∇^{1/3}) = 10,80 / √(9,81 × 3,226) = **1,92**
 EQ|3|C_{v} = V / √(g·b) = 10,80 / √(9,81 × 5,15) = **1,52**
 EQ|4|v / √Lw = 21 / √19,50 = **4,76** kn/m^{1/2}
-El criterio de régimen de Radojčić et al. [5] (semiplaneo si Fn > 0,65 y Fn∇ < 3,0) clasifica al casco como **semiplaneante** a 21 kn. Savitsky [5] es válido para Cv ≥ 1 (V ≥ 14,2 kn): 21 kn cae en el rango, pero Fn∇ ≈ 1,93 es el borde inferior del método; por eso se contrasta con la serie NTUA (2.8.2) y con Mercier–Savitsky. El control 4.3.3.1 de la Ordenanza (v/√Lw > 4) da 4,76 (se verifica a modo de control; ver 2.4).
+El criterio de régimen de Radojčić et al. [5] (semiplaneo si Fn > 0,65 y Fn∇ < 3,0) clasifica al casco como **semiplaneante** a 21 kn. Savitsky [5] es válido para Cv ≥ 1 (V ≥ 14,2 kn): 21 kn cae en el rango, pero Fn∇ ≈ 1,92 es el borde inferior del método; por eso se contrasta con la serie NTUA (2.8.2) y con Mercier–Savitsky. El control 4.3.3.1 de la Ordenanza (v/√Lw > 4) da 4,76 (se verifica a modo de control; ver 2.4).
 
 ## 2.4 Dimensiones principales y verificaciones de la Ordenanza
 
-TABLA|Dimensiones principales (valores finales C0 v13)
+TABLA|Dimensiones principales (valores finales C0 v14; salida_c04/valores_finales_C0.md)
 | Variable | Valor | Observación | Origen |
 |---|---|---|---|
 | Eslora total LOA | 21,00 m | de x = −0,11 m a x = 20,89 m | Agregado 2 de [1] |
@@ -421,36 +425,36 @@ TABLA|Dimensiones principales (valores finales C0 v13)
 | Manga de trazado B / BOA | 6,00 m / 6,55 m | decisión de diseño (2.2); cintón de 0,275 m por banda | Cálculo propio |
 | Manga de pantoque máx. b / en flotación bwl | 5,45 m / 5,266 m | b medio de pantoque 0–0,6 Lw: 5,15 m | Cálculo propio |
 | Puntal D | 2,45 m | decisión de diseño (2.2); cubierta 2,55 m en el espejo y 3,05 m en Ppr; regala 100 mm | Cálculo propio |
-| Calado de diseño T (mar 1,025) | 0,952 m (plena carga, en Lw/2) | Tpp 0,989 / Tpr 0,915 m, asiento 7,3 cm por popa; referencia hidrostática sin asiento 0,98 m; T0 de quilla paralela (asiento 0) 0,955 m (recálculo independiente: 0,958 m; agua dulce a asiento 0: 0,969 m) | Cálculo propio |
-| Calado navegacional (punta inferior de la hélice) | 1,28 m (flotación local en la hélice 0,98 m; 1,28 m también estático) | hélice Ø 0,90 m, huelgo punta–casco 0,18 m = 0,20 D; menor que 1,4 m del BWB 20 WP | Cálculo propio |
+| Calado de diseño T (mar 1,025) | 0,974 m (plena carga, en Lw/2) | Tpp 1,023 / Tpr 0,924 m, asiento 9,9 cm por popa; referencia hidrostática sin asiento 0,98 m (con túnel: 34,11 t); T0 de quilla paralela (asiento 0) 0,984 m; agua dulce: T +1,08 cm | Cálculo propio |
+| Calado navegacional (punta inferior de la hélice) | 1,282 m (plena carga trimada; v13: 1,304 m) | hélice Ø 1,00 m en túnel parcial (D_t 1,08 m), punta baja 0,266 m bajo la línea base; huelgo punta–techo 0,042 m; menor que 1,4 m del BWB 20 WP | Cálculo propio |
 | Deadrise β | 16° espejo / 19,1° en el CG / 20° media nave / 52° a 0,95 Lw / 62° en la roda | quilla elevada (rocker) 0,34 m en el espejo; astilla de proa P1; decisión de diseño con sensibilidad ±3 % | Cálculo propio |
-| Desplazamiento de diseño Δ | 32,91 t (∇ = 32,11 m³) | plena carga con residuos (máxima carga, 4.3.1.1); salida 32,48 t; llegada 29,24 t; hidrostática de referencia a T = 0,980 m sin asiento: 34,55 t (∇ = 33,71 m³) | Cálculo propio |
+| Desplazamiento de diseño Δ | 34,40 t (∇ = 33,56 m³) | plena carga con residuos (máxima carga, 4.3.1.1); salida 33,98 t; llegada 30,73 t; hidrostática de referencia a T = 0,980 m sin asiento: 34,55 t sin túnel (∇ = 33,71 m³) y 34,11 t con el vacío del túnel (∇ = 33,28 m³) | Cálculo propio |
 
 Las dimensiones no se escalan de un modelo ni se toman de regresiones (2.2): B y D son decisiones de diseño, y el calado y el desplazamiento resultan del cierre por pesos y de la forma del casco (sección 3). Verificaciones de la Ordenanza [1], con el Δ de diseño (la Ordenanza define Lw y ∇ “en máxima carga”):
-EQ|5|Lw / ∇^{1/3} = 19,50 / 32,11^{1/3} = 19,50 / 3,178 = **6,14** > 4,2 (art. 4.3.1.1; con 33,71 m³ de la hidrostática de referencia da 6,04)
+EQ|5|Lw / ∇^{1/3} = 19,50 / 33,56^{1/3} = 19,50 / 3,226 = **6,04** > 4,2 (art. 4.3.1.1; con 33,28 m³ de la hidrostática de referencia con túnel da 6,05)
 EQ|6|fb_{mín} = 75·Lw + 230 = 75 × 19,5 + 230 = **1 692 mm** (art. 4.3.1.2, navegación costera: Río de la Plata)
-EQ|7|Δ = ρ·∇ = 1,025 × 32,11 = **32,91 t** (con ∇ = 33,71 m³ de la hidrostática de referencia: 34,55 t)
+EQ|7|Δ = ρ·∇ = 1,025 × 33,56 = **34,40 t** (con ∇ = 33,28 m³ de la hidrostática de referencia con túnel: 34,11 t)
 TABLA|Verificaciones de la Ordenanza 4-17 sobre las dimensiones principales (ordenadas por artículo)
 | Artículo | Requisito | Valor de diseño | Resultado |
 |---|---|---|---|
-| 4.3.1.1 | Lw/∇^{1/3} > 4,2 (máxima carga) | 6,14 (∇ = 32,11 m³; 6,04 con la hidrostática de referencia) | cumple |
-| 4.3.1.2 | fb en Ppr a media carga ≥ 1 692 mm | 2 091 mm (cubierta 3,05 m; un recálculo independiente da 2 112 mm) | cumple (+24 %) |
+| 4.3.1.1 | Lw/∇^{1/3} > 4,2 (máxima carga) | 6,04 (∇ = 33,56 m³; 6,05 con la hidrostática de referencia con túnel) | cumple |
+| 4.3.1.2 | fb en Ppr a media carga ≥ 1 692 mm | 2 105 mm (cubierta 3,05 m, Tpr de media carga 0,945 m) | cumple (+24 %) |
 | 4.3.1.3 | 3 < Lw/b < 5 | 3,70 (bwl 5,266 m); 3,58 (b 5,45 m) | cumple |
 | 4.3.3.1 | v/√Lw > 4 (control; el procedimiento de excepción 4.3.3 no se aplica porque el proyecto cumple el Agregado 2) | 4,76 | cumple a modo de control |
 | 4.3.3.4 | Lw ≥ 16 m | 19,50 m | cumple |
 | 4.4.4 | Cubierta continua, sin borda (≤ 150 mm) | regala 100 mm | cumple |
-| 4.11 | 21 kn al 90 % de MCR, carga completa, mar calmo | 25,1 kn (η_o 0,58); 24,3 kn con η_o 0,55 | cumple |
+| 4.11 | 21 kn al 90 % de MCR, carga completa, mar calmo | 23,9 kn calma; 21,8 kn con +15 % de resistencia de servicio; P_B(21 kn) = 74,0 % de 551 kW [REF] | cumple |
 | Agregado 2 | LOA ≥ 21 m y v ≥ 14 kn (Bahía Blanca, Río de la Plata) | 21,00 m; 21 kn | cumple |
 Lw/∇^{1/3} tiene un margen amplio (el criterio está pensado para cascos más pesados); condicionan Lw/b ≥ 3 (b no debe superar 6,5 m) y v/√Lw. El francobordo se mide desde la flotación hasta la cubierta en la perpendicular de proa (3,05 m); el mínimo exigido de 2,65 m de altura de cubierta sobre la línea base se supera con holgura gracias al arrufo (cubierta en la roda 3,40 m), lo que mejora el secado de la cubierta de proa y la visibilidad de embarco. La eslora de reglas (19,58 m) es 0,4 % mayor que Lw.
 
 ## 2.5 Coeficientes de fineza y posición del centro de carena
-EQ|8|C_{B} = ∇ / (Lw·b_{wl}·T) = 33,71 / (19,50 × 5,266 × 0,98) = **0,335**
+EQ|8|C_{B} = ∇ / (Lw·b_{wl}·T) = 33,71 / (19,50 × 5,266 × 0,98) = **0,335** (casco sin el vacío del túnel; con el vacío, 33,28 m³: 0,331)
 EQ|9|C_{P} = ∇ / (A_{m}·Lw) = 33,71 / (2,4285 × 19,50) = **0,712** (C_{M} = A_{m}/(b_{wl}·T) = 0,471)
-Valores resultantes de la forma del casco con astilla de proa P1 (no impuestos), a T = 0,98 m y con la relación prismática del casco p_c = 1,3: CB = 0,335, CP = 0,712, CM = 0,471, CWP = 0,726 (Lw y bwl; superficie mojada estática 82,0 m², Am = 2,4285 m², Awp = 74,5 m², sin espejo). Frente al casco con p_c 1,6 (v12), p_c 1,3 baja el KMt 0,22 m, sube el calado 5 mm, retrasa el LCB 45 mm (hacia popa) y reduce Awp 2 m² y S 1,4 m².
+Valores resultantes de la forma del casco con astilla de proa P1 (no impuestos), a T = 0,98 m y con la relación prismática del casco p_c = 1,3: CB = 0,335, CP = 0,712, CM = 0,471, CWP = 0,726 (Lw y bwl; superficie mojada estática 82,0 m², Am = 2,4285 m², Awp = 74,5 m², sin espejo). Se informan para el casco sin el vacío del túnel (el túnel quita el 1,27 % de ∇, 0,429 m³; los offsets del casco no cambian en v14). Frente al casco con p_c 1,6 (v12), p_c 1,3 baja el KMt 0,22 m, sube el calado 5 mm, retrasa el LCB 45 mm (hacia popa) y reduce Awp 2 m² y S 1,4 m².
 
 Los coeficientes son resultado de la geometría del casco modelado (hidrostáticas por integración); los objetivos iniciales de fineza (CB 0,36; CP 0,68; CM 0,53; CWP 0,78; LCB 0,42 Lw) eran puntos de partida bibliográficos sin verificar y se reemplazaron por los valores calculados. Con la serie NTUA (3.5) se verificaron CB, bwl/T, S/√(∇·Lw) y el rango de astilla; CP, CM y CWP no están publicados en esa serie y los rangos de la tabla son solo de contraste.
 
-Relaciones verificadas contra fuente: Lw/bwl = 3,70 (3–5, Ord. 4.3.1.3), Lw/∇^{1/3} = 6,04 con el casco de referencia (> 4,2; 6,14 en plena carga), b/T = 5,37 (1,72–10,21, serie Sklad) y régimen de semiplaneo (Fn_L = 0,78 > 0,65; Fn_∇ = 1,93 < 3,0, Radojčić et al. [5]).
+Relaciones verificadas contra fuente: Lw/bwl = 3,70 (3–5, Ord. 4.3.1.3), Lw/∇^{1/3} = 6,04 con el casco de referencia (> 4,2; 6,04 en plena carga v14), b/T = 5,37 (1,72–10,21, serie Sklad) y régimen de semiplaneo (Fn_L = 0,78 > 0,65; Fn_∇ = 1,92 < 3,0, Radojčić et al. [5]).
 TABLA|Coeficientes y relaciones: valor calculado del casco y rangos de referencia (cálculo propio; serie NTUA [14]). Los rangos de referencia son solo de contraste
 | Coeficiente | Resultado de la forma (P1) | Rango de referencia | Fuente / estado |
 |---|---|---|---|
@@ -458,21 +462,21 @@ TABLA|Coeficientes y relaciones: valor calculado del casco y rangos de referenci
 | CP | 0,712 | 0,62–0,75 | [EST] Larsson–Eliasson/Compton (no verificados); solo contraste |
 | CM | 0,471 | 0,45–0,65 | [EST]; cota geométrica por la sección en V |
 | CWP | 0,726 | 0,75–0,85 | [EST] popa de espejo ancha; solo contraste |
-| LCB (desde el espejo) | 0,428 Lw (8,345 m) | serie NTUA: 0,36–0,40 Lw (ambiguo) | V con ambigüedad: la serie lo tiene más a popa; no respalda adelantarlo más |
+| LCB (desde el espejo) | 0,428 Lw (8,345 m; con el vacío del túnel 0,433 Lw, 8,435 m) | serie NTUA: 0,36–0,40 Lw (ambiguo) | V con ambigüedad: la serie lo tiene más a popa; no respalda adelantarlo más |
 | Lw/bwl | 3,70 | 3–5 (Ord.); serie NTUA 4,29–5,93 | V: Ord. 4.3.1.3; fuera (−14 %) del rango de la serie |
 | b/T | 5,37 | 1,72–10,21 (Sklad); serie NTUA 3,5–6,1 | V |
-| Lw/∇^{1/3} | 6,04 (6,14 en plena carga) | > 4,2 | V: Ord. 4.3.1.1 |
+| Lw/∇^{1/3} | 6,04 (6,04 en plena carga) | > 4,2 | V: Ord. 4.3.1.1 |
 | S/√(∇·Lw) | 3,20 | serie NTUA 2,7–3,3 | V; extremo alto |
-| Régimen | Fn_L 0,78; Fn_∇ 1,93 | Fn_L > 0,65 y Fn_∇ < 3,0 = semiplaneo | V: Radojčić et al. [5] |
-FIG|entregables/C0_version_alumna/_generacion/figuras/v13_coeficientes.png|15.5|Coeficientes de fineza (resultado del casco frente a rangos de referencia) y efecto del LCG en la resistencia (v13; figuras_c0.py).
+| Régimen | Fn_L 0,78; Fn_∇ 1,92 | Fn_L > 0,65 y Fn_∇ < 3,0 = semiplaneo | V: Radojčić et al. [5] |
+FIG|entregables/C0_version_alumna/_generacion/figuras/v14_coeficientes.png|15.5|Coeficientes de fineza (resultado del casco frente a rangos de referencia) y efecto del LCG en la resistencia (v14, Δ 34,40 t; figuras_c0.py).
 El CM de 0,471 no es un resultado libre: está acotado por la sección en V. Con astilla β y semimanga de pantoque b/2, la altura del pantoque sobre la quilla es (b/2)·tanβ ≈ 0,99 m (β = 20°) ≈ T = 0,98 m: el pantoque queda justo en la flotación y la sección es casi un triángulo (CM = 0,50); la sección maestra real da 0,471.
 
 Un CM de 0,57–0,89 (rango Sklad, pantoque redondo) no es alcanzable con casco de pantoque duro, deadrise 20° y b/T = 5,37. Por eso CP = CB/CM resulta 0,71. A Fn_L = 0,78 un CP alto significa extremos llenos y popa de espejo ancha, habitual en semiplaneo [EST]; CWP 0,726 reduce el área de flotación (TPC 0,764 t/cm) pero el BMt alto (3,76 m) se debe a la manga (b/T = 5,4).
 
 El LCB a 0,428 Lw (7 % a popa de la sección media) es coherente con la práctica de LCG de 0,40–0,45 L en semiplaneo (primera razón, hidrodinámica):
 - con Savitsky libre la resistencia baja ≈ 1 kN por cada 1 % Lw que el LCG avanza, valor que es cota superior porque con Lk acotado el efecto es menor;
-- la segunda razón, secundaria, es el trimado estático: LCG − LCB = −0,94 % Lw = −0,183 m da un asiento de ≈ 7 cm (MTC 0,882 t·m/cm);
-- el LCB se movió de 0,415 a 0,430 Lw y con p_c 1,3 queda en 0,428 Lw para que el LCG (0,420 Lw, fijado por el arreglo de pesos) quede cerca de él.
+- la segunda razón, secundaria, es el trimado estático: con el LCB de equilibrio de plena carga (8,431 m con el vacío del túnel; el vacío corre el LCB 0,09 m a proa), LCG − LCB = −1,31 % Lw = −0,26 m da un asiento de ≈ 10 cm (MTC 0,882 t·m/cm);
+- el LCB se movió de 0,415 a 0,430 Lw y con p_c 1,3 queda en 0,428 Lw (0,433 Lw con el vacío del túnel) y el LCG (0,419 Lw, fijado por el arreglo de pesos) queda a 0,26 m a popa de él.
 El rango de LCB es [EST] hasta contar con la fuente (Larsson–Eliasson, [5], no verificada).
 ## 2.6 Pesos del buque en rosca
 ### 2.6.1 Peso del casco de aluminio
@@ -490,43 +494,43 @@ Un segundo cálculo independiente reprodujo el resultado (central 11,0 t, rigidi
 
 Las presiones de *slamming* son la mayor incertidumbre. Se adopta aluminio naval; el acero daría una rosca +43 % (Opción A) y solo el MED-P16 de la muestra es de acero.
 
-Motores: Scania DI13, 1 285–1 295 kg secos por motor, el mismo bloque para 331–772 kW (ficha del fabricante [6]):
-- 2 × 1,295 = 2,59 t (dato de ficha);
-- reductor angular sin ficha [NV], 0,25–0,45 t cada uno, de modo que el conjunto sería 3,09–3,49 t. El grupo de 2,958 t del cierre queda hasta 0,5 t por debajo de esa suma;
-- la diferencia (≤ ±0,3 t en torno al valor central, ±1 % de Δ) no cambia las conclusiones y está cubierta por el margen y la banda de rosca.
-**El margen suma, no absorbe:** la habilitación nueva (2 cuchetas, toilette y cocina bajo cubierta, escaleras, escapes, ventanas, aislación, ventilación; 19 ítems, 0,659 t = 0,581 t + 0,078 t de la habilitación bajo cubierta), la electricidad de hotel (0,100 t) y el vidrio del parabrisas de 12+12 mm (0,30 t) son alcance definido y se suman a la base; el margen del 15 % se calcula sobre la base sin margen de 23,576 t y vale 3,536 t. **La superestructura (casillaje) baja de 2,935 t a 1,4 t** en (x 10,0; z 4,5) con los vidrios laterales dentro: chapa de paredes de 4 mm (16,0 m² netos, 173 kg), techo de 5 mm (238 kg), vidrio (376 kg) y refuerzos, puertas y otros (592 kg), total 1,38 t reproducido con un segundo cálculo; banda 1,0–1,7 t [NV: espesores hasta ISO 12215-5/-8].
+Motores: Volvo Penta D16 MH (fichas del fabricante, pesos secos [NV]): motor 1 624–1 750 kg (RC 1 945 kg) y reductor ZF 2050 A 350 kg, es decir 1,97–2,10 t por conjunto:
+- 2 × (1,624…1,750 + 0,350) = 3,95–4,20 t para los dos conjuntos; se adopta **4,058 t** (2,029 t por conjunto), en x 7,75 m, z 1,329 m;
+- la v13 usaba un grupo de clase Scania DI13 + ZF 665 de 2,958 t (reductor sin ficha [NV]); el motor real agrega **+1,10 t** (+0,185 t de margen SUMA) y baja el KG 0,016 m;
+- la incertidumbre restante de ±0,12 t en torno al valor adoptado (±0,35 % de Δ) no cambia las conclusiones y está cubierta por el margen y la banda de rosca; el izado cabe en los cáncamos de ≥ 2,5 t (2,07–2,42 t con fluidos).
+**El margen suma, no absorbe:** la habilitación nueva (2 cuchetas, toilette y cocina bajo cubierta, escaleras, escapes, ventanas, aislación, ventilación; 19 ítems, 0,659 t = 0,581 t + 0,078 t de la habilitación bajo cubierta), la electricidad de hotel (0,100 t) y el vidrio del parabrisas de 12+12 mm (0,30 t) son alcance definido y se suman a la base; el margen del 15 % se calcula sobre la base sin margen de 24,877 t y vale 3,732 t (v13: 23,576 t y 3,536 t). **La superestructura (casillaje) baja de 2,935 t a 1,4 t** en (x 10,0; z 4,5) con los vidrios laterales dentro: chapa de paredes de 4 mm (16,0 m² netos, 173 kg), techo de 5 mm (238 kg), vidrio (376 kg) y refuerzos, puertas y otros (592 kg), total 1,38 t reproducido con un segundo cálculo; banda 1,0–1,7 t [NV: espesores hasta ISO 12215-5/-8].
 
 La banda de rosca de aluminio de ±10,3 % es la del método de Grubišić–Begović (IMAM 2009, [7]); la dispersión de la ecuación de rosca de EB06 es σ = 13,22 % (2.6.3). Absorber estos ítems habría dejado el margen por debajo de 15 %.
-### 2.6.2 Rosca por grupos de peso, v13
-TABLA|Peso en rosca por grupos, v13 (x desde el espejo, z desde la línea base). Fuentes: arreglo general (`arreglo_general.json`) y cierre v13 (`cierre_v13.txt`). Grupos [EST] salvo motores (ficha)
+### 2.6.2 Rosca por grupos de peso, v14
+TABLA|Peso en rosca por grupos, v14 (x desde el espejo, z desde la línea base). Fuentes: salida_c04/arreglo_general.json y tabla_pesos_centros_c04.csv (centros y nuevos ítems), cierre_v14/salida/a4_174.txt. Grupos [EST] salvo motores (ficha, pesos secos [NV]); los pesos de túnel y hélices son [EST ±30 %]
 | Grupo | Peso [t] | LCG [m] | VCG [m] |
 |---|---|---|---|
 | Casco (aluminio, escantillonado; banda 10,9–14,3 t) | 12,500 | 8,97 | 1,35 |
 | Casillaje (superestructura con vidrios laterales; banda 1,0–1,7 t [NV]) | 1,400 | 10,00 | 4,50 |
-| Motores y reductores (motores: ficha; reductor [NV]) | 2,958 | 7,75 | 1,30 |
-| Ejes, hélices y timones | 0,904 | 3,25 | 0,40 |
+| Motores y reductores (Volvo Penta D16 MH + ZF 2050 A; fichas del fabricante, pesos secos [NV]; +1,10 t sobre v13) | 4,058 | 7,75 | 1,33 |
+| Ejes, hélices, timones y túnel (túnel +0,161 t [EST ±30 %] y hélices D 1,00 m +0,040 t sobre v13) | 1,105 | 2,91 | 0,43 |
 | Sistemas eléctricos (4 baterías, 4.9.1; cables, tableros, alternadores) | 0,710 | 3,80 | 1,20 |
 | Tuberías y fluidos de motor | 0,462 | 7,00 | 0,90 |
 | Gobierno y contra incendio | 0,500 | 1,60 | 1,20 |
 | Ventilación y HVAC | 0,350 | 8,50 | 3,30 |
 | Habilitación y butacas | 1,851 | 9,70 | 3,45 |
 | Navegación y comunicaciones | 0,150 | 9,50 | 5,90 |
-| Cubierta, fondeo y defensas (0,4 t movidos a x 16,0) | 0,650 | 14,65 | 2,70 |
+| Cubierta, fondeo y defensas (0,4 t móviles a x 18,2, centro físico) | 0,650 | 16,01 | 2,70 |
 | Habilitación nueva (: cuchetas, toilette y cocina bajo cubierta, escaleras, escapes, ventanas, ventilación, aislación; 19 ítems) | 0,659 | 10,90 | 1,73 |
 | Electricidad de hotel (inversor, banco de servicio, cables) | 0,100 | 3,80 | 1,20 |
 | Parabrisas laminado 12+12 mm | 0,300 | 12,90 | 4,40 |
 | Ajustes de circulación (neto) | 0,082 | 12,11 | 3,38 |
-| Margen de diseño (15 % de la suma de grupos: 23,576 t) | 3,536 | 8,78 | 1,75 |
-| **Peso en rosca** | **27,112** | **8,633 (0,443 Lw)** | **1,788** |
-Control: rosca/(LOA·B) = 0,215 t/m² (27,11 / (21,00 × 6,00)), igual al Naiad 17,3 m de aluminio (0,217) y por debajo de las lanchas de GRP (0,27–0,29) [referencia / orden de magnitud]. **Sensibilidad:** con el casco en 10,9 t la rosca baja a 25,27 t (Δ 31,07 t; asiento 9,8 cm; reserva de combustible 45,7 %); con 14,3 t sube a 29,18 t (Δ 34,98 t; asiento 4,6 cm; reserva 29,2 %); con 9,1 t (cota de Grubišić) Δ = 29,00 t y MCR 852 kW.
+| Margen de diseño (15 % de la suma de grupos: 24,877 t) | 3,732 | 8,78 | 1,75 |
+| **Peso en rosca** | **28,609** | **8,580 (0,440 Lw)** | **1,765** |
+Control: rosca/(LOA·B) = 0,227 t/m² (28,61 / (21,00 × 6,00)), apenas sobre el Naiad 17,3 m de aluminio (0,217) y por debajo de las lanchas de GRP (0,27–0,29) [referencia / orden de magnitud]. **Sensibilidad (por diferencia, con el margen de 15 %):** con el casco en 10,9 t la rosca baja a 26,77 t (Δ 32,56 t); con 14,3 t sube a 30,68 t (Δ 36,47 t); con 9,1 t (cota de Grubišić) Δ = 30,49 t. El asiento, la reserva de combustible y la MCR para esos cascos no se recorrieron en v14 (la v13 informaba reserva de 45,7 % y 29,2 % y MCR 852 kW para 9,1 t).
 
-Con una rosca 10 % mayor, adicional al margen, y casco de 12,5 t:
-- Δ = 35,49 t, MCR requerida 1 043 kW y reserva de combustible 27,2 %;
-- con una rosca +13,22 % (1σ de EB06): Δ = 36,32 t, MCR 1 069 kW y reserva 24,1 %;
-- con el casco de 14,33 t y rosca +10 %: Δ = 37,81 t, MCR 1 116 kW (1 177 kW con η_o 0,55) y reserva 18,8 % (incumple 20 %, caso extremo).
-Con el casillaje en 1,0 / 1,7 t, Δ = 32,45 / 33,25 t. Es el riesgo principal de la estimación de pesos y se retoma en la sección 6.
+Con una rosca 10 % mayor, adicional al margen (casos de la v13, **históricos, no recorridos en v14**):
+- Δ = 35,49 t, MCR requerida 1 043 kW y reserva de combustible 27,2 % (v13); en v14 el mismo +10 % de la rosca sin margen sumaría ≈ 2,7 t (Δ ≈ 37 t) y la reserva de combustible quedaría por debajo del 20 % exigido;
+- con una rosca +13,22 % (1σ de EB06): Δ = 36,32 t, MCR 1 069 kW y reserva 24,1 % (v13);
+- con el casco de 14,33 t y rosca +10 %: Δ = 37,81 t, MCR 1 116 kW (1 177 kW con η_o 0,55) y reserva 18,8 % (v13; incumplía 20 %, caso extremo).
+Con el casillaje en 1,0 / 1,7 t, Δ = 33,94 / 34,75 t (v14). Es el riesgo principal de la estimación de pesos y se retoma en la sección 6.
 
-### 2.6.3 Auditoría de pesos con la predicción de Grubišić y Begović
+### 2.6.3 Verificación de pesos con la predicción de Grubišić y Begović
 Se contrastó el peso con el trabajo de Grubišić y Begović sobre la predicción del peso de lanchas de aluminio [7].
 
 Se lo usó para auditar el casco de 12,5 t, no como dato de diseño:
@@ -534,7 +538,7 @@ Se lo usó para auditar el casco de 12,5 t, no como dato de diseño:
 - (ii) la escala de la ecuación (×10⁻³) no se pudo verificar porque no se dispuso del artículo IMAM 2009 completo [NV] y la muestra de la fuente no incluye una lancha tipo pilot;
 - (iii) las ecuaciones por grupo W200–W600 no se adoptan;
 - (iv) por todo ello **se mantiene el casco de 12,5 t**, con banda 10,9–14,3 t, y el margen del 15 % equivale a ≈ 1,13 σ de la dispersión de EB06 (13,22 %).
-Con el casco en la cota de Grubišić (9,1 t) el proyecto baja a Δ = 29,00 t y MCR 852 kW; con la rosca +1σ sube a Δ = 36,32 t y MCR 1 069 kW (2.6.2). Las dos cotas se informan, pero ninguna reemplaza al escantillonado hasta C3.
+Con el casco en la cota de Grubišić (9,1 t) el proyecto bajaría a Δ = 30,49 t (por diferencia, v14); con la rosca +1σ subiría varias toneladas (casos de v13 en 2.6.2). Las dos cotas se informan, pero ninguna reemplaza al escantillonado hasta C3.
 ## 2.7 Porte bruto en la condición de diseño
 TABLA|Porte bruto en la condición de salida (consumibles 100 %, residuos 0). Fuente: 
 | Ítem | Masa [t] | Cálculo |
@@ -542,175 +546,158 @@ TABLA|Porte bruto en la condición de salida (consumibles 100 %, residuos 0). Fu
 | Combustible (4 382 L netos = 4 610 L geométricos × 0,98 × 0,97 de factor estructural) | 3,725 | 4 382 L × 0,85 t/m³ [EST]; útiles 4 315 L (3,67 t) = 300 MN a 21 kn + 20 % de reserva con margen |
 | Personas y equipaje (11) | 1,015 | 8 × (75 + 20) + 3 × (75 + 10) kg |
 | Equipos de seguridad removibles | 0,275 | balsa de 12 personas, 12 chalecos, 4 aros, pirotecnia (masas de catálogo [EST]) |
-| Agua dulce | 0,200 | 200 L útiles (150 L/día con 11 personas más margen, verificado en) |
+| Agua dulce | 0,200 | 200 L útiles (150 L/día con 11 personas más margen, verificado) |
 | Aceite lubricante limpio | 0,107 | 120 L netos |
 | Víveres | 0,050 | 3 kg/persona/día [EST] |
 | Aguas negras, grises, aceite sucio, sentinas (en salida: 0) | 0 (0,424 t en plena carga) | tanques vacíos al salir |
 | **Porte bruto (salida)** | **5,37** | plena carga con residuos al 100 % (+0,424 t): **5,80 t** (condición de diseño) |
-EQ|11|Δ = W_{rosca} + DW = 27,11 + 5,80 = **32,91 t** (plena carga, condición de diseño); 27,11 + 5,37 = 32,48 t (salida)
+EQ|11|Δ = W_{rosca} + DW = 28,61 + 5,80 = **34,40 t** (plena carga, condición de diseño; 28,609 + 5,795); 28,61 + 5,37 = 33,98 t (salida)
 
 
 ## 2.8 Potencia propulsiva y propulsión
 ### 2.8.1 Método 1: Savitsky (1964) con el casco real
-Se resuelve el equilibrio de fuerzas y momentos del casco prismático planeante [5], con el **Δ de diseño de 32,91 t** (plena carga), KG = 1,787 m, LCG = 8,193 m, b = 5,15 m (manga de pantoque media real), β = 19,14° en el CG, eje inclinado ε = 9,25° (7,85° del eje más 1,4° de quilla elevada), apéndices +12 % y resistencia del aire con Cd = 0,8. Con τ en grados y V en m/s:
-EQ|12|C_{L0} = τ^{1,1} · (0,012·λ^{1/2} + 0,0055·λ^{5/2} / C_{v}^{2}) = 3,89^{1,1} × (0,012 × 2,97^{1/2} + 0,0055 × 2,97^{5/2} / 1,520^{2}) = **0,254**
-EQ|13|C_{Lβ} = C_{L0} − 0,0065·β·C_{L0}^{0,6} = 0,254 − 0,0065 × 19,14 × 0,254^{0,6} = **0,1995** = N / (½·ρ·V²·b²)
-Con ρ = 1 025 kg/m³ y V = 10,80 m/s, N = 0,1995 × ½ × 1 025 × 10,80² × 5,15² = 316,5 kN (igual a Δ·g·cosτ − T·sinε). Las incógnitas τ, λ y el empuje T resultan del equilibrio de fuerzas y momentos: τ = 3,89°, λ = 2,97 (relación mojada media/manga), eslora mojada de quilla Lk = λ·b + b·tanβ/(2π·tanτ) = 15,32 + 4,18 = 19,50 m. En el equilibrio libre da Lk = 23,2 m = 1,19 Lw (> 1, fuera de validez; τ = 3,03°, R = 35,2 kN), por lo que se adopta la resistencia **acotada con Lk = Lw**: sin acotar se subestimaría R un 8,6 % y la MCR requerida (≈ 880 kW en lugar de 965 kW, cálculo propio).
+Se resuelve el equilibrio de fuerzas y momentos del casco prismático planeante [5], con el **Δ de diseño de 34,40 t** (plena carga), KG = 1,768 m, LCG = 8,176 m, b = 5,15 m (manga de pantoque media real), β = 19,14° en el CG, eje inclinado ε = 9,25° (parámetro de entrada, sin cambio respecto de v13; su efecto sobre R es de segundo orden: el ε v14 de la línea de ejes es 7,33°, 2.8.3), apéndices +12 % y resistencia del aire con Cd = 0,8. Con τ en grados y V en m/s:
+EQ|12|C_{L0} = τ^{1,1} · (0,012·λ^{1/2} + 0,0055·λ^{5/2} / C_{v}^{2}) = 3,99^{1,1} × (0,012 × 2,995^{1/2} + 0,0055 × 2,995^{5/2} / 1,520^{2}) = **0,2646**
+EQ|13|C_{Lβ} = C_{L0} − 0,0065·β·C_{L0}^{0,6} = 0,2646 − 0,0065 × 19,14 × 0,2646^{0,6} = **0,2085** = N / (½·ρ·V²·b²)
+Con ρ = 1 025 kg/m³ y V = 10,80 m/s, N = 0,2085 × ½ × 1 025 × 10,80² × 5,15² = 330,8 kN (igual a Δ·g·cosτ − T·sinε). Las incógnitas τ, λ y el empuje T resultan del equilibrio de fuerzas y momentos: τ = 3,99°, λ = 2,995 (relación mojada media/manga), eslora mojada de quilla Lk = λ·b + b·tanβ/(2π·tanτ) = 15,42 + 4,08 = 19,50 m. En el equilibrio libre da Lk = 22,9 m = 1,17 Lw (> 1, fuera de validez; τ = 3,17°, R = 36,9 kN), por lo que se adopta la resistencia **acotada con Lk = Lw**: sin acotar se subestimaría R un 8,6 % y la MCR requerida (≈ 1 020 kW en lugar de 1 118 kW, por proporción de R).
 
 Se aplicó el factor V1 de Savitsky con la forma completa de [7]: V1 = 10,69 m/s. El modelo de Savitsky no ve la forma de proa, de modo que el casco con p_c 1,3 no recibe crédito de resistencia.
-EQ|14|D_{f} = ½·ρ·V_{1}²·S·(C_{f} + ΔC_{A}) = ½ × 1 025 × 10,69² × 83,5 × (0,00199 + 0,0004) = **11,69 kN** (S = λ·b²/cosβ = 83,5 m²; C_{f} ITTC-57 con Re = 1,4·10^{8}; ΔC_{A} = 0,0004)
-EQ|15|R_{casco} = N·sinτ + D_{f}·cosτ = 316,5 × sin 3,89° + 11,69 × cos 3,89° = 21,48 + 11,66 = **33,14 kN**
-EQ|16|R = R_{casco} + R_{apend} + R_{aire} = 33,14 + 0,12 × 33,14 + 1,41 = 33,14 + 3,98 + 1,41 = **38,5 kN** (R/Δ = 0,119)
-EQ|17|P_{E} = R·V = 38,53 kN × 10,80 m/s = **416 kW**
-EQ|18|P_{B} = P_{E} / (η_{D}·η_{S}·η_{G}) = 416 / (0,58 × 0,98 × 0,97) = **755 kW** (calma); con margen de servicio de 15 %: P_{B,serv} = 755 × 1,15 = **868 kW**
-EQ|19|MCR = P_{B,serv} / 0,90 = 868 / 0,90 ≈ **965 kW** → 2 × 551 = 1 102 kW instalados (+14,2 %)
-**Base de los rendimientos y del margen.** η_{o} = 0,58 (η_{H} = η_{R} = 1,00; Z = 5, carga alta, 21 kn), η_{S} = 0,98, η_{G} = 0,97, η total = 0,551. **El valor η_{o} = 0,58 no sale de ninguna fuente verificada ni de una regresión: es un supuesto de diseño conservador [EST] con banda 0,55–0,65**.
+EQ|14|D_{f} = ½·ρ·V_{1}²·S·(C_{f} + ΔC_{A}) = ½ × 1 025 × 10,69² × 84,1 × (0,00199 + 0,0004) = **11,75 kN** (S = λ·b²/cosβ = 84,1 m²; C_{f} ITTC-57 con Re = 1,4·10^{8}; ΔC_{A} = 0,0004)
+EQ|15|R_{casco} = N·sinτ + D_{f}·cosτ = 330,8 × sin 3,99° + 11,75 × cos 3,99° = 23,03 + 11,72 = **34,75 kN**
+EQ|16|R = R_{casco} + R_{apend} + R_{aire} = 34,75 + 0,12 × 34,75 + 1,41 = 34,75 + 4,17 + 1,41 = **40,3 kN** (R/Δ = 0,120; con el túnel +0,53 kN [EST]: 40,9 kN)
+EQ|17|P_{E} = R·V = 40,33 kN × 10,80 m/s = **436 kW** (con el túnel, 442 kW)
+EQ|18|P_{B,calma} = 74,0 % × 2 × 551 kW = **815 kW** (21 kn, calma, casco limpio, hélice de serie B; η total = P_E / P_B = 442 / 815 = 0,54 [REF]); P_{B,serv} = **977 kW** (resistencia de servicio +15 %, misma hélice; 88,7 % de 1 102 kW) [REF / orden de magnitud]
+EQ|19|MCR_{req} = 1 094 kW × (977 / 956) = **1 118 kW** → 2 × 551 = 1 102 kW instalados (déficit +1,4 %; cadena: razón de P_B,serv contra el canónico v13, B5-100, D 0,90 m, 956 kW ⇒ 1 094 kW) [REF / orden de magnitud]
+**Base de los rendimientos y del margen.** La v14 sustituye el supuesto η_{o} = 0,58 de C0 por el rendimiento de la hélice de serie B calculada (Z 5, Ae/A0 0,90, P/D 1,076, J 0,856, 770 rpm; Re_{0,75R} ≈ 9,6·10⁶ ≥ 2·10⁶: en rango): **η_{o} = 0,687 en aguas abiertas** [REF / orden de magnitud: la serie B no informa R² ni n en las fuentes consultadas; el valor lleva ±1 % de R por el túnel], con η_{S} = 0,98 y η_{G} = 0,97 [EST ±2 %]; la cadena de MCR de C2 usa η_{o} 0,62 de diseño (efectos de casco, estela y túnel) y un margen de servicio del 15 % (banda 10–20 %) que cubre mar (resistencia añadida 15–25 % con Hs ≤ 4 m, no verificada), ensuciamiento y envejecimiento, y no entra en el chequeo 4.11 (calma, casco limpio).
 
-Como cota física, la teoría de cantidad de movimiento (empuje T = R/2/(1 − t), Va = V(1 − w), w = t = 0–0,10) da η ideal 0,86–0,89; con η_{o}/η_{i} de 0,75–0,85 para una hélice real resultan 0,64–0,76, y la reducción por Z = 5, Ae/A0 ≈ 0,6 (cavitación) y ψ = 13,66° (0,25 %/° [EST]) deja 0,58–0,68.
+Como cota física, la teoría de cantidad de movimiento (empuje T = R/2/(1 − t), Va = V(1 − w), w = t = 0–0,10) da η ideal 0,86–0,89; con η_{o}/η_{i} de 0,75–0,85 para una hélice real resultan 0,64–0,76, de modo que el 0,687 de la serie B está dentro de esa banda. El empuje de diseño es ≈ 24,7 kN por hélice con la resistencia de servicio. El ψ = 11,32° (0,25 %/° [EST], ≈ 2,8 %) ya está incluido.
 
-Se verifica en C2 con el diagrama de la hélice y la curva del reductor y motor (0,62 queda como objetivo). η_{S}, η_{G} y η_{H} = η_{R} = 1 son [EST] ±2 % (con η_{G} = 0,95 la MCR requerida sube a ≈ 985 kW, cálculo propio); el margen de servicio del 15 % es una decisión de proyecto (banda 10–20 %) que cubre mar (resistencia añadida 15–25 % con Hs ≤ 4 m, no verificada), ensuciamiento y envejecimiento, y no entra en el chequeo 4.11 (calma, casco limpio).
+Se verifica en C2 con el diagrama de la hélice (Burrill/Gawn, [NV]) y la curva del reductor y motor. η_{S}, η_{G} son [EST] ±2 % (con η_{G} = 0,95 la MCR requerida sube ≈ 2 %, cálculo propio); la banda total de la MCR requerida es 1 103–1 130 kW (túnel sin costo / cota sin crédito de eje), +0,1 a +2,6 % sobre los 1 102 kW instalados.
 
-**Potencia instalada: 2 × 551 kW [NV].** La MCR requerida depende de supuestos con banda: η_{o} 0,55–0,65 (1 017–861 kW), margen de servicio 10–20 % (±4 %), peso del casco 10,9–14,3 t (911–1 027 kW), de modo que **la banda total es 0,86–1,12 MW y la potencia no se “demuestra” con un punto**.
+**Potencia instalada: 2 × 551 kW [NV].** La MCR requerida (1 118 kW) supera en +1,4 % a la instalada: el margen de servicio disponible es 13,4 % (= 1,15 × 1 102 / 1 118 − 1) contra 15 % de criterio interno. **La regla 4.11 sí se cumple** (P_B a 21 kn = 74,0 % de 551 kW, ≤ 90 %), pero el criterio interno de 15 % no queda cubierto y la autonomía (2.9) queda al límite; no se cambia el motor en C0 porque 551 kW es el rating 2 del D16 MH y el siguiente escalón de rating debe decidirse con el fabricante en C2. Palancas ya evaluadas (ninguna aplicada): Ae/A0 0,85 (MCR 1 108 kW), margen fijo de pesos (1 112 kW), casco real de (−2,7 t, R −8 %), α 15° (−0,2 %) y ensayo o CFD del túnel.
 
-La versión anterior del proyecto (2 × 519 kW = 1 038 kW) no cubría el caso base ni el de casco 14,33 t, y 519 kW **no es un rating de catálogo** (era MCR_req/2 redondeada): por eso se instalan **2 × 551 kW = 1 102 kW**, rating existente en motores marinos de la muestra (Volvo Penta D16MH de 551 kW según las fichas de BWB, aunque la ficha del BWB Pilot 20 WP [3] muestra 478 kW; Scania DI13 331–772 kW según rating, sin 551 explícito).
+Antecedente: la versión anterior del proyecto (2 × 519 kW = 1 038 kW) no cubría el caso base, y 519 kW **no es un rating de catálogo**; se pasó a instalar 2 × 551 kW, y en la v14 el **Volvo Penta D16 MH de 551 kW a 1 900 rpm (rating 2)** reemplaza a la “clase DI13” genérica [6].
 
-**El rating de 551 kW de un motor concreto es [NV]**: si el fabricante solo ofreciera 478 kW (dos plantas = 956 kW, que no cubren la MCR requerida de 965 kW) o 589/662 kW, la decisión pasa a C2. La potencia instalada cubre el caso base (+14,2 %), el de η_{o} 0,55 (1 017 kW, +8,4 %), el de η_{G} 0,95 (985 kW), el de casco de 12,5 t con rosca +10 % (1 043 kW, +5,7 %) y el de 14,3 t con η_{o} 0,55 (1 083 kW, +1,8 %), y no cubre el de 14,33 t con rosca +10 % (1 116 kW, −1,3 %; con η_{o} 0,55: 1 177 kW, −6,4 %); la instalada queda sobredimensionada en el caso base y C2 decide con el diagrama de la hélice si se la baja. El tanque no cambia con la potencia nominal: el consumo lo fija la potencia demandada (2.9).
+**El rating de 551 kW del D16 MH es [NV]** (a confirmar con el fabricante, junto con la inclinación máxima de instalación, el lado de servicio y la envolvente): si el rating disponible fuera menor, la decisión pasa a C2. El tanque no cambia con la potencia nominal: el consumo lo fija la potencia demandada (2.9).
 
-**Verificación 4.11:** con MCR = 1 102 kW, al 90 % la lancha alcanza **25,1 kn ≥ 21 kn** en calma (22,9 kn con +15 % de mar); con η_{o} 0,55:
-- 24,3 y 22,2 kn;
-- con η_{o} 0,62: 26,1 y 23,9 kn (cumple aun con el peor η_{o});
-- 21 kn en calma requieren 755 kW, el 69 % de la MCR.
-FIG|entregables/C0_version_alumna/_generacion/figuras/v13_curva_R_PE.png|14|Curva de resistencia y potencia efectiva contra velocidad, Δ = 32,91 t (Savitsky acotado válido para Cv ≥ 1; Mercier–Savitsky solo como cota). Recalculada para v13 con figuras_c0.py.
+**Verificación 4.11:** con MCR = 1 102 kW, al 90 % la lancha alcanza **23,9 kn ≥ 21 kn** en calma (21,8 kn con +15 % de resistencia de servicio); 21 kn en calma requieren 815 kW, el 74,0 % de la MCR; la velocidad máxima con la envolvente del D16 [EST] es 21,9 kn y la hélice gira a 747 rpm a 21 kn (96,9 % de las 770 rpm de diseño, que corresponden a 1 900 rpm del motor).
+FIG|entregables/C0_version_alumna/_generacion/figuras/v14_curva_R_PE.png|14|Curva de resistencia y potencia efectiva contra velocidad, Δ = 34,40 t (Savitsky acotado válido para Cv ≥ 1; Mercier–Savitsky solo como cota). Recalculada para v14 con figuras_c0.py.
 
 ### 2.8.2 Método 2: contraste con la serie NTUA y con Mercier–Savitsky
 **Serie NTUA.** Grigoropoulos y Loukakis [14] ensayaron una serie sistemática de doble pantoque con popa de espejo ancha (5 modelos, L/B = 4,00–7,00, CDL = ∇/(0,1·Lwl)³ = 1,00–4,23, pre-planeo Fn = 0,50–0,90). El paper no da ecuaciones: el coeficiente residual C_R = R_R/(½ρ·WS·V²) está graficado contra Fn (Grigoropoulos y Loukakis, 1999 [14]) y transcripto en tablas para L/B 4,00 y CDL 4,23 (id., 2002 [14]); las lecturas gráficas difieren de la tabla en ≤ 1,5 %.
 
-Se usa con superficie mojada y Lwl estáticos, C_F de ITTC-57 y ΔC_A = 0,0004, igual que el Savitsky del proyecto. **Validez:** Fn = 0,78 está dentro del rango (0,50–0,90), pero el casco queda **fuera de la serie en dos ejes**: CDL = 32,11/(0,1 × 19,5)³ = 4,33 (4,55 con el volumen de referencia) frente a un máximo de 4,23 (+2 %; +7 % con la referencia), y L/B = 3,50 (LOA/B) frente a un mínimo de 4,00; además la serie es de doble pantoque con fondo alabeado y el casco del proyecto es de pantoque simple.
+Se usa con superficie mojada y Lwl estáticos, C_F de ITTC-57 y ΔC_A = 0,0004, igual que el Savitsky del proyecto. **Validez:** Fn = 0,78 está dentro del rango (0,50–0,90), pero el casco queda **fuera de la serie en dos ejes**: CDL = 33,56/(0,1 × 19,5)³ = 4,53 (4,55 con el volumen de referencia) frente a un máximo de 4,23 (+7 %), y L/B = 3,50 (LOA/B) frente a un mínimo de 4,00; además la serie es de doble pantoque con fondo alabeado y el casco del proyecto es de pantoque simple.
 
 Por eso se usa como contraste con extrapolación declarada (lineal en CDL con 3,62–4,23 y lineal en L/B con 4,00–4,75), no como método de diseño.
-TABLA|Resistencia a 21 kn, Δ = 32,91 t (v13): Savitsky acotado contra serie NTUA y Mercier–Savitsky (calc_c0_v13.py)
+TABLA|Resistencia a 21 kn, Δ = 34,40 t (v14): Savitsky acotado contra serie NTUA y Mercier–Savitsky, sin el costo del túnel (calc_c0_v14.py)
 | Método | C_R·10³ | R casco [kN] | R total [kN] | PE [kW] | contra Savitsky |
 |---|---|---|---|---|---|
-| Savitsky acotado (método de diseño) | – | 33,1 | **38,5** | 416 | – |
-| NTUA central (extrapola CDL y L/B) | 4,3 | 31,8 | **37,0** | 400 | −3,8 % |
-| NTUA, solo CDL extrapolado (L/B 4,00) | 4,8 | 34,4 | 39,9 | 431 | +3,6 % |
-| NTUA, solo L/B extrapolado (CDL 4,23) | 4,2 | 31,2 | 36,3 | 393 | −5,7 % |
-| NTUA sin extrapolar (cota) | 4,7 | 33,7 | 39,1 | 423 | +1,6 % |
-| Mercier–Savitsky (semiángulo de entrada 10° [EST]; referencia / orden de magnitud) | – | 50,6 | 58,1 | 628 | +51 % |
-Las dos extrapolaciones se compensan (más CDL sube C_R, menos L/B lo baja); la banda honesta es de **−6 a +4 %**, no el −3,8 % de la central. La relación R/Δ es 0,119 con Savitsky y 0,115 con NTUA: dos fuentes independientes (teoría de casco prismático planeante y experimentos de remolque de una serie de pre-planeo) coinciden.
+| Savitsky acotado (método de diseño) | – | 34,8 | **40,3** | 436 | – |
+| NTUA central (extrapola CDL y L/B) | 4,6 | 33,9 | **39,3** | 425 | −2,5 % |
+| NTUA, solo CDL extrapolado (L/B 4,00) | 5,1 | 36,6 | 42,4 | 458 | +5,0 % |
+| NTUA, solo L/B extrapolado (CDL 4,23) | 4,2 | 31,9 | 37,2 | 401 | −7,8 % |
+| NTUA sin extrapolar (cota) | 4,7 | 34,5 | 40,0 | 432 | −0,8 % |
+| Mercier–Savitsky (semiángulo de entrada 10° [EST]; referencia / orden de magnitud) | – | 49,8 | 57,2 | 618 | +42 % |
+Las dos extrapolaciones se compensan (más CDL sube C_R, menos L/B lo baja); la banda honesta es de **−8 a +5 %**, no el −2,5 % de la central. La relación R/Δ es 0,120 con Savitsky y 0,117 con NTUA: dos fuentes independientes (teoría de casco prismático planeante y experimentos de remolque de una serie de pre-planeo) coinciden.
 
-**NTUA corrobora Savitsky y no respalda Mercier–Savitsky** (+51 %), que se usa solo como cota alta de orden de magnitud: su reconstrucción desde la fuente es incierta, fue calibrado con la serie Sklad y pediría ≈ 1 140 kW de freno en calma a 21 kn (628 kW efectivos / 0,551), inverosímil frente a la lancha comparable.
+**NTUA corrobora Savitsky y no respalda Mercier–Savitsky** (+42 %), que se usa solo como cota alta de orden de magnitud: su reconstrucción desde la fuente es incierta, fue calibrado con la serie Sklad y pediría ≈ 1 120 kW de freno en calma a 21 kn (618 kW efectivos / 0,551), inverosímil frente a la lancha comparable.
 
-**No se baja el motor:** con NTUA central la MCR requerida sería ≈ 928 kW (−3,8 %) y con la banda de −6 a +4 % entre ≈ 910 y 1 000 kW (965 kW × cociente de resistencias). La incertidumbre de la resistencia es ±15 % declarada (±20–30 % como cota de método); se recomienda ensayo de remolque o CFD en C2 antes de comprometer motor.
-EQ|20|Ad = Δ^{2/3}·V^{3} / P_{B} = 32,91^{2/3} × 21^{3} / 755 = **126** (con P_{B} de servicio, 868 kW: 110)
-El coeficiente Admiralty del diseño es 126 (con PB de calma; 110 con PB de servicio), contra ≈ 188 del Hart ORC 181 a 27 kn (más eficiente a mayor velocidad). El BWB Pilot 20 WP (956 kW instalados, 22 kn de servicio [3]) se contrasta en 2.9. La regresión de potencia de la muestra (R² = 0,29–0,45, ver 2.2) no se usa para respaldar la potencia: solo ubica el orden de magnitud de la potencia instalada en lanchas de 22–30 kn.
+**No se sube ni se baja el motor con este contraste:** con NTUA central la MCR requerida sería ≈ 1 090 kW (−2,5 %) y con la banda de −8 a +5 % entre ≈ 1 030 y 1 170 kW (1 118 kW × cociente de resistencias). La incertidumbre de la resistencia es ±15 % declarada (±20–30 % como cota de método); se recomienda ensayo de remolque o CFD (incluido el túnel) en C2 antes de comprometer motor.
+EQ|20|Ad = Δ^{2/3}·V^{3} / P_{B} = 34,40^{2/3} × 21^{3} / 815 = **120** (con P_{B} de servicio, 977 kW: 100)
+El coeficiente Admiralty del diseño es 120 (con PB de calma; 100 con PB de servicio), contra ≈ 188 del Hart ORC 181 a 27 kn (más eficiente a mayor velocidad). El BWB Pilot 20 WP (956 kW instalados, 22 kn de servicio [3]) se contrasta en 2.9. La regresión de potencia de la muestra (R² = 0,29–0,45, ver 2.2) no se usa para respaldar la potencia: solo ubica el orden de magnitud de la potencia instalada en lanchas de 22–30 kn.
 
-### 2.8.3 Propulsión: hélice, línea de ejes y evaluación del túnel
-**Motores (preliminar, ratings a confirmar con el fabricante [6]):** 2 × 551 kW [NV] de la clase Scania DI13 (331–772 kW según rating) o Volvo Penta D16MH, con reductor angular (down-angle) clase ZF 665 [familia no verificada]. Dos motores y dos líneas de ejes cumplen 4.7.1; 2 baterías por motor y un alternador por motor cumplen 4.9; dos timones telecomandados con dos circuitos hidráulicos independientes cumplen 4.10 (el diámetro táctico ≤ 3 L se calcula en C2).
+### 2.8.3 Propulsión: hélice, línea de ejes y túnel parcial (v14)
+**Motores (ratings a confirmar con el fabricante [6]):** 2 × Volvo Penta D16 MH de 551 kW a 1 900 rpm (rating 2 [NV], fichas del fabricante [6]) con reductor ZF 2050 A (i = 2,467, ⇒ 770 rpm de hélice; ángulo entrada–salida 10°, de modo que el motor queda 2,67° con la proa hacia abajo y el eje a 7,33°; el límite de inclinación del D16 MH es [NV]). Dos motores y dos líneas de ejes cumplen 4.7.1; 2 baterías por motor y un alternador por motor cumplen 4.9; dos timones telecomandados con dos circuitos hidráulicos independientes cumplen 4.10 (el diámetro táctico ≤ 3 L se calcula en C2). La v13 suponía un grupo de clase Scania DI13 con ZF 665 (Anexo F).
 
-**Hélice preliminar.** Se calculó una hélice de óptimo de Betz/Prandtl con pérdidas de perfil (Adkins y Liebeck 1994, citado sin verificar el texto original), con cavitación por el criterio de Keller (K = 0,20 para bimotor; fórmula clásica sin fuente verificada); Burrill no se calculó por falta de curvas.
+**Hélice ([REF / orden de magnitud]).** La hélice se calculó con la serie B (Z 5, rango 2–7; Ae/A0 0,90, rango 0,30–1,05; P/D 1,076, rango 0,5–1,4; Re_{0,75R} ≈ 9,6·10⁶ ≥ 2·10⁶: en rango), con cavitación por el criterio de Keller (K = 0,20 para bimotor, cota [NV]; K = 0,10 de Carlton daría Ae/A0 ≥ 0,772) y presión por Blount [16]; no se dispone de diagramas de Burrill/Gawn [NV] y la serie B no informa R² ni n en las fuentes consultadas, por lo que todos los valores de hélice son orden de magnitud con ±1 % de R por el túnel [EST].
 
-El empuje de diseño es ≈ 21 kN por hélice en calma y ≈ 24 kN con +15 % de mar (se diseña a servicio), con w = t = 0,05 y Va = 10,26 m/s ( con la resistencia de una versión previa; con R = 38,5 kN la misma fórmula R/2/(1 − t) da ≈ 20 kN por hélice en calma y ≈ 23 kN con +15 % de mar, cálculo propio; Ae/A0 no se recalculó y la conclusión, del lado conservador, no cambia).
+Con **D = 1,00 m, Z = 5, Ae/A0 = 0,90, P/D = 1,076 y 770 rpm** (J = 0,856; velocidad de punta 40,3 m/s) resultan η_{o} = 0,687, σ_{0,7R} = 0,219 y τ_c = 0,090; **Keller con K 0,2 exige Ae/A0 ≥ 0,872** (margen 3,2 % bajo el 0,90 adoptado; sin margen si el calado de servicio sube 5 %: 0,906). Un diámetro mayor que el 0,90 m de la v13 mejora η_{o} y baja el P/D, pero obliga al túnel (abajo) y a subir el eje.
 
-Con cinco palas la carga es alta: Keller exige Ae/A0 ≈ 1,0 con D = 0,90 m. El óptimo está en 800–850 rpm (relación de reducción ≈ 2,5; el BWB usa ZF 665V con i = 2,517 [3]) y con 1 000 rpm la velocidad de punta llega a 45–52 m/s (riesgo de erosión y ruido). **Se adopta D = 0,90 m, cinco palas, ≈ 850 rpm, Ae/A0 ≈ 1,0**; los valores de η_{o} son supuestos con banda (2.8.1): el diseño de potencia sigue con η_{o} = 0,58 (extremo conservador) y 0,62 solo para el consumo esperado.
+Con cinco palas la carga es alta: con Z = 4 la MCR sube a 1 132 kW (+2,7 % sobre la instalada) y la autonomía baja a 362/302 MN, por lo que se adopta **Z = 5**. La relación de reducción 2,467 es la del ZF 2050 A (el BWB usa ZF 665V con i = 2,517 [3]); la velocidad de punta de 40,3 m/s es menor que los 45–52 m/s de 1 000 rpm (riesgo de erosión y ruido).
 
-**Línea de ejes y caja motor–reductor.** Motores en y = ±1,10 m (pasillo central de 1,10 m), con la brida en x = 6,50 m (motores 0,5 m a proa que en el arreglo anterior, para reducir la inclinación del eje).
+**Línea de ejes y caja motor–reductor.** Motores en y = ±1,10 m (pasillo central de 1,10 m) y **ejes paralelos a crujía**: la brida del reductor está en (x = 6,50 m; y = ±1,10 m; z = 0,8988 m) y el centro de hélice en (x = 1,30 m; y = ±1,10 m; z = 0,2299 m), sin divergencia en planta. La v13 tenía hélices en y = ±1,75 m (eje abierto 7,13° respecto de la crujía); llevarlas a ±1,10 m elimina esa divergencia y el costo de ψ, pero deja la punta de la pala en 0,010 m del fondo en V, lo que exige el túnel.
 
-El conjunto motor + reductor angular se aloja en una caja de 2,5 × 1,10 × 1,45 m (x 6,5–9,0 m, |y| 0,55–1,65 m, **base en z = 0,70 m**, tope en z = 2,15 m): **la caja se subió 0,08 m (de z 0,62 a 0,70 m)** para librar el forro del fondo en V, porque la semimanga del casco en z 0,62 m (1,55 m) era menor que la de la esquina externa de la caja (1,65 m) e interfería 0,10 m; con la nueva base el huelgo es 0,14 m en la esquina externa (|y| 1,65) y 0,13 m en el cárter, ≥ 0,05 m de soldadura y aislación [EST].
+El conjunto motor + reductor angular se aloja en una caja de 2,5 × 1,10 × 1,45 m (x 6,5–9,0 m, |y| 0,55–1,65 m, **base en z = 0,70 m**, tope en z = 2,15 m; v14: elevada 0,03 m más, brida a z 0,8988 m, para limitar ε a 7,33° y mantener la salida del eje fuera de la rampa del túnel): la base de la caja había subido 0,08 m (de z 0,62 a 0,70 m) en la v13 para librar el forro del fondo en V (semimanga del casco en z 0,62 m: 1,55 m < 1,65 m de la esquina externa de la caja), con huelgo de 0,14 m en la esquina externa (|y| 1,65) y 0,13 m en el cárter, ≥ 0,05 m de soldadura y aislación [EST].
 
-Las alternativas (trasladar los motores hacia crujía, que dejaría el pasillo central en 0,40 m < 0,70 m, o angostar la caja por el cárter) se descartaron. El eje queda a **ε = 7,8°** (7,79° en 3D; con reductor directo sería 11,1°) con un descenso del reductor angular de **0,38 m [NV]** (el rango [EST] del reductor es 0,20–0,30 m: si el fabricante entrega solo 0,30 m, ε sube a 8,7°, ψ +0,5° y η_{o} −0,2 %, dentro de la banda).
+Las alternativas (trasladar los motores hacia crujía, que dejaría el pasillo central en 0,40 m < 0,70 m, o angostar la caja por el cárter) se descartaron. El eje queda a **ε = 7,33°** (7,25° con d/D 3 %; el D16 MH + ZF 2050 A entrega un ángulo de 10° y el motor se inclina 2,67°) con un descenso del reductor angular de **0,38 m [NV]**.
 
-La salida por el fondo está en x = 4,50 m, con tramo expuesto de ≈ 2,5 m con soporte (P-bracket o botella) en x = 2,4 m; centro de hélice en (x = 1,30 m; y = ±1,75 m; z = 0,152 m). **Huelgos de Gerr [16]:** punta–casco (3D) 0,18 m = **0,20 D** (0,15–0,20 D: cumple), punta–punta 2,60 m (2,9 D), plano de hélice–eje de mecha del timón 0,90 m (1,0 D).
+La salida por el fondo (bocina o pasacasco) está en **x = 3,66 m** (z 0,53 m), con un tramo expuesto de **2,38 m**, un arbotante en x = 1,875 m apoyado sobre el techo del túnel (zapata en el techo) y el prensaestopas en BH2 (x 5,5 m, z 0,77 m); las luces entre apoyos son 1,78 / 1,84 / 1,00 m (17 / 18 / 10 diámetros de eje de 0,105 m [NV], por debajo de ≈ 24 d [EST]; el diámetro del eje se fija en C2/C3). En la v13 la salida estaba en x = 4,50 m con soporte en x 2,4 m; el x 4,416 de la variante P1b sin túnel queda superado. **Huelgos:** punta de pala–techo del túnel **0,042 m** (nominal 0,040 m, d/D 4 %; tolerancia constructiva ±0,010 m, mínimo 0,030 m = 3 % D; Blount [16] exige d/D 3–5 %), punta–punta 1,20 m (1,2 D).
 
-El calado navegacional es **1,28 m** (flotación local en la hélice 0,98 m en plena carga, con Tpp 0,989 m), menor que 1,4 m del BWB 20 WP. **Cobertura de la hélice** (flotación − punta superior) en plena carga 0,378 m = **0,42 D** (salida 0,374 m; **llegada 0,273 m = 0,30 D**, porque con el combustible consumido la popa sube), menor que el 0,5 D deseable (práctica sin fuente): es la única verificación geométrica no cumplida del arreglo (4.3), aceptada como excepción justificada y tema abierto de C2 (riesgo de ventilación a 6–8 kn en maniobra).
+El calado navegacional es **1,282 m** (flotación local en el hub menos la punta inferior, con Tpp 1,023 m daba 1,256 m con el Δ de v13), menor que 1,4 m del BWB 20 WP. **Cobertura de la hélice:** con el túnel, la pala trabaja dentro de un conducto inundado y la regla de dedo de 0,5 D (sin fuente) no aplica; se verifica en cambio que el **cielo del túnel (z 0,770 m) quede ≥ 0,05 m bajo la flotación de la peor condición**: 0,210 m bajo la flotación estática de diseño (T 0,98 m), 0,246 m bajo la de plena carga (C1) y **0,124 m bajo la de C7** (llegada con asiento por proa; cumple, +0,074 m sobre el mínimo). Sin túnel la misma hélice quedaría con 0,25 m = 0,25 D de cobertura (v13: 0,42 D con la hélice de 0,90 m en y ±1,75 m). Riesgo de ventilación a 6–8 kn en maniobra: tema abierto de C2 (ensayo o CFD).
 
-La luz entre la tapa del motor y la viga de cubierta quedó en 0,21 m (< 0,30 m [EST] del fabricante): se resuelve con el parche de cubierta (4.6), no con la tapa debajo de la viga.
+La luz entre la tapa del motor y la viga de cubierta quedó en 0,18 m (0,21 m en v13 menos la elevación de 0,03 m del motor; < 0,30 m [EST] del fabricante): se resuelve con el parche de cubierta (4.6), no con la tapa debajo de la viga.
 
-**Ángulo eje–flujo ψ.** El ángulo del eje con la dirección del flujo no es el de 7,8°: sumando la elevación del eje, el trimado dinámico (3,89°) y la divergencia en planta (7,13°; brida en y = 1,10 m, hélice en y = 1,75 m) resulta **ψ = 13,66°** (elevación del eje 7,85° en x–z, trimado dinámico τ = 3,89° y divergencia en planta 7,13°; ε_din = 11,68°; con τ libre de 3,03° daría 12,9°, de modo que 13,66° es cota alta; margen de 1,34° al límite de 15°).
+**Ángulo eje–flujo ψ.** El ángulo del eje con la dirección del flujo no es el de 7,33°: sumando la elevación del eje (7,33° en x–z) y el trimado dinámico (τ = 3,99°) resulta **ψ = 11,32°**; con los ejes paralelos a crujía no hay divergencia en planta (en v13 eran 7,13° y ψ = 13,66°; ε_din = ψ). El límite de 15° atribuido a Gerr [16] queda con un margen de 3,68° (sin verificar en texto). Con τ libre de 3,17° daría 10,5°, de modo que 11,32° es cota alta.
 
-El costo estimado es ≈ 3,4 % de η_{o} con una pérdida de 0,25 %/° [EST, sin fuente: texto de Gerr no accesible], contenido en el rango 0,55–0,65. **ε y ψ se rotulan siempre por separado**: ε es geométrica (instalación) y ψ es hidrodinámica (la que afecta a η_{o}); el límite de 15° que se atribuye a Gerr está **sin verificar en texto**. Es un tema abierto de C2: confirmar con el fabricante el descenso real del reductor.
+El costo estimado es ≈ 2,8 % de η_{o} con una pérdida de 0,25 %/° [EST, sin fuente: texto de Gerr no accesible], ya incluido en η_{o} = 0,687 [REF]. **ε y ψ se rotulan siempre por separado**: ε es geométrica (instalación) y ψ es hidrodinámica (la que afecta a η_{o}). Es un tema abierto de C2: confirmar con el fabricante el descenso real del reductor y la inclinación admisible del motor.
 
-**Evaluación del túnel y decisión de no usarlo.** El túnel de hélice se evaluó con las reglas de Blount [16] (techo del túnel ≤ 15° a Fn_∇ ≤ 2,5, X/D = 0,5–0,6, d/D = 0,5–3 %, túnel ≤ 40 % de D), con los ensayos de Borda (túnel de 40 % D, DTNSRDC 1982 [16]) y de Ellis y Alder (túnel profundo, DTNSRDC 1977 [16]) y con el criterio de huelgos de Gerr [16].
+**Túnel parcial de hélice: de “no hacer túnel” (v13) a túnel parcial d/D 4 % (v14).** El túnel se evaluó con las reglas de Blount [16] (techo del túnel ≤ 15° a Fn_∇ ≤ 2,5, X/D = 0,5–0,6, d/D = 0,5–3 % [se adopta 3–5 % con tolerancia constructiva], túnel ≤ 40 % de D), con los ensayos de Borda (túnel de 40 % D, DTNSRDC 1982 [16]) y de Ellis y Alder (túnel profundo, DTNSRDC 1977 [16]) y con el criterio de huelgos de Gerr [16]. La v13 había decidido no usarlo porque con la hélice de 0,90 m en y = ±1,75 m el casco abierto cumplía el huelgo de Gerr (0,20 D) y un túnel profundo empeoraba la inmersión; con la v14 (ejes paralelos, hélice de 1,00 m) la situación cambia: sin túnel el disco queda a 0,010 m del fondo, menos de los 0,15–0,20 D de Gerr, de modo que **el túnel es necesario** (verificación del arreglo, 4.5).
 
-Las alternativas calculadas dan, para el túnel de 20 % de D, una cobertura estática de la hélice de **0,07 D** y para el de 30 %, un techo **sobre la flotación** (−0,03 m: hélice emergida en reposo), contra 0,42 D del casco abierto (la tabla completa, con la geometría previa de hélice, está en el Anexo G).
+**Geometría adoptada (ratificada por `CascoTunel`, vacío local restado del casco, `c0_v14.py`):** d/D = 4 % (D_t = 1,08 m), p = 15 %, α = 12° (rampa de 1,14 m), largo 2,99 m (x 0–2,99 m, pleno hasta x 1,85 m), cielo z = 0,770 m, arco de 91° en el plano de la hélice, vacío 0,429 m³ (2 túneles; 1,27 % de ∇; centroide x 1,31 m, z 0,64 m), +0,161 t de peso [EST ±30 %] y +0,040 t de hélices. Se compararon d/D 3 % y 4 % y α 12° y 15° ( (6)): con 3 % el huelgo nominal es 0,030 m (mínimo 0,020 m = 2 % D con la tolerancia); con 4 %, 0,040 m (mínimo 0,030 m = 3 % D), y la diferencia de MCR es de solo 1 kW; α 15° acorta el túnel 0,27 m (rampa de 0,87 m) y baja el costo 0,2 %. Blount [16] da una pérdida de eficiencia de ≈ 3 % a d/D 3 % y despreciable sobre 4 % [lectura gráfica], y la presión inducida a frecuencia de pala baja ≈ 8 % de 3 a 4 %. La fracción de arco 2φ·Z/360 = 1,27 con Z = 5 evita que entre y salga una pala a la vez (Blount 3.3).
 
-El túnel **no mejora la inmersión, la empeora**: con 20 % el techo llega a la flotación estática; con 30–40 % la hélice queda emergida en reposo. Sirve a velocidad (techo inundado por la corriente) pero a 6–8 kn, régimen de la maniobra de embarco, hay riesgo de aire y ventilación. Sus ventajas son pequeñas: baja la elevación del eje de ≈ 8° a ≈ 5° (ψ −2,6°, η_{o} +0,2 %), baja el calado ≈ 0,3 m (no es restrictivo: 1,28 m contra 1,4 m del BWB) y permite reductor directo.
+**Costo (modelo de [EST]):** pérdida de sustentación del casco f = 0,5·A_plan/84,7 = 2,35 % (A_plan = 3,98 m²) ⇒ +1,00 kN, menos el crédito del eje más corto expuesto (−0,46 kN, L_exp 2,38 m contra 3,11 m) ⇒ **+0,53 kN = +1,3 % de R** (banda 0 % … +2,5 % sin crédito de eje). La MCR requerida crece 1–2 % y la autonomía baja en 3 MN por punto; los ensayos de Ellis y Alder (+43 % de potencia con túnel de 100 % D) y de Borda (121 % de la potencia sin túnel con túnel de 40 % D, mejor caso) son a Fn_∇ 3,0–4,0 y con astilla de 8,5° (casco de planeo), de modo que **no son extrapolables** a Fn_∇ 1,92 y β ≈ 19°: son una **cota cualitativa** (la penalidad crece con la profundidad del túnel), no una cifra aplicable. El +1,3 % de R es [EST ±1 % de R] y requiere ensayo de remolque o CFD (C2).
 
-Sus costos: volumen quitado 0,40 m³ (0,41 t) con 20 % y 0,62 m³ con 30 %; LCB +0,087 m / +0,136 m, lo que empeora el trimado; resistencia +2,0 % / +2,5 % [EST, Blount [16] no da cifra] y MCR +2 %; huelgo punta–túnel de 3 % de D, que sube las presiones inducidas a frecuencia de pala (Blount, Fig. 8) en un casco liviano de aluminio.
-
-**Los ensayos publicados indican que la penalidad crece con la profundidad del túnel**:
-- Ellis y Alder midieron con túnel de 100 % D +43 % de potencia (a Fn_∇ 4,0) y +50 % / +32 % de resistencia (casco desnudo / con apéndices), y el túnel de 65 % requirió más potencia que el de 40 %;
-- Borda obtuvo, en el mejor caso del túnel de 40 % D (hélice a proa, huelgo 0 %, sin placas laterales), el 121 % de la potencia del casco sin túnel, con placas laterales +13…+24 %, y ejes de 12° sin túnel contra 5° con túnel;
-- el huelgo punta–techo de 7,1 % D contra 0 % tuvo un efecto mínimo en potencia pero afecta la vibración.
-**Ambos ensayos son a Fn_∇ 3,0–4,0 y con astilla de 8,5°** (casco de planeo), de modo que no son extrapolables a Fn_∇ 1,93 y β ≈ 19°: son una **cota cualitativa** (la penalidad crece con la profundidad), no una cifra aplicable, y el +2 % de resistencia del túnel de 20 % es [EST].
-
-**Decisión: no hacer túnel**, por:
-- (1) no resuelve el problema planteado (cobertura ≈ 0,4 D) y lo agrava;
-- (2) la cavitación casi no depende de la inmersión (−3,4 % de presión estática al bajar el eje 0,35 m);
-- (3) cuesta +2 % de resistencia, 0,4–0,6 t de flotabilidad de popa y empeora el trimado, para ganar ≈ 0,2 % de η_{o};
-- (4) con el casco abierto ya se cumple el huelgo de Gerr contra el fondo (0,20 D), y un túnel o pocket solo puede subir la hélice: exigir 0,15 D de punta–techo daría un túnel de 1,17 m (1,3 D) contra el d/D de 3 % de Blount y de 7,1 % de Borda;
-- (5) el túnel se justificaría con calado limitado (aquí 1,28 m < 1,4 m) o eje > 10° (aquí 7,79°, con un límite de 15° atribuido a Gerr sin verificar).
-Tampoco se adopta el “pocket” (rebaje parcial del casco sobre la hélice) de: cobertura de 0,17 D a cambio de −2° de ψ, +0,5 % de η_{o} [EST] y +0,8–2 % de R [EST]. Queda **reservado, no modelado**, el espacio de un túnel T20 por banda (ancho 0,90 m, y = ±1,75 m, x = 0–2,62 m, techo en z = 0,98 m, entrada con 12°) por si el ensayo o el armador lo exigieran en C2.
+**Por qué el túnel parcial y no la solución convencional (decisión de proyecto):** el diseño sin túnel con el D16 MH + ZF 2050 A (770 rpm) cabría solo con D 0,92 m, Z 4 y Ae/A0 0,90, con ε = 9,81° (a 0,19° del límite de 10° del reductor, menos que la tolerancia de instalación de ±0,02 m), ψ 13,70°, Keller sin margen (2 %) y cobertura estática de 0,47 D en C7 (dinámica ≈ 0,20 D): “todo al límite”. El túnel parcial deja la hélice de 1,00 m con ε 7,33°, ψ 11,32° y Z 5, a cambio de +1,3 % de R, 0,429 m³ de vacío (LCB +0,09 m a proa, asiento +3 cm a popa sin compensar) y 0,20 t de peso; el espacio reservado en la v13 para un túnel T20 por banda (y ±1,75 m) queda sin uso. El túnel no está en la línea de flotación (cielo ≥ 0,124 m bajo C7) y no toca el tanque de combustible (x 2,5–5,15 m, |y| ≥ 1,87 m; el túnel está a x ≤ 3,0 m, y 0,56–1,64 m); BH1 se recorta por los túneles y BH2 tiene pasaje de ejes a z 0,77 m (prensaestopas).
 
 ## 2.9 Combustible y autonomía
-EQ|21|Q = P_{B,serv} · sfoc / ρ_{comb} = 868 kW × 0,215 kg/kWh / 0,85 kg/L = **219,6 L/h** (186,6 kg/h); q = 219,6 / 21 kn = **10,46 L/MN**
-EQ|22|Aut = V_{útil} / q = 4 315 L / 10,46 L/MN = **413 MN** a 21 kn (344 MN con 20 % de reserva)
-Tiempo de 300 MN a 21 kn: 14,29 h; 3 137 L; con +20 % de reserva, 3 764 L ≤ 4 315 L (la reserva real es de 1 178 L = 37,6 % del consumo de la misión). El sfoc de 0,215 kg/kWh proviene de las fichas de motores (192–225 g/kWh a plena carga [6]), no de la planilla de partida, y es un supuesto con banda (±0,01 kg/kWh = ±4,7 % de consumo).
+EQ|21|Q = P_{B,serv} · sfoc / ρ_{comb} = 977 kW × 0,215 kg/kWh / 0,85 kg/L = **247,1 L/h** (210,1 kg/h); q = 247,1 / 21 kn = **11,77 L/MN** [REF / orden de magnitud]
+EQ|22|Aut = V_{útil} / q = 4 315 L / 11,77 L/MN = **367 MN** a 21 kn (306 MN con 20 % de reserva) [REF / orden de magnitud]
+Tiempo de 300 MN a 21 kn: 14,29 h; 3 531 L; con +20 % de reserva, 4 237 L ≤ 4 315 L (la reserva real es de 784 L = 22,3 % del consumo de la misión): **cumple por solo +1,9 % sobre los 360 MN exigidos (300 MN × 1,2), el punto más justo del proyecto**. El sfoc de 0,215 kg/kWh proviene de las fichas de motores (192–225 g/kWh a plena carga [6]), no de la planilla de partida, y es un supuesto con banda (±0,01 kg/kWh = ±4,7 % de consumo). Bandas de: 372 / 310 MN si el túnel no cuesta resistencia y 363 / 302 MN con la cota sin crédito de eje: **el margen se agota con la cota superior** (+0,8 %).
 
-**Evolución del tanque:** una versión intermedia lo llevó a 4 150 L útiles; luego se lo amplió a **4 315 L útiles** alargando los tanques de x = 5,05 a x = 5,15 m (+165 L), y con el casco de 12,5 t no cambia: dos tanques integrales de aluminio 5083 simétricos en x = 2,50–5,15 m, |y| = 1,87–3,20 m, z ≤ 1,857 m (hueco de 0,52 m hasta la viga de cubierta), con 2 305 L geométricos cada uno (4 610 L), neto al 98 % × 0,97 de factor estructural 4 382 L y útil 4 315 L; cofferdam de 0,35 m a BH2 [EST, sin norma].
+**Evolución del tanque:** una versión intermedia lo llevó a 4 150 L útiles; luego se lo amplió a **4 315 L útiles** alargando los tanques de x = 5,05 a x = 5,15 m (+165 L), y con el casco de 12,5 t no cambia: dos tanques integrales de aluminio 5083 simétricos en x = 2,50–5,15 m, |y| = 1,87–3,20 m, z ≤ 1,857 m (hueco de 0,52 m hasta la viga de cubierta), con 2 305 L geométricos cada uno (4 610 L), neto al 98 % × 0,97 de factor estructural 4 382 L y útil 4 315 L; cofferdam de 0,35 m a BH2 [EST, sin norma]. En la v14 el tanque no cambia (el túnel está a x ≤ 3,0 m y |y| ≤ 1,64 m, libre del tanque); no se amplía para recuperar autonomía porque el volumen de E2 y el cofferdam de BH2 ya están cerrados.
 
 Contraste de orden de magnitud: la regresión de fichas (R² = 0,36) da 3 717 L a 21 m; el volumen útil de diseño es +16 % y el geométrico +24 %, dentro de 1σ (976 L).
 
-**Consumo de diseño, esperado y de referencia.** El consumo de 10,46 L/MN es el de servicio con margen de proyecto (79 % de la MCR instalada, con el 15 % de mar y η_{o} conservador 0,58); no es el consumo previsto en la operación en calma. Se separan dos cifras:
-TABLA|Consumo a 21 kn: diseño y esperado (calc_c0_v13.py; cascada de recalculada con v13). El consumo esperado es solo una referencia / orden de magnitud, con supuestos declarados: η_o 0,62 (objetivo de C2), sfoc 0,205 y sin margen de servicio
+**Consumo de diseño y de referencia.** El consumo de 11,77 L/MN es el de servicio con margen de proyecto (88,7 % de la MCR instalada, con el 15 % de resistencia de servicio); no es el consumo previsto en la operación en calma. Se separan dos cifras (la v13 informaba además un “consumo esperado” con η_{o} 0,62 y sfoc 0,205 que la cadena de hélice de la v14 ya incluye: ver Anexo F):
+TABLA|Consumo a 21 kn v14: diseño y calma (sfoc 0,215 kg/kWh, ρ 0,85). Referencia / orden de magnitud: serie B, Keller y penalidad del túnel [EST]
 | Paso | PB [kW] | sfoc [kg/kWh] | L/h | L/MN | Autonomía [MN] (con 20 % de reserva) |
 |---|---|---|---|---|---|
-| 0. Diseño: servicio con +15 %, η_{o} 0,58 | 868 | 0,215 | 220 | **10,46** | 413 (344) |
-| 1. Sin margen de servicio (calma, casco limpio) | 755 | 0,215 | 191 | 9,09 | 475 (395) |
-| 2. Con η_{o} 0,62 (hélice adaptada, C2) | 706 | 0,215 | 179 | 8,51 | 507 (423) |
-| 3. **Esperado** (η_{o} 0,62, sfoc 0,205, sin margen; referencia / orden de magnitud) | 706 | 0,205 | 170 | **8,11** | 532 (443) |
-El tanque no se reduce aunque el consumo esperado sea 22 % menor: el 15 % es margen de diseño acordado, el Río de la Plata exige mar y corriente, y el tanque ya está cerrado en el arreglo; si C2 confirmara η_{o} ≥ 0,62 podría reconsiderarse. **Contraste con el BWB 20 WP y otras lanchas.** El BWB 20 WP declara 150 L/h a 22 kn (6,8 L/MN) sin condición de carga; ese dato corresponde a ≈ 593 kW al eje, el 62 % de sus 956 kW (potencia parcial en calma), y con 3 000 L da 440 MN (sin reserva).
+| 0. Diseño: servicio con +15 % de resistencia, hélice de serie B con túnel | 977 | 0,215 | 247 | **11,77** | 367 (306) |
+| 1. Calma, casco limpio (4.11: 74,0 % de 551 kW por motor) | 815 | 0,215 | 206 | 9,82 | 439 (366) |
+| 2. Diseño con el túnel sin costo de resistencia (cota baja) | – | 0,215 | – | 11,61 | 372 (310) |
+| 3. Diseño con la cota sin crédito de eje (cota alta) | – | 0,215 | – | 11,90 | 363 (302) |
+El tanque no se amplía ni se reduce: el 15 % es margen de diseño acordado, el Río de la Plata exige mar y corriente, y el tanque ya está cerrado en el arreglo; la reserva real de 22,3 % cubre el 20 % exigido con muy poca holgura. **Contraste con el BWB 20 WP y otras lanchas.** El BWB 20 WP declara 150 L/h a 22 kn (6,8 L/MN) sin condición de carga; ese dato corresponde a ≈ 593 kW al eje, el 62 % de sus 956 kW (potencia parcial en calma), y con 3 000 L da 440 MN (sin reserva).
 
-Con el Δ publicado en folleto (≈ 33 t) el modelo de cálculo da 37 % más con η_{o} 0,58 y sfoc 0,215, y 16 % más con η_{o} 0,65 y sfoc 0,205; para reproducir 150 L/h a 22 kn haría falta un Δ de 28 t con esos parámetros (con el casco del proyecto: 150 L/h = 6,80 L/MN con Δ = 28 t; 159 L/h con 30 t; 175 L/h con 33 t; 174 L/h = 7,91 L/MN con 32,91 t).
+Con el Δ publicado en folleto (≈ 33 t) el modelo de cálculo da 37 % más con η_{o} 0,58 y sfoc 0,215, y 16 % más con η_{o} 0,65 y sfoc 0,205; para reproducir 150 L/h a 22 kn haría falta un Δ de 28 t con esos parámetros (con el casco del proyecto: 150 L/h = 6,80 L/MN con Δ = 28 t; 159 L/h con 30 t; 175 L/h con 33 t; 182 L/h = 8,27 L/MN con 34,40 t).
 
-La brecha se explica entonces por el margen de servicio (−13 %), por η_{o} y sfoc, y por el desplazamiento no declarado del BWB, y no es una prueba de error de R (NTUA coincide con Savitsky en −6 a +4 %). Las diez lanchas de la fuente [3] (15–23 m) declaran 6,4–8,6 L/MN: el consumo esperado de 8,1 L/MN queda dentro de esa banda y el de diseño, de 10,46 L/MN, 1,2 a 1,6 veces por encima; los otros BWB dan 11,2 L/MN (17 WP, 25 kn) y 10,0 L/MN (22 WP, 25 kn), ya a velocidades mayores. Se cubre el viaje redondo Buenos Aires–Recalada de 260 MN con ≈ 2 674 L, el 62 % del combustible útil.
+La brecha se explica entonces por el margen de servicio (−13 %), por η_{o} y sfoc, y por el desplazamiento no declarado del BWB, y no es una prueba de error de R (NTUA coincide con Savitsky en −8 a +5 %). Las diez lanchas de la fuente [3] (15–23 m) declaran 6,4–8,6 L/MN: el consumo de calma de 9,8 L/MN queda 1,1 veces sobre el máximo de esa banda y el de diseño, de 11,77 L/MN, 1,4 a 1,8 veces por encima; los otros BWB dan 11,2 L/MN (17 WP, 25 kn) y 10,0 L/MN (22 WP, 25 kn), ya a velocidades mayores. Se cubre el viaje redondo Buenos Aires–Recalada de 260 MN con ≈ 3 060 L, el 71 % del combustible útil.
 
 ## 2.10 Centro de gravedad: KG y LCG
 EQ|23|KG = Σ(w_{i}·z_{i}) / Σ w_{i}
 EQ|24|LCG = Σ(w_{i}·x_{i}) / Σ w_{i}
-Con los pesos de 2.6 y 2.7 y los centros reales de los tanques por nivel (módulo de tanques propio); LCB y KMt son los de la flotación de equilibrio de cada condición (con asiento). El cierre v13 se corrió en el modo “suma” (`cierre_v13.py`) y se verificó con un segundo cálculo independiente.
+Con los pesos de 2.6 y 2.7 y los centros reales de los tanques por nivel (módulo de tanques propio); LCB y KMt son los de la flotación de equilibrio de cada condición (con asiento). El cierre v14 se corrió en el modo “suma” (`cierre_v14/`, escenario V14C: motor real, túnel, hélices, motor elevado y corrimientos de equipos) y fue verificado con un segundo cálculo independiente (32 comprobaciones).
 
-Un cálculo alternativo (cadena de `tabla_pesos_centros_c04.csv`) da LCG 8,206 m y KG 1,780 m, es decir +0,013 m en LCG y −0,007 m en KG respecto del cierre v13 (8,193 m y 1,787 m) por los centros de rosca del JSON; no lo sustituye:
-TABLA|Condiciones de carga v13: desplazamiento, centros, calado y trimado (`cierre_v13.txt` y `condiciones_carga_v13.csv`)
+El cierre de la segunda cadena de cálculo (cadena de `tabla_pesos_centros_c04.csv`) da Δ 34,405 t, LCG 8,188 m, KG 1,761 m y asiento +10,0 cm, es decir +0,012 m en LCG y −0,007 m en KG respecto del cierre de pesos (8,176 m y 1,768 m) por los centros de rosca del archivo de arreglo; no lo sustituye:
+TABLA|Condiciones de carga v14: desplazamiento, centros, calado y trimado (cierre_v14/salida/a4_174.txt y condiciones_v14.csv, escenario V14C)
 | Condición | Δ [t] | LCG [m] (Lw) | KG [m] | T (Lw/2) [m] | LCB equil. [m] | LCG − LCB | Asiento | KMt sin / con asiento [m] | GMt sólido sin / con asiento [m] |
 |---|---|---|---|---|---|---|---|---|---|
-| Plena carga (consumibles y residuos 100 %): condición de diseño | 32,91 | 8,193 (0,420) | 1,787 | 0,952 | 8,376 | −0,94 % Lw | 7,3 cm por popa | 4,390 / 4,520 | 2,60 / 2,73 |
-| Salida (consumibles 100 %, residuos 0) | 32,48 | 8,181 (0,420) | 1,802 | 0,946 | 8,383 | −1,04 % Lw | 8,0 cm por popa | 4,377 / 4,519 | 2,58 / 2,72 |
-| Llegada (10 % consumibles, residuos 100 %) | 29,24 | 8,684 (0,445) | 1,838 | 0,917 | 8,416 | +1,37 % Lw | 8,9 cm por proa | 4,312 / 4,160 | 2,47 / 2,32 |
-**KMt con asiento.** KMt = KB + BMt, con BMt = I_T/∇ por integración de Simpson sobre las secciones. Sin asiento a T = 0,980 m (casco con P1 y p_c 1,3): 0,686 + 3,755 = 4,441 m; en la plena carga (∇ menor) el KMt sin asiento es 4,390 m. Con el asiento de equilibrio, mismo ∇, la popa inclinada sumerge secciones más anchas y el momento de inercia de flotación I_T (proporcional a y³) crece, lo que lleva KMt a 4,520 m en plena carga.
+| Plena carga (consumibles y residuos 100 %): condición de diseño | 34,40 | 8,176 (0,419) | 1,768 | 0,974 | 8,431 | −1,31 % Lw | 9,9 cm por popa | 4,476 / 4,654 | 2,71 / 2,89 |
+| Salida (consumibles 100 %, residuos 0) | 33,98 | 8,164 (0,419) | 1,782 | 0,968 | 8,437 | −1,40 % Lw | 10,6 cm por popa | 4,466 / 4,657 | 2,69 / 2,88 |
+| Llegada (10 % consumibles, residuos 100 %) | 30,73 | 8,641 (0,443) | 1,814 | 0,940 | 8,497 | +0,74 % Lw | 5,3 cm por proa | 4,415 / 4,326 | 2,60 / 2,51 |
+**KMt con asiento.** KMt = KB + BMt, con BMt = I_T/∇ por integración de Simpson sobre las secciones del casco con el vacío del túnel (n = 801 estaciones). Sin asiento a T = 0,980 m (casco con P1 y p_c 1,3, con túnel): 0,687 + 3,803 = 4,490 m (sin túnel 0,686 + 3,755 = 4,441 m; el vacío agrega 0,049 m); en la plena carga (∇ menor) el KMt sin asiento es 4,476 m. Con el asiento de equilibrio, mismo ∇, la popa inclinada sumerge secciones más anchas y el momento de inercia de flotación I_T (proporcional a y³) crece, lo que lleva KMt a 4,654 m en plena carga.
 
-Es una comprobación numérica de la geometría y no un ajuste; por la sensibilidad (casco de pantoques duros con espejo ancho y 3 puntos por sección) se informan **ambos** valores. Para C1 se recomienda usar el GMt **sin asiento** en plena carga y salida (el menor) y el **con asiento** en llegada (2,32 m, el mínimo de la tabla), hasta que C1 fije la flotación real. El GMt con superficie libre es prácticamente igual.
+Es una comprobación numérica de la geometría y no un ajuste; por la sensibilidad (casco de pantoques duros con espejo ancho y 3 puntos por sección) se informan **ambos** valores. Para C1 se recomienda usar el GMt **sin asiento** en plena carga y salida (el menor) y el **con asiento** en llegada (2,51 m; mínimo operativo C7: 2,48 m), hasta que C1 fije la flotación real; sin crédito del túnel ni del asiento, el menor valor es 2,39 m (C5; −0,11 m). El GMt con superficie libre es prácticamente igual.
 
 ## 2.11 Verificación del calado y del centro de gravedad frente a la carena
-**Calado.** La condición de diseño (plena carga, 32,91 t) tiene ∇ = 32,11 m³; el casco a T = 0,980 m desplaza 34,55 t (hidrostática de referencia, Anexo B, sin asiento), de modo que la plena carga requiere −1,64 t, a TPC = 0,764 t/cm son −2,1 cm: el calado de quilla paralela es T0 ≈ 0,958 m con ese cálculo simple y 0,955 m con la hidrostática exacta del casco; con el asiento de equilibrio de 7,3 cm por popa el calado en Lw/2 es 0,952 m (Tpp = 0,989 m; Tpr = 0,915 m).
+**Calado.** La condición de diseño (plena carga, 34,40 t) tiene ∇ = 33,56 m³; el casco con el vacío del túnel a T = 0,980 m desplaza 34,11 t (hidrostática de referencia, Anexo B, sin asiento; 34,55 t sin túnel), de modo que la plena carga requiere +0,29 t, a TPC = 0,764 t/cm son +0,4 cm: el calado de quilla paralela es T0 ≈ 0,984 m; con el asiento de equilibrio de 9,9 cm por popa el calado en Lw/2 es 0,974 m (Tpp = 1,023 m; Tpr = 0,924 m).
 
-Las definiciones se rotulan siempre: T de diseño = calado en Lw/2 con asiento (0,952 m); T de referencia hidrostático = 0,98 m; calado a asiento 0 = 0,955 m (definición distinta, no discrepancia); calado navegacional = 1,28 m; el francobordo usa Tpr. Las diferencias (≤ 0,6 cm) son menores que las tolerancias del cierre.
+Las definiciones se rotulan siempre: T de diseño = calado en Lw/2 con asiento (0,974 m); T de referencia hidrostático = 0,98 m; calado a asiento 0 = 0,984 m (definición distinta, no discrepancia); calado navegacional = 1,282 m; el francobordo usa Tpr. Las diferencias (≈ 1 cm) son menores que las tolerancias del cierre.
 
-En agua dulce (ρ = 1,000, Río de la Plata aguas arriba de la Recalada) el calado a asiento 0 es 0,969 m (+1,4 cm). El calado navegacional de 1,28 m es compatible con el canal de acceso (≈ 1,5 m [EST], margen 0,22 m, a confirmar con cartas del SHN).
+En agua dulce (ρ = 1,000, Río de la Plata aguas arriba de la Recalada) el calado a asiento 0 es ≈ 0,995 m (+1,1 cm). El calado navegacional de 1,282 m es compatible con el canal de acceso (≈ 1,5 m [EST], margen 0,22 m, a confirmar con cartas del SHN).
 ### 2.11.1 Calado de diseño previsto
-No existe un valor de calado impuesto por la Ordenanza. El calado del proyecto **resulta del cierre de desplazamiento y de la forma del casco**, no de una regresión: la carena modelada da T = 0,952 m a Lw/2 en plena carga y 1,28 m a la punta de la hélice (D = 0,90 m).
+No existe un valor de calado impuesto por la Ordenanza. El calado del proyecto **resulta del cierre de desplazamiento y de la forma del casco**, no de una regresión: la carena modelada da T = 0,974 m a Lw/2 en plena carga y 1,282 m a la punta de la hélice (D = 1,00 m, en su túnel parcial).
 
 Como referencia de orden de magnitud, la regresión T–LOA de la muestra (R² = 0,26, n = 33, σ = 0,21 m; solo referencia, 2.2) da 1,575 m con la misma definición (calado máximo total) y el proyecto queda por debajo (−19 %, −1,4σ); los modelos publicados con hélices tienen ORC 181 1,55 m, Holyhead 15 m 1,30 m, Naiad 17,3 m 1,50 m, BWB 20 WP 1,4 m, BWB 22 WP 1,6–1,75 m y Damen 2205 1,9 m (los dos últimos sin Δ ni Lw publicados).
 
-Referido al casco, los modelos tienen T/Lw ≈ 0,052–0,063 [EST: apéndices de 0,55 m] contra 0,049 del proyecto: el valor es el extremo de la familia y no un dato fuera de ella. Se adopta T bajo por la condición somera de Bahía Blanca (margen de ≈ 0,22 m al límite de 1,5 m [EST]). Sus costos son CB = 0,335, GMt ≈ 2,6 m, cobertura de hélice 0,42 D (0,30 D en llegada) y rocker de 0,34 m: con pantoque paralelo el volumen requerido (44 m³, ≈ 45 t) no cierra, y el volumen se ajustó afinando el pantoque y subiendo la quilla (3.2).
+Referido al casco, los modelos tienen T/Lw ≈ 0,052–0,063 [EST: apéndices de 0,55 m] contra 0,050 del proyecto: el valor es el extremo de la familia y no un dato fuera de ella. Se adopta T bajo por la condición somera de Bahía Blanca (margen de ≈ 0,22 m al límite de 1,5 m [EST]). Sus costos son CB = 0,335, GMt ≈ 2,7 m, túnel de hélice (cielo a 0,124 m bajo la flotación de C7) y rocker de 0,34 m: con pantoque paralelo el volumen requerido (44 m³, ≈ 45 t) no cierra, y el volumen se ajustó afinando el pantoque y subiendo la quilla (3.2).
 
 Si C1 o 4.3.3 muestran rolido excesivo, la alternativa evaluada es CB = 0,30 (T de casco 1,10 m, total 1,27 m) con pantoque más angosto, a costa de menor BMt y mayor calado en canal somero.
-FIG|entregables/C0_version_alumna/_generacion/figuras/v13_calado.png|15.5|Calado de diseño y calado navegacional frente a los modelos publicados (la regresión T–LOA es solo referencia / orden de magnitud; v13; figuras_c0.py).
+FIG|entregables/C0_version_alumna/_generacion/figuras/v14_calado.png|15.5|Calado de diseño y calado navegacional frente a los modelos publicados (la regresión T–LOA es solo referencia / orden de magnitud; v14; figuras_c0.py).
 ### 2.11.2 Centro de gravedad frente a la carena
-A T = 0,98 m (referencia): LCB = 8,345 m (0,428 Lw), LCF = 7,846 m, KB = 0,686 m, BMt = 3,755 m, KMt = 4,441 m (sin asiento; 4,520 m con el asiento de equilibrio en plena carga, 2.10). El LCG de la plena carga (8,193 m) queda 0,183 m a popa del LCB de equilibrio (−0,94 % Lw), el de la salida 0,202 m (−1,04 %) y el de la llegada 0,268 m a proa (+1,37 %; objetivo blando [EST] punto 4).
+A T = 0,98 m (referencia, sin túnel): LCB = 8,345 m (0,428 Lw), LCF = 7,846 m, KB = 0,686 m, BMt = 3,755 m, KMt = 4,441 m; con el vacío del túnel: LCB = 8,435 m (0,433 Lw), KB = 0,687 m, BMt = 3,803 m, KMt = 4,490 m (4,654 m con el asiento de equilibrio en plena carga, 2.10). El LCG de la plena carga (8,176 m) queda 0,255 m a popa del LCB de equilibrio (−1,31 % Lw), el de la salida 0,273 m (−1,40 %) y el de la llegada 0,144 m a proa (+0,74 %).
 
-El criterio de trimado es el **asiento estático ≤ 0,5°** (ver 2.12): el criterio previo de ±1 % Lw es un criterio interno de proyecto, sin fuente normativa [EST], y se conserva como dato informativo. El recorrido del LCG por consumo de combustible es de ≈ 0,49 m (2,5 % Lw) con los tanques a popa (x = 3,84 m), que no se puede reducir sin llevar combustible a proa.
-EQ|25|GM_{t} = KM_{t} − KG = 4,520 − 1,787 = **2,73 m** (plena carga; con asiento); 2,60 m sin asiento (4,390 − 1,787); 2,32 m (llegada, con asiento: 4,160 − 1,838)
+El criterio de trimado es el **asiento estático ≤ 0,5°** (ver 2.12): el criterio previo de ±1 % Lw es un criterio interno de proyecto, sin fuente normativa [EST], y se conserva como dato informativo. El recorrido del LCG por consumo de combustible es de ≈ 0,47 m (2,4 % Lw) con los tanques a popa (x = 3,84 m), que no se puede reducir sin llevar combustible a proa.
+EQ|25|GM_{t} = KM_{t} − KG = 4,654 − 1,768 = **2,89 m** (plena carga; con asiento); 2,71 m sin asiento (4,476 − 1,768); 2,51 m (llegada, con asiento: 4,326 − 1,814)
 **KG estándar frente a KG por suma de pesos.** No hay fuente verificada para KG/D; los rangos son [EST] de práctica en lanchas rápidas y semiplaneantes (Watson/Parsons y Larsson–Eliasson, no verificados), se usan solo como control y **no se usan para diseñar**: el KG sale de la suma de pesos.
 TABLA|KG estándar [EST, solo control] y KG por suma de pesos (D = 2,45 m; T = 0,98 m)
 | Método | KG [m] | KG/D | Observación |
@@ -718,43 +705,43 @@ TABLA|KG estándar [EST, solo control] y KG por suma de pesos (D = 2,45 m; T = 0
 | KG/D = 0,70 (rango 0,60–0,80) [EST] | 1,72 (1,47–1,96) | 0,70 | estimación independiente de orden de magnitud |
 | KG/T = 1,6–2,2 [EST] | 1,57–2,16 | – | estimación independiente de orden de magnitud |
 | Cierre sin arreglo (valor inicial) | 1,65 | 0,67 | grupos con superestructura simple |
-| Suma de pesos final v13, plena carga | **1,787** | 0,73 | KG/T 1,88; KG/B 0,30; dentro del rango y +4 % sobre 0,70 D; banda 1,754–1,839 m según el casillaje y el casco |
-El paso de 1,65 a 1,787 m (+0,14 m, +8 %) se debe a la cabina elevada (piso a z = 2,95 m), el casillaje (1,4 t a z 4,5 m; antes 2,94 t a 3,95 m), las butacas (1,85 t a 3,45 m), el HVAC (0,35 t a 3,30 m), el vidrio del parabrisas (0,30 t a 4,40 m) y el combustible a 1,39 m; la habilitación nueva (0,66 t) queda ahora bajo cubierta, a KG 1,73 m, y no sube el KG.
+| Suma de pesos final v14, plena carga | **1,768** | 0,72 | KG/T 1,81; KG/B 0,29; dentro del rango y +3 % sobre 0,70 D; banda 1,731–1,795 m según el casillaje |
+El paso de 1,65 a 1,768 m (+0,12 m, +7 %) se debe a la cabina elevada (piso a z = 2,95 m), el casillaje (1,4 t a z 4,5 m; antes 2,94 t a 3,95 m), las butacas (1,85 t a 3,45 m), el HVAC (0,35 t a 3,30 m), el vidrio del parabrisas (0,30 t a 4,40 m) y el combustible a 1,39 m; la habilitación nueva (0,66 t) queda bajo cubierta, a KG 1,73 m, y no sube el KG; el motor real (+1,10 t a z 1,33 m) lo baja 0,016 m respecto de la v13 (1,787 m).
 
-No es un error del “estándar”: el arreglo es pesado en altura, pero queda 4 % sobre el medio del rango y 9 % bajo su techo. Compatibilidad con la carena: KG − KB = 1,10 m y KMt − KG = 2,32–2,73 m, de modo que el KG no limita la estabilidad (el GMt alto es característico del casco de 6 m de manga, BMt = 3,76 m).
+No es un error del “estándar”: el arreglo es pesado en altura, pero queda 3 % sobre el medio del rango y 10 % bajo su techo. Compatibilidad con la carena: KG − KB = 1,08 m y KMt − KG = 2,48–2,89 m, de modo que el KG no limita la estabilidad (el GMt alto es característico del casco de 6 m de manga, BMt = 3,80 m).
 
-**Piso de cabina a 2,95 m:** los valores v13 ya incluyen el piso a 2,95 m (4.1) en los pesos. La estabilidad completa (superficie libre, criterio aplicable, condición de embarco con prácticos en cubierta, +0,3 m de KG [EST]) es de C1; el GMt (≈ 2,6 m) es **muy alto**, implica rolido rápido y confort reducido. La superficie libre de combustible ocasiona −0,8 cm de GM (despreciable).
+**Piso de cabina a 2,95 m:** los valores v14 ya incluyen el piso a 2,95 m (4.1) en los pesos. La estabilidad completa (superficie libre, criterio aplicable, condición de embarco con prácticos en cubierta, +0,3 m de KG [EST]) es de C1; el GMt (≈ 2,7 m) es **muy alto**, implica rolido rápido y confort reducido. La superficie libre de combustible ocasiona −0,8 cm de GM (despreciable).
 
 ## 2.12 Trimado
-EQ|26|asiento = Δ·(LCG − LCB) / MTC = 32,91 × (−0,183) / 0,882 = **−6,8 cm** (plena carga: por popa; la corrida completa, con el MTC de la flotación trimada, da 7,3 cm; calados Tpp 0,989 m y Tpr 0,915 m)
-Para cerrar el trimado se tomaron dos medidas: (a) subir el LCB del casco de 0,415 a 0,430 Lw (reajustando la forma, sin cambiar Δ, CB ni CP apreciablemente) y (b) correr 0,5 m a popa la cabina y todo su grupo (superestructura, habilitación, HVAC, navegación, personas y víveres), a x = 7,5–13,0 m; en v13 se agregó (c) el corrimiento a x = 16,0 de 0,4 t de fondeo y defensas; se descartaron otros dos corrimientos considerados (equipos de seguridad a x 17 y TAD a x 14,5) por la zona de embarco y el volumen de E5.
+EQ|26|asiento = Δ·(LCG − LCB) / MTC = 34,40 × (−0,255) / 0,882 = **−9,9 cm** (plena carga: por popa; la corrida completa con el MTC de la flotación trimada coincide: 9,9 cm; calados Tpp 1,023 m y Tpr 0,924 m)
+Para cerrar el trimado se tomaron dos medidas: (a) subir el LCB del casco de 0,415 a 0,430 Lw (reajustando la forma, sin cambiar Δ, CB ni CP apreciablemente) y (b) correr 0,5 m a popa la cabina y todo su grupo (superestructura, habilitación, HVAC, navegación, personas y víveres), a x = 7,5–13,0 m; en v13 se agregó (c) el corrimiento de 0,4 t de fondeo y defensas a x = 16,0 y en la v14 se lo lleva a su centro físico x = 18,2 m (+0,026 m de LCG) y los equipos de seguridad se corren de x 15,0 a 16,0 m (+0,008 m; se evaluó 17,0 m, pero el centroide del pañol E5 no pasa de x ≈ 16,3); el TAD a x 14,5 queda descartado (cruce de BH4). Sin esos corrimientos el asiento sería +11,5 cm.
 
-No se usó lastre ni tanque de trimado. **Criterio de trimado:** asiento estático ≤ 0,5° por popa y por proa, con la plena carga por popa pequeño; los valores v13 son 0,21° por popa (plena), 0,23° por popa (salida) y 0,26° por proa (llegada), todos ≤ 0,5° (≈ 17 cm sobre Lw).
+No se usó lastre ni tanque de trimado. **Criterio de trimado:** asiento estático ≤ 0,5° por popa y por proa; los valores v14 son 0,29° por popa (plena), 0,31° por popa (salida) y 0,15° por proa (llegada), todos ≤ 0,5° (≈ 17 cm sobre Lw).
 
-El indicador interno LCG − LCB ±1 % Lw (−0,94 / −1,04 / +1,37 %) es un objetivo blando [EST] sin fuente: se supera levemente en salida y llegada y se informa sin que cambie el criterio normativo. El criterio se apoya en NTUA 1999 [14] (trim inicial ±0,5° sin efecto notable) y en NTUA 2002 [14] (por proa 0,8° reduce la resistencia y por popa 0,5° la aumenta, a Fn 0,5–0,9), con el matiz de que NTUA 2002 indica que el trimado por popa sí cuesta; por eso la plena carga queda con asiento por popa pequeño y la llegada por proa, favorable.
+El indicador interno LCG − LCB ±1 % Lw (−1,31 / −1,40 / +0,74 %) es un objetivo blando [EST] sin fuente: se supera en plena carga y salida, cuando el vacío del túnel corre el LCB 0,09 m a proa, y se informa sin que cambie el criterio normativo. El criterio se apoya en la serie NTUA [14] (1999: trim inicial ±0,5° sin efecto notable) y 2002: por proa 0,8° reduce la resistencia y por popa 0,5° la aumenta, a Fn 0,5–0,9), con el matiz de que la serie dice que el trimado por popa sí cuesta; el asiento por popa de 0,29° queda dentro de la zona sin efecto notable, y la llegada queda por proa, favorable.
 
 El método acotado de resistencia (Lk = Lw) hace a la potencia insensible al LCG; la conclusión es válida pero el contraste con Series 62 o Mercier a 12–16 kn queda pendiente.
 
 ## 2.13 Valores finales C0 y conciliación de cálculos
-El cierre C0 v13 se obtuvo tras sucesivas iteraciones entre el cálculo de arreglo y formas y el de pesos, potencia y tanques (Anexo E), con la siguiente conciliación:
+El cierre C0 v14 se obtuvo tras sucesivas iteraciones entre el cálculo de arreglo y formas y el de pesos, potencia y tanques (Anexo E y Anexo F), con la siguiente conciliación:
 - Δ, T y asiento coinciden con la misma definición de calado;
-- el cálculo alternativo difiere +0,013 m en LCG (8,206 contra 8,193 m) y −0,007 m en KG (1,780 contra 1,787 m) por los centros de rosca del JSON, sin modificar ninguna decisión;
+- el cierre de la segunda cadena de cálculo difiere +0,012 m en LCG (8,188 contra 8,176 m) y −0,007 m en KG (1,761 contra 1,768 m) por los centros de rosca del JSON, sin modificar ninguna decisión;
 - prima el cierre v13 por pesos y centros.
-La tabla se verificó con un segundo cálculo y sus observaciones se resolvieron en este informe. Las verificaciones no son independientes en cuanto a datos de entrada (los programas se importan entre sí) pero sí en el equilibrio y en el cálculo de espesores. Quedan abiertos diez puntos [NV/EST] de v13 (2.1.1 y 6).
-TABLA|Resumen de características principales finales (valores canónicos C0 v13, 2.1.1)
+La tabla v14 se verificó con un segundo cálculo independiente (32 comprobaciones) y sus erratas se resolvieron en este informe. Las verificaciones no son independientes en cuanto a datos de entrada (los scripts se importan entre sí) pero sí en el equilibrio y en el cálculo de espesores. Quedan abiertos once puntos [NV/EST] de v14 (2.1.1 y 6).
+TABLA|Resumen de características principales finales (valores canónicos C0 v14, 2.1.1)
 | Variable | Valor | Origen |
 |---|---|---|
 | LOA / Lw / B / b / D | 21,00 / 19,50 / 6,00 / 5,45 / 2,45 m | Cálculo propio |
-| T de diseño (plena carga) / T de referencia / calado navegacional | 0,952 / 0,980 / 1,28 m | Cálculo propio |
-| Δ de diseño / rosca / porte bruto | 32,91 / 27,11 / 5,80 t (salida: 32,48 t; DW 5,37 t); banda de Δ 31,07–34,98 t | Cálculo propio |
+| T de diseño (plena carga) / T de referencia / calado navegacional | 0,974 / 0,980 / 1,282 m | Cálculo propio |
+| Δ de diseño / rosca / porte bruto | 34,40 / 28,61 / 5,80 t (salida: 33,98 t; DW 5,37 t); banda de Δ 32,56–36,47 t | Cálculo propio |
 | Casco de aluminio | 12,5 t (banda 10,9–14,3 t [EST]) | Cálculo propio |
 | CB / CP / CM / CWP (T = 0,98 m) | 0,335 / 0,712 / 0,471 / 0,726 | Cálculo propio |
 | LCB / LCF (T = 0,98 m) | 8,345 m (0,428 Lw) / 7,846 m (0,402 Lw) | Cálculo propio |
-| KB / BMt / KMt plena carga (con asiento; a T 0,98 m sin asiento: 4,441) / KG / GMt | 0,686 / 3,755 / 4,390 (4,520) / 1,787 / 2,60 (2,73) m | Cálculo propio |
-| R / PE a 21 kn | 38,5 kN / 416 kW | Cálculo propio |
-| PB,serv / MCR requerida / MCR instalada / V al 90 % MCR | 868 kW / 965 kW (banda 0,86–1,12 MW; ±30 %, referencia / orden de magnitud) / 2 × 551 kW = 1 102 kW [NV] / 25,1 kn | Cálculo propio |
-| Hélice y eje | Ø 0,90 m, 5 palas, ≈ 850 rpm, sin túnel; ε 7,79°; ψ 13,66°; huelgo 0,20 D; cobertura 0,42 D (0,30 D en llegada); caja motor-reductor con base z 0,70 m | Cálculo propio |
-| Combustible útil / consumo / autonomía | 4 315 L (3,67 t) / 220 L/h = 10,46 L/MN (±30 %, referencia / orden de magnitud) / 413 MN (344 MN con reserva del 20 %; reserva real 37,6 %) | Cálculo propio |
+| KB / BMt / KMt plena carga (con asiento; a T 0,98 m sin asiento, con túnel: 4,490) / KG / GMt | 0,687 / 3,803 / 4,476 (4,654) / 1,768 / 2,71 (2,89) m | Cálculo propio |
+| R / PE a 21 kn | 40,3 kN / 436 kW (con el túnel 40,9 kN / 442 kW) [REF] | Cálculo propio |
+| PB,serv / MCR requerida / MCR instalada / V al 90 % MCR | 977 kW / 1 118 kW (banda 1 103–1 130 kW; ±1 % de R por el túnel, referencia / orden de magnitud) / 2 × 551 kW = 1 102 kW [NV] / 23,9 kn (21,8 kn con +15 %) | Cálculo propio |
+| Hélice, túnel y eje | Ø 1,00 m, 5 palas, Ae/A0 0,90, P/D 1,076, 770 rpm (η_{o} 0,687 [REF]); túnel parcial d/D 4 %, α 12°, largo 2,99 m, vacío 0,429 m³; ejes paralelos y = ±1,10 m; ε 7,33°; ψ 11,32°; huelgo punta–techo 0,042 m; cielo 0,124 m bajo C7; caja motor-reductor con base z 0,70 m (+0,03 m) | Cálculo propio |
+| Combustible útil / consumo / autonomía | 4 315 L (3,67 t) / 247 L/h = 11,77 L/MN (±30 %, referencia / orden de magnitud) / 367 MN (306 MN con reserva del 20 %; reserva real 22,3 %; cumple por +1,9 %) | Cálculo propio |
 | TPC / MTC | 0,764 t/cm / 0,882 t·m/cm | Cálculo propio |
 
 # 3. Formas del casco
@@ -768,7 +755,7 @@ TABLA|Referencias del modelo
 | Perpendicular de popa (Ppp) | intersección del espejo con la flotación de diseño: x = 0. Se adopta el espejo y no el eje de mechas (a ≈ 0,40 m a proa del espejo, provisorio) para que Lpp = Lw = 19,50 m |
 | Origen y signos | x desde Ppp, positivo a proa; y positivo a estribor; z desde la línea base; cuaderna #n en x = 0,5·n m (#0 = Ppp … #39 = Ppr; tope de roda x = 20,89 m) |
 | Eslora de reglas | 19,58 m, mayor que la distancia Ppr–mecha (19,10 m) |
-| Referencias para coeficientes | longitud 19,50 m (Lpp); calado de referencia 0,98 m (el calado de diseño en plena carga es 0,952 m en Lw/2 con asiento); densidad 1,025 (mar) y 1,000 (dulce); coeficientes sobre Lw y bwl |
+| Referencias para coeficientes | longitud 19,50 m (Lpp); calado de referencia 0,98 m (el calado de diseño en plena carga es 0,974 m en Lw/2 con asiento); densidad 1,025 (mar) y 1,000 (dulce); coeficientes sobre Lw y bwl |
 EQ|27|L_{reglas} = 0,96 · L_{85} = 0,96 × 20,40 = **19,58 m** (L_{85}: eslora en la flotación al 85 % de D, z = 2,083 m)
 Estas referencias son las que se cargarán en *Data > Frame of Reference* y *Data > Coefficients* de Maxsurf Modeler; la intersección de la roda con la flotación de diseño define la perpendicular de proa y el espejo, la de popa, según la consigna.
 
@@ -796,8 +783,8 @@ FIG|calculos/agente3/salida_c03/plano_lineas_c03.png|12.5|Plano de cuadernas, pe
 ### 3.2.1 Casco de referencia de partida: qué se adoptó y qué no
 Se dispuso de un modelo Maxsurf propio previo de una lancha de 21 m (archivo IGES; lectura con un programa propio: unidades m, x + proa, y con estribor negativo —se invierte a la convención del proyecto—, línea base z = 0, 16 caras recortadas, **sin cubierta modelada**: trancanil plano a z = 2,80 m).
 
-Se lo analizó como **casco de referencia**, no como casco de diseño (cálculo propio, `salida_c08/`). A igual desplazamiento (Δ = 34,67 t, ρ = 1,025, asiento 0; condición de comparación de esa etapa, previa al cierre v13) las hidrostáticas son:
-TABLA|Casco de partida contra el casco del proyecto a igual Δ (`resumen_c08.txt`; los valores del casco del proyecto son los de la etapa de comparación, con p_c 1,6, y no los vigentes v13 de 2.1.1)
+Se lo analizó como **casco de referencia**, no como casco de diseño (cálculo propio, `salida_c08/`). A igual desplazamiento (Δ = 34,67 t, ρ = 1,025, asiento 0; condición de comparación de esa etapa, previa a los cierres v13 y v14) las hidrostáticas son:
+TABLA|Casco de partida contra el casco del proyecto a igual Δ (`resumen_c08.txt`; los valores del casco del proyecto son los de la etapa de comparación, con p_c 1,6, y no los vigentes v14 de 2.1.1)
 | Magnitud | Casco de partida (T 1,035 m) | Casco del proyecto en la comparación (T 0,977 m) |
 |---|---|---|
 | ∇ / Δ | 33,84 m³ / 34,69 t | 33,83 m³ / 34,67 t |
@@ -838,31 +825,34 @@ Se verificó que los tanques de agua conservan su volumen geométrico (210 / 126
 Lo que ya se comparte con el casco de partida: A_T/A_X ≈ 0,6, CB entre 0,34 y 0,39 y LCF ≈ 0,41 Lw. Nota de método: la lectura del IGES con el programa propio reproduce la hidrostática del archivo con ±0,3 % de incertidumbre de malla; la verificación con Maxsurf queda pendiente.
 
 ## 3.3 Hidrostáticas
-A la flotación de referencia (T = 0,98 m, ρ = 1,025, asiento 0, sin apéndices) se obtienen: ∇ = 33,71 m³, Δ = 34,55 t, LCB = 8,345 m (0,428 Lw), KB = 0,686 m, BMt = 3,755 m, KMt = 4,441 m (4,520 m con el asiento de equilibrio de la condición de diseño, 2.10), Awp = 74,5 m², LCF = 7,846 m (0,402 Lw), TPC = 0,764 t/cm, MTC = 0,882 t·m/cm, superficie mojada 82,0 m² (sin espejo).
+A la flotación de referencia (T = 0,98 m, ρ = 1,025, asiento 0, sin apéndices) el casco **sin el vacío del túnel** tiene ∇ = 33,71 m³, Δ = 34,55 t, LCB = 8,345 m (0,428 Lw), KB = 0,686 m, BMt = 3,755 m, KMt = 4,441 m, Awp = 74,5 m², LCF = 7,846 m (0,402 Lw), TPC = 0,764 t/cm, MTC = 0,882 t·m/cm y superficie mojada 82,0 m² (sin espejo). **Con el vacío de los dos túneles de hélice (0,429 m³ = 1,27 % de ∇, centroide x 1,31 m, z 0,64 m; v14)** la misma flotación da ∇ = 33,28 m³, Δ = 34,11 t, LCB = 8,435 m (0,433 Lw; +0,091 m a proa), KB = 0,687 m, BMt = 3,803 m, KMt = 4,490 m (4,654 m con el asiento de equilibrio de la condición de diseño, 2.10); LCF, Awp, TPC y MTC no cambian (el vacío está bajo la flotación). La tabla del Anexo B es la **con túnel** (vigente); la v13 sin túnel se conserva en `casco/hidrostaticas_*_sin_tunel.csv` del cálculo.
 
 El volumen de los apéndices (skeg, bocinas, timones; 0,3–0,5 m³ [EST]) no está incluido: bajaría el calado 0,5–1,5 cm (se evalúa en C1). La tabla completa por calado figura en el Anexo B.
+
+### 3.3.1 Túnel de hélice en el casco (v14)
+El casco (offsets, `casco_params.json`) **no cambia en v14**: el túnel es un vacío local restado de la superficie (`CascoTunel`), con la geometría de 2.8.3: sección circular de D_t = 1,08 m (d/D 4 %) con el centro en y = ±1,10 m y z = 0,2299 m, recortada por el fondo en V (cielo z = 0,770 m); tramo pleno hasta x = 1,85 m y rampa de α = 12° hasta cortar el fondo en x = 2,99 m (largo total 2,99 m; rampa 1,14 m); área de planta 3,98 m² y de fondo 4,16 m² por túnel. Las secciones del vacío (535 puntos por cuaderna, área 0,063 m² en x = 0,05 m) están en `salida_c03/tunel_secciones_v14.csv`, y el casco con la capa TUNEL en el DXF 3D (`modelo/casco/casco_3d.dxf`) y en el IGES (`modelo/casco/casco_C0_v14.igs`, ver `LEEME_IGES.md`). Efectos sobre la carena: −0,429 m³ (−0,44 t a T 0,98 m), LCB +0,091 m, BMt +0,048 m; el espejo, la forma de popa y los coeficientes de fineza (CB, CP, CM, CWP) se informan para el casco sin el vacío. El túnel se dibuja en el plano de líneas (C0-PL-01) en perfil, planta y cuadernas.
 FIG|calculos/agente3/salida_c03/curvas_hidrostaticas_c03.png|13|Curvas hidrostáticas del casco con P1 y p_c 1,3 (T = 0,30 a 1,40 m, agua de mar). Fuente: `hidrostaticas_mar_1025.csv`.
 
 ## 3.4 Comparación con los objetivos
-TABLA|Forma lograda contra objetivos de la sección 2 (v13)
+TABLA|Forma lograda contra objetivos de la sección 2 (v14)
 | Magnitud | Objetivo (cierre por pesos) | Forma lograda | Diferencia |
 |---|---|---|---|
 | Δ a T = 0,98 m (referencia, sin asiento) | 34,88 t (cierre base de la forma con p_c 1,6) | 34,55 t (p_c 1,3) | −0,9 % |
-| Δ de diseño (plena carga, T = 0,952 m con asiento) | 32,91 t (cierre v13) | 32,91 t (calado 2,8 cm bajo la referencia de 0,98 m, con asiento) | 0 (la forma no se rehace: −4,7 % sobre la base de 34,55 t, dentro del umbral de ±5 % adoptado) |
+| Δ de diseño (plena carga, T = 0,974 m con asiento) | 34,40 t (cierre v14) | 34,11 t a T = 0,98 m con túnel; plena carga a T0 0,984 m sin asiento (calado en Lw/2 0,974 m con asiento 9,9 cm) | 0 (la forma no se rehace: −0,4 % con túnel, −0,5 % con el T de 0,98 m; dentro del umbral de ±5 % adoptado) |
 | LCB | 0,430 Lw (ajuste de trimado) | 0,428 Lw (8,345 m; p_c 1,3) | −0,002 Lw |
 | T de casco (referencia) | 0,98 m (mar) | 0,98 m | 0 |
-| Lw/∇^{1/3} | > 4,2 | 6,04 (referencia); 6,14 (plena carga) | cumple |
+| Lw/∇^{1/3} | > 4,2 | 6,04 (referencia y plena carga) | cumple |
 | Lw/b | 3 a 5 | 3,70 (bwl) / 3,58 (b) | cumple |
-| fb en Ppr a media carga | ≥ 1 692 mm | 2 091 mm | cumple |
+| fb en Ppr a media carga | ≥ 1 692 mm | 2 105 mm | cumple |
 | Cubierta continua sin borda | sí | sí (regala 100 mm) | cumple |
 | Verificaciones geométricas | hd ≥ hc, zc ≤ zd, pantoque fuera del agua desde x ≈ 17 m | cumplen | – |
 Las referencias del modelo (perpendiculares, línea base, longitud de coeficientes) son las mismas de la sección 2, de modo que los coeficientes y posiciones de centros son compatibles con los de C0, como exige la consigna.
 
-Los planos formales de líneas (C0-PL-01, A2, escala 1:50) son `planos/C0_plano_lineas.dxf` y `.pdf` (vectorial); las vistas siguientes son recortes del PNG de 220 dpi (`C0_plano_lineas.png`). El casco es de pantoques duros con 3 puntos por sección (quilla, pantoque, trancanil); la tabla completa de offsets cada 0,5 m está en `modelo/casco/offsets_semimangas.csv` y `offsets_puntos.csv`.
+Los planos formales de líneas (C0-PL-01, hoja A2, escala 1:50) son `planos/C0_plano_lineas.dxf` y `.pdf` (vectorial); las vistas siguientes son recortes del PNG de 220 dpi (`C0_plano_lineas.png`). El casco es de pantoques duros con 3 puntos por sección (quilla, pantoque, trancanil); la tabla completa de offsets cada 0,5 m está en `modelo/casco/offsets_semimangas.csv` y `offsets_puntos.csv`.
 APAISADO
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_plano_lineas_perfil_planta.png|Plano de líneas C0-PL-01: perfil (buttocks y líneas de agua) y semi-planta. Vista recortada; ver C0_plano_lineas.pdf.
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_plano_lineas_cuadernas.png|Plano de líneas C0-PL-01: plano de cuadernas (popa a la izquierda, proa a la derecha), casco con astilla de proa P1.
-VISTA|entregables/C0_version_alumna/planos/vistas/C0_plano_lineas_offsets_datos.png|Plano de líneas C0-PL-01: tabla de offsets (cada 2 m), datos de forma v13 y leyenda.
+VISTA|entregables/C0_version_alumna/planos/vistas/C0_plano_lineas_offsets_datos.png|Plano de líneas C0-PL-01: tabla de offsets (cada 2 m), datos de forma v14 y leyenda.
 VERTICAL
 
 ## 3.5 Contraste de las formas con la serie NTUA y con los modelos
@@ -892,7 +882,7 @@ TABLA|Variantes de forma evaluadas (sobre la base anterior con p_c 1,6, y para p
 | P2: astilla en la sección media 23° | −2,56 t | 0,426 | 0,340 / 0,445 / 0,781 | 4,492 | descartada (−0,2 m de KMt; CM bajo el rango) |
 | P3: astilla en el espejo 12° | +2,51 t | 0,412 | 0,349 / 0,458 / 0,754 | 5,186 | descartada (Δ +2,5 t, menos astilla a popa = más golpeteo) |
 | P4 (arreglo): adelantar el LCG 0,2–0,3 m | – | – | – | – | no adoptada: el trimado se resuelve con el asiento ≤ 0,5° |
-| **p_c 1,3 (entrada más fina, v13)** | 34,55 t (−0,33 t) | 0,428 | 0,335 / 0,471 / 0,726 | 4,441 | **aplicada** (casco vigente; la V profunda del casco de partida no, 3.2) |
+| **p_c 1,3 (entrada más fina, vigente desde v13)** | 34,55 t (−0,33 t) | 0,428 | 0,335 / 0,471 / 0,726 | 4,441 | **aplicada** (casco vigente; la V profunda del casco de partida no, 3.2) |
 **Aceleración en el puesto de mando: riesgo abierto (4.3.3.2).** Con los RAO de aceleración de Grigoropoulos y Loukakis (2010) [14] (Fn 0,34, CDL 4,23, olas regulares) y un espectro de Bretschneider, la aceleración vertical RMS a 10,6–14,1 kn (60–80 % de la velocidad mínima de 17,66 kn) sería de 0,27 g en el LCG (x = 0,42 Lw) y de 0,36–0,43 g a 0,55–0,65 Lw, con incertidumbre ±40 % (lectura de gráficos, ola regular a espectro lineal).
 
 El límite de 0,275 g de la Ordenanza solo se cumple cerca del LCG y con períodos largos; la cabina está a 0,38–0,67 Lw. Como el proyecto cumple el Agregado 2 (21 m, 14 kn), el procedimiento de 4.3.3 no es obligatorio, pero el riesgo queda declarado: se mitiga con la astilla alta de proa (P1), ubicando el puesto de mando en la mitad de popa de la cabina, y se verificará con un programa de comportamiento en olas en C1–C3 (la fórmula de Savitsky–Brown no se consultó).
@@ -901,9 +891,9 @@ El límite de 0,275 g de la Ordenanza solo se cumple cerca del LCG y con períod
 # 4. Arreglo general
 
 ## 4.1 Disposición general, niveles y subdivisión
-El arreglo se basa en el ORC 181 (cabina única, motores en sala central, auxiliares y gobierno a popa) con la cabina desplazada hacia proa para liberar la cubierta de popa de embarco y permitir la extracción de los motores por partes a través de un parche de cubierta abulonado de 2,20 × 1,30 m (x 5,30–7,50 m), práctica respaldada por el Defiant 64.
+El arreglo se basa en el ORC 181 (cabina única, motores en sala central, auxiliares y gobierno a popa) con la cabina desplazada hacia proa para liberar la cubierta de popa de embarco y permitir la extracción de los motores por partes a través de un parche de cubierta abulonado de 2,20 × 1,30 m (x 5,30–7,50 m), práctica respaldada por el Defiant 64. En la v14 los ejes son paralelos a crujía (y = ±1,10 m), las hélices quedan en túneles parciales bajo E1 (x ≤ 3,0 m) y el motor real D16 MH + ZF 2050 A se eleva 0,03 m.
 
-Quedan una cubierta de embarco de popa de 39,4 m² (7,0 m de largo, hasta la cabina en x = 7,5 m) y una de proa de 25,3 m² (24,3 m² netos de la balsa, 6,5 m), ambas corridas, sin borda, sin obstáculos y con pasillos laterales ≥ 1,23 m (≥ 700 mm, 4.4.2.3). El arreglo se corrigió tras la auditoría normativa (4.3), y se agregaron alojamiento, toilette y cocina, estos tres últimos bajo cubierta en el local E4 (4.2). Los planos formales son el arreglo general C0-AG-01 y los cortes C0-AG-02 (figuras al final de 4.6).
+Quedan una cubierta de embarco de popa de 39,4 m² (7,0 m de largo, hasta la cabina en x = 7,5 m) y una de proa de 25,3 m² (24,3 m² netos de la balsa, 6,5 m), ambas corridas, sin borda, sin obstáculos y con pasillos laterales ≥ 1,23 m (≥ 700 mm, 4.4.2.3). El arreglo se corrigió tras la revisión normativa (4.3), y se agregaron alojamiento, toilette y cocina, estos tres últimos bajo cubierta en el local E4 (4.2). Los planos formales son el arreglo general C0-AG-01 y los cortes C0-AG-02 (figuras al final de 4.6).
 TABLA|Subdivisión estanca
 | Mamparo | x [m] | Cuaderna | Función |
 |---|---|---|---|
@@ -916,9 +906,9 @@ TABLA|Subdivisión estanca
 TABLA|Espacios bajo cubierta y cabina (`mamparos_espacios.csv`)
 | Espacio | x [m] | Piso z [m] | Uso |
 |---|---|---|---|
-| E1 local de servomotor y timones | 0,0–2,0 | 1,00 | 2 servos hidráulicos independientes, vástagos de timón (mecha x = 0,40 m, y = ±1,9 m), escotilla de cubierta ESC_POP |
+| E1 local de servomotor y timones | 0,0–2,0 | 1,00 | 2 servos hidráulicos independientes (y ±0,85…1,65 m) sobre los vástagos de timón (y = ±1,10 m), 2 túneles de hélice bajo el piso (cielo z 0,770), escotilla de cubierta ESC_POP; BH1 recortado por los túneles con pasaje de eje a z 0,32 m |
 | E2 auxiliares y combustible | 2,0–5,5 | 0,90 | tanques laterales de combustible (x 2,5–5,15 m | y | = 1,87…3,20 m), sin grupo electrógeno, 4 baterías en 2 cajas (2 por banda, 2 por motor) fuera del local del motor (4.9.7), tableros (TAB, x 2,64–3,45 m, 0,10 m de la caja de aceite sucio), aceite, CO₂; dos escotillas de escape (ESC_AUX en x 5,30 m y ESC_AUX2) |
-| E3 sala de máquinas | 5,5–10,0 | 0,70 | 2 motores con reductor angular en caja de base z = 0,70 m (x 6,5–9,0 m | y | 0,55–1,65 m, ejes en y = ±1,10 m), pasillo central 1,10 m, 1,0 m libres a proa y a popa de los motores (BH3 y BH2); escape ESC_E3 y escala ESC_SM a cabina (rebatible hacia proa contra el trunk en modo servicio) |
+| E3 sala de máquinas | 5,5–10,0 | 0,70 | 2 motores Volvo Penta D16 MH con reductor angular ZF 2050 A en caja de base z = 0,70 m (+0,03 m; x 6,5–9,0 m | y | 0,55–1,65 m, ejes paralelos en y = ±1,10 m), pasillo central 1,10 m, 1,0 m libres a proa y a popa de los motores (BH3 y BH2; BH2 con pasaje de ejes a z 0,77 m y prensaestopas); escape ESC_E3 y escala ESC_SM a cabina (rebatible hacia proa contra el trunk en modo servicio) |
 | E4 alojamiento y servicios (bajo cabina) | 10,0–14,0 | 0,36 (pasillo central rebajado; solado del toilette 0,52) | 2 cuchetas de 2,00 × 0,75 m (x 10,2–12,2 m, base z = 1,00 m); tanques TAD (estribor, x 10,3–11,1 m), TAG (estribor, x 11,2–12,0 m) y TAN (babor, x 11,2–12,0 m) bajo las cuchetas; **cocina a estribor (x 12,55–13,90 m) y toilette a babor (x 12,50–13,90 m)** a proa de las cuchetas; pañoles laterales eliminados (estiba pasada a E5); escala ESC_ALOJ a cabina (rellano de 0,60 m compartido con ESC_SM) y escape ESC_EMERG (x 13,25–13,95 m) |
 | E5 pañol de proa | 14,0–18,0 | 1,00 | estachas, defensas, repuestos y la estiba de los pañoles de E4 (módulos x 14,2–17,8 m); con p_c 1,3 la esquina inferior exterior se corta con un chaflán desde x = 16,35 m (2,64 m³, −1 %) |
 | E6 pique y caja de cadenas | 18,0–20,89 | 1,40 | caja de cadenas ( | y | ≤ 0,5 m hasta x = 18,6 m y nicho de | y | ≤ 0,37 m hasta x = 19,0 m; molinete en cubierta x = 19,3 m), pique de colisión; fondeo y defensas (0,4 t) estibados a x = 16,0 m |
@@ -940,13 +930,13 @@ Pasillo central 0,70 m = ancho de puertas; pasillo transversal 0,71 m; entre tri
 **Puesto de reunión:** 3,90 m² a babor (x = 14–16 m), junto a la balsa de 12 personas con zafa hidrostática, a ≥ 5,5 m de los motores y tanques (4.6.2.10).
 
 ## 4.2 Habitabilidad y balance eléctrico preliminar
-Por decisión de proyecto el arreglo incluye alojamiento para descanso, toilette y cocina; en la versión final v13, **la cocina y el toilette pasan de la cabina a E4, bajo cubierta, junto a las cuchetas**, y la cabina queda solo con las 11 butacas, la consola y los pasillos.
+Por decisión de proyecto el arreglo incluye alojamiento para descanso, toilette y cocina; desde la v12 y vigente en la v14, por decisión de proyecto, **la cocina y el toilette pasan de la cabina a E4, bajo cubierta, junto a las cuchetas**, y la cabina queda solo con las 11 butacas, la consola y los pasillos.
 
-El efecto en el cierre es de Δ +0,095 t, LCG +0,037 m y KG −0,014 m, con escora estática de +0,15° a estribor con TAD y TAG llenos. La 4-17 solo da 4.8.3 (alojamiento), 4.6.2.x (cabina y salidas) y 4.6.3 (sanitarios): no fija dimensiones de cuchetas ni de cocinas, por lo que los valores son criterios de proyecto [EST], con MLC 2006 A3.1 e ISO 9094 como orientación (no aplicables a una lancha de este tamaño; no se consultaron).
+El efecto en el cierre es de Δ +0,095 t, LCG +0,037 m y KG −0,014 m, con escora estática de +0,15° a estribor con TAD y TAG llenos. La 4-17 solo da 4.8.3 (alojamiento), 4.6.2.x (cabina y salidas) y 4.6.3 (sanitarios): no fija dimensiones de cuchetas ni de cocinas, por lo que los valores son criterios de proyecto [EST], con MLC 2006 (regla A3.1) e ISO 9094 como orientación (no aplicables a una lancha de este tamaño; no se consultaron).
 
 **Dos cuchetas.** Una por banda en el local E4 (x 10,2–12,2 m, entre BH3 y BH4), con la cabecera a proa.
 
-Es el espacio bajo cubierta más cercano al LCG que cumple 4.8.3 (no hay motores ni tanques de combustible debajo: motores en x 6,5–9,0 m, combustible en x 2,5–5,15 m, y BH3 en x = 10,0 m entre ambos); a proa de x = 12,2 m la aceleración vertical crece (3.5) y la proa (E5, E6) tiene altura libre menor que 1,6 m. Colchón de 2,00 × 0,75 m (criterio de proyecto ≥ 1,90 × 0,70 m; MLC A3.1 pide 198 × 80 cm para buques ≥ 200 GT, no aplicable), base a z = 1,00 m, tope a 1,10 m, altura libre sobre el colchón 1,26 m (≥ 0,75 m para sentarse [EST]); la semimanga interior del casco a z = 1,10 m es 1,99 m y el colchón llega a y = 1,30 m. Cada cucheta tiene 2 peldaños abatibles (z 0,60 y 0,85 m, 0,40 m de ancho; saltos de 0,24 / 0,25 / 0,25 m) y un asa vertical en la cabecera.
+Es el espacio bajo cubierta más cercano al LCG que cumple 4.8.3 (no hay motores ni tanques de combustible debajo: motores en x 6,5–9,0 m, combustible en x 2,5–5,15 m, y BH3 en x = 10,0 m entre ambos); a proa de x = 12,2 m la aceleración vertical crece (3.5) y la proa (E5, E6) tiene altura libre menor que 1,6 m. Colchón de 2,00 × 0,75 m (criterio de proyecto ≥ 1,90 × 0,70 m; MLC (regla A3.1) pide 198 × 80 cm para buques ≥ 200 GT, no aplicable), base a z = 1,00 m, tope a 1,10 m, altura libre sobre el colchón 1,26 m (≥ 0,75 m para sentarse [EST]); la semimanga interior del casco a z = 1,10 m es 1,99 m y el colchón llega a y = 1,30 m. Cada cucheta tiene 2 peldaños abatibles (z 0,60 y 0,85 m, 0,40 m de ancho; saltos de 0,24 / 0,25 / 0,25 m) y un asa vertical en la cabecera.
 
 Pasillo central rebajado de 1,10 m de ancho con piso a z = 0,36 m y altura libre neta de 2,00–2,145 m. Ventilación forzada: 8 renovaciones/h sobre 27,1 m³ netos = 217 m³/h (mínimo de 120 m³/h para 4 personas: 2 durmientes, cocinero y usuario del toilette [EST]), con extractor de 12/24 V, rejillas a nivel de cucheta y descarga por hongos al techo de cabina.
 
@@ -996,8 +986,8 @@ La cocina exige un **inversor/cargador de 3 kVA** (pico del anafe 2,4 kW más he
 
 Regla de uso: dos zonas del anafe solo con motores en marcha por encima de ralentí (a ralentí los alternadores dan ≈ 1,4 kW, menos que los 2,3 kW sostenidos) o con toma de muelle de 230 V/16 A (3,7 kW). Si el armador exigiera cocina y climatización prolongadas con motores parados haría falta un grupo de ≈ 6 kW (≈ 250–300 kg), no incluido en peso ni arreglo (decisión de C5). Las baterías y el banco deben ubicarse fuera de E3 y de la acomodación (4.9.7): ubicación a fijar en C5.
 
-## 4.3 Correcciones del arreglo tras la auditoría normativa
-Una auditoría del arreglo contra la Ordenanza 4-17 y, donde esta calla, por analogía con el HSC Code cap. 4 [15], SOLAS II-2/13 [15] e ISO 14122-3 [15] (solo g + 2h verificado), generó 47 observaciones que se resolvieron en las correcciones de esta sección. HSC, SOLAS e ISO se citan **solo por analogía** (extractos verificados, no obligatorios para una lancha de 11 personas); el Workboat Code y las ordenanzas 3-19 y 3-02 [15] no pudieron leerse y los valores sin fuente se declaran [EST]. Se adopta como persona de proyecto 1,80 m con casco y chaleco, con margen horizontal ≥ 0,10 m y vertical ≥ 0,05 m.
+## 4.3 Correcciones del arreglo tras la revisión normativa
+Una revisión del arreglo contra la Ordenanza 4-17 y, donde esta calla, por analogía con el HSC Code cap. 4 [15], SOLAS II-2/13 [15] e ISO 14122-3 [15] (solo g + 2h verificado), generó 47 observaciones que se resolvieron en las correcciones de esta sección. HSC, SOLAS e ISO se citan **solo por analogía** (extractos verificados, no obligatorios para una lancha de 11 personas); el Workboat Code y las ordenanzas 3-19 y 3-02 [15] no pudieron leerse y los valores sin fuente se declaran [EST]. Se adopta como persona de proyecto 1,80 m con casco y chaleco, con margen horizontal ≥ 0,10 m y vertical ≥ 0,05 m.
 
 ### 4.3.1 Escaleras (cabina → sala de máquinas y cabina → alojamiento)
 TABLA|Escaleras de cabina (arreglo_general.json, `escaleras`)
@@ -1023,7 +1013,7 @@ Entre ambas aberturas queda un rellano de 0,60 m (x 9,95–10,55 m) compartido, 
 ### 4.3.2 Escapes y segunda vía de locales técnicos
 Se agregan escotillas de escape enrasadas de **0,70 × 0,70 m** (0,49 m², ≥ 0,25 m² de 4.6.2.5 y ≥ 500 × 700 mm por analogía con 4.6.2.6) con escala vertical fija de ancho 0,50 m y 0,15 m libres detrás: **ESC_E3** en la sala de máquinas (x 5,55–6,25 m, escala contra BH2, a 2,45 m del pie de ESC_SM); **ESC_AUX2** en E2 (x 2,05–2,75 m, a 3,15 m de ESC_AUX, que corrió de x 4,35 a 5,30 m contra BH2; ampliada a 0,70 × 0,70 m) y **ESC_EMERG** en el alojamiento (x 13,25–13,95 m, escala contra BH4, a 1,71 m del pie de ESC_ALOJ y a 0,75 m del toilette: es la segunda vía del cocinero y del usuario del toilette).
 
-HSC 4.7.17 y SOLAS II-2/13.4.2.3 aceptan un solo medio de escape en un espacio de máquinas de menos de 5 m sin entrada de rutina (E3 mide 4,5 m y E2 3,5 m); se adoptan igualmente **dos vías** por la auditoría normativa y por el CO₂ fijo de E2, a costa de 0,07 t [EST]. E1 y E5/E6 (pañoles sin presencia permanente ni CO₂) mantienen una sola vía por esa misma regla.
+HSC 4.7.17 y SOLAS II-2/13.4.2.3 aceptan un solo medio de escape en un espacio de máquinas de menos de 5 m sin entrada de rutina (E3 mide 4,5 m y E2 3,5 m); se adoptan igualmente **dos vías** por la revisión normativa y por el CO₂ fijo de E2, a costa de 0,07 t [EST]. E1 y E5/E6 (pañoles sin presencia permanente ni CO₂) mantienen una sola vía por esa misma regla.
 
 Las dimensiones de la escotilla y los peldaños de las escalas verticales son [EST] (ISO 14122-4 no verificada). Todas las tapas de la cubierta de embarco son **enrasadas, estancas y sin brazola** (4.4.1, 4.4.2.1, 4.5); ESC_PP se movió a y = −0,70 m para no pisar la cuna de la balsa.
 
@@ -1052,11 +1042,11 @@ TABLA|Tiempo de evacuación estimado [EST] con el modelo simple de distancias (A
 | pesimista | **123 s** | 57 s |
 | pesimista con la puerta lateral de babor bloqueada | 123 s | 57 s |
 | pesimista con la puerta de popa bloqueada | **126 s** | 54 s |
-Domina el tiempo de colocación del chaleco (30–60 s). Es una estimación de proyecto, no la prueba del Agregado 4 punto 6, que realiza la Prefectura (4.6.2.11); el detalle por persona está en `modelo/arreglo/evacuacion_c04.csv`. **La evacuación con trayectorias A* reales sobre el arreglo v13 (cola en puertas, 2 durmientes en E4, cocinero, usuario del toilette y maquinista en E3) da 125,4 s (central) y 174,9 s (pesimista), con un margen de solo 5,1 s (sección 5.5), más exigente que este modelo simple y también ≤ 180 s [EST].**
+Domina el tiempo de colocación del chaleco (30–60 s). Es una estimación de proyecto, no la prueba del Agregado 4 punto 6, que realiza la Prefectura (4.6.2.11); el detalle por persona está en `modelo/arreglo/evacuacion_c04.csv`. **La evacuación con trayectorias A* reales sobre el arreglo v14 (cola en puertas, 2 durmientes en E4, cocinero, usuario del toilette y maquinista en E3) da 125,4 s (central) y 174,9 s (pesimista), con un margen de solo 5,1 s (sección 5.5), más exigente que este modelo simple y también ≤ 180 s [EST].**
 
 ## 4.4 Tanques y espacios
 Los tanques se dimensionaron con criterios comunes: llenado máximo 98 %, volumen no aprovechable 1,5 %, factor estructural 0,97 [EST], densidades de gasoil 0,85 t/m³ (0,82–0,86, no verificado), aceite 0,89–0,90, agua dulce 1,000 y aguas negras 1,010. No se prevé tanque de servicio diario (cada motor se alimenta por línea independiente del tanque lateral de su banda; a confirmar en C5) ni lastre.
-TABLA|Tanques: volúmenes y centros a llenado 98 % (`tanques_c04.csv`, v13; x desde el espejo, y + estribor, z desde la línea base)
+TABLA|Tanques: volúmenes y centros a llenado 98 % (salida_c04/tanques_c04_A3.csv, v14 sin cambio de tanques; x desde el espejo, y + estribor, z desde la línea base)
 | Tanque | x [m] | y [m] | z tope [m] | V geom. [L] | V neto 98 % [L] | Masa llena [t] | LCG [m] | TCG [m] | VCG [m] |
 |---|---|---|---|---|---|---|---|---|---|
 | Combustible estribor / babor (cada uno; útil 2 157,5 L) | 2,50–5,15 | ±(1,87–3,20) | 1,857 | 2 305 | 2 191 | 1,862 | 3,84 | ±2,31 | 1,39 |
@@ -1076,17 +1066,17 @@ Agua dulce, negras y grises: tanques independientes de polietileno rotomoldeado 
 
 **Superficie libre:** suma máxima de ρ·I_{T} ≈ 0,29 t·m, equivalente a −0,8 cm de GMt. **Permeabilidades** (práctica SOLAS II-1 / HSC [EST, sin verificar]): tanques llenos 0, vacíos 0,95; sala de máquinas 0,85; acomodación 0,95; pañoles 0,60.
 
-El volumen de los espacios hasta cubierta (con permeabilidades [EST]) es: E1 20,4 m³; E2 37,6 m³; E3 48,2 m³; E4 39,5 m³; E5 28,8 m³ (con el chaflán de proa); E6 6,2 m³ (`modelo/tanques/espacios_A4.csv`, regenerado con el arreglo v13). Las tablas de sondaje (21 niveles por tanque: volumen, LCG, TCG, VCG, I_{T}, momento de superficie libre) están en `modelo/tanques/tabla_<TANQUE>.csv`.
+El volumen de los espacios hasta cubierta (con permeabilidades [EST]) es: E1 20,4 m³; E2 37,6 m³; E3 48,2 m³; E4 39,5 m³; E5 28,8 m³ (con el chaflán de proa); E6 6,2 m³ (`modelo/tanques/espacios_A4.csv`, regenerado con el arreglo v14). Las tablas de sondaje (21 niveles por tanque: volumen, LCG, TCG, VCG, I_{T}, momento de superficie libre) están en `modelo/tanques/tabla_<TANQUE>.csv`.
 
-El DXF 3D de tanques y espacios (`modelo/tanques/tanques_espacios_3d.dxf`) se regeneró con los tanques v13 de 4 315 L útiles y TAD, TAG y TAN en sus posiciones de E4 (`tanques_dxf_c0.py`, a partir de `c04_cierre_trim.py` y `cierre_v13/`).
+El DXF 3D de tanques y espacios (`modelo/tanques/tanques_espacios_3d.dxf`) se regeneró con los tanques v14 de 4 315 L útiles y TAD, TAG y TAN en sus posiciones de E4 (`scripts/tanques_dxf_c0.py`, a partir de `c04_cierre_trim.py` y `cierre_v14/`); las tablas de pesos y condiciones de carga de `modelo/tanques/` son las v14 (escenario V14C).
 
 ## 4.5 Verificación normativa del arreglo
-El arreglo se verifica con **142 comprobaciones** geométricas y normativas (`verificaciones_c04.csv`, tabla completa en el Anexo D; frente a las 131 de la versión anterior, v13 incluye las de la habilitación bajo cubierta y su circulación): **129 cumplen, 12 quedan con “falta dato” y 1 no cumple**.
+El arreglo se verifica con **142 comprobaciones** geométricas y normativas (`salida_c04/verificaciones_c04.csv`, tabla completa en el Anexo D): **130 cumplen, 12 quedan con “falta dato” y ninguna no cumple** (v13: 129 / 12 / 1).
 
-La que no cumple es conocida: la cobertura de la hélice, 0,38 m = 0,42 D en plena carga (0,27 m = 0,30 D en llegada) contra 0,5 D deseable, un criterio de práctica sin fuente y tema abierto de C2.
+La fila que en v13 no cumplía (cobertura de la hélice de 0,42 D contra 0,5 D deseable) se reemplaza en v14 por la verificación del túnel: el cielo (z 0,770 m) queda 0,124 m bajo la flotación de C7 (≥ 0,05 m) y el huelgo punta–techo es 0,042 m (≥ 0,030 m nominal ± 0,010 m; d/D 4 %): **cumplen**; con túnel, la regla de 0,5 D (sin fuente) no aplica. Los temas de ventilación y de ensayo del túnel quedan abiertos para C2.
 
-(El conteo anterior de 127 cumplen de `valores_finales_C0.md` era una errata; el CSV da 129.) Las 12 “falta dato” son [NV]:
-- 7 de mantenimiento de la sala de máquinas y de E2 (lado de servicio y envolvente del motor, luz entre tapa y viga de cubierta de 0,21 m, extracción por partes, chumaceras, tuberías, cofferdam), que dependen del plano del fabricante y no se cierran sin él (4.6);
+(Las 12 “falta dato” son las de la v13; el chequeo de apoyos de la línea de ejes de E3 describe ahora la línea v14. El conteo de 127 cumplen de versiones anteriores era una errata.) Las 12 “falta dato” son [NV]:
+- 7 de mantenimiento de la sala de máquinas y de E2 (lado de servicio y envolvente del motor, luz entre tapa y viga de cubierta de 0,18 m, extracción por partes, apoyos de la línea de ejes, tuberías, cofferdam), que dependen del plano del fabricante y no se cierran sin él (4.6);
 - el herraje de la traba mecánica mutua de las tapas de ESC_SM y ESC_ALOJ;
 - 4 filas de circulación (R6c, R11, R12 y giros) que contienen filas aceptadas con justificación (sección 5.4).
 Lectura de la Ordenanza sobre las aberturas:
@@ -1121,12 +1111,12 @@ TABLA|Verificación de la Ordenanza 4-17 sobre el arreglo, por artículo (resume
 | Analogía HSC 4.7.17 / SOLAS II-2/13.4 [15] | 1 medio de escape en máquinas < 5 m sin entrada de rutina; 2 si hay CO₂ fijo | E3 y E2 con 2 vías | cumple (se adopta más que el mínimo) |
 | Analogía SOLAS II-1/12 | Mamparo de colisión a 0,05–0,08 Lw de Ppr | 0,077 Lw | cumple [EST] |
 | Criterio de proyecto [EST] | Cuchetas ≥ 1,90 × 0,70 m, altura libre sobre el colchón ≥ 0,75 m, ventilación ≥ 60 m³/h | 2,00 × 0,75 m; 1,26 m; 217 m³/h | cumple |
-| Cobertura de hélice (práctica, sin fuente) | ≥ 0,5 D deseable | 0,38 m = 0,42 D (plena carga); 0,27 m = 0,30 D (llegada) | **no cumple: riesgo de ventilación, C2** |
+| Cielo del túnel bajo la flotación (v14; reemplaza a la cobertura de 0,5 D de la v13) | ≥ 0,05 m en C7 | 0,124 m bajo C7 (0,246 m bajo C1; hélice sin túnel: 0,25 D) | cumple; ventilación a baja velocidad: C2 |
 
 ## 4.6 Accesos y mantenimiento
-**Sala de máquinas ([NV] hasta contar con el plano de instalación del motor).** Pasillo central de 1,10 m entre motores (ejes en y = ±1,10 m); 1,0 m entre los motores y BH2 (acople de brida, prensaestopas) y 1,0 m hasta BH3 para filtros y bombas; ≥ 0,5 m hasta el casco en la zona del cárter.
+**Sala de máquinas ([NV] hasta contar con el plano de instalación del motor).** Pasillo central de 1,10 m entre motores (ejes paralelos en y = ±1,10 m); 1,0 m entre los motores y BH2 (acople de brida, prensaestopas a z 0,77 m) y 1,0 m hasta BH3 para filtros y bombas; ≥ 0,5 m hasta el casco en la zona del cárter. El eje es recto por banda (5,24 m, brida x 6,50 → hélice x 1,30) con apoyos en el arbotante (x 1,875, sobre el techo del túnel), la bocina/pasacasco (x 3,66), el prensaestopas de BH2 (x 5,50) y la brida: sin chumacera intermedia en E3.
 
-La caja motor–reductor se eleva 0,08 m (base z = 0,70 m) para librar el forro del fondo en V (huelgo 0,14 m en la esquina externa) y el reductor angular desciende 0,38 m [NV] para mantener el eje a 7,8°.
+La caja motor–reductor se elevó 0,08 m en la v13 (base z = 0,70 m) para librar el forro del fondo en V (huelgo 0,14 m en la esquina externa) y en la v14 el conjunto se eleva otros 0,03 m (brida z 0,8988 m); el reductor angular ZF 2050 A (10°) desciende 0,38 m [NV] y el eje queda a 7,33°.
 
 El lado de servicio de ambos motores (filtros, varilla, llenado) se ubica hacia crujía, en el tramo libre x 6,50–8,15 m (1,65 m de largo); en el tramo x 8,15–9,00 m queda la escala ESC_SM a 0,25 m del flanco interior de cada motor (vía de escape, no puesto de trabajo), con el pie sin objetos fijos a los lados; si el fabricante no admite el lado de servicio hacia crujía en un motor, habría que agregar una planchada exterior (+0,1 t [EST]).
 
@@ -1142,19 +1132,19 @@ Los pañoles laterales de E4 se eliminaron: la estiba pasa a los módulos de E5,
 
 Escala humana para los planos: persona de pie 1,75 m y sentada con ojos a 1,25 m; en E1 y E2 (altura libre 1,42–1,48 m netos) se dibuja la figura agachada; en la sala de máquinas ≈ 1,66 m netos fuera del trunk de ESC_SM.
 
-Los planos formales son `planos/C0_arreglo_general.dxf` y `.pdf` (C0-AG-01, A1, escala 1:50) y `C0_secciones_arreglo.dxf` y `.pdf` (C0-AG-02, A2, cortes transversales A-A en la sala de máquinas y la cabina, B-B en la cabina y C-C en el alojamiento, con persona de 1,75 m, pisos, umbrales y escaleras); en el informe se incluyen recortes del PNG de 220 dpi en páginas apaisadas.
+Los planos formales son `planos/C0_arreglo_general.dxf` y `.pdf` (C0-AG-01, hoja A1, escala 1:50) y `C0_secciones_arreglo.dxf` y `.pdf` (C0-AG-02, hoja A2, cortes transversales A-A en la sala de máquinas y la cabina, B-B en la cabina y C-C en el alojamiento, con persona de 1,75 m, pisos, umbrales y escaleras); en el informe se incluyen recortes del PNG de 220 dpi en páginas apaisadas.
 
-Contienen las escaleras con peldaños y pasamanos, escapes, cuchetas, toilette y cocina bajo cubierta (E4), puertas de 1,95 m, hongos al techo (incluidos HONGO_COC y HONGO_WC), chaflán del pañol E5 y caja de cadenas, y los motores con caja a z = 0,70 m, ejes a 7,8°, hélices de Ø 0,90 m, parche de cubierta con cáncamos y parabrisas con visera.
+Contienen las escaleras con peldaños y pasamanos, escapes, cuchetas, toilette y cocina bajo cubierta (E4), puertas de 1,95 m, hongos al techo (incluidos HONGO_COC y HONGO_WC), chaflán del pañol E5 y caja de cadenas, y los motores D16 MH con caja a z = 0,70 m, ejes paralelos a 7,33°, hélices de Ø 1,00 m en túnel parcial, parche de cubierta con cáncamos y parabrisas con visera.
 
 Las abreviaturas (ESC_POP, ESC_E3, ESC_EMERG, TAD, etc.) están en el cuadro “Abreviaturas” del plano. Las cotas del DXF son líneas y texto (no entidades DIMENSION): no se actualizan al editar el dibujo.
 APAISADO
-VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_perfil_popa.png|Arreglo general C0-AG-01: perfil longitudinal, sector de popa (espejo a x ≈ 11 m): locales E1 a E3, niveles de piso, escaleras con pasamanos, eje a 7,8° y hélice Ø 0,90 m, y cabina.
+VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_perfil_popa.png|Arreglo general C0-AG-01: perfil longitudinal, sector de popa (espejo a x ≈ 11 m): locales E1 a E3, niveles de piso, escaleras con pasamanos, eje a 7,33°, túnel y hélice Ø 1,00 m, y cabina.
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_perfil_proa.png|Arreglo general C0-AG-01: perfil longitudinal, sector de proa (hasta x ≈ 23 m; los niveles de piso figuran también en el cuadro de niveles).
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_cubierta.png|Arreglo general C0-AG-01: planta de cubierta principal (áreas de embarco 39,4 m² popa y 25,3 m² proa; escotillas enrasadas ESC_POP, ESC_AUX2, ESC_AUX, ESC_E3, ESC_EMERG y ESC_PP; parche de cubierta ESC_MOT de 2,20 × 1,30 m con cáncamos).
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_bajo_cubierta.png|Arreglo general C0-AG-01: planta bajo cubierta (sala de máquinas, tanques TAD, TAG y TAN, alojamiento con cuchetas, cocina y toilette, pañol E5 con chaflán y caja de cadenas; escaleras y escapes).
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_cabina.png|Arreglo general C0-AG-01: planta de cabina y timonera (NP +2,95): butacas, consola, escaleras, ventanas de escape y puertas, sin toilette ni cocina (bajo cubierta desde).
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_techo.png|Arreglo general C0-AG-01: planta de techo (NP +5,05): salida S_TECHO y hongos de ventilación.
-VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_cuadros_caract.png|Arreglo general C0-AG-01: cuadro de características principales (valores canónicos v13), simbología de capas y abreviaturas.
+VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_cuadros_caract.png|Arreglo general C0-AG-01: cuadro de características principales (valores canónicos v14), simbología de capas y abreviaturas.
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_cuadros_tanques_niveles.png|Arreglo general C0-AG-01: cuadros de tanques y de niveles de piso.
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_arreglo_general_notas_rotulo.png|Arreglo general C0-AG-01: notas, escala gráfica y rótulo.
 VISTA|entregables/C0_version_alumna/planos/vistas/C0_secciones_arreglo_cortes.png|Cortes transversales A-A (x = 8,2 m), B-B (x = 10,55 m) y C-C (x = 11,2 m), C0-AG-02.
@@ -1165,7 +1155,7 @@ VERTICAL
 
 ## 5.1 Objetivo y metodología
 Se comprobó que se puede circular por donde haga falta en el interior, la cabina y el casillaje (cubierta, escotillas y locales bajo cubierta). La prueba se realizó con un programa propio (`c06_circulacion.py`), se revisó con otro método independiente (círculo inscripto máximo) y se presenta en este informe y en el plano C0-CI-01. Método:
-- **Mapa de ocupación 2D** por nivel, con celda de 0,025 m, construido con el arreglo general v13 (`arreglo_general.json`): mamparos, butacas, mesada de la cocina, toilette, consola, equipos, tanques, tapas abiertas con su hoja y escaleras como obstáculos, con su altura de paso.
+- **Mapa de ocupación 2D** por nivel, con celda de 0,025 m, construido con el arreglo general v14 (`arreglo_general.json`): mamparos, butacas, mesada de la cocina, toilette, consola, equipos, tanques, tapas abiertas con su hoja y escaleras como obstáculos, con su altura de paso.
 - **Persona**: elipse de hombros P50 de 0,50 × 0,30 m (valor de proyecto [EST]) y P60 de 0,60 × 0,35 m (con ropa de abrigo y equipo, que gobierna); camilla para la ruta de evacuación de una persona tendida. Altura de 1,75 m (1,80 m para el paso de la cabeza por las escaleras).
 - **Ruta**: A* de 8 vecinos sobre el mapa erosionado por la persona; se admite el paso de perfil (hombros en la dirección de marcha, costo ×2,5), que es lo que ocurre en la holgura entre filas de butacas. Los giros se evalúan con el mayor círculo libre en cada cambio de rumbo ≥ 60°.
 - **Ancho libre** de una ruta: rayo perpendicular a la ruta sobre el mapa sin erosionar, hasta los obstáculos a cada lado; se toma el mínimo a lo largo del recorrido y se ubica el cuello (acotado en el plano).
@@ -1176,7 +1166,7 @@ Se comprobó que se puede circular por donde haga falta en el interior, la cabin
 ## 5.2 Rutas probadas y resultados
 Se probaron **85 filas de ruta** (grupos R1 a R12; R8 se trata aparte en 5.5): **76 cumplen y 9 son filas aceptadas con justificación** (5.4). Todas las filas de operación frecuente cumplen; los incumplimientos de la base v10 (66 rutas; sin acceso a los motores, bocas de hombre con 0,36 m, servos con 0,57 m, WC, escalera ESC_SM sobre el pasillo) se resolvieron con 15 ajustes de arreglo (+0,077 t [EST]; con el ítem de las ventanas de escape, +0,089 t sin margen), cuyo efecto en pesos se incorporó al cierre.
 
-En v13, la cocina y el toilette pasan a E4 y la prueba se rehízo: R5 (toilette, cocina —anafe, pileta y heladera— y paso con el cocinero, 10 filas) cumple, y la boca del TAD (franja de 0,35 m) reemplaza a la del TAG entre las filas aceptadas.
+En v13 la cocina y el toilette pasaron a E4 y la prueba se rehízo: R5 (toilette, cocina —anafe, pileta y heladera— y paso con el cocinero, 10 filas) cumple, y la boca del TAD (franja de 0,35 m) reemplaza a la del TAG entre las filas aceptadas. En v14 la prueba se repitió con el arreglo nuevo (servos en y ±0,85…1,65 m, BH1/BH2 con pasajes, motor elevado): las 85 rutas dan el mismo resultado (76 cumplen, 9 aceptadas); el punto de servicio de los servos pasó de (0,8; ±1,30) a (0,8; ±0,70) y R6e cumple con 0,70 m; evacuación central 125,4 s y pesimista 174,9 s (≤ 180 s, margen 5,1 s, igual que v13).
 TABLA|Rutas de circulación probadas (`circulacion_c06.csv`; mínimos del grupo, P50/P60)
 | Ruta | Origen – destino | Filas | Ancho mín. [m] | Requisito [m] | Altura mín. [m] | Estado |
 |---|---|---|---|---|---|---|
@@ -1198,7 +1188,7 @@ Cada ruta lleva su número R1…R12 y una flecha, el ancho mínimo está acotado
 
 ## 5.3 Alturas libres, escaleras, rellanos y tapas abiertas
 **Alturas.** Cabina 2,00 m netos (2,95 → 5,05 m menos viga 0,09 m y revestimientos 0,01 m); alojamiento E4 2,00–2,145 m en el pasillo central; E3 1,66 m (2,15 m erguido bajo el trunk, ancho 1,10 m); E2 1,48 m; E1 1,42 m; pañol E5 y caja de cadenas (R10) ≥ 1,53 m. En E1 a E3 el tránsito no es habitual: se circula agachado y el requisito de 1,98 m del art. 4.6.2.8 no aplica (justificado en el Anexo D); en la cabina y el alojamiento, donde se transita, se cumple.
-TABLA|Escaleras de acceso (arreglo v13)
+TABLA|Escaleras de acceso (arreglo v14)
 | Escalera | Vínculo | Pendiente | Peldaños | g + 2h | Ancho libre | Rellano y condición de uso |
 |---|---|---|---|---|---|---|
 | ESC_ALOJ | cabina ↔ alojamiento E4 | 59,3° | 11 contrahuellas de 0,235 m; huella 0,140 m | 0,611 m | 0,60 m | rellano en cabina; tapa abierta sola; traba mutua con ESC_SM [NV herraje] |
@@ -1251,32 +1241,32 @@ VERTICAL
 # 6. Conclusiones y temas abiertos para C1 a C5
 **Conclusiones.**
 - (a) Los buques modelo se eligieron por una matriz multicriterio: BWB Pilot 20 WP (88,0 puntos), BWB Pilot 22 WP (87,0) y Hart ORC 181 (82,0, solo para el arreglo), con ZEYA LP, Defiant 64 y Damen 2205 como referencias y ORC 156 y Cheoy Lee descartados por Lw < 16 m. Las dimensiones no se escalan de un modelo ni salen de regresiones (todas con R² < 0,8, 2.2): resultan del cierre por pesos y de la forma, y se contrastan con la interpolación de los BWB.
-- (b) El perfil operacional (Bahía Blanca más Río de la Plata) fija LOA = 21 m por el Agregado 2. El cierre ascendente por pesos da, en la condición de diseño (plena carga), Δ = 32,91 t (banda 31,07–34,98 t; rosca 27,11 t con casco de aluminio de 12,5 t, banda 10,9–14,3 t, [NV] hasta C3, margen de diseño 3,54 t, + porte bruto 5,80 t) con T = 0,952 m en Lw/2 con asiento (T0 con quilla paralela 0,955 m; referencia hidrostática 0,98 m; navegacional con hélices 1,28 m); la carena a T = 0,980 m (casco con astilla de proa P1 y p_c 1,3) desplaza 34,55 t.
-- (c) La resistencia a 21 kn es 38,5 kN (Savitsky acotado), corroborada por la serie NTUA (37,0 kN central, banda −6 a +4 %) y por debajo de la cota de Mercier–Savitsky (58,1 kN, solo referencia / orden de magnitud). La PB de servicio es 868 kW y la MCR requerida 965 kW (η_o 0,58, banda 0,55–0,65, [NV]); 2 × 551 kW (1 102 kW; +14,2 % sobre la MCR requerida) dan 25,1 kn al 90 % de MCR en calma y 22,9 kn con mar (4.11).
-- (d) La propulsión es de dos hélices de paso fijo de 0,90 m y 850 rpm con eje a 7,79° (ε geométrico; ψ hidrodinámico 13,66°) y reductor angular, sin túnel (Blount, Borda y Ellis–Alder [16] como cota cualitativa a Fn_∇ 3–4): el túnel agrava la cobertura y cuesta resistencia y flotabilidad de popa. La caja motor–reductor se sube a z = 0,70 m y el reductor desciende 0,38 m [NV]. Queda abierta la cobertura de hélice de 0,42 D (0,30 D en llegada; < 0,5 D deseable, C2).
-- (e) El combustible útil de 4 315 L, con 220 L/h = 10,46 L/MN de diseño, da 413 MN a 21 kn (344 MN con 20 % de reserva) y cubre la misión de 300 MN con una reserva real del 37,6 %; a 15,5 kn son 442 MN (9,77 L/MN, orientativo).
-- (f) La habitabilidad (2 cuchetas, toilette y cocina eléctrica, **todo bajo cubierta en E4**), el parabrisas a 15° con visera y vidrio 12+12 mm, las condiciones de mantenimiento de la sala de máquinas (parche de 2,20 × 1,30 m, cáncamos de ≥ 2 t SWL, paneles E4, extracción por partes) y las correcciones de la auditoría normativa (escaleras de 51,3° y 59,3°, escapes de 0,70 × 0,70 m, puertas de 1,95 m, alturas netas) y de circulación (butacas de la fila 1 0,10 m a popa, ESC_ALOJ, ESC_SM rebatible, mástil a x 8,30 m, TAB x 2,64–3,45 m, parche de cubierta) quedan incorporadas; el arreglo cumple 129 de 142 verificaciones, 12 quedan con “falta dato” [NV] y la restante es la cobertura de hélice.
+- (b) El perfil operacional (Bahía Blanca más Río de la Plata) fija LOA = 21 m por el Agregado 2. El cierre ascendente por pesos da, en la condición de diseño (plena carga), Δ = 34,40 t (banda 32,56–36,47 t por el casco; rosca 28,61 t con casco de aluminio de 12,5 t, banda 10,9–14,3 t, [NV] hasta C3, margen de diseño 3,73 t, + porte bruto 5,80 t) con T = 0,974 m en Lw/2 con asiento (T0 con quilla paralela 0,984 m; referencia hidrostática 0,98 m; navegacional con hélices 1,28 m); la carena a T = 0,980 m (casco con astilla de proa P1 y p_c 1,3) desplaza 34,55 t sin túnel y 34,11 t con el vacío del túnel.
+- (c) La resistencia a 21 kn es 40,3 kN (Savitsky acotado; 40,9 kN con el túnel [EST]), corroborada por la serie NTUA (39,3 kN central, banda −8 a +5 %) y por debajo de la cota de Mercier–Savitsky (57,2 kN, solo referencia / orden de magnitud). La P_B de servicio es 977 kW y la MCR requerida 1 118 kW (serie B con túnel, [REF / orden de magnitud]); 2 × 551 kW (1 102 kW; déficit de +1,4 % frente a la MCR requerida, margen de servicio 13,4 % < 15 %) dan 23,9 kn al 90 % de MCR en calma y 21,8 kn con +15 % de resistencia (4.11 cumple).
+- (d) La propulsión es de dos hélices de paso fijo de 1,00 m (5 palas, Ae/A0 0,90, P/D 1,076, 770 rpm) en túnel parcial (d/D 4 %, α 12°), con ejes paralelos a crujía (y = ±1,10 m), ε = 7,33° (ε geométrico; ψ hidrodinámico 11,32°), motor D16 MH + reductor angular ZF 2050 A (10°). El túnel pasó de descartado (v13) a necesario (v14): sin él la punta de pala queda a 0,010 m del fondo, y la alternativa convencional (D 0,92 m, Z 4, ε 9,81°) quedaba “todo al límite”; su costo es +1,3 % de R (Blount [16] y la penalidad de [EST]; Borda y Ellis–Alder [16] solo como cota cualitativa a Fn_∇ 3–4). La caja motor–reductor está a z = 0,70 m (+0,03 m) y el reductor desciende 0,38 m [NV]. Quedan abiertos: ventilación a baja velocidad, huelgo punta–techo de 0,042 m (tolerancia ±0,010 m) y Keller sin margen si T +5 % (C2).
+- (e) El combustible útil de 4 315 L, con 247 L/h = 11,77 L/MN de diseño, da 367 MN a 21 kn (306 MN con 20 % de reserva) y cubre la misión de 300 MN con una reserva real del 22,3 % (cumple por solo +1,9 % sobre los 360 MN exigidos; 363 / 302 MN con la cota sin crédito de eje); a 15,5 kn son 418 MN (10,31 L/MN, orientativo, cadena η_{o} 0,58 de C0, solo orden de magnitud).
+- (f) La habitabilidad (2 cuchetas, toilette y cocina eléctrica, **todo bajo cubierta en E4**), el parabrisas a 15° con visera y vidrio 12+12 mm, las condiciones de mantenimiento de la sala de máquinas (parche de 2,20 × 1,30 m, cáncamos de ≥ 2 t SWL, paneles E4, extracción por partes) y las correcciones de la revisión normativa (escaleras de 51,3° y 59,3°, escapes de 0,70 × 0,70 m, puertas de 1,95 m, alturas netas) y de circulación (butacas de la fila 1 0,10 m a popa, ESC_ALOJ, ESC_SM rebatible, mástil a x 8,30 m, TAB x 2,64–3,45 m, parche de cubierta) quedan incorporadas; el arreglo cumple 130 de 142 verificaciones y las 12 restantes quedan con “falta dato” [NV] (la cobertura de hélice de la v13 pasa a ser el cielo del túnel, que cumple).
 - (f2) La **prueba de circulación** (sección 5) recorre 85 rutas (11 butacas, 3 puertas, 2 escaleras de cabina, cubierta, E1–E6, techo, tapas abiertas y el alojamiento bajo cubierta): 76 cumplen y 9 filas (4 situaciones: cara exterior de motores, R11a desde las puertas laterales, R11c con ambas tapas, boca del TAD) se aceptan con justificación y condición de uso; la evacuación da 125 s (central) y 175 s (pesimista) contra 180 s [EST], con un margen real de solo 5 s en el caso pesimista (el durmiente de E4, +60 s, domina).
-- (g) Las condiciones de carga cumplen el criterio de asiento estático ≤ 0,5°: +7,3 cm por popa (0,21°) en plena carga y −8,9 cm por proa (0,26°) en llegada; el GMt es 2,60 m sin asiento (2,73 m con asiento) en plena carga y el mínimo de C0 es 2,32 m (llegada, con asiento), KG = 1,787 m y KMt = 4,390 m (4,520 m con asiento). La llegada tiene LCG − LCB = +1,37 % Lw (> 1 %, objetivo blando [EST]; excepción documentada).
+- (g) Las condiciones de carga cumplen el criterio de asiento estático ≤ 0,5°: +9,9 cm por popa (0,29°) en plena carga y −5,3 cm por proa (0,15°) en llegada; el GMt es 2,71 m sin asiento (2,89 m con asiento) en plena carga y el mínimo de C0 es 2,48 m (C7) / 2,51 m (llegada, con asiento), KG = 1,768 m y KMt = 4,476 m (4,654 m con asiento). LCG − LCB = −1,31 / −1,40 / +0,74 % Lw (plena / salida / llegada; > 1 % en las dos primeras, objetivo blando [EST]; excepción documentada).
 - (g2) El **casco de referencia de partida** (3.2.1) aportó una sola adopción, la entrada más fina con p_c 1,3; no se adoptan la V profunda de proa (propuesta separada sin crédito), la manga de 4,5 m, la quilla recta hasta la roda ni el puntal plano. El peso del casco de 12,5 t se auditó con Grubišić y Begović (2.6.3): su cota inferior de 8,5–9,1 t no reemplaza al escantillonado.
 - (h) Las cifras se cerraron por iteración de los cálculos (Anexo E) y todas llevan su banda; las que dependen de datos no verificados ([NV]) se enumeran a continuación.
 **Temas abiertos para C1 a C5** (con la etapa que corresponde a cada uno):
 TABLA|Temas abiertos para C1–C5
 | Etapa | Tema | Origen | Nota |
 |---|---|---|---|
-| C1 (estabilidad) | GMt ≈ 2,3–2,7 m (alto: rolido rápido, confort); criterios de estabilidad intacta aplicables (no se dispuso de fuente), KG crítico, aberturas de inundación, condición de embarco con prácticos en cubierta (+0,3 m de KG [EST]), superficie libre, volumen de apéndices (0,3–0,5 m³); escora por consumo desigual de combustible (≈ +2,3° con un tanque al 10 %); si el rolido fuera excesivo, evaluar CB = 0,30 (2.11.1) | 2.10, 2.11 | usar el menor GMt de cada condición (llegada con asiento: 2,32 m) |
-| C1 | Peso en rosca: masas [EST] de habilitación y electricidad (0,581 + 0,100 t) sin fuente, casco de aluminio 12,5 t (banda 10,9–14,3 t) por escantillonado preliminar [NV: ISO 12215-5/12216 en C3]; riesgo de rosca +10 % adicional al margen del 15 % (Δ 35,49 t con casco de 12,5 t; 37,81 t con 14,33 t); prueba de inclinación virtual | 2.1.1 (puntos no cerrados) | cubiertas hoy por el margen del 15 % |
-| C1 / C2 | Calado bajo (0,952 m de casco, 1,28 m con hélices navegacional): vigilar francobordo y compatibilidad con el canal de Bahía Blanca | 2.11.1 | – |
-| C2 (propulsión) | Resistencia con ensayo de remolque o CFD (Savitsky fuera de validez con Lk > Lw, incertidumbre ±20–30 %; Series 62, Compton, Mercier a 12–16 kn); spray rails descartados en C0: evaluar su efecto | 2.8.2; 3.5 | NTUA como contraste (−6 a +4 %) |
-| C2 | Diseño de la hélice con diagrama del fabricante (Gawn o B-series, Burrill; ηo 0,58, banda 0,55–0,65 [NV]), cobertura de 0,42 D (0,30 D en llegada) con riesgo de ventilación (< 0,5 D), ψ = 13,66° y pérdida de 0,25 %/° [EST] (huelgos de Gerr [16]), descenso real del reductor angular (0,38 m [NV]), potencia nominal de 551 kW por motor [NV: ficha], ficha del motor (altura cigüeñal–cárter), tramo de eje expuesto de 2,57 m, diámetro táctico ≤ 3 L (4.10); T20 reservado pero no modelado | 2.8.3; [16] | decisión final hélice abierta (túnel descartado con Blount/Borda/Ellis) a confirmar con ensayo o CFD |
+| C1 (estabilidad) | GMt ≈ 2,5–2,9 m (alto: rolido rápido, confort); criterios de estabilidad intacta aplicables (no se dispuso de fuente), KG crítico, aberturas de inundación, condición de embarco con prácticos en cubierta (+0,3 m de KG [EST]), superficie libre, volumen de apéndices (0,3–0,5 m³); escora por consumo desigual de combustible (≈ +2,3° con un tanque al 10 %); si el rolido fuera excesivo, evaluar CB = 0,30 (2.11.1) | 2.10, 2.11 | usar el menor GMt de cada condición (llegada con asiento: 2,51 m; C7: 2,48 m) |
+| C1 | Peso en rosca: masas [EST] de habilitación y electricidad (0,581 + 0,100 t) sin fuente, casco de aluminio 12,5 t (banda 10,9–14,3 t) por escantillonado preliminar [NV: ISO 12215-5/12216 en C3]; riesgo de rosca +10 % adicional al margen del 15 % (v13: Δ 35,49 t con casco de 12,5 t; 37,81 t con 14,33 t; en v14 la reserva de combustible quedaría bajo el 20 %); masas [NV] de motor y reductor (D16 MH + ZF 2050 A, pesos secos 3,95–4,20 t) y [EST ±30 %] de túnel y hélices (0,201 t); prueba de inclinación virtual | 2.1.1 (puntos no cerrados) | cubiertas hoy por el margen del 15 % |
+| C1 / C2 | Calado bajo (0,974 m de casco, 1,28 m con hélices navegacional): vigilar francobordo y compatibilidad con el canal de Bahía Blanca | 2.11.1 | – |
+| C2 (propulsión) | Resistencia con ensayo de remolque o CFD (Savitsky fuera de validez con Lk > Lw, incertidumbre ±20–30 %; Series 62, Compton, Mercier a 12–16 kn); spray rails descartados en C0: evaluar su efecto | 2.8.2; 3.5 | NTUA como contraste (−8 a +5 %) |
+| C2 | Hélice y túnel: diagrama del fabricante (Burrill/Gawn [NV]; η_{o} 0,687 de la serie B [REF]), Keller con K 0,2 sin margen si el calado sube 5 % (Ae/A0 0,906 contra 0,90), ventilación a baja velocidad con el cielo 0,124 m bajo C7, huelgo punta–techo de 0,042 m (±0,010 m), ensayo o CFD del túnel (+1,3 % de R [EST], banda 0…+2,5 %), ψ = 11,32° y pérdida de 0,25 %/° [EST] (huelgos de Gerr [16]), descenso real del reductor angular (0,38 m [NV]) e inclinación admisible del D16 MH (2,67°), rating de 551 kW por motor [NV: ficha], MCR requerida 1 118 kW contra 1 102 kW instalados (margen 13,4 % < 15 %) y autonomía al límite (+1,9 %; palancas evaluadas), tramo de eje expuesto de 2,38 m, diámetro táctico ≤ 3 L (4.10) | [16] | decisión del túnel parcial a confirmar con ensayo o CFD |
 | C2 / 4.3.3 | Aceleración vertical en el puesto de mando (0,27 g en el LCG, 0,36–0,43 g a proa; ±40 %) y rolido: verificar con un programa de comportamiento en olas; Savitsky–Brown no consultado | 3.5 | riesgo declarado |
 | C3 (estructura) | Escantillonado según reglas de clasificación (BV, ABS, DNV HSC; aleaciones 5083/6082 sin fuente verificada), bancadas del cárter, refuerzos de tanques integrales, resistencia de tapas, puertas y ventanas de escape, estructura de techo ≤ 0,10 m (altura neta de cabina 2,00 m, margen 20 mm; alojamiento 2,001 m, margen 21 mm sobre 1,98 m), espesores del casco por ISO 12215-5/12216 (casco 12,5 t [NV]), rocker y cierre de pantoque como soluciones de volumen | Cálculo propio | confirmar al escantillonar |
 | C3 / C4 | Brazolas contra tapas enrasadas en cubierta de embarco; pasamanos, peldaños y escalas verticales (ISO 14122-3 completa e ISO 14122-4 pendientes; Workboat Code cap. 6 y 15 y Ord. 3-19 pendientes) | Cálculo propio |
 | C4 (seguridad) | Prueba de evacuación en ≤ 3 min (estimación de 125–175 s con A* real y 71–126 s con el modelo simple [EST]; margen pesimista de 5 s; herraje de traba mutua de tapas [NV]; asa y estribo de las ventanas de escape), extinción fija, detección, cocina (detector y extintor), equipos del Agregado 3 y ubicaciones, fondeo y amarre, interpretación de 4.8.3 con la cabina sobre la sala de máquinas (consulta a la Prefectura), accionamiento de puertas y ventanas de escape, escala de práctico en la roda de 3,05–3,40 m | N-35, N-44/45 | – |
-| C5 (sistemas) / mantenimiento | Plano de instalación del motor (lado de servicio, envolvente, luz tapa–viga de 0,21 m), parche de cubierta y cáncamos (SWL ≥ 2 t), paneles E4 de tanques, procedimiento de extracción por partes; balance eléctrico detallado (alternadores 24 V de 100 A, inversor de 3 kVA, banco de 200 Ah, climatización [EST]; ubicación de baterías según 4.9.7; decisión sobre un grupo electrógeno de ≈ 6 kW si el armador exige hotel prolongado con motores parados); sistema de combustible con trasiego y cruce y sin tanque de servicio; instrumentos 4.7.2; ventilación de la sala de máquinas y del alojamiento (ruido en cucheta < 70 dB(A)); tuberías y aguas negras | Cálculo propio | sin grupo electrógeno |
-| Operación | Distancias de Bahía Blanca estimadas (sin carta del SHN); decisión de proyecto sobre el traslado a la Recalada (≈ 398–420 MN [EST], 101–107 % del combustible útil: escala en Quequén o Mar del Plata, o tanque de ≈ 4 610 L); estadística de olas y corrientes de Bahía Blanca; puerto de asiento (Puerto Rosales o Ing. White) | 1.2.2 | – |
+| C5 (sistemas) / mantenimiento | Plano de instalación del motor (lado de servicio, envolvente, luz tapa–viga de 0,18 m), parche de cubierta y cáncamos (SWL ≥ 2 t), paneles E4 de tanques, procedimiento de extracción por partes; balance eléctrico detallado (alternadores 24 V de 100 A, inversor de 3 kVA, banco de 200 Ah, climatización [EST]; ubicación de baterías según 4.9.7; decisión sobre un grupo electrógeno de ≈ 6 kW si el armador exige hotel prolongado con motores parados); sistema de combustible con trasiego y cruce y sin tanque de servicio; instrumentos 4.7.2; ventilación de la sala de máquinas y del alojamiento (ruido en cucheta < 70 dB(A)); tuberías y aguas negras | Cálculo propio | sin grupo electrógeno |
+| Operación | Distancias de Bahía Blanca estimadas (sin carta del SHN); decisión de proyecto sobre el traslado a la Recalada (≈ 398–420 MN [EST], ahora 109–115 % del combustible útil con 11,77 L/MN: escala en Quequén o Mar del Plata; ni siquiera el tanque geométrico de 4 610 L alcanza); estadística de olas y corrientes de Bahía Blanca; puerto de asiento (Puerto Rosales o Ing. White) | 1.2.2 | – |
 | Fuentes [EST] | Rangos de CP, CM, CWP y LCB de Series 62, Compton, Blount–Fox, Larsson–Eliasson; KG/D (Watson/Parsons); permeabilidades (HSC, SOLAS II-1); Adkins–Liebeck y Keller (propulsión); sfoc a carga parcial (×1,05 [EST]); criterio de trimado ±1 % Lw | 2.5, 2.8.3, 2.11 | por verificar |
-Valores no cerrados: contraste con Series 62 o Mercier a 12–16 kn, fichas reales de reductor, motor y ηG, η_o (0,55–0,65), descenso de 0,38 m, cobertura de hélice y ψ (C2), GMt y estabilidad (C1), estructura y casco de 12,5 t (C3), evacuación real y seguridad (C4), electricidad (C5).
+Valores no cerrados: contraste con Series 62 o Mercier a 12–16 kn, fichas reales de reductor, motor y ηG, η_o (0,687 [REF]), descenso de 0,38 m, túnel (ventilación, huelgo, costo en R) y ψ (C2), GMt y estabilidad (C1), estructura y casco de 12,5 t (C3), evacuación real y seguridad (C4), electricidad (C5).
 
 # Referencias
 - [1] Prefectura Naval Argentina, Ordenanza 4-17 (Practicaje, lanchas de prácticos), con Agregados 1 a 4. https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf.
@@ -1284,22 +1274,22 @@ Valores no cerrados: contraste con Series 62 o Mercier a 12–16 kn, fichas real
 - [3] Fichas técnicas de fabricantes y datos de buques modelo (BWB, Damen, ZEYA, Holyhead) y consumos declarados de lanchas de prácticos. BWB Pilot 20 WP: https://bwb.ee/wp-content/uploads/2023/10/BWB-datasheet-PILOT-20-WP.pdf; BWB Pilot 22 WP: https://bwb.ee/wp-content/uploads/2023/10/BWB-datasheet-PILOT-22-WP.pdf; Damen Stan Pilot 2205: https://damen.com/vessels/high-speed-crafts/stan-pilots/stan-pilot-2205-frp; ZEYA LP: https://comexonline.com.ar/noticias/val/62670/grupo-servicios-maritimos-incorporo-la-lancha-de-practicos-zeya-lp-un-paso-adelante-en-la-innovacion-y-seguridad-maritima.html; Holyhead 15 m: https://pdf.nauticexpo.com/pdf/holyhead-marine-services/15m-pilot-boat/32852-135957.html; Metal Shark Defiant 64.
 - [4] Perfil operacional local: La Nación, qué hacen los prácticos: https://www.lanacion.com.ar/economia/que-hacen-los-practicos-y-por-que-son-fundamentales-para-el-comercio-nid04082026/; pontón Recalada: https://www.lanacion.com.ar/sociedad/ponton-recalada-la-ultima-frontera-comercial-del-rio-de-la-plata-nid2200921/; Prefectura, estacionario Recalada: https://www.argentina.gob.ar/node/174386; Decreto 405/2007 (Uruguay): https://www.impo.com.uy/bases/decretos-reglamento/405-2007; Puerto Rosales: https://nabsa.com.ar/ports/bahia-blanca.html; Bahía Blanca (distancias): https://www.findaport.com/port-of-bahia-blanca; oleaje del Río de la Plata exterior (INA): https://www.ina.gob.ar/ifrh-2014/Eje4/4.25.pdf
 - [5] Métodos de proyecto: Savitsky, D., Hydrodynamic design of planing hulls, Marine Technology 1(1), SNAME, 1964; Savitsky y Brown, Marine Technology 13(4), 1976, https://trid.trb.org/View/44038; Radojčić et al., FME Transactions 54(2), 2026, https://simlab.mas.bg.ac.rs/_media/istrazivanje/fme/vol54/2/8_d._radojcic_et_al.pdf; Watson/Parsons y Larsson–Eliasson (bibliográficos, no verificados).
-- [6] Motores: Scania DI13: https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/smm-2024/scania-marine-power-solutions-product-range.pdf; Scania DI13 304M: https://scania.com/content/dam/scanianoe/market/us/experience-scania/news-and-events/DI13304M_662kW.PDF; Volvo Penta D16MH (fichas BWB).
+- [6] Motores: fichas de fabricantes y, para la v14, fichas de motores marinos de alta velocidad de 500–650 kW, reductores con ángulo (ZF, Twin Disc, Reintjes) y dimensiones e inclinación admisible de motores y reductores (Volvo Penta D16 MH 551 kW a 1 900 rpm; ZF 2050 A, i 2,467, 10°, 350 kg). Scania DI13 (clase usada en v13): https://www.scania.com/content/dam/group/press-and-media/exhibitions---events/smm-2024/scania-marine-power-solutions-product-range.pdf; Scania DI13 304M: https://scania.com/content/dam/scanianoe/market/us/experience-scania/news-and-events/DI13304M_662kW.PDF; Volvo Penta D16MH (fichas BWB).
 - [7] Métodos de ampliación: Varda et al., SORTA 2012 (Mercier–Savitsky, Lahtiharju): https://core.ac.uk/download/34008607.pdf; Grubišić y Begović (predicción de rosca); masa por persona de 75 kg (MGN 347, MCA).
 - [8] Pantocarène / Hart Marine, ORC 181.P-sr, plano de arreglo general N° 2M71003-PL01.
 - [9] Hart Marine, ORC 156.P-se, plano de arreglo general; modelo descartado (Lw < 16 m).
 - [10] Cheoy Lee Shipyards, 15 m Pilot Launch; modelo descartado (Lw < 16 m).
 - [11] Planilla de lanchas de prácticos de partida (Datos_Proyecto_Final.xlsx); no se usan las columnas de combustible ni de autonomía.
-- [12] Programas de cálculo propios en Python (no se utilizaron Maxsurf ni AutoCAD): modelo del casco y tanques (`casco.py`, `c04_cierre_trim.py`), selección de modelos (`seleccion_modelos.py`), cierre v13 de pesos, potencia y combustible (`cierre_v13.py`), circulación (`c06_circulacion.py`) y cifras de este informe (`calc_c0_v13.py`).
-- [13] Salidas de los programas anteriores: `valores_finales_C0.md`, `cierre_v13.txt` y `verificaciones_c04.csv`; verificación independiente con un segundo cálculo.
+- [12] Programas de cálculo propios en Python (no se utilizaron Maxsurf ni AutoCAD): modelo del casco y tanques (`casco.py`, `c04_cierre_trim.py`), selección de modelos (`seleccion_modelos.py`), cierre v14 de pesos, potencia y combustible (`a4_174_pesos_condiciones_v14.py`), casco con túnel de hélice (`c0_v14.py`), circulación (`c06_circulacion.py`) y cifras de este informe (`calc_c0_v14.py`).
+- [13] Salidas de los programas anteriores: `valores_finales_C0.md`, `a4_174.txt` y `verificaciones_c04.csv`; verificación independiente con un segundo cálculo.
 - [14] Serie NTUA de doble pantoque: Grigoropoulos, G. y Loukakis, T., resistencia de la serie sistemática (1999, SNAME Trans. 110, 2002; olas regulares, 2010).
 - [15] Normas usadas solo por analogía (extractos verificados): HSC Code 2000 cap. 4.7 (escape); SOLAS II-2/13; ISO 14122-3 (solo 600 ≤ g + 2h ≤ 660 mm verificado), ISO 9094 e ISO 15085 (parcial). Ordenanzas 3-19 y 3-02 de la PNA y Workboat Code: no pudieron leerse.
 - [16] Túnel y huelgos de hélice: Blount, Design of Propeller Tunnels for High-Speed Craft (leído con figuras 1 y 3); Gerr, huelgos de hélice y túneles (texto no accesible: solo los huelgos de una captura, sin verificar el texto); huelgos de otros fabricantes (no verificados); Borda (1982, túnel de 40 % D, DTNSRDC) y Ellis y Alder (1977, túnel profundo, DTNSRDC), solo como cota cualitativa.
-- [17] Auditoría de la regla R² ≥ 0,8: `c0_regresiones.json` y cierre v13 (`cierre_v13/`).
+- [17] Auditoría de la regla R² ≥ 0,8: `c0_regresiones.json` y cierre v14 (`cierre_v14/`).
 
 
 # Anexo A. Tabla de offsets (resumida)
-Offsets del casco v13 (astilla de proa P1 y p_c 1,3) cada cuatro cuadernas (cada 2 m). Semimangas a estribor y alturas desde la línea base, en metros; la tabla completa (cuadernas #0 a #41 cada 0,5 m, semimangas a z = 0 a 3,5 m cada 0,25 m) está en `modelo/casco/offsets_semimangas.csv` y en formato largo en `offsets_puntos.csv` (copias de `salida_c03/`).
+Offsets del casco v14 (astilla de proa P1 y p_c 1,3; idénticos a los de v13: el túnel es un vacío local) cada cuatro cuadernas (cada 2 m). Semimangas a estribor y alturas desde la línea base, en metros; la tabla completa (cuadernas #0 a #41 cada 0,5 m, semimangas a z = 0 a 3,5 m cada 0,25 m) está en `modelo/casco/offsets_semimangas.csv` y en formato largo en `offsets_puntos.csv` (copias de `salida_c03/`).
 TABLA|Offsets resumidos (cuaderna #0 = Ppp; #39 = Ppr)
 | Cuaderna | x [m] | z quilla [m] | y pantoque [m] | z pantoque [m] | y trancanil [m] | z trancanil [m] | z cubierta crujía [m] |
 |---|---|---|---|---|---|---|---|
@@ -1319,47 +1309,47 @@ TABLA|Offsets resumidos (cuaderna #0 = Ppp; #39 = Ppr)
 
 
 # Anexo B. Hidrostáticas
-Tabla hidrostática del casco final con astilla de proa P1 y p_c 1,3 (v13), agua de mar (ρ = 1,025), asiento 0, sin apéndices. Archivo completo cada 0,05 m (la fila T = 0,98 m, en negrita, es de `resumen_c03.txt`): `salida_c03/hidrostaticas_mar_1025.csv` (y agua dulce en `hidrostaticas_dulce_1000.csv`).
+Tabla hidrostática del casco final con astilla de proa P1 y p_c 1,3 **con el vacío de los dos túneles de hélice (v14)**, agua de mar (ρ = 1,025), asiento 0, sin apéndices. Archivo completo cada 0,05 m (la fila T = 0,98 m, en negrita, es de `resumen_c03.txt`; su KMl está interpolado): `salida_c03/hidrostaticas_mar_1025.csv` (y agua dulce en `hidrostaticas_dulce_1000.csv`; las tablas v13 sin túnel están en `hidrostaticas_*_sin_tunel.csv`). Los coeficientes de fineza (CB 0,335, CP 0,712, CM 0,471, CWP 0,726 a T = 0,98 m) corresponden al casco sin el vacío (2.5).
 
 Para T < 0,6 m la flotación pierde la popa (rocker) y Lwl < Lw. Los valores de diseño a T = 0,98 m son los de la fila exacta de la tabla (no interpolar entre 0,95 y 1,00 m); no son una condición de carga (2.1.1).
-TABLA|Hidrostáticas por calado (fila T = 0,98 m con los valores exactos de la hidrostática de referencia)
-| T [m] | ∇ [m³] | Δ [t] | LCB [m] | KB [m] | Awp [m²] | LCF [m] | KMt [m] | KMl [m] | TPC [t/cm] | MTC [t·m/cm] | CB | CP | CM | CWP |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0,30 | 1,83 | 1,87 | 10,095 | 0,218 | 16,0 | 9,429 | 1,324 | 116,8 | 0,164 | 0,112 | 0,239 | 0,606 | 0,395 | 0,630 |
-| 0,40 | 3,88 | 3,98 | 9,547 | 0,290 | 25,1 | 8,794 | 1,825 | 111,5 | 0,258 | 0,227 | 0,271 | 0,622 | 0,436 | 0,703 |
-| 0,50 | 6,85 | 7,03 | 9,147 | 0,360 | 34,4 | 8,490 | 2,355 | 96,2 | 0,353 | 0,345 | 0,294 | 0,645 | 0,456 | 0,739 |
-| 0,60 | 10,76 | 11,03 | 8,879 | 0,430 | 43,8 | 8,331 | 2,909 | 82,7 | 0,449 | 0,465 | 0,310 | 0,665 | 0,467 | 0,758 |
-| 0,70 | 15,61 | 16,00 | 8,695 | 0,499 | 53,2 | 8,238 | 3,475 | 72,1 | 0,546 | 0,587 | 0,322 | 0,681 | 0,473 | 0,768 |
-| 0,80 | 21,38 | 21,91 | 8,559 | 0,567 | 61,9 | 8,114 | 3,949 | 62,8 | 0,635 | 0,700 | 0,329 | 0,692 | 0,475 | 0,763 |
-| 0,90 | 27,95 | 28,65 | 8,436 | 0,634 | 69,4 | 7,958 | 4,270 | 55,2 | 0,711 | 0,802 | 0,333 | 0,701 | 0,475 | 0,743 |
-| 0,95 | 31,50 | 32,29 | 8,378 | 0,667 | 72,7 | 7,886 | 4,386 | 52,1 | 0,745 | 0,852 | 0,334 | 0,707 | 0,472 | 0,732 |
-| **0,98** | **33,71** | **34,55** | **8,345** | **0,686** | **74,5** | **7,846** | **4,441** | **50,5** | **0,764** | **0,882** | **0,335** | **0,712** | **0,471** | **0,726** |
-| 1,00 | 35,21 | 36,09 | 8,323 | 0,699 | 75,7 | 7,821 | 4,471 | 49,4 | 0,776 | 0,902 | 0,336 | 0,715 | 0,470 | 0,723 |
-| 1,10 | 43,01 | 44,08 | 8,226 | 0,763 | 79,4 | 7,814 | 4,270 | 44,0 | 0,814 | 0,977 | 0,363 | 0,734 | 0,494 | 0,736 |
-| 1,20 | 51,04 | 52,32 | 8,170 | 0,824 | 81,2 | 7,923 | 3,909 | 38,9 | 0,833 | 1,022 | 0,390 | 0,749 | 0,521 | 0,744 |
-| 1,30 | 59,26 | 60,74 | 8,143 | 0,883 | 83,1 | 8,025 | 3,657 | 35,1 | 0,852 | 1,066 | 0,413 | 0,760 | 0,543 | 0,753 |
-| 1,40 | 67,66 | 69,35 | 8,134 | 0,941 | 84,9 | 8,122 | 3,479 | 32,1 | 0,871 | 1,108 | 0,433 | 0,770 | 0,563 | 0,762 |
-
+TABLA|Hidrostáticas por calado con túnel (fila T = 0,98 m con los valores exactos de la hidrostática de referencia)
+| T [m] | ∇ [m³] | Δ [t] | LCB [m] | KB [m] | Awp [m²] | LCF [m] | KMt [m] | KMl [m] | TPC [t/cm] | MTC [t·m/cm] | ∇ vacío [m³] |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0,30 | 1,83 | 1,87 | 10,095 | 0,218 | 16,0 | 9,429 | 1,324 | 116,8 | 0,165 | 0,112 | 0,000 |
+| 0,40 | 3,88 | 3,98 | 9,547 | 0,290 | 25,1 | 8,794 | 1,825 | 111,5 | 0,257 | 0,227 | 0,000 |
+| 0,50 | 6,84 | 7,01 | 9,161 | 0,360 | 34,4 | 8,490 | 2,359 | 96,4 | 0,347 | 0,345 | 0,013 |
+| 0,60 | 10,63 | 10,90 | 8,966 | 0,429 | 43,8 | 8,331 | 2,937 | 83,7 | 0,431 | 0,465 | 0,129 |
+| 0,70 | 15,28 | 15,66 | 8,853 | 0,496 | 53,2 | 8,238 | 3,537 | 73,6 | 0,524 | 0,587 | 0,331 |
+| 0,80 | 20,95 | 21,47 | 8,707 | 0,566 | 61,9 | 8,114 | 4,017 | 64,1 | 0,634 | 0,700 | 0,429 |
+| 0,90 | 27,52 | 28,21 | 8,547 | 0,634 | 69,4 | 7,958 | 4,327 | 56,1 | 0,711 | 0,802 | 0,429 |
+| 0,95 | 31,07 | 31,85 | 8,476 | 0,667 | 72,7 | 7,886 | 4,438 | 52,8 | 0,745 | 0,852 | 0,429 |
+| **0,98** | **33,28** | **34,11** | **8,435** | **0,687** | **74,5** | **7,846** | **4,490** | **51,1** | **0,764** | **0,882** | **0,429** |
+| 1,00 | 34,78 | 35,65 | 8,409 | 0,700 | 75,7 | 7,821 | 4,518 | 50,0 | 0,776 | 0,902 | 0,429 |
+| 1,10 | 42,58 | 43,65 | 8,296 | 0,764 | 79,4 | 7,814 | 4,307 | 44,4 | 0,814 | 0,977 | 0,429 |
+| 1,20 | 50,61 | 51,88 | 8,228 | 0,825 | 81,2 | 7,923 | 3,937 | 39,3 | 0,833 | 1,022 | 0,429 |
+| 1,30 | 58,83 | 60,30 | 8,193 | 0,885 | 83,1 | 8,025 | 3,679 | 35,4 | 0,852 | 1,066 | 0,429 |
+| 1,40 | 67,23 | 68,91 | 8,178 | 0,943 | 84,9 | 8,122 | 3,497 | 32,3 | 0,871 | 1,108 | 0,429 |
 
 
 
 # Anexo C. Reproducción de los cálculos y del informe
-Los cálculos se realizaron con programas propios en Python (no se utilizaron Maxsurf ni AutoCAD). Cálculo del casco v13 (astilla de proa P1 y p_c 1,3 en `casco_params.json`): `python3 c03_genera.py` (**no correr `c03_ajuste.py`**: tiene p_c = 1,6 fijo y pisaría `casco_params.json`); arreglo, trimado y valores finales, en este orden: `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c06_circulacion.py && python3 c04_valores_finales.py` (evacuación: `c04_evacuacion.py`, llamado por `c04_arreglo.py`).
+Los cálculos se realizaron con programas propios en Python (no se utilizaron Maxsurf ni AutoCAD). Cálculo del casco (v13 sin cambio en v14; astilla de proa P1 y p_c 1,3 en `casco_params.json`): `python3 c03_genera.py` (**no correr `c03_ajuste.py`**: tiene p_c = 1,6 fijo y pisaría `casco_params.json`); arreglo, trimado y valores finales, en este orden: `python3 c04_arreglo.py && python3 c04_cierre_trim.py && python3 c04_autonomia.py && python3 c06_circulacion.py && python3 c04_valores_finales.py` (evacuación: `c04_evacuacion.py`, llamado por `c04_arreglo.py`).
 
 Selección de modelos: `python3 seleccion_modelos.py`. Contraste NTUA: `c0_ntua_contraste.py`, `c0_ntua_aceleracion.py`, `c0_ntua_variantes.py`. Casco de referencia de partida: `c08_iges.py`, `c08_casco_ana.py`, `c08_analisis.py`, `c08_variante_proa.py` (salida en `salida_c08/`).
 
-Cierre v13 de pesos, potencia y combustible: `python3 -I cierre_v13.py` (salida en `salida/`; los cierres v11 y v12 quedan como historia). Hélice y túnel: `python3 helice_tunel.py`. Cifras de este informe recalculadas: `python3 calc_c0_v13.py` (resistencia, NTUA, Mercier–Savitsky, consumo) y `python3 figuras_c0.py` (figuras v13 de calado, coeficientes, curva R–PE y perfil de misión).
+Cierre v14 de pesos, potencia y combustible: `python3 -I a4_174_pesos_condiciones_v14.py`, luego `a4_175_helice_tunel_v14.py`, `a4_176_gz_v14.py` y `a4_177_complementos_v14.py` (salida en `salida/`; los cierres v11 a v13 quedan como historia). Geometría del túnel: `c0_v14.py` y `c2_187_tunel_geom.py`. Cifras de este informe recalculadas: `python3 calc_c0_v14.py` (resistencia, NTUA, Mercier–Savitsky, consumo) y `python3 figuras_c0.py` (figuras v14 de calado, coeficientes, curva R–PE y perfil de misión).
 
-DXF 3D de tanques: `python3 tanques_dxf_c0.py`; actualización del paquete del modelo: `python3 actualiza_modelo_c0.py`. Planos: `python3 planos_lineas.py && python3 planos_arreglo.py && python3 planos_secciones.py && python3 planos_circulacion.py` (DXF, PDF y PNG a 220 dpi, más recortes en `planos/vistas/`).
+IGES del casco v14 (con el vacío del túnel): `python3 casco/genera_iges_casco.py`; DXF 3D de tanques: `python3 tanques_dxf_c0.py`; actualización del paquete del modelo: `python3 actualiza_modelo_c0.py`. Planos: `python3 planos_lineas.py && python3 planos_arreglo.py && python3 planos_secciones.py && python3 planos_circulacion.py` (DXF, PDF y PNG a 220 dpi, más recortes en `planos/vistas/`).
 
 Informe: `python3 genera_informe_c0.py` (genera el.docx desde el.md). Paquete del modelo para Maxsurf: carpeta `modelo/` (ver `LEEME.md`).
 
 
 # Anexo D. Verificación normativa del arreglo (tabla completa)
-Tabla completa de `verificaciones_c04.csv` (copia en `modelo/arreglo/`), con los valores de diseño v13 del arreglo general, incluidas las filas de circulación CIRC (142 verificaciones: 129 cumplen, 12 con “falta dato” y 1 no cumple).
+Tabla completa de `verificaciones_c04.csv` (copia en `modelo/arreglo/`), con los valores de diseño v14 del arreglo general, incluidas las filas de circulación CIRC y las correcciones (142 verificaciones: 130 cumplen, 12 con “falta dato” y ninguna no cumple). Las filas 47 y 48 son las de v14: huelgo punta–techo del túnel y cielo del túnel bajo la flotación (reemplaza a la cobertura de hélice de v13).
 
-Se actualizó el texto de la fila 49 (combustible: 4 315 L útiles, 4 610 L geométricos) y las etiquetas “v11:” de las filas de circulación se rotulan “v13:” (el resultado es el de la corrida v13 de `c06_circulacion.py`; la etiqueta fija del programa debe corregirse). La columna “Requisito / referencia” cita el artículo de la Ordenanza 4-17 [1] y, donde esta no fija un valor, la analogía HSC Code, SOLAS II-2/13 o ISO 14122-3 [15] (V-extracto) o el criterio de proyecto [EST]; [NV] = referencia no verificada. El texto del CSV conserva la ortografía sin tildes de la fuente.
-TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo por analogía)
+La columna “Requisito / referencia” cita el artículo de la Ordenanza 4-17 [1] y, donde esta no fija un valor, la analogía HSC Code, SOLAS II-2/13 o ISO 14122-3 [15] (V-extracto) o el criterio de proyecto [EST]; [NV] = referencia no verificada. Las etiquetas “v10” de las filas de circulación son históricas; la corrida vigente es la v14 de `c06_circulacion.py` (la etiqueta fija “v11:” del script se rotula “v14:”). El texto del CSV conserva la ortografía sin tildes del archivo del cálculo.
+
+TABLA|Verificaciones del arreglo general C0 v14 (Ord. 4-17; HSC/SOLAS/ISO solo por analogía)
 | N.º | Ítem | Valor de diseño | Requisito / referencia | Estado |
 |---|---|---|---|---|
 | 1 | Butaca (ancho x prof.) | 450 x 620 mm | >= 450 x 620 (4.6.2.1) | cumple |
@@ -1380,10 +1370,10 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 16 | 2 baterias por motor | 4 baterias | 4.9.1 | cumple |
 | 17 | Mamparo de colision | x=18,0 m = 7.7 % Lw desde Ppr: 1,5 m | 0,05-0,08 Lw (0,98-1,56 m) [analogia SOLAS II-1/12, EST; sin norma PNA en esta fuente] | cumple |
 | 18 | Francobordo Ppr / cubierta continua | ver | 4.3.1.2 / 4.4.4 | cumple |
-| 19 | Cucheta CU_E: dimensiones | 2.00 x 0.75 m (colchon) | >= 1,90 x 0,70 m (criterio de proyecto; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable) | cumple |
+| 19 | Cucheta CU_E: dimensiones | 2.00 x 0.75 m (colchon) | >= 1,90 x 0,70 m (criterio de proyecto; MLC (regla A3.1) ref. 198 x 80 cm para >= 200 GT, no aplicable) | cumple |
 | 20 | Cucheta CU_E: altura libre sobre el colchon | 1.26 m | >= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA] | cumple |
 | 21 | Cucheta CU_E: cabe en el casco | semimanga interior a z=1.10: 1.99 m >= y_ext 1.30 m | semimanga interior >= borde exterior del colchon + 0,05 | cumple |
-| 22 | Cucheta CU_B: dimensiones | 2.00 x 0.75 m (colchon) | >= 1,90 x 0,70 m (criterio de proyecto; MLC A3.1 ref. 198 x 80 cm para >= 200 GT, no aplicable) | cumple |
+| 22 | Cucheta CU_B: dimensiones | 2.00 x 0.75 m (colchon) | >= 1,90 x 0,70 m (criterio de proyecto; MLC (regla A3.1) ref. 198 x 80 cm para >= 200 GT, no aplicable) | cumple |
 | 23 | Cucheta CU_B: altura libre sobre el colchon | 1.26 m | >= 0,75 m para sentarse/girar [EST, practica naval; sin norma PNA] | cumple |
 | 24 | Cucheta CU_B: cabe en el casco | semimanga interior a z=1.10: 1.99 m >= y_ext 1.30 m | semimanga interior >= borde exterior del colchon + 0,05 | cumple |
 | 25 | Alojamiento: altura libre del pasillo central (x 10,0-13,9) | 2.001 - 2.145 m | >= 1,98 m donde transitan personas (4.6.2.8, criterio extendido al alojamiento) | cumple |
@@ -1403,14 +1393,14 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 39 | Descargas: aguas grises/negras por encima de la flotacion o con valvula antirretorno | pileta -> TAG (gravedad, a 1 m, pendiente >= 10 %); inodoro y lavamanos -> TAN (gravedad); vaciado de TAG por bomba 12/24 V a traves del casco a z >= 1,60 m (0.62 m sobre la flotacion 0,98 m) con valvula antirretorno + cierre; TAN por pump-out a cubierta (conexion estanca enrasada) y bypass a mar solo > 12 MN con valvula antirretorno; sin pasacascos bajo la flotacion en E4 | MARPOL Anexo IV (aguas negras) y practica ISO 8099 como REFERENCIA [NV: texto no consultado]; Ord. 4-17 no lo trata | cumple |
 | 40 | Tanques TAD/TAG/TAN junto a sus consumidores | TAG (estribor, x 11,2-12,2) a 0.75 m de la pileta (x 12,95); TAN (babor, x 11,2-12,2) a 1.24 m del inodoro (x 13.67); TAD (estribor, bolsillo de popa x 10,3-11,1) alimenta por presion; TAD frente a TAN separados 1.10 m (pasillo) | desagues por gravedad (pendiente >= 2 %) y cortos; agua potable no comparte pared con aguas servidas | cumple |
 | 41 | Escape de cocina y toilette (evacuacion) | cocinero y usuario del toilette salen por ESC_ALOJ (pie x 12.09, a 1.26 m del anafe) o por ESC_EMERG (escotilla x 13,25-13,95, a 0.75 m del toilette): 2 vias independientes; ver CIRC R8 (cabina + 2 durmientes + cocinero + usuario + maquinista) | >= 2 vias de escape de todo local con personas (analogia 4.6.2.5-6; HSC 4.7.12); evacuacion <= 180 s (4.6.2.11) | cumple |
-| 42 | Huelgo punta de pala - casco (Gerr [16]), medido 3D al fondo en V | 0.181 m = 0.201 D (hub z 0.152; v7: 0,123 m = 0,137 D) | 0,15-0,20 D = 0,135-0,18 m (Gerr [16] via figura, texto no verificado) | cumple |
-| 43 | Inclinacion del eje eps (definicion: hub-brida vs horizontal) y psi (eje-flujo) | eps 7.79 grados (3D) / 7.85 (x-z); psi 13.83 grados (tau 4,10, planta 7.13); v7: 8,9 / 15,2 | eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia) | cumple |
+| 42 | Huelgo punta de pala - techo del TUNEL (v14; Blount [16] 2.1: d/D 3-5 %), medido 3D contra la malla modificada | 0.042 m = 0.042 D (D_t 1.080 m, d/D nominal 4 %; hub z 0.2299; sin tunel el mismo disco quedaria a 0.010 m del fondo: < 0,15 D de Gerr [16], el tunel es NECESARIO); techo +-0,010 m de tolerancia | d/D >= 3 % (0,030 m) con +-0,010 m de tolerancia constructiva: huelgo nominal >= 0,040 m (Blount [16] [NV texto]); fuera del tunel Gerr [16] 0,15-0,20 D | cumple |
+| 43 | Inclinacion del eje eps (definicion: hub-brida vs horizontal) y psi (eje-flujo) | eps 7.33 grados (3D) / 7.33 (x-z); psi 11.32 grados (tau 3.99, planta 0.00); v13: 7,79 / 13,66 (hub y 1,75 con toe-out); v7: 8,9 / 15,2 | eps lejos del 15 grados atribuido a Gerr (sin verificar en texto); psi se rotula aparte (eficiencia) | cumple |
 | 44 | Sin solapes tanques de aceite / sentinas vs equipos (TAB, BAT, CO2, motores) | solapes: ninguno | sin interferencia (se observo un solape TAC-GEN; GEN eliminado: sin grupo electrogeno) | cumple |
 | 45 | Sin solapes entre equipos de E2/E3/E4 | solapes: ninguno | sin interferencia | cumple |
-| 46 | Carter del motor dentro del casco | carter z=0.70; forro en el borde exterior del carter z=0.57 (luz 0.13 m) | fondo del carter >= forro + 0,05 m | cumple |
-| 47 | Inclinacion del eje | 7.8 grados (reductor angular; directo 11.9) | <= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente] | cumple |
-| 48 | Cobertura de helice (flotacion - punta superior) | 0.38 m = 0.42 D | >= 0,5 D deseable (C2); riesgo de ventilacion | no cumple |
-| 49 | Combustible cabe en E2 (tanque v13) | 4 315 L utiles (2 x 2 305 L geometricos = 4 610 L; neto 98 % x 0,97 factor estructural = 4 382 L); x 2,5-5,15, y 1,87-3,20, z2 1,857 | >= 4 315 L utiles (: 3 764 L necesarios = 300 MN x 1,2 x 10,46 L/MN) | cumple |
+| 46 | Carter del motor dentro del casco | carter z=0.73; forro en el borde exterior del carter z=0.57 (luz 0.16 m) | fondo del carter >= forro + 0,05 m | cumple |
+| 47 | Inclinacion del eje | 7.3 grados (reductor angular; directo 11.4) | <= ~10 grados recomendable para helice (cavitacion/flujo) [practica, sin fuente] | cumple |
+| 48 | Cobertura de helice: cielo del TUNEL bajo la flotacion (v14) | cielo z 0.770: 0.210 m bajo la flotacion estatica de diseno (T 0,98) y 0.124 m bajo la flotacion en el hub de C7 (T 0.918, asiento -5.7 cm); la helice sin tunel tendria 0.25 m = 0.25 D de cobertura (v13 0,42 D) | cielo del tunel >= 0,05 m bajo la flotacion en la peor condicion (C7) para evitar aire en el tunel; la cobertura 0,5 D de la regla de dedo [NV] no aplica con tunel (la pala trabaja dentro del tunel inundado) | cumple |
+| 49 | Combustible cabe en E2 (tanque v14) | 4 315 L utiles (2 x 2 305 L geometricos = 4 610 L; neto 98 % x 0,97 factor estructural = 4 382 L); x 2,5-5,15, y 1,87-3,20, z2 1,857 | >= 4 315 L utiles (: 4 237 L necesarios = 300 MN x 1,2 x 11,77 L/MN) | cumple |
 | 50 | ESC_SM: abertura del piso de cabina sin pisar butacas/consola/cocina/toilette | abertura x 7.95-9.95, y -0.35...0.35 (2.00 x 0.70 m); choques: ninguno | sin interferencia | cumple |
 | 51 | ESC_SM: pendiente / peldanos / g+2h | 51.3 grados (unico valor), 10 contrahuellas h=0.225 m, huella g=0.180 m, g+2h=0.630 m, ancho libre 0.60 m | 600 <= g+2h <= 660 mm (ISO 14122-3 cl. 5.1, confirmado en muestra publica); 45-75 grados = escala de peldanos; ancho >= 0,60 m [NV] | cumple |
 | 52 | ESC_SM: libre vertical sobre cada peldano | min 2.23 m sobre los 9 peldanos (hasta el cielorraso por la abertura) | >= 1,90 m (practica 1,90-2,00; ISO 14122-3 3.1.4 [valor NV]) | cumple |
@@ -1424,7 +1414,7 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 60 | ESC_SM: segunda via de E3 y separacion | ESC_SM pie x 8.15 / ESC_E3 x 5.70: 2.45 m (E3 x 5,5-10,0) | 2 medios de escape en espacios de maquinas (HSC 4.7.17 / SOLAS II-2/13.4, [15], V-extracto, solo analogia; con E3 de 4,5 m < 5 m y sin entrada de rutina bastaria 1: se adopta 2 por conservadurismo); 4-17 sin requisito | cumple |
 | 61 | ESC_SM/ESC_ALOJ: rellano compartido y separacion de aberturas | abertura SM hasta x 9.95; ALOJ desde x 10.55: 0.60 m de piso fijo (rellano) entre ambas | >= 0,40 m de rellano, no abrir ambas a la vez (procedimiento) | cumple |
 | 62 | ESC_SM/ESC_ALOJ: traba mecanica mutua de tapas y restriccion de uso de la tapa de ESC_SM | procedimiento + traba mecanica (no solo cartel): ESC_SM abierta solo sin pasajeros en cabina; ESC_SM y ESC_ALOJ nunca abiertas a la vez (cuello de esquina 0,40-0,42 m) | memoria descriptiva y plano; herraje de traba [NV: proveedor], condicion de uso | falta dato |
-| 63 | ESC_ALOJ: margen de cabeza (modelos de cuerpo) | margen del centro de la cabeza (cuerpo inclinado 0,30 m hacia el pie) 0.191 m; con cabeza de semi-ancho 0,12 m (casco): 0.071 m; con un segundo modelo (cuerpo +-0,15 m): 0.041 m | >= 0,10 m del centro (M_MIN); > 0 con cabeza de 0,12 m (v13: 0,142 -> 0,02 con casco) | cumple |
+| 63 | ESC_ALOJ: margen de cabeza (modelos de cuerpo) | margen del centro de la cabeza (cuerpo inclinado 0,30 m hacia el pie) 0.191 m; con cabeza de semi-ancho 0,12 m (casco): 0.071 m; con un segundo modelo (cuerpo +-0,15 m): 0.041 m | >= 0,10 m del centro (M_MIN); > 0 con cabeza de 0,12 m (v11: 0,142 -> 0,02 con casco) | cumple |
 | 64 | TAB vs caja de aceite sucio TAC_S: separacion en x | TAB x 2.64-3.45; TAC_S x 3.55-4.15: 0.10 m (BH1-TAB 0.64 m) | >= 0,05 m (calor, cables, acceso); huelgo TAB-BH1 >= 0,60 m (R6d) | cumple |
 | 65 | ESC_SM vs pozo de sentinas (TSL) y motores | pie x 8.15 entre motores (x 6.5-9.0, /y/>=0,55; escala /y/<=0,35); TSL x 7,2-7,8 bajo el piso z 0,70, a popa de la escala | sin interferencia | cumple |
 | 66 | ESC_EMERG: escotilla y escala vertical | abertura 0.70 x 0.70 m (0.49 m2); escala 8 peldanos cada 0.279 m, ancho 0.50, libre detras 0,15 m | >= 0,50 x 0,70 (4.6.2.6 analogia) y >= 0,25 m2 (4.6.2.5); peldanos cada 0,25-0,30 m, ancho >= 0,40 (ISO 14122-4 [NV]) | cumple |
@@ -1448,14 +1438,14 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 84 | MANT E3: motor-BH3 (frente: correas, alternador, bomba de agua, polea) | 1.00 m (BH3 x 10.0; con la variante P7 anterior quedaban 0,50 m) | >= 0,8 m frente al motor para correas/alternadores/bomba de agua [EST, 0,6-0,8 m del manual] | cumple |
 | 85 | MANT E3: lado interior del motor, tramo libre (x 6.50-8.15) | pasillo libre 1.10 m x 1.65 m de largo | >= 0,6 m de pasaje en el lado de servicio | cumple |
 | 86 | MANT E3: lado interior del motor, tramo junto a ESC_SM (x 8.15-9.00) | 0.25 m entre escala (/y/<=0.30) y motor, 0.85 m de largo (34 % del motor); ACORDADO: servicio rutinario con lado de servicio de AMBOS motores hacia crujia en el tramo libre x 6.50-8.15 (1.65 m de largo, 1.10 m entre motores) y en el frente (1.00 m a BH3); sin escala a 60 grados; pie de escala sin objetos fijos laterales | >= 0,6 m solo donde hay puesto de trabajo: la escala (pie x 8.15) es via de escape, no puesto de servicio; NINGUN punto de servicio diario en x 8.15-9.00 del flanco interior [NV: confirmar con el plano de instalacion del Volvo D16 / Scania DI13: lado de servicio y envolvente] | falta dato |
-| 87 | MANT E3: motor-casco (lado exterior) | aire 0.79 m a z=1.10 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m | : servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante] | falta dato |
-| 88 | MANT E3: tapa del motor - cara inferior de viga de cubierta | 0.21 m (tapa z 2.15; cubierta 2.45-2.46; viga 0.09) | >= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por el parche de cubierta ESC_MOT (2,2 x 1,3 m, x 5,30-7,50) [NV: lado de servicio/envolvente del fabricante] | falta dato |
+| 87 | MANT E3: motor-casco (lado exterior) | aire 0.80 m a z=1.13 y a la tapa; pero el casco a piso z 0,70 llega a y=1.79 (motor hasta 1.65): ancho de piso exterior 0.14 m | : servicio por el lado interior (crujia)/frente; el flanco exterior NO es transitable. Si el fabricante no permite el lado de servicio hacia crujia en un motor: planchada/pasarela exterior (+0,1 t [EST]) [NV: lado de servicio del fabricante] | falta dato |
+| 88 | MANT E3: tapa del motor - cara inferior de viga de cubierta | 0.18 m (tapa z 2.18; cubierta 2.45-2.46; viga 0.09) | >= 0,30 m para tapa de balancines/tapas de filtro; el fabricante pide hasta 0,5 m para retirar tapa y filtro vertical [EST]; se retira por el parche de cubierta ESC_MOT (2,2 x 1,3 m, x 5,30-7,50) [NV: lado de servicio/envolvente del fabricante] | falta dato |
 | 89 | MANT E3: extraccion del conjunto motor+reductor (2,5 m) por ESC_MOT | ventana x 5.30-7.50 (2.20 m) x 1.30 m de ancho; busqueda de trayectoria (c04_extraccion.py): no existe trayectoria (el espacio libre es 1,75 m de alto: no se puede girar) | INFORMATIVO: el monobloc NO se saca montado por una escotilla (ninguna lancha de este porte; alto libre 1,75 m impide girar); se exige el procedimiento por partes de la fila siguiente + parche; cuerpo 2,5 x 1,45 x 1,10 m [EST] | cumple |
 | 90 | MANT E3: extraccion POR PARTES (reductor aparte + motor L 1.70 m [EST]) | ventana 2.20 m vs motor 1.70 m (margen 0.25 m c/lado); ancho 1.30 vs 1.10 (margen 0.10 m c/lado); trayectoria: PASA (corrimiento hacia popa hasta x 5.55 + izado vertical) | motor solo pasa con margen >= 0,05 m por lado en el parche de 2,2 x 1,3 m (: el margen 0,08/0,10 m de la ventana anterior era escaso para un aparejo real); [NV] longitud/envolvente reales sin reductor y masas por pieza (plano del fabricante; si el motor supera 1,85 m el parche es obligatorio, no recomendado) | falta dato |
 | 91 | MANT E3: parche de cubierta abulonado sobre cada motor y cancamos de izaje | parche 2.20 x 1.30 m (x 5.30-7.50, y 0.45..1.75); limite de proa = mamparo de popa de cabina (x 7.50, cabina sobre el motor desde ahi); 2 cancamos por linea, SWL >= 2.0 t [EST] (motor DI13 ~1,3 t, [6]; reductor aparte); equipos de E2 bajo el tramo x < 5,50: ninguno; ESC_E3 (/y/<0,35) fuera del parche; +0,06 t [EST] absorbidos en el margen | parche >= 2,2 x 1,3 m abulonado y sellado, cancamos SWL >= 2 t (acordado); viga/cuaderna de BH2 desmontable en el parche y refuerzo de borde = C3 [NV]; procedimiento en C5: eje en BH2, reductor, motor, 2 pasadas | cumple |
-| 92 | MANT E3: prensaestopas de BH2 (lado E3) | eje en BH2: y 1.23, z 0.73 = 0.03 m sobre el piso de E3 (z 0,70); libre a popa del motor 1.00 m (BH2-motor), hasta el eje 0.68 m | >= 0,6 m de acceso a la prensa y al acople [EST]; sin trampa de agua bajo el piso | cumple |
-| 93 | MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x 4.50) | en E2 el eje va 0.17 m BAJO el piso (z 0.73 vs 0,90); corredor exterior libre y 1.15..1.87 = 0.72 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST] | acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica | cumple |
-| 94 | MANT E3: chumaceras / apoyos intermedios de la linea de ejes | eje de 5.29 m (brida x 6.50 -> helice x 1.30) con soporte solo en x 2,4 (P-bracket); no hay chumacera intermedia modelada | verificar vano maximo de la linea de ejes (C2) y ubicar chumacera accesible (>= 0,6 m) | falta dato |
+| 92 | MANT E3: prensaestopas de BH2 (lado E3) | eje en BH2: y 1.10, z 0.77 = 0.07 m sobre el piso de E3 (z 0,70); libre a popa del motor 1.00 m (BH2-motor), hasta el eje 0.55 m | >= 0,6 m de acceso a la prensa y al acople [EST]; sin trampa de agua bajo el piso | cumple |
+| 93 | MANT E2: prensaestopas de BH2 (lado E2) y pasacasco (x 3.66) | en E2 el eje va 0.13 m BAJO el piso (z 0.77 vs 0,90); corredor exterior libre y 1.15..1.87 = 0.72 m (BAT_E y 1,15 / tanque 1,95); registro de piso 0,60 x 0,60 m [EST] | acceso por registro de piso del corredor exterior (>= 0,6 m de pasaje); sin plano de refuerzos/piso (C3) es una reserva geometrica | cumple |
+| 94 | MANT E3: chumaceras / apoyos intermedios de la linea de ejes (v14) | eje de 5.24 m (brida x 6.50 -> hub x 1.30), un solo eje recto por banda; apoyos: arbotante x 1.88 (sobre el techo del tunel) - bocina/pasacasco x 3.66 (salida del casco) - prensaestopa en BH2 x 5.50 - brida x 6.50: luces 1.78 / 1.84 / 1.00 m (= 17 / 18 / 10 d de 0,105 m [NV]); sin chumacera intermedia en E3 (la linea queda apoyada en bocina y prensaestopa) | vano maximo de la linea de ejes por C2 (: <= ~24 d [EST]) y chumacera accesible (>= 0,6 m); el diametro del eje y la bocina se fijan en C2/C3 | falta dato |
 | 95 | MANT E3: sentinas (limpieza, achique): pozo TSL | pozo x 7.2-7.8, /y/<=0.40, bajo piso 0,70: libre en pasillo 1.10 m, 0.35 m al pie de ESC_SM (antes x 8,8-9,4 debajo de la escala); profundidad de sentina bajo piso en crujia 0.57-0.67 m | pozo accesible por registro de piso 0,60 x 0,60 m desde pasillo >= 0,6 m; sin escalas ni equipos encima; sentina >= 0,10 m para limpiar [EST] | cumple |
 | 96 | MANT E3: tuberias, valvulas y equipos fuera del pasillo central | sin plano de tuberias/valvulas (C5); reserva: corredor /y/<=0,35 libre entre BH2 y BH3 para escalas ESC_SM/ESC_E3; filtros Racor y valvulas de fondo en los costados del casco/sobre las cuadernas, no en el pasillo | pasillo 0,6 m libre de tuberias, valvulas, equipos (criterio de proyecto) | falta dato |
 | 97 | MANT E2: tanque-tanque (TF_E / TF_B) | 3.74 m (crujia libre) | >= 0,6 m entre tanques | cumple |
@@ -1469,35 +1459,35 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 105 | MANT E2: baterias (BAT_E/BAT_B): entre ellas, al mamparo y hueco | entre bancos 0.90 m; a BH2 0.30 m; hueco sobre la bateria 0.98 m | cara de servicio (corredor exterior 0.72 m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST] | cumple |
 | 106 | MANT E2: botellas de CO2 (reubicadas a x 2.7-3.5, babor): cara libre y mamparo | a BH1 0.70 m; al tanque 0.62 m; cara interior libre 1.20 m (hasta TAB), ESC_AUX2 a 0.20 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX | >= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no consultadas) | cumple |
 | 107 | MANT E4: tanques TAD/TAN/TAG: cara al pasillo y pasaje | cara a y = +-0.55 (pasillo rebajado: 1.10 m libres entre las caras de los tanques; antes la cara estaba en y 0,9: pasillo a 0,35 m del tanque) | pasaje >= 0,6 m frente a las bocas de hombre/limpieza (boca >= 0,38 x 0,50 m) en el lado del pasillo | cumple |
-| 108 | MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00) | 0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 10.3-11.1), TAN (x 11.2-12.2), TAG (x 11.2-12.2); conexiones y boca en la cara del pasillo (y = +-0.55) | ACORDADO (hueco 0,05 m aceptado solo con): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m) | cumple |
+| 108 | MANT E4: hueco sobre tanques de agua / negras / grises (tapa 0,95 - base de cucheta 1,00) | 0.05 m de hueco (no se usa la tapa); paneles desmontables 0.60 x 0.60 m en la base de cada cucheta sobre TAD (x 10.3-11.1), TAN (x 11.2-12.2), TAG (x 11.2-12.2); conexiones y boca en la cara del pasillo (y = +-0.55) | ACORDADO (hueco 0,05 m aceptado solo con las condiciones siguientes): (i) todas las conexiones y la boca en la cara del pasillo, ninguna en la tapa; (ii) panel desmontable >= 0,60 x 0,60 m (tornillos) en la base de cucheta sobre cada tanque; (iii) nota de uso: ropa de cama NO fija sobre el panel. Sin esto NO cumple (>= 0,5 m) | cumple |
 | 109 | MANT E4: separacion TAD-TAN (agua potable frente a aguas negras) y TAG-TAD (misma banda) | TAD estribor x 10.3-11.1 / TAG estribor x 11.2-12.2: 0.10 m de huelgo entre ellos (pared doble, misma banda); TAN babor x 11.2-12.2: a 1.10 m de TAD y de TAG (pasillo, y) | cada tanque con boca propia en la cara del pasillo; agua potable separada de aguas servidas (>= 0,6 m y no compartir pared) [EST, practica]; agua potable y aguas grises NO comparten pared: huelgo >= 0,05 m con pared doble [EST] | cumple |
 | 110 | MANT E4: tanque-BH3 y tanque-casco (TAN x 11.2 / hull) | TAN a 1.20 m de BH3; cara exterior = casco (0,00 m) | aislacion de BH3 e inspeccion por el pasillo; sin pasaje exterior | cumple |
 | 111 | MANT E4: extraccion de tanques de agua/servidas | tanque entero (alto ~0.84 m, seccion ~0.49 / 0.38 / 0.34 m de lado TAD/TAN/TAG [EST]) sale por la cara del pasillo con el panel de faldon (alto libre 0.64 m sobre el piso z 0.36, ancho >= 0.60 m), acostado; el panel de base de cucheta 0.60 x 0.60 da el acceso superior (conexiones, sonda) | sale acostado por el faldon: seccion del tanque + 0,05 m <= alto libre y ancho del panel (: alto ~0,84 m, sale por la cara del pasillo al incluir un panel de faldon); forma/dimensiones del tanque = [EST] (: 200/120/100 L PE rotomoldeado) | cumple |
-| 112 | MANT E1: servos de timon: entre ellos, a BH1 y al casco | entre servos 3.00 m; a BH1 0.70 m; al casco 0.25 / 0.25 m | >= 0,6 m en el lado de servicio (central y BH1) [EST]; E1 sin presencia en navegacion | cumple |
+| 112 | MANT E1: servos de timon: entre ellos, a BH1 y al casco | entre servos 1.70 m; a BH1 0.70 m; al casco 0.90 / 0.90 m | >= 0,6 m en el lado de servicio (central y BH1) [EST]; E1 sin presencia en navegacion | cumple |
 | 113 | E5: panol de proa contra el casco (p_c 1,3): esquina exterior /y/ 1,0 / z 1,0 | la esquina entra en el casco hasta x 16.35 m; chaflan de fondo desde x 16.35 (semimanga a z 1,0: 0.78 m en x 17,0; 0.50 en 17,8 >= 0,45 del pasillo central) | caja dentro del forro; chaflan desde x 16,35; pasillo central 0,90 m libre | cumple |
 | 114 | E6: caja de cadenas contra el casco (p_c 1,3), /y/ <= 0,5 a z 1,40 | semimanga interior a z 1,40: 0.516 m en x 18,6 (tramo ancho hasta 18,6); 0.38 m en x 19,0 (nicho de proa /y/ <= 0,37) | semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (el nicho sigue al casco con 0,01 m de margen) | cumple |
-| 115 | CIRC R1: embarco proa/popa -> puerta -> butaca (8 practicos, butacas ocupadas) | ancho min 0.51 m; altura min 1.95 m; v13: CUMPLE (0/4 no cumplen); v10: CUMPLE (0/4 no cumplian); butacas exteriores de fila 1 (P1, P4) por el huelgo de 0,50 m; embarcar primero los exteriores | >= 0,70 m pasillos (= puertas, 4.6.2.4; min 0,50); huelgo entre filas 0,50 m (antes 0,40); h >= 1,90 en puertas | cumple |
-| 116 | CIRC R2: tripulantes puesto <-> cubierta de embarco (ida y vuelta) | ancho min 0.7 m; altura min 1.95 m; v13: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian) | >= 0,70 m (4.4.2.3 / 4.6.2.4), h >= 1,90 m | cumple |
-| 117 | CIRC R3: cubierta <-> cabina por puertas (salto de umbral 0,48-0,49 m, ambos sentidos) | ancho min 0.72 m; altura min 1.95 m; v13: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian); un solo paso de 0,49 m: riesgo de caida con equipo (agarraderas y antideslizante; alternativa: estribo abatible de 0,25 m en cada puerta, solo en puerto) | umbral >= 450 mm (4.5); sin escalon en cubierta de circulacion (4.4.2.1); agarraderas (4.4.2.2) | cumple |
-| 118 | CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados; abertura x 10,55-12,15) | ancho min 0.51 m; altura min 2.0 m; v13: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian); R4 = 0,51 m es el minimo de los 8 practicos (P5/P8; P1-P4, P6, P7: 0,64-0,72); los tripulantes T1-T3 llegan al rellano con 0,40-0,42 m por la esquina de las butacas (misma esquina que R11c): pasan de perfil, uso excepcional (cocinero, usuario del toilette, durmientes); acceso a cuchetas por la cabecera con 2 peldanos abatibles de 0,25 m (franjas junto a la escalera 0,35 m E / 0,15 m B) | ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada | cumple |
-| 119 | CIRC R5a: toilette BAJO CUBIERTA (E4): rellano de ESC_ALOJ -> escala -> pasillo -> toilette (puerta plegable 0,60 m; solado z 0,52) | ancho min 1.11 m; altura min 1.94 m; v13: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); frente libre al inodoro 0,79 m; altura libre 1,92-1,99 m (local de uso eventual); el tramo butaca -> rellano es R4 | >= 0,60 m (puerta 4.5; pasillo E4 1,10 m); frente libre al inodoro >= 0,50 m (4.6.2.4) | cumple |
-| 120 | CIRC R5b: cocina BAJO CUBIERTA (E4): rellano -> escala -> pasillo -> anafe/pileta/heladera | ancho min 0.88 m; altura min 2.07 m; v13: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/0 no cumplian); cocinero de pie en el pasillo (mesada a estribor, y 0,55-1,05) | >= 0,60 m | cumple |
-| 121 | CIRC R5c: paso al pie de ESC_EMERG con el cocinero trabajando en el anafe | ancho min 1.11 m; altura min 2.07 m; v13: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/0 no cumplian); paso libre 0,80 m | >= 0,60 m | cumple |
-| 122 | CIRC R6a: cabina -> sala de maquinas por ESC_SM (51,3 grados; 10 x 0,225 m; g+2h 0,63) | ancho min 0.8 m; altura min 1.66 m; v13: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | ancho >= 0,60; 600 <= g+2h <= 660 mm (analogia); E3: h 1,66 m (marcha agachada, justificado) | cumple |
-| 123 | CIRC R6b: cubierta de popa -> sala de maquinas por ESC_E3 (escotilla 0,70 x 0,70) | ancho min 1.11 m; altura min 1.66 m; v13: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | ancho >= 0,60; 2 medios de escape de E3 (HSC 4.7.17, analogia) | cumple |
-| 124 | CIRC R6c: inspeccion E3 (reductor, cara interior, prensaestopas, TSL; frente de motores con ESC_SM rebatida en puerto; cara exterior) | ancho min 0.85 m; altura min 1.66 m; v13: CUMPLE (2/10 no cumplen; 2 aceptada(s) con justificacion); v10: NO CUMPLE (2/8 no cumplian); frente de motores solo con ESC_SM REBATIDA (servicio en puerto); cara exterior de motores sin acceso (aceptada) | >= 0,60 m en espacios sin dotacion (HSC 4.7.13, analogia) [EST] | falta dato |
-| 125 | CIRC R6d: inspeccion E2 (bocas de hombre de TF, tableros, CO2, aceite, baterias, prensaestopas BH2) | ancho min 0.61 m; altura min 1.48 m; v13: CUMPLE (0/9 no cumplen); v10: NO CUMPLE (5/9 no cumplian); v13: TAB/CO2 corridos, ESC_AUX a x 5,30 | >= 0,60 m (HSC 4.7.13 analogia) [EST] | cumple |
-| 126 | CIRC R6e: inspeccion E1 (servos de timon) desde ESC_POP | ancho min 0.7 m; altura min 1.43 m; v13: CUMPLE (0/2 no cumplen); v10: NO CUMPLE (1/2 no cumplian); ESC_POP a x 1,2 (v10 1,3) | >= 0,60 m [EST]; E1 solo en puerto | cumple |
-| 127 | CIRC R7: pasillos laterales de cubierta proa-popa, ambas bandas (hoja de puerta abatida 180 grados) | ancho min 1.19 m; v13: CUMPLE (0/2 no cumplen); v10: CUMPLE (0/2 no cumplian); con la hoja a 90 grados quedarian 0,53 m: retencion obligatoria | >= 0,70 m (4.4.2.3); pasamanos >= 0,90 m y <= 1,5 m del trancanil (4.4.3) | cumple |
-| 128 | CIRC R7b: area de embarco proa/popa libre y puesto de reunion | ancho min 1.95 m; v13: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian) | >= 0,70 m libres (4.4.2.3); 0,35 m2/persona (4.6.2.10) | cumple |
-| 129 | CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2) | ancho min 0.7 m; altura min 1.95 m; v13: CUMPLE (0/2 no cumplen); v10: CUMPLE (0/2 no cumplian); interior: asidero en cielorraso y asas en respaldos (propuesta < 0,02 t) | ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (HSC 4.4.5, analogia) | cumple |
-| 130 | CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60) | ancho min 0.62 m; altura min 1.53 m; v13: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v13: estiba en 3 modulos con pozo bajo ESC_PP (v10: la escala aterrizaba dentro de la caja de estiba) | ancho >= 0,60 m [EST] | cumple |
-| 131 | CIRC R10b: fondeo/amarre en proa (estacion junto al molinete) | ancho min 1.21 m; v13: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | >= 0,70 m (4.4.2.3) | cumple |
-| 132 | CIRC R10c: inspeccion de caja de cadenas E6 | ancho min 1.21 m; v13: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v13: ESC_CAD 0,60 x 0,60 en x 18,35-18,95 | BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1) | cumple |
-| 133 | CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil | ancho min 1.15 m; v13: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v13: techo desde x 7,50 (sin salto) | salto escala-techo <= 0,15 m; ancho >= 0,60 | cumple |
-| 134 | CIRC R10e: techo: S_TECHO y mastil (mastil a x 8,30; brazola x 8,75-9,45) | ancho min 1.2 m; v13: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v13: mastil 0,30 m a popa de la brazola | sin solape mastil-brazola; ancho >= 0,50 | cumple |
-| 135 | CIRC R11: tapas de piso ABIERTAS en puerto: rellano compartido ESC_SM/ESC_ALOJ >= 0,60 m y ruta de servicio por cubierta | ancho min 0.42 m; altura min 1.95 m; v13: CUMPLE (3/5 no cumplen; 3 aceptada(s) con justificacion); v10: CUMPLE (0/0 no cumplian); con ESC_SM abierta la cabina queda partida: tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); ESC_ALOJ pasada 0,15 m a proa: rellano 0,60 m | >= 0,60 m (mantenimiento con tapa abierta) [EST] | falta dato |
-| 136 | CIRC R12: E4: bocas de tanques (TAN/TAG en el extremo de proa de la cara de pasillo, TAD en el bolsillo de popa) y acceso a cuchetas por la cabecera | ancho min 0.38 m; altura min 2.01 m; v13: CUMPLE (1/3 no cumplen; 1 aceptada(s) con justificacion); v10: CUMPLE (0/0 no cumplian): TAG a estribor junto a la cocina (x 11,2-12,2), TAD al bolsillo de popa de estribor (franja 0,35 m, aceptada con justificacion), TAN sin cambio | >= 0,60 m [EST] (: boca 0,40 x 0,55 en cara de pasillo); cuchetas por la cabecera | falta dato |
+| 115 | CIRC R1: embarco proa/popa -> puerta -> butaca (8 practicos, butacas ocupadas) | ancho min 0.51 m; altura min 1.95 m; v14: CUMPLE (0/4 no cumplen); v10: CUMPLE (0/4 no cumplian); butacas exteriores de fila 1 (P1, P4) por el huelgo de 0,50 m; embarcar primero los exteriores | >= 0,70 m pasillos (= puertas, 4.6.2.4; min 0,50); huelgo entre filas 0,50 m (antes 0,40); h >= 1,90 en puertas | cumple |
+| 116 | CIRC R2: tripulantes puesto <-> cubierta de embarco (ida y vuelta) | ancho min 0.7 m; altura min 1.95 m; v14: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian) | >= 0,70 m (4.4.2.3 / 4.6.2.4), h >= 1,90 m | cumple |
+| 117 | CIRC R3: cubierta <-> cabina por puertas (salto de umbral 0,48-0,49 m, ambos sentidos) | ancho min 0.72 m; altura min 1.95 m; v14: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian); un solo paso de 0,49 m: riesgo de caida con equipo (agarraderas y antideslizante; alternativa: estribo abatible de 0,25 m en cada puerta, solo en puerto) | umbral >= 450 mm (4.5); sin escalon en cubierta de circulacion (4.4.2.1); agarraderas (4.4.2.2) | cumple |
+| 118 | CIRC R4: cabina <-> alojamiento por ESC_ALOJ (59,3 grados; 11 x 0,235 m; g+2h 0,611; ancho 0,60; pasamanos ambos lados; abertura x 10,55-12,15) | ancho min 0.51 m; altura min 2.0 m; v14: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian); R4 = 0,51 m es el minimo de los 8 practicos (P5/P8; P1-P4, P6, P7: 0,64-0,72); los tripulantes T1-T3 llegan al rellano con 0,40-0,42 m por la esquina de las butacas (misma esquina que R11c): pasan de perfil, uso excepcional (cocinero, usuario del toilette, durmientes); acceso a cuchetas por la cabecera con 2 peldanos abatibles de 0,25 m (franjas junto a la escalera 0,35 m E / 0,15 m B) | ancho >= 0,60; 600 <= g+2h <= 660 mm (ISO 14122-3 cl.5.1 analogia); pendiente 45-75 grados = escala inclinada | cumple |
+| 119 | CIRC R5a: toilette BAJO CUBIERTA (E4): rellano de ESC_ALOJ -> escala -> pasillo -> toilette (puerta plegable 0,60 m; solado z 0,52) | ancho min 1.11 m; altura min 1.94 m; v14: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); frente libre al inodoro 0,79 m; altura libre 1,92-1,99 m (local de uso eventual); el tramo butaca -> rellano es R4 | >= 0,60 m (puerta 4.5; pasillo E4 1,10 m); frente libre al inodoro >= 0,50 m (4.6.2.4) | cumple |
+| 120 | CIRC R5b: cocina BAJO CUBIERTA (E4): rellano -> escala -> pasillo -> anafe/pileta/heladera | ancho min 0.88 m; altura min 2.07 m; v14: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/0 no cumplian); cocinero de pie en el pasillo (mesada a estribor, y 0,55-1,05) | >= 0,60 m | cumple |
+| 121 | CIRC R5c: paso al pie de ESC_EMERG con el cocinero trabajando en el anafe | ancho min 1.11 m; altura min 2.07 m; v14: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/0 no cumplian); paso libre 0,80 m | >= 0,60 m | cumple |
+| 122 | CIRC R6a: cabina -> sala de maquinas por ESC_SM (51,3 grados; 10 x 0,225 m; g+2h 0,63) | ancho min 0.8 m; altura min 1.66 m; v14: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | ancho >= 0,60; 600 <= g+2h <= 660 mm (analogia); E3: h 1,66 m (marcha agachada, justificado) | cumple |
+| 123 | CIRC R6b: cubierta de popa -> sala de maquinas por ESC_E3 (escotilla 0,70 x 0,70) | ancho min 1.11 m; altura min 1.66 m; v14: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | ancho >= 0,60; 2 medios de escape de E3 (HSC 4.7.17, analogia) | cumple |
+| 124 | CIRC R6c: inspeccion E3 (reductor, cara interior, prensaestopas, TSL; frente de motores con ESC_SM rebatida en puerto; cara exterior) | ancho min 0.85 m; altura min 1.66 m; v14: CUMPLE (2/10 no cumplen; 2 aceptada(s) con justificacion); v10: NO CUMPLE (2/8 no cumplian); frente de motores solo con ESC_SM REBATIDA (servicio en puerto); cara exterior de motores sin acceso (aceptada) | >= 0,60 m en espacios sin dotacion (HSC 4.7.13, analogia) [EST] | falta dato |
+| 125 | CIRC R6d: inspeccion E2 (bocas de hombre de TF, tableros, CO2, aceite, baterias, prensaestopas BH2) | ancho min 0.61 m; altura min 1.48 m; v14: CUMPLE (0/9 no cumplen); v10: NO CUMPLE (5/9 no cumplian); v14: TAB/CO2 corridos, ESC_AUX a x 5,30 | >= 0,60 m (HSC 4.7.13 analogia) [EST] | cumple |
+| 126 | CIRC R6e: inspeccion E1 (servos de timon) desde ESC_POP | ancho min 0.7 m; altura min 1.43 m; v14: CUMPLE (0/2 no cumplen); v10: CUMPLE (0/0 no cumplian); ESC_POP a x 1,2 (v10 1,3) | >= 0,60 m [EST]; E1 solo en puerto | cumple |
+| 127 | CIRC R7: pasillos laterales de cubierta proa-popa, ambas bandas (hoja de puerta abatida 180 grados) | ancho min 1.19 m; v14: CUMPLE (0/2 no cumplen); v10: CUMPLE (0/2 no cumplian); con la hoja a 90 grados quedarian 0,53 m: retencion obligatoria | >= 0,70 m (4.4.2.3); pasamanos >= 0,90 m y <= 1,5 m del trancanil (4.4.3) | cumple |
+| 128 | CIRC R7b: area de embarco proa/popa libre y puesto de reunion | ancho min 1.95 m; v14: CUMPLE (0/3 no cumplen); v10: CUMPLE (0/3 no cumplian) | >= 0,70 m libres (4.4.2.3); 0,35 m2/persona (4.6.2.10) | cumple |
+| 129 | CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2) | ancho min 0.7 m; altura min 1.95 m; v14: CUMPLE (0/2 no cumplen); v10: CUMPLE (0/2 no cumplian); interior: asidero en cielorraso y asas en respaldos (propuesta < 0,02 t) | ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (HSC 4.4.5, analogia) | cumple |
+| 130 | CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60) | ancho min 0.62 m; altura min 1.53 m; v14: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v14: estiba en 3 modulos con pozo bajo ESC_PP (v10: la escala aterrizaba dentro de la caja de estiba) | ancho >= 0,60 m [EST] | cumple |
+| 131 | CIRC R10b: fondeo/amarre en proa (estacion junto al molinete) | ancho min 1.21 m; v14: CUMPLE (0/1 no cumplen); v10: CUMPLE (0/1 no cumplian) | >= 0,70 m (4.4.2.3) | cumple |
+| 132 | CIRC R10c: inspeccion de caja de cadenas E6 | ancho min 1.21 m; v14: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v14: ESC_CAD 0,60 x 0,60 en x 18,35-18,95 | BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1) | cumple |
+| 133 | CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil | ancho min 1.15 m; v14: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v14: techo desde x 7,50 (sin salto) | salto escala-techo <= 0,15 m; ancho >= 0,60 | cumple |
+| 134 | CIRC R10e: techo: S_TECHO y mastil (mastil a x 8,30; brazola x 8,75-9,45) | ancho min 1.2 m; v14: CUMPLE (0/1 no cumplen); v10: NO CUMPLE (1/1 no cumplian); v14: mastil 0,30 m a popa de la brazola | sin solape mastil-brazola; ancho >= 0,50 | cumple |
+| 135 | CIRC R11: tapas de piso ABIERTAS en puerto: rellano compartido ESC_SM/ESC_ALOJ >= 0,60 m y ruta de servicio por cubierta | ancho min 0.42 m; altura min 1.95 m; v14: CUMPLE (3/5 no cumplen; 3 aceptada(s) con justificacion); v10: CUMPLE (0/0 no cumplian); con ESC_SM abierta la cabina queda partida: tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); ESC_ALOJ pasada 0,15 m a proa: rellano 0,60 m | >= 0,60 m (mantenimiento con tapa abierta) [EST] | falta dato |
+| 136 | CIRC R12: E4: bocas de tanques (TAN/TAG en el extremo de proa de la cara de pasillo, TAD en el bolsillo de popa) y acceso a cuchetas por la cabecera | ancho min 0.38 m; altura min 2.01 m; v14: CUMPLE (1/3 no cumplen; 1 aceptada(s) con justificacion); v10: CUMPLE (0/0 no cumplian): TAG a estribor junto a la cocina (x 11,2-12,2), TAD al bolsillo de popa de estribor (franja 0,35 m, aceptada con justificacion), TAN sin cambio | >= 0,60 m [EST] (: boca 0,40 x 0,55 en cara de pasillo); cuchetas por la cabecera | falta dato |
 | 137 | CIRC giros: diametro libre del mayor circulo en los giros de R1-R5 (P60) | 77 giros: D min 0.50 m, max 1.59 m; 31 con D < 0,90 m (pasillo central 0,70 m = puertas: el giro se hace en el vestibulo de popa 0,90 m, en el pasillo transversal 0,71 m o de perfil) | D >= 0,90 m deseable en giros (criterio de proyecto); 0,50 m = hombros (4.6.2.4) | falta dato |
 | 138 | CIRC R8 evacuacion (central): cabina + 2 durmientes + cocinero + usuario del toilette + maquinista -> puesto de reunion con A* real | T max 125 s (CU_E); solo cabina (11 personas) 70 s; limite 180 s (4.6.2.11): margen 55 s; ventanas de escape pasan P50 True / P60 True | <= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s y bajada de cucheta +2/+4 s, tapa ESC_EMERG 5/10 s, v 0,3 m/s escala vertical] | cumple |
 | 139 | CIRC R8 evacuacion (pesimista): cabina + 2 durmientes + cocinero + usuario del toilette + maquinista -> puesto de reunion con A* real | T max 175 s (CU_E); solo cabina (11 personas) 122 s; limite 180 s (4.6.2.11): margen 5 s; ventanas de escape pasan P50 True / P60 True | <= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s y bajada de cucheta +2/+4 s, tapa ESC_EMERG 5/10 s, v 0,3 m/s escala vertical] | cumple |
@@ -1505,27 +1495,74 @@ TABLA|Verificaciones del arreglo general C0 v13 (Ord. 4-17; HSC/SOLAS/ISO solo p
 | 141 | CIRC R8 evacuacion (pesim_bloqueo_babor): cabina + 2 durmientes + cocinero + usuario del toilette + maquinista -> puesto de reunion con A* real | T max 175 s (CU_E); solo cabina (11 personas) 122 s; limite 180 s (4.6.2.11): margen 5 s; ventanas de escape pasan P50 True / P60 True | <= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s y bajada de cucheta +2/+4 s, tapa ESC_EMERG 5/10 s, v 0,3 m/s escala vertical] | cumple |
 | 142 | CIRC R8 evacuacion (pesim_bloqueo_lat_E): cabina + 2 durmientes + cocinero + usuario del toilette + maquinista -> puesto de reunion con A* real | T max 175 s (CU_E); solo cabina (11 personas) 122 s; limite 180 s (4.6.2.11): margen 5 s; ventanas de escape pasan P50 True / P60 True | <= 180 s (4.6.2.11 / Agregado 4) [EST: durmientes t_reac +60 s y bajada de cucheta +2/+4 s, tapa ESC_EMERG 5/10 s, v 0,3 m/s escala vertical] | cumple |
 
-PAGEBREAK
-
 
 # Anexo E. Evolución del diseño: valores de versiones previas del cálculo
-Los valores de esta tabla **no están vigentes**: corresponden a cierres anteriores del cálculo y se conservan para trazabilidad de la evolución del proyecto, que avanzó por iteraciones entre el arreglo y las formas, por un lado, y los pesos, la potencia y los tanques, por otro (en v10 se incorporó el escantillonado del casco de aluminio; en v11, la prueba de circulación; en v12, la habilitación bajo cubierta; en v13, el casillaje de 1,4 t, el fondeo a x 16,0 y p_c 1,3). Los valores vigentes son los de la sección 2.1.1 (v13, última columna, única tabla vigente).
-TABLA|Evolución de los valores canónicos (v7 a v12 superados; v13 vigente)
-| Magnitud | v7 | v9 | v10 | v11 | v12 | v13 (vigente) |
-|---|---|---|---|---|---|---|
-| Δ plena carga | 36,08 t | 36,60 t | 34,49 t | 34,58 t | 34,67 t | 32,91 t |
-| Casco de aluminio | 14,33 t (K·Lw·B·D, regresión de baja confianza) | 14,33 t | 12,5 t | 12,5 t | 12,5 t | 12,5 t (banda 10,9–14,3 t) |
-| Casillaje | – | – | – | 2,935 t | 2,935 t | 1,4 t |
-| Rosca / porte bruto | 30,42 t / 5,65 t | 30,80 t / 5,80 t | 28,69 t / 5,80 t | 28,78 t / 5,80 t | 28,88 t / 5,80 t | 27,11 t / 5,80 t |
-| T de diseño (Lw/2 con asiento) | 0,988 m | 0,998 m | 0,969 m | 0,970 m | 0,973 m | 0,952 m |
-| Asiento plena carga (por popa) | – | – | – | 7,0 cm | 5,5 cm | 7,3 cm |
-| Resistencia a 21 kn | 42,3 kN | 43,0 kN | 40,4 kN | 40,5 kN | 40,7 kN | 38,5 kN |
-| MCR requerida / instalada | 1 060 kW / 2 × 519 kW (1 038 kW) | 1 078 kW / 2 × 519 kW | 1 012 kW / 2 × 551 kW (1 102 kW) | 1 015 kW / 2 × 551 kW | 1 018 kW / 2 × 551 kW | 965 kW / 2 × 551 kW (1 102 kW) |
-| Consumo / combustible útil / autonomía | 11,49 L/MN (241 L/h) / 4 150 L / 361 MN | 11,68 L/MN (245 L/h) / 4 315 L / 369 MN | 10,97 L/MN (230 L/h) / 4 315 L / 393 MN | 11,00 L/MN (231 L/h) / 4 315 L / 392 MN | 11,03 L/MN (232 L/h) / 4 315 L / 391 MN | 10,46 L/MN (220 L/h) / 4 315 L / 413 MN |
-| GMt (plena carga, sin asiento) | 2,85 m | 2,85 m | 2,79 m | 2,78 m | 2,80 m | 2,60 m |
-| Eje | 9° | 7,8° | 7,8° (caja z 0,70 m) | 7,8° | 7,8° | 7,79° (ψ 13,66°) |
-| Descenso del reductor | 0,20–0,30 m [EST] | 0,30 m [EST] | 0,38 m [NV] | 0,38 m [NV] | 0,38 m [NV] | 0,38 m [NV] |
-| Cobertura de hélice | 0,35 D | 0,42 D | 0,42 D | 0,42 D | 0,42 D | 0,42 D (0,30 D en llegada) |
-| Verificaciones del arreglo | 66 (65 cumplen) | – | 101 (93 cumplen, 7 falta dato, 1 no cumple) | 131 (118 cumplen, 12 falta dato, 1 no cumple) | 140 (127 / 12 / 1) | 142 (129 / 12 / 1) |
-| Rutas de circulación probadas | – | – | 66 (con huecos: sin acceso a motores) | 79 (70 cumplen, 9 aceptadas) | 85 (76 cumplen, 9 aceptadas) | 85 (76 cumplen, 9 aceptadas) |
-El cierre v8 (Δ 36,11 t, consumo 11,52 L/MN, 360 MN) fue intermedio. El túnel de hélice de v7 se descartó en todas las versiones por la misma razón: cobertura de 0,07 D, +2 % de resistencia y 0,4–0,6 t de flotabilidad de popa con la geometría de v7. Las cifras de v12 son las del cierre previo al casillaje de 1,4 t, a p_c 1,6 y al fondeo a x 16,0; las verificaciones de v12 (140) son las 142 de v13 menos las 2 filas nuevas incorporadas en v13.
+Los valores de esta tabla, salvo la última columna, **no están vigentes**: corresponden a cierres anteriores y se conservan para trazabilidad de la evolución del proyecto. Los valores vigentes son los de la sección 2.1.1 (v14, última columna, única tabla vigente); el detalle del paso v13 → v14 está en el Anexo F.
+TABLA|Evolución de los valores canónicos (v7 a v13 superados; v14 vigente)
+| Magnitud | v7 | v9 | v10 | v11 | v12 | v13 (superada) | v14 (vigente) |
+|---|---|---|---|---|---|---|---|
+| Δ plena carga | 36,08 t | 36,60 t | 34,49 t | 34,58 t | 34,67 t | 32,91 t | 34,40 t |
+| Casco de aluminio | 14,33 t (K·Lw·B·D, regresión de baja confianza) | 14,33 t | 12,5 t | 12,5 t | 12,5 t | 12,5 t (banda 10,9–14,3 t) | 12,5 t (banda 10,9–14,3 t) |
+| Casillaje | – | – | – | 2,935 t | 2,935 t | 1,4 t | 1,4 t |
+| Rosca / porte bruto | 30,42 t / 5,65 t | 30,80 t / 5,80 t | 28,69 t / 5,80 t | 28,78 t / 5,80 t | 28,88 t / 5,80 t | 27,11 t / 5,80 t | 28,61 t / 5,80 t |
+| T de diseño (Lw/2 con asiento) | 0,988 m | 0,998 m | 0,969 m | 0,970 m | 0,973 m | 0,952 m | 0,974 m |
+| Asiento plena carga (por popa) | – | – | – | 7,0 cm | 5,5 cm | 7,3 cm | 9,9 cm |
+| Resistencia a 21 kn | 42,3 kN | 43,0 kN | 40,4 kN | 40,5 kN | 40,7 kN | 38,5 kN | 40,3 kN (40,9 kN con el túnel [EST]) |
+| MCR requerida / instalada | 1 060 kW / 2 × 519 kW (1 038 kW) | 1 078 kW / 2 × 519 kW | 1 012 kW / 2 × 551 kW (1 102 kW) | 1 015 kW / 2 × 551 kW | 1 018 kW / 2 × 551 kW | 965 kW / 2 × 551 kW (1 102 kW) | 1 118 kW / 2 × 551 kW (1 102 kW) [REF] |
+| Consumo / combustible útil / autonomía | 11,49 L/MN (241 L/h) / 4 150 L / 361 MN | 11,68 L/MN (245 L/h) / 4 315 L / 369 MN | 10,97 L/MN (230 L/h) / 4 315 L / 393 MN | 11,00 L/MN (231 L/h) / 4 315 L / 392 MN | 11,03 L/MN (232 L/h) / 4 315 L / 391 MN | 10,46 L/MN (220 L/h) / 4 315 L / 413 MN | 11,77 L/MN (247 L/h) / 4 315 L / 367 MN [REF] |
+| GMt (plena carga, sin asiento) | 2,85 m | 2,85 m | 2,79 m | 2,78 m | 2,80 m | 2,60 m | 2,71 m |
+| Eje | 9° | 7,8° | 7,8° (caja z 0,70 m) | 7,8° | 7,8° | 7,79° (ψ 13,66°) | 7,33° (ψ 11,32°; ejes paralelos; túnel d/D 4 %) |
+| Descenso del reductor | 0,20–0,30 m [EST] | 0,30 m [EST] | 0,38 m [NV] | 0,38 m [NV] | 0,38 m [NV] | 0,38 m [NV] | 0,38 m [NV] |
+| Cobertura de hélice | 0,35 D | 0,42 D | 0,42 D | 0,42 D | 0,42 D | 0,42 D (0,30 D en llegada) | cielo del túnel 0,124 m bajo C7 (hélice sin túnel: 0,25 D) |
+| Verificaciones del arreglo | 66 (65 cumplen) | – | 101 (93 cumplen, 7 falta dato, 1 no cumple) | 131 (118 cumplen, 12 falta dato, 1 no cumple) | 140 (127 / 12 / 1) | 142 (129 / 12 / 1) | 142 (130 / 12 / 0) |
+| Rutas de circulación probadas | – | – | 66 (con huecos: sin acceso a motores) | 79 (70 cumplen, 9 aceptadas) | 85 (76 cumplen, 9 aceptadas) | 85 (76 cumplen, 9 aceptadas) | 85 (76 cumplen, 9 aceptadas) |
+El cierre v8 (Δ 36,11 t, consumo 11,52 L/MN, 360 MN) fue intermedio. El túnel de hélice de v7 se descartó en todas las versiones por la misma razón: cobertura de 0,07 D, +2 % de resistencia y 0,4–0,6 t de flotabilidad de popa con la geometría de v7. Las cifras de v12 son las del cierre previo al casillaje de 1,4 t, a p_c 1,6 y al fondeo a x 16,0; las verificaciones de v12 (140) son las 142 de v13 menos las 2 filas nuevas incorporadas en v13. En la v13 se había descartado otra vez el túnel; la v14 lo adopta como parcial (Anexo F).
+
+PAGEBREAK
+
+# Anexo F. Actualización v14: qué cambió respecto de la v13 y por qué
+**Origen.** Se decidió actualizar C0 directamente con el diseño v14 (túnel parcial de hélice en el casco, ejes paralelos a crujía y motor real). Las fuentes de verdad son el registro de cambios v14 y las salidas de los cálculos de formas y de arreglo (`valores_finales_C0.md`, `arreglo_general.json`, `verificaciones_c04.csv`, circulación, offsets), junto con la verificación independiente (32 comprobaciones). Este anexo reúne en un solo lugar las cifras de la v13 (**históricas, superadas**) y su reemplazo; el resto del informe contiene solo valores v14.
+
+TABLA|Qué cambió entre la v13 (superada) y la v14 (vigente)
+| Magnitud | v13 (superada) | v14 (vigente) | Por qué |
+|---|---|---|---|
+| Hélice | D 0,90 m, Z 5, ≈ 850 rpm, centro (1,30; ±1,75; 0,152), ejes con toe-out | **D 1,00 m, Z 5, Ae/A0 0,90, P/D 1,076, 770 rpm**, centro (1,30; **±1,10**; **0,2299**), ejes **paralelos** | Reductor angular real ZF 2050 A (i 2,467, 10°) y diámetro mayor con menor carga (Keller) |
+| Túnel | no (descartado: cobertura, resistencia y trimado) | **sí, parcial**: d/D 4 % (D_t 1,08 m), p 15 %, α 12°, largo 2,99 m, rampa 1,14 m, cielo z 0,770, vacío 0,429 m³ (2 túneles), +0,161 t | Sin túnel el disco de 1,00 m con ejes en y = ±1,10 m queda a 0,010 m del fondo en V (< 0,15 D de Gerr); la alternativa sin túnel (D 0,92, Z 4, ε 9,81°) era “todo al límite” |
+| Motor + reductor | clase Scania DI13 + ZF 665: 2,958 t | **Volvo Penta D16 MH + ZF 2050 A: 4,058 t (+1,10 t)**, elevado +0,03 m | Motor real de la oferta (551 kW a 1 900 rpm) con reductor con ángulo de 10° |
+| ε / ψ | 7,79° / 13,66° (con divergencia en planta 7,13°) | **7,33° / 11,32°** (τ 3,99°; motor 2,67° proa abajo) | Ejes paralelos y hélice más alta con el túnel |
+| Salida del eje | x 4,50 m; soporte x 2,4 m | **x 3,66 m**; tramo expuesto 2,38 m; arbotante x 1,875 sobre el techo del túnel | Geometría del túnel |
+| Δ plena carga / salida / llegada | 32,91 / 32,48 / 29,24 t | **34,40 / 33,98 / 30,73 t** | +1,496 t = motor 1,10 + túnel 0,161 + hélices 0,040 + margen 0,195 |
+| Rosca / margen | 27,11 t / 3,54 t | **28,61 t / 3,73 t** | Pesos agregados antes del margen (modo SUMA) |
+| T / Tpp / Tpr / asiento | 0,952 / 0,989 / 0,915 m / +7,3 cm | **0,974 / 1,023 / 0,924 m / +9,9 cm** | Mayor Δ; el vacío del túnel corre el LCB 0,09 m a proa |
+| LCG / KG | 8,193 / 1,787 m | **8,176 / 1,768 m** | Motor real más bajo y más a popa; fondeo a x 18,2 y seguridad a x 16,0 |
+| GMt sin / con asiento | 2,60 / 2,73 m (llegada con asiento 2,32 m) | **2,71 / 2,89 m** (llegada con asiento 2,51 m) | KMt con túnel +0,049 m y KG menor |
+| R / PE a 21 kn | 38,5 kN / 416 kW | **40,3 kN / 436 kW** (con el túnel 40,9 kN / 442 kW) | +4,7 % de R por Δ; túnel +1,3 % [EST] |
+| P_B serv. / MCR requerida | 868 kW / 965 kW (η_o 0,58 supuesto); cadena de C2: 956 / 1 094 kW | **977 / 1 118 kW** (η_o 0,687 de la serie B [REF]) | Hélice calculada con serie B y Keller; MCR requerida +1,4 % sobre los 1 102 kW instalados |
+| Consumo / autonomía | 10,46 L/MN (220 L/h); 413 / 344 MN; reserva 37,6 % (C2: 11,50 L/MN, 375 / 313 MN) | **11,77 L/MN (247 L/h); 367 / 306 MN; reserva 22,3 %** [REF] | Cumple por solo +1,9 % sobre 360 MN |
+| V al 90 % de MCR (4.11) | 25,1 / 22,9 kn (η_o 0,58, obsoleto) | **23,9 / 21,8 kn** | Hélice de serie B |
+| Cobertura de hélice | 0,42 D (0,30 D en llegada): única verificación que no cumplía | **cielo del túnel 0,124 m bajo C7 (≥ 0,05 m): cumple** | Con túnel la regla de 0,5 D no aplica |
+| Verificaciones del arreglo | 142 (129 / 12 / 1) | **142 (130 / 12 / 0)** | La fila de cobertura pasa a ser cielo del túnel |
+| Equipos | fondeo móvil x 16,0; seguridad x 15,0 | fondeo móvil **x 18,2** (centro físico); seguridad **x 16,0** (alternativa 17,0 no adoptada) | Centroide del pañol E5 y de la balsa |
+| Servos de timón | y ±1,5…2,3 (timones en y ±1,75) | y ±0,85…1,65 (vástagos en y ±1,10) | Timones junto a los ejes |
+
+**Qué no cambió.** El casco (offsets, `casco_params.json`, p_c 1,3), las dimensiones principales, los tanques (4 315 L, x 2,5–5,15 m), el casillaje de 1,4 t, la habitabilidad bajo cubierta, las 85 rutas de circulación (76 cumplen, 9 aceptadas), la evacuación (125 s central, 175 s pesimista contra 180 s) y los pasillos de 0,70 m.
+
+**Reservas de la v14** (todas rotuladas en el informe): potencia, consumo y autonomía son referencia / orden de magnitud (serie B sin R² ni n informados, Keller K 0,2 como cota, penalidad del túnel [EST] ±1 % de R); la MCR requerida supera en 1,4 % a la instalada y el margen de servicio es 13,4 % (< 15 %); el huelgo punta–techo del túnel es 0,042 m con tolerancia constructiva ±0,010 m; los pesos de motor y reductor son secos [NV] y los de túnel y hélices [EST ±30 %]; no se recorrieron en v14 las bandas extremas de rosca (+10 % y +13,2 %) ni el asiento y la reserva de combustible para los cascos de 10,9 y 14,3 t.
+
+## F.1 Datos de mar (carta H-5099)
+Se dispone de la carta H-5099 con isolíneas rotuladas de altura significativa (Hs) y rosas de viento frente a Santa Cruz (imagen de partida del proyecto). **Se la usa como referencia / orden de magnitud, no como dato de diseño**: es una lectura visual de una imagen de baja resolución, sin título, leyenda, unidad, período, percentil ni fuente confirmados [NV], y no se pudo localizar la carta original (SHN) en una búsqueda web.
+
+TABLA|Lectura de la carta H-5099 y su uso en C0 [referencia / orden de magnitud; incertidumbre de lectura ±1 banda = ±0,25 m más ±10–20 km de posición]
+| Zona | Hs leído | Uso en este informe |
+|---|---|---|
+| Bahía Blanca, rada y zona costera interna | ≈ 1,0–1,25 m (podría ser 1,25–1,5 m en el límite) | Contexto del perfil operacional (1.2.2); sin período ni percentil |
+| Río de la Plata exterior (Punta Rasa–Pinamar) | ≈ 1,0–1,5 m | Coherente con la boya Waverider del INA (Hs 0,6–1,4 m en el 80 %); sugiere que la carta es un valor medio |
+| Río de la Plata interno (La Plata–Buenos Aires) | sin dato (fuera de la carta) | Sin contraste; se mantiene la limitación |
+| Plataforma (100–200 m) y borde de plataforma | 1,5–2,0 m y 2,0–2,75 m | Solo informativo |
+
+Lectura para C0: (i) el Hs 4 m (Beaufort 6) de la Ordenanza 4.3.2 queda 2,7 a 4 veces sobre los valores leídos, lo que lo sustenta como condición extrema y no como estado típico; (ii) el margen de servicio del 15 % (resistencia añadida con mar) sigue sin verificarse con una estadística de excedencia y la carta no lo sustituye; (iii) la carta no cambia ningún valor canónico de C0; para C1 se la usó solo como contexto de la limitación operativa post-avería (Hs ≤ 1,5 m). **Pendiente:** leyenda, fuente (SHN), período y percentil de la carta, y Tp y percentiles para Bahía Blanca.
+
+## F.2 Entregables actualizados
+- Planos (DXF, PDF y PNG; `planos/`): plano de líneas (túnel en perfil, planta y cuadernas), arreglo general (túnel, ejes paralelos, motor D16 MH + ZF 2050 A, hélice Ø 1,00 m, cuadros canónicos v14), cortes y pruebas de circulación (trazas A* v14); el modelo incluye el IGES del casco con el vacío del túnel verificado por relectura (desvío de secciones 0,00 mm, volumen −0,1 %; no probado en Maxsurf); el modelo incluye el IGES del casco con el vacío del túnel verificado por relectura (desvío de secciones 0,00 mm, volumen −0,1 %; no probado en Maxsurf).
+- Modelo (carpeta `modelo/`): casco 3D (con capa TUNEL), offsets, hidrostáticas con túnel, arreglo en JSON y CSV v14, tanques y condiciones de carga v14, **IGES del casco v14** (`casco/casco_C0_v14.igs`, `LEEME_IGES.md`).
+- Informe: este documento (`.md` y `.docx`) y su exportación PDF.

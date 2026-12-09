@@ -1,0 +1,5 @@
+escenario,n_cg,FD,casco_t,casilla_t,"banda_C0_10,9-14,3"
+A,2.496,uno,9.513,1.010,"fuera (bajo 10,9 t)"
+B,2.496,piso,8.915,1.010,"fuera (bajo 10,9 t)"
+C,2.679,uno,9.631,1.010,"fuera (bajo 10,9 t)"
+D,2.679,piso,9.035,1.010,"fuera (bajo 10,9 t)"

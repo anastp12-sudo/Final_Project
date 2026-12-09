@@ -1,7 +1,7 @@
 tipo,id,nombre,x_inicio_m,x_fin_m,cuaderna_ini,cuaderna_fin,z_piso_m,uso/funcion
 mamparo,BH0,Espejo (Ppp),0.0,0.0,0,0,,cierre de popa
-mamparo,BH1,Mamparo de local de servomotor/timones,2.0,2.0,4,4,,estanco
-mamparo,BH2,Mamparo de popa de sala de maquinas,5.5,5.5,11,11,,estanco (pasaje de ejes con prensaestopas)
+mamparo,BH1,Mamparo de local de servomotor/timones,2.0,2.0,4,4,,"estanco; recortado por los 2 tuneles (cielo z 0,770; techo del arco + perfiles hasta z 0,87 bajo el piso z 1,00) con pasaje de eje a z 0,32 (A3-190)"
+mamparo,BH2,Mamparo de popa de sala de maquinas,5.5,5.5,11,11,,"estanco (pasaje de ejes paralelos y +-1,10 con prensaestopas a z 0,77, v14)"
 mamparo,BH3,Mamparo de proa de sala de maquinas,10.0,10.0,20,20,,estanco + puerta/escotilla no requerida
 mamparo,BH4,Mamparo de proa del local de servicios,14.0,14.0,28,28,,estanco
 mamparo,BH5,Mamparo de colision,18.0,18.0,36,36,,"estanco, sin aberturas bajo cubierta"

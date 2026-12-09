@@ -1,0 +1,10 @@
+VERIFICACION IGES casco_C0_v14.igs (relectura con calculos/agente3/c08_iges.py): casco SIN tunel (10 superficies) + 2 superficies de tunel (vacio)
+Entidades 128 leidas: 10 (FONDO_E, FONDO_B, COSTA_E, COSTA_B, PROA_E, PROA_B, CUBIE_E, CUBIE_B, ESPEJO_E, ESPEJO_B)
+Secciones vs offsets (172 puntos, cuadernas #0-#41, offsets_puntos.csv): error max punto->superficie = 2.20 mm; max superficie->poligono offsets = 0.25 mm
+Semimangas y(z) vs offsets_semimangas.csv: n = 374, error max = 0.33 mm
+Hidrostaticas a T = 0.98 m: V_IGES = 33.708 m3 vs C0 v14 (casco sin tunel) 33.708 m3 (0.001 %); S_IGES = 82.22 m2 vs 81.96 m2 (0.317 %); Awp_IGES = 74.54 vs 74.54 m2 (0.00 %)
+Cierre: 34 aristas no degeneradas, cada una coincide con la arista de otra superficie; hueco max = 0.250 mm (ESPEJO_B arista 0)
+Casco cerrado y normales hacia afuera: V por divergencia con origen desplazado = 33.708 m3 (invariante, dif. 7.1e-15 m3)
+Tunel (vacio) vs CascoTunel.vacio_poly (c0_v14): 30 secciones por tunel; desvio max punto->poligono = 0.00 mm; V_IGES = 0.2140 / 0.2140 m3 (E / B) vs 0.2142 / 0.2142 m3 de la integral de vacio_poly (x 0.02 a 2.99 m); V de ambos = 0.428 m3 (CascoTunel.volumen_vacio T 0,98: 0.429 m3)
+Criterios: error secciones < 10 mm: CUMPLE; V y S dentro de +-1 %: CUMPLE; hueco < 1 mm: CUMPLE
+Tunel: desvio de secciones < 2 mm y V dentro de +-1 % de la integral de referencia: CUMPLE
