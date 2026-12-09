@@ -3,7 +3,7 @@ Calcula posiciones y TODAS las verificaciones (altura, separacion vertical, long
 reconcilia el mastil 8,05 / 8,15 m y genera: salida_c4s/c4_luces_verificacion.{csv,txt}, c4_luces_cuadros.csv y el plano
 salida_c4s/C4_02_luces_marcas.{dxf,png} (DXF en mm). Sin regresiones (R2 n/a): reglas, geometria y formula fisica de intensidad.
 Reproducir: python3 -I c4_luces.py   (entradas: casco.py, salida_c04/arreglo_general.json, F65/F66 de fuentes/)
-Convenciones: x desde el espejo (+proa), y + estribor, z desde la linea base. Estado: PROPUESTA (A4 revisa: C4.2.3/C4.2.6).
+Convenciones: x desde el espejo (+proa), y + estribor, z desde la linea base. Estado: A3-222: L6/L7, mastil O193,7 y cuna -2 grados ratificados con A4 (A4-209).
 [NV] = texto IMO del Anexo I no verificado literalmente (F65: 3 fuentes web concordantes, texto internacional).
 """
 import os, sys, csv, json, math, io
@@ -27,9 +27,9 @@ L_OA, B_MOLD, B_OA = 21.00, 6.00, 6.00 + 2 * 0.275      # eslora total, manga de
 ROOF = A["cubierta"]["techo"]; Z_ROOF = ROOF["z"]; X_ROOF0, X_ROOF1, Y_ROOF = ROOF["x0"], ROOF["x1"], ROOF["ymax"]
 M0 = A["cubierta"]["mastil"]                                    # mastil de C0 (JSON v14)
 XM, Z_BASE = M0["x"], M0["z_base"]                              # 8,30 ; 5,05
-Z_TOPE_JSON, Z_TOPE_ENCARGO = M0["z_tope"], 8.15                # 8,05 (JSON) ; 8,15 (encargo / decisiones A3-33 con techo 5,15)
+Z_TOPE_JSON, Z_TOPE_ENCARGO = 8.05, 8.15 # 8,05 = tope del mastil de C0 v14 ANTES de C4 (el JSON de A3-222 ya trae 9,25 = M0["z_tope"]);                # 8,05 (JSON) ; 8,15 (encargo / decisiones A3-33 con techo 5,15)
 RAIL_H = A["cubierta"]["pasamanos"]["altura"]                   # 0,90 (tambien la baranda del techo)
-D_MAST = 0.16                                                    # diametro del palo [m] [EST]
+D_MAST = 0.1937                                                   # diametro del palo [m] [EST]
 P("== C4.2 Luces y marcas (COLREG 72, Anexo I) - lancha LOA %.2f m, B %.2f m (BOA con cinton %.2f m) ==" % (L_OA, B_MOLD, B_OA))
 P("Techo (cubierta de senales) z = %.2f; mastil x = %.2f, base z = %.2f; baranda 0,90 m." % (Z_ROOF, XM, Z_BASE))
 
@@ -45,7 +45,8 @@ P("Conclusion: ninguna de las dos cotas sirve; la luz de tope de una lancha de 2
 # ------------------------------------------------------------------ 3. DEFINICION DE LUCES (PROPUESTA)
 # (id, nombre, color, alcance MN, arco deg, x, y, z, capa, fabricante candidato [NV])
 Z_L1 = 9.15; Z_L8 = 7.10; Z_L2 = 8.65; Z_L3 = 6.55; Z_SIDE = 6.30; X_SIDE = 8.00; Y_SIDE = 1.55
-X_STERN, Z_STERN, Z_TOWL = 0.40, 3.75, 4.75
+X_STERN, Z_STERN, Z_TOWL = 0.40, 4.15, 6.15      # A3-222 (A4-209): L6 3,75 -> 4,15 (el cofre de CO2, tope z 3,97, tapaba el sector de popa); L7 a 2,00 m de L6 (Anexo I 2(i))
+CUNA_DEG = -2.0                                    # A3-222 (A4-201): lamparas de L1/L8/L4/L5 inclinadas 2 grados hacia abajo (proa-abajo)
 X_ANC, Z_ANC = 12.80, Z_ROOF + 1.20
 R_TWIN = 0.30                                           # los faroles gemelos de L2/L3 estan a +-0,30 m del eje del palo (proa/popa)
 LUCES = [
@@ -103,6 +104,12 @@ chk("V12", "Transversal: luces de costado 'cerca del costado' (L >= 20 m)", "Ane
 chk("V13", "Costados separados (no combinados) para L >= 20 m", "Regla 21(c)/(e): farol combinado solo L < 20 m", "2 farolas separadas", "L4 y L5 separadas (LOA 21,00 m)", L_OA >= 20.0, "el plan C4.2.1 las dejaba 'a justificar': no se combinan")
 chk("V14", "Luz de popa: lo mas cerca de la popa practicable", "Regla 21(c)", "cerca del espejo", "x = %.2f m (0,40 m del espejo), %.2f m sobre cubierta" % (X_STERN, Z_STERN - zd(X_STERN)), True, "sin obstrucciones en el sector de 135 deg (nada a popa de x 0,40 con z > 3,0)")
 chk("V15", "Luz de remolque: sobre la luz de popa, en linea vertical", "Regla 24(a)(iii); distancia [NV Anexo I]", "sobre L6", "%.2f m sobre L6" % (Z_TOWL - Z_STERN), Z_TOWL > Z_STERN, "1,00 m [PH, NV]")
+tau = A["sala_maquinas"]["eje"]["tau_deg"]
+chk("V15b", "Separacion L6-L7 (popa-remolque) en la misma vertical", "Anexo I 2(i) [NV literal; F65]", ">= 2,00 m", "%.2f m (L6 z %.2f, L7 z %.2f; poste abatible de %.2f m s/cubierta)" % (Z_TOWL - Z_STERN, Z_STERN, Z_TOWL, Z_TOWL - zd(X_STERN)), Z_TOWL - Z_STERN >= 2.0 - 1e-9, "A3-222: antes 1,00 m [PH]")
+_co = [e for e in A["equipos"] if e["id"] == "CO2"][0]; _z_cofre = _co["z1"]
+_mar = [abs(math.degrees(math.atan2(abs(yy), xx - X_STERN))) for xx in (_co["x0"], _co["x1"]) for yy in (_co["y0"], _co["y1"])]
+chk("V14b", "Luz de popa L6 libre del cofre de CO2 (tope z %.2f, marcaciones %.1f-%.1f deg del eje de popa)" % (_z_cofre, min(_mar), max(_mar)), "Anexo I 9(a): sin obstruccion en el sector de 135 deg", "luz sobre el tope del cofre", "L6 z %.2f = %.2f m sobre el cofre" % (Z_STERN, Z_STERN - _z_cofre), Z_STERN > _z_cofre, "con z 3,75 el cofre tapaba ~10 deg del sector (A4-209)")
+chk("V19b", "Cuna de lamparas de L1/L8/L4/L5: -2 deg (proa-abajo)", "Anexo I 10: 100 % entre +-5 deg del horizonte; >= 60 % hasta +-7,5 deg", "trim dinamico + cabeceo dentro de +-5 deg", "trim dinamico %.1f deg [EST]: sin cuna margen de cabeceo %.1f deg; con cuna %.1f deg" % (tau, 5.0 - abs(tau), 5.0 - abs(tau + CUNA_DEG)), abs(tau + CUNA_DEG) <= 5.0, "A3-222 (A4-201); optica certificada [NV]")
 chk("V16", "Luz de fondeo: una sola, donde mejor se vea (L < 50 m)", "Regla 30(a)(i), (c)", "1 luz 360 deg", "x %.2f, z %.2f (%.2f m sobre cubierta)" % (X_ANC, Z_ANC, Z_ANC - zd(X_ANC)), True, "palo de fondeo en el borde de proa del techo")
 # alcance
 def I_min(D, T_l=2e-7, K=0.8):
@@ -182,7 +189,7 @@ L = Lamina("C4-02 Luces y marcas", W, H)
 ox, oz = 1.5, 12.8                                  # origen del perfil: x=0 -> ox ; z=0 -> oz
 X = lambda x: ox + x; Z = lambda z: oz + z
 L.text((0.6, H - 0.9), "PLANO C4-02  LUCES Y MARCAS (COLREG 72, Reglas 20-31 y Anexo I) - LANCHA DE PRACTICOS  LOA 21,00 m  B 6,00 m (BOA 6,55 m)", 0.38, "TEXTO", bold=True)
-L.text((0.6, H - 1.5), "Dibujo base: v14 (arreglo_general.json), x desde el espejo (+proa), z desde la linea base, cotas en metros, escala sugerida 1:50. Estado: PROPUESTA A3 (A4 revisa C4.2.3/C4.2.6). [NV] = a confirmar con el texto IMO / hoja del fabricante.", 0.17)
+L.text((0.6, H - 1.5), "Dibujo base: v14 (arreglo_general.json), x desde el espejo (+proa), z desde la linea base, cotas en metros, escala sugerida 1:50. Estado: v14 con A3-222 (L6 z 4,15; L7 z 6,15; mastil O193,7 x 5 sin riostras; lamparas con cuna de -2 grados). [NV] = a confirmar con el texto IMO / hoja del fabricante.", 0.17)
 # casco perfil
 xs = np.linspace(0, XT, 200)
 deck = [(X(x), Z(zd(x))) for x in xs]; keel = [(X(x), Z(zk(x))) for x in xs]
@@ -311,7 +318,7 @@ yB = L.tabla(xB, y0, [8.2, 9.8], filB, 0.115, 0.215)
 L.text((xB, yB - 0.55), "CUADRO 3 - DISTANCIAS VERIFICADAS (Anexo I; detalle en c4_luces_verificacion.txt)", 0.18, "TEXTO", bold=True)
 sel = [["Id", "Verificacion", "Requerido", "Adoptado", "Cumple"]]
 for v in V:
-    if v["id"] in ("V01", "V02", "V03", "V04", "V05", "V06", "V09", "V11", "V13"):
+    if v["id"] in ("V01", "V04", "V14b", "V15b", "V19b", "V05", "V06", "V09", "V11", "V13"):
         sel.append([v["id"], v["verificacion"][:46], v["requerido"][:22], v["adoptado"][:34], v["cumple"]])
 L.tabla(xB, yB - 0.75, [0.6, 7.2, 3.2, 5.8, 1.2], sel, 0.105, 0.2)
 L.save(os.path.join(OUT, "C4_02_luces_marcas"))

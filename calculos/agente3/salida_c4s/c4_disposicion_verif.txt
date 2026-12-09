@@ -2,12 +2,12 @@ C4-01 listo: 20 elementos numerados.
 
 == Verificaciones de disposicion de proa/popa ==
 Semimanga de cubierta x 18,5: 1.546 m; guias 11/12 a |y| 1,25 -> 0.30 m del borde; bitas 9/10 (x 17,6): |y| 1,0 con semimanga 1.95.
-Molinete x 19,0-19,6 (JSON: |y| <= 0,3) -> el tubo de cadena a x 18,98 queda sobre el nicho de caja (|y| <= 0,37 en x 19,0): OK; ESC_CAD x 18,35-18,95 contigua al tubo (0,03 m): [PH] revisar con A4 el refuerzo/brazola.
-Cadena 40 m Ø12 (3,7 kg/m [EST]): volumen de caja x 18,2-19,0 x 1,0 x 1,4 = 1.12 m3 (cadena ~ 0,02 m3 por 40 m con factor de estiba 3: 0.06 m3): holgado; con 110 m (7/94 NE2 1000) / 192 m (ABS) hay que re-verificar (A4).
+Molinete x 19,0-19,6 (JSON: |y| <= 0,3) -> tubo de cadena O114 en x 18,96 (caras 18,903-19,017) dentro del nicho de caja (|y| <= 0,35 hasta x 19,06: semimanga interior 0,359 m): OK; ESC_CAD x 18,20-18,80 (A3-222, A4-202): 0,103 m libres hasta la cara de popa del tubo (>= 0,10 m para brida/brazola): CUMPLE.
+Cadena 96,25 m Ø12,5 gr.1 (A4-192 B1; 3,41 kg/m): volumen requerido 1,1 d2 L/1e5 = 0.165 m3 de 0,97 m3 de caja (x 18,2-19,0): 17 %; la opcion A literal (192,5 m) ocuparia 34 %.
 Area de embarco de popa x 0-7: bitas 17/18 a x 2,9, |y| 2,75 (dentro de la banda del pasamanos a y 2,9), guias 19 en regala x 0,6; aberturas de pasamanos x 1,0-2,2 libres. Zona de embarco de proa: bitas 9/10 a x 17,6 |y| 1,0 (fuera de la abertura del pasamanos desde x 17,0: ver nota: la escala de practico por la amura queda entre 9 y 10 -> separacion 2,0 m).
-Balsa (x 14,6-16,0, |y| <= 0,35): las cornamusas 13/14 (x 14,2) estan a 2,78 m del eje; no interfieren con la cuna ni con el portillo de lanzamiento (x 14,8-16,0).
+Balsa en cuna elevada de babor (x 14,75-16,0, |y| 1,60-2,30; rampa a |y| 3,07): cornamusas 13/14 (x 14,2) a 0,55 m a popa de la cuna, fuera del portillo (x 14,8-16,0); la crujia queda libre para el puesto de reunion (3,90 m2, y -1,50...+0,45).
 
-Incendio: extintores 7 (>= 5 y >= 1 fuera de cada entrada a maquinas: ESC_SM cabina + ESC_E3/AUX cubierta: CUMPLE por disposicion, HSC 7.7.4); polvo 6 kg >= 5 kg; CO2 no en alojamientos (E4 lleva polvo).
+Incendio: extintores 7 (>= 5 y >= 1 fuera de cada entrada a maquinas: ESC_SM cabina + ESC_E3/AUX cubierta: CUMPLE por disposicion, HSC 7.7.4); polvo 6 kg >= 5 kg; CO2 no en alojamientos (E4 lleva polvo). Deteccion: 7 humo + 4 otros factores (E3 llama + termico, E2 termico, E4 calor) + 6 pulsadores + 2 camaras TV + panel de 8 zonas (HSC 7.7.1; C4-14). Bocas: 3 (HSC 7.7.5).
 Extinguidores: ninguno a > 10 m de recorrido de otro dentro de la casilla (cabina 5,5 m de largo).
 
 Salvamento: franco bordo de embarco x 15,3 = 1.69 m (> 1,5 m: HSC 8.7.5 pide medio de embarco/escala) ; balsa 12 pers >= 11; puesto 3,90 m2 >= 3,85; chalecos 11 + 6 = 17.

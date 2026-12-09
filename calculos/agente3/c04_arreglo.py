@@ -387,8 +387,11 @@ def area_cub(x0, x1, m=0.15):
 A_pop = area_cub(0.0, XC0 - 0.5)       # hasta 0,5 m del mamparo de popa
 A_pro = area_cub(XC1 + 0.5, 20.0)
 p('area libre de embarco de popa x=0..%.1f: %.1f m2 ; de proa x=%.1f..20,0: %.1f m2' % (XC0 - 0.5, A_pop, XC1 + 0.5, A_pro))
-RAFT = dict(nombre='Balsa salvavidas 12 personas en cuna con zafa hidrostatica (estiba)', x0=14.6, x1=16.0, y0=-0.35, y1=0.35, z0=zd(15.3), z1=zd(15.3) + 0.45, nota='sobre cubierta de proa, centrada; masa ~140 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)')
-REUNION = dict(nombre='Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2)', x0=14.0, x1=16.0, y0=-2.35, y1=-0.40, nota='junto a la balsa, a babor', )
+# A3-216 (propuesta, debate A4-196): cuna elevada 0,25 m al COSTADO de babor (|y| 1,60-2,30) con rampa de 0,80 m a 15 grados hacia el portillo; antes en crujia (|y| <= 0,35), sobre cubierta, sin salida lateral
+RAFT = dict(nombre='Balsa salvavidas 12 personas (126 kg, contenedor 1,156 x 0,612 x 0,584 m) en cuna elevada 0,25 m, babor, con rampa 15 grados y zafa hidrostatica', x0=14.75, x1=16.0, y0=-2.30, y1=-1.60, z0=zd(15.4) + 0.25, z1=zd(15.4) + 0.25 + 0.60,
+            rampa=dict(y0=-3.07, y1=-2.30, largo_m=0.80, ang_deg=15.0, z_fin=zd(15.4) + 0.25 - 0.80 * math.sin(math.radians(15.0))),
+            nota='A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)')
+REUNION = dict(nombre='Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2) en crujia, junto a la balsa (cuna a babor)', x0=14.0, x1=16.0, y0=-1.50, y1=0.45, nota='A3-216: sobre el lugar liberado por la cuna de crujia; antes y -2,35...-0,40', )
 REUNION['area'] = r2((REUNION['x1'] - REUNION['x0']) * (REUNION['y1'] - REUNION['y0']))
 yoff = REUNION['y0']
 ok_borde = all(abs(REUNION['y0']) <= hd(x) - 0.10 for x in np.linspace(REUNION['x0'], REUNION['x1'], 20))
@@ -399,7 +402,8 @@ CINTON = dict(nombre='Cinton perimetral (defensa D de goma/aluminio) + medias ca
               nota='BOA = 6,00 + 2 x 0,275 = 6,55 m; continuo de popa a proa a lo largo del trancanil; doble defensa en proa y popa (zonas de embarco)')
 RAIL = dict(altura=0.90, y_off_trancanil=0.10, tramos=[(0.30, 1.0), (2.2, 17.0)], nota='A3-41 (N-23): pasamanos continuo a ambas bandas desde x 0,30 (arranque en el extremo de popa) hasta x 17,0, con aberturas de embarco de 1,2 m en x 1,0-2,2 y a proa de x 17; <= 1,5 m del trancanil y >= 0,90 m (4.4.3); los tramos coinciden con la nota')
 REGALA = 0.10
-MAST = dict(x=XC0 + 0.80, y=0.0, z_base=Z_ROOF, altura=3.0, z_tope=Z_ROOF + 3.0, altura_sobre_flotacion=r2(Z_ROOF + 3.0 - 0.98), abatible_a_deg=90, nota='mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = %.2f' % (Z_ROOF + 3.0))
+H_MAST = 4.20      # A3-222 (A4-209/C4-08): tubo Al O193,7 x 5 sin riostras, abatible, +1,2 m (antes 3,0 m): L1 z 9,15 = 6,70 m s/cubierta >= BOA 6,55 (COLREG Anexo I 2(a)); f1 ~ 4,9 Hz [EST]
+MAST = dict(x=XC0 + 0.80, y=0.0, z_base=Z_ROOF, altura=H_MAST, z_tope=r2(Z_ROOF + H_MAST), diametro_m=0.1937, espesor_m=0.005, riostras=False, masa_kg=30.0, altura_sobre_flotacion=r2(Z_ROOF + H_MAST - 0.98), abatible_a_deg=90, nota='A3-222: mastil abatible sobre el techo, tubo Al O193,7x5 SIN riostras (A4-209: con riostras f1 cae en la ventana del eje 10-15 Hz), radar, antenas VHF/AIS, luces de tope/practico/costado [EST altura]; z tope = %.2f' % (Z_ROOF + H_MAST))
 ROOF = dict(x0=XC0, x1=XC1 + PB_VISERA - 0.05, ymax=1.60, z=Z_ROOF, nota='cubierta de senales (naranja RAL 2005), barandilla 0,9 m, escala exterior a babor en mamparo de popa (ESC_TECHO_EXT), escotilla S_TECHO 0,60 x 0,60 en el techo entre filas 1 y 2 (x 9,1), hongos de ventilacion del alojamiento en x 12,4 y +-1,30 (brazola 0,30 m)')
 
 # ---------------------------------------------------------------- 7. PAÑOLES / BATERIAS / CADENAS
@@ -409,7 +413,7 @@ EQUIPOS = [
     dict(id='BAT_E', nombre='2 baterias estribor (motor E)', x0=4.2, x1=5.2, y0=0.45, y1=1.15, z0=0.90, z1=1.40, esp='E2'),
     dict(id='BAT_B', nombre='2 baterias babor (motor B)', x0=4.2, x1=5.2, y0=-1.15, y1=-0.45, z0=0.90, z1=1.40, esp='E2'),
     dict(id='TAB', nombre='Tableros electricos', x0=2.64, x1=3.45, y0=0.65, y1=1.25, z0=0.90, z1=1.80, esp='E2'),     # A3-96: +0,30 en x, +0,10 en y (v10 x 2,3-3,2; y 0,55-1,15); A3-100 (A4-73a): cara de proa 3,54 -> 3,45 (fondo 0,81 m): 0,10 m a TAC_S (x 3,55); el huelgo de 0,64 m a BH1 no cambia
-    dict(id='CO2', nombre='Botellas de extincion fija (sala de maquinas)', x0=2.70, x1=3.50, y0=-1.25, y1=-0.55, z0=0.90, z1=1.90, esp='E2'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
+    dict(id='CO2', nombre='Cofre de CO2 (2 cilindros 45 kg) en cubierta de popa, babor, ventilado, puerta hacia el interior de la cubierta (A3-216; HSC 7.7.3.3.11/14: fuera del espacio protegido)', x0=4.30, x1=5.10, y0=-2.85, y1=-2.35, z0=zd(4.7), z1=zd(4.7) + 1.50, esp='cubierta'),     # A3-96: +0,10 en x (v10 x 2,6-3,4)
     dict(id='SERVO_E', nombre='Servo hidraulico timon estribor', x0=0.3, x1=1.3, y0=0.85, y1=1.65, z0=1.00, z1=1.60, esp='E1'),
     dict(id='SERVO_B', nombre='Servo hidraulico timon babor', x0=0.3, x1=1.3, y0=-1.65, y1=-0.85, z0=1.00, z1=1.60, esp='E1'),
     # A3-96: estiba en 3 modulos con pasillo central 0,90 m y pozo 0,90 x 0,60 bajo ESC_PP (v10: una caja y -1,0...1,0 sobre la escala)
@@ -418,13 +422,13 @@ EQUIPOS = [
     dict(id='PANOL_E5_B2', nombre='Panol de proa - modulo babor, a proa del pozo de ESC_PP', x0=15.9, x1=17.8, y0=-1.0, y1=-0.45, z0=1.00, z1=1.80, esp='E5', corte_casco=CORTE_E5),
     # A3-118 (A4-93/96 pto 4, casco p_c 1,3): |y| <= 0,5 solo hasta x 18,6 (semimanga interior a z 1,40: 0,516 m en x 18,6; 0,496 en 18,66); a proa de 18,6 el nicho sigue al casco (0,38 m en x 19,0)
     dict(id='CAJA_CAD', nombre='Caja de cadenas (tramo ancho |y| <= 0,5, hasta x 18,6)', x0=18.2, x1=18.6, y0=-0.5, y1=0.5, z0=1.40, z1=2.80, esp='E6'),
-    dict(id='CAJA_CAD_P', nombre='Caja de cadenas - nicho de proa (sigue al casco, |y| <= 0,37 en x 19,0)', x0=18.6, x1=19.0, y0=-0.37, y1=0.37, z0=1.40, z1=2.80, esp='E6'),
+    dict(id='CAJA_CAD_P', nombre='Caja de cadenas - nicho de proa (sigue al casco, |y| <= 0,35 hasta x 19,06; A4-202/A3-222: tubo de cadena O114 en x 18,96)', x0=18.6, x1=19.06, y0=-0.35, y1=0.35, z0=1.40, z1=2.80, esp='E6'),
     dict(id='MOLINETE', nombre='Molinete/ancla (cubierta de proa)', x0=19.0, x1=19.6, y0=-0.3, y1=0.3, z0=zd(19.3), z1=zd(19.3) + 0.35, esp='cubierta'),
 ]
 EQUIPOS += PAN_E4
 # A3-96: escotilla de servicio de la caja de cadenas (BH5 sin aberturas bajo cubierta): enrasada, estanca, sin brazola
-ESC_CAD = dict(id='ESC_CAD', nombre='Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)', x0=18.35, x1=18.95, y0=-0.30, y1=0.30, area_m2=0.36, z=zd(18.65),
-               nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]')
+ESC_CAD = dict(id='ESC_CAD', nombre='Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)', x0=18.20, x1=18.80, y0=-0.30, y1=0.30, area_m2=0.36, z=zd(18.50),
+               nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]')
 # A3-96: paneles de inspeccion de tanques de E4 en el extremo de proa de la cara de pasillo (A4-62: boca 0,40 x 0,55 en la cara de pasillo, ninguna en la tapa)
 PANELES_E4 = [dict(id='BOCA_TAD', tanque='TAD', x0=10.30, x1=10.70, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(10.50, +0.40)),      # A3-104: TAD al bolsillo de popa de estribor (franja 0,35 m junto a la escala)
               dict(id='BOCA_TAN', tanque='TAN', x0=11.60, x1=12.00, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(12.25, -0.40)),
@@ -685,7 +689,7 @@ _bocas = [dict(id='BH_TF_E', tanque='TF_E', cara='interior (y 1,95), vertical', 
           dict(id='BH_TF_B', tanque='TF_B', cara='interior (y -1,95), vertical', x=3.80, y=-1.95, z0=1.15, z1=1.70, ancho=0.40, alto=0.55)]
 M['bocas_hombre'] = list(_bocas)
 for b_ in _bocas:
-    _lado = ('BAT_E', 'TAB', 'TAC_S') if b_['tanque'] == 'TF_E' else ('BAT_B', 'TAC_L', 'CO2')      # bloques de E2 que enfrentan la cara de pasillo del tanque
+    _lado = ('BAT_E', 'TAB', 'TAC_S') if b_['tanque'] == 'TF_E' else ('BAT_B', 'TAC_L')      # bloques de E2 que enfrentan la cara de pasillo del tanque
     cor = min(gy(EQ[k] if k in EQ else TK[k], TK[b_['tanque']]) for k in _lado)
     b_['pasaje_frente'] = r2(cor)
     ver3('MANT E2: boca de hombre %s en la cara de pasillo del %s' % (b_['id'], b_['tanque']), 'boca %.2f x %.2f m a z %.2f-%.2f (%.2f-%.2f m sobre el piso z 0,90); corredor frente a la boca %.2f m' % (b_['ancho'], b_['alto'], b_['z0'], b_['z1'], b_['z0'] - 0.90, b_['z1'] - 0.90, cor),
@@ -694,7 +698,7 @@ for b_ in _bocas:
 M['TF_hueco_cubierta'] = r2(hueco_cub(TK['TF_E']))
 ver3('MANT E2: hueco sobre el tanque de combustible (tapa z %.3f - viga de cubierta)' % TK['TF_E'][5], '%.2f m (cubierta %.2f-%.2f, viga %.2f)' % (M['TF_hueco_cubierta'], min(zd(x) for x in np.linspace(2.5, 5.05, 20)), max(zd(x) for x in np.linspace(2.5, 5.05, 20)), viga),
      '>= 0,5 m para tuberias de venteo/sonda/retorno (pedido de la alumna; la nota de A3 "0,5 m a cubierta" no descontaba la viga de 0,09 m)', M['TF_hueco_cubierta'] >= HUECO_TQ)
-_cor = {nm: r2(gy(EQ[nm] if nm in EQ else TK[nm], TK[k])) for nm, k in (('BAT_E', 'TF_E'), ('BAT_B', 'TF_B'), ('TAC_S', 'TF_E'), ('TAC_L', 'TF_B'), ('TAB', 'TF_E'), ('CO2', 'TF_B'))}
+_cor = {nm: r2(gy(EQ[nm] if nm in EQ else TK[nm], TK[k])) for nm, k in (('BAT_E', 'TF_E'), ('BAT_B', 'TF_B'), ('TAC_S', 'TF_E'), ('TAC_L', 'TF_B'), ('TAB', 'TF_E'))}
 M['corredor_exterior_E2'] = _cor
 ver3('MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2', ' ; '.join('%s %.2f' % (k, v) for k, v in _cor.items()) + ' m', '>= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno', min(_cor.values()) >= SERV - 1e-9)
 _aceite = [('TAC_L', 'TAC_S')]
@@ -702,8 +706,8 @@ ver3('MANT E2: cajas de aceite TAC_L/TAC_S: cara libre y hueco', 'corredor exter
 _bb = r2(gy(EQ['BAT_E'], EQ['BAT_B']))
 ver3('MANT E2: baterias (BAT_E/BAT_B): entre ellas, al mamparo y hueco', 'entre bancos %.2f m; a BH2 %.2f m; hueco sobre la bateria %.2f m' % (_bb, X_BH['BH2'] - EQ['BAT_E'][1], hueco_cub(EQ['BAT_E'])), 'cara de servicio (corredor exterior %.2f m) >= 0,6 m; hueco >= 0,3 m para terminales/nivel [EST]' % _cor['BAT_E'], _cor['BAT_E'] >= SERV and hueco_cub(EQ['BAT_E']) >= 0.30)
 _co2 = EQ['CO2']
-ver3('MANT E2: botellas de CO2 (reubicadas a x %.1f-%.1f, babor): cara libre y mamparo' % (_co2[0], _co2[1]), 'a BH1 %.2f m; al tanque %.2f m; cara interior libre %.2f m (hasta TAB), ESC_AUX2 a %.2f m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX' % (_co2[0] - X_BH['BH1'], _cor['CO2'], EQ['TAB'][2] - _co2[3], abs(_co2[3]) - 0.35),
-     '>= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)', (_co2[0] - X_BH['BH1']) >= SERV - 1e-9 and (EQ['TAB'][2] - _co2[3]) >= SERV)
+ver3('A3-216: cofre de CO2 en cubierta de popa (babor)', 'x %.2f-%.2f, y %.2f..%.2f, z %.2f-%.2f; a BH2 %.2f m; a la baranda (y 2,90) %.2f m; libre hasta ESC_AUX/ESC_E3 (|y| 0,35) %.2f m; fuera de E2 (libera 0,56 m3) y de la abertura de embarco x 1,0-2,2' % (_co2[0], _co2[1], _co2[2], _co2[3], _co2[4], _co2[5], X_BH['BH2'] - _co2[1], 2.90 - abs(_co2[2]), abs(_co2[3]) - 0.35),
+     'fuera del espacio protegido, accesible y ventilado (HSC 7.7.3.3.11/14); sin invadir el pasillo de embarco (>= 0,70 m, 4.4.2.3)', abs(_co2[3]) - 0.35 >= 0.70 and _co2[0] >= 2.2)
 # ---- E4: tanques de agua/aguas servidas bajo cuchetas
 _tp = {k: TK[k] for k in ('TAD', 'TAN', 'TAG')}
 M['E4_tanques'] = {k: dict(face_pasillo=r2(abs(v[2]) if v[2] > 0 else abs(v[3])), hueco_sobre=r2(Z_BASE_CUCH - v[5])) for k, v in _tp.items()}
@@ -738,7 +742,7 @@ ver3('MANT E1: servos de timon: entre ellos, a BH1 y al casco', 'entre servos %.
 # A3-118 (v13): panol E5 y caja de cadenas contra el casco p_c 1,3 (semimanga interior a la cota inferior de cada caja)
 _x_corte = max(x for x in np.arange(14.2, 17.81, 0.01) if hy(x, 1.0) >= 1.0 - 1e-9)
 ver3('E5: panol de proa contra el casco (p_c 1,3): esquina exterior |y| 1,0 / z 1,0', 'la esquina entra en el casco hasta x %.2f m; chaflan de fondo desde x %.2f (semimanga a z 1,0: %.2f m en x 17,0; %.2f en 17,8 >= 0,45 del pasillo central)' % (_x_corte, CORTE_E5['x_desde'], hy(17.0, 1.0), hy(17.8, 1.0)), 'caja dentro del forro; chaflan desde x 16,35 (A4-93); pasillo central 0,90 m libre', abs(_x_corte - CORTE_E5['x_desde']) <= 0.02 and hy(17.8, 1.0) >= 0.45)
-ver3('E6: caja de cadenas contra el casco (p_c 1,3), |y| <= 0,5 a z 1,40', 'semimanga interior a z 1,40: %.3f m en x 18,6 (tramo ancho hasta 18,6); %.2f m en x 19,0 (nicho de proa |y| <= 0,37)' % (hy(18.6, 1.4), hy(19.0, 1.4)), 'semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (A4-93/96; el nicho sigue al casco con 0,01 m de margen)', hy(18.6, 1.4) >= 0.5 and hy(19.0, 1.4) >= 0.37)
+ver3('E6: caja de cadenas contra el casco (p_c 1,3), |y| <= 0,5 a z 1,40', 'semimanga interior a z 1,40: %.3f m en x 18,6 (tramo ancho hasta 18,6); %.3f m en x 19,06 (nicho de proa |y| <= 0,35, tubo de cadena en x 18,96: A3-222)' % (hy(18.6, 1.4), hy(19.06, 1.4)), 'semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (A4-93/96; el nicho sigue al casco con 0,01 m de margen)', hy(18.6, 1.4) >= 0.5 and hy(19.06, 1.4) >= 0.35)
 
 # centro de gravedad estimado con la tabla de pesos de A4 y las nuevas ubicaciones
 filas = list(csv.reader(open('../agente4/salida/tabla_pesos_centros_final.csv')))[1:-1]
@@ -820,6 +824,12 @@ _dm = nuevo['casco'][0] - CASCO_V10
 nuevo['casco'] = (CASCO_V10,) + tuple(nuevo['casco'][1:])
 _Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - 0.15 * _dm, _Wm[1], _Wm[2])
 nuevo['alojamiento_cocina_toilette'] = (M_NUEVA, sum(n[2] * n[3] for n in NUEVOS) / M_NUEVA, sum(n[2] * n[5] for n in NUEVOS) / M_NUEVA)
+# ---- A3-222 (cierre C4 v3, valores_canonicos_C4.md C4-30; A4-213): neto de C4 vs C0 v14 = +981 kg, con el margen de diseno (3,73 t) absorbiendolo (Delta fijo). Items y centros de A4 (c4_pesos_v3.json: fondeo/amarre, salvamento, incendio, mastil/luces, menos lo que C0 ya traia: 150+150+50 fondeo, 275 seguridad, 250 contra incendio)
+_C4 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agente4', 'c4_salida', 'c4_pesos_v3.json')))['items']
+M_C4 = sum(i['m'] for i in _C4); X_C4 = sum(i['m'] * i['x'] for i in _C4) / M_C4; Z_C4 = sum(i['m'] * i['z'] for i in _C4) / M_C4; Y_C4 = sum(i['m'] * i['y'] for i in _C4) / M_C4
+nuevo['C4_neto_vs_C0_v14 (A4-213)'] = (M_C4, X_C4, Z_C4)
+_Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C4, _Wm[1], _Wm[2])      # el margen absorbe los +981 kg
+p('A3-222: C4 neto vs C0 v14 = %+.0f kg en (x %.2f; y %.2f; z %.2f) [centroide de la suma con signo]; margen de diseno %.3f -> %.3f t (absorbe; Delta fijo)' % (1000 * M_C4, X_C4, Y_C4, Z_C4, _Wm[0], _Wm[0] - M_C4))
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w
 w0, x0_, z0_ = cg(W); w1, x1_, z1_ = cg(nuevo)
@@ -900,7 +910,7 @@ for e in ESP:
     ax.plot([e[2], e[3]], [e[4]] * 2, 'g-', lw=1.5); ax.text((e[2] + e[3]) / 2, e[4] - 0.35, e[0], ha='center', fontsize=8, color='g')
 ax.add_patch(Rectangle((XC0, Z_CAB), XC1 - XC0, Z_ROOF - Z_CAB, fc='#f4a261', ec='k', alpha=.6)); ax.text((XC0 + XC1) / 2, 3.5, 'CABINA / TIMONERA\n(8 practicos + 3 tripulantes)', ha='center', fontsize=8)
 ax.plot([XC1, XC1 + PB_VISERA], [Z_CAB + .85, Z_ROOF - .10], 'k-', lw=2)
-ax.plot([MAST['x']] * 2, [Z_ROOF, Z_ROOF + 3], 'k-', lw=2); ax.text(MAST['x'] + .1, Z_ROOF + 3, 'mastil', fontsize=7)
+ax.plot([MAST['x']] * 2, [Z_ROOF, MAST['z_tope']], 'k-', lw=2); ax.text(MAST['x'] + .1, MAST['z_tope'], 'mastil', fontsize=7)
 for mt in MOTORES[:1]:
     ax.add_patch(Rectangle((mt['x0'], mt['z0']), mt['x1'] - mt['x0'], MOT['H'], fc=col['eng'], alpha=.6, ec='k')); ax.text((mt['x0'] + mt['x1']) / 2, mt['z0'] + .5, 'motor+red.', ha='center', fontsize=7)
 ax.plot([X_PR, X_FL], [Z_PR, Z_FL], 'k-', lw=2); ax.add_patch(plt.Circle((X_PR, Z_PR), DPROP / 2, fill=False, ec='k'))

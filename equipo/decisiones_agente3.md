@@ -2150,3 +2150,19 @@ Cálculo: `calculos/agente3/c4_216_revision_a4.py` (salida `salida_c4s/c4_216_re
 ## A3-221 | Pedidos de A4 no resueltos
 - (1) bitas/cornamusas: ver A3-216; (6) tomas de aire/extracción de E3/E2 y mariposas: pendiente (C5; la ventilación E1/E2 sigue "FALTA" en C1). Pedidos a A2: dimensiones ancla/escobén, cuadros 7.4-1/2, tiempo de protección, ficha de cilindro de CO₂ 45 kg (altura).
 **Estado: todas las propuestas A3-216…221 esperan ratificación de A4.**
+
+## Debate con Agente 4 (C4 ronda 3): revisión de A4-208…215 y aplicación a C0 v14 (A3-222…226) — 2026-12-09
+Cálculo: `calculos/agente3/c4_222_ratificacion.py` (salida `salida_c4s/c4_222_ratificacion.txt`). Sin regresiones (R² n/a). Revisé y recalculé antes de apoyarme en A4.
+
+## A3-222 | Ratificación de A4-208…215 — estado: **acordada con Agente 4** (condiciones: Prefectura/Ana en ancla único y 1 vs 2 balsas)
+- **Pesos (A4-213):** suma de ítems +980,7 kg (A4 +981); dKG +2,98 cm (A4 +3,03), dTCG −2,85 cm (igual). dLCG con Δ fijo da +5,24 cm vs +3,52 de A4: la diferencia (1,72 cm) es el descuento del margen consumido en su centro (x impl. 8,78 m, `pesos.py` l.50); misma suma de momentos. **Ratifico +981 kg (26 % del margen), LCG 8,211, KG 1,798, asiento 9,9 → 8,5 cm por popa, GMc 2,833 m** (primer orden 2,856; adopto el menor del motor de C1). Quedan 2,75 t = 11,1 % de la rosca: criterio interno 15 %, decide Ana.
+- **Escalas 3,0 m:** 1,75 + 0,75 + 0,15 + 0,40 = 3,05 m; con 2 m llegan 0,85 m sobre el agua. **A4 tiene razón; retiro los 2 m** (2 × 3,0 m, 6 kg c/u).
+- **L6 z 4,15 / L7 z 6,15:** cofre (tope z 3,97) a 26,6–36,2° del eje de popa, dentro de ±67,5°; con z 3,75 tapa el sector; con 4,15 pasa 0,18 m. L7 a 2,00 m (Anexo I 2(i) [NV literal]). Ratifico; cuña −2° (margen de cabeceo 1,0 → 3,0°) ratificada.
+- **Mástil Ø193,7×5 sin riostras:** mi voladizo de Rayleigh (masa en punta 12 kg [EST]) da f₁ 6,9 Hz vs 4,9 Hz de A4 (FE); ambos < ventana del eje 10–15,4 Hz (±30 %: orden de magnitud). σ viento 5 N/mm² (A4 < 27). Ratifico; recomiendo ensayo de golpe en pruebas (C3).
+- **HSC 7.7.1:** texto obliga en E3 (propulsión principal): llama + térmico + 1 TV; E2 por criterio conservador de A4 (+1 kg). Ratifico 2 TV + 2 térmicos (28 kg). Adopto la cuenta canónica: 7 humo + 4 otros factores + 6 pulsadores + panel 8 zonas; el detector de gas de baterías y los térmicos de E1/E5 de A4-199 quedan para C5.
+- **A4-215 autonomía:** 367 / 306 MN [REF] (+1,9 % sobre 360); cumple 300 MN con reserva ≥ 10 %, el 20 % depende de que el margen absorba. Ratifico el rótulo.
+- Ratifico también A4-208 (brida a bitas 9/10, bitas abatibles), A4-210 (cuna), A4-211 (cofre), A4-212 (tanques/aislación: paneles desmontables en ESC_MOT).
+
+## A3-223 | Aplicación a C0 v14 — estado: aplicada (ver `equipo/registro_cambios_v14.md` §7)
+`c04_arreglo.py` (cuna/rampa/REUNION/cofre; ESC_CAD x 18,20–18,80; nicho a 19,06 con |y| 0,35 por semimanga 0,359; MAST Ø193,7 tope z 9,25; bloque C4 de pesos), `c06_circulacion.py` (BALSA 15,35/−1,50, cofre, ESC_CAD), `c4_cubierta_seguridad.py` (4 cuadros), `c4_luces.py`, `c04_valores_finales.py`. **Verificaciones:** arreglo 114 filas, sin nuevas «False» (las 8 «falta dato» y 9 rutas aceptadas de v14); **evacuación 174,9 s pesimista (margen 5,1 s) / 125,4 s central, igual que v14**; circulación 9/85 aceptadas (las mismas); luces: V14b, V15b, V19b y V25 cumplen (mástil abatido llega a x 12,50 < 13,26).
+## A3-224 | Pendientes — C1 no se regenera (A4-213: sin efecto en ángulos de inundación; ESC_CAD se corre 0,15 m: A7 puede confirmar). Pedidos a A2 sin cambio (ficha CO₂ 45 kg, ancla/escobén, cuadros HSC 7.4-1/2, COLREG Anexo I 2(i), luces/TV).

@@ -31,10 +31,11 @@ minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
 area libre de embarco de popa x=0..7.0: 39.4 m2 ; de proa x=13.5..20,0: 25.3 m2
 puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.0 m
 A3-192: eps(3D) 7.33 grados (proyectado x-z 7.33); planta 0.00; psi = 11.32 grados (tau 3.99); huelgo punta-TECHO del tunel (3D) 0.042 m = 0.042 D (vertical 0.040 m; sin tunel el disco quedaria a 0.010 m del fondo: el tunel es necesario); cobertura 0.25 D
-evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] central: 71 s (<= 180 s; margen 109 s)
-evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesimista: 123 s (<= 180 s; margen 57 s)
-evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_babor: 123 s (<= 180 s; margen 57 s)
-evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_popa: 126 s (<= 180 s; margen 54 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] central: 72 s (<= 180 s; margen 108 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesimista: 125 s (<= 180 s; margen 55 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_babor: 125 s (<= 180 s; margen 55 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_popa: 125 s (<= 180 s; margen 55 s)
+A3-222: C4 neto vs C0 v14 = +981 kg en (x 10.01; y -1.00; z 2.81) [centroide de la suma con signo]; margen de diseno 3.057 -> 2.076 t (absorbe; Delta fijo)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 32.51 t  LCG 8.14 m (0.417 Lw)  KG 1.75 m ; LCB hidrostatico 8.345 m (0.428 Lw) -> LCG-LCB = -0.20 m (-1.1 % Lw)
+con este arreglo       : Delta 32.51 t  LCG 8.18 m (0.419 Lw)  KG 1.79 m ; LCB hidrostatico 8.345 m (0.428 Lw) -> LCG-LCB = -0.17 m (-0.9 % Lw)

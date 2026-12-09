@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.879189815
+2461384.904884259
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.879189815
+2461384.904884259
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{2E0C6F88-9C6D-44BD-AADE-88F9C8123422}
+{BE69DE7D-C0DE-47B2-804F-8C681990FBDD}
   9
 $VERSIONGUID
   2
-{B398F1A3-A0D0-4D06-8AB3-BD041FDC6ED8}
+{B694FDB4-FFE2-4F3C-8E69-46C38163BC11}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -5757,7 +5757,7 @@ AcDbText
  40
 300.0
   1
-PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14)  [PROPUESTA A3: dimensionado normativo = A4, pendiente]
+PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14)  [A3-222: ratificado con A4; un ancla HHP condicionada a Prefectura y a Ana]
  11
 600.0
  21
@@ -5789,7 +5789,7 @@ AcDbText
  40
 150.0
   1
-Elementos numerados (1-20) para la descripcion de la maniobra. Equipo base de C0 [EST]: ancla HHP ~60 kg, cadena 40 m Ø12 mm; numeral de equipo (Ord. 7/94 NE2 / ABS EN), anclas, cadena y cabos: A4 (C4.1.3, A4-190+). Muelle ilustrativo a babor.
+Elementos numerados (1-20) para la descripcion de la maniobra. Equipo A4-192 (propuesta B1): UN ancla HHP 90 kg + 96,25 m de cadena Ø12,5 gr.1 (ABS EN 50,6 -> UA3: 2 x 120 kg + 192,5 m = tabla literal, no adoptada); molinete Maxwell HWC3500; estopor. Muelle ilustrativo a babor.
  11
 600.0
  21
@@ -7317,19 +7317,19 @@ AcDbPolyline
  70
 1
  10
-19550.0
+19400.0
  20
 16900.0
  10
-20150.0
+20000.0
  20
 16900.0
  10
-20150.0
+20000.0
  20
 17500.0
  10
-19550.0
+19400.0
  20
 17500.0
   0
@@ -7345,7 +7345,7 @@ ESTRUCT
 100
 AcDbText
  10
-19450.0
+19299.999999999996
  20
 16750.0
  30
@@ -7357,7 +7357,7 @@ ESC_CAD
  72
 2
  11
-19450.0
+19299.999999999996
  21
 16750.0
  31
@@ -8489,19 +8489,19 @@ AcDbPolyline
  70
 1
  10
-20080.0
+20060.0
  20
 17099.999999999996
  10
-20280.0
+20260.0
  20
 17099.999999999996
  10
-20280.0
+20260.0
  20
 17300.0
  10
-20080.0
+20060.0
  20
 17300.0
   0
@@ -8547,19 +8547,19 @@ SOLID
  93
 4
  10
-20080.0
+20060.0
  20
 17099.999999999996
  10
-20280.0
+20260.0
  20
 17099.999999999996
  10
-20280.0
+20260.0
  20
 17300.0
  10
-20080.0
+20060.0
  20
 17300.0
  97
@@ -8583,7 +8583,7 @@ FONDEO
 100
 AcDbText
  10
-20180.0
+20160.0
  20
 17165.0
  30
@@ -8595,7 +8595,7 @@ AcDbText
  72
 1
  11
-20180.0
+20160.0
  21
 17165.0
  31
@@ -8753,19 +8753,19 @@ AcDbPolyline
  70
 1
  10
-19749.999999999996
+19599.999999999996
  20
 17099.999999999996
  10
-19950.0
+19800.0
  20
 17099.999999999996
  10
-19950.0
+19800.0
  20
 17300.0
  10
-19749.999999999996
+19599.999999999996
  20
 17300.0
   0
@@ -8811,19 +8811,19 @@ SOLID
  93
 4
  10
-19749.999999999996
+19599.999999999996
  20
 17099.999999999996
  10
-19950.0
+19800.0
  20
 17099.999999999996
  10
-19950.0
+19800.0
  20
 17300.0
  10
-19749.999999999996
+19599.999999999996
  20
 17300.0
  97
@@ -8847,7 +8847,7 @@ FONDEO
 100
 AcDbText
  10
-19849.999999999996
+19700.0
  20
 17165.0
  30
@@ -8859,7 +8859,7 @@ AcDbText
  72
 1
  11
-19849.999999999996
+19700.0
  21
 17165.0
  31
@@ -12309,7 +12309,7 @@ AcDbPolyline
  70
 0
  10
-20180.0
+20160.0
  20
 17200.0
  10
@@ -14711,19 +14711,19 @@ AcDbPolyline
  70
 1
  10
-20080.0
+20060.0
  20
 5750.0
  10
-20280.0
+20260.0
  20
 5750.0
  10
-20280.0
+20260.0
  20
 5949.999999999999
  10
-20080.0
+20060.0
  20
 5949.999999999999
   0
@@ -14769,19 +14769,19 @@ SOLID
  93
 4
  10
-20080.0
+20060.0
  20
 5750.0
  10
-20280.0
+20260.0
  20
 5750.0
  10
-20280.0
+20260.0
  20
 5949.999999999999
  10
-20080.0
+20060.0
  20
 5949.999999999999
  97
@@ -14805,7 +14805,7 @@ FONDEO
 100
 AcDbText
  10
-20180.0
+20160.0
  20
 5814.999999999999
  30
@@ -14817,7 +14817,7 @@ AcDbText
  72
 1
  11
-20180.0
+20160.0
  21
 5814.999999999999
  31
@@ -14975,21 +14975,21 @@ AcDbPolyline
  70
 1
  10
-19749.999999999996
+19599.999999999996
  20
-5792.971145123649
+5776.003271038355
  10
-19950.0
+19800.0
  20
-5792.971145123649
+5776.003271038355
  10
-19950.0
+19800.0
  20
-5992.971145123648
+5976.003271038354
  10
-19749.999999999996
+19599.999999999996
  20
-5992.971145123648
+5976.003271038354
   0
 HATCH
   5
@@ -15033,21 +15033,21 @@ SOLID
  93
 4
  10
-19749.999999999996
+19599.999999999996
  20
-5792.971145123649
+5776.003271038355
  10
-19950.0
+19800.0
  20
-5792.971145123649
+5776.003271038355
  10
-19950.0
+19800.0
  20
-5992.971145123648
+5976.003271038354
  10
-19749.999999999996
+19599.999999999996
  20
-5992.971145123648
+5976.003271038354
  97
 0
  75
@@ -15069,9 +15069,9 @@ FONDEO
 100
 AcDbText
  10
-19849.999999999996
+19700.0
  20
-5857.971145123648
+5841.003271038354
  30
 0.0
  40
@@ -15081,9 +15081,9 @@ AcDbText
  72
 1
  11
-19849.999999999996
+19700.0
  21
-5857.971145123648
+5841.003271038354
  31
 0.0
 100
@@ -16163,11 +16163,11 @@ AcDbPolyline
  70
 0
  10
-20180.0
+20160.0
  20
-5582.26688150283
+5579.806253389007
  10
-20180.0
+20160.0
  20
 4200.0
  10
@@ -16179,7 +16179,7 @@ AcDbPolyline
  20
 4000.0
  10
-20200.0
+20259.999999999996
  20
 4000.0
   0
@@ -16203,11 +16203,11 @@ AcDbPolyline
  20
 4000.0
  10
-20200.0
+20259.999999999996
  20
 4000.0
  10
-20200.0
+20259.999999999996
  20
 5400.0
  10
@@ -16243,11 +16243,11 @@ AcDbPolyline
  20
 5923.076529256078
  10
-20180.0
+20160.0
  20
-5782.266881502832
+5779.806253389006
  10
-20180.0
+20160.0
  20
 4500.0
   0
@@ -16505,7 +16505,7 @@ AcDbText
  40
 110.0
   1
-Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque por 20 y 9/10 (carga de rotura = A4). Bitas/cornamusas: >= 2 a proa y 2 a popa (Ord. 7/94 B 4.1.5, V-web); SWL marcado (ABS 3-5-1/19).
+Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque BS >= 65 kN (70 m): a proa por brida de 2 ramales a las bitas 9/10 via guias 11/12 (la bita central de proa x 19,9 de A4-194 choca con molinete/estopor/ancla: no se adopta), a popa por el biton 20. Bitas/cornamusas abatibles en las zonas de embarco (4.4.2.1); estachas 4 x 40 m Ø20 (BS >= 24,4 kN); SWL marcado (ABS 3-5-1/19).
  11
 600.0
  21
@@ -16537,7 +16537,7 @@ AcDbText
  40
 110.0
   1
-Refuerzos locales de cubierta (molinete, bitas, cornamusas, escoben, estopor, biton): carga de rotura/45-80 % B.S. (ABS 3-5-1/11.3): A4 (C4.1.7) -> C3.
+Refuerzos locales (A4-193/194): chapa insertada Al 5083 10 mm de 0,9 x 0,9 m bajo molinete/estopor/escoben, 4 pernos M16 8.8 + 2 calzas; bitas 78 kN: refuerzo bajo cubierta -> C3.
  11
 600.0
  21
@@ -16809,7 +16809,7 @@ AcDbText
  40
 85.0
   1
-Ancla HHP ~60 kg [EST] estibada en la gatera de proa
+Ancla HHP 90 kg (un solo ancla; A4-192 B1) estibada en la gatera de proa
  11
 1140.0000000000002
  21
@@ -17265,7 +17265,7 @@ AcDbText
  40
 85.0
   1
-Molinete eléctrico con barbotín (x 19,0-19,6) y freno
+Molinete eléctrico Maxwell HWC3500 (0,515 x 0,549 x 0,316 m; 57 kg; 15,6 kN) con barbotín y freno (x 19,0-19,6)
  11
 1140.0000000000002
  21
@@ -17417,7 +17417,7 @@ AcDbText
  40
 85.0
   1
-Tubo de cadena (hawse pipe) cubierta a caja de cadenas
+Tubo de cadena Ø114 (hawse pipe) en x 18,96, cubierta a caja de cadenas (nicho hasta x 19,06)
  11
 1140.0000000000002
  21
@@ -17481,7 +17481,7 @@ AcDbText
  40
 85.0
   1
-18.98 / +0.00
+18.96 / +0.00
  11
 13940.0
  21
@@ -17569,7 +17569,7 @@ AcDbText
  40
 85.0
   1
-Caja de cadenas (|y| <= 0,5 hasta x 18,6; nicho x 19,0)
+Caja de cadenas 0,97 m3 (|y| <= 0,5 hasta x 18,6; nicho |y| <= 0,35 hasta x 19,06): 96,25 m ocupan 0,17 m3
  11
 1140.0000000000002
  21
@@ -17601,7 +17601,7 @@ AcDbText
  40
 85.0
   1
-estiba la cadena (40 m [EST])
+estiba la cadena de 96,25 m (Ø12,5 gr.1, 328 kg)
  11
 7540.0
  21
@@ -17721,7 +17721,7 @@ AcDbText
  40
 85.0
   1
-Escotilla ESC_CAD 0,60 x 0,60 enrasada (inspección/limpieza)
+Escotilla ESC_CAD 0,60 x 0,60 enrasada, x 18,20-18,80 (inspección/limpieza)
  11
 1140.0000000000002
  21
@@ -17785,7 +17785,7 @@ AcDbText
  40
 85.0
   1
-18.65 / +0.00
+18.50 / +0.00
  11
 13940.0
  21
@@ -18025,7 +18025,7 @@ AcDbText
  40
 85.0
   1
-Bita de amarre de proa estribor (par con 10)
+Bita de proa estribor ABATIBLE (zona de embarco; par con 10); remolque: brida de 2 ramales
  11
 1140.0000000000002
  21
@@ -18177,7 +18177,7 @@ AcDbText
  40
 85.0
   1
-Bita de amarre de proa babor
+Bita de proa babor ABATIBLE
  11
 1140.0000000000002
  21
@@ -19241,7 +19241,7 @@ AcDbText
  40
 85.0
   1
-Bita de popa estribor (par con 18)
+Bita de popa estribor ABATIBLE (zona de embarco; par con 18)
  11
 1140.0000000000002
  21
@@ -19393,7 +19393,7 @@ AcDbText
  40
 85.0
   1
-Bita de popa babor
+Bita de popa babor ABATIBLE
  11
 1140.0000000000002
  21
@@ -19697,7 +19697,7 @@ AcDbText
  40
 85.0
   1
-Bitón de remolque central (carga de rotura de remolque: A4)
+Biton de remolque central ABATIBLE (cabo BS >= 65 kN, 70 m; bita tubo Al Ø193,7 x 8: A4-194)
  11
 1140.0000000000002
  21
@@ -21467,7 +21467,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:06:02.312712+00:00
+1.4.5 @ 2026-12-09T21:43:02.672042+00:00
   0
 VISUALSTYLE
   5
@@ -22179,7 +22179,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:06:02.326595+00:00
+1.4.5 @ 2026-12-09T21:43:02.686907+00:00
   0
 ENDSEC
   0

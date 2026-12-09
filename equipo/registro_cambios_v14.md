@@ -67,3 +67,17 @@ Convenciones: x desde el espejo (+proa), y + estribor, z desde la línea base. v
 - `arreglo_general.json`, `verificaciones_c04.csv` y circulación: sin cambios (ya con seguridad x 16,0; no dependen del cierre de A4).
 - A5 debe refrescar en `entregables/C0/modelo/arreglo/`: `valores_finales_C0.md` (obligatorio); `verificaciones_c04.csv` y `arreglo_general.json` (sin cambio de contenido; confirmar identidad); `informe_C0.md` ya correcto (l. 326); revisar solo LEEME.
 - A3-210: ratificación de A4-189 (trabe BH3 T80x4+40x5; anillos T140x6+50x8) en `decisiones_agente3.md`.
+
+## 7. Cierre C4 v3 aplicado a C0 v14 (A3-222…224, 2026-12-09; ratificado con A4-208…215)
+
+| Archivo | Qué cambió | Por qué |
+|---|---|---|
+| `calculos/agente3/c04_arreglo.py` | Cuna de balsa elevada 0,25 m a babor (x 14,75–16,0, \|y\| 1,60–2,30) con rampa 15° y portillos; puesto de reunión en crujía 3,90 m²; cofre de CO₂ en cubierta de popa (sale de E2); ESC_CAD x 18,20–18,80; nicho de cadena hasta x 19,06 (\|y\| 0,35); mástil Ø193,7×5 sin riostras, tope z 9,25; bloque de pesos C4 neto +981 kg absorbido por el margen | A3-216…221, A4-208…215 |
+| `calculos/agente3/c06_circulacion.py` | Punto de balsa (15,35; −1,50), cofre y ESC_CAD; evacuación 174,9 / 125,4 s sin cambio | idem |
+| `calculos/agente3/c4_cubierta_seguridad.py` | Planos C4_01, C4_03, C4_04: tubo de cadena x 18,96, bitas abatibles/brida, 7 humo + 4 otros factores + 6 pulsadores + 2 TV, 7 extintores (5 polvo + 2 CO₂), 3 bocas (x 1,8 popa), escalas 3 m, SART 2, pirotecnia 6/6/2 | A4-202…204, 214 |
+| `calculos/agente3/c4_luces.py` | L6 z 4,15, L7 z 6,15, mástil Ø193,7, cuña −2°, verificaciones V14b/V15b/V19b; plano C4_02 | A4-209 |
+| `calculos/agente3/c04_valores_finales.py` | LCG 8,211, KG 1,798, asiento 8,5 cm por popa, GMc 2,833 m (C1), C2/C5 de `c4_k1k9_v3.txt`; fila de cierre C4 (autonomía 367/306 MN [REF]) | A4-213/215 |
+| `calculos/agente3/c4_222_ratificacion.py` y `salida_c4s/` | Revisión reproducible; 4 planos regenerados con cuadros | A3-222 |
+| `salida_c04/` (`arreglo_general.json`, `verificaciones_c04.csv`, `circulacion_*`, `valores_finales_C0.md`, `resumen_c04.txt`) | Regenerados | idem |
+
+**A5 debe refrescar** en `entregables/C0/modelo/arreglo/`: `arreglo_general.json`, `verificaciones_c04.csv`, `valores_finales_C0.md`, `circulacion_c06*.csv/txt/png`, `evacuacion_c04.csv`, `croquis_arreglo_c04.png`, `resumen_c04.txt`; y las copias de `salida_c4s` (4 planos C4_01…04 .dxf/.png, cuadros csv) y `informe_C0.md` (cuna, cofre, mástil, valores finales). **No regenerados:** `salida_c1/` y `c1_*` (A4: C1 no se regenera).

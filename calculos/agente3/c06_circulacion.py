@@ -235,6 +235,8 @@ def build_N0():
     # A3-104: la cocina y el toilette ya NO estan en la cabina (van bajo cubierta, en E4: ver build_N1); el vestibulo de popa (x 7,50-8,40) queda libre
     # --- obstaculos de cubierta
     rf = J['cubierta']['balsa']; L.add_obst(L.m_rect(rf['x0'], rf['x1'], rf['y0'], rf['y1']), 'balsa (cuna)', 'rect', (rf['x0'], rf['y0'], rf['x1'] - rf['x0'], rf['y1'] - rf['y0']), '#f2a65a')
+    # A3-216: cofre de CO2 en cubierta de popa (babor) y rampa de la cuna (fuera de la cubierta: solo se dibuja el cofre)
+    co = [e for e in J['equipos'] if e['id'] == 'CO2'][0]; L.add_obst(L.m_rect(co['x0'], co['x1'], co['y0'], co['y1']), 'cofre CO2', 'rect', (co['x0'], co['y0'], co['x1'] - co['x0'], co['y1'] - co['y0']), '#d9534f')
     mo = [e for e in J['equipos'] if e['id'] == 'MOLINETE'][0]; L.add_obst(L.m_rect(mo['x0'], mo['x1'], mo['y0'], mo['y1']), 'molinete', 'rect', (mo['x0'], mo['y0'], mo['x1'] - mo['x0'], mo['y1'] - mo['y0']), '#777777')
     L.add_obst(L.m_rect(7.20, 7.50, -1.475, -1.025), 'escala exterior al techo (peldanos)', 'rect', (7.20, -1.475, 0.30, 0.45), '#b0b0b0')
     L.add_obst(L.m_rect(6.80, 7.50, 0.35, 0.39), 'hoja S_POP abierta 90 grados', 'rect', (6.80, 0.35, 0.70, 0.04), '#444444')
@@ -552,7 +554,7 @@ def rest(recs, accs, det):
         a.seg('N0', (10.55, -2.0), (18.75, -0.90), per=per, label='molinete B'); a.seg('N0', (10.55, 2.0), (18.75, 0.90), per=per, label='molinete E')
         accs[(a.rid, per)] = a; recs.append(a.rec('N0', extra='la estacion junto al molinete queda con %.2f m a cada lado del molinete y 0,10 m de pasamanos' % 0.88))
         a = Acc('R10c', 'cubierta -> caja de cadenas E6 (inspeccion/limpieza): escotilla de cubierta', 'BH5 colision sin aberturas bajo cubierta; Ord. 4.4.1 (tapas al ras)', 0.60, 0.0, per)
-        ec = J['cubierta']['escotillas_servicio'][0]; a.seg('N0', (10.55, -2.0), (18.65, -0.5), per=per, label='escotilla de cadenas'); a.notes.append('ESC_CAD (v11): escotilla enrasada 0,60 x 0,60 en x %.2f-%.2f, y 0 (sobre la caja de cadenas, a popa del molinete)' % (ec['x0'], ec['x1']))
+        ec = J['cubierta']['escotillas_servicio'][0]; a.seg('N0', (10.55, -2.0), (18.50, -0.5), per=per, label='escotilla de cadenas'); a.notes.append('ESC_CAD (v11): escotilla enrasada 0,60 x 0,60 en x %.2f-%.2f, y 0 (sobre la caja de cadenas, a popa del molinete)' % (ec['x0'], ec['x1']))
         accs[(a.rid, per)] = a; recs.append(a.rec('N0'))
         # mastil
         a = Acc('R10d', 'techo (cubierta de senales): acceso por escala exterior ESC_TECHO_EXT a babor, hasta la base del mastil', 'Ord. 4.6.2.5 (techo); A3-41', 0.60, 0.0, per)
@@ -618,7 +620,7 @@ EXITS = {'S_POP': dict(ins=(7.60, 0.0), out=(7.20, 0.0), w=0.70, tipo='puerta'),
          'S_LAT_B': dict(ins=(10.55, -1.38), out=(10.55, -1.90), w=0.70, tipo='puerta'), 'S_VENT_E': dict(ins=(11.80, 1.38), out=(11.80, 1.85), w=0.60, tipo='ventana'),
          'S_VENT_B': dict(ins=(11.80, -1.38), out=(11.80, -1.85), w=0.60, tipo='ventana')}
 ASIGN = {'P1': 'S_POP', 'P2': 'S_POP', 'P3': 'S_POP', 'P4': 'S_POP', 'P5': 'S_LAT_B', 'P6': 'S_LAT_B', 'P7': 'S_LAT_E', 'P8': 'S_LAT_E', 'T1': 'S_VENT_E', 'T2': 'S_VENT_B', 'T3': 'S_VENT_B'}
-REUNION = (14.0, -1.375); BALSA = (14.35, 0.0)
+REUNION = (14.0, -1.375); BALSA = (15.35, -1.50)   # A3-216: BALSA = acceso a la cuna (borde interior, y -1,60), dentro del puesto de reunion (y -1,50...+0,45)
 SCEN = dict(EV.PAR); SCEN['pesim_bloqueo_lat_E'] = dict(EV.PAR['pesimista'], bloqueo='S_LAT_E')
 ALT = {'S_LAT_B': 'S_LAT_E', 'S_LAT_E': 'S_LAT_B', 'S_POP': 'S_LAT_E', 'S_VENT_E': 'S_LAT_E', 'S_VENT_B': 'S_LAT_B'}
 
@@ -848,7 +850,7 @@ def main():
     V.append(fila('CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2)', ['R9 '], 'P60', 'ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (F11 HSC 4.4.5, analogia)', '; interior: asidero en cielorraso y asas en respaldos (propuesta A3-96, < 0,02 t)'))
     V.append(fila('CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60)', ['R10a'], 'P50', 'ancho >= 0,60 m [EST]', '; v11: estiba en 3 modulos con pozo bajo ESC_PP (v10: la escala aterrizaba dentro de la caja de estiba)'))
     V.append(fila('CIRC R10b: fondeo/amarre en proa (estacion junto al molinete)', ['R10b'], 'P50', '>= 0,70 m (4.4.2.3)'))
-    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v11: ESC_CAD 0,60 x 0,60 en x 18,35-18,95'))
+    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v11: ESC_CAD 0,60 x 0,60 en x 18,20-18,80 (A3-222)'))
     V.append(fila('CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil', ['R10d'], 'P50', 'salto escala-techo <= 0,15 m; ancho >= 0,60', '; v11: techo desde x 7,50 (sin salto)'))
     V.append(fila('CIRC R10e: techo: S_TECHO y mastil (mastil a x 8,30; brazola x 8,75-9,45)', ['R10e'], 'P50', 'sin solape mastil-brazola; ancho >= 0,50', '; v11: mastil 0,30 m a popa de la brazola'))
     V.append(fila('CIRC R11: tapas de piso ABIERTAS en puerto: rellano compartido ESC_SM/ESC_ALOJ >= 0,60 m y ruta de servicio por cubierta', ['R11'], 'P50', '>= 0,60 m (mantenimiento con tapa abierta) [EST]', '; con ESC_SM abierta la cabina queda partida: tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); ESC_ALOJ pasada 0,15 m a proa: rellano 0,60 m'))
