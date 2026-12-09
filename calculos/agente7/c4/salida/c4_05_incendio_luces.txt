@@ -1,0 +1,30 @@
+== 1. CO2 fijo (HSC 7.7.3.4) ==
+  volumen bruto del casco (hexagono hasta cubierta, sin descontar maquinas): E3 (x 5,5-10,0) 48.2 m3 (A4 48,2) ; E2 (x 2,0-5,5, sin descontar tuneles/TF) 37.6 m3
+  E3 A7: 40 % x 48.2 / 0,56 = 34.4 kg por descarga ; 2 descargas 68.9 kg ; cilindros: 2 x 45 = 90 kg -> 1.31x ; un cilindro (45 kg) cubre 1.31 descarga
+  E3 A4: 40 % x 48.2 / 0,56 = 34.4 kg por descarga ; 2 descargas 68.9 kg ; cilindros: 2 x 45 = 90 kg -> 1.31x ; un cilindro (45 kg) cubre 1.31 descarga
+  35 % (incluido guardacalor): 30.1 kg ; con 30 %/35 % de GT<2000 (7.7.3.4.2, ambiguo): 25.8 kg
+  Sensibilidad: V maximo para que 1 cilindro de 45 kg sea una descarga: 63.0 m3 ; E3 con el 20 % mas de volumen: 41.3 kg
+  Aislacion A-60 5,3 kg/m2 + A-30 4,0 kg/m2: 54 m2 -> 286 kg (todo A-60) / 216 kg (todo A-30): A4 385 kg es 7.13 kg/m2 prom. (consistente 4,0-5,3); [EST]
+
+== 2. Luces COLREG (Anexo I) ==
+  cubierta bajo el mastil x 8,30: trancanil z 2.452 -> L1 z 9,15: 6.698 m (>= max(6; BOA 6,55) = 6,55 ; con B 6,00: 6,00) OK
+  cubierta bajo el mastil x 8,30: crujia (cubierta continua mas alta) z 2.512 -> L1 z 9,15: 6.638 m (>= max(6; BOA 6,55) = 6,55 ; con B 6,00: 6,00) OK
+  L3 z 6,55: 4.038 m >= 4,0 | L2-L3 2.10 >= 2,0 | L1-L8 2.05 >= 2,0 | L4/L5 z 6,30: 3.788 m <= 0,75 x 6.638 = 4.978
+  Cofre de CO2 (x 4,30-5,10, |y| 2,35-2,85; tope z 3,97) respecto de L6 (x 0,40): marcaciones desde el eje de POPA (-x):
+    esquina (4.30; 2.35): dx = +3.90 m (a PROA de la luz) ; angulo desde el eje de proa 31.1 gr ; desde el eje de popa 148.9 gr -> sector de popa +-67,5: FUERA
+    esquina (4.30; 2.85): dx = +3.90 m (a PROA de la luz) ; angulo desde el eje de proa 36.2 gr ; desde el eje de popa 143.8 gr -> sector de popa +-67,5: FUERA
+    esquina (5.10; 2.35): dx = +4.70 m (a PROA de la luz) ; angulo desde el eje de proa 26.6 gr ; desde el eje de popa 153.4 gr -> sector de popa +-67,5: FUERA
+    esquina (5.10; 2.85): dx = +4.70 m (a PROA de la luz) ; angulo desde el eje de proa 31.2 gr ; desde el eje de popa 148.8 gr -> sector de popa +-67,5: FUERA
+  => A4-209/A3-222/V14b: '26,6-36,2 gr del eje de popa' es el angulo medido desde el eje de PROA (atan(dy/dx), dx > 0); el cofre queda a 143,8-153,4 gr del eje de popa, FUERA de los 135 gr (+-67,5): la luz de popa no ve el cofre.
+  Chequeo de costados L4/L5 (x 8,00; sectores de proa 0-112,5 gr): el cofre (x 4,3-5,1) esta a popa de la luz: marcacion desde proa > 112,5 -> fuera; y z luz 6,30 >> tope 3,97.
+  Otras obstrucciones a popa de L6 (x < 0,40): ninguna (pasamanos x >= 0,30 a 0,9 m; L6 a z 3,75 queda 0,6 m sobre la baranda z 2,5+0,9 = 3,4).
+  L7: separacion con L6 = 2,00 m: Anexo I 2(i) (F65 l.27) trata 2-3 luces todo horizonte en linea vertical (L >= 20 m: >= 2 m); aplicada por analogia a luz de remolque/popa [NV literal]. Con L6 z 3,75: L7 z 5,75 (separacion 2,00 igual).
+  Regla 24(a)(i) (F65 l.10): remolque > 200 m exige 3 luces de tope en vertical; el cuadro de A3 (c4_luces_cuadros.csv) lista L1 + L8 tambien para > 200 m (cabo de 70 m: el caso > 200 m no se da; falta la 3.a luz o la restriccion operativa).
+
+== 3. Mastil Ø193,7 x 5 Al sin riostras, voladizo de 4,20 m ==
+  I 1320 cm4 ; m' 8.00 kg/m ; masa del tubo 33.6 kg (A4: +30 kg totales con luces y cable, incremental sobre el mastil de C0)
+  masa en punta 12 kg: f1 (Rayleigh, empotrado) = 6.9 Hz  (A3 6,9 con 12 kg; A4 FE 4,9) ; eje 770 rpm = 12,8 Hz (ventana 10,0-15,4) ; paso de pala 5 x 9,96 Hz = 49,8 Hz
+  masa en punta 20 kg: f1 (Rayleigh, empotrado) = 5.8 Hz  (A3 6,9 con 12 kg; A4 FE 4,9) ; eje 770 rpm = 12,8 Hz (ventana 10,0-15,4) ; paso de pala 5 x 9,96 Hz = 49,8 Hz
+  masa en punta 31.5 kg: f1 (Rayleigh, empotrado) = 4.9 Hz  (A3 6,9 con 12 kg; A4 FE 4,9) ; eje 770 rpm = 12,8 Hz (ventana 10,0-15,4) ; paso de pala 5 x 9,96 Hz = 49,8 Hz
+  viento 50 kn: q 405 Pa ; F tubo 396 N + radar/antenas 0,3 m2 ; M base 1.40 kN m ; sigma = 10.3 N/mm2 (A3 5 ; A4 < 27 ; admisible HAZ 5083 ~ 75-100)
+  Area de viento del mastil: tubo 0.81 m2 + radar/antenas [EST] -> 1,6 m2 de A4 a z 7,0 [EST]; sustituye 1,0 m2 a z 6,2 de v14: efecto K7 ya incluido en V03

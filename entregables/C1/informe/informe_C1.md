@@ -1512,3 +1512,30 @@ TABLA#otros|Otros cambios de v13 (histórica) a v14
 | Prueba de inclinación virtual: Δ / GM | 30,420 t / 2,268 m | 31,917 t / 2,464 m |
 | KG límite seguro a 34 t | 2,575 m | 2,576 m (K7 rige; a 35 t: 2,588 m) |
 
+# Anexo D. Coherencia con el cierre C4 v3 (seguridad del equipo)
+
+Este anexo registra la coherencia con el cierre **C4 v3** (`equipo/registro_cambios_v14.md` sección 7; A3-216…224 ratificadas con A4-208…215; entrega `entregables/C4/`). El peso neto del equipo de seguridad respecto de C0 v14 es **+981 kg** (fondeo/amarre +264, salvamento −7, incendio +693, mástil/luces +30), que el margen de 3,73 t absorbe (26 %): el desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,211 m**, KG 1,768 → **1,798 m**, asiento 9,9 → **8,5 cm por popa**, GMc de C1 2,886 → **2,833 m**.
+
+**Alcance:** las tablas de este cuadernillo se calcularon con los pesos de C0 v14 **antes de C4** (motor de C1 sin regenerar por decisión de A4); los valores que siguen son los del mismo motor corrido por A4 con los pesos de C4 v3 (`calculos/agente4/c4_salida/c4_k1k9_v3.csv`), variante A, mástil de 1,6 m^{2} a z 7,0 m. Para operar el buque con el equipo de C4 deben usarse estos KG y LCG; las tablas anteriores quedan como v14 base.
+
+TABLA|Condiciones principales con los pesos de C4 v3 (A4, `c4_k1k9_v3.txt`)
+| Condición | KG [m] | LCG [m] | GMc [m] | T [m] | θ_{f} [°] | K1–K9 |
+|---|---|---|---|---|---|---|
+| L0 | 1,8012 | 8,6224 | 2,494 | 0,9083 | 84,3 | CUMPLEN |
+| C1 | 1,7984 | 8,2108 | 2,833 | 0,9752 | 74,7 | CUMPLEN |
+| C2 | 1,8132 | 8,2001 | 2,821 | 0,9690 | 75,1 | CUMPLEN |
+| C3 | 1,7689 | 8,1756 | 2,872 | 0,9577 | 75,9 | CUMPLEN |
+| C4 | 1,8344 | 8,4544 | 2,621 | 0,9535 | 79,1 | CUMPLEN |
+| C5 | 1,8539 | 8,6801 | 2,450 | 0,9411 | 82,1 | CUMPLEN |
+| C6 | 1,8058 | 8,6651 | 2,494 | 0,9296 | 82,9 | CUMPLEN |
+| C7 | 1,8296 | 8,7196 | 2,425 | 0,9192 | 84,2 | CUMPLEN |
+| C8 | 1,8249 | 8,2529 | 2,775 | 0,9696 | 75,6 | CUMPLEN |
+| E3-C5 | 1,8491 | 8,8240 | 2,377 | 0,9457 | 83,0 | CUMPLEN |
+| I1 | 1,8194 | 8,4350 | 2,655 | 0,9608 | 78,3 | CUMPLEN |
+| C1ref | 1,7681 | 8,1756 | 2,886 | 0,9738 | 74,4 | CUMPLEN |
+| C5ref | 1,8199 | 8,6407 | 2,506 | 0,9398 | 81,9 | CUMPLEN |
+
+- **K1–K9 cumplen en las 18 condiciones.** Peores márgenes: K1 +2,227 (E3-C5; v14 +2,282); K2 +0,509 (E3-C5); K3 29,0° (C1); K4 +0,167; K5 +0,108; K6 +0,270 (E3-C5); **K7 +0,193 (C7; v14 +0,227)**; K8 +34,7° (C1, θ_{f} 74,7°); K9 +2,90 (I1).
+- GMc mínimos: E3-C5 2,377 m, C7 2,425 m, E1-C5 2,442 m, C5 2,450 m (regla ≥ 2,25–2,30 m: cumple). Escora estática en C1: 0,44° a babor (TCG −2,19 cm).
+- Mástil nuevo: Ø193,7 × 5 mm, tope a z 9,25 m, área expuesta 1,6 m^{2} a z 7,0 m (antes 1,5 m^{2}); calado aéreo 9,25 m sobre la línea base (8,28 m sobre la flotación; abatido 5,8 m).
+- Si el margen no absorbiera los +981 kg: Δ 35,385 t (+2,85 %), T +1,28 cm, dKG +2,90 cm, dLCG +5,09 cm (informativo).

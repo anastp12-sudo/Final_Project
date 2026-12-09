@@ -1,0 +1,23 @@
+== 1. Pesos netos C4 vs C0 v14 (items de A4, recalculados) ==
+suma de items: +980.7 kg (A4: +981 kg)
+Delta fijo (el margen de 3,73 t absorbe): dLCG +5.24 cm (A4 +3,52); dKG +2.98 cm (A4 +3,03); dTCG -2.85 cm (A4 -2,85)
+LCG 8.176 -> 8.228 m ; KG 1.768 -> 1.798 m ; GMc primer orden 2,886 - 0.030 = 2.856 m (motor C1 de A4: 2,833 con asiento; se adopta el menor)
+Diferencia de dLCG con A4 (5.24 vs 3,52 cm): A4 descuenta el margen consumido (981 kg) de su centro (pesos.py l.50; x implicito 8.78 m): eso explica los 1.72 cm; misma suma de momentos de items. Coincide dKG (2.98 vs 3,03) y dTCG.
+Cifras canonicas adoptadas (motor C1 de A4, c4_pesos_v3.json): LCG 8,211 m, KG 1,798 m, asiento 8,5 cm por popa, GMc 2,833 m
+Porcentaje del margen 3,73 t: 26.3 % (A4 26 %); quedan 2.75 t
+
+== 2. Escalas de embarco ==
+Francobordo local x 14,8-16,0 (cubierta - T): 1.737 m (A4: 1,693-1,746; con asiento +0,096 m en proa mas alto)
+L_escala = francobordo max 1,75 + Hs/2 0,75 + 0,15 (sobre cubierta/agarre) + 0,40 (bajo agua) = 3.05 m -> 3,0 m con 10 peldanos de 0,30 m; con 2 m la escala llega solo a 0.85 m sobre el agua: NO alcanza (A4 tiene razon)
+
+== 3. Cofre de CO2 y luz de popa L6 / remolque L7 ==
+L6 z 3,75 (antes): cofre (tope z 3.97) a marcaciones 26.6-36.2 grados del eje de popa (sector +-67,5): TAPA el sector (luz bajo el tope)
+L6 z 4,15 (A4): cofre (tope z 3.97) a marcaciones 26.6-36.2 grados del eje de popa (sector +-67,5): libre: el rayo horizontal pasa 0.18 m sobre el cofre
+L7 = L6 + 2,00 m -> z 6.15 (Anexo I 2(i): >= 2 m sobre la luz de popa, misma vertical [texto IMO NV]); altura s/cubierta 3.61 m; poste abatible
+
+== 4. Mastil tubo Al O193,7 x 5 sin riostras (voladizo, orden de magnitud [EST +-30 %]) ==
+I = 1.320e-05 m4, mu = 8.00 kg/m, H = 4.20 m, masa del tubo 33.6 kg, masa en punta [EST] 12 kg -> f1 = 6.9 Hz (A4: 4,9 Hz); eje 12,4-12,8 Hz, pala 49,8 Hz: f1 < 0,5 x f_eje -> sin resonancia
+Viento 30 kn (q 146 Pa) sobre 1,6 m2 (Cd 1,2) a ~0,6 H: M = 706 N.m -> sigma = 5.2 N/mm2 (admisible Al 6061-T6/5083 soldado ~ 60-100): A4 < 27 N/mm2 coincide en orden
+
+== 5. HSC 7.7.1 (detectores/TV) ==
+Texto: 'camara(s) de maquinas propulsoras principales ... detectores de otros factores aparte del humo ... supervisada(s) con camaras de TV desde el compartimiento de gobierno' -> E3 (2 x 551 kW) obligatorio; E2 (sin propulsion) por criterio conservador de A4 (+1 kg). Total 2 TV + 2 termicos + 1 detector de llama E3: 28 kg (A4).

@@ -1,0 +1,99 @@
+== C4.3 INCENDIO (A4) ==
+
+-- 1. Clasificacion de locales (HSC 7.3.1; definiciones 1.4.5, 1.4.29, 1.4.36) --
+  La lancha tiene 8 practicos + 3 tripulantes = 11 personas (< 12 pasajeros): "nave de CARGA" (HSC 1.4.10, 1.4.47) -> HSC cap. 7 Partes A y C (F67). Tiempo de proteccion por defecto 60 min (7.4.1.1; 4.8.1) [cuadros 7.4-1/2 NV].
+  E3 sala de maquinas (2 x 551 kW)                                               -> A (alto riesgo) 1.4.36: motores de propulsion principal -> espacio de maquinas; 7.3.1.1
+  E2 auxiliares (grupo electrogeno, baterias, tableros, tanques integrales TF de gasoil) -> A (CONSERVADOR: 1.4.36 incluye generadores e instalaciones de combustible; el grupo es < 110 kW: 1.4.5 daria B) ver hallazgo 7.5.2 abajo
+  E1 servomotor y timones (hidraulica)                                           -> B (maquinaria auxiliar < 110 kW, 1.4.5) -> 30 min 7.3.1.2
+  E4 alojamiento con 2 literas                                                   -> B (7.3.1.2: alojamientos con literas) 
+  E4 cocina: anafe de induccion 2 x 1,2 kW (< 5 kW por aparato)                  -> NO es "cocina" de 1.4.29 (cada aparato > 5 kW): local B; igual se protege con detector termico + manta + extintor A3-104
+  Cabina/timonera (puesto de gobierno)                                           -> D (puesto de control, 1.4.16); E (vias de evacuacion exteriores) en cubierta 7.3.1.4/5
+  E5 panol de proa (estachas, defensas, repuestos)                               -> C (escaso riesgo; no hay liquidos inflamables) 7.3.1.3
+  E6 pique/caja de cadenas                                                       -> C (espacio perdido) 
+  Tanques TF/agua/aceite                                                         -> C (7.3.1.3 compartimentos de tanques de combustible) 
+  HALLAZGO 7.5.2 (para A3 y consulta a Prefectura): "los tanques de fueloil no estaran situados en zonas de elevado riesgo ni formaran parte de su contorno". Los TF integrales (x 2,5-5,15, |y| 1,87-3,20) forman parte del contorno exterior de E2 (si E2 = A). Salidas: (i) E2 = B (grupo electrogeno < 110 kW, 1.4.5) + E3 = A unico espacio A; los TF quedan en el contorno de un B; el cofferdam de 0,35 m a BH2 separa de E3 [A3-77]; (ii) gasoil FP >= 60 C se acepta en zona A si el tanque es "de acero u otro material equivalente": Al 5083 con aislante A-60 en las caras expuestas (calculado abajo, opcional). Propuesta: tratar E2 como A a efectos de DETECCION/EXTINCION (conservador) y de B a efectos de TANQUES (7.5.2 = propuesta (i)), a confirmar.
+
+-- 2. Volumenes brutos (casco.py A3; z desde la quilla local hasta la cubierta; sin descontar maquinas = "volumen bruto" HSC 7.7.3.4.2) --
+  E3 (x 5,5-10,0, de la quilla a cubierta) = 48.21 m3 (sobre el piso z 0,7: 43.07 m3 ; maquinas desplazan ~3 m3 de motores+reductores: NO se descuenta) 
+  E2 (x 2,0-5,5) = 37.56 m3 ; menos TF 2 x 2,225 y cajas de aceite 2 x 0,126 = 32.86 m3 ; E1 (x 0-2) = 20.38 m3
+  Unico espacio? BH2 es estanco con ejes pasantes sellados: E3 y E2 "completamente separados" -> NO se suman (7.7.3.4.2 ultima frase); si NO se sellara: 81.1 m3
+
+-- 3. Extincion fija (HSC 7.7.3: sistema aprobado, accionable desde el compartimiento de gobierno, 2 descargas independientes, aviso >= 20 s, NO descarga automatica, recipientes fuera del espacio) --
+  CO2: 40 % (7.7.3.4.2.1): V_libre = 0.40 x 48.21 = 19.29 m3 ; masa por descarga = V/0,56 = 34.4 kg ; DOS descargas (7.7.3.3.1) = 68.9 kg
+  CO2: 35 % (reduccion naves de carga < 2000 GT: ambiguo en el texto): V_libre = 0.35 x 48.21 = 16.87 m3 ; masa por descarga = V/0,56 = 30.1 kg ; DOS descargas (7.7.3.3.1) = 60.3 kg
+  ADOPTADO (propuesta): 40 % (cota alta) -> 34.4 kg por descarga -> 2 cilindros de 45 kg (67 L, 150 bar) = 90 kg >= 2 x 34.4 = 68.9 kg (1.31x); un cilindro por descarga (45/34.4 = 1.31x). Descarga >= 85 % en < 2 min (7.7.3.4.4): tuberias DN 15-20 con 2-4 toberas en E3 y 1-2 en E2 (selectora).
+  E2: 40 % x 32.9 = 23.5 kg (52 % de un cilindro): sirve el mismo banco con valvula selectora; 2 mandos separados (7.7.3.4.5-.6) en caja con llave rompible, fuera de E2/E3 y accionables desde la timonera (7.7.3.1).
+  Control: un cilindro entero de 45 kg libera 45 x 0,56 = 25.2 m3 de gas libre = 52 % del volumen bruto de E3 (>= 40 %: cumple; 0,56 m3/kg es el volumen especifico, 7.7.3.4.3) ; con 35 %: 16.9 m3.
+  Alternativas gaseosas (balance de masa W = V/S x C/(100-C); S(T) y C de memoria: NFPA 2001 / MSC.1/Circ.1267 NO leidos -> [NV]):
+    HFC-227ea (FM-200)       T    0 C: S = 0.1269 m3/kg, C = 8.7 % -> W =  36.2 kg por descarga ; 2 descargas  72.4 kg
+    HFC-227ea (FM-200)       T   20 C: S = 0.1372 m3/kg, C = 8.7 % -> W =  33.5 kg por descarga ; 2 descargas  67.0 kg
+    HFC-227ea (FM-200)       T   40 C: S = 0.1474 m3/kg, C = 8.7 % -> W =  31.2 kg por descarga ; 2 descargas  62.3 kg
+    FK-5-1-12 (Novec 1230)   T    0 C: S = 0.0664 m3/kg, C = 5.9 % -> W =  45.5 kg por descarga ; 2 descargas  91.1 kg
+    FK-5-1-12 (Novec 1230)   T   20 C: S = 0.0719 m3/kg, C = 5.9 % -> W =  42.1 kg por descarga ; 2 descargas  84.1 kg
+    FK-5-1-12 (Novec 1230)   T   40 C: S = 0.0774 m3/kg, C = 5.9 % -> W =  39.1 kg por descarga ; 2 descargas  78.1 kg
+  Comparacion (E3, V 48.2 m3): CO2 69 kg de agente (2 cil. x 45 kg + tara ~70 kg [EST] = 230 kg) vs HFC-227ea 67 kg (2 cil. x 45 L: tara ~45 kg [EST] = 157 kg). C = 8,7 % < NOAEL 9 %. CO2 = 40 % (letal) vs 8,7 % (tolerable): HFC es mas seguro para el personal pero no hay cuadro de la Prefectura/HSC dentro del repo [NV] y GWP alto; CO2 es el sistema DESCRIPTO en HSC 7.7.3.4 [V-local]: se adopta CO2.
+  Ubicacion de las botellas: C0 las tenia DENTRO de E2 (x 2,7-3,5): HSC 7.7.3.3.11/14 [F67]: recipientes FUERA del espacio protegido, en espacio de almacenamiento accesible y ventilado (6 renov./h si esta bajo cubierta, puerta hacia afuera). PROPUESTA (a A3): "cofre de CO2" en cubierta de popa, banda de babor, x 4,2-5,1, |y| 1,9-2,5 (fuera del area de embarco de popa x 0-4? A3 verifica), 0,5 x 0,5 x 1,35 m, de aluminio ventilado, con puerta hacia afuera; elimina el volumen CO2 de E2 (0,56 m3).
+  Cierres: todas las aberturas de E2/E3 (tomas de aire de motores, extraccion, escotillas ESC_E3/ESC_AUX/ESC_SM con burlete) cerrables desde afuera (7.7.3.3.5; 7.6.4-.6 mariposas); ventiladores detenibles desde fuera (7.6.2); parada de motores y ventiladores por presostato [propuesta]. Aviso sonoro/visual >= 20 s antes (7.7.3.3.7) con temporizador de 30 s.
+  Ord. 4-17 4.8 (125 % si la ventilacion no se cierra a distancia) es de combustibles < 60 C: no aplica a gasoil [V-local F67]; se adopta igual el cierre remoto.
+
+-- 4. Pasivos: aislacion de divisiones (Al 4 mm + lana mineral; F68) --
+  Areas [m2]: BH2 (E2|E3, z 0,7-cubierta) = 9.71 ; BH3 (E3|E4, z 0,7-cubierta; el lado E4 llega a z 0,36: 9.86) = 8.93 ; BH1 (E1|E2) = 8.92 ; cubierta de E3 (x 5,5-10,0) = 27.00 ; cubierta de E2 = 20.94
+  A-60 equivalente (60 min, 7.4.1.1/7.4.2.2 elevado riesgo): BH2 + BH3 + cubierta E3 = 45.6 m2 x 5.3 kg/m2 [Rockwool SeaRox FM 6050 ALU, 75 mm, un lado, F68] = 242 kg ; prolongacion 450 mm (7.3.4) +~10 % = 266 kg
+  A-30 (30 min, riesgo moderado: E1/E2 a vias de salida): BH1 + cubierta E2 = 29.9 m2 x 4.0 kg/m2 [ISOVER U SeaProtect Slab 66 A-30 LR23165765SF; 3,3 kg/m2 lana + fijaciones EST] = 119 kg
+  OPCIONAL (equivalencia de 7.5.2 para TF de Al en E2): aislante A-60 en caras interiores de los 2 TF: ~16 m2 x 5.3 = 84 kg [EST geometria; no incluido en el total base].
+  Total aislacion estructural = 385 kg (x ~8,0 m, z ~1,7)  [orden de magnitud: banda -30/+40 %]
+  Requisitos (7.4.2.4): Al estructura portante: temp. del nucleo <= +200 C sobre ambiente a los 30/60 min -> las certificaciones A-30/A-60 de F68 (Al >= 4 mm) lo cubren [NV: casco de 8-10 mm en BH2/BH3, mas grueso que el ensayado: aceptable]; aislante del lado de E3 (fuego solo de ese lado: "Restricted Application", F68).
+  Materiales: tuberias de combustible de acero (7.5.4), flexibles minimos y cortos; valvula de cierre en cada tanque accionable desde fuera de E2/E3 (7.5.3) [ESC_AUX2/cubierta]; sin amianto (ABS 1.7).
+
+-- 5. Deteccion y alarma (HSC 7.7.1, 7.7.2) --
+  Area de piso aprox. E3 = 17.7 m2
+  Area de piso aprox. E2 = 16.9 m2
+  Area de piso aprox. E1 = 10.2 m2
+  Area de piso aprox. E4 = 7.5 m2
+  Area de piso aprox. E5 = 9.2 m2
+  Criterio (FSS cap. 9 / EN 54-14 NO leidos [NV]): 1 detector optico de humo cada <= 30 m2 en recintos con ventilacion forzada + 1 detector termico (fijo 78 C o velocidad) por <= 20 m2; en maquinas ademas detector de llama UV/IR (7.7.1 "otros factores"). Con areas de 10-20 m2 resulta el MINIMO de redundancia (2 sensores de principio distinto por local de riesgo):
+    E3                                             2 humo (conducto de extraccion y sobre motor) + 2 termicos + 1 llama UV/IR -> 5 u
+    E2                                             1 humo + 1 termico (baterias/grupo) + 1 sensor de H2/gas de baterias (ventilado) -> 3 u
+    E1                                             1 termico + 1 humo -> 2 u
+    E4 alojamiento                                 2 humo (pasillo y cuchetas) + 1 termico cocina -> 3 u
+    Cabina/timonera                                2 humo (vestibulo de popa y consola) -> 2 u
+    E5 panol                                       1 termico -> 1 u
+    Pulsadores manuales (7.7.1: en cada salida)    cabina: S_POP, S_LAT_E, S_LAT_B, ESC_EMERG (E4), escala de E3 (ESC_E3 cubierta) -> 5 u
+  Total 21 elementos + panel direccionable 8 zonas en timonera (7.7.1.5; alimentacion principal + emergencia 24 V, 7.7.1.1.3) + sirena/flash en cabina, E4 y cubierta; alarma general: 2 min sin atencion -> general (7.7.1.4). Corriente ~0,5 A (12 W) permanente -> C5.
+  Camara de TV en E3 (7.7.1: espacios de maquinas principales): propuesta (B/N, 12 V, 0,5 kg) o espejo/visor; no determinante [HSC dice "supervision por camara de TV desde el puesto de gobierno"].
+
+-- 6. Extintores portatiles (HSC 7.7.4: >= 5 en total; >= 1 afuera de cada entrada a maquinas; <= 23 kg; polvo/CO2 >= 5 kg; espuma >= 9 L; CO2 NO en alojamientos; no conductores en control/electrico) --
+    Timonera (control, equipo electronico)                                 CO2 5 kg                                           1 u x 14.0 kg
+    Timonera, junto a la escala ESC_SM (entrada a E3)                      polvo ABC 6 kg                                     1 u x 9.3 kg
+    E4 alojamiento, al pie de ESC_ALOJ                                     polvo ABC 6 kg                                     1 u x 9.3 kg
+    E4 cocina                                                              espuma 9 L (o polvo 6 kg) + manta ignifuga 1,2 x 1,8 m 1 u x 15.3 kg
+    Cubierta popa, junto a ESC_E3/ESC_AUX (x 5,5, entrada a E3/E2)         polvo ABC 6 kg                                     1 u x 9.3 kg
+    Cubierta popa, junto a ESC_AUX2/ESC_POP (x 1,7: entrada a E2/E1)       polvo ABC 6 kg                                     1 u x 9.3 kg
+    Cubierta proa, junto a ESC_PP (pañol)                                  polvo ABC 6 kg                                     1 u x 9.3 kg
+  Total 7 extintores (>= 5 y >= 1 por entrada: 3 entradas a maquinas: ESC_SM, ESC_E3/AUX, ESC_AUX2/POP -> cumple) = 77 kg con la manta. Fichas F68: Viking 6 kg ABC 9,3 kg MED; Gloria PD 6 GA 9,1 kg; Gloria KS 5 SE CO2 13,5 kg 89B; Gloria SKA+ 9 PRO espuma 15,3 kg. Ord. 3/05 (vigente, NV) puede exigir otra cantidad.
+
+-- 7. Bombas, hidrantes, mangueras (HSC 7.7.5) --
+  >= 2 bombas con fuentes de energia independientes, cada una >= 2/3 del achique y >= 25.0 m3/h (7.7.5 [V-local]). Potencia hidraulica a 250 kPa: Q dp = 25.0/3600 x 250 = 1.74 kW ; al eje (eta 0,55) = 3.2 kW por bomba. PROPUESTA: 2 motobombas centrifugas con toma de fuerza una en cada motor principal (fuentes independientes: ME_E, ME_B) [NV: PTO del D16 MH: pedir A2] + 1 bomba electrica de emergencia 24 V en E1 (ya existe la de achique de emergencia, A3 E1).
+  Hidrantes: H1 en cubierta de popa x ~5,6 (junto a ESC_E3) y H2 en cubierta de proa-cabina x ~13,3 (a 1,0 m del borde de la cabina); manguera 15 m (<= 15 m en maquinas; <= 20 m en otros) + chorro 8 m [EST]. Cobertura: 2 chorros desde 2 bocas distintas a cualquier punto (7.7.5):
+    Alcance por boca = 23 m (manguera 15 + chorro 8): puntos de cubierta x 0-20,9 cubiertos por ambas = 43/43 ; sin cobertura doble: x = []
+    (Mejora si faltan puntos a proa: tercer hidrante H3 en x ~18,5 junto a ESC_PP/molinete: cubre x 10,5-20,9; asi 3 bocas)
+  Equipos de bombero (7.10: >= 2): 2 trajes + botas + casco + linterna + hacha + 2 ERA (30 min o 1200 L) con 2 recargas + cable 30 m: 2 x 22 kg [EST] = 45 kg en la cabina (bajo butacas o pañol de cabina); aplicabilidad a 21 m = analogia [NV].
+
+-- 8. Pesos y centros (C4.3.7) [EST: tara y piping +-20 %] --
+  CO2: 2 cil. x (45+70) kg                            230 kg  x  4.7  z 2.95
+  cofre de CO2 + soporte                               35 kg  x  4.7  z 2.95
+  tuberia/toberas/valvulas/cajas de mando              30 kg  x  7.5  z 2.00
+  aislacion A-60/A-30                                 385 kg  x  7.6  z 1.90
+  extintores + manta                                   77 kg  x  8.0  z 3.00
+  deteccion, panel, pulsadores, sirenas, camara        25 kg  x  9.0  z 3.00
+  2 motobombas PTO + piping + 3 hidrantes              85 kg  x  7.5  z 1.40
+  mangueras 2 x 15 m + lanzas                          25 kg  x  9.0  z 2.80
+  2 equipos de bombero                                 45 kg  x  9.5  z 3.40
+  TOTAL C4.3 = 937 kg, centro x 6.97 z 2.37.  C0 reservo "gobierno y contra incendio" 0,5 t en x 1,6 z 1,2 [EST; no desglosado: A3 debe indicar la parte de incendio; CO2 en E2 0,56 m3]. Aqui se suma como INCREMENTO (cota alta) a absorber por el margen:
+  Efecto (margen 3,73 t absorbe): dLCG -4.9 cm, dKG +1.69 cm, asiento -1.9 cm por proa
+  Si NO se absorbe: dDelta +937 kg, dT +1.23 cm, dLCG -3.2 cm, dKG +1.60 cm
+
+-- 9. Evacuacion y fuego (C4.3.5 es de A3; A4 aporta) --
+  HSC 4.8.1: tiempo de evacuacion = (PEC-7)/3 min: PEC 60 -> 17,7 min; 30 -> 7,7 min [F67]. Ord. 4-17 4.6.2.11: <= 3 min (mas exigente; C0 174,9 s pesimista, margen 5,1 s).
+  Fuego en E3: ESC_SM (cabina -> E3) queda cerrada y con burlete; vias de la cabina: S_POP, S_LAT_E/B, ventanas S_VENT, escotilla de techo (5 salidas). El aislante A-60 en la cubierta de E3 protege el piso de la cabina 60 min. Fuego en E4 (cocina): ESC_EMERG a cubierta de proa + ESC_ALOJ a cabina; deteccion termica en cocina; anafe con barras antivuelco y corte de energia por el panel [A3-104].
+  La alarma general (7.7.1.4) y el aviso de CO2 (>= 20 s) agregan un t_reaccion de 10-15 s a la persona que duerme (ya incluido en A3-109: t_reac 15 s pesimista, +60 s durmientes). No hay cambios de puertas/escotillas por C4.3 (el cofre de CO2 en cubierta de popa x 4,2-5,1 |y| 1,9-2,5 queda fuera del pasillo de embarco de popa de 0,7 m [A3 verifica]).

@@ -514,33 +514,44 @@
    "nota": "BOA = 6,00 + 2 x 0,275 = 6,55 m; continuo de popa a proa a lo largo del trancanil; doble defensa en proa y popa (zonas de embarco)"
   },
   "puesto_reunion": {
-   "nombre": "Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2)",
+   "nombre": "Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2) en crujia, junto a la balsa (cuna a babor)",
    "x0": 14.0,
    "x1": 16.0,
-   "y0": -2.35,
-   "y1": -0.4,
-   "nota": "junto a la balsa, a babor",
+   "y0": -1.5,
+   "y1": 0.45,
+   "nota": "A3-216: sobre el lugar liberado por la cuna de crujia; antes y -2,35...-0,40",
    "area": 3.9
   },
   "balsa": {
-   "nombre": "Balsa salvavidas 12 personas en cuna con zafa hidrostatica (estiba)",
-   "x0": 14.6,
+   "nombre": "Balsa salvavidas 12 personas (126 kg, contenedor 1,156 x 0,612 x 0,584 m) en cuna elevada 0,25 m, babor, con rampa 15 grados y zafa hidrostatica",
+   "x0": 14.75,
    "x1": 16.0,
-   "y0": -0.35,
-   "y1": 0.35,
-   "z0": 2.66805288702546,
-   "z1": 3.1180528870254602,
-   "nota": "sobre cubierta de proa, centrada; masa ~140 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)"
+   "y0": -2.3,
+   "y1": -1.6,
+   "z0": 2.9238473739893234,
+   "z1": 3.5238473739893235,
+   "rampa": {
+    "y0": -3.07,
+    "y1": -2.3,
+    "largo_m": 0.8,
+    "ang_deg": 15.0,
+    "z_fin": 2.716792137907307
+   },
+   "nota": "A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)"
   },
   "mastil": {
    "x": 8.3,
    "y": 0.0,
    "z_base": 5.05,
-   "altura": 3.0,
-   "z_tope": 8.05,
-   "altura_sobre_flotacion": 7.07,
+   "altura": 4.2,
+   "z_tope": 9.25,
+   "diametro_m": 0.1937,
+   "espesor_m": 0.005,
+   "riostras": false,
+   "masa_kg": 30.0,
+   "altura_sobre_flotacion": 8.27,
    "abatible_a_deg": 90,
-   "nota": "mastil abatible sobre el techo: radar, antenas VHF/AIS, luz de tope y de navegacion [EST altura]; z tope = 8.05"
+   "nota": "A3-222: mastil abatible sobre el techo, tubo Al O193,7x5 SIN riostras (A4-209: con riostras f1 cae en la ventana del eje 10-15 Hz), radar, antenas VHF/AIS, luces de tope/practico/costado [EST altura]; z tope = 9.25"
   },
   "techo": {
    "x0": 7.5,
@@ -599,13 +610,13 @@
    {
     "id": "ESC_CAD",
     "nombre": "Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)",
-    "x0": 18.35,
-    "x1": 18.95,
+    "x0": 18.2,
+    "x1": 18.8,
     "y0": -0.3,
     "y1": 0.3,
     "area_m2": 0.36,
-    "z": 2.942971145123648,
-    "nota": "A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]"
+    "z": 2.926003271038354,
+    "nota": "A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]"
    }
   ],
   "puertas_embarco": [
@@ -2223,14 +2234,14 @@
   },
   {
    "id": "CO2",
-   "nombre": "Botellas de extincion fija (sala de maquinas)",
-   "x0": 2.7,
-   "x1": 3.5,
-   "y0": -1.25,
-   "y1": -0.55,
-   "z0": 0.9,
-   "z1": 1.9,
-   "esp": "E2"
+   "nombre": "Cofre de CO2 (2 cilindros 45 kg) en cubierta de popa, babor, ventilado, puerta hacia el interior de la cubierta (A3-216; HSC 7.7.3.3.11/14: fuera del espacio protegido)",
+   "x0": 4.3,
+   "x1": 5.1,
+   "y0": -2.85,
+   "y1": -2.35,
+   "z0": 2.472214856528204,
+   "z1": 3.972214856528204,
+   "esp": "cubierta"
   },
   {
    "id": "SERVO_E",
@@ -2312,11 +2323,11 @@
   },
   {
    "id": "CAJA_CAD_P",
-   "nombre": "Caja de cadenas - nicho de proa (sigue al casco, |y| <= 0,37 en x 19,0)",
+   "nombre": "Caja de cadenas - nicho de proa (sigue al casco, |y| <= 0,35 hasta x 19,06; A4-202/A3-222: tubo de cadena O114 en x 18,96)",
    "x0": 18.6,
-   "x1": 19.0,
-   "y0": -0.37,
-   "y1": 0.37,
+   "x1": 19.06,
+   "y0": -0.35,
+   "y1": 0.35,
    "z0": 1.4,
    "z1": 2.8,
    "esp": "E6"
@@ -2815,9 +2826,9 @@
   },
   "arreglo": {
    "Delta": 32.508,
-   "LCG": 8.14,
-   "LCG_Lw": 0.417,
-   "KG": 1.755
+   "LCG": 8.177,
+   "LCG_Lw": 0.419,
+   "KG": 1.787
   },
   "LCB_hidro": 8.344783794775667
  },
@@ -2878,7 +2889,7 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 3.0569500000000005,
+   "peso_t": 2.076228244813002,
    "x": 8.78,
    "z": 1.75
   },
@@ -2921,6 +2932,11 @@
    "peso_t": 0.46900000000000003,
    "x": 12.185,
    "z": 1.37
+  },
+  "C4_neto_vs_C0_v14 (A4-213)": {
+   "peso_t": 0.9807217551869988,
+   "x": 10.014,
+   "z": 2.814
   }
  },
  "desglose_fondeo_defensas": {
@@ -3061,7 +3077,7 @@
     "z1": 1.7,
     "ancho": 0.4,
     "alto": 0.55,
-    "pasaje_frente": 0.62
+    "pasaje_frente": 0.67
    }
   ],
   "TF_hueco_cubierta": 0.522,
@@ -3070,8 +3086,7 @@
    "BAT_B": 0.72,
    "TAC_S": 0.67,
    "TAC_L": 0.67,
-   "TAB": 0.62,
-   "CO2": 0.62
+   "TAB": 0.62
   },
   "E4_tanques": {
    "TAD": {
@@ -3470,7 +3485,7 @@
   },
   {
    "item": "Cobertura de helice: cielo del TUNEL bajo la flotacion (v14)",
-   "valor": "cielo z 0.770: 0.210 m bajo la flotacion estatica de diseno (T 0,98) y 0.124 m bajo la flotacion en el hub de C7 (T 0.918, asiento -5.7 cm, A4-179); la helice sin tunel tendria 0.25 m = 0.25 D de cobertura (v13 0,42 D)",
+   "valor": "cielo z 0.770: 0.210 m bajo la flotacion estatica de diseno (T 0,98) y 0.125 m bajo la flotacion en el hub de C7 (T 0.918, asiento -5.4 cm, A4-179); la helice sin tunel tendria 0.25 m = 0.25 D de cobertura (v13 0,42 D)",
    "requisito": "cielo del tunel >= 0,05 m bajo la flotacion en la peor condicion (C7; A4-173/177) para evitar aire en el tunel; la cobertura 0,5 D de la regla de dedo [NV] no aplica con tunel (la pala trabaja dentro del tunel inundado)",
    "cumple": true
   },
@@ -3662,13 +3677,13 @@
   },
   {
    "item": "Area de embarco de proa neta de balsa (N-34)",
-   "valor": "bruta 25.3 m2 - balsa 0.98 m2 = 24.3 m2; escotillas enrasadas no son obstaculo; pasillos laterales libres >= 1.23 m",
+   "valor": "bruta 25.3 m2 - balsa 0.87 m2 = 24.4 m2; escotillas enrasadas no son obstaculo; pasillos laterales libres >= 1.23 m",
    "requisito": "area libre sin obstaculos (4.4.2.1/4.4.2.3): la balsa va sobre cuna junto al eje, fuera de los pasillos laterales",
    "cumple": true
   },
   {
    "item": "Tiempo de evacuacion estimado SOLO CABINA, 11 personas [EST] (la evacuacion completa con E4 y maquinista, pesimista 175 s, margen 5 s, es CIRC R8 en c06; A3-109)",
-   "valor": "central 71 s ; pesimista 123 s ; pesim_bloqueo_babor 123 s ; pesim_bloqueo_popa 126 s",
+   "valor": "central 72 s ; pesimista 125 s ; pesim_bloqueo_babor 125 s ; pesim_bloqueo_popa 125 s",
    "requisito": "<= 180 s desde zafarrancho (con chalecos) hasta el puesto de reunion; metodo distancias/velocidades/flujo (MSC.1/Circ.1533 simplificado [NV]); prueba real ante la Prefectura (4.6.2.11)",
    "cumple": true
   },
@@ -3788,7 +3803,7 @@
   },
   {
    "item": "MANT E2: boca de hombre BH_TF_B en la cara de pasillo del TF_B",
-   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.62 m",
+   "valor": "boca 0.40 x 0.55 m a z 1.15-1.70 (0.25-0.80 m sobre el piso z 0,90); corredor frente a la boca 0.67 m",
    "requisito": "boca >= 0,38 x 0,50 m (o 0,45 m circular) y pasaje >= 0,6 m delante (ABS/ISO 10088 segun el pedido, no verificado en fuentes/); en la cara de pasillo porque la tapa superior esta a 0.52 m de la viga de cubierta",
    "cumple": true
   },
@@ -3800,7 +3815,7 @@
   },
   {
    "item": "MANT E2: corredores entre tanque de combustible y baterias / tableros / cajas de aceite / CO2",
-   "valor": "BAT_E 0.72 ; BAT_B 0.72 ; TAC_S 0.67 ; TAC_L 0.67 ; TAB 0.62 ; CO2 0.62 m",
+   "valor": "BAT_E 0.72 ; BAT_B 0.72 ; TAC_S 0.67 ; TAC_L 0.67 ; TAB 0.62 m",
    "requisito": ">= 0,6 m de pasaje (acceso a bocas de hombre, filtros, limpieza); el generador (GEN, 0,50 m) se elimino: C0-15/A4-29 = sin grupo electrogeno",
    "cumple": true
   },
@@ -3817,9 +3832,9 @@
    "cumple": true
   },
   {
-   "item": "MANT E2: botellas de CO2 (reubicadas a x 2.7-3.5, babor): cara libre y mamparo",
-   "valor": "a BH1 0.70 m; al tanque 0.62 m; cara interior libre 1.20 m (hasta TAB), ESC_AUX2 a 0.20 m; antes (x 4,6-5,3) quedaba a 0,05 m de BAT y de la escotilla ESC_AUX",
-   "requisito": ">= 0,6 m en la cara de servicio y espacio para pesar/recambiar botellas (NFPA 12/IMO no en fuentes/)",
+   "item": "A3-216: cofre de CO2 en cubierta de popa (babor)",
+   "valor": "x 4.30-5.10, y -2.85..-2.35, z 2.47-3.97; a BH2 0.40 m; a la baranda (y 2,90) 0.05 m; libre hasta ESC_AUX/ESC_E3 (|y| 0,35) 2.00 m; fuera de E2 (libera 0,56 m3) y de la abertura de embarco x 1,0-2,2",
+   "requisito": "fuera del espacio protegido, accesible y ventilado (HSC 7.7.3.3.11/14); sin invadir el pasillo de embarco (>= 0,70 m, 4.4.2.3)",
    "cumple": true
   },
   {
@@ -3866,7 +3881,7 @@
   },
   {
    "item": "E6: caja de cadenas contra el casco (p_c 1,3), |y| <= 0,5 a z 1,40",
-   "valor": "semimanga interior a z 1,40: 0.516 m en x 18,6 (tramo ancho hasta 18,6); 0.38 m en x 19,0 (nicho de proa |y| <= 0,37)",
+   "valor": "semimanga interior a z 1,40: 0.516 m en x 18,6 (tramo ancho hasta 18,6); 0.359 m en x 19,06 (nicho de proa |y| <= 0,35, tubo de cadena en x 18,96: A3-222)",
    "requisito": "semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (A4-93/96; el nicho sigue al casco con 0,01 m de margen)",
    "cumple": true
   }

@@ -1089,3 +1089,11 @@ TABLA|Performance de la hélice B5-100 D 0,90 m de la emisión anterior (histór
 | 22 | 770 | 1,00 | 21,5 | 42,2 | 2 283 | 454 | 82 | 40,6 | 48,7 | rpm (100 %) |
 | 24 | 770 | 1,09 | 15,9 | 31,3 | 1 812 | 360 | 65 | 42,6 | 50,9 | rpm (100 %) |
 | 26 | 770 | 1,18 | 10,4 | 20,5 | 1 346 | 268 | 49 | 44,7 | 53,4 | rpm (100 %) |
+
+# Anexo J. Coherencia con el cierre C4 v3 (seguridad del equipo)
+
+Este anexo registra la coherencia con el cierre **C4 v3** (`equipo/registro_cambios_v14.md` sección 7; A3-216…224 ratificadas con A4-208…215; entrega `entregables/C4/`). El peso neto del equipo de seguridad respecto de C0 v14 es **+981 kg** (fondeo/amarre +264, salvamento −7, incendio +693, mástil/luces +30), que el margen de 3,73 t absorbe (26 %): el desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,211 m**, KG 1,768 → **1,798 m**, asiento 9,9 → **8,5 cm por popa**, GMc de C1 2,886 → **2,833 m**.
+
+**Efecto en la propulsión:** el desplazamiento de plena carga es el mismo (34,404 t), por lo que la resistencia (R 40,3 kN a 21 kn), la potencia efectiva, la hélice, los ejes y la MCR requerida de este informe **no cambian**; el corrimiento de LCG (+3,5 cm) y del asiento (9,9 → 8,5 cm por popa) es de segundo orden respecto de la incertidumbre del método (±1 % de R por el túnel [EST]; Savitsky acotado ±20–30 %), y no se recalcula. La autonomía a 21 kn con los pesos de C4 queda en **367 MN totales = 306 MN con reserva del 20 %** (exigencia 300 MN + 20 % = 360 MN: cumple por +1,9 %; **referencia / orden de magnitud**, sin regresión); si el margen no absorbiera los +981 kg serían 356 MN (reserva 18,8 %: cumple 300 MN con reserva ≥ 10 %, no el 20 % de convención).
+
+Interfaces con C4: toma de fuerza del D16 MH para las motobombas contraincendio [NV: pedir a A2], molinete de 1 200 W / 50 A a 24 V y luces de navegación de 67/107 W a C5. El mástil de luces (tubo Ø193,7 × 5 mm, f_{1} ≈ 4,9 Hz [EST]) queda por debajo de 0,5 f_{eje} (eje 12,4–12,8 Hz; paso de pala 49,8 Hz): sin resonancia.

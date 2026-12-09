@@ -1,0 +1,16 @@
+N,Simbolo,Dispositivo,Cant.,Descripcion,Ubicacion
+1,LSS003 (E038),"Balsa salvavidas 12 personas (126 kg) en CUNA ELEVADA 0,25 m con rampa 15 grados al portillo de babor, zafa hidrostatica y boza",1,"100 % de 11 personas (Ord. 4-17 Ag. 3); 1 balsa (2 = analogia HSC 8.10.1.1, decision de Ana); lanzamiento a mano 34-57 kgf (A4-196); A3-216: cuna movida de crujia al costado","cubierta de proa, babor x 14,75-16,0 / |y| 1,60-2,30"
+2,MSS026 (arriar balsa) / sin simbolo propio,"Portillo del pasamanos para lanzamiento y embarco (cadena/pestillo), ambas bandas",2,"abertura 1,20 m en x 14,8-16,0 (4.4.3: pasamanos continuo; portillo con cierre); freibord en x 15,3: 1.69 m > 1,5 m (HSC 8.7.5): embarco por escala/red [A4]","costados x 14,8-16,0"
+3,LSS009 (E044),"Chalecos salvavidas SOLAS con luz, bajo cada butaca (11)",11,uno por persona bajo P1-P8 y T1-T3 (4.6.2.3),"cabina, bajo butacas"
+4,LSS009 (E044),"Chalecos de reserva (6) en cofre estanco, hasta 17 = 150 % (analogia Ord. 3/18 2.2 carga; cantidad: A4)",6,cofre junto al puesto de reunion,"cubierta de proa x 14,3 / y -2,0"
+5,LSS008 (E043) aro con rabiza y luz,"Aros salvavidas con rabiza flotante >= 30 m y luz (HSC 8.3.3; Ord. 4-17: 4, dos simples)",2,"popa, una por banda, soltables desde cubierta","pasamanos popa x 2,6 / y +-2,85"
+6,LSS005 (E040) / LSS008.1 con luz y humo,Aros con luz de encendido automatico y senal fumigena,2,junto a cada puerta lateral (HSC 8.3.2),"pasamanos x 10,2 / y +-2,85"
+7,LSS017 (E052),EPIRB 406 MHz con zafa hidrostatica,1,"soporte en el techo (techo, borde de popa) de liberacion automatica","techo x 7,8 / y -0,9"
+8,LSS012 (E047) / LSS016 (E051),"SART (2, uno por banda) y VHF portatiles bidireccionales (2) en mochila de abandono",4,SART x2 (Ord. 3/18 1.2 [NV literal]) y VHF x2 con cargadores en consola; mochila con la balsa/puesto de reunion,"consola x 12,3 / y +1,0"
+9,LSS014 (E049),"Pirotecnia: cohetes con paracaidas (6), bengalas de mano (6), fumigenas flotantes (2)",14,cofre estanco en cabina (minimo Ord. 3/18 1.4: 3/4/2; A4-204 adopta 6/6/2) [NV Ord. 2/87],"cabina x 12,0 / y +1,35"
+10,EES006 (E027),Botiquin de primeros auxilios,1,pared de cabina; accesible desde la ruta de evacuacion,"cabina x 7,9 / y -1,2"
+11,(sin simbolo en F71),Dispositivo articulado de rescate de hombre al agua (Ord. 4-17 6.1) con luz propia,1,"estribor, pasillo libre 2,9 m; comando desde cubierta y comunicacion con timonera","cubierta x 6,2 / y +2,9"
+12,(sin simbolo en F71),"Reflector orientable 360 deg (25 m alrededor del espejo, 6.1.3), megafono y 2 linternas",1,reflector en techo; megafono y linternas en consola,"techo x 12,6 / y 0"
+13,LSS018 (E053),"Escalas de embarco de 3,0 m (10 peldanos) en los portillos de la balsa, una por banda (francobordo 1,69-1,75 m > 1,5 m, HSC 8.7.5)",2,"L >= 1,75 (francobordo max.) + 0,75 (Hs/2) + 0,15 + 0,40 (bajo agua) = 3,05 m -> 3,0 m (A4-204, A3-222: una de 2 m solo llega a 0,85 m sobre el agua); 6 kg c/u; portillo con cadena/pestillo","portillos x 14,8-16,0, y +-2,6"
+14,EES012 (E031),Alarma general (pulsador) y megafonia,1,consola,"cabina x 12,5 / y -1,0"
+15,MES002 / MES003 (E001/E002),Senales de salida de emergencia y de rutas (fotoluminiscentes),8,"S_POP, S_LAT_E/B, S_TECHO, S_VENT_E/B, ESC_EMERG, ESC_E3",salidas de cabina y escotillas

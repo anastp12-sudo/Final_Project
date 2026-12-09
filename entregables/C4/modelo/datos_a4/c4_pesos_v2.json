@@ -1,0 +1,240 @@
+{
+ "n_ext": 7,
+ "deteccion_kg": 28.0,
+ "hidr_A3_ok": true,
+ "escala_m": 3.0,
+ "fb_min": 1.69342733560878,
+ "fb_max": 1.7456950772129076,
+ "sigma_bita_remolque": 58.44155844155844,
+ "masa_t": 1.1517217551869987,
+ "dLCG": -0.017594745956012535,
+ "dKG": 0.02183868465957592,
+ "dtrim_cm_proa": -0.6863147844338496,
+ "dTCG": -0.016945703987908387,
+ "sin_absorber_dDelta": 1.1517217551869987,
+ "sin_absorber_dKG": 0.02054822907168541,
+ "sin_absorber_dLCG": 0.0025399653221533924,
+ "items": [
+  {
+   "n": "ancla HHP 90 kg",
+   "m": 0.09,
+   "x": 19.55,
+   "z": 3.05,
+   "y": 0.0
+  },
+  {
+   "n": "molinete HWC3500",
+   "m": 0.057,
+   "x": 19.3,
+   "z": 3.2,
+   "y": 0.0
+  },
+  {
+   "n": "estopor+escob\u00e9n+boza",
+   "m": 0.023,
+   "x": 19.8,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "cadena 96,25 m",
+   "m": 0.3278515625000001,
+   "x": 18.5,
+   "z": 1.8,
+   "y": 0.0
+  },
+  {
+   "n": "estachas+remolque",
+   "m": 0.055200000000000006,
+   "x": 16.1,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "cornamusas+bitas",
+   "m": 0.055,
+   "x": 10.0,
+   "z": 2.6,
+   "y": 0.0
+  },
+  {
+   "n": "balsa 12 pers. con cuna",
+   "m": 0.126,
+   "x": 15.3,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "17 chalecos (1,0 kg c/u [EST])",
+   "m": 0.017,
+   "x": 10.0,
+   "z": 3.6,
+   "y": 0.0
+  },
+  {
+   "n": "4 aros con rabiza/luz/humo",
+   "m": 0.018,
+   "x": 8.0,
+   "z": 3.2,
+   "y": 0.0
+  },
+  {
+   "n": "pirotecnia + estuche",
+   "m": 0.006,
+   "x": 12.0,
+   "z": 3.6,
+   "y": 0.0
+  },
+  {
+   "n": "EPIRB + zafa + SART + 2 VHF port.",
+   "m": 0.005,
+   "x": 11.0,
+   "z": 5.0,
+   "y": 0.0
+  },
+  {
+   "n": "botiquin + megafono + linternas + bichero",
+   "m": 0.012,
+   "x": 11.0,
+   "z": 3.4,
+   "y": 0.0
+  },
+  {
+   "n": "escalas de embarco (2)",
+   "m": 0.008,
+   "x": 15.0,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "CO2: 2 cil. x (45+70) kg",
+   "m": 0.23,
+   "x": 4.7,
+   "z": 2.95,
+   "y": -2.2
+  },
+  {
+   "n": "cofre de CO2 + soporte",
+   "m": 0.035,
+   "x": 4.7,
+   "z": 2.95,
+   "y": -2.2
+  },
+  {
+   "n": "tuberia/toberas/valvulas/cajas de mando",
+   "m": 0.03,
+   "x": 7.5,
+   "z": 2.0,
+   "y": 0.0
+  },
+  {
+   "n": "aislacion A-60/A-30",
+   "m": 0.38547019268699867,
+   "x": 7.6,
+   "z": 1.9,
+   "y": 0.0
+  },
+  {
+   "n": "extintores + manta",
+   "m": 0.07680000000000001,
+   "x": 8.0,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "deteccion, panel, pulsadores, sirenas, camara",
+   "m": 0.025,
+   "x": 9.0,
+   "z": 3.0,
+   "y": 0.0
+  },
+  {
+   "n": "2 motobombas PTO + piping + 3 hidrantes",
+   "m": 0.085,
+   "x": 7.5,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "mangueras 2 x 15 m + lanzas",
+   "m": 0.025,
+   "x": 9.0,
+   "z": 2.8,
+   "y": 0.0
+  },
+  {
+   "n": "2 equipos de bombero",
+   "m": 0.045,
+   "x": 9.5,
+   "z": 3.4,
+   "y": 0.0
+  },
+  {
+   "n": "C0 ancla+molinete",
+   "m": -0.15,
+   "x": 19.3,
+   "z": 2.8,
+   "y": 0.0
+  },
+  {
+   "n": "C0 cadena",
+   "m": -0.15,
+   "x": 18.4,
+   "z": 2.0,
+   "y": 0.0
+  },
+  {
+   "n": "C0 estachas",
+   "m": -0.05,
+   "x": 16.1,
+   "z": 1.4,
+   "y": 0.0
+  },
+  {
+   "n": "C0 seguridad removible",
+   "m": -0.275,
+   "x": 16.0,
+   "z": 3.011,
+   "y": 0.0
+  },
+  {
+   "n": "mastil +1,2 m + luces nuevas + cable (A3-211)",
+   "m": 0.025,
+   "x": 8.3,
+   "z": 7.34,
+   "y": 0.0
+  },
+  {
+   "n": "2 camaras TV + termicos E2/E3 (HSC 7.7.1) (+3 kg sobre 25)",
+   "m": 0.003,
+   "x": 8.0,
+   "z": 2.5,
+   "y": 0.0
+  },
+  {
+   "n": "escalas de embarco 3,0 m (2 x 6 kg) en vez de 2 x 4 kg",
+   "m": 0.004,
+   "x": 15.4,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "portillos del pasamanos x 14,8-16,0 (2 x 2 kg)",
+   "m": 0.004,
+   "x": 15.4,
+   "z": 2.9,
+   "y": 0.0
+  },
+  {
+   "n": "2.o SART + reflector 360 gr en techo",
+   "m": 0.0034,
+   "x": 12.6,
+   "z": 5.3,
+   "y": 0.0
+  }
+ ],
+ "aut_absorbe": 366.99993500168574,
+ "aut_sin": 354.541335778912,
+ "aut_absorbe_res20": 305.99994580522025,
+ "aut_sin_res20": 295.612121930101
+}

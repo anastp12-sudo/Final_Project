@@ -1,0 +1,40 @@
+== 1. Numeral de equipamiento EN = k D^(2/3) + m (B a + sum b h) + n A  (k 1; m 2; n 0,1) ==
+  T (en x = Lw/2) en rosca L0: 0.9084 m (A4 0,899 sin asiento) ; plena carga C1: 0.9736 m; asiento L0 -3.0 cm, C1 +10.1 cm (+ popa)
+  a (L/2=9.75 m): zd(trancanil) 2.4503; zcc(crujia) 2.5103 -> a = zd - T0 = 1.5419 m (A4 1,551 con zd 2,450) ; con zcc: 1.6019
+  (hasta la roda x 20.89: 34.28 m2)
+  A casco sobre la flotacion C1 (x 0-19.58): 31.34 m2 (WL horizontal 0.974); con asiento 31.35 m2 (A4 31,34 m2 sobre 0,974 desde x 0 a 19,58)
+  A casilla: x 7,5-13,0 13.85 m2 + parabrisas/visera x 13,0-13,258 ~0.16 = 14.01 m2 (A4 14,82)
+  casilla: b 3,2 m > B/4 = 1,5 ; h1 = 5,05 - 2.510 = 2.540 m ; b h = 8.127 (A4 8,317)
+  A7 WL horizontal: A = 47.35 m2 ; EN = 10.578 + 2 (9.251 + 8.127) + 0,1 x 47.35 = 50.07 (A4 50,64 / sensibilidad 50,3-54,5)  A/EN = 0.946
+  A7 con asiento: A = 47.36 m2 ; EN = 10.578 + 2 (9.251 + 8.127) + 0,1 x 47.36 = 50.07 (A4 50,64 / sensibilidad 50,3-54,5)  A/EN = 0.946
+  Sensibilidad: Delta 34,404 -> 35,385 (si el margen no absorbe): EN 50.27; con 6 m2 extra (cofre/cuna/balsa/baranda): +0,6
+  Tabla 1 (UA3, EN 50 <= EN < 60; nota *: numeral inferior): 2 anclas sin cepo 120 kg, 192,5 m, Ø12,5 gr.1. Si EN < 50: UA2: 2 x 100 kg, 192,5 m. EN depende de 'a' por T en rosca +-0,01 m: +-0,12.
+  Banda EN 49.5-54.1: UA3 en toda la banda (UA4 recien desde 60).
+
+== 2. Apendice 3-5-A1: HP = 0,0195 A Vw^2 + 0,114 D L Vc^1,825 + 7,74 Np Ap Vc^2 [kg] (Vw >= 50 kn, Vc >= 3 kn) ==
+  A frontal 20.0 m2 (A4 20,6) Vw 50 kn Vc 3 kn Np 2 Ap 0.785 (D 1,00 (A4)): HP = 974 + 568 + 109 = 1652 kg (A4 1683 kgf = 16,5 kN a Vw 50) -> HP/masa para 90 kg: 18.4 ; para 120 kg: 13.8
+  A frontal 20.0 m2 (A4 20,6) Vw 60 kn Vc 3 kn Np 2 Ap 0.785 (D 1,00 (A4)): HP = 1403 + 568 + 109 = 2080 kg (A4 1683 kgf = 16,5 kN a Vw 50) -> HP/masa para 90 kg: 23.1 ; para 120 kg: 17.3
+  Lectura: con un solo ancla (Ap. 3-5-A1, cadena 192,5/2 = 96,25 m) el ancla de 90 kg debe tener poder de agarre CERTIFICADO >= 1652 kg (relacion 18.4 x masa): [NV certificado]. 5.1 dice que 3-5-1/9 (rebaja 25 % HHP) NO aplica con el Ap.; los 90 kg = 120 x 0,75 provienen de 9.3, que es la via de 2 anclas.
+
+== 3. Cadena y caja ==
+  masa lineal 0,0218 d^2 = 3.406 kg/m [EST NV]; 96,25 m = 327.9 kg (A4 328) ; 192,5 m = 656 kg
+  BS grado 1 = 9,81 d^2 (44 - 0,08 d)/1000 = 65.9 kN (A4 65,9; formula de memoria NV)
+  caja: x 18,2-18,6 |y|<=0,5 + nicho x 18,6-19,0 |y|<=0,37, z 1,4-2,8: 0.974 m3 (A4 0,974) ; cadena 1,1 d^2 L/1e5 = 0.165 m3 -> 17 % ; 192,5 m: 34 %
+  semimanga exterior x 18.20: z1,4 0.686 z2,0 1.090 z2,8 1.628 (cubierta zd 2.894; menos chapa+refuerzo ~0,03-0,05)
+  semimanga exterior x 18.60: z1,4 0.546 z2,0 0.917 z2,8 1.411 (cubierta zd 2.937; menos chapa+refuerzo ~0,03-0,05)
+  semimanga exterior x 19.00: z1,4 0.410 z2,0 0.740 z2,8 1.181 (cubierta zd 2.985; menos chapa+refuerzo ~0,03-0,05)
+  semimanga exterior x 19.06: z1,4 0.390 z2,0 0.714 z2,8 1.145 (cubierta zd 2.992; menos chapa+refuerzo ~0,03-0,05)
+
+== 4. Molinete HWC3500 (ABS 3-5-1/11.3) ==
+  Px = 200 B H = 34.7 kN ; f = 2.50 ; Py = 150 f L H = 61.0 kN (A4 34,7 / 61,0)
+  pernos M12 8.8 (As 84.3 mm2, prueba 580 MPa) h_eje 0.2 m, x = 0,130 / y = 0,154 (A4): R_tracc = 33.0 kN/perno ; prueba 48.9 kN -> coef. 1.48
+  pernos M16 8.8 (As 157 mm2, prueba 580 MPa) h_eje 0.2 m, x = 0,130 / y = 0,154 (A4): R_tracc = 33.0 kN/perno ; prueba 91.1 kN -> coef. 2.76
+  pernos M12 8.8 (As 84.3 mm2, prueba 580 MPa) h_eje 0.2 m, invertido: R_tracc = 34.6 kN/perno ; prueba 48.9 kN -> coef. 1.41
+  pernos M16 8.8 (As 157 mm2, prueba 580 MPa) h_eje 0.2 m, invertido: R_tracc = 34.6 kN/perno ; prueba 91.1 kN -> coef. 2.63
+
+== 5. Brida de remolque y bita ==
+  guia (x 18.5, |y| 1.25) a vertice a 4.0 m: angulo 17.35 gr; tension por ramal 34.0 kN ; x1,2 = 40.9 kN (A4 34,0 / 40,9)
+  carga RESULTANTE sobre cada guia (linea bita-guia-vertice): 19.3 kN (x1,2 = 23.1 kN), dirigida hacia crujia/popa-proa -91 gr -> NO verificada en A3/A4 (guia a 0,30 m del borde)
+  bita tubo Ø168.3x8: Z 154 cm3 (A4 154/208) ; F 40.9 kN a 0,20 m: sigma = 53 N/mm2 (limite 0,8 x 125 = 100)
+  bita tubo Ø193.7x8: Z 208 cm3 (A4 154/208) ; F 78.0 kN a 0,20 m: sigma = 75 N/mm2 (limite 0,8 x 125 = 100)
+  bita tubo Ø168.3x8: Z 154 cm3 (A4 154/208) ; F 78.0 kN a 0,20 m: sigma = 101 N/mm2 (limite 0,8 x 125 = 100)

@@ -688,3 +688,14 @@ TABLA|Trazabilidad de decisiones (fuente o cálculo que las respalda; estado)
 - Fichas F55 a F60 y F62 (reglas, PNA, aleaciones y ZAT, proveedores, soldadura, ejemplos de lanchas, carta de oleaje); Código HSC (F43); Ordenanza 4-17 PNA; OM 5/03 PNA.
 - Hydro, *Njordal H116/H111* y *Marine standard items*; Aluar, catálogo técnico de transporte V0125.
 - Registros de cálculo y de verificación del proyecto, copiados en `modelo/datos/` (sección 1.2).
+
+# Anexo C. Coherencia con el cierre C4 v3 (seguridad del equipo)
+
+Este anexo registra la coherencia con el cierre **C4 v3** (`equipo/registro_cambios_v14.md` sección 7; A3-216…224 ratificadas con A4-208…215; entrega `entregables/C4/`). El peso neto del equipo de seguridad respecto de C0 v14 es **+981 kg** (fondeo/amarre +264, salvamento −7, incendio +693, mástil/luces +30), que el margen de 3,73 t absorbe (26 %): el desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,211 m**, KG 1,768 → **1,798 m**, asiento 9,9 → **8,5 cm por popa**, GMc de C1 2,886 → **2,833 m**.
+
+**Efecto en la estructura:** Δ y la presión de diseño (n_{cg} 2,496 g) **no cambian**, por lo que los escantillones de C3 v14.2 siguen vigentes. Interfaces de C4 que C3 debe ratificar (propuestas de A4, no incorporadas a los pesos de casco de este informe):
+
+- **Proa:** chapa insertada de Al 5083 de 10 mm (0,9 × 0,9 m) bajo molinete, estopor y escobén (cubierta de 5 mm → 10 mm local), 2 baos reforzados T100×6+50×6 y puntal en la cuaderna #38 (x 19,0 m): +21 kg [EST]; 4 pernos M16 8.8 y 2 calzas para el molinete (carga 33,0 kN por perno).
+- **Bita de remolque:** tubo de aluminio Ø193,7 × 8 mm; carga de diseño 78,0 kN a 0,20 m de altura (momento 15,6 kN·m, σ = 75 N/mm^{2} ≤ 100) y brida de dos ramales (34,0 kN por ramal) a las bitas de proa; bitas y cornamusas abatibles en las zonas de embarco.
+- **Mástil de luces:** tubo Ø193,7 × 5 mm sin riostras, tope a z 9,25 m, f_{1} ≈ 4,9 Hz [EST] (A3: 6,9 Hz); con riostras laterales f_{1} caería en 8–16 Hz y podría entrar en la ventana del eje (10,0–15,4 Hz); σ de viento < 27 N/mm^{2}.
+- **Cubierta de popa:** cofre de CO_{2} de aluminio (0,8 × 0,5 m, h 1,5 m, x 4,30–5,10 m, |y| 2,35–2,85 m; 38 kg + 2 cilindros de 90 kg de CO_{2}) y cuna elevada de balsa a babor (x 14,75–16,0 m, balsa de 126 kg) con rampa y portillos del pasamanos.

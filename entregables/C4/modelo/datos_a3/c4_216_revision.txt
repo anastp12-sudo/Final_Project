@@ -1,0 +1,52 @@
+== 1. Numeral de equipo EN (ABS HSC 3-5-1/3.1; a = francobordo desde la flotacion en ROSCA, A desde la flotacion de verano) ==
+  A extra 0 m2: A = 46.2 (casco 31.3 + casilla 14.8) m2; a = 1.551 m; EN = 50.44
+  A extra 2 m2: A = 48.2 (casco 31.3 + casilla 14.8) m2; a = 1.551 m; EN = 50.64
+  A extra 6 m2: A = 52.2 (casco 31.3 + casilla 14.8) m2; a = 1.551 m; EN = 51.04
+  Tabla 1: EN 50-60 = UA3 (nota: valor intermedio -> inferior) = 2 anclas de 120 kg, 192,5 m, d 12,5; EN 50,3-54,5 queda en UA3: coincide con A4-191. a usa T en rosca (ABS: 'light waterline'): correcto.
+
+== 2. Fondeo B1: cadena, caja, molinete, anclaje ==
+  cadena 96.25 m x 3.41 kg/m [EST: formula de memoria, orden de magnitud NV] = 328 kg (A4: 328)
+  volumen de caja 1,1 d2 L/1e5 [formula NV] L=96.25 m: 0.165 m3 de 0,974 m3 (17 %)
+  volumen de caja 1,1 d2 L/1e5 [formula NV] L=192.50 m: 0.331 m3 de 0,974 m3 (34 %)
+  molinete HWC3500 0,515 x 0,549 x 0,316 m en caja de 0,60 x 0,60 x 0,35 (x 19,0-19,6): semimanga de cubierta x 19,0-19,6 = 0.92-1.28 m (>= 0,30): CABE
+  B.S. cadena gr.1 = d2(44-0,08d) g = 65.9 kN [NV]; molinete 45 % = 29.7 kN (< 15,6 kN de tiro del HWC3500 solo en izado; el freno/estopor retiene)
+  bita tubo Al Ø193.7 x 8: W = 208109 mm3, M = 78 kN x 0,20 m = 15.6 kN m -> sigma = 75 N/mm2 (adm 100 = 0,8 x 125 HAZ): OK (A4: 75)
+  remolque por brida de 2 ramales (apex a 4 m de las guias 11/12, |y| 1,25): angulo 17.4 deg, tiro por ramal = 65/(2 cos) = 34.0 kN -> 1,2 x = 40.9 kN < 78 kN de la bita
+  bita central de proa x 19,9 (A4-194): choca con estopor x 19,75, escoben x 20,0 y ancla x 20,25: NO se adopta (brida a las bitas 9/10 x 17,6)
+
+== 3. Balsa: lanzamiento y geometria ==
+  rampa 10 deg mu 0.1: F = W(sen+mu cos) = 336 N = 34 kgf
+  rampa 10 deg mu 0.2: F = W(sen+mu cos) = 458 N = 47 kgf
+  rampa 15 deg mu 0.1: F = W(sen+mu cos) = 439 N = 45 kgf
+  rampa 15 deg mu 0.2: F = W(sen+mu cos) = 559 N = 57 kgf
+  francobordo local x 15,4 = 1.70 m > 1,5 m (HSC 8.7.5): escala de embarco de 2 m en cada portillo (2 u)
+  x 14.75: semimanga de cubierta 2.726, baranda a 2.626; cuna |y| 1,60-2.30 y rampa hasta 3,07 (cinton hasta 3.001)
+  x 15.40: semimanga de cubierta 2.607, baranda a 2.507; cuna |y| 1,60-2.30 y rampa hasta 3,07 (cinton hasta 2.882)
+  x 16.00: semimanga de cubierta 2.470, baranda a 2.370; cuna |y| 1,60-2.30 y rampa hasta 3,07 (cinton hasta 2.745)
+  rampa: borde de cuna +0,25 m sobre cubierta; fin de rampa a +0.043 m sobre cubierta (cinton +0,05): la balsa rueda sobre el cinton
+  puesto de reunion nuevo x 14,0-16,0, y -1,50...+0,45 = 3.90 m2 (>= 3,85); libre de la cuna (|y| >= 1,60) por 0,10 m; ESC_PP enrasada
+  contenedor 1,156 x 0,612 x 0,584 m en cuna 1,25 x 0,70: holgura 0.09 m en x, 0.09 m en y
+  2 balsas: cunas simetricas |y| 1,60-2,30 a ambas bandas: la crujia queda libre (|y| < 1,60: 3.2 m2 x 2,0 m = 6.4 m2): GEOMETRICAMENTE POSIBLE; +126 kg.
+
+== 4. CO2 y cofre ==
+  CO2 40 % de 48.21 m3 / 0,56 = 34.4 kg por descarga; 2 descargas 68.9 kg <= 2 x 45 = 90 kg (1.31x)
+  cofre x 4,30-5,10, |y| 2,35-2,85 (z 2.47-3.97): 2 cilindros Ø0,267 en 0,8 x 0,5 m (holgura 0,27 x 0,23), altura 1,5 m (A4: 1,35: cilindro 45 kg ~1,4 m + valvula: pedir 1,5) ; sin E2; pasillo central |y| 0,35 -> 2,35 = 2,00 m (>= 0,70); a la baranda 0,05 m; a la cornamusa x 6,0 0,9 m
+
+== 5. Tanques TF / E2 (HSC 7.5.2) ==
+  TF x 2,5-5,15, |y| 1,87-3,20, z 0-1,857; BH1 x 2,0 (0,5 m), BH2 x 5,5 (0,35 m de vacio ventilado = cofferdam, A3-77); E3 empieza en BH2; cabina x >= 7,5; E4 x >= 10: los TF NO tocan ningun espacio A
+  E2 sin maquinas de combustion ni grupo electrogeno (eliminado, C0-15), sin caldera ni unidad de combustible: contenido = 4 baterias, tableros, 2 cajas de aceite, TF -> no es 'espacio de maquinas de categoria A' (1.4.36) [lectura A3; consulta a Prefectura]
+  con el CO2 fuera de E2, E2 queda solo con baterias/tableros/TF; corredor TF_B-baterias 0,70 m (antes 0,61 con el CO2): mejora
+  tope del TF z 1,857 y cubierta z 2.48: hueco 0,50 m a viga; el cofre sobre cubierta NO esta sobre ninguna boca de hombre (bocas en la cara de pasillo)
+  aislacion deck E3: tapa del motor z 2,18, viga z 2,36: hueco 0,18 m; con 75 mm queda 0,105 m (< 0,30 [EST] ya 'falta dato') -> paneles DESMONTABLES; BH2-motor 1,00 -> 0,925 m; BH2 prensaestopas 0,55 m: acceso desde BH2-motor
+
+== 6. Aislacion: areas con el casco ==
+  BH2 (interior sin descontar forro): 9.71 m2 (A4: BH2 9,71; BH3 8,93; BH1 8,92)
+  BH3 (interior sin descontar forro): 8.93 m2 (A4: BH2 9,71; BH3 8,93; BH1 8,92)
+  BH1 (interior sin descontar forro): 10.31 m2 (A4: BH2 9,71; BH3 8,93; BH1 8,92)
+  cubierta E3 x 5,5-10,0: 24.3 m2 (A4 27,0)
+
+== 7. Pesos netos C4 (A3: corrige el neteo de A4-200) ==
+  A4: fondeo +258, salvamento -83, incendio +937 = +1112 kg
+  A3: fondeo +258, salvamento -8 (dispositivo 45 kg omitido en A4; extintores 30 kg ya en C0), incendio +687 (0,25 t de C0), cuna +20 [EST] = +957 kg
+  efecto (Delta fijo, margen absorbe 26 % de 3,73 t): dLCG +4.0 cm, dKG +2.46 cm, asiento +1.6 cm (+proa) -> GMc 2.87 m [A4: 2,87]
+  conclusion: dentro del margen; A4 (+1,112 t, 30 %) es cota conservadora; A3 +957 kg (26 %)
