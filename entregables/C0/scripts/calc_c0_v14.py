@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Cálculos de apoyo del informe C0 (v13 FINAL): reproduce con los módulos de A3/A4 (solo lectura) las cifras de las ecuaciones
-del informe a Δ/LCG/KG de plena carga v13 y el contraste NTUA a esa Δ. Salida: texto en stdout (se copia al informe)."""
+"""Cálculos de apoyo del informe C0 (v14): reproduce con los módulos de A3/A4 (solo lectura) las cifras de las ecuaciones
+del informe a Δ/LCG/KG de plena carga v14 y el contraste NTUA a esa Δ. Salida: texto en stdout (se copia al informe)."""
 import sys, os, json, math
 sys.dont_write_bytecode = True
 from dataclasses import replace
@@ -12,7 +12,7 @@ from params import OPCION_B_21M, G
 import potencia, ntua
 import casco as C
 c = C.Casco()
-W, LCG, KG = 32.908, 8.193, 1.787
+W, LCG, KG = 34.4043, 8.1756, 1.7681
 d0 = replace(OPCION_B_21M, T=1.55, eta_o=0.58, margen_servicio=0.15, margen_rosca=0.15, b=5.15, beta=19.14, eps_eje=9.25, eta_G=0.97)
 s = potencia.savitsky_acotado(d0, W, LCG, KG)
 for k, v in s.items():
@@ -26,9 +26,9 @@ CL0 = tau ** 1.1 * (0.012 * lam ** 0.5 + 0.0055 * lam ** 2.5 / Cv ** 2)
 CLb = CL0 - 0.0065 * beta * CL0 ** 0.6
 print('Cv', Cv, 'CL0', CL0, 'CLb', CLb, 'N', CLb * 0.5 * 1025 * V ** 2 * 5.15 ** 2 / 1000)
 print('Lk', lam * 5.15 + 5.15 * math.tan(math.radians(beta)) / (2 * math.pi * math.tan(math.radians(tau))))
-# NTUA a Δ v13: WS estática a T 0,952 y asiento 7,3 cm/19,5 m
-th = math.degrees(math.atan(0.073 / 19.5))
-WS = c.sup_mojada(0.952, th)
+# NTUA a Δ v14: WS estática (casco sin el vacío del túnel) a T 0,9738 y asiento 9,9 cm/19,5 m
+th = math.degrees(math.atan(0.0991 / 19.5))
+WS = c.sup_mojada(0.9738, th)
 print('WS', WS, 'asiento gr', th)
 kw = dict(R_aire_kN=s['R_aire_kN'])
 n = ntua.resistencia(W, 21.0, 19.5, 21.0, 6.0, WS, **kw)
@@ -42,7 +42,7 @@ lam_m = s['lam'] * d0.b
 ms = resist2.mercier_savitsky(d0, W, 21.0, WS, lam_m)
 R_ms = ms['R_casco_kN'] * 1.12 + s['R_aire_kN']
 print('MS', ms['R_casco_kN'], R_ms, 100 * (R_ms / s['R_tot_kN'] - 1), 'PE', R_ms * V)
-# cascada de consumo v13
+# consumo: cascada del cierre v13 (η_o 0,58, solo contraste; el consumo v14 es el de la cadena de C2, A4-176)
 RHO = 0.85
 lmn = lambda kW, sf, Vk=21.0: kW * sf / RHO / Vk
 PB0 = pf['PB_calma_kW']; PBs = pf['PB_servicio_kW']

@@ -1,16 +1,16 @@
 id,tipo,x0,x1,y0,y1,z_inf,area_m2,brazola_m,clase,estado,nota,phi_E,phi_B
 S_POP,"puerta exterior de casilla (0,70 x 1,95)",7.5,7.5,-0.35,0.35,2.949,1.365,0.494,W,AG v13,"estanca con maniguetas (4.5); umbral 0.494 >= 0,450 m (popa: admite 0,400)",>85,>85
-S_LAT_E,"puerta exterior de casilla (0,70 x 1,95)",10.55,10.55,1.6,1.6,2.942,1.365,0.484,W,AG v13,"estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m",84.5,
-S_LAT_B,"puerta exterior de casilla (0,70 x 1,95)",10.55,10.55,-1.6,-1.6,2.942,1.365,0.484,W,AG v13,"estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m",,84.5
-S_VENT_E,"ventana de escape destacable 0,60 x 0,80",11.5,12.1,1.6,1.6,3.35,0.48,0.0,W,AG v13,"cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es ""pequena abertura"": se considera punto de inundacion",84.9,
-S_VENT_B,"ventana de escape destacable 0,60 x 0,80",11.5,12.1,-1.6,-1.6,3.35,0.48,0.0,W,AG v13,"cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es ""pequena abertura"": se considera punto de inundacion",,84.9
+S_LAT_E,"puerta exterior de casilla (0,70 x 1,95)",10.55,10.55,1.6,1.6,2.942,1.365,0.484,W,AG v13,"estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m",82.0,
+S_LAT_B,"puerta exterior de casilla (0,70 x 1,95)",10.55,10.55,-1.6,-1.6,2.942,1.365,0.484,W,AG v13,"estanca con maniguetas (4.5); umbral 0.484 >= 0,450 m",,82.0
+S_VENT_E,"ventana de escape destacable 0,60 x 0,80",11.5,12.1,1.6,1.6,3.35,0.48,0.0,W,AG v13,"cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es ""pequena abertura"": se considera punto de inundacion",84.5,
+S_VENT_B,"ventana de escape destacable 0,60 x 0,80",11.5,12.1,-1.6,-1.6,3.35,0.48,0.0,W,AG v13,"cierre estanco a la intemperie con maniguetas [EST]; area 0,48 m2 NO es ""pequena abertura"": se considera punto de inundacion",,84.5
 S_TECHO,"escotilla de techo 0,60 x 0,60",8.8,9.4,-0.3,0.3,5.5,0.36,0.45,E,AG v13,"sobre el techo de la casilla, brazola 0,45 (4.5)",>85,>85
 HONGO_E,hongo de ventilacion (techo de cabina),12.4,12.4,1.3,1.3,5.5,0.0177,0.45,N,AG v13,brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area],>85,
 HONGO_B,hongo de ventilacion (techo de cabina),12.4,12.4,-1.3,-1.3,5.5,0.0177,0.45,N,AG v13,brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area],,>85
 HONGO_COC,hongo de ventilacion (techo de cabina),12.45,12.45,0.95,0.95,5.5,0.0177,0.45,N,AG v13,brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area],>85,
 HONGO_WC,hongo de ventilacion (techo de cabina),12.45,12.45,-0.95,-0.95,5.5,0.0177,0.45,N,AG v13,brazola 0.45 (4.5 aplica a cubierta de trabajo; el techo no lo es): ducto 100-150 mm [EST area],,>85
-VENT_FIJA_E,ventanas laterales fijas de casilla (vidrio 10 mm),7.5,12.1,1.6,1.6,3.55,5.5,0.0,F,"AG v13 (A3-115: 11,4 m2 en total)","fijas, sin apertura; alfeizar 3,55-3,80 -> cielorraso 4,95; 5,7 m2 por banda aprox.",>85,
-VENT_FIJA_B,ventanas laterales fijas de casilla (vidrio 10 mm),7.5,12.1,-1.6,-1.6,3.55,5.5,0.0,F,AG v13 (A3-115),idem estribor,,>85
+VENT_FIJA_E,ventanas laterales fijas de casilla (vidrio 10 mm),7.5,12.1,1.6,1.6,3.55,5.5,0.0,F,"AG v13 (A3-115: 11,4 m2 en total)","fijas, sin apertura; alfeizar 3,55-3,80 -> cielorraso 4,95; 5,7 m2 por banda aprox.",84.7,
+VENT_FIJA_B,ventanas laterales fijas de casilla (vidrio 10 mm),7.5,12.1,-1.6,-1.6,3.55,5.5,0.0,F,AG v13 (A3-115),idem estribor,,84.7
 PARABRISAS,parabrisas 12+12 (3 panos),13.0,13.0,-1.0,1.0,3.8,2.3,0.0,F,AG v13,"base z 3,80 (cabina), vidrio laminado fijo",>85,>85
 ESC_POP,escotilla/tapa ESC_POP,0.9,1.5,-0.3,0.3,2.525,0.36,0.0,E,AG v13,"tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla de acceso al local de servomotor E1 (cubierta de popa)",>85,>85
 ESC_AUX,escotilla/tapa ESC_AUX,4.8,5.5,-0.35,0.35,2.469,0.49,0.0,E,AG v13,"tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla a local de auxiliares E2 (cubierta de popa): via 1",>85,>85
@@ -19,15 +19,15 @@ ESC_E3,escotilla/tapa ESC_E3,5.55,6.25,-0.35,0.35,2.465,0.49,0.0,E,AG v13,"tapa 
 ESC_PP,escotilla/tapa ESC_PP,15.3,15.9,-1.0,-0.4,2.686,0.36,0.0,E,AG v13,"tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Escotilla al panol de proa y pique (E5/E6)",,>85
 ESC_EMERG,escotilla/tapa ESC_EMERG,13.25,13.95,-0.35,0.35,2.59,0.49,0.0,E,AG v13,"tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); Salida de emergencia del alojamiento a cubierta de proa (escotilla 0,7",>85,>85
 ESC_CAD,escotilla de caja de cadenas,18.35,18.95,-0.3,0.3,2.943,0.36,0.0,E,AG v13,"tapa enrasada estanca con junta, SIN brazola (4.5 1er parrafo; R-12); inspeccion solo en puerto",>85,>85
-ESC_MOT_E,"parche de extraccion de motor 2,2 x 1,3",5.3,7.5,0.45,1.75,2.461,2.86,0.0,E,AG v13,parche abulonado y sellado (no se abre en navegacion); enrasado,69.9,
-ESC_MOT_B,"parche de extraccion de motor 2,2 x 1,3",5.3,7.5,-1.75,-0.45,2.461,2.86,0.0,E,AG v13,parche abulonado y sellado (no se abre en navegacion); enrasado,,69.9
-E3_TOMA_E,toma de aire E3 (rejilla lateral de casilla + casing),7.6,8.4,1.6,1.6,3.55,0.397,1.0999999999999996,N,C1 A3-134,"rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)",>85,
-E3_TOMA_B,toma de aire E3 (rejilla lateral de casilla + casing),7.6,8.4,-1.6,-1.6,3.55,0.397,1.0999999999999996,N,C1 A3-134,"rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)",,>85
+ESC_MOT_E,"parche de extraccion de motor 2,2 x 1,3",5.3,7.5,0.45,1.75,2.461,2.86,0.0,E,AG v13,parche abulonado y sellado (no se abre en navegacion); enrasado,67.4,
+ESC_MOT_B,"parche de extraccion de motor 2,2 x 1,3",5.3,7.5,-1.75,-0.45,2.461,2.86,0.0,E,AG v13,parche abulonado y sellado (no se abre en navegacion); enrasado,,67.4
+E3_TOMA_E,toma de aire E3 (rejilla lateral de casilla + casing),7.6,8.4,1.6,1.6,3.55,0.397,1.0999999999999996,N,C1 A3-134,"rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)",84.7,
+E3_TOMA_B,toma de aire E3 (rejilla lateral de casilla + casing),7.6,8.4,-1.6,-1.6,3.55,0.397,1.0999999999999996,N,C1 A3-134,"rejilla con cierre; sill 1,10 m s/cubierta; casing a E3 (area libre [EST], ficha del motor NV)",,84.7
 E3_ESCAPE_GASES,salida de gases de escape (2 motores),0.0,0.0,-1.1,1.1,nan,,,FALTA,dato faltante A4/A3,"no hay silenciador ni salida definidos: si salen por el espejo, la cota inferior debe quedar sobre la flotacion trimada (Tpp 0,99): z_inf >= 1,5 m y valvula antirretorno [EST]",,
-TF_LLENADO_E,llenado/venteo de combustible,3.5,3.5,1.95,1.95,2.935,,0.45,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",69.0,
-TF_LLENADO_B,llenado/venteo de combustible,3.5,3.5,-1.95,-1.95,2.935,,0.45,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",,69.0
-TF_VENTEO_E,llenado/venteo de combustible,4.2,4.2,1.95,1.95,3.077,,0.6,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",70.9,
-TF_VENTEO_B,llenado/venteo de combustible,4.2,4.2,-1.95,-1.95,3.077,,0.6,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",,70.9
+TF_LLENADO_E,llenado/venteo de combustible,3.5,3.5,1.95,1.95,2.935,,0.45,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",67.2,
+TF_LLENADO_B,llenado/venteo de combustible,3.5,3.5,-1.95,-1.95,2.935,,0.45,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",,67.2
+TF_VENTEO_E,llenado/venteo de combustible,4.2,4.2,1.95,1.95,3.077,,0.6,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",69.3,
+TF_VENTEO_B,llenado/venteo de combustible,4.2,4.2,-1.95,-1.95,3.077,,0.6,N,C1 A3-134,"en la cubierta a |y| 1,95 (A4-105 (3): <= 2,0 m de crujia)",,69.3
 TAN_TAG_TAD_VENTEO,venteos de TAD/TAN/TAG por hongos (tubo 40 mm),12.4,12.4,-1.3,1.3,5.5,0.0013,0.45,N,C1 A3-134,"salen por HONGO_E/HONGO_B (techo, z 5,50): no hay aberturas nuevas en la cubierta",>85,>85
 ESCOBEN_CADENA,tubo de cadena (escoben) molinete -> caja de cadenas,19.0,19.5,-0.1,0.1,3.01,0.01,0.0,FALTA,dato faltante A3,"abertura en cubierta de proa a la caja de cadenas (E6); con tapa estanca de cadena (cubierta de proa, x 19,0-19,6); incluir en AG",>85,>85
 DESCARGAS_COSTADO,"descargas sobre la flotacion (aguas grises/negras, sentinas)",nan,nan,nan,nan,nan,,,FALTA,dato faltante A4/A3,"AG: ""sobre la flotacion con valvula antirretorno"" sin cotas; cota inferior debe superar el angulo de inundacion (A4 las trata como abertura si estan a menos de la flotacion de escora)",,

@@ -1,6 +1,6 @@
-"""Plano C0-CI-01 PRUEBAS DE CIRCULACION (A0 apaisado, 1:40) - arreglo general FINAL v13 (A3-118/120: p_c 1,3; cocina y toilette bajo cubierta, A3-104).
+"""Plano C0-CI-01 PRUEBAS DE CIRCULACION (A0 apaisado, 1:40) - arreglo general FINAL v14 (A3-192/194: tunel, ejes paralelos y +-1,10, motor D16 MH + ZF 2050 A; p_c 1,3; cocina y toilette bajo cubierta, A3-104).
 Fuentes: calculos/agente3/salida_c04/arreglo_general.json (geometria), circulacion_c06.csv (anchos, alturas y cumplimiento de las 79 filas),
-circulacion_c06_evac.csv (evacuacion), rutas A* de A3 (c06_circulacion.run_all; copia reducida en scripts/datos_circ/rutas_a3_v13.json, generada por gen_rutas_v13.py),
+circulacion_c06_evac.csv (evacuacion), rutas A* de A3 (c06_circulacion.run_all; copia reducida en scripts/datos_circ/rutas_a3_v14.json, generada por gen_rutas_v14.py),
 equipo/decisiones_agente3.md (A3-91...103) y equipo/verificaciones_agente7.md (C0-CI01...).
 El modelo esta en mm reales (1 m = 1000 u); la hoja A0 se imprime a escala 1:40 (1 m = 25 mm de papel)."""
 import json, csv, math, os, sys
@@ -16,7 +16,7 @@ SD = '/home/claude/Final_Project/calculos/agente3/salida_c04/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H = 1189, 841
 d = json.load(open(SD + 'arreglo_general.json'))
-RUT = json.load(open(os.path.join(HERE, 'datos_circ', 'rutas_a3_v13.json')))
+RUT = json.load(open(os.path.join(HERE, 'datos_circ', 'rutas_a3_v14.json')))
 CSV = list(csv.DictReader(open(SD + 'circulacion_c06.csv', encoding='utf-8')))
 EVAC = list(csv.DictReader(open(SD + 'circulacion_c06_evac.csv', encoding='utf-8')))
 c = Casco()
@@ -144,8 +144,8 @@ def hatch_hole(v, ab, layer='ESCALERAS'):
     v.rect(ab['x0'], ab['y0'], ab['x1'], ab['y1'], layer, lw=35)
     v.line(ab['x0'], ab['y0'], ab['x1'], ab['y1'], layer, lw=13); v.line(ab['x0'], ab['y1'], ab['x1'], ab['y0'], layer, lw=13)
 
-paper(msp, 15, 829, 'C0-CI-01  PRUEBAS DE CIRCULACION (interior, cabina/casillaje y cubierta) - ARREGLO GENERAL FINAL v13 (A3-118/120)', 6, 'TEXTO')
-paper(msp, 15, 822, 'Una vista por nivel. Metodo: mapa de ocupacion + persona P50 (0,50 x 0,30 m) / P60 (0,60 x 0,35 m, con chaleco) + A* sobre el arreglo v13 (A3-91...120). Cotas rojas = ancho libre minimo (m) en cada cuello de botella. Figuras humanas de 1,75 m.', 2.5, 'TEXTO')
+paper(msp, 15, 829, 'C0-CI-01  PRUEBAS DE CIRCULACION (interior, cabina/casillaje y cubierta) - ARREGLO GENERAL FINAL v14 (A3-192/194)', 6, 'TEXTO')
+paper(msp, 15, 822, 'Una vista por nivel. Metodo: mapa de ocupacion + persona P50 (0,50 x 0,30 m) / P60 (0,60 x 0,35 m, con chaleco) + A* sobre el arreglo v14 (A3-91...120, A3-194). Cotas rojas = ancho libre minimo (m) en cada cuello de botella. Figuras humanas de 1,75 m.', 2.5, 'TEXTO')
 
 # =============================================================================================== N0 CUBIERTA
 cV = vp(25, -0.3, 728)
@@ -580,12 +580,12 @@ paper(msp, 15, yt - 5, 'LAS 9 FILAS ACEPTADAS (NO CUMPLE - aceptada con justific
 yt2 = tabla(15, yt - 8, [120, 45, 400], [[a, b, cc] for a, b, cc in ACE], ['Ruta (filas)', 'Ancho (m)', 'Justificacion'], h=2.3, hdr_h=2.4, bold_rows=(0, 1, 2, 3))
 notas = ['DEFINICIONES (A3 vs A7): A3 mide el ancho con un rayo perpendicular a la ruta sobre el mapa sin erosionar; A7 con el circulo inscripto (distancia esquina a esquina) y punto de llegada exacto: A3 0,50 vs A7 0,42 (R11a), A3 1,04-1,11 vs A7 0,75 (frente de motores), A3 0,64 vs A7 0,52 (BH2). Ambas son validas y cumplen >= 0,60 o quedan aceptadas.',
          'CONDICIONES DE USO: ESC_SM abierta solo en puerto y sin pasajeros; nunca ambas tapas a la vez; mastil abatible; umbral de 0,49 m en un paso con 2 agarraderas por lado y antideslizante (CI03: sin peldaño, A3-100); ventanas de escape con asa y estribo exteriores (3.a via).',
-         'ABIERTOS [NV]: herraje de traba de tapas, rating 551 kW por motor, caja de reductor y carter, casco 12,5 t (ISO 12215-5/12216 en C3); cobertura de helice 0,42 D (C2). TAN 0,85 m en x 11,2-12,0 (A3-100/A4-76). Cobertura de helice 0,42 D (0,30 D en llegada). Tiempos de evacuacion [EST].']
+         'ABIERTOS [NV]: herraje de traba de tapas, rating 551 kW por motor, caja de reductor y carter, casco 12,5 t (ISO 12215-5/12216 en C3); cielo del tunel 0,124 m bajo la flotacion de C7 (C2). Servos de E1 en y +-0,85...1,65 (R6e 0,70 m, cumple). TAN 0,85 m en x 11,2-12,0 (A3-100/A4-76).  Tiempos de evacuacion [EST].']
 yy = yt2 - 5
 for t in notas:
     for ln in wrap(t, 195): paper(msp, 15, yy, ln, 2.4, 'TEXTO'); yy -= 4.0
     yy -= 1.2
-rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v13 (A3-118/120), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='v13 (C0 FINAL)', fecha='2026-12-06', w=180, h=62)
+rotulo(msp, 1180, 10, 'PRUEBAS DE CIRCULACION', 'Arreglo general FINAL v14 (A3-194), 4 niveles + perfil', 'C0-CI-01', escala='1:40 (A0)', rev='v14 (C0 FINAL)', fecha='2026-12-09', w=180, h=62)
 exportar(doc, OUT, W, H, 200, recortes={
     'cubierta': (15, 654, 580, 836), 'cabina': (15, 526, 190, 655), 'tapas': (185, 526, 685, 655), 'alojamiento': (680, 526, 800, 655), 'panol': (800, 526, 990, 655), 'techo': (990, 526, 1180, 655),
     'maquinas': (15, 372, 550, 526), 'perfil': (550, 372, 760, 540), 'escaleras': (755, 372, 1180, 526), 'evacuacion_simbologia': (585, 640, 1180, 830), 'tablas': (10, 10, 1000, 378)})

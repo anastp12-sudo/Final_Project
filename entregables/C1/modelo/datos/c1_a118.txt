@@ -3,124 +3,126 @@
 == R04. CENTROIDE DEL AREA DE VIENTO (C1-R04; A7 C1-V11/V36) ==
 Convencion usada por el calculo K7 (c1_geom.viento): zc = altura del centroide del area lateral SOBRE LA BASE; Z = zc - T/2 = BRAZO hasta el punto a mitad de calado (HSC Anexo 8 1.1 / IS Code 2.3); lw1 = 504 Pa * A * Z / (9810 * Delta). K7 siempre uso Z: NO cambia.
 cond      T m   A m2  zc s/base  zc-T s/flotacion  Z=zc-T/2   lw1 m   casco(A, z) casilla(A, z) mastil(A, z)
-C1      0.952  48.35      2.462             1.510     1.986  0.1499   33.5 m2 a 1.80; 13.8 m2 a 3.79; 1.0 m2 a 6.20
-C2      0.945  48.47      2.458             1.512     1.985  0.1522   33.6 m2 a 1.80; 13.8 m2 a 3.79; 1.0 m2 a 6.20
-C5      0.917  49.05      2.440             1.523     1.981  0.1708   34.2 m2 a 1.78; 13.8 m2 a 3.79; 1.0 m2 a 6.20
-C7      0.894  49.49      2.426             1.532     1.979  0.1820   34.6 m2 a 1.77; 13.8 m2 a 3.79; 1.0 m2 a 6.20
-L0      0.883  49.69      2.420             1.536     1.978  0.1863   34.8 m2 a 1.77; 13.8 m2 a 3.79; 1.0 m2 a 6.20
-  => C1: centroide a 2.462 m sobre la base = 1.510 m sobre la flotacion (T 0.952); brazo hasta T/2 = 1.986 m. Rotulo correcto: 'brazo respecto de T/2 (centro de la obra viva) 1,98-1,99 m; centroide a 2,46 m sobre la base = 1,51 m sobre la flotacion'.
-  Cargar en Maxsurf: area lateral 48-50 m2 con centroide a ~2,46 m SOBRE LA BASE (o 1,51 m sobre la flotacion), NO a 1,98 m sobre la flotacion (desplazaria el centroide 0,47 m = T/2). Momento y K7: sin cambio (se verifica: lw1 C1 = 0.1499 m; phi0/b/a = ver tabla K7 de criterios_condiciones.csv).
-  Sensibilidad (si alguien cargara 1,98 m como altura SOBRE LA FLOTACION en vez de brazo): el centroide quedaria a 2.937 m sobre la base (--0.476 m... es decir +0.476 m sobre la flotacion) y el brazo Z = 1.510 m en lugar de 1.986 m: lw1 -24 %, es decir error de 0,476 m (T/2) = un 24 % del brazo.
+C1      0.974  47.91      2.475             1.501     1.988  0.1423   33.1 m2 a 1.81; 13.8 m2 a 3.79; 1.0 m2 a 6.20
+C2      0.968  48.03      2.471             1.504     1.987  0.1443   33.2 m2 a 1.81; 13.8 m2 a 3.79; 1.0 m2 a 6.20
+C5      0.940  48.59      2.454             1.514     1.984  0.1612   33.7 m2 a 1.79; 13.8 m2 a 3.79; 1.0 m2 a 6.20
+C7      0.918  49.02      2.441             1.523     1.982  0.1713   34.2 m2 a 1.78; 13.8 m2 a 3.79; 1.0 m2 a 6.20
+L0      0.907  49.23      2.434             1.527     1.981  0.1751   34.4 m2 a 1.78; 13.8 m2 a 3.79; 1.0 m2 a 6.20
+  => C1: centroide a 2.475 m sobre la base = 1.501 m sobre la flotacion (T 0.974); brazo hasta T/2 = 1.988 m. Rotulo correcto: 'brazo respecto de T/2 (centro de la obra viva) 1,98-1,99 m; centroide a 2,46 m sobre la base = 1,51 m sobre la flotacion'.
+  Cargar en Maxsurf: area lateral 48-50 m2 con centroide a ~2,46 m SOBRE LA BASE (o 1,51 m sobre la flotacion), NO a 1,98 m sobre la flotacion (desplazaria el centroide 0,47 m = T/2). Momento y K7: sin cambio (se verifica: lw1 C1 = 0.1423 m; phi0/b/a = ver tabla K7 de criterios_condiciones.csv).
+  Sensibilidad: si alguien cargara 1,98 m como altura SOBRE LA FLOTACION (en vez de 1,51 m), el centroide quedaria 0.487 m (= T/2) demasiado alto; con ese error el brazo seria Z = 2.475 m en vez de 1.988 m: lw1 +24 % (sobreestima, del lado conservador, pero no es el dato que se calculo).
 
 == R03. TABLA CANONICA DE CONDICIONES (programa propio, malla fina = tabla 9.2, rho 1,025): T, Tpp, Tpr, asiento, KMt, GMs, GMc, escora ==
 Definiciones unicas: GMs (solido) = KMt - KG; GMc (corregido por superficie libre) = KMt - KGv = KMt - KG - sum(rho iT)/Delta; KMt = KMt del programa propio con asiento libre (tabla 9.2), NO el de la planilla de C0 (121 estaciones). Con SL = 0 (C2, C3) GMs = GMc por definicion.
 cond     Delta     KG   SL m    KGv      T    Tpp    Tpr  ast cm    KMt    GMs    GMc  GM(GZ)  dif % | hoja vieja: KMt GMs GMc ast cm T
-L0      27.112  1.788 0.0000  1.788  0.883  0.854  0.913    -5.9  4.121  2.333  2.333   2.334  +0.05 | 4.130 2.342 2.342 -5.6 0.884
-C1      32.908  1.787 0.0000  1.787  0.952  0.985  0.918    +6.7  4.509  2.722  2.722   2.738  +0.57 | 4.520 2.733 2.733 +7.3 0.952
-C2      32.484  1.802 0.0000  1.802  0.945  0.982  0.908    +7.4  4.508  2.706  2.706   2.721  +0.57 | 4.519 2.717 2.717 +8.0 0.946
-C3      31.724  1.756 0.0000  1.756  0.934  0.977  0.890    +8.7  4.509  2.753  2.753   2.767  +0.52 | 4.520 2.764 2.764 +9.3 0.934
-C4      30.655  1.810 0.0139  1.824  0.929  0.921  0.937    -1.6  4.314  2.504  2.490   2.493  +0.11 | 4.323 2.513 2.499 -1.1 0.930
-C5      29.235  1.838 0.0060  1.844  0.917  0.870  0.963    -9.3  4.154  2.316  2.310   2.310  -0.02 | 4.160 2.322 2.317 -8.9 0.917
-C6      28.475  1.787 0.0062  1.793  0.905  0.864  0.946    -8.2  4.144  2.357  2.351   2.350  -0.04 | 4.150 2.363 2.357 -7.8 0.905
-C7      27.642  1.818 0.0000  1.818  0.894  0.846  0.942    -9.6  4.090  2.272  2.272   2.273  +0.03 | 4.098 2.281 2.281 -9.2 0.894
-C8      32.372  1.797 0.0174  1.815  0.946  0.973  0.919    +5.3  4.472  2.675  2.658   2.671  +0.49 | 4.483 2.686 2.668 +5.9 0.946
-E1-C1   32.908  1.786 0.0000  1.786  0.952  0.983  0.921    +6.2  4.500  2.713  2.713   2.728  +0.56 | 4.510 2.724 2.724 +6.7 0.953
-E2-C1   32.908  1.785 0.0000  1.785  0.954  0.974  0.934    +4.0  4.465  2.681  2.681   2.694  +0.49 | 4.476 2.691 2.691 +4.6 0.955
-E3-C1   32.908  1.783 0.0000  1.783  0.957  0.965  0.949    +1.6  4.427  2.645  2.645   2.656  +0.41 | 4.438 2.655 2.655 +2.1 0.957
-E1-C5   29.235  1.837 0.0060  1.843  0.917  0.868  0.967    -9.9  4.145  2.308  2.302   2.301  -0.02 | 4.151 2.314 2.308 -9.5 0.917
-E2-C5   29.235  1.835 0.0060  1.841  0.919  0.858  0.980   -12.2  4.110  2.275  2.269   2.270  +0.06 | 4.118 2.283 2.277 -11.8 0.919
-E3-C5   29.235  1.833 0.0060  1.839  0.921  0.847  0.995   -14.7  4.074  2.241  2.235   2.236  +0.04 | 4.082 2.249 2.243 -14.4 0.921
-E4-C5   29.235  1.833 0.0060  1.840  0.914  0.884  0.943    -5.9  4.203  2.369  2.363   2.364  +0.01 | 4.210 2.376 2.370 -5.5 0.914
-H1-C5   29.355  1.844 0.0060  1.850  0.918  0.875  0.960    -8.5  4.169  2.325  2.319   2.319  -0.01 | 4.175 2.332 2.326 -8.1 0.918
-I1      31.232  1.806 0.0024  1.808  0.937  0.931  0.943    -1.2  4.338  2.532  2.530   2.534  +0.17 | 4.347 2.541 2.538 -0.7 0.937
-  Diferencia canonico - hoja C0: |dKMt| max 0.011 m; |dGMc| max 0.011 m (0.41 %); |dasiento| max 0.6 cm; |dT| max 0.3 mm.
-  GM por pendiente de GZ (ajuste a*phi + b*phi^3, 1-3 gr) vs KMt-KGv: dif max 0.57 % (la pendiente de GZ incluye el cambio de asiento con la escora y la discretizacion; es el origen de los 2,305 de A7 vs 2,310: rotulo 'GM por pendiente de GZ, +-1 %').
+L0      28.608  1.765 0.0000  1.765  0.907  0.900  0.914    -1.5  4.318  2.554  2.554   2.555  +0.03 | 4.318 2.553 2.553 -1.5 0.907
+C1      34.404  1.768 0.0000  1.768  0.974  1.023  0.924    +9.9  4.654  2.886  2.886   2.887  +0.04 | 4.654 2.886 2.886 +9.9 0.974
+C2      33.980  1.782 0.0000  1.782  0.968  1.020  0.915   +10.6  4.657  2.875  2.875   2.880  +0.18 | 4.657 2.875 2.875 +10.6 0.968
+C3      33.220  1.738 0.0000  1.738  0.956  1.016  0.897   +11.9  4.664  2.927  2.927   2.937  +0.37 | 4.664 2.927 2.927 +11.9 0.956
+C4      32.151  1.789 0.0133  1.802  0.952  0.962  0.942    +2.0  4.477  2.689  2.675   2.686  +0.39 | 4.477 2.688 2.675 +2.0 0.952
+C5      30.731  1.814 0.0057  1.820  0.940  0.913  0.966    -5.3  4.326  2.512  2.506   2.509  +0.11 | 4.325 2.511 2.506 -5.3 0.940
+C6      29.971  1.765 0.0059  1.771  0.928  0.908  0.949    -4.1  4.322  2.557  2.551   2.553  +0.07 | 4.321 2.556 2.550 -4.1 0.928
+C7      29.139  1.794 0.0000  1.794  0.918  0.891  0.945    -5.4  4.277  2.483  2.483   2.484  +0.03 | 4.276 2.482 2.482 -5.4 0.918
+C8      33.868  1.778 0.0166  1.794  0.968  1.011  0.925    +8.6  4.622  2.845  2.828   2.838  +0.33 | 4.622 2.845 2.828 +8.6 0.968
+E1-C1   34.404  1.768 0.0000  1.768  0.974  1.021  0.928    +9.3  4.645  2.877  2.877   2.880  +0.08 | 4.645 2.878 2.878 +9.3 0.974
+E2-C1   34.404  1.766 0.0000  1.766  0.977  1.013  0.940    +7.2  4.611  2.845  2.845   2.851  +0.21 | 4.611 2.845 2.845 +7.2 0.977
+E3-C1   34.404  1.764 0.0000  1.764  0.979  1.003  0.954    +4.9  4.573  2.809  2.809   2.818  +0.32 | 4.573 2.809 2.809 +4.9 0.979
+E1-C5   30.731  1.813 0.0057  1.819  0.940  0.911  0.970    -5.9  4.317  2.504  2.498   2.501  +0.11 | 4.316 2.503 2.497 -5.9 0.940
+E2-C5   30.731  1.812 0.0057  1.817  0.942  0.902  0.983    -8.1  4.284  2.472  2.466   2.469  +0.09 | 4.283 2.471 2.466 -8.1 0.942
+E3-C5   30.731  1.809 0.0057  1.815  0.944  0.892  0.997   -10.6  4.247  2.438  2.432   2.434  +0.06 | 4.247 2.437 2.431 -10.6 0.945
+E4-C5   30.731  1.810 0.0057  1.816  0.937  0.927  0.947    -2.0  4.376  2.566  2.560   2.564  +0.15 | 4.375 2.565 2.560 -2.0 0.937
+H1-C5   30.851  1.820 0.0057  1.826  0.941  0.918  0.964    -4.6  4.340  2.520  2.515   2.518  +0.13 | 4.340 2.520 2.514 -4.6 0.941
+I1      32.728  1.785 0.0023  1.787  0.959  0.971  0.948    +2.3  4.497  2.711  2.709   2.722  +0.46 | 4.497 2.712 2.709 +2.3 0.960
+  Diferencia canonico - hoja C0: |dKMt| max 0.001 m; |dGMc| max 0.001 m (0.04 %); |dasiento| max 0.0 cm; |dT| max 0.1 mm.
+  GM por pendiente de GZ (ajuste a*phi + b*phi^3, 1-3 gr) vs KMt-KGv: dif max 0.46 % (la pendiente de GZ incluye el cambio de asiento con la escora y la discretizacion; es el origen de los 2,305 de A7 vs 2,310: rotulo 'GM por pendiente de GZ, +-1 %').
 
 == R02. AGUA DULCE (rho 1,000; Rio de la Plata): MISMO Delta y LCG que la condicion de mar ==
 cond    T mar  T dulce  dT cm  Tpr mar  Tpr dul  asiento cm m/d  Fb Ppr mar/dul mm       KMt m/d       GMc m/d      thf m/d K1-K9
-L0      0.883    0.894   1.02    0.913    0.926    -5.9/ -6.4     2137/2124      4.121/ 4.143  2.333/ 2.355  86.2/ 85.3 mar 8/8  dulce 8/8
-C1      0.952    0.963   1.13    0.918    0.931    +6.7/ +6.4     2132/2119      4.509/ 4.523  2.722/ 2.736  76.4/ 75.4 mar 8/8  dulce 8/8
-C2      0.945    0.957   1.12    0.908    0.922    +7.4/ +7.0     2142/2128      4.508/ 4.523  2.706/ 2.720  76.8/ 75.8 mar 8/8  dulce 8/8
-C3      0.934    0.945   1.10    0.890    0.903    +8.7/ +8.4     2160/2147      4.509/ 4.525  2.753/ 2.769  77.6/ 76.6 mar 8/8  dulce 8/8
-C4      0.929    0.940   1.09    0.937    0.951    -1.6/ -2.1     2113/2099      4.314/ 4.330  2.490/ 2.506  80.8/ 79.9 mar 8/8  dulce 8/8
-C5      0.917    0.927   1.07    0.963    0.976    -9.3/ -9.8     2087/2074      4.154/ 4.170  2.310/ 2.326  83.9/ 83.0 mar 8/8  dulce 8/8
-C6      0.905    0.915   1.05    0.946    0.959    -8.2/ -8.7     2104/2091      4.144/ 4.161  2.351/ 2.368  84.7/ 83.9 mar 8/8  dulce 8/8
-C7      0.894    0.904   1.03    0.942    0.955    -9.6/-10.1     2108/2095      4.090/ 4.108  2.272/ 2.290  86.1/ 85.2 mar 8/8  dulce 8/8
-C8      0.946    0.957   1.12    0.919    0.932    +5.3/ +4.9     2131/2118      4.472/ 4.487  2.658/ 2.672  77.4/ 76.4 mar 8/8  dulce 8/8
-E1-C1   0.952    0.964   1.13    0.921    0.935    +6.2/ +5.8     2129/2115      4.500/ 4.513  2.713/ 2.727  76.5/ 75.5 mar 8/8  dulce 8/8
-E2-C1   0.954    0.966   1.13    0.934    0.948    +4.0/ +3.6     2116/2102      4.465/ 4.479  2.681/ 2.694  76.9/ 75.9 mar 8/8  dulce 8/8
-E3-C1   0.957    0.968   1.13    0.949    0.962    +1.6/ +1.1     2101/2088      4.427/ 4.440  2.645/ 2.658  77.4/ 76.4 mar 8/8  dulce 8/8
-E1-C5   0.917    0.928   1.07    0.967    0.980    -9.9/-10.5     2083/2070      4.145/ 4.161  2.302/ 2.318  84.0/ 83.1 mar 8/8  dulce 8/8
-E2-C5   0.919    0.930   1.07    0.980    0.994   -12.2/-12.8     2070/2056      4.110/ 4.128  2.269/ 2.287  84.4/ 83.5 mar 8/8  dulce 8/8
-E3-C5   0.921    0.932   1.08    0.995    1.009   -14.7/-15.4     2055/2041      4.074/ 4.089  2.235/ 2.250  84.8/ 83.9 mar 8/8  dulce 8/8
-E4-C5   0.914    0.924   1.06    0.943    0.956    -5.9/ -6.4     2107/2094      4.203/ 4.220  2.363/ 2.380  83.3/ 82.5 mar 8/8  dulce 8/8
-H1-C5   0.918    0.928   1.07    0.960    0.974    -8.5/ -9.1     2090/2076      4.169/ 4.185  2.319/ 2.335  83.6/ 82.7 mar 8/8  dulce 8/8
-I1      0.937    0.948   1.10    0.943    0.956    -1.2/ -1.7     2107/2094      4.338/ 4.353  2.530/ 2.545  80.0/ 79.1 mar 8/8  dulce 8/8
+L0      0.907    0.917   1.05    0.914    0.927    -1.5/ -2.0     2136/2123      4.318/ 4.334  2.554/ 2.569  84.0/ 83.2 mar 8/8  dulce 8/8
+C1      0.974    0.985   1.16    0.924    0.938    +9.9/ +9.5     2126/2112      4.654/ 4.661  2.886/ 2.893  74.4/ 73.4 mar 8/8  dulce 8/8
+C2      0.968    0.979   1.15    0.915    0.928   +10.6/+10.1     2135/2122      4.657/ 4.665  2.875/ 2.883  74.8/ 73.8 mar 8/8  dulce 8/8
+C3      0.956    0.968   1.13    0.897    0.910   +11.9/+11.5     2153/2140      4.664/ 4.674  2.927/ 2.937  75.6/ 74.6 mar 8/8  dulce 8/8
+C4      0.952    0.963   1.12    0.942    0.956    +2.0/ +1.5     2108/2094      4.477/ 4.488  2.675/ 2.686  78.9/ 78.0 mar 8/8  dulce 8/8
+C5      0.940    0.951   1.10    0.966    0.980    -5.3/ -5.9     2084/2070      4.326/ 4.338  2.506/ 2.518  81.9/ 81.0 mar 8/8  dulce 8/8
+C6      0.928    0.939   1.08    0.949    0.963    -4.1/ -4.7     2101/2087      4.322/ 4.335  2.551/ 2.564  82.7/ 81.8 mar 8/8  dulce 8/8
+C7      0.918    0.929   1.06    0.945    0.958    -5.4/ -6.0     2105/2092      4.277/ 4.291  2.483/ 2.497  84.0/ 83.1 mar 8/8  dulce 8/8
+C8      0.968    0.980   1.15    0.925    0.939    +8.6/ +8.1     2125/2111      4.622/ 4.631  2.828/ 2.836  75.4/ 74.4 mar 8/8  dulce 8/8
+E1-C1   0.974    0.986   1.16    0.928    0.942    +9.3/ +8.9     2122/2108      4.645/ 4.652  2.877/ 2.884  74.5/ 73.5 mar 8/8  dulce 8/8
+E2-C1   0.977    0.988   1.16    0.940    0.954    +7.2/ +6.8     2110/2096      4.611/ 4.618  2.845/ 2.852  74.9/ 73.9 mar 8/8  dulce 8/8
+E3-C1   0.979    0.991   1.17    0.954    0.969    +4.9/ +4.4     2096/2081      4.573/ 4.580  2.809/ 2.816  75.4/ 74.4 mar 8/8  dulce 8/8
+E1-C5   0.940    0.951   1.10    0.970    0.984    -5.9/ -6.5     2080/2066      4.317/ 4.329  2.498/ 2.510  82.0/ 81.1 mar 8/8  dulce 8/8
+E2-C5   0.942    0.953   1.10    0.983    0.997    -8.1/ -8.7     2067/2053      4.284/ 4.295  2.466/ 2.478  82.3/ 81.5 mar 8/8  dulce 8/8
+E3-C5   0.944    0.956   1.11    0.997    1.012   -10.6/-11.2     2053/2038      4.247/ 4.258  2.432/ 2.443  82.7/ 81.9 mar 8/8  dulce 8/8
+E4-C5   0.937    0.948   1.09    0.947    0.961    -2.0/ -2.6     2103/2089      4.376/ 4.388  2.560/ 2.573  81.3/ 80.5 mar 8/8  dulce 8/8
+H1-C5   0.941    0.952   1.10    0.964    0.978    -4.6/ -5.2     2086/2072      4.340/ 4.352  2.515/ 2.527  81.6/ 80.7 mar 8/8  dulce 8/8
+I1      0.959    0.971   1.13    0.948    0.962    +2.3/ +1.8     2102/2088      4.497/ 4.507  2.709/ 2.719  78.1/ 77.1 mar 8/8  dulce 8/8
   Verificaciones en agua dulce: 144; NO cumple: 0
   Cambio del margen (dulce - mar) por criterio [min .. max] (cond):
-    K1: +0.0130 (E3-C1) .. +0.0221 (L0)
-    K2: -0.0019 (L0) .. -0.0013 (E2-C1)
-    K3: -1.0000 (C4) .. +0.0000 (L0)
-    K4: -0.0006 (C1) .. -0.0002 (C7)
-    K5: -0.0005 (C1) .. -0.0003 (E3-C5)
-    K6: -0.0011 (C1) .. -0.0007 (L0)
-    K7: -0.0014 (C3) .. -0.0012 (C7)
-    K8: -1.0177 (C1) .. -0.8351 (L0)
-    K9: +0.0017 (E1-C1) .. +0.0107 (I1)
+    K1: +0.0069 (E3-C1) .. +0.0153 (L0)
+    K2: -0.0019 (L0) .. -0.0012 (E3-C1)
+    K3: -1.0000 (C8) .. +0.0000 (L0)
+    K4: -0.0007 (E1-C1) .. -0.0003 (E3-C5)
+    K5: -0.0006 (C1) .. -0.0004 (L0)
+    K6: -0.0012 (C1) .. -0.0008 (H1-C5)
+    K7: -0.0013 (C1) .. -0.0011 (C7)
+    K8: -1.0247 (C1) .. -0.8609 (L0)
+    K9: -0.0028 (I1) .. +0.0058 (E3-C5)
 
-  Linea 'D' (OM 5/03 6.2 y 8.5.5): corrimiento = Delta/(40*Tcm) [cm], Delta y Tcm en agua salada a la linea de carga. En C1 (T en x 10,36 = 0,9495 = T_LL): Delta 32.908 t (= Delta de C1; casco moldeado, igual criterio que la tabla 9.1), TPC 0.754 t/cm => 1.09 cm = 10.9 mm  -> adoptar FWA = 11 mm (borde superior de 'D' a 11 mm SOBRE el borde superior de la linea FB, z = 0,950 + 0.011 = 0.961 m).
-  Control: con el mismo Delta 32.908 t en agua dulce el calado medio sube 1.13 cm (T 0.952 -> 0.963); el volumen desplazado sube 2,5 % (1,025/1,000), el calado ~1,1 cm porque Awp ~ 74 m2 (TPC 0.754). Coincide con FWA 10.9 mm: OK. A la linea 'D' (T_LL + FWA) se puede cargar el MISMO Delta 32,9 t de servicio: no hay perdida de carga util en agua dulce.
+  Linea 'D' (OM 5/03 6.2 y 8.5.5): corrimiento = Delta/(40*Tcm) [cm], Delta y Tcm en agua salada a la linea de carga. En C1 (plena carga trimada, T medio 0.974 m; A4-185: la frase 'T en x 10,36 = 0,9495 = T_LL' era de v13): Delta 34.404 t (= Delta de C1; casco moldeado, igual criterio que la tabla 9.1), TPC 0.771 t/cm => 1.12 cm = 11.2 mm  -> adoptar FWA = 11 mm (borde superior de 'D' a 11 mm SOBRE el borde superior de la linea FB, z = 0,950 + 0.011 = 0.961 m).
+  Control: con el mismo Delta 34.404 t en agua dulce el calado medio sube 1.16 cm (T 0.974 -> 0.985); el volumen desplazado sube 2,5 % (1,025/1,000), el calado ~1,1 cm porque Awp ~ 75 m2 (TPC 0.771). Coincide con FWA 11.2 mm: OK. A la linea 'D' (T_LL + FWA) se puede cargar el MISMO Delta 34.4 t de servicio: no hay perdida de carga util en agua dulce.
 
   Ejemplo 6.5 en agua dulce: mismas lecturas d_a 0,900 / d_f 0,950 => Tpp 0,900, Tpr 0.961, T 0.930, asiento -6.1 cm. El Delta de la tabla 9.1 (agua de mar) corregido por asiento = 30,446 t es el desplazamiento si el agua fuera de mar; en agua dulce el MISMO volumen pesa 1,000/1,025: Delta = 30,446 x 0,9756 = 29.703 t (-0.743 t).
   Regla para el Capitan: en agua dulce (1) leer calados como siempre; (2) Delta = Delta_tabla(mar) x 0,9756; (3) para saber cuanto calara una carga conocida en agua dulce: calado de la tabla con Delta_dulce x 1,025 como si fuera de mar (equivale a sumar ~1,1 cm); (4) el francobordo geometrico en proa disminuye ~1,1 cm; (5) la marca 'D' queda FWA sobre FB.
 
-== R01. REGLA OPERATIVA SEGURA: KG limite (K1-K7) en cada nodo de la tabla 9.2 (Delta 26-34, LCG 8,0-8,8) y rho 1,025 / 1,000; Delta 24 y 36 solo informativos ==
+== R01. REGLA OPERATIVA SEGURA: KG limite (K1-K7) en cada nodo de la tabla 9.2 (Delta 26-35, LCG 8,0-8,8) y rho 1,025 / 1,000; Delta 24 y 36 solo informativos ==
 KGlim [m] por nodo (mar | dulce); GMmin = KMt(mar, tabla 9.2) - KGlim_min(mar, dulce):
 Delta |        LCG 8.0        |        LCG 8.2        |        LCG 8.4        |        LCG 8.6        |        LCG 8.8        | KGlim seguro(Delta) = min sobre LCG y rho | KGlim tabla 8.1 (LCB)
-   24 |   2.453 | 2.447 (K7)  |   2.441 | 2.436 (K7)  |   2.429 | 2.424 (K7)  |   2.417 | 2.413 (K7)  |   2.405 | 2.401 (K7)  | 2.401 (GMmin max 1.864) | 2.422
-   26 |   2.496 | 2.491 (K7)  |   2.485 | 2.480 (K7)  |   2.474 | 2.469 (K7)  |   2.463 | 2.458 (K7)  |   2.451 | 2.447 (K7)  | 2.447 (GMmin max 1.921) | 2.470
-   27 |   2.516 | 2.511 (K7)  |   2.505 | 2.500 (K7)  |   2.494 | 2.489 (K7)  |   2.483 | 2.479 (K7)  |   2.472 | 2.468 (K7)  | 2.468 (GMmin max 1.945) | 2.490
-   28 |   2.534 | 2.529 (K7)  |   2.523 | 2.518 (K7)  |   2.512 | 2.508 (K7)  |   2.502 | 2.497 (K7)  |   2.491 | 2.487 (K7)  | 2.487 (GMmin max 1.965) | 2.510
-   29 |   2.551 | 2.546 (K7)  |   2.540 | 2.535 (K7)  |   2.529 | 2.525 (K7)  |   2.519 | 2.515 (K7)  |   2.508 | 2.504 (K7)  | 2.504 (GMmin max 1.983) | 2.528
-   30 |   2.566 | 2.562 (K7)  |   2.556 | 2.551 (K7)  |   2.545 | 2.541 (K7)  |   2.535 | 2.531 (K7)  |   2.524 | 2.520 (K7)  | 2.520 (GMmin max 1.998) | 2.545
-   31 |   2.581 | 2.576 (K7)  |   2.571 | 2.566 (K7)  |   2.560 | 2.556 (K7)  |   2.550 | 2.546 (K7)  |   2.539 | 2.536 (K7)  | 2.536 (GMmin max 2.011) | 2.560
-   32 |   2.595 | 2.590 (K7)  |   2.584 | 2.580 (K7)  |   2.574 | 2.570 (K7)  |   2.564 | 2.560 (K7)  |   2.553 | 2.550 (K7)  | 2.550 (GMmin max 2.021) | 2.575
-   33 |   2.608 | 2.603 (K7)  |   2.597 | 2.593 (K7)  |   2.587 | 2.583 (K7)  |   2.577 | 2.573 (K7)  |   2.567 | 2.563 (K7)  | 2.563 (GMmin max 2.029) | 2.589
-   34 |   2.619 | 2.615 (K7)  |   2.609 | 2.605 (K7)  |   2.599 | 2.595 (K7)  |   2.589 | 2.585 (K7)  |   2.579 | 2.575 (K7)  | 2.575 (GMmin max 2.034) | 2.602
-   36 |   2.641 | 2.637 (K7)  |   2.631 | 2.627 (K7)  |   2.621 | 2.617 (K7)  |   2.611 | 2.607 (K7)  |   2.601 | 2.597 (K7)  | 2.597 (GMmin max 2.039) | 2.625
+   24 |   2.450 | 2.445 (K7)  |   2.439 | 2.434 (K7)  |   2.429 | 2.424 (K7)  |   2.419 | 2.413 (K7)  |   2.408 | 2.403 (K7)  | 2.403 (GMmin max 2.020) | 2.416
+   26 |   2.495 | 2.490 (K7)  |   2.483 | 2.479 (K7)  |   2.472 | 2.467 (K7)  |   2.462 | 2.457 (K7)  |   2.452 | 2.447 (K7)  | 2.447 (GMmin max 2.068) | 2.462
+   27 |   2.516 | 2.511 (K7)  |   2.504 | 2.499 (K7)  |   2.492 | 2.488 (K7)  |   2.482 | 2.477 (K7)  |   2.472 | 2.467 (K7)  | 2.467 (GMmin max 2.086) | 2.483
+   28 |   2.535 | 2.530 (K7)  |   2.523 | 2.518 (K7)  |   2.511 | 2.507 (K7)  |   2.500 | 2.496 (K7)  |   2.490 | 2.486 (K7)  | 2.486 (GMmin max 2.102) | 2.503
+   29 |   2.553 | 2.549 (K7)  |   2.541 | 2.537 (K7)  |   2.529 | 2.525 (K7)  |   2.517 | 2.514 (K7)  |   2.507 | 2.503 (K7)  | 2.503 (GMmin max 2.115) | 2.521
+   30 |   2.569 | 2.565 (K7)  |   2.558 | 2.554 (K7)  |   2.546 | 2.542 (K7)  |   2.534 | 2.530 (K7)  |   2.523 | 2.519 (K7)  | 2.519 (GMmin max 2.126) | 2.539
+   31 |   2.585 | 2.581 (K7)  |   2.573 | 2.569 (K7)  |   2.561 | 2.558 (K7)  |   2.550 | 2.546 (K7)  |   2.538 | 2.535 (K7)  | 2.535 (GMmin max 2.134) | 2.556
+   32 |   2.599 | 2.595 (K7)  |   2.588 | 2.584 (K7)  |   2.576 | 2.572 (K7)  |   2.564 | 2.561 (K7)  |   2.553 | 2.550 (K7)  | 2.550 (GMmin max 2.140) | 2.572
+   33 |   2.613 | 2.609 (K7)  |   2.601 | 2.597 (K7)  |   2.590 | 2.586 (K7)  |   2.578 | 2.575 (K7)  |   2.567 | 2.563 (K7)  | 2.563 (GMmin max 2.143) | 2.587
+   34 |   2.625 | 2.621 (K7)  |   2.614 | 2.610 (K7)  |   2.603 | 2.599 (K7)  |   2.591 | 2.588 (K7)  |   2.580 | 2.576 (K7)  | 2.576 (GMmin max 2.143) | 2.600
+   35 |   2.637 | 2.632 (K7)  |   2.626 | 2.622 (K7)  |   2.614 | 2.611 (K7)  |   2.603 | 2.600 (K7)  |   2.592 | 2.588 (K7)  | 2.588 (GMmin max 2.144) | 2.613
+   36 |   2.647 | 2.643 (K7)  |   2.636 | 2.632 (K7)  |   2.625 | 2.622 (K7)  |   2.614 | 2.611 (K7)  |   2.603 | 2.600 (K7)  | 2.600 (GMmin max 2.135) | 2.625
 
-  KMt maximo de la tabla 9.2: 4.649 m. GMmin requerido maximo en la rejilla (rho 1,025 y 1,000): 2.034 m en Delta 34 t, LCG 8.0 (KMt 4.649, KGlim 2.615).
-  Con resguardo de 0,10 m: GMc >= 2.134 m  => regla de un solo numero, SEGURA para todo nodo de la tabla 9.2 (KGv = KMt - GMc <= KMt - GMmin - 0,10 <= KGlim - 0,10).
-  Contraejemplo de la regla vieja 'GMc >= 1,95': nodo Delta 34, LCG 8,0: KMt 4.649, KGlim 2.615; con GMc 1,95 => KGv = 2.699 m > KGlim - 0,10 = 2.515 m  (NO conservadora).
-  Nodos de la tabla 9.2 donde 'GMc >= 1,95' NO garantiza KGv <= KGlim - 0,10: 16 de 45: (26,8.0), (27,8.0), (28,8.0), (28,8.2), (29,8.0), (29,8.2), (30,8.0), (30,8.2), (31,8.0), (31,8.2), (32,8.0), (32,8.2), (33,8.0), (33,8.2), (34,8.0), (34,8.2)
+  KMt maximo de la tabla 9.2: 4.776 m. GMmin requerido maximo en la rejilla (rho 1,025 y 1,000): 2.144 m en Delta 35 t, LCG 8.0 (KMt 4.776, KGlim 2.632).
+  Con resguardo de 0,10 m: GMc >= 2.244 m  => regla de un solo numero, SEGURA para todo nodo de la tabla 9.2 (KGv = KMt - GMc <= KMt - GMmin - 0,10 <= KGlim - 0,10).
+  Contraejemplo de la regla vieja 'GMc >= 1,95': nodo Delta 35, LCG 8,0: KMt 4.776, KGlim 2.632; con GMc 1,95 => KGv = 2.826 m > KGlim - 0,10 = 2.532 m  (NO conservadora).
+  Nodos de la tabla 9.2 donde 'GMc >= 1,95' NO garantiza KGv <= KGlim - 0,10: 30 de 50: (26,8.0), (26,8.2), (26,8.4), (27,8.0), (27,8.2), (27,8.4), (28,8.0), (28,8.2), (28,8.4), (29,8.0), (29,8.2), (29,8.4), (30,8.0), (30,8.2), (30,8.4), (31,8.0), (31,8.2), (31,8.4), (32,8.0), (32,8.2), (32,8.4), (33,8.0), (33,8.2), (33,8.4), (34,8.0), (34,8.2), (34,8.4), (35,8.0), (35,8.2), (35,8.4)
 
-  TABLA PARA LA TRIPULACION (propuesta): KGv maximo = KGlim seguro(Delta) - 0,10 [independiente de LCG y de la densidad]; interpolar linealmente en Delta; valida 26-34 t, LCG 8,0-8,8 m
+  TABLA PARA LA TRIPULACION (propuesta): KGv maximo = KGlim seguro(Delta) - 0,10 [independiente de LCG y de la densidad]; interpolar linealmente en Delta; valida 26-35 t, LCG 8,0-8,8 m
    Delta t  KGv max m | GMc minimo por LCG (KMt de tabla 9.2 - KGv max, para el LCG de la planilla):  8.0  8.2  8.4  8.6  8.8
-        26      2.347 |                                                              2.065  1.959  1.857  1.755  1.660
-        27      2.368 |                                                              2.088  1.978  1.872  1.767  1.669
-        28      2.387 |                                                              2.107  1.994  1.885  1.780  1.676
-        29      2.404 |                                                              2.125  2.008  1.896  1.788  1.682
-        30      2.420 |                                                              2.140  2.020  1.905  1.795  1.690
-        31      2.436 |                                                              2.152  2.030  1.913  1.801  1.694
-        32      2.450 |                                                              2.162  2.038  1.919  1.805  1.696
-        33      2.463 |                                                              2.169  2.043  1.923  1.808  1.698
-        34      2.475 |                                                              2.174  2.047  1.926  1.809  1.699
+        26      2.347 |                                                              2.210  2.101  1.995  1.892  1.790
+        27      2.367 |                                                              2.230  2.117  2.007  1.901  1.796
+        28      2.386 |                                                              2.247  2.130  2.017  1.908  1.804
+        29      2.403 |                                                              2.261  2.140  2.025  1.913  1.807
+        30      2.419 |                                                              2.272  2.149  2.030  1.917  1.808
+        31      2.435 |                                                              2.280  2.154  2.034  1.918  1.808
+        32      2.450 |                                                              2.285  2.158  2.036  1.919  1.807
+        33      2.463 |                                                              2.288  2.159  2.036  1.918  1.805
+        34      2.476 |                                                              2.288  2.158  2.034  1.915  1.801
+        35      2.488 |                                                              2.288  2.155  2.031  1.911  1.797
 
   Las condiciones del cuadernillo frente a la regla nueva (mar y dulce): KGv vs KGv max(Delta) y GMc vs GMc minimo de un solo numero
-    C1     Delta 32.908 KGv 1.787 <= 2.462: margen +0.675 m | GMc 2.722 >= 2.134: margen +0.588 m
-    C2     Delta 32.484 KGv 1.802 <= 2.456: margen +0.654 m | GMc 2.706 >= 2.134: margen +0.572 m
-    C3     Delta 31.724 KGv 1.756 <= 2.446: margen +0.690 m | GMc 2.753 >= 2.134: margen +0.619 m
-    C4     Delta 30.655 KGv 1.824 <= 2.430: margen +0.606 m | GMc 2.490 >= 2.134: margen +0.356 m
-    C5     Delta 29.235 KGv 1.844 <= 2.408: margen +0.564 m | GMc 2.310 >= 2.134: margen +0.176 m
-    C6     Delta 28.475 KGv 1.793 <= 2.395: margen +0.602 m | GMc 2.351 >= 2.134: margen +0.216 m
-    C7     Delta 27.642 KGv 1.818 <= 2.380: margen +0.562 m | GMc 2.272 >= 2.134: margen +0.138 m
-    E1-C1  Delta 32.908 KGv 1.786 <= 2.462: margen +0.675 m | GMc 2.713 >= 2.134: margen +0.579 m
-    E2-C1  Delta 32.908 KGv 1.785 <= 2.462: margen +0.677 m | GMc 2.681 >= 2.134: margen +0.546 m
-    E3-C1  Delta 32.908 KGv 1.783 <= 2.462: margen +0.679 m | GMc 2.645 >= 2.134: margen +0.511 m
-    E1-C5  Delta 29.235 KGv 1.843 <= 2.408: margen +0.565 m | GMc 2.302 >= 2.134: margen +0.168 m
-    E2-C5  Delta 29.235 KGv 1.841 <= 2.408: margen +0.567 m | GMc 2.269 >= 2.134: margen +0.135 m
-    E3-C5  Delta 29.235 KGv 1.839 <= 2.408: margen +0.569 m | GMc 2.235 >= 2.134: margen +0.101 m
-    E4-C5  Delta 29.235 KGv 1.840 <= 2.408: margen +0.568 m | GMc 2.363 >= 2.134: margen +0.229 m
-    H1-C5  Delta 29.355 KGv 1.850 <= 2.410: margen +0.560 m | GMc 2.319 >= 2.134: margen +0.185 m
-  Todas las condiciones operativas tienen Delta 27,6-32,9 t y LCG 8,18-8,70 m: dentro de la tabla 9.2.
-  Tabla 8.1 vigente (KGlim en LCG = LCB, mar) vs KGlim seguro: 24: 2.422 -> 2.401 (-0.021); 26: 2.470 -> 2.447 (-0.023); 27: 2.490 -> 2.468 (-0.022); 28: 2.510 -> 2.487 (-0.023); 29: 2.528 -> 2.504 (-0.024); 30: 2.545 -> 2.520 (-0.025); 31: 2.560 -> 2.536 (-0.024); 32: 2.575 -> 2.550 (-0.025); 33: 2.589 -> 2.563 (-0.026); 34: 2.602 -> 2.575 (-0.027); 36: 2.625 -> 2.597 (-0.028)
+    C1     Delta 34.404 KGv 1.768 <= 2.481: margen +0.713 m | GMc 2.886 >= 2.244: margen +0.642 m
+    C2     Delta 33.980 KGv 1.782 <= 2.476: margen +0.693 m | GMc 2.875 >= 2.244: margen +0.631 m
+    C3     Delta 33.220 KGv 1.738 <= 2.466: margen +0.729 m | GMc 2.927 >= 2.244: margen +0.683 m
+    C4     Delta 32.151 KGv 1.802 <= 2.452: margen +0.650 m | GMc 2.675 >= 2.244: margen +0.431 m
+    C5     Delta 30.731 KGv 1.820 <= 2.431: margen +0.611 m | GMc 2.506 >= 2.244: margen +0.262 m
+    C6     Delta 29.971 KGv 1.771 <= 2.419: margen +0.648 m | GMc 2.551 >= 2.244: margen +0.307 m
+    C7     Delta 29.139 KGv 1.794 <= 2.405: margen +0.611 m | GMc 2.483 >= 2.244: margen +0.239 m
+    E1-C1  Delta 34.404 KGv 1.768 <= 2.481: margen +0.714 m | GMc 2.877 >= 2.244: margen +0.634 m
+    E2-C1  Delta 34.404 KGv 1.766 <= 2.481: margen +0.715 m | GMc 2.845 >= 2.244: margen +0.601 m
+    E3-C1  Delta 34.404 KGv 1.764 <= 2.481: margen +0.717 m | GMc 2.809 >= 2.244: margen +0.565 m
+    E1-C5  Delta 30.731 KGv 1.819 <= 2.431: margen +0.612 m | GMc 2.498 >= 2.244: margen +0.254 m
+    E2-C5  Delta 30.731 KGv 1.817 <= 2.431: margen +0.613 m | GMc 2.466 >= 2.244: margen +0.223 m
+    E3-C5  Delta 30.731 KGv 1.815 <= 2.431: margen +0.616 m | GMc 2.432 >= 2.244: margen +0.188 m
+    E4-C5  Delta 30.731 KGv 1.816 <= 2.431: margen +0.615 m | GMc 2.560 >= 2.244: margen +0.316 m
+    H1-C5  Delta 30.851 KGv 1.826 <= 2.433: margen +0.607 m | GMc 2.515 >= 2.244: margen +0.271 m
+  Todas las condiciones operativas tienen Delta 29,1-34,4 t y LCG 8,15-8,80 m: dentro de la tabla 9.2 (26-35 t).
+  Tabla 8.1 vigente (KGlim en LCG = LCB, mar) vs KGlim seguro: 24: 2.416 -> 2.403 (-0.013); 26: 2.462 -> 2.447 (-0.015); 27: 2.483 -> 2.467 (-0.016); 28: 2.503 -> 2.486 (-0.017); 29: 2.521 -> 2.503 (-0.018); 30: 2.539 -> 2.519 (-0.020); 31: 2.556 -> 2.535 (-0.021); 32: 2.572 -> 2.550 (-0.022); 33: 2.587 -> 2.563 (-0.024); 34: 2.600 -> 2.576 (-0.024); 35: 2.613 -> 2.588 (-0.025); 36: 2.625 -> 2.600 (-0.025)

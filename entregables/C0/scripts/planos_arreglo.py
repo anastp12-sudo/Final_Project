@@ -3,6 +3,7 @@ mamparos_espacios.csv, tanques_c04_A3.csv, valores_finales_C0.md), casco.py (con
 import json, csv, math
 import numpy as np
 from planos_comun import *
+VT = tunel_v14()   # v14: tunel de helice (vacio local) y ejes paralelos
 
 OUT = '/home/claude/Final_Project/entregables/C0/planos/C0_arreglo_general'
 SD = '/home/claude/Final_Project/calculos/agente3/salida_c04/'
@@ -180,19 +181,22 @@ for m in d['sala_maquinas']['motores']:
     if m['id'] != 'ME_E': continue
     PV.rect(m['x0'], m['z0'], m['x1'], m['z1'], 'EQUIPOS', lw=35)
     PV.rect(m['x0'], m['z0'] + 0.1, m['x0'] + 0.7, m['z0'] + 0.9, 'EQUIPOS', lt='DASHED', lw=18)
-    PV.text(7.75, 1.55, 'MOTOR 551 kW [NV]', 1.4, 'TEXTO', 'C'); PV.text(7.75, 1.35, '+ REDUCTOR ANGULAR (caja z 0,70)', 1.2, 'TEXTO', 'C')
+    PV.text(7.75, 1.55, 'D16 MH 551 kW [NV]', 1.4, 'TEXTO', 'C'); PV.text(7.75, 1.35, '+ ZF 2050 A (caja z 0,73)', 1.2, 'TEXTO', 'C')
 for m in d['sala_maquinas']['motores']:
     e = m['eje']
     PV.line(e['brida'][0], e['brida'][2], e['helice'][0], e['helice'][2], 'EQUIPOS', lw=70)
     break
-ZH = 0.152
-PV.line(1.3, ZH - 0.45, 1.3, ZH + 0.45, 'EQUIPOS', lw=90)
+ZH = VT.HUB
+PV.line(1.3, ZH - 0.5, 1.3, ZH + 0.5, 'EQUIPOS', lw=90)
 PV.poly([(1.3, ZH), (1.15, ZH - 0.2), (1.15, ZH + 0.2)], 'EQUIPOS', True, lw=13)
+x_fin_t = dibuja_tunel_perfil(PV, VT)
+PV.circle(1.3, ZH, 0.54, 'TUNEL', lt='DASHED', lw=25)
+PV.text(2.1, -0.2, 'TÚNEL d/D 4 %% cielo z 0,770; α 12°; hasta x %.2f' % x_fin_t, 1.1, 'TEXTO', 'L')
 PV.poly([(0.7, 0.10), (0.15, 0.10), (0.05, 0.6), (0.2, 1.0), (0.7, 1.0)], 'EQUIPOS', True, lw=35)
 PV.line(0.4, 1.0, 0.4, 1.3, 'EQUIPOS', lw=50)
-PV.line(2.4, 0.3, 2.4, 0.55, 'EQUIPOS', lw=35)
-PV.text(4.7, 0.32, 'EJE 7,8° (brida x=6,5)', 1.3, 'TEXTO', 'C', rot=8)
-PV.text(0.25, -0.22, 'HÉLICE Ø 0,90 (x=1,3)', 1.2, 'TEXTO', 'L')
+PV.line(1.875, 0.45, 1.875, 0.77, 'EQUIPOS', lw=50); PV.text(1.9, 0.30, 'ARBOTANTE x 1,875', 1.0, 'TEXTO', 'L'); PV.circle(3.66, 0.53, 0.05, 'EQUIPOS'); PV.text(3.75, 0.40, 'BOCINA x 3,66', 1.0, 'TEXTO', 'L')
+PV.text(4.7, 0.32, 'EJE 7,33° (brida x=6,5)', 1.3, 'TEXTO', 'C', rot=8)
+PV.text(0.25, -0.22, 'HÉLICE Ø 1,00 (x=1,3)', 1.2, 'TEXTO', 'L')
 PV.text(0.0, 1.9, 'TIMÓN', 1.2, 'TEXTO', 'R')
 # --- equipos E1, E2, E4, E5, E6
 for k in ('BAT_E', 'TAB', 'CO2', 'SERVO_E', 'PANOL_E5_E', 'PANOL_E5_B1', 'PANOL_E5_B2', 'CAJA_CAD', 'CAJA_CAD_P'):
@@ -360,7 +364,7 @@ for k in ('BAT_E', 'BAT_B', 'TAB', 'CO2', 'SERVO_E', 'SERVO_B', 'PANOL_E5_E', 'P
     e = EQ[k]
     BV.rect(e['x0'], e['y0'], e['x1'], e['y1'], 'EQUIPOS', lw=35)
 lab2 = {'BAT_E': ('BAT x2', 4.7, 0.8), 'BAT_B': ('BAT x2', 4.7, -0.8), 'TAB': ('TAB', 3.04, 0.95), 'CO2': ('CO2', 3.10, -0.90),
-        'SERVO_E': ('SERVO', 0.8, 1.9), 'SERVO_B': ('SERVO', 0.8, -1.9), 'PANOL_E5_E': ('PAÑOL PROA', 16.0, 0.72), 'PANOL_E5_B2': ('PAÑOL PROA', 16.85, -0.72), 'CAJA_CAD': ('CAJA CAD.', 19.0, 0.0)}
+        'SERVO_E': ('SERVO', 0.8, 1.25), 'SERVO_B': ('SERVO', 0.8, -1.25), 'PANOL_E5_E': ('PAÑOL PROA', 16.0, 0.72), 'PANOL_E5_B2': ('PAÑOL PROA', 16.85, -0.72), 'CAJA_CAD': ('CAJA CAD.', 19.0, 0.0)}
 for k, (t, x, y) in lab2.items(): BV.text(x, y, t, 1.1, 'TEXTO', 'C')
 # A3-118: pañol E5 con chaflán de fondo (esquina inferior exterior cortada desde x 16,35 siguiendo el forro a z 1,0, claro 0,03 m)
 for sg_ in (1, -1):
@@ -376,8 +380,9 @@ for m in d['sala_maquinas']['motores']:
     BV.line(1.3, e['helice'][1] - 0.45, 1.3, e['helice'][1] + 0.45, 'EQUIPOS', lw=90)
     BV.circle(0.4, e['helice'][1], 0.05, 'EQUIPOS')
     BV.rect(0.1, e['helice'][1] - 0.04, 0.7, e['helice'][1] + 0.04, 'EQUIPOS', lw=35)
-    BV.text(7.75, m['y0'] + 0.55 if m['y0'] > 0 else m['y1'] - 0.55, 'MOTOR 551 kW [NV] + RED.', 1.1, 'TEXTO', 'C')
-BV.text(0.4, 2.35, 'TIMÓN', 1.1, 'TEXTO', 'C'); BV.text(1.3, 2.45, 'HÉLICE Ø0,90', 1.1, 'TEXTO', 'C')
+    BV.text(7.75, m['y0'] + 0.55 if m['y0'] > 0 else m['y1'] - 0.55, 'D16 MH 551 kW + ZF 2050 A', 1.1, 'TEXTO', 'C')
+BV.text(0.4, 2.35, 'TIMÓN', 1.1, 'TEXTO', 'C'); BV.text(1.3, 2.45, 'HÉLICE Ø1,00 (ejes ∥ crujía)', 1.1, 'TEXTO', 'C')
+dibuja_tunel_planta(BV, VT); BV.text(2.2, -1.95, 'TÚNEL (vacío local en el fondo)', 1.0, 'TEXTO', 'C')
 # escalera a sala de maquinas en planta
 for k_, (tx_, ty_) in (('ESC_SM', (8.9, 0.5)), ('ESC_ALOJ', (11.2, 0.55))):
     e_ = ESCD2[k_]; ap = e_['abertura_piso']
@@ -482,14 +487,14 @@ def tabla(x0, y0, titulo, cols, filas, rh=5.0, h=2.1):
 
 # características principales
 carac = [('Eslora total LOA', '21,00 m'), ('Eslora en flotación Lw = Lpp', '19,50 m'), ('Manga B (BOA con cintón)', '6,00 m (6,55 m)'),
-         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga (banda de casco 31,07-34,98 t)', '32,91 t'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,952 m / 1,28 m'),
-         ('Condición de salida / llegada', 'Δ 32,48 t; T 0,946 m / Δ 29,24 t; T 0,917 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '27,11 t (margen 3,54 t) / 5,80 t'),
-         ('Propulsión (hélices de paso fijo)', '2 x 551 kW [NV]; 2 x 5 palas Ø 0,90 m, 850 rpm'), ('P_B con margen / V al 90 % MCR', '868 kW (MCR req. 965 kW, ±30 % referencia) / 25,1 kn calma (22,9 kn mar)'),
-         ('Consumo de diseño a 21 kn', '220 L/h = 10,46 L/MN (±30 %, referencia)'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '413 MN (344 MN con 20 % de reserva)'),
+         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga', '34,40 t (casco 10,9-14,3 t: 32,56-36,47 t)'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,974 m / 1,28 m'),
+         ('Condición de salida / llegada', 'Δ 33,98 t; T 0,968 m / Δ 30,73 t; T 0,940 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '28,61 t (margen 3,73 t) / 5,80 t'),
+         ('Propulsión (hélices de paso fijo)', '2 x D16 MH 551 kW [NV] + ZF 2050 A; 2 x 5 palas Ø 1,00 m, 770 rpm, en túnel'), ('P_B servicio / MCR req. / V al 90 % MCR', '977 kW / 1 118 kW (referencia) / 23,9 kn calma (21,8 kn con +15 %)'),
+         ('Consumo de diseño a 21 kn', '247 L/h = 11,77 L/MN (referencia / orden de magnitud)'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '367 MN (306 MN con 20 % de reserva)'),
          ('Personas', '11 (8 prácticos + 3 trip.)'), ('Zona / reglas', 'Bahía Blanca - Río de la Plata / Ord. 4-17 (Ag. 2)'),
-         ('KG / KMt plena carga / GMt sólido', '1,787 m / 4,390 m (T 0,98 m: 4,441 m) / 2,60 m (con asiento 2,73 m)'), ('Asiento plena carga / LCG', '7,3 cm por popa (0,21°) / 8,193 m'),
+         ('KG / KMt plena carga / GMt sólido', '1,768 m / 4,654 m (con asiento) / GMc 2,89 m (llegada 2,51 m)'), ('Asiento plena carga / LCG', '9,9 cm por popa (0,29°) / 8,176 m'),
          ('Piso de cabina / umbral de puertas', '+2,95 m / 494 mm (popa), 484 mm (lat.)'), ('Alojamiento E4', '2 cuchetas 2,00 x 0,75 m; piso +0,36 m'),
-         ('Eje / ψ / caja motor-reductor', 'ε 7,8° / ψ 13,7° / base z 0,70 m'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
+         ('Eje / ψ / caja motor-reductor', 'ε 7,33° / ψ 11,32° / ejes ∥ crujía; túnel d/D 4 %'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
 tabla(636, 572, 'CUADRO DE CARACTERÍSTICAS PRINCIPALES (valores canónicos C0)', [('Característica', 82), ('Valor', 113)], carac, 4.5, 1.9)
 # tanques
 filasT = []
@@ -510,7 +515,7 @@ sx, sy = 636, 452
 paper(msp, sx, sy, 'SIMBOLOGÍA / CAPAS', 3, 'TEXTO')
 cap = [('CASCO', 'casco, trancanil, flotación'), ('ESTRUCTURA', 'mamparos, pisos, cabina, escotillas'), ('EQUIPOS', 'motores, ejes, hélices, timones, butacas'),
        ('TANQUES', 'tanques'), ('COTAS', 'cotas y niveles'), ('TEXTO', 'rótulos y denominaciones'), ('PERSONAS', 'figuras humanas h = 1,75 m'),
-       ('EJES', 'crujía, línea base, ejes'), ('ESCALERAS', 'escaleras y escalas'), ('SEGURIDAD', 'puertas, salidas, balsa, embarco, puesto reunión')]
+       ('EJES', 'crujía, línea base, ejes'), ('ESCALERAS', 'escaleras y escalas'), ('SEGURIDAD', 'puertas, salidas, balsa, embarco, puesto reunión'), ('TUNEL', 'túnel de hélice (vacío local del casco)')]
 for i, (ly, tx) in enumerate(cap):
     yy = sy - 6 - 5 * i
     paper_line(msp, sx, yy + 1, sx + 12, yy + 1, ly, lw=70)
@@ -525,16 +530,17 @@ ab = ['ESC_POP / ESC_AUX / ESC_PP: escotillas enrasadas a E1 (servomotor), E2 (a
       'NP: nivel de piso;  FD: flotación de diseño;  LB: línea base;  E1...E6: locales bajo cubierta;  BH: mamparo']
 paper(msp, 636, 330, 'ABREVIATURAS', 3, 'TEXTO')
 for i, t in enumerate(ab): paper(msp, 636, 324 - 4.4 * i, t, 1.7, 'TEXTO')
-notas = ['NOTAS', '1. Ejes: x desde el espejo (+proa), y + estribor, z desde línea base; cuaderna #n en x = 0,5·n m. Valores canónicos C0 FINAL v13 (A4-91…97; A3-114…120): p_c 1,3; casillaje 1,4 t; fondeo 0,4 t a x 16,0.',
+notas = ['NOTAS', '1. Ejes: x desde el espejo (+proa), y + estribor, z desde línea base; cuaderna #n en x = 0,5·n m. Valores canónicos C0 FINAL v14 (A4-174…181; A3-187…197): túnel parcial por hélice, ejes paralelos y = ±1,10, motor D16 MH + ZF 2050 A; fondeo móvil x 18,2; seguridad x 16,0.',
          '2. Altura libre E2 (1,58 m) y E1 (1,5 m) < 1,75 m: acceso agachado (figura en perfil); E3 y E5 ≥ 1,75 m.',
-         '3. Motor + reductor angular: caja 2,5 x 1,10 x 1,45 m, base z 0,70 m (subida 0,08 m: huelgo 0,14 m con el forro); rating 551 kW, descenso 0,38 m y dimensiones [NV/EST].',
+         '3. Motor + reductor angular (ZF 2050 A, 10°): caja 2,5 x 1,10 x 1,45 m, base z 0,729 m (elevada 0,03 m, brida z 0,899); rating 551 kW, descenso 0,38 m y dimensiones [NV/EST].',
+         '    Túnel por hélice: d/D 4 % (D_t 1,08 m), p 15 %, α 12°, largo 2,99 m, vacío 0,429 m³ (2 túneles); hélice Ø 1,00 m Z 5, 770 rpm; salida del eje x 3,66; arbotante x 1,875.',
          '4. Cubierta de embarco lisa: tapas enrasadas estancas (4.4.1, 4.5); única brazola de 450 mm en S_TECHO. Parche de cubierta abulonado 2,20 x 1,30 m sobre cada motor (extracción por partes).',
          '5. Pasillos de cabina = puertas = 700 mm (4.6.2.4, 4.5); puertas 1,95 m abren hacia afuera; escapes 0,70 x 0,70 m (E3 y E4); barandas 0,90 m (4.4.3).',
          '6. Piso de cabina z = 2,95 m: umbral 494 mm (popa) y 484 mm (laterales) >= 450 mm (4.5); un solo paso, sin peldaños exteriores.',
          '7. Pañol E5: esquina inferior exterior cortada desde x 16,35 (chaflán, A3-118); caja de cadenas |y| ≤ 0,5 hasta x 18,6 y nicho de proa hasta x 19,0.',
          '    Parabrisas 15° con tope a proa y visera; vidrio laminado 12+12; sin spray rails (a evaluar en C2).',
          '    E4: panel desmontable 0,60 x 0,60 m en base de cada cucheta sobre TAD/TAN/TAG.',
-         '8. Cortes A-A, B-B, C-C: plano C0-AG-02. ESC_SM 51,3°, ESC_ALOJ 59,3°, pasamanos 0,95 m. Sin grupo electrógeno (A4-29). Fuente: A3-83...A3-103, A4-60, A4-69...97 (v13). Circulación: plano C0-CI-01.']
+         '8. Cortes A-A, B-B, C-C: plano C0-AG-02. ESC_SM 51,3°, ESC_ALOJ 59,3°, pasamanos 0,95 m. Sin grupo electrógeno (A4-29). Fuente: A3-83...A3-103, A3-187...197, A4-60, A4-172...181 (v14). Circulación: plano C0-CI-01.']
 for i, t in enumerate(notas): paper(msp, 478, 152 - 4.6 * i, t, 2.0 if i else 3, 'TEXTO')
 barra_escala(msp, 478, 78)
 rotulo(msp, W - 10, 10, 'Lancha de prácticos 21 m - Arreglo General', 'Perfil, planta de cubierta, bajo cubierta, cabina y techo', 'C0-AG-01', hoja='Hoja 1/1', w=190)

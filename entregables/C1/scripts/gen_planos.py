@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Planos DXF (ezdxf) + PDF/PNG del cuadernillo C1. Unidades del dibujo: mm de la nave (1 unidad = 1 mm real); escala 1:75, hoja A3 apaisada (420 x 297 mm).
 El PDF se exporta en A3 exacto y a escala 1:75 (sin reduccion); el PNG se recorta al marco y lleva su dpi para insertarlo a tamano real.
-Capas: CASCO, CUBIERTA, FLOTACION, ESC_CALADO, MARCA_FB, LETRAS, TANQUES, AB_E, AB_W, AB_F, AB_N, AB_FALTA, COTAS, NIVELES, FIGURA_HUMANA, TEXTO, CASILLA, MARCO, ROTULO, ESCALA, DETALLE.
+Capas: TUNEL, EJES, CASCO, CUBIERTA, FLOTACION, ESC_CALADO, MARCA_FB, LETRAS, TANQUES, AB_E, AB_W, AB_F, AB_N, AB_FALTA, COTAS, NIVELES, FIGURA_HUMANA, TEXTO, CASILLA, MARCO, ROTULO, ESCALA, DETALLE.
 Convencion: x desde Ppp (+proa), y + estribor, z desde linea base. Alturas de texto: 2,5 mm de papel (188 unidades) salvo titulos."""
 import os, sys, json, math
 import numpy as np
@@ -18,12 +18,14 @@ sys.path.insert(0, os.path.join(D.RAIZ, 'calculos', 'agente3'))
 from casco import Casco
 c = Casco(); Lw = c.p.Lw
 J = json.load(open(os.path.join(D.S3, 'arreglo_general_c1.json'), encoding='utf-8'))
+PR = J['propulsion_v14']          # A3-192 (v14): helice, tunel, eje
+TPP, TPR = 1.023, 0.924           # plena carga C1 v14 (A4-181): Tpp / Tpr; T medio 0,974
 OUT = os.path.join(D.C1, 'planos')
 K = 1000.0          # m -> mm
 ESC = 75.0          # escala 1:75
 PM = ESC            # unidades de dibujo por mm de papel
 PNG_DPI = 250
-COL = {'CASCO': 7, 'CUBIERTA': 7, 'FLOTACION': 5, 'ESC_CALADO': 94, 'MARCA_FB': 30, 'LETRAS': 200, 'TANQUES': 140, 'AB_E': 5, 'AB_W': 94, 'AB_F': 8, 'AB_N': 1, 'AB_FALTA': 30,
+COL = {'TUNEL': 4, 'EJES': 6, 'CASCO': 7, 'CUBIERTA': 7, 'FLOTACION': 5, 'ESC_CALADO': 94, 'MARCA_FB': 30, 'LETRAS': 200, 'TANQUES': 140, 'AB_E': 5, 'AB_W': 94, 'AB_F': 8, 'AB_N': 1, 'AB_FALTA': 30,
        'COTAS': 172, 'NIVELES': 8, 'FIGURA_HUMANA': 200, 'TEXTO': 7, 'CASILLA': 8, 'MARCO': 7, 'ROTULO': 7, 'ESCALA': 7, 'DETALLE': 30}
 T_N, T_G, T_T = 2.5, 3.5, 4.5   # alturas de texto en mm de papel: normal, subtitulo, titulo
 
@@ -71,7 +73,7 @@ def rotulo(ms, X1, Z0, plano, hoja):
     txtu(ms, 'CUADERNILLO DE ESTABILIDAD C1 - Lancha de practicos', x0 + 2 * PM, z0 + h - 5 * PM, T_N, 'ROTULO')
     txtu(ms, plano, x0 + 2 * PM, z0 + h / 2 + 2 * PM, T_N, 'ROTULO')
     txtu(ms, 'Alumna: Ana [completar apellido]  Legajo: [completar]', x0 + 2 * PM, z0 + 7 * PM, T_N, 'ROTULO')
-    txtu(ms, 'Fecha: 2026-12-06   Rev. 0 (proyecto)', x0 + 2 * PM, z0 + 2 * PM, T_N, 'ROTULO')
+    txtu(ms, 'Fecha: 2026-12-09   Rev. 0 (proyecto, C0 v14)', x0 + 2 * PM, z0 + 2 * PM, T_N, 'ROTULO')
     txtu(ms, 'Escala 1:75 (A3)', x0 + 112 * PM, z0 + h - 5 * PM, T_N, 'ROTULO')
     txtu(ms, 'Cotas en m', x0 + 112 * PM, z0 + h / 2 + 2 * PM, T_N, 'ROTULO')
     txtu(ms, hoja, x0 + 162 * PM, z0 + 7 * PM, T_N, 'ROTULO')
@@ -79,6 +81,27 @@ def rotulo(ms, X1, Z0, plano, hoja):
 
 def marco(ms, X0, Z0, X1, Z1):
     ms.add_lwpolyline([(X0, Z0), (X1, Z0), (X1, Z1), (X0, Z1)], close=True, dxfattribs={'layer': 'MARCO'})
+
+def propulsion_perfil(ms):
+    """Perfil (v14): cielo del tunel de helice, helice (disco), eje desde el cubo hasta la brida del reductor y salida por el casco (A3-192)."""
+    t = PR['tunel']; e = PR['eje']; h = PR['helice']; cielo = t['cielo_z']; xp = t['x_pleno']; xf = t['x_fin']
+    pts = [P(0.02, cielo), P(xp, cielo)] + [P(xp + k * (xf - xp) / 12, cielo - math.tan(math.radians(t['alfa_deg'])) * k * (xf - xp) / 12) for k in range(1, 13)]
+    ms.add_lwpolyline(pts, dxfattribs={'layer': 'TUNEL'})
+    txt(ms, f"TUNEL DE HELICE (d/D 4 %, rampa {t['alfa_deg']:.0f} gr, cielo z {cielo:.3f}; x 0-{xf:.2f})".replace('.', ','), 0.1, cielo + .12, T_N, 'TUNEL')
+    hx, hz = h['hub'][0], h['hub'][2]; ms.add_lwpolyline([P(hx, hz - h['D'] / 2 * 0.99), P(hx, hz + h['D'] / 2 * 0.99)], dxfattribs={'layer': 'EJES'})
+    ln(ms, P(hx, hz), P(e['brida'][0], e['brida'][2]), 'EJES')
+    txt(ms, f"EJE y = +-1,10 (paralelos a crujia), eps {e['eps_deg']:.2f} gr; helice D {h['D']:.2f}".replace('.', ','), 2.2, hz - .55, T_N, 'EJES')
+    xs_, zs_ = e['salida_casco_x'], hz + (e['salida_casco_x'] - hx) * math.tan(math.radians(e['eps_deg']))
+    ms.add_circle(P(xs_, zs_), 40, dxfattribs={'layer': 'EJES'}); txt(ms, f"pasacasco x {xs_:.2f}".replace('.', ','), xs_ + .1, zs_ - .38, T_N, 'EJES')
+
+def propulsion_planta(ms, OY):
+    t = PR['tunel']; e = PR['eje']; h = PR['helice']; y = h['hub'][1]; R_ = t['D_t'] / 2
+    for s_ in (1, -1):
+        yc = s_ * y
+        ms.add_lwpolyline([(0.02 * K, (yc - R_) * K + OY), (t['x_pleno'] * K, (yc - R_) * K + OY), (t['x_fin'] * K, yc * K + OY), (t['x_pleno'] * K, (yc + R_) * K + OY), (0.02 * K, (yc + R_) * K + OY)], close=True, dxfattribs={'layer': 'TUNEL'})
+        ln(ms, (h['hub'][0] * K, yc * K + OY), (e['brida'][0] * K, yc * K + OY), 'EJES')
+        ms.add_circle((h['hub'][0] * K, yc * K + OY), h['D'] / 2 * K, dxfattribs={'layer': 'EJES'})
+    txt(ms, 'tuneles de helice (traza) y ejes paralelos y = +-1,10', 0.1, 1.55, T_N, 'TUNEL', oz=OY)
 
 def perfil(ms, fx=11.5, pers=None):
     xs = np.linspace(0, 20.3, 160); xk = np.linspace(0, 19.54, 160)
@@ -88,8 +111,9 @@ def perfil(ms, fx=11.5, pers=None):
     ms.add_lwpolyline([P(x, float(c.zd(x))) for x in xs], dxfattribs={'layer': 'CUBIERTA'})
     ln(ms, P(-1, 0), P(21.2, 0), 'NIVELES')
     txt(ms, 'LINEA BASE z = 0', -1.0, 0.10, T_N, 'NIVELES')
-    # flotacion de plena carga C1: Tpp 0,989 / Tpr 0,915
-    ln(ms, P(-0.5, 0.985 + (0.985 - 0.918) * 0.5 / Lw), P(20.3, 0.985 - (0.985 - 0.918) * 20.3 / Lw), 'FLOTACION')
+    # flotacion de plena carga C1 v14: Tpp 1,023 / Tpr 0,924
+    ln(ms, P(-0.5, TPP + (TPP - TPR) * 0.5 / Lw), P(20.3, TPP - (TPP - TPR) * 20.3 / Lw), 'FLOTACION')
+    propulsion_perfil(ms)
     # casilla
     ms.add_lwpolyline([P(7.5, 2.95), P(13.0, 2.95), P(13.0, 5.05), P(7.5, 5.05)], close=True, dxfattribs={'layer': 'CASILLA'})
     txt(ms, 'CASILLA / TIMONERA', 7.7, 4.75, T_N, 'CASILLA')
@@ -133,8 +157,8 @@ def detalle_marca(ms, cx, cz, s=7.5):
     ln(ms, P(xl, cz + fwa + .35), P(xl, cz - fb - .35), 'DETALLE')   # linea vertical de las lineas de carga
     txt(ms, 'FB', xl + fw + .12, cz - fb - .02, T_N, 'DETALLE'); txt(ms, 'D', xl + fw + .12, cz + fwa - .08, T_N, 'DETALLE')
     ln(ms, P(cx - R - .35, cz), P(cx + R + .35, cz), 'COTAS')
-    txt(ms, 'disco D300; linea 450 x 25 (borde sup. a z 0,950 = T_LL)', cx - R - .3, cz - R - 1.0, T_N, 'DETALLE')
-    txt(ms, 'D: 230 x 25, borde sup. 11 mm sobre el de FB (z 0,961);', cx - R - .3, cz - R - 1.35, T_N, 'DETALLE')
+    txt(ms, 'disco D300; linea 450 x 25 (borde sup. a z 0,970 = T_LL)', cx - R - .3, cz - R - 1.0, T_N, 'DETALLE')
+    txt(ms, 'D: 230 x 25, borde sup. 11 mm sobre el de FB (z 0,981);', cx - R - .3, cz - R - 1.35, T_N, 'DETALLE')
     txt(ms, 'se solapa 14 mm con FB: una sola barra de 36 mm de alto', cx - R - .3, cz - R - 1.7, T_N, 'DETALLE')
 
 def detalle_cifras(ms, cx, cz, s=7.5):
@@ -158,9 +182,9 @@ def hoja_marcado(path):
     ln(ms, P(0.1, 1.45), P(1.0, 2.12), 'ESC_CALADO'); txt(ms, 'ESCALA DE POPA (espejo, |y| 0,90): cifras 8-10-12-14 dm', 1.05, 2.12, T_N, 'ESC_CALADO')
     ln(ms, P(16.0, 0.95), P(15.0, -0.2), 'ESC_CALADO'); txt(ms, 'ESCALA DE PROA x = 16,00: cifras 10-12-14 dm', 14.9, -0.3, T_N, 'ESC_CALADO', al='RIGHT')
     # flotacion
-    txt(ms, 'Flotacion plena carga C1', 2.0, 0.72, T_N, 'FLOTACION'); txt(ms, '(Tpp 0,985 / Tpr 0,918; T medio 0,952)', 2.0, 0.47, T_N, 'FLOTACION')
-    # marca de francobordo (x 10,356; z 0,950) y linea D (z 0,961)
-    xf, zf = 10.356, 0.950
+    txt(ms, 'Flotacion plena carga C1 (v14)', 3.2, 0.62, T_N, 'FLOTACION'); txt(ms, '(Tpp 1,023 / Tpr 0,924; T medio 0,974)', 3.2, 0.37, T_N, 'FLOTACION')
+    # marca de francobordo (x 10,356; z 0,970 = T_LL de C1 v14) y linea D (z 0,981)
+    xf, zf = 10.356, 0.970
     ms.add_circle(P(xf, zf), 150, dxfattribs={'layer': 'MARCA_FB'}); ms.add_circle(P(xf, zf), 125, dxfattribs={'layer': 'MARCA_FB'})
     ms.add_lwpolyline([P(xf - .225, zf), P(xf + .225, zf), P(xf + .225, zf - .025), P(xf - .225, zf - .025)], close=True, dxfattribs={'layer': 'MARCA_FB'})
     ms.add_lwpolyline([P(xf + .54, zf + .011), P(xf + .77, zf + .011), P(xf + .77, zf - .014), P(xf + .54, zf - .014)], close=True, dxfattribs={'layer': 'MARCA_FB'})
@@ -168,7 +192,7 @@ def hoja_marcado(path):
     ln(ms, P(xf, zf + .2), P(xf + 0.8, 1.55), 'MARCA_FB'); txt(ms, 'Disco FB + linea D: detalle A', xf + 0.85, 1.5, T_N, 'MARCA_FB')
     ln(ms, P(xf, zc - .03), P(xf + 0.4, 2.3), 'MARCA_FB'); txt(ms, 'Linea de cubierta 300 x 25 (borde sup. z 2,455)', xf + 0.45, 2.27, T_N, 'MARCA_FB')
     ln(ms, P(xf - .8, zf), P(xf - .8, zc), 'COTAS'); ln(ms, P(xf - .86, zf), P(xf - .74, zf), 'COTAS'); ln(ms, P(xf - .86, zc), P(xf - .74, zc), 'COTAS')
-    txt(ms, 'FB asignado 1 511 mm', xf - .95, 1.7, T_N, 'COTAS', rot=90, al='BOTTOM_CENTER')
+    txt(ms, 'FB asignado 1 490 mm', xf - .95, 1.7, T_N, 'COTAS', rot=90, al='BOTTOM_CENTER')
     # letras
     ms.add_lwpolyline([P(15.2, 1.80), P(15.92, 1.80), P(15.92, 1.95), P(15.2, 1.95)], close=True, dxfattribs={'layer': 'LETRAS'}); ln(ms, P(15.55, 1.97), P(15.4, 2.0), 'LETRAS'); txt(ms, 'NOMBRE (letra 0,15 m)', 14.9, 2.0, T_N, 'LETRAS')
     ms.add_lwpolyline([P(1.2, 1.70), P(1.48, 1.70), P(1.48, 1.77), P(1.2, 1.77)], close=True, dxfattribs={'layer': 'LETRAS'}); ln(ms, P(1.34, 1.70), P(2.2, 1.68), 'LETRAS'); txt(ms, 'MATRICULA (cifra 0,07 m)', 2.25, 1.62, T_N, 'LETRAS')
@@ -181,7 +205,7 @@ def hoja_marcado(path):
                            'd_a = lectura de popa (x = 0); d_f = lectura de proa (x = 16,00 m);  asiento t = Tpp - Tpr (+ por popa)',
                            'Tpp = d_a ;   Tpr = d_a + 1,21875 (d_f - d_a) ;   Tm = (Tpp + Tpr)/2',
                            'Inversa:  d_f = Tpp - 0,82051 t',
-                           'Ejemplo plena carga C1: Tpp 0,985, Tpr 0,918 -> d_f = 0,930 m ; entrar a las tablas con Tm = 0,952 m',
+                           'Ejemplo plena carga C1: Tpp 1,023, Tpr 0,924 -> d_f = 0,942 m ; entrar a las tablas con Tm = 0,974 m',
                            'AGUA DULCE: Delta_dulce = 0,9756 x Delta_tabla (mar); cala ~1,1 cm mas; D = 11 mm sobre FB']):
         txt(ms, s, 0.0, y0 - i * 0.42, T_G if i == 0 else T_N, 'TEXTO')
     # detalles ampliados 1:10
@@ -190,7 +214,7 @@ def hoja_marcado(path):
     ms.add_lwpolyline([P(22.7, -3.5), P(27.6, -3.5), P(27.6, -9.1), P(22.7, -9.1)], close=True, dxfattribs={'layer': 'DETALLE'})
     txt(ms, 'DETALLE B (1:10): cifra de calado', 22.85, -3.9, T_N, 'DETALLE'); detalle_cifras(ms, 23.4, -6.6)
     # notas, escala, marco y rotulo
-    for i_, s_ in enumerate(['Marca FB: unica a cada banda en x = 10,36 m (centro de L, OM 5/03 8.3-8.4);', 'apartamiento de HSC 2.9.2.1 [NV: aprobacion Prefectura]. 29/71 completa [NV].', 'El arreglo general completo (cuatro vistas, alojamiento, puertas, escaleras)', 'es el plano de C0; este plano agrega marcas y calados.']):
+    for i_, s_ in enumerate(['Marca FB: unica a cada banda en x = 10,36 m (centro de L, OM 5/03 8.3-8.4);', 'apartamiento de HSC 2.9.2.1 [NV: aprobacion Prefectura]. 29/71 completa [NV]. T_LL 0,970 m: revalidar (A3-207).', 'El arreglo general completo (cuatro vistas, alojamiento, puertas, escaleras)', 'es el plano de C0; este plano agrega marcas y calados.']):
         txt(ms, s_, 0.0, -7.2 - i_ * 0.4, T_N, 'TEXTO')
     barra_escala(ms, 0.0, -10.0)
     Z0, Z1 = -11.4, 7.2
@@ -262,6 +286,7 @@ def hoja_aberturas(path):
         ya, yb = min(ya, yb), max(ya, yb)
         ms.add_lwpolyline([(x0 * K, ya * K + OY), (x1 * K, ya * K + OY), (x1 * K, yb * K + OY), (x0 * K, yb * K + OY)], close=True, dxfattribs={'layer': 'TANQUES'})
         txt(ms, 'T' + t['Nro'], (x0 + x1) / 2, (ya + yb) / 2 - .09, T_N, 'TANQUES', al='BOTTOM_CENTER', oz=OY)
+    propulsion_planta(ms, OY)
     pit = []
     for r in AB:
         x0, x1, y0, y1 = (D.fl(r[k]) for k in ('x0', 'x1', 'y0', 'y1'))
@@ -294,14 +319,14 @@ def hoja_aberturas(path):
         if not math.isnan(x0) and not math.isnan(z): s += f" {x0:.2f} / {z:.2f}".replace('.', ',')
         txt(ms, s, xt, zt - i * 0.24, T_N, clase_layer(r['clase']))
     # --- leyenda de clases y tanques
-    for i, (ly, s) in enumerate([('AB_E', 'E: tapa estanca con junta'), ('AB_W', 'W: puerta/ventana estanca'), ('AB_F', 'F: vidrio fijo'), ('AB_N', 'N: no estanca (ventil./llenado)'), ('AB_FALTA', 'a definir (escoben, gases)'), ('TANQUES', 'T1-T8: tanque (ver cuadro)')]):
+    for i, (ly, s) in enumerate([('TUNEL', 'tunel de helice (vacio)'), ('AB_E', 'E: tapa estanca con junta'), ('AB_W', 'W: puerta/ventana estanca'), ('AB_F', 'F: vidrio fijo'), ('AB_N', 'N: no estanca (ventil./llenado)'), ('AB_FALTA', 'a definir (escoben, gases)'), ('TANQUES', 'T1-T8: tanque (ver cuadro)')]):
         ms.add_lwpolyline([P(22.0, 5.6 - i * .36), P(22.4, 5.6 - i * .36), P(22.4, 5.6 - i * .36 + .2), P(22.0, 5.6 - i * .36 + .2)], close=True, dxfattribs={'layer': ly}); txt(ms, s, 22.55, 5.62 - i * .36, T_N, ly)
     for i, t in enumerate(D.TANQ):
         txt(ms, f"T{t['Nro']} {t['id']} ({t['tipo']}, x {D.fl(t['x0']):.2f}-{D.fl(t['x1']):.2f}; bruto {int(D.fl(t['V_bruto_L']))} L)".replace('.', ','), 0.0 + (10.3 if i >= 4 else 0), -9.55 - (i % 4) * 0.30, T_N, 'TANQUES')
     barra_escala(ms, 0.0, -11.6)
     Z0, Z1 = -12.3, 7.3
     marco(ms, X0A, Z0 * K, X1A, Z1 * K)
-    txt(ms, 'PLANO 2 - ABERTURAS DE INUNDACION Y TANQUES (PERFIL Y PLANTA; ARREGLO A LA ESCALA DEL CUADERNILLO)', -1.8, 6.8, T_T, 'TEXTO')
+    txt(ms, 'PLANO 2 - ABERTURAS DE INUNDACION Y TANQUES (PERFIL Y PLANTA; ARREGLO v14: TUNELES Y EJES PARALELOS)', -1.8, 6.8, T_T, 'TEXTO')
     rotulo(ms, X1A, Z0 * K, 'Plano 2: aberturas de inundacion y tanques', 'Hoja 2/2')
     d.saveas(path); return (X0A, Z0 * K, X1A, Z1 * K)
 

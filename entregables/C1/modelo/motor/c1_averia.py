@@ -44,7 +44,7 @@ class MotorAv(MO.Motor):
     def vol(self, T, th, phi=0.0):
         V = Mx = My_ = Mz_ = 0.0
         for F in self.F:
-            w = getattr(F, "mu", 1.0)
+            w = getattr(F, "mu", F.signo)
             x, A, My, Mz = self._una(F, T, th, phi)
             V += w*MO._simpson(A, x); Mx += w*MO._simpson(A*x, x); My_ += w*MO._simpson(My, x); Mz_ += w*MO._simpson(Mz, x)
         return V, Mx/V, My_/V, Mz_/V
@@ -69,6 +69,10 @@ def crear(F, grupo, fill_tf, solo_tanque_estribor=False, franja=None):
         if nm not in grupo: continue
         xa_ = F.x[0] if xa is None else xa; xb_ = F.x[-1] if xb is None else xb
         formas.append(Comp(F, float(xa_), float(xb_), -mu, ymin=franja))
+        if F.vacios:      # A4-181 (v14): el vacio del tunel dentro del compartimento NO se inunda (HSC 2.6.2 permeabilidad sobre el volumen interior): se devuelve mu*V_vacio
+            for v in F.vacios:
+                if float(xa_) < v.x[-1] and float(xb_) > v.x[0]:
+                    vc = MO.VacioTunel(F._ct, v.lado, x_ini=float(xa_), x_end=min(float(xb_), 3.2), ymin=franja); vc.mu = +mu; formas.append(vc)
         if nm == "E2" and franja is not None:
             formas.append(Comp(F, TANQUE["x0"], TANQUE["x1"], +(0.85 - 0.95*(1-fill_tf)), ymin=franja, zmax=TANQUE["z1"]))
         elif nm == "E2":      # los tanques de combustible no se inundan si estan llenos: corrijo mu (0,85 -> 0,95(1-fill)) en su volumen
@@ -93,7 +97,8 @@ def hundido(M, V0):
     return M.vol(2.0, 0.0, 0.0)[0] - V0
 
 # ---------------- datos y criterios ----------------
-NABLA = 32.908/RHO                      # volumen de proyecto (C1 = plena carga = peso operacional maximo, HSC 1.4.21)
+NABLA = float([r for r in csv.DictReader(open(RES)) if r["id"] == "C1"][0]["W"])/RHO     # A4-181: Delta de C1 v14 (antes 32,908 t fijo)
+                     # volumen de proyecto (C1 = plena carga = peso operacional maximo, HSC 1.4.21)
 N13 = NABLA**(1/3)
 L_LAT = min(0.75*N13, 3.0 + 0.225*N13, 11.0); P_LAT = 0.2*N13; D_POP = 0.2*N13
 PHI_DOWN = None

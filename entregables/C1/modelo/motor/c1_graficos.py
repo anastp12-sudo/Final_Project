@@ -19,6 +19,7 @@ Kg = list(csv.DictReader(open(os.path.join(OUT, "kg_critico.csv")))); D = [float
 plt.figure(figsize=(7, 4.5))
 for k in ("K1", "K2", "K3", "K4", "K5", "K6", "K7"): plt.plot(D, [float(r[f"KGv_max_{k}"]) if r[f"KGv_max_{k}"] else np.nan for r in Kg], label=k)
 plt.plot(D, [float(r["KGv_max"]) for r in Kg], "k", lw=2.5, label="KG max (rige)")
-for c, d_, kg in (("L0", 27.112, 1.788), ("C7", 27.642, 1.818), ("C5", 29.235, 1.844), ("C4", 30.655, 1.824), ("C3", 31.724, 1.756), ("C2", 32.484, 1.802), ("C1", 32.908, 1.787)): plt.plot(d_, kg, "ro", ms=4); plt.annotate(c, (d_, kg), fontsize=7, xytext=(2, 4), textcoords="offset points")
+_rs = {r["id"]: r for r in csv.DictReader(open(os.path.join(OUT, "..", "..", "c1_salida", "c1_condiciones_resumen.csv")))}
+for c, d_, kg in [(k, float(_rs[k]["W"]), float(_rs[k]["KG"]) + float(_rs[k]["FS_tm"])/float(_rs[k]["W"])) for k in ("L0", "C7", "C5", "C4", "C3", "C2", "C1")]: plt.plot(d_, kg, "ro", ms=4); plt.annotate(c, (d_, kg), fontsize=7, xytext=(2, 4), textcoords="offset points")
 plt.xlabel("desplazamiento [t]"); plt.ylabel("KG virtual maximo [m]"); plt.title("KG critico por criterio (HSC/IS + K7 phi1 = 15 gr)"); plt.legend(fontsize=7, ncol=2); plt.grid(alpha=.3); plt.ylim(1.5, 4.5)
 plt.tight_layout(); plt.savefig(os.path.join(OUT, "kg_critico.png"), dpi=130)

@@ -1,7 +1,7 @@
-"""genera_iges_casco.py - Casco C0 v13 como superficies NURBS (IGES 128) para Maxsurf + verificacion.
-Agente 5 / C0.  Fuente geometrica: calculos/agente3/casco.py + casco_params.json (solo lectura).
+"""genera_iges_casco.py - Casco C0 v14 (sin tunel) y superficies del tunel como superficies NURBS (IGES 128) para Maxsurf + verificacion.
+C0.  Fuente geometrica: calculos/agente3/casco.py + casco_params.json (solo lectura).
 Ejes: x desde Ppp (+proa), y a estribor, z desde linea base (+arriba), unidades m.
-Uso: python3 genera_iges_casco.py   (escribe modelo/casco/casco_C0_v13.igs y verificacion_iges_C0_v13.txt)
+Uso: python3 genera_iges_casco.py   (escribe modelo/casco/casco_C0_v14.igs y verificacion_iges_C0_v14.txt)
 """
 import os, sys, csv, datetime
 import numpy as np
@@ -15,8 +15,8 @@ from casco import Casco            # noqa: E402
 import c08_iges as ig              # noqa: E402
 
 OUT = os.path.join(RAIZ, "entregables", "C0", "modelo", "casco")
-IGS = os.path.join(OUT, "casco_C0_v13.igs")
-REP = os.path.join(OUT, "verificacion_iges_C0_v13.txt")
+IGS = os.path.join(OUT, "casco_C0_v14.igs")
+REP = os.path.join(OUT, "verificacion_iges_C0_v14.txt")
 LB = 1.0   # longitud de fusion (m) de las reglas cerca del espejo inclinado
 
 
@@ -140,10 +140,10 @@ def _renglones(tokens, de, seq0):
     return ["%-64s%8d%s%7d" % (l, de, "P", seq0 + i) for i, l in enumerate(out)]
 
 
-def escribir(sup, path):
-    S = ["%-72s%s%7d" % ("Casco C0 v13 NURBS IGES128; x proa, y estbr, z arriba; m", "S", 1)]
+def escribir(sup, path, titulo="Casco C0 v14 NURBS IGES128; x proa, y estbr, z arriba; m"):
+    S = ["%-72s%s%7d" % (titulo, "S", 1)]
     fecha = datetime.datetime.now().strftime("%y%m%d.%H%M%S")
-    Gl = ["1H,,1H;,7HMaxsurf,16Hcasco_C0_v13.igs,6HPython,12HAgente5 C0.8,",
+    Gl = ["1H,,1H;,7HMaxsurf,16Hcasco_C0_v14.igs,6HPython,8HC0 v14.14,",
           "32,38,6,38,15,,1.00000,6,1HM,1,,",
           "13H%s,0.0001,21.03430,10HIngenieria,13HLancha_Pract.,6,0;" % fecha]
     Gs = ["%-72s%s%7d" % (l, "G", i + 1) for i, l in enumerate(Gl)]
@@ -212,7 +212,7 @@ def verificar(c, g, sup):
     L = []; pr = lambda s="": (L.append(s), print(s))
     sp = ig.leer(IGS); G_, ents, par = sp
     S = {ents[de]["nombre"]: ig.Superficie(par[de]) for de in ents if ents[de]["tipo"] == 128}
-    pr("VERIFICACION IGES casco_C0_v13.igs (relectura con calculos/agente3/c08_iges.py)")
+    pr("VERIFICACION IGES casco_C0_v14.igs (relectura con calculos/agente3/c08_iges.py)")
     pr("Entidades 128 leidas: %d (%s)" % (len(S), ", ".join(S)))
     # --- secciones vs offsets
     nu, nv = 1600, 6
@@ -282,7 +282,7 @@ def verificar(c, g, sup):
     sg = np.concatenate(segs)
     Awp = abs(0.5 * (sg[:, 0, 0] * sg[:, 1, 1] - sg[:, 1, 0] * sg[:, 0, 1]).sum())
     V += Tcal * Awp / 3.0; V2 += (Tcal - o2[2]) * Awp / 3.0
-    pr("Hidrostaticas a T = %.2f m: V_IGES = %.3f m3 vs C0 v13 %.3f m3 (%.3f %%); S_IGES = %.2f m2 vs %.2f m2 (%.3f %%); Awp_IGES = %.2f vs %.2f m2 (%.2f %%)" % (
+    pr("Hidrostaticas a T = %.2f m: V_IGES = %.3f m3 vs C0 v14 (casco sin tunel) %.3f m3 (%.3f %%); S_IGES = %.2f m2 vs %.2f m2 (%.3f %%); Awp_IGES = %.2f vs %.2f m2 (%.2f %%)" % (
         Tcal, V, h["V"], 100 * (V / h["V"] - 1), A_m, h["S"], 100 * (A_m / h["S"] - 1), Awp, h["Awp"], 100 * (Awp / h["Awp"] - 1)))
     # --- cierre (aristas compartidas)
     bord = {}

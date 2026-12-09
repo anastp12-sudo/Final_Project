@@ -39,7 +39,7 @@ if __name__ == "__main__":
     P("\n[2] Calados con trim libre para Delta y LCG dados (T a Lw/2 | Tpp | Tpr | asiento cm (+popa) | KMt con asiento)")
     LC = [8.0, 8.2, 8.4, 8.6, 8.8]; rows2 = []
     P(f"{'Delta t':>8s} | " + " | ".join(f"LCG {l:.1f}".center(34) for l in LC))
-    for D in (26, 27, 28, 29, 30, 31, 32, 33, 34):
+    for D in (26, 27, 28, 29, 30, 31, 32, 33, 34, 35):
         line = f"{D:8.1f} | "; cells = []
         for l in LC:
             e = M.equilibrio(D/RHO, l, 0.0, guess=(0.9, 0.0)); h = M.hidro(e["T"], e["th"]); Lw = F.Lw; tt = math.tan(math.radians(e["th"]))
@@ -49,7 +49,7 @@ if __name__ == "__main__":
     with open(os.path.join(OUT, "calados_delta_lcg.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows2[0].keys())); w.writeheader(); w.writerows(rows2)
     # ---------- curvas cruzadas ----------
-    phis5 = np.arange(0.0, 90.1, 2.5); Ds = [24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36, 40, 45, 50, 55, 60, 69]
+    phis5 = np.arange(0.0, 90.1, 2.5); Ds = [24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 40, 45, 50, 55, 60, 69]
     with Pool(4, initializer=_init) as pool: kn = pool.map(kn_delta, [(D, phis5) for D in Ds], chunksize=1)
     P("\n[3] Curvas cruzadas KN [m] (casco hasta cubierta, trim libre, LCG = LCB adrizado con asiento 0 para cada Delta; * = trim acotado a +-5 gr)")
     sh = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90]
@@ -95,16 +95,17 @@ if __name__ == "__main__":
         gov = min((k for k in lim if lim[k] is not None and lim[k] == lim[k]), key=lambda k: lim[k], default=None)
         kgm = lim[gov] if gov else float("nan")
         if any(v_ is not None and v_ != v_ for v_ in lim.values()): gov = (gov or "") + " [n/c por theta_f]"
-        P(f"{D:8.1f} {e0['T']:6.3f} {th_deck:6.1f} {th_f:6.1f} {lw1:6.3f} | " + " ".join(f"{lim[k]:7.3f}" if lim[k] and lim[k] == lim[k] else ("   n/c " if lim[k] is not None else "    >6 ") for k in lim) + f" | {kgm:6.3f}   {gov}")
-        rowsg.append(dict(Delta_t=D, LCG_ref=round(lcg, 3), T_m=round(e0["T"], 4), KMt=round(KMt, 3), theta_cubierta=round(th_deck, 1), theta_f=round(th_f, 1), theta_escape_gases_z1p5=(round(th_gas, 1) if th_gas else ">90"), lw1=round(lw1, 4), **{f"KGv_max_{k}": (round(v, 3) if v and v == v else ("n/c" if v is not None else None)) for k, v in lim.items()}, KGv_max=round(kgm, 3), rige=gov))
+        P(f"{D:8.1f} {e0['T']:6.3f} {th_deck:6.1f} {(th_f if th_f is not None else float('nan')):6.1f} {lw1:6.3f} | " + " ".join(f"{lim[k]:7.3f}" if lim[k] and lim[k] == lim[k] else ("   n/c " if lim[k] is not None else "    >6 ") for k in lim) + f" | {kgm:6.3f}   {gov}")
+        rowsg.append(dict(Delta_t=D, LCG_ref=round(lcg, 3), T_m=round(e0["T"], 4), KMt=round(KMt, 3), theta_cubierta=round(th_deck, 1), theta_f=(round(th_f, 1) if th_f is not None else '>90'), theta_escape_gases_z1p5=(round(th_gas, 1) if th_gas else ">90"), lw1=round(lw1, 4), **{f"KGv_max_{k}": (round(v, 3) if v and v == v else ("n/c" if v is not None else None)) for k, v in lim.items()}, KGv_max=round(kgm, 3), rige=gov))
     with open(os.path.join(OUT, "kg_critico.csv"), "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rowsg[0].keys())); w.writeheader(); w.writerows(rowsg)
     # Delta en que KGv max = 1,85 m (KG maximo de las condiciones operativas): estabilidad no limita el calado hasta ese Delta (T_est de C1.3.5, supuesto: KG ~ 1,85 m a mayor carga)
-    Dd = np.array([r["Delta_t"] for r in rowsg]); Kk = np.array([r["KGv_max"] if isinstance(r["KGv_max"], float) and r["KGv_max"] == r["KGv_max"] else 0.0 for r in rowsg]); Tt = np.array([r["T_m"] for r in rowsg]); thf = np.array([r["theta_f"] for r in rowsg])
+    Dd = np.array([r["Delta_t"] for r in rowsg]); Kk = np.array([r["KGv_max"] if isinstance(r["KGv_max"], float) and r["KGv_max"] == r["KGv_max"] else 0.0 for r in rowsg]); Tt = np.array([r["T_m"] for r in rowsg]); thf = np.array([r["theta_f"] if r["theta_f"] != '>90' else 90.0 for r in rowsg])
     bad = np.where(Kk < 1.85)[0]
     if len(bad):
         i0 = bad[0]; P(f"  T_est (C1.3.5, propuesta): con KG 1,85 m todos los criterios se cumplen hasta Delta {Dd[i0-1]:.0f} t (T {Tt[i0-1]:.3f} m; theta_f {thf[i0-1]:.1f} gr, K7 KGmax {Kk[i0-1]:.2f}); a {Dd[i0]:.0f} t (T {Tt[i0]:.3f} m) theta_f cae a {thf[i0]:.1f} gr: LIMITA la abertura no estanca mas baja (llenado/venteo de A3-134: x 3,5/4,2, |y| 1,95, z 2,935/3,077) o el KG critico (ver filas con n/c) [A4-112]")
-    P("  KG de las condiciones operativas (A4-99; virtual con SL): L0 1,788 | C1 1,787 | C2 1,802 | C3 1,756 | C4 1,824 | C5 1,844 | C6 1,793 | C7 1,818 | C8 1,815 | H1 1,850; maximo 1,850 m")
+    _rs = {r_["id"]: r_ for r_ in csv.DictReader(open(R.RES))}; _kv = {k: float(v["KG"]) + float(v["FS_tm"])/float(v["W"]) for k, v in _rs.items()}
+    P("  KG virtual de las condiciones operativas (v14, con SL): " + " | ".join(f"{k} {_kv[k]:.3f}" for k in ("L0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "H1-C5")) + f"; maximo {max(_kv[k] for k in _kv if k != 'I1'):.3f} m")
     # ---------- sensibilidad del balance phi1 (K7) en C5 (menor GM) y C1 ----------
     P("\n[5] K7: sensibilidad al angulo de balance phi1 (HSC A8 1.1 da 15 gr; IS 2.3 fuera de rango): b/a y phi1 limite (b = a)")
     GZ = {}
@@ -130,7 +131,8 @@ if __name__ == "__main__":
         P(f"  {cid}: dT {100*(k1[0]['T']-k0[0]['T']) if False else 0:.0f}; " + "; ".join(f"GZ{q0['phi']:.0f}: {q0['KN']-w['KGv']*math.sin(math.radians(q0['phi'])):.4f} -> {q1['KN']-w['KGv']*math.sin(math.radians(q1['phi'])):.4f} ({100*(q1['KN']/q0['KN']-1):+.2f} % KN)" for q0, q1 in zip(k0, k1)))
         e_a = M.equilibrio(V, w["LCG"], 0.0, guess=(w["T"], 0.0)); e_b = M.equilibrio(Vm, w["LCG"], 0.0, guess=(w["T"], 0.0)); P(f"      calado: moldeado {e_a['T']:.4f} m -> con forro y apendices {e_b['T']:.4f} m ({100*(e_b['T']-e_a['T']):+.2f} cm)")
     # ---------- sensibilidad LCG en KN ----------
-    P("\n[7] Sensibilidad de KN al LCG (Delta 29,235 t): KN a 20 / 30 / 40 gr con LCG 8,0 / 8,68 (C5) / 9,2")
-    for lcg in (8.0, 8.684, 9.2):
-        kk = M.curva_KN(29.235/RHO, lcg, [20, 30, 40], T0=0.92); P(f"  LCG {lcg}: " + " ".join(f"{q['KN']:.4f}" for q in kk) + f"   asiento a 0 gr: {M.equilibrio(29.235/RHO, lcg, 0.0, guess=(0.92,0.0))['th']:+.3f}")
+    W5 = float(_rs["C5"]["W"]); L5 = float(_rs["C5"]["LCG"])
+    P(f"\n[7] Sensibilidad de KN al LCG (Delta {W5:.3f} t, C5 v14): KN a 20 / 30 / 40 gr con LCG 8,0 / {L5:.2f} (C5) / 9,2")
+    for lcg in (8.0, L5, 9.2):
+        kk = M.curva_KN(W5/RHO, lcg, [20, 30, 40], T0=0.92); P(f"  LCG {lcg:.3f}: " + " ".join(f"{q['KN']:.4f}" for q in kk) + f"   asiento a 0 gr: {M.equilibrio(W5/RHO, lcg, 0.0, guess=(0.92,0.0))['th']:+.3f}")
     open(os.path.join(OUT, "c1_tablas.txt"), "w", encoding="utf-8").write("\n".join(L))
