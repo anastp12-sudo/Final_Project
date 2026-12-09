@@ -63,6 +63,16 @@
 | F59 | `F59_C3_soldadura_aluminio_MIG_TIG_simbologia.md`: AWS D3.7 Tablas 7-8, rellenos 5183/5356/5556, ISO 2553 | Procedimiento (V-extracto) | C3.5, C3.13 |
 | F60 | `F60_C3_ejemplos_estructura_lanchas_aluminio.md`: Tosun (RINA HSC, fórmulas), LR pilot craft, Kasten | Modelo | C3.11 |
 | F62 | `F62_Ana_carta_H5099_Hs_y_rosas_viento_Santa_Cruz.md`: carta H-5099 con isolíneas Hs 1,00-2,75 m (litoral; Bahía Blanca ≈ 1,0-1,25 m; RdlP exterior ≈ 1,0-1,5 m; RdlP interno fuera de carta), profundidades; rosas de viento Santa Cruz (fuera de zona, ilustrativo); fuente/período/percentil NO confirmados | Imagen de Ana (V lectura, fuente original NV) | C0.1, C1.12, C3 (cargas) |
+| F63 | `F63_C4_amarre_fondeo_normativa.md`: Ord. PNA 7/94 (NE1/NE2, Tabla C4, molinete, bitas; **V-web-parafraseo**), ABS HSC 3-5-1 (EN, Tabla 1/2, HHP -25 %, soporte molinete; V-local pp. 212-230), HSC cap. 6 (1 ancla, margen 20 %), Ord. 4-17 4.4 | Normativa (V-local + V-web-parafraseo) | C4.1 |
+| F64 | `F64_C4_fondeo_catalogos_anclas_molinetes.md`: Delta (Lewmar, 4-63 kg con dimensiones), HHP (rangos), molinetes Maxwell VWC/HWC/RC (tiro, peso, dimensiones) y Quick HC3; masa de cadena NV | Catálogo | C4.1.4, C4.1.5 |
+| F65 | `F65_C4_COLREG72_luces_y_marcas.md`: Reglas 20-31 (alcances Regla 22, Regla 29 práctico), Anexo I (6 m/12 m, 2,5 m, separaciones, sectores, cd); **discrepancia 33 CFR vs internacional**; error de 3 MN en lista de tareas | Normativa (V-web-parafraseo, 3 fuentes) | C4.2 |
+| F66 | `F66_C4_catalogos_luces_navegacion.md`: Lopolight (5 MN, 7 W), Hella NaviLED Pro (3 MN), Lalizas FOS (3 MN), Aqua Signal Series 41; luces de práctico NV | Catálogo | C4.2 |
+| F67 | `F67_C4_incendio_normativa.md`: HSC cap. 7 (7.4, 7.5, 7.7.1-7.7.5, 7.9, 7.10; V-local pp. 60-92), ABS HSC 3-4-1, Ord. 4-17 4.8/Ag. 3 (Ord. 3/05 NV), evacuación HSC 4.8, SOLAS II-2/FSS NV | Normativa (V-local) | C4.3 |
+| F68 | `F68_C4_incendio_catalogos_aislacion_extincion.md`: A-30 aluminio (LR/ISOVER 50 mm 66 kg/m3), A-60 SeaRox (10,6 kg/m2), extintores Viking/Gloria, Fireboy-Xintex GA/MA2, USCG PRG E1 | Catálogo | C4.3 |
+| F69 | `F69_C4_salvamento_normativa.md`: Ord. 4-17 Ag. 3 y 6.1 (V-local), Ord. 3/18 (**4.6 remite a 4-17**; V-web-parafraseo), HSC cap. 8 (V-local pp. 103-114), SOLAS III/LSA NV | Normativa | C4.4 |
+| F70 | `F70_C4_catalogos_salvamento.md`: balsas 12 pers. (Survitec 85-126 kg, Viking sin dim.), chalecos Lalizas, EPIRB SmartFind G8, hombre al agua NV | Catálogo | C4.4 |
+| F71 | `F71_C4_simbolos_OMI_A1116_A952.md`: A.1116(30) (MES/EES/LSS/FES, SIS001-052; ISO 7010/17631) y A.952(23) (1.1-3.3) con códigos y nombres; figuras NV | Normativa (símbolos; V-web-parafraseo) | C4.3.5, C4.4.3, C4.0.5 |
+| F72 | `F72_C4_acceso_bloqueos_y_pedido_a_la_alumna.md`: curl 403, WebFetch solo parafrasea; **lista de documentos que debe aportar la alumna** y advertencias para A3/A4/A5/A7 | Registro de acceso | C4.0.2 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-06 (F06–F50 agregadas; F45–F50 para C2).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-09 (F63-F72 agregadas para C4).

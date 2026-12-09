@@ -1,0 +1,13 @@
+# F66 - C4.2 Catálogos de luces de navegación (alcance y certificación)
+Fecha de consulta: 2026-12-09. Agente 2. Datos de hojas/comercios recuperados con WebFetch (paráfrasis; **dimensiones y pesos solo cuando figuran**). Requisito para lancha LOA 21,00 m (Regla 22, ver F65): tope 5 MN (225°), costados 2 MN (112,5°), popa 2 MN (135°), todo horizonte 2 MN (Reglas 29-30), arcos y alcance según COLREG; certificación deseable **MED/COLREG** (Anexo I 14: aprobación por el Estado de abanderamiento; **qué certificación acepta la PNA: NV**).
+
+| Fabricante / modelo | Función / arco | Alcance | Tensión / potencia | Eslora indicada | Peso / dim. | Protección | Aprobaciones | Fuente |
+|---|---|---|---|---|---|---|---|---|
+| **Lopolight** 5 MN vertical-mount masthead LED (ref. 300-037B) | tope 225° blanca | **5 MN**, > 52 cd | 10-32 V CC (21-32 V nominal 24 V); 7,0 W (0,3 A a 24 V) | 20-50 m | NV | IP68+ | "worldwide type approval" (sin detalle) | https://www.boatid.com/lopolight/5-nautical-miles-vertical-mount-masthead-led-light-mpn-300-037b.html |
+| Lopolight 300-138 (LED tope horizontal) | tope blanca (arco NV) | 6 MN | 24 V CC, 13 W (580 mA) | NV | 1,5 kg | NV | COLREG72, EN14744, IEC 60945, IACS E10, USCG, ABS, MED, DNV, LR | https://nauticexpo.com/prod/lopolight/product-23223-210848.html |
+| Hella NaviLED Pro masthead | tope 225° | 3 MN | 9-32 V CC, 2,5 W | **12-20 m** | 3,42"x3,5"x2,22" (87x89x56 mm) | IP67 | COLREG 1972, RINA, ABYC C-5/A-16, USCG (no MED) | https://www.fisheriessupply.com/hella-naviled-pro-masthead-light-black/959940201 |
+| Lalizas FOS LED 20 masthead | tope 225° | 3 MN | 12/24 V, 3 W | hasta 20 m | 235 g | NV | COLREG'72, ABYC A-16 (MED NV) | https://www.lalizas.com/products/navigation-lights/fos-led-20-masthead-light-225 |
+| Aqua Signal Series 41 (bombilla, no LED) | tope (3 MN), costados 2 MN (< 50 m), popa 2 MN | 3/2/2 MN | 12 o 24 V, 25 W (tope/costado), 10 W (popa) | tope < 20 m | NV | IP56 | NV (no figura en la hoja) | https://cdn.shopify.com/s/files/1/1292/7365/files/Series_41_Navigation_Lights.pdf |
+
+**Lectura para L = 21 m**: la tope exige 5 MN: sirve Lopolight 5 MN (20-50 m); Hella y Lalizas listados son de 3 MN/12-20 m (**no alcanzan para 21 m**). Costados y popa 2 MN: la Series 41 (< 50 m, 2 MN) sirve en alcance pero es de bombilla y sin aprobaciones declaradas. **Luces de práctico (blanca sobre roja, todo horizonte, 2 MN; Regla 29), de fondeo (blanca todo horizonte 2 MN, Regla 30) y proyector: NO se hallaron hojas específicas** [NV; Perko y Aqua Signal Series 55 / 40 quedan por consultar]. Perko: no se pudo bajar hoja. Contacto sugerido: pedir a la alumna el catálogo del proveedor argentino.
+- HSC cap. 12 (V-local): fuentes de emergencia 5 h/12 h para luces de navegación (F65).

@@ -1,6 +1,6 @@
 # Lista de tareas (dueño: Agente 1 – Organizer)
 Formato: `- [ ] ID | Agente | Variable/entregable | Info necesaria | Depende de`
-Estado al 2026-12-07 (Agente 1). **C2 CERRADO** (entregables/C2; Ana decidió NO rehacer C0/C1 con el motor real: la diferencia se documenta en C2 y C3). Etapa en curso: **C3** (sección propia). **C0 CERRADO en v13** (`valores_finales_C0.md`, A4-95: v13 supera v6/v7/v12; los entregables A5 de C0 `[~]` siguen en actualización a v13). C1 CERRADO (entregables/C1). Estados: `[ ]` pendiente, `[~]` en curso, `[x]` hecha. Los agentes 3 y 4 piden actualizaciones de estado al Organizer.
+Estado al 2026-12-09 (Agente 1). **C0–C3 CERRADOS en v14 (C3 en v14.2; Ana autoriza cambiar C0–C3 si C4 lo requiere)**; etapa en curso: **C4** (sección propia, antes de «División del trabajo»). (Texto previo, 2026-12-07:) **C2 CERRADO** (entregables/C2; Ana decidió NO rehacer C0/C1 con el motor real: la diferencia se documenta en C2 y C3). Etapa en curso: **C3** (sección propia). **C0 CERRADO en v13** (`valores_finales_C0.md`, A4-95: v13 supera v6/v7/v12; los entregables A5 de C0 `[~]` siguen en actualización a v13). C1 CERRADO (entregables/C1). Estados: `[ ]` pendiente, `[~]` en curso, `[x]` hecha. Los agentes 3 y 4 piden actualizaciones de estado al Organizer.
 
 ## 0. Marco de la etapa
 - Consigna C0 (`contexto/texto/C0_Proyecto_Basico.txt`), resultados esperados: (1) perfil operacional, (2) características principales, (3) formas del casco, (4) arreglo general preliminar.
@@ -292,7 +292,7 @@ Entregables en `entregables/C1/`: cuadernillo .docx (orden a–m de la consigna)
 2. C2.1.4 → C2.2.4 → C2.4.4 (Bp–δ itera con w, t y D) → C2.5.3 (potencia) → C2.6.3 (motor) → C2.7.4 → C2.8.1.
 3. C2.6.1 puede cambiar el rating 551 kW [NV], el descenso 0,38 m y el peso de motores: reabre C0 por regla A4-95.
 
-## C3 – Diseño de la Estructura (`contexto/texto/C3_Diseno_Estructura.txt`) – desglose Agente 1, 2026-12-07
+## C3 – Diseño de la Estructura (CERRADO v14.2, 2026-12-09; `contexto/texto/C3_Diseno_Estructura.txt`) – desglose Agente 1, 2026-12-07
 **Entrada**: C0 v13 y C1 CERRADOS, C2 CERRADO (D16 MH 551 kW + ZF 2050 A i 2,467; hélice B5 Ø 0,90 m; eje 105 mm). **Decisión de Ana: NO se rehacen C0/C1 con el motor real**; C3 trabaja con los valores reales y DOCUMENTA la diferencia respecto de C0 v13: D16 MH +1,0–1,2 t (grupo propulsor 3,95–4,20 t vs 2,958 t), izado >= 2,5 t por línea, autonomía 375 MN (servicio) / 312 MN (severo) vs 300 pedidas [orden de magnitud, C2]. Toda tarea que use un peso/centro de C0 rotula "C0 v13" o "real C2".
 **Reglas de C3**: (1) entregables SOLO en `entregables/C3/` (`informe/`, `planos/`, `cuaderno_uniones/`, `modelo/`, `scripts/`, `norma_adjunta/`, `proveedores/`, `LEEME.md`; nada mezclado con C0–C2); (2) regla R² >= 0,8 (regresión citada informa R², n, rango; ~30 % de error = "referencia / orden de magnitud", nunca valor adoptado; el escantillonado sale de la fórmula de la regla, no de regresiones); (3) informe en Word (.docx + fuente .md): fórmulas numeradas con unidades y VALORES de las variables sustituidos; en CADA cálculo, referencia explícita al artículo/fórmula de la regla; cuadro de simbología, párrafos y páginas numerados; en cada miembro, indicar cuál fija la luz de carga; (4) cálculos en `calculos/agente3/c3_*` y `calculos/agente4/c3_*`; (5) debate A3–A4 (CLAUDE.md): decisión no trivial = propuesta hasta ratificar; todo cambio de pesos/centros pasa por A4, de arreglo/formas por A3; A7 verifica después.
 **Consigna -> tareas**: R1 regla = C3.1; R2 calado de escantillonado = C3.2; R3 material = C3.3; R4 proveedor = C3.4; R5 soldadura = C3.5; R6 verificación (6.1–6.5, >= 2 secciones + >= 1 mamparo) = C3.6–C3.9; R7 informe/esquemas = C3.10 y C3.12; R8 planos pdf = C3.11; R9 cuaderno de uniones = C3.13.
@@ -403,7 +403,118 @@ Entregables en `entregables/C1/`: cuadernillo .docx (orden a–m de la consigna)
 4. C3.9.1 (peso real) puede salir de la banda 10,9–14,3 t: caso límite, decide la alumna.
 5. C3.13.1 (simbología) debe salir de la regla; si la regla es ISO, simbología ISO 2553.
 
+## C4 – Seguridad del Equipo (`contexto/texto/C4_Seguridad_Equipo.txt`) – desglose Agente 1, 2026-12-09
+
+**Entrada**: C0–C3 CERRADOS en v14 (C3 en v14.2). Valores canónicos: `equipo/registro_cambios_v14.md`, `calculos/agente3/salida_c04/valores_finales_C0.md` y `arreglo_general.json` (LOA 21,00 / Lw 19,50 / B 6,00 m; Δ 34,40 t; T 0,974 m; 11 personas). **Ana autorizó cambiar C0–C3 directamente si C4 lo requiere** (registrar cada cambio en `equipo/registro_cambios_v14.md`-estilo: qué, por qué, quién revisa; cambio de pesos/centros/arreglo = debate A3–A4 según CLAUDE.md).
+**Consigna -> tareas**: C.4.1 amarre y fondeo = C4.1; C.4.2 luces y marcas = C4.2; C.4.3 incendio = C4.3; C.4.4 salvamento = C4.4; informe, planos y especificaciones = C4.5; revisión/verificación = C4.6.
+**Reglas de C4**: (1) entregables SOLO en `entregables/C4/` (`informe/`, `planos/`, `memoria_calculo/`, `especificaciones_fabricante/`, `norma_adjunta/`, `scripts/`, `LEEME.md`), separado de C0–C3; (2) regla R² >= 0,8 (toda regresión citada informa R², n y rango; ~30 % de error = "referencia / orden de magnitud", nunca valor adoptado; el equipo sale de tablas normativas, fichas de fabricante o cálculo físico, no de regresiones); (3) informe en Word (.docx + fuente .md) generado con `entregables/plantilla_informe.py` (fórmulas numeradas con unidades y VALORES; referencia explícita a artículo/tabla de la norma en cada cálculo; epígrafes y párrafos numerados); (4) planos DXF (ezdxf) + PDF, con símbolos IMO A.1116(30) (seguridad contra incendio/salvamento) y A.952(23) (símbolos gráficos de planos de control de averías/incendio; verificar numeración exacta de símbolos en la ficha de A2); (5) cálculos en `calculos/agente3/c4_*` y `calculos/agente4/c4_*`; (6) debate A3–A4 (CLAUDE.md): decisión no trivial = propuesta hasta ratificar; A7 verifica después; (7) toda especificación de fabricante = ficha/catálogo real citado (modelo, masa, dimensiones, certificación); si no hay acceso, rotular [NV] y pedir a la alumna.
+
+### Normativa a identificar y estado en el repo
+| Norma | Uso en C4 | En el repo | Acción |
+|---|---|---|---|
+| Ord. PNA 7/94 (DPSN, equipo de fondeo/amarre) | C4.1 (anclas, cadena, cabos de amarre/remolque) | NO | A2 la busca; la web gubernamental está bloqueada: **pedir a la alumna** (caso límite) |
+| Ord. PNA 3/18 (medios de salvamento, tipo de navegación) | C4.4 | NO | Idem: **pedir a la alumna** |
+| COLREG 72 (Anexo I, reglas 20–31; Anexo I posición y detalles técnicos de luces) | C4.2 | NO (texto) | A2: texto de reglas 20–31 y Anexo I; si no accede, **pedir a la alumna** |
+| SOLAS II-2 (reg. 4–19 según aplicabilidad) y III | C4.3, C4.4 (analogía; lancha < 500 GT sin SOLAS obligatorio: justificar aplicabilidad, nota 1 de la consigna) | Solo extracto reg. 13 escape (F12) | A2: capítulos II-2 y III completos o resumen verificado; **pedir a la alumna** si no accede |
+| Código NGV/HSC 2000 (cap. 6 fondeo/remolque/atraque, 7 incendio, 8 salvamento, 13 náutica/luces, 14 radiocomunicaciones) | C4.1, C4.3, C4.4, C4.2 | SÍ (`contexto/texto/Codigo_NGV_2000_HSC.txt`; cap. 6 p. 58, cap. 7 p. 60, cap. 8 p. 103, cap. 13 p. 139) | A2 extrae a fichas; criterio principal (embarcación de alta velocidad, OM 3/79) |
+| OM PNA 3/79 (alta velocidad) | marco C4 | SÍ (`OM_3-79_*`, F42) | A2 identifica qué cap. HSC remite y qué agrega (incluye aplicabilidad a < 24 m?) |
+| Ord. PNA 4-17 (practicaje) | requisitos propios de la lancha: acomodación, escape, puesto de reunión, salvamento, fondeo (art. 4.4–4.10, Agregados 3 y 4) | SÍ | A2 ficha de lo que toca C4 (Agregado 3: equipos de seguridad; Agregado 4 p. 6 prueba de evacuación) |
+| ABS HSC Part 3 Cap. 5 (equipo: anclas, cadenas, amarre) | C4.1 (norma de construcción alternativa a 7/94) | SÍ (`ABS_HSC_estructura.txt`, Part 3 Cap. 5 Sec. 1) | A2 ficha: Equipment Number y tabla de equipo; **verificar que el texto incluya la tabla** |
+| IMO A.1116(30) / A.952(23) (símbolos) | C4.3, C4.4 (planos) | NO | A2 lista de símbolos; **pedir a la alumna** si no accede |
+| FSS Code, LSA Code, FTP Code, MSC/Circ. 1533 (evacuación), IEC/ISO de luces (COLREG), ISO 15085 (barandas) | cálculo y especificación | NO | A2 solo si hace falta; marcar [NV] |
+
+### Lo que YA existe en C0–C3 (no rehacer; verificar y heredar)
+| Tema | Existente (fuente) |
+|---|---|
+| Fondeo | molinete eléctrico + ancla HHP ~60 kg + cadena 40 m (peso fondeo/defensas 0,65 t, 0,4 t móvil en x 18,2 m, z 2,8; `arreglo_general.json` `desglose_fondeo_defensas`); caja de cadenas |y| <= 0,5 hasta x 18,6 (nicho x 19,0); BH colisión x 18,0 m; pañol E5. **Son [EST]: C4.1 los reemplaza por el cálculo normativo** |
+| Salvamento | balsa 12 personas en cuna con zafa hidrostática x 14,6–16,0 (centrada); puesto de reunión 3,90 m² (>= 0,35 x 11), x 14,0–16,0 babor; chalecos bajo butacas; equipos de seguridad removibles 0,275 t en x 16,0 (z 3,01); sin bote de rescate ni pescante (C1.2.3 ítem 9 solo previsto) |
+| Luces/marcas | balizas: visión del patrón 11,5° sobre la horizontal; mástil abatible x 8,3, base z 5,05, **tope z 8,05 en el JSON (7,07 m sobre flotación) vs 8,15 m en el encargo: reconciliar en C4.2.1** (debate A3–A4); antenas y radar |
+| Incendio | CO2 fijo en E2 (x 2,6–3,4; caja con corredor 0,62 m); extintores [sin cuantificar, N-44 pendiente C4/C5]; detector de humo/calor en cocina; cocina eléctrica sin gas; ventilación con hongos al techo; baterías fuera de E3 (4.9.7) |
+| Evacuación/escape | evacuación pesimista 174,9 s (central 125,4 s) <= 180 s, margen 5,1 s [EST]; 2 salidas por local (cabina: puerta popa + 2 laterales + escotilla de techo; E3: ESC_SM + ESC_E3; E2: ESC_AUX + ESC_AUX2; E4: escala + escotilla de escape 0,70 x 0,70); pasillos 0,70 m |
+| Estructura (C3) | izado >= 2,5 t por línea (motor); puntos de izado/cáncamos; tapas enrasadas estancas; mamparos BH1–BH5; escantillones v14.2: cargas de molinete y de bitas/cornamusas **no estaban** (refuerzos locales: C4.1.6) |
+
+### Puntos abiertos que C4 toca
+| Punto | Origen | Tarea |
+|---|---|---|
+| Aplicabilidad de SOLAS/HSC/LSA a una lancha de 21 m, 11 personas, < 500 GT | consigna nota 1; F38 | C4.0.3 |
+| Extintores y detección (N-44) y cocina eléctrica; 4.8.3 con cabina sobre E3 (N-45, consulta Prefectura) | A3 C0 | C4.3.x |
+| Prueba de evacuación (4.6.2.11) y margen 5,1 s: se rehace si C4 cambia puertas/escotillas/balsa | A3-109, A7 | C4.3.5, C4.4.5 |
+| Ancho mínimo de cofferdam / protección de tanque de combustible | A2 pedido vigente | C4.3.2 |
+| Carga sobre cubierta de proa y refuerzo (molinete, bitas, gateras, escobén) | C3 no lo calculó | C4.1.6 |
+| Fondeo móvil x 18,2 y seguridad x 16,0 pueden cambiar con equipo real (peso/centro) → trim, GM, C1 | A3-192/193 | C4.1.5, C4.4.4 (A4; Ana autoriza editar C0–C1) |
+| Mástil: altura, apantallamiento por cabina, visión del patrón 11,5° | C0 | C4.2.1 |
+| Luces de navegación alternativas por velocidad (HSC cap. 13: 21 kn) y luz de maniobra, luz de práctico "dos luces blancas/escala" (no previsto en C0) | HSC | C4.2.2 |
+| Escala de práctico, puntos de remolque, borda y barandas (Ord. 4-17 4.4) | C0 | C4.1.1, C4.4.3 |
+| Pesos finales de C4 (equipo de seguridad, extintores, balsa, aros) → rosca, KG, LCG | A4 | C4.5.5 |
+
+### Tareas
+#### C4.0 – Fuentes y datos (A2)
+- [ ] C4.0.1 | Agente 2 | Fichas de fuentes de C4 en `fuentes/F63…`: Ord. 7/94, Ord. 3/18, COLREG 72 (reglas 20–31 + Anexo I), SOLAS II-2 y III, HSC cap. 6, 7, 8, 13, OM 3/79, Ord. 4-17 (art. 4.4–4.10, Agregados 3–4), ABS HSC Part 3 Cap. 5 (con rótulo V/NV); lista de lo que NO se pudo bajar | – | –
+- [ ] C4.0.2 | Agente 2 | **Pedido a la alumna** (caso límite): PDF/texto de Ord. 7/94 y 3/18, COLREG Anexo I, SOLAS II-2/III, A.1116(30) y A.952(23), LSA Code, FSS Code (cap. 4 y 9 si aplica); la web gubernamental está bloqueada por el proxy; registrar en `fuentes/F37`-estilo | C4.0.1 | C4.0.1
+- [ ] C4.0.3 | Agente 2 | Análisis de aplicabilidad: qué convenios obligan a la lancha por eslora/GT/pasaje (11 personas, ¿buque de pasaje?; F38), tipo de navegación (Bahía Blanca, zona marítima/costera), y qué cap. del HSC remite la OM 3/79; tabla "norma → obligatoria / analogía / referencia" | C4.0.1 | C4.0.1
+- [ ] C4.0.4 | Agente 2 | Catálogos y fichas de fabricante (modelo, masa, dimensiones, certificación MED/USCG/SOLAS, precio de referencia si hay): anclas (HHP/Delta/Bruce), cadena grado 2/3, molinete (Lofrans, Quick, Lewmar), cornamusas/bitas, balsa (Viking, Zodiac, Plastimo, Revere), chalecos (SOLAS/EN 399), aros, luces de navegación (Aqua Signal, Hella, LED COLREG), extintores (Kidde, Amerex), CO2 fijo, detectores, bengalas/cohetes, EPIRB/SART, medios de alarma | C4.0.3 | C4.0.3
+- [ ] C4.0.5 | Agente 2 | Símbolos gráficos: tabla de símbolos de A.1116(30) y A.952(23) (código, nombre, figura) y plantillas DXF/bloques reutilizables (propuesta) | C4.0.2 | C4.0.2
+- [ ] C4.0.6 | Agente 2 | Buques modelo: equipo de fondeo, salvamento, extinción y luces de 3–5 lanchas de prácticos (Damen Stan Pilot, Camarcon, etc.) para comparar | – | –
+
+#### C4.1 – Amarre y fondeo (C.4.1; A3 líder normativo, A4 pesos y cubierta)
+- [ ] C4.1.1 | Agente 3 | Norma elegida (propuesta): Ord. 7/94 o ABS HSC Part 3 Cap. 5 (o HSC cap. 6) con motivo; Equipment Number/numeral de equipo y variables a definir (L, B, D, desplazamiento, áreas laterales proyectadas) | C4.0.1, C4.0.3 | C4.0.3
+- [ ] C4.1.2 | Agente 3 | Cálculo del numeral de equipo: áreas laterales de casco sobre la flotación + superestructura (de `arreglo_general.json`), eslora, manga; cuadro de la norma → N.º de anclas, masa, longitud y calibre de cadena, cabos de amarre y de remolque (nº, longitud, carga de rotura); remolque (carga de rotura) | C4.1.1 | C4.1.1
+- [ ] C4.1.3 | Agente 4 | Debate C4-1: verificar numeral, tabla y selección; capacidad de molinete (fuerza de izado, velocidad), cadena en caja (volumen, peso, centro), caja de cadenas vs BH colisión | C4.1.2 | C4.1.2
+- [ ] C4.1.4 | Agente 2 | Ficha de fabricante: ancla, cadena, molinete, escobén, bozas, bitas/cornamusas, cabos, defensas (cumplir C4.0.4) | C4.1.2 | C4.1.2
+- [ ] C4.1.5 | Agente 4 | Pesos y centros del equipo real (ancla, cadena 40 m o la que dé la norma, molinete, cabos, defensas) → actualizar fondeo móvil x 18,2/z; efecto en asiento, KG, GM (C1: Δ, LCG, T, GMc); registrar cambio en C0/C1 si cambia (Ana lo autoriza) | C4.1.4 | C4.1.4
+- [ ] C4.1.6 | Agente 3 | Disposición en cubierta y bajo cubierta: posición de molinete, escobén/gatera, estopor, cadena a caja (x 18,2 → caja |y| <= 0,5 hasta x 18,6; verificar volumen), bitas y cornamusas de amarre (proa, popa, través, guía de cabo, gateras), puntos de remolque, trazado de las líneas de fondeo y amarre en la maniobra (con numeración de elementos); compatibilidad con el área de embarco y la balsa; 4.4 cubierta sin obstáculos (tapas enrasadas) | C4.1.2, C4.1.4 | C4.1.2
+- [ ] C4.1.7 | Agente 4 | Cargas sobre cubierta: refuerzo estructural local bajo molinete, bitas, escobén, estopor (carga de rotura o 2/3 según norma); pasar a C3 (cambios de escantillón o refuerzo local; Ana autoriza); ESC. peso estructural incremental | C4.1.6 | C4.1.6
+- [ ] C4.1.8 | Agente 3 | Descripción de la maniobra de fondeo (largada, garreo, levado) y de amarre (atraque, defensas, escala de práctico), función de cada elemento numerado | C4.1.6 | C4.1.6
+
+#### C4.2 – Luces y marcas (C.4.2; A3 líder, A4 mástil/eléctrica)
+- [ ] C4.2.1 | Agente 3 | Lista de luces COLREG 72 (Reglas 20–31): topes (1 o 2 de tope según longitud < 50 m), costados rojo/verde (en combinadas < 20 m? la lancha mide 21 m: justificar), alcance (3 MN para 12–50 m, 2 MN si 12–20), popa, remolque, anclaje, no gobierno, restricción de maniobra, buque de práctico (Regla 29: luz blanca sobre roja, visibles 360°), luz de maniobra, luz de destellos si aplica; marcas diurnas (bola de fondeo, otros); sectores de visibilidad por luz (225° tope, 112,5° costado, 135° popa); **reconciliar mástil 8,05 vs 8,15 m** | C4.0.1, C4.0.3 | C4.0.3
+- [ ] C4.2.2 | Agente 3 | Posiciones y distancias mínimas COLREG Anexo I: separación vertical de luces de tope, luz de tope por encima de las de costado, distancia horizontal entre luces de costado y luces de tope, luces a ≥ 1 m sobre cubierta, luz de popa; combinación de luces; apantallamiento (2.9, 3.9); alcance de visibilidad con la cabina/techo; verificación numérica de cada cota | C4.2.1, C4.1.6 | C4.2.1
+- [ ] C4.2.3 | Agente 4 | Debate C4-2: revisar las cotas verticales, longitudinales y transversales y su coherencia con el mástil abatible (x 8,3, z 5,05–8,05/8,15), antenas/radar (sombras), energía (corriente de luces LED, alimentación de emergencia), norma HSC cap. 13 (luces de alta velocidad) | C4.2.2 | C4.2.2
+- [ ] C4.2.4 | Agente 2 | Fichas de luces (modelo, alcance, ángulo, certificación COLREG, potencia) | C4.2.1 | C4.2.1
+- [ ] C4.2.5 | Agente 3 | Cuadros del plano: (a) N.º de luz / color / alcance / ángulo de visión; (b) condición de navegación (en marcha, fondeado, práctico, no gobernado, remolcando, restricción) → N.º de luces visibles simultáneamente | C4.2.2, C4.2.4 | C4.2.2, C4.2.4
+- [ ] C4.2.6 | Agente 4 | Mástil: altura final, estructura (si cambia de x 8,3 o de altura: peso y centro → KG), abatible, soportes y apoyos; informar a C3 (techo, refuerzos); luces de emergencia | C4.2.3 | C4.2.3
+
+#### C4.3 – Seguridad contra incendio (C.4.3; A4 líder sistemas activos/pasivos, A3 arreglo y evacuación)
+- [ ] C4.3.1 | Agente 4 | Análisis normativo: HSC cap. 7 (categorías de espacios, divisiones A/B, aislamiento, materiales, detección, extinción fija y portátil, bombas, ventilación) vs SOLAS II-2 vs Ord. 4-17; categoría de cada local (E1, E2, E3, E4 alojamiento, cocina, cabina/timonera, pañoles, tanque de combustible, baterías) | C4.0.1, C4.0.3 | C4.0.3
+- [ ] C4.3.2 | Agente 4 | Sistemas pasivos: divisiones estructurales de incendio (aluminio: aislamiento A-30/B-15 o equivalente; pañol E5), materiales no combustibles, protección de tanques y cofferdam, ventilación y cierres de ventilación y combustibles; efecto de pesos de aislamiento sobre rosca/KG | C4.3.1 | C4.3.1
+- [ ] C4.3.3 | Agente 4 | Sistemas activos: detección y alarma (humo, calor, llama) en E2, E3, E4, cabina, cocina; extinción fija en sala de máquinas (CO2 existente: verificar volumen y masa de CO2 por regla, 40 % del volumen bruto de E3? cálculo explícito para E2/E3), extintores portátiles (cantidad, tipo, ubicación), bomba de incendio y mangueras (si la norma lo exige), manta antifuego; nueva cantidad de CO2 y botellas si cambia | C4.3.1 | C4.3.1
+- [ ] C4.3.4 | Agente 3 | Debate C4-3: revisar categorías y verificar ubicación (accesos, puertas, ventanas, cierres de ventilación y combustibles, control remoto), compatibilidad con arreglo y tanques; pide A4 reubicar CO2 o locales si hace falta | C4.3.2, C4.3.3 | C4.3.2, C4.3.3
+- [ ] C4.3.5 | Agente 3 | Medios de evacuación: 2 vías por local, tiempos (evacuación <= 3 min = 180 s; margen 5,1 s), señalización fotoluminiscente, iluminación de emergencia, balsa y puesto de reunión desde el plano de incendio; rehacer `c04_evacuacion.py` si C4 cambia puertas/escotillas; verificar vs HSC 4.7 y MSC/Circ. 1533 (si disponible) | C4.3.4 | C4.3.4
+- [ ] C4.3.6 | Agente 2 | Fichas de fabricante: detectores, panel, extintores, CO2 (botellas, válvulas, tubería), mangueras, bomba, aislamiento A-30/B-15 y paneles en aluminio | C4.3.3 | C4.3.3
+- [ ] C4.3.7 | Agente 4 | Pesos de C4.3 y centros → rosca/KG/trimado (debate A3–A4 por CLAUDE.md); carga eléctrica del sistema (a C5) | C4.3.6 | C4.3.6
+
+#### C4.4 – Medios y dispositivos de salvamento (C.4.4; A4 líder cálculo, A3 ubicación)
+- [ ] C4.4.1 | Agente 4 | Análisis normativo: Ord. 3/18 (tipo de navegación) vs SOLAS III vs HSC cap. 8 vs Ord. 4-17 Agregado 3; lista de equipos requeridos: balsas (capacidad 100 % de las 11 personas, sobrecapacidad por falla de una), chalecos (1 por persona + niños/extra + luz), aros salvavidas (nº, luces, rabiza, humo), bote de rescate/MOB (¿necesario?), señales pirotécnicas (cohetes, bengalas, humo), EPIRB/SART/VHF portátil, botiquín, radio, medios de alarma y megáfono, reflector radar | C4.0.1, C4.0.3 | C4.0.3
+- [ ] C4.4.2 | Agente 4 | Cálculos: capacidad de balsa (personas x 0,35 m²/persona 4.6.2.10 y 0,35 de puesto de reunión), carga a izar y botar (peso de la balsa 12 pers. ~70–90 kg), alcance de caída/lanzamiento (HSC 8), estiba por zafa hidrostática, tiempos de embarco; cantidad y tipo de chalecos (SOLAS LSA 2.2, HSC 8) | C4.4.1 | C4.4.1
+- [ ] C4.4.3 | Agente 3 | Ubicación a bordo: balsa (en cuna x 14,6–16,0), aros (popa/proa, ambos bordes), chalecos (bajo butacas, cabina, cubierta), señales, botiquín, puestos de reunión, vías de evacuación desde cabina/alojamiento; compatibilidad con área de embarco (4.4.2.1) y fondeo (C4.1.6); recuperación de hombre al agua (escala, red) | C4.4.2 | C4.4.2
+- [ ] C4.4.4 | Agente 4 | Pesos y centros de los equipos reales → seguridad removible (0,275 t en x 16,0) y rosca/KG/GM de C1; consigna para A3 | C4.4.5 | C4.4.5
+- [ ] C4.4.5 | Agente 2 | Fichas de fabricante: balsa (modelo, masa, dimensiones, certificación y servicio anual), chalecos, aros, pirotecnia, EPIRB/SART, botiquín | C4.4.1 | C4.4.1
+- [ ] C4.4.6 | Agente 3 | Debate C4-4: revisar cantidad de equipos, ubicación e interferencia con tapas y embarco; plan de evacuación/abandono (secuencia, rutas, puestos) | C4.4.3, C4.4.4 | C4.4.3, C4.4.4
+
+#### C4.5 – Informe, planos y especificaciones (A5)
+- [ ] C4.5.1 | Agente 5 | Informe Word `entregables/C4/informe/informe_C4.docx` + `.md` con `plantilla_informe.py`: C4.1–C4.4 (normativa, cálculo con fórmulas numeradas y referencia a artículo/tabla, función y criterio de ubicación, descripción de maniobra), conclusiones, anexos de fichas de fabricante | C4.1.8, C4.2.5, C4.3.5, C4.4.6 | C4.1.8, C4.2.5, C4.3.5, C4.4.6
+- [ ] C4.5.2 | Agente 5 | Plano C4-01 Fondeo y amarre: perfil y planta con elementos numerados y trazado de cabos y cadena (DXF + PDF) | C4.1.6, C4.1.8 | C4.1.6, C4.1.8
+- [ ] C4.5.3 | Agente 5 | Plano C4-02 Luces y marcas: perfil con luces numeradas, vista de frente del mástil con cotas de distancias verificadas, dos cuadros (N.º/color/alcance/ángulo; condición/luces visibles) (DXF + PDF) | C4.2.5 | C4.2.5
+- [ ] C4.5.4 | Agente 5 | Plano C4-03 Seguridad contra incendio y evacuación: planta (cubierta, bajo cubierta, cabina, techo) y perfil; símbolos A.1116(30)/A.952(23); cuadro [símbolo / cantidad / descripción / ubicación] (DXF + PDF) | C4.3.5, C4.0.5 | C4.3.5, C4.0.5
+- [ ] C4.5.5 | Agente 5 | Plano C4-04 Medios de salvamento y evacuación: planta y perfil; símbolos; cuadro [símbolo / cantidad / descripción / ubicación] (DXF + PDF) | C4.4.6, C4.0.5 | C4.4.6, C4.0.5
+- [ ] C4.5.6 | Agente 5 | Memoria de cálculo `entregables/C4/memoria_calculo/` (copias de scripts y salidas) y `especificaciones_fabricante/` (fichas) | C4.1.4, C4.2.4, C4.3.6, C4.4.5 | C4.1.4, C4.2.4, C4.3.6, C4.4.5
+- [ ] C4.5.7 | Agente 5 | Cambios en C0–C3 (si los hay): pesos, KG, tablas de C0/C1/C3; registrar en `equipo/registro_cambios_v14.md`-estilo y actualizar entregables C0–C3 solo por orden de A3/A4/Ana | C4.1.5, C4.3.7, C4.4.4 | C4.1.5, C4.3.7, C4.4.4
+
+#### C4.6 – Revisión, verificación y cierre
+- [ ] C4.6.1 | Agente 6 | Revisión del informe y planos contra la consigna (cada resultado esperado 1–9 y subítems 2.1–2.3, 7.1–7.3, 9.1–9.3), regla R² >= 0,8, formato Word, símbolos IMO, cuadros, cotas, fuentes; `equipo/revisiones_agente5.md` | C4.5.1–C4.5.7 | C4.5.1–C4.5.7
+- [ ] C4.V4 | Agente 7 | Verificación independiente: recalcular numeral de equipo y selección, cotas COLREG (>= 3), volumen de CO2 y extintores, capacidad de balsa/chalecos, evacuación (tiempo), cambios de peso/centro; registrar en `equipo/verificaciones_agente7.md` | C4.1.5, C4.2.3, C4.3.7, C4.4.4 | C4.5.1
+- [ ] C4.6.2 | Agente 1 | Cierre de C4: actualizar estados; trasladar abiertos a C5 (balance eléctrico, ventilación); registrar diferencias C0–C4 | C4.6.1, C4.V4 | C4.6.1, C4.V4
+
+### Dependencias críticas de C4
+1. C4.0.1 → C4.0.2 → C4.0.3: sin Ord. 7/94, 3/18, COLREG Anexo I y símbolos A.1116/A.952 no hay cálculo normativo ni planos. **Avisar ya a la alumna** (caso límite; la web gubernamental está bloqueada).
+2. C4.1.1 → C4.1.2 → C4.1.4 → C4.1.5/C4.1.6/C4.1.7 (equipo real fija pesos, cubierta y refuerzos; puede mover trimado/GM de C1).
+3. C4.2.1 (mástil 8,05/8,15) → C4.2.2 → C4.2.3 → C4.2.5 → C4.5.3.
+4. C4.3.1 → C4.3.2/C4.3.3 → C4.3.4 → C4.3.5 (evacuación vuelve a verificarse; margen 5,1 s) → C4.5.4.
+5. C4.4.1 → C4.4.2 → C4.4.3 (ubicación) ↔ C4.1.6 (cubierta de proa compartida: fondeo, balsa, área de embarco) → C4.5.5.
+6. C4.1.5, C4.3.7, C4.4.4 (pesos) → debate A3–A4 → C0/C1 si cambian → C4.V4.
+
 ## División del trabajo y puntos de debate
+- **C4**: A2 = C4.0.1–C4.0.6, C4.1.4, C4.2.4, C4.3.6, C4.4.5; A3 = C4.1.1, C4.1.2, C4.1.6, C4.1.8, C4.2.1, C4.2.2, C4.2.5, C4.3.4, C4.3.5, C4.4.3, C4.4.6; A4 = C4.1.3, C4.1.5, C4.1.7, C4.2.3, C4.2.6, C4.3.1–C4.3.3, C4.3.7, C4.4.1, C4.4.2, C4.4.4; debates C4-1…C4-4; A5 = C4.5.x; A6 = C4.6.1; A7 = C4.V4; A1 = C4.6.2.
 - **C3**: A2 = C3.1.1–C3.1.3, C3.3.1, C3.4.1, C3.5.1, C3.13.1; A3 = C3.1.4 (propone), C3.1.6, C3.2.1, C3.3.2, C3.4.2, C3.5.2, C3.6.1, C3.6.3–C3.6.5, C3.6.8, C3.7.x, C3.8.3, C3.9.3–C3.9.4, C3.12.1, C3.13.2; A4 = C3.1.5, C3.2.2, C3.3.3, C3.4.3, C3.5.3, C3.6.2, C3.6.6, C3.6.7, C3.6.9, C3.6.10, C3.8.1, C3.8.2, C3.8.4, C3.9.1, C3.9.2, C3.12.2, C3.13.3; debates C3-1…C3-10; A5 = C3.10.x, C3.11.1–C3.11.2, C3.13.4; A6 = C3.11.3, C3.14.1; A7 = C3.V3.
 - **C2**: A2 = C2.0.1–C2.0.4; A3 = C2.1.3, C2.2.2, C2.3.1, C2.4.3, C2.5.2, C2.6.2, C2.7.2, C2.8.2; A4 = C2.1.1–C2.1.2, C2.1.5, C2.2.1, C2.2.3, C2.3.2, C2.4.1–C2.4.2, C2.5.1, C2.6.1, C2.7.1, C2.8.1; debates C2-1…C2-7; A5 = C2.3.3, C2.6.4, C2.7.3, C2.8.3, C2.9.x; A6 = C2.9.4; A7 = C2.V2.
 - **C1 (CERRADO)**: A3 = C1.1.3–C1.1.5, C1.2.1, C1.2.2, C1.2.4, C1.3.2, C1.3.6, C1.4.3; A4 = C1.1.2, C1.2.3, C1.3.1, C1.3.3–C1.3.5, C1.4.1, C1.4.2, C1.4.4, C1.5.4; debates C1.1.6 y C1.3.7; A2 = C1.1.1; A5 = C1.5.x; A6 = C1.6.1; A7 = C1.V1/V2.
