@@ -1,0 +1,19 @@
+== C5: efecto de pesos (propuesta; el margen de 3,73 t absorbe, Delta fijo) ==
+  combustible        bruto    129 kg (centro x 5.01, z 1.35)
+  refrigeracion      bruto    456 kg (centro x 5.75, z 1.25)
+  lubricacion        bruto    191 kg (centro x 6.92, z 1.01)
+  achique+incendio   bruto    394 kg (centro x 6.50, z 1.39)
+  TOTAL C5 bruto = 1171 kg, de los cuales fluidos (agua de mar, glicol, aceite de carter/reductor, gasoil en tuberias) 410 kg + agua del colector de incendio 77 kg = 487 kg
+  C0: sistemas_tuberias_y_fluidos (0,40 t tuberias + 0,066 t fluidos de motor)        -462 kg
+  C4-15: 2 motobombas + piping + 3 hidrantes (se rehacen en C5)                        -85 kg
+  C4-15: mangueras 2 x 15 m + lanzas (se rehacen en C5)                                -25 kg
+  NETO C5 vs C0+C4 v3.1 = +599 kg  [EST +-30 %: banda +419...+778]
+    solo C5 (efecto con Delta fijo): dLCG -6.38 cm, dKG -0.48 cm, asiento -2.49 cm (+ por proa)
+  C4 v3.1 +1042 kg + C5 +599 kg = +1641 kg = 44 % del margen de 3.73 t ; quedan 2.09 t = 8.4 % de la rosca sin margen (24,88 t; criterio interno 15 %, ya incumplido desde C4: 10,8 %)
+  LCG 8.176 -> 8.162 m (-1.36 cm; C4 solo +5,03) ; KG 1.768 -> 1.793 m (+2.52 cm; C4 +3,01) ; asiento 9,9 -> 10.4 cm por popa (limite 17) ; TCG -2.85 cm
+  Si el margen NO absorbiera: Delta +1641 kg = +4.77 %, T +2.15 cm.
+    -> dDelta +1641 kg, dT +2.15 cm, dLCG +1.45 cm, dKG +2.33 cm
+  Autonomia [REF/orden de magnitud]: con el margen absorbiendo, sin cambio (366 MN totales; 305 con reserva 20 %). Si el margen NO absorbiera (consumo ~ proporcional a Delta, como en C4): 366/(1+0.0477) = 349 MN = 16.4 % de reserva sobre 300 MN (C4 solo: 356 MN, 18,6 %): sigue cumpliendo 300 MN, no el 20 % de convencion.
+
+  Partidas de fluidos de motor NUEVAS frente a C0 (C0 solo preveia 0,066 t: 0,06 kg/kW):
+    aceite de carter y filtros 102 + reductores 35 + glicol 127 = 264 kg vs 66 kg de C0 -> +198 kg: el peso seco de ficha D16 (1 750 kg) no incluye fluidos [NV: confirmar peso humedo].

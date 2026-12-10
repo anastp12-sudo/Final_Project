@@ -1,0 +1,75 @@
+== C5.4 ACHIQUE, LASTRE E INCENDIO (A4) ==
+
+-- 1. ACHIQUE: colector y bombas (HSC 10.3.5/10.3.6/10.10.1 [V-local]) --
+  L = 19.5 (Lw (flotacion)), B = 6,00, D = 2,45: d = 25 + 1,68 sqrt(L (B+D)) = 46.6 mm
+  L = 19.58 (L de reglas 0,96 L85 (A3-16)), B = 6,00, D = 2,45: d = 25 + 1,68 sqrt(L (B+D)) = 46.6 mm
+  L = 21.0 (LOA), B = 6,00, D = 2,45: d = 25 + 1,68 sqrt(L (B+D)) = 47.4 mm
+  ADOPTADO: colector DN50 (DI 50 mm >= 46.6; HSC 10.3.6 permite redondear a la medida normalizada mas proxima). Cada bomba del colector debe mover agua a >= 2 m/s (10.3.5): Q >= pi/4 x 0.05^2 x 2 = 14.1 m3/h (HSC 7.7.5: incendio >= 25 m3/h y >= 2/3 de la de achique: rige 25).
+  10.10.1 (nave de carga): 2 bombas a motor conectadas al colector, una puede ser de propulsion; 10.3.4 las autocebantes pueden servir para incendio/servicio general (nunca combustible). 10.3.8: aspiracion de emergencia de sentina en E3 conectada a la MAYOR bomba a motor que no sea de achique, ni de propulsion ni de aceite.
+  ADOPTADO: BA1 y BA2 = bombas centrifugas AUTOCEBANTES de 25 m3/h a 3,5 bar (mismas que incendio), accionadas por TOMA DE FUERZA de cada motor (ME_E, ME_B: fuentes independientes); BA3 = electrobomba de emergencia 24 V de 10 m3/h a 2,5 bar en E1 (fuera de E3; incendio/achique) ; BA4 = bomba de membrana 24 V de servicio de 1,2 m3/h para sentinas de E3/E2 hacia separador/tanque SENTINAS_LODOS. 3 bombas a motor (>= 2 exigidas) en 3 fuentes de energia distintas (motor E, motor B, baterias).
+  Ramales de aspiracion (10.3.7: >= 25 mm, con coladores; el reglamento deja el diametro a la Administracion; practica SOLAS-like 25+2,16 sqrt(l (B+D)) [NV] para comparar) y caudal por ramal a 3 m/s (valvula de retencion en cada ramal, 10.3.15):
+    E1 servo/timones         l 2.0 m: practica-ref  33.9 mm ; adoptado DI 32 mm -> 2.76 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 8.7 m3/h
+    E2 auxiliares/tanques    l 3.5 m: practica-ref  36.7 mm ; adoptado DI 40 mm -> 1.77 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 13.6 m3/h
+    E3 maquinas              l 4.5 m: practica-ref  38.3 mm ; adoptado DI 40 mm -> 1.77 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 13.6 m3/h
+    E4 alojamiento           l 4.0 m: practica-ref  37.6 mm ; adoptado DI 32 mm -> 2.76 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 8.7 m3/h
+    E5 panol                 l 4.0 m: practica-ref  37.6 mm ; adoptado DI 32 mm -> 2.76 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 8.7 m3/h
+    E6 pique/caja cadenas    l 1.2 m: practica-ref  31.9 mm ; adoptado DI 25 mm -> 4.53 m/s a 8 m3/h (min. HSC 10.3.14) ; caudal a 3 m/s = 5.3 m3/h
+  E6 (pique de proa, a proa de alojamientos: 10.3.14 la exime de bomba sumergible) y caja de cadenas: se achican con el colector DI 25 (E6 SOLO por gravedad al mar via retencion para la caja de cadenas, A3-228) y una bomba manual de diafragma de cubierta para el pique; E4/E5 por el colector.
+  Aspiracion de emergencia de E3 (10.3.8): DN65 (DI 66) directa desde la sentina de E3 a la aspiracion de BA1/BA2 con valvula de retencion de cierre positivo; v = 2.03 m/s a 25 m3/h. Mismo DN65 en los cajones de mar (conexion de incendio/achique) y en la aspiracion de las bombas (colector de aspiracion DN65 con valvulas de 3 vias: mar / sentina E3 / colector DN50).
+  Descarga del colector de achique: DN50 por el ESPEJO a y +-0,60, z 1,75 (con valvula de retencion de cierre positivo accesible e indicador, Ord. 5/03 Ap. I 1.3.13 a [V-local], chapaleta exterior y bucle interior a z 2,20), igual criterio que la de refrigeracion (la boca toca la flotacion a 56 grados > 40 de K8); una descarga al costado sobre la flotacion a y 2,6 m quedaria a solo 13 grados (z 1,6 - T 1,0 = 0,6 m / 2,6 m): se DESCARTA. Total de pasacascos en el espejo: 2 de refrigeracion DN100 + 1 de achique DN50 (+ 1 de BA3 en E1 DN50).
+  Separador de sentinas 15 ppm y control de contenido de hidrocarburos: MARPOL Anexo I Reg. 14/16 y Ord. 1/20 [NV]. Propuesta: sentinas de servicio de E3/E2/E1 -> BA4 -> filtro coalescente/separador 15 ppm (0,5-1,2 m3/h) -> SENTINAS_LODOS (100 L) -> conexion de descarga a tierra en cubierta; la descarga al mar por BA1/BA2/BA3 es SOLO de emergencia (inundacion) con valvula de tres vias sellable. [A Ana: pedir MARPOL Anexo I y reglas de descargas de hidrocarburos, Ord. 1/20 y 8/99.]
+
+-- 2. Verificacion por escenarios de ingreso de agua (el HSC no da caudal por tiempo: criterio propio, NO reglamentario) --
+    E1: volumen bruto bajo el piso (z 1.0) = 3.35 m3 (neto ~2.01 m3 por estructura/maquinas [EST]) ; tiempo con BA1 (25 m3/h) 4.8 min, con BA3 (10) 12.1 min
+    E2: volumen bruto bajo el piso (z 0.9) = 5.66 m3 (neto ~3.40 m3 por estructura/maquinas [EST]) ; tiempo con BA1 (25 m3/h) 8.2 min, con BA3 (10) 20.4 min
+    E3: volumen bruto bajo el piso (z 0.7) = 5.15 m3 (neto ~3.09 m3 por estructura/maquinas [EST]) ; tiempo con BA1 (25 m3/h) 7.4 min, con BA3 (10) 18.5 min
+    E4: volumen bruto bajo el piso (z 0.36) = 1.14 m3 (neto ~0.69 m3 por estructura/maquinas [EST]) ; tiempo con BA1 (25 m3/h) 1.6 min, con BA3 (10) 4.1 min
+    E5: volumen bruto bajo el piso (z 1.0) = 4.21 m3 (neto ~2.53 m3 por estructura/maquinas [EST]) ; tiempo con BA1 (25 m3/h) 6.1 min, con BA3 (10) 15.2 min
+  Capacidad instalada de achique en E3 con el colector DN50 limitado a 3 m/s = 21.2 m3/h por linea; por la aspiracion de emergencia DN65 hasta 25 m3/h; BA1+BA2 simultaneas por DN65 + DN50 = ~46 m3/h.
+  rotura total de una manguera de mar DN100 junto a la valvula de fondo (z 0,6 m, carga estatica 0,38 m): ingreso 48.2 m3/h = 13.4 L/s
+  agujero de 50 mm en el fondo de E3 (z 0,10, carga 0,88 m, no es reglamentario): ingreso 17.6 m3/h = 4.9 L/s
+  falla del cierre del eje (corona 3 mm, z 0,77, carga 0,21 m) por eje: ingreso 3.1 m3/h = 0.9 L/s
+    manguera DN100 abierta 30 s hasta cerrar la valvula de fondo (sin bombas): 0.40 m3 -> nivel en E3 (neto 0,85 del volumen) z = 0.26 m (piso z 0,70; base de motores z 0,73)
+    manguera DN100 abierta 60 s hasta cerrar la valvula de fondo (sin bombas): 0.80 m3 -> nivel en E3 (neto 0,85 del volumen) z = 0.34 m (piso z 0,70; base de motores z 0,73)
+    manguera DN100 abierta 120 s hasta cerrar la valvula de fondo (sin bombas): 1.61 m3 -> nivel en E3 (neto 0,85 del volumen) z = 0.45 m (piso z 0,70; base de motores z 0,73)
+    Con BA1 (25 m3/h por la aspiracion de emergencia) el caudal neto de ingreso 23.2 m3/h: el nivel crece lento y se estabiliza al cerrar la valvula; con BA1+BA2 (-1.8) el ingreso queda superado. Esto justifica: (i) valvulas de fondo ACCESIBLES y cerrables desde el piso del pasillo, (ii) alarma de nivel en E3 en dos etapas (z 0,45 aviso; z 0,60 alarma alta), (iii) bomba de emergencia por la bomba mayor (10.3.8).
+
+-- 3. LASTRE: NO APLICA (HSC 10.4 [V-local] solo regula las naves que lo tienen) --
+  Justificacion: (1) lancha de planeo/semiplaneo de 34,4 t donde cada tonelada de lastre costaria resistencia y potencia (R/Delta = 0,12 [REF]: +1 t = +1.18 kN a 21 kn = ~+21 kW al freno, 2.1 % de la potencia de servicio, con la autonomia ya justa en +1,6 %) y agravaria el slamming; (2) ninguna condicion de carga lo requiere: GMc >= 2,368 m (E3-C5; regla 2,25-2,30) y K1-K9 CUMPLEN en las 18 condiciones SIN lastre (C4 v3.1, c4_k1k9_v3.csv); el desplazamiento solo varia por consumibles (porte 5,8 t, 17 % de Delta); (3) la unica fuente de asiento/escora es el combustible: asiento por popa 7,9 cm (limite 17 cm) y escora gobernada por el trasiego entre TF_E y TF_B (C5.1, 1 grado = 0,73 t de desbalance); (4) HSC 10.4.1: no se transporta agua de lastre en tanques de combustible: se cumple (no hay lastre). Consecuencia: NO hay tanques, bombas ni tomas de lastre; el "plano de achique y lastre" lleva esta nota y el trasiego de combustible como unica via de compensacion de escora.
+
+-- 4. INCENDIO: bombas, colector, hidrantes y mangueras (HSC 7.7.5 [V-local, F67]) --
+  Chorro por hidrante = 12.5 m3/h (3.47 L/s) a 250 kPa en la lanza [practica: no figura la presion en F67/HSC leido -> [NV]]: boquilla Q = 0,97 A sqrt(2 dp/rho) -> Ø 14.4 mm.
+  Manguera Ø38 (1 1/2") de 15 m a 12.5 m3/h: v = 3.06 m/s, dp = 59 kPa ; colector DN65 (DI 66) de 12 m a 25.0 m3/h: v = 2.03 m/s (<= 3,0), dp = 19 kPa ; elevacion bomba-hidrante 2.1 m = 21 kPa ; valvula de hidrante/lanza 15 kPa
+  Presion de descarga de la bomba = 250 + 59 + 19 + 21 + 15 = 364 kPa -> adoptada 350 kPa (3,5 bar) a 25 m3/h
+  Potencia hidraulica = 2431 W ; al eje (eta 0,55) = 4.4 kW por bomba = 0.80 % de un motor; par a 1 900 rpm = 22 N m [la TOMA DE FUERZA del D16 MH y su par maximo: NV, pedir a A2].
+  Alternativa si el D16 MH no admite toma de fuerza: bomba con embrague electromagnetico a polea frontal; o electrobomba: 4,4 kW = 4400/(0,85 x 24) = 216 A a 24 V (excede un alternador de 110 A y el banco de 200 Ah en 30 min = 108 Ah, i.e. 54 % de la capacidad: NO recomendable); o motobomba diesel independiente 5-6 kW (~70-90 kg, tanque propio, otro "espacio" a clasificar): decide Ana.
+  BA3 (electrobomba de emergencia en E1, 24 V): 10.0 m3/h a 250 kPa -> hidraulica 694 W, electrica ~1543 W = 64 A a 24 V (32 Ah en 30 min = 16 % del banco de 200 Ah): un chorro de 5.0 m3/h con lanza Ø10 mm; suministra incendio si el fuego en E3 detiene ambos motores (HSC no pide bomba de emergencia para cargas pequeñas; ver [NV] Ord. 3/05).
+  Colector principal de incendio DN65 en Al 5083/6061 (o CuNi 90/10 con bridas dielectricas) desde las aspiraciones/descargas de BA1-BA2 (x ~7,0, junto a los motores) hacia H1 (x 5,9; y +1,9), H3 (x 1,8; y -1,9) y H2 (x 13,4; y +1,9); valvulas de aislacion en BH2, BH3 y a cada hidrante; la BA3 alimenta el mismo colector por una valvula de retencion en E1; las valvulas de hidrante son de angulo con union (Storz/Barcelona [NV]) de DN40; 3 mangueras de 15 m Ø38 con lanza de doble efecto (HSC 7.7.5: 10-15 m en maquinas, <= 20 en otros) y una conexion internacional a tierra [NV: aplicabilidad a 21 m].
+  Cobertura: ya verificada en C4 (`c4_incendio.py` seccion 7: 3 bocas, alcance 23 m): se mantiene.
+  CO2 (C4 ya dimensionado: 2 x 45 kg, 34,4 kg/descarga, 40 % de 48,2 m3; aislacion 75,5 m2; 385 kg): en C5 solo se dibuja: cofre x 4,3-5,1, y -2,35...-2,85 -> tubo de acero DN20 Sch 80 hasta la valvula selectora E3/E2 en cubierta (x 5,2) y de ahi a E3 (por ESC_E3) y a E2 (por ESC_AUX); caudal minimo 0,85 x 34,4 kg / 120 s = %.3f kg/s (HSC 7.7.3.4.4); diametros de tuberia y toberas con el calculo de flujo del fabricante (NFPA 12 / FSS cap. 5 [NV]); mando doble con llave rompible, aviso 30 s (>= 20 s), presostato de parada de motores y ventiladores y cierre de mariposas/tomas de aire de E3 y E2.
+
+-- 5. Alarmas y cargas electricas de C5 (verificacion de A3-C0-15: 2 alternadores 24 V x 110 A [ficha D16 Volvo: 24 V 110 A], banco 200 Ah) --
+    transmisores de nivel de 2 TF + 2 de aceite + sentinas (8 flotadores) + panel de alarma        40 W  (continua)
+    indicadores/sensores (presion y temp. aceite, reductores, agua) y alarmas Ord. 4-17 4.7        30 W  (continua)
+    solenoides/relays de parada de combustible                                                     10 W  (continua)
+    bomba de trasiego de combustible 24 V                                                         170 W  (intermitente 0,3 h/semana)
+    bomba de trasiego de aceite 24 V                                                              145 W  (intermitente)
+    BA4 bomba de membrana sentinas 24 V                                                           150 W  (intermitente (5 min/h))
+    BA3 electrobomba de emergencia (incendio/achique) 24 V                                       1550 W  (emergencia 30 min)
+  Carga CONTINUA de C5 = 80 W (+ BA4 media 12 W): <= 0,15 kW usados en el consumo de C5.1; el total medio navegando 1,9 + 0.09 = 1.99 kW << 2 x 24 V x 110 A = 5.3 kW (alternador a 28 V: 6.2 kW). Emergencia: + BA3 1.55 kW = 3.53 kW < 6.2 kW: CUMPLE.
+  Alarmas (HSC 10.3.12; Ord. 4-17 4.7.1): nivel alto de sentinas en E1, E2, E3 (2), E4, E5, E6 -> panel unico en timoneria; baja presion de aceite/alta temperatura de agua de cada motor (visual y sonora, timoneria y E3); nivel bajo/alto de TF_E y TF_B; presostato de CO2; bomba de incendio PTO en marcha. Todas con prueba funcional en puerto (ABS HSC 7/2/3 "Bilge System Trials": prueba de TODOS los elementos incl. aspiraciones de emergencia y mandos [V-local]).
+
+-- 6. Masas y centros [EST +-30 %] --
+  colector de incendio DN65 Al (22 m) + agua dentro                               115.2 kg  x  7.00 y +0.00 z 1.80
+  colector de achique DN50 Al (20 m) + ramales DI 32-40 (14 m) + retenciones       48.2 kg  x  6.00 y +0.00 z 0.60
+  2 bombas PTO autocebantes 25 m3/h (c/u 14 kg + soporte + toma de fuerza 7 kg)    48.0 kg  x  7.20 y +0.00 z 1.00
+  electrobomba de emergencia 24 V 10 m3/h en E1 + tuberia y retencion              18.0 kg  x  1.20 y +0.00 z 1.20
+  bomba de membrana de sentinas 24 V + filtro/separador 15 ppm                     19.0 kg  x  8.20 y +0.00 z 0.90
+  3 hidrantes DN40 + 3 mangueras Ø38 x 15 m con lanza (7,5 + 3 + 2 kg c/u)         42.9 kg  x  6.50 y +0.00 z 2.40
+  valvulas: 6 de aislacion DN65, 6 de aspiracion de 3 vias, 8 de ramal con retencion   54.6 kg  x  6.50 y +0.00 z 1.00
+  pasamamparos DN65/DN50/DN32 en BH1-BH3 (6) + 1 descarga de achique en el espejo (retencion de cierre positivo + chapaleta + pasacasco)   18.0 kg  x  3.50 y +0.00 z 1.50
+  8 flotadores de sentina + panel de alarmas + cableado                             6.0 kg  x  6.00 y +0.00 z 1.00
+  conexion de descarga a tierra (aceite/sentinas) + bomba manual del pique          6.0 kg  x 17.00 y +0.00 z 2.00
+  soportes, abrazaderas, aislantes dielectricos, bandejas                          18.0 kg  x  6.00 y +0.00 z 1.20
+  TOTAL achique + incendio (sin CO2 ni extintores ni deteccion de C4) = 394 kg
+  C4-15 ya incluye "2 motobombas + piping + 3 hidrantes" 85 kg y "mangueras" 25 kg = 110 kg [EST]: se RESTAN (no se cuenta dos veces); la parte de achique es nueva (C0 la tenia en el global de 0,40 t de tuberias).
