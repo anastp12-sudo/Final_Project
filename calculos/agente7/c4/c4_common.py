@@ -3,7 +3,7 @@ H = os.path.dirname(os.path.abspath(__file__)); R = os.path.abspath(os.path.join
 sys.path.insert(0, os.path.join(H, "..", "v14")); sys.path.insert(0, os.path.join(H, "..", "c1"))
 import a7v14 as V14
 M = V14.M
-ITEMS = os.path.join(H, "salida", "items_c4_a7.csv")
+ITEMS = os.path.join(H, os.environ.get("C4_SAL", "salida"), "items_c4_a7.csv")
 def cargas(path=ITEMS):
     it = {}
     for r in csv.DictReader(open(path)):

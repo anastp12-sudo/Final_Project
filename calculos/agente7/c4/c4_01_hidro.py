@@ -21,5 +21,5 @@ for k, a in A.items():
     out[k] = dict(W=a["W"], LCG=a["LCG"], TCG=a["TCG"], KG=a["KG"], KGv=a["KGv"], T=T, th=th, as_cm=as_cm, KMt=KMt, GMc=GMc, esc=esc)
     r = a4.get(k)
     P(f"{k:7s} {a['W']:7.3f} {a['LCG']:6.4f} {a['LCG']-r['LCG']:+8.4f} {a['KGv']:6.4f} {a['KGv']-r['KGv']:+8.4f} {a['TCG']:+7.4f} {a['TCG']-r['TCG']:+7.4f} | {T:6.4f} {T-r['T']:+7.4f} {as_cm:+9.2f} {as14:+6.2f} {KMt:6.3f} {GMc:6.3f} {GMc-r['GMc']:+8.4f} {esc:6.3f}")
-json.dump(out, open(os.path.join(H, "salida", "c4_01_hidro.json"), "w"), indent=1)
-open(os.path.join(H, "salida", "c4_01_hidro.txt"), "w").write("\n".join(L))
+json.dump(out, open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "c4_01_hidro.json"), "w"), indent=1)
+open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "c4_01_hidro.txt"), "w").write("\n".join(L))

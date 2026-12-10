@@ -1512,30 +1512,34 @@ TABLA#otros|Otros cambios de v13 (histórica) a v14
 | Prueba de inclinación virtual: Δ / GM | 30,420 t / 2,268 m | 31,917 t / 2,464 m |
 | KG límite seguro a 34 t | 2,575 m | 2,576 m (K7 rige; a 35 t: 2,588 m) |
 
-# Anexo D. Coherencia con el cierre C4 v3 (seguridad del equipo)
+# Anexo D. Coherencia con el cierre C4 v3.1 (seguridad del equipo)
 
-Este anexo registra la coherencia con el cierre **C4 v3** (`equipo/registro_cambios_v14.md` sección 7; A3-216…224 ratificadas con A4-208…215; entrega `entregables/C4/`). El peso neto del equipo de seguridad respecto de C0 v14 es **+981 kg** (fondeo/amarre +264, salvamento −7, incendio +693, mástil/luces +30), que el margen de 3,73 t absorbe (26 %): el desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,211 m**, KG 1,768 → **1,798 m**, asiento 9,9 → **8,5 cm por popa**, GMc de C1 2,886 → **2,833 m**.
+Este anexo registra la coherencia con el cierre **C4 v3.1** (`equipo/registro_cambios_v14.md` secciones 7 y 8; A3-216…231 ratificadas con A4-208…223; entrega `entregables/C4/`). La ronda 4 incorporó los textos locales de las Ordenanzas PNA 7/94 (fondeo, amarre y remolque) y 3/18 (salvamento). El peso neto del equipo de seguridad respecto de C0 v14 es **+1 042 kg** (fondeo/amarre +325, salvamento −6, incendio +693, mástil/luces +30), que el margen de 3,73 t absorbe (**28 %**; quedan 2,69 t = **10,8 %** de la rosca sin margen, frente al 15 % del criterio interno: decide la alumna): el desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,226 m** (+5,03 cm), KG 1,768 → **1,798 m** (+3,01 cm), asiento 9,9 → **7,9 cm por popa**, GMc de C1 2,886 → **2,824 m**.
 
-**Alcance:** las tablas de este cuadernillo se calcularon con los pesos de C0 v14 **antes de C4** (motor de C1 sin regenerar por decisión de A4); los valores que siguen son los del mismo motor corrido por A4 con los pesos de C4 v3 (`calculos/agente4/c4_salida/c4_k1k9_v3.csv`), variante A, mástil de 1,6 m^{2} a z 7,0 m. Para operar el buque con el equipo de C4 deben usarse estos KG y LCG; las tablas anteriores quedan como v14 base.
+- **Fondeo y amarre (Ord. 7/94):** ancla HHP de 90 kg con **cadena Ø12,5 mm grado 2** de 96,25 m (356 kg; rotura 92 kN), remolque de poliamida Ø24 mm de B.S. ≥ 104 kN y 72 m, 4 estachas Ø20 mm de 72 m, bitón de popa Ø219,1 × 10 mm; molinete Maxwell HWC3500 con certificado o ≥ 2 kW (pendiente).
+- **Salvamento (Ord. 3/18):** EPIRB en gabinete lateral de la timonera, escalas de embarco de 3,2 m, balsa lanzable por ambas bandas (portillo y tobogán de estribor: **propuesta, a confirmar por la alumna**; alternativa: 2.ª balsa de +126 kg), BH5 y tapa de ESC_CAD estancos con drenaje de la caja de cadenas con retención; L6/L7 en z 3,75 / 5,75 m; aislación de 75,5 m² (385 kg, sin cambio).
 
-TABLA|Condiciones principales con los pesos de C4 v3 (A4, `c4_k1k9_v3.txt`)
+**Alcance:** las tablas de este cuadernillo se calcularon con los pesos de C0 v14 **antes de C4** (motor de C1 sin regenerar por decisión de A4); los valores que siguen son los del mismo motor corrido por A4 con los pesos de C4 v3.1 (`calculos/agente4/c4_salida/c4_k1k9_v3.csv`), variante A, mástil de 1,6 m^{2} a z 7,0 m. Para operar el buque con el equipo de C4 deben usarse estos KG y LCG; las tablas anteriores quedan como v14 base.
+
+TABLA|Condiciones principales con los pesos de C4 v3.1 (A4, `c4_k1k9_v3.txt`)
 | Condición | KG [m] | LCG [m] | GMc [m] | T [m] | θ_{f} [°] | K1–K9 |
 |---|---|---|---|---|---|---|
-| L0 | 1,8012 | 8,6224 | 2,494 | 0,9083 | 84,3 | CUMPLEN |
-| C1 | 1,7984 | 8,2108 | 2,833 | 0,9752 | 74,7 | CUMPLEN |
-| C2 | 1,8132 | 8,2001 | 2,821 | 0,9690 | 75,1 | CUMPLEN |
-| C3 | 1,7689 | 8,1756 | 2,872 | 0,9577 | 75,9 | CUMPLEN |
-| C4 | 1,8344 | 8,4544 | 2,621 | 0,9535 | 79,1 | CUMPLEN |
-| C5 | 1,8539 | 8,6801 | 2,450 | 0,9411 | 82,1 | CUMPLEN |
-| C6 | 1,8058 | 8,6651 | 2,494 | 0,9296 | 82,9 | CUMPLEN |
-| C7 | 1,8296 | 8,7196 | 2,425 | 0,9192 | 84,2 | CUMPLEN |
-| C8 | 1,8249 | 8,2529 | 2,775 | 0,9696 | 75,6 | CUMPLEN |
-| E3-C5 | 1,8491 | 8,8240 | 2,377 | 0,9457 | 83,0 | CUMPLEN |
-| I1 | 1,8194 | 8,4350 | 2,655 | 0,9608 | 78,3 | CUMPLEN |
+| L0 | 1,8009 | 8,6405 | 2,485 | 0,9089 | 84,4 | CUMPLEN |
+| C1 | 1,7982 | 8,2259 | 2,824 | 0,9758 | 74,8 | CUMPLEN |
+| C2 | 1,8129 | 8,2154 | 2,812 | 0,9697 | 75,2 | CUMPLEN |
+| C3 | 1,7686 | 8,1912 | 2,862 | 0,9583 | 76,0 | CUMPLEN |
+| C4 | 1,8341 | 8,4706 | 2,611 | 0,9541 | 79,2 | CUMPLEN |
+| C5 | 1,8536 | 8,6970 | 2,441 | 0,9417 | 82,2 | CUMPLEN |
+| C6 | 1,8055 | 8,6824 | 2,485 | 0,9302 | 83,0 | CUMPLEN |
+| C7 | 1,8293 | 8,7374 | 2,416 | 0,9198 | 84,3 | CUMPLEN |
+| C8 | 1,8247 | 8,2683 | 2,766 | 0,9702 | 75,8 | CUMPLEN |
+| E3-C5 | 1,8488 | 8,8409 | 2,368 | 0,9463 | 83,1 | CUMPLEN |
+| I1 | 1,8191 | 8,4508 | 2,646 | 0,9614 | 78,4 | CUMPLEN |
 | C1ref | 1,7681 | 8,1756 | 2,886 | 0,9738 | 74,4 | CUMPLEN |
 | C5ref | 1,8199 | 8,6407 | 2,506 | 0,9398 | 81,9 | CUMPLEN |
 
-- **K1–K9 cumplen en las 18 condiciones.** Peores márgenes: K1 +2,227 (E3-C5; v14 +2,282); K2 +0,509 (E3-C5); K3 29,0° (C1); K4 +0,167; K5 +0,108; K6 +0,270 (E3-C5); **K7 +0,193 (C7; v14 +0,227)**; K8 +34,7° (C1, θ_{f} 74,7°); K9 +2,90 (I1).
-- GMc mínimos: E3-C5 2,377 m, C7 2,425 m, E1-C5 2,442 m, C5 2,450 m (regla ≥ 2,25–2,30 m: cumple). Escora estática en C1: 0,44° a babor (TCG −2,19 cm).
-- Mástil nuevo: Ø193,7 × 5 mm, tope a z 9,25 m, área expuesta 1,6 m^{2} a z 7,0 m (antes 1,5 m^{2}); calado aéreo 9,25 m sobre la línea base (8,28 m sobre la flotación; abatido 5,8 m).
-- Si el margen no absorbiera los +981 kg: Δ 35,385 t (+2,85 %), T +1,28 cm, dKG +2,90 cm, dLCG +5,09 cm (informativo).
+- **K1–K9 cumplen en las 18 condiciones.** Peores márgenes: K1 +2,218 (E3-C5; v14 +2,282); K2 +0,508 (E3-C5); K3 29,0° (C1); K4 +0,167; K5 +0,108; K6 +0,270 (E3-C5); **K7 +0,193 (C7; v14 +0,227)**; K8 +34,8° (C1, θ_{f} 74,8°); K9 +2,90 (I1).
+- GMc mínimos: E3-C5 2,368 m, C7 2,416 m, E1-C5 2,433 m, C5 2,441 m (regla ≥ 2,25–2,30 m: cumple). Escora estática en C1: 0,44° a babor (TCG −2,19 cm).
+- Mástil: Ø193,7 × 5 mm, tope a z 9,25 m, área expuesta 1,6 m^{2} a z 7,0 m (antes 1,5 m^{2}); calado aéreo 9,25 m sobre la línea base (8,28 m sobre la flotación; abatido 5,8 m).
+- Si el margen no absorbiera los +1 042 kg: Δ 35,446 t (+3,03 %), T +1,36 cm, dKG +2,87 cm, dLCG +6,65 cm (informativo).
+- **Aberturas de inundación (a A7/A3):** agregar a la lista de C1 la boca de drenaje de la caja de cadenas (válvula de retención, piso de la caja a 0,48 m sobre la flotación de proa; escora de inmersión ≈ 40°; A3-228). El archivo de aberturas de este cuadernillo no se modificó. El tobogán de estribor (+8 kg [EST]) no está incluido en los pesos (A4 lo suma en la v3.2).

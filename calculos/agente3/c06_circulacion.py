@@ -620,7 +620,7 @@ EXITS = {'S_POP': dict(ins=(7.60, 0.0), out=(7.20, 0.0), w=0.70, tipo='puerta'),
          'S_LAT_B': dict(ins=(10.55, -1.38), out=(10.55, -1.90), w=0.70, tipo='puerta'), 'S_VENT_E': dict(ins=(11.80, 1.38), out=(11.80, 1.85), w=0.60, tipo='ventana'),
          'S_VENT_B': dict(ins=(11.80, -1.38), out=(11.80, -1.85), w=0.60, tipo='ventana')}
 ASIGN = {'P1': 'S_POP', 'P2': 'S_POP', 'P3': 'S_POP', 'P4': 'S_POP', 'P5': 'S_LAT_B', 'P6': 'S_LAT_B', 'P7': 'S_LAT_E', 'P8': 'S_LAT_E', 'T1': 'S_VENT_E', 'T2': 'S_VENT_B', 'T3': 'S_VENT_B'}
-REUNION = (14.0, -1.375); BALSA = (15.35, -1.50)   # A3-216: BALSA = acceso a la cuna (borde interior, y -1,60), dentro del puesto de reunion (y -1,50...+0,45)
+REUNION = (14.0, -1.375); BALSA = (15.35, -1.50)   # A3-225: lanzamiento por ambas bandas (tobogan a estribor, arrastre de la balsa por cubierta) no cambia la evacuacion: la prueba de 3 min es a reunion (4.6.2.11); A3-216: BALSA = acceso a la cuna (borde interior, y -1,60), dentro del puesto de reunion (y -1,50...+0,45)
 SCEN = dict(EV.PAR); SCEN['pesim_bloqueo_lat_E'] = dict(EV.PAR['pesimista'], bloqueo='S_LAT_E')
 ALT = {'S_LAT_B': 'S_LAT_E', 'S_LAT_E': 'S_LAT_B', 'S_POP': 'S_LAT_E', 'S_VENT_E': 'S_LAT_E', 'S_VENT_B': 'S_LAT_B'}
 
@@ -850,7 +850,7 @@ def main():
     V.append(fila('CIRC R9: circulacion de tripulacion con mar (T3 proa, T2 popa), resto sentado (4.6.2.2)', ['R9 '], 'P60', 'ancho dinamico 0,50 + 2 x 0,10 = 0,70 m; asideros continuos (F11 HSC 4.4.5, analogia)', '; interior: asidero en cielorraso y asas en respaldos (propuesta A3-96, < 0,02 t)'))
     V.append(fila('CIRC R10a: panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60)', ['R10a'], 'P50', 'ancho >= 0,60 m [EST]', '; v11: estiba en 3 modulos con pozo bajo ESC_PP (v10: la escala aterrizaba dentro de la caja de estiba)'))
     V.append(fila('CIRC R10b: fondeo/amarre en proa (estacion junto al molinete)', ['R10b'], 'P50', '>= 0,70 m (4.4.2.3)'))
-    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v11: ESC_CAD 0,60 x 0,60 en x 18,20-18,80 (A3-222)'))
+    V.append(fila('CIRC R10c: inspeccion de caja de cadenas E6', ['R10c'], 'P50', 'BH5 sin aberturas bajo cubierta -> escotilla de cubierta enrasada (4.4.1)', '; v11: ESC_CAD 0,60 x 0,60 en x 18,20-18,80 (A3-222); A3-225: tapa estanca con junta (7/94 3.6) y BH5 estanco; inspeccion solo en puerto'))
     V.append(fila('CIRC R10d: acceso al techo por ESC_TECHO_EXT hasta el mastil', ['R10d'], 'P50', 'salto escala-techo <= 0,15 m; ancho >= 0,60', '; v11: techo desde x 7,50 (sin salto)'))
     V.append(fila('CIRC R10e: techo: S_TECHO y mastil (mastil a x 8,30; brazola x 8,75-9,45)', ['R10e'], 'P50', 'sin solape mastil-brazola; ancho >= 0,50', '; v11: mastil 0,30 m a popa de la brazola'))
     V.append(fila('CIRC R11: tapas de piso ABIERTAS en puerto: rellano compartido ESC_SM/ESC_ALOJ >= 0,60 m y ruta de servicio por cubierta', ['R11'], 'P50', '>= 0,60 m (mantenimiento con tapa abierta) [EST]', '; con ESC_SM abierta la cabina queda partida: tapa NO se abre con pasajeros (traba + cartel + barandilla de tapa); ESC_ALOJ pasada 0,15 m a proa: rellano 0,60 m'))

@@ -1,0 +1,12 @@
+== A7 C4-V00: suma de partidas C4 (reconstruida desde la tabla canonica) ==
+  fondeo      674.8 kg
+  retiro     -875.0 kg
+  salv        269.4 kg
+  inc         943.0 kg
+  mastil       30.0 kg
+  TOTAL ramas con retiros: +1042.2 kg  (canonico A4: +981 kg ; A3 +957 ; A4 v2 +1152)
+  fondeo/amarre neto +324.8 (A4 +264) | salvamento neto -5.6 (A4 -7) | incendio neto +693.0 (A4 +693) | mastil/luces +30
+
+C1 v14: W 34.4043 LCG 8.1756 KG 1.7681 TCG +0.0066
+Delta (margen absorbe, centro del margen x 8,78 z 1,75): dLCG +5.03 cm (A4 +3,52) ; dKG +2.98 cm (A4 +3,03) ; dTCG -2.85 cm (A4 -2,85)
+Margen: 3,7315 t -> 2.6893 t ; quedan 2.689 t ; rosca sin margen 24,877 t -> 10.81 % ; consumo del margen 27.9 %

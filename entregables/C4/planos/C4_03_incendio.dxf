@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.918761574
+2461385.0883217594
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.918761574
+2461385.0883217594
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-281
+282
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{651AF721-9ADF-4F88-AE33-6A409C51CEAC}
+{3512DB93-1E6B-41A0-A535-9A52097AAD7B}
   9
 $VERSIONGUID
   2
-{5C004E81-0AAF-4955-BD0E-CD9ECAA51E1A}
+{8C2CC02D-2050-4BB1-937D-DAC37D6136E9}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -5757,7 +5757,7 @@ AcDbText
  40
 300.0
   1
-PLANO C4-03  SEGURIDAD CONTRA INCENDIO Y EVACUACION - PLANTA Y PERFIL (v14) [A3-222: ratificado con A4 (A4-208...215): cantidades C4 v3; CO2 en cofre de cubierta fuera de E2; 2 camaras TV]
+PLANO C4-03  SEGURIDAD CONTRA INCENDIO Y EVACUACION - PLANTA Y PERFIL (v14)
  11
 600.0
  21
@@ -26671,17 +26671,41 @@ TEXT
 100
 AcDbEntity
   8
+TEXTO
+100
+AcDbText
+ 10
+600.0
+ 20
+23915.0
+ 30
+0.0
+ 40
+126.0
+  1
+[A3-222: ratificado con A4 (A4-208...215): cantidades C4 v3; CO2 en cofre de cubierta fuera de E2; 2 camaras TV]
+100
+AcDbText
+  0
+TEXT
+  5
+280
+330
+17
+100
+AcDbEntity
+  8
 0
 100
 AcDbText
  10
 0.0
  20
--421.6416610850637
+-380.0
  30
 0.0
  40
-115.95145679839251
+104.50000000000001
   1
 Proyecto Final - Lancha de practicos LOA 21 m - C4 Seguridad del equipo - Agente 5 (entregables) - [completar: alumna/legajo/fecha] - C4_03_incendio
 100
@@ -26689,7 +26713,7 @@ AcDbText
   0
 TEXT
   5
-280
+281
 330
 17
 100
@@ -26703,13 +26727,13 @@ AcDbText
  10
 0.0
  20
--685.1676992632284
+-617.5
  30
 0.0
  40
-105.41041527126592
+95.0
   1
-NOTA [NV]: Simbolos: codigos A.1116(30)/A.952(23) segun F71; las FIGURAS no se obtuvieron (F72): dibujo esquematico [NV: reemplazar por los simbolos oficiales].
+NOTA [NV]: Simbolos: codigos A.1116(30)/A.952(23) segun F71; las FIGURAS no se obtuvieron (F72): dibujo esquematico [NV: reemplazar por los simbolos oficiales]. Aislacion A-60/A-30: 75,5 m2.
 100
 AcDbText
   0
@@ -27815,7 +27839,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:43:03.582116+00:00
+1.4.5 @ 2026-12-10T01:49:24.135270+00:00
   0
 VISUALSTYLE
   5
@@ -28527,7 +28551,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:03:01.102647+00:00
+1.4.5 @ 2026-12-10T02:07:11.803293+00:00
   0
 ENDSEC
   0

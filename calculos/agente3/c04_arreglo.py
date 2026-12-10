@@ -63,7 +63,7 @@ MAMP = [  # id, nombre, x, funcion
     ('BH2', 'Mamparo de popa de sala de maquinas', 5.5, 'estanco (pasaje de ejes paralelos y +-1,10 con prensaestopas a z 0,77, v14)'),
     ('BH3', 'Mamparo de proa de sala de maquinas', 10.0, 'estanco + puerta/escotilla no requerida'),
     ('BH4', 'Mamparo de proa del local de servicios', 14.0, 'estanco'),
-    ('BH5', 'Mamparo de colision', 18.0, 'estanco, sin aberturas bajo cubierta'),
+    ('BH5', 'Mamparo de colision', 18.0, 'estanco, sin aberturas bajo cubierta; A3-225 (Ord. 7/94 3.6, A4-219): pasa-mamparos estancos o sin pasos; la caja de cadenas drena a la mar por gravedad con valvula de retencion (boca z >= 1,40, 0,48 m sobre la flotacion de proa)'),
 ]
 for m in MAMP:
     assert abs(m[2] / 0.5 - round(m[2] / 0.5)) < 1e-9
@@ -390,7 +390,14 @@ p('area libre de embarco de popa x=0..%.1f: %.1f m2 ; de proa x=%.1f..20,0: %.1f
 # A3-216 (propuesta, debate A4-196): cuna elevada 0,25 m al COSTADO de babor (|y| 1,60-2,30) con rampa de 0,80 m a 15 grados hacia el portillo; antes en crujia (|y| <= 0,35), sobre cubierta, sin salida lateral
 RAFT = dict(nombre='Balsa salvavidas 12 personas (126 kg, contenedor 1,156 x 0,612 x 0,584 m) en cuna elevada 0,25 m, babor, con rampa 15 grados y zafa hidrostatica', x0=14.75, x1=16.0, y0=-2.30, y1=-1.60, z0=zd(15.4) + 0.25, z1=zd(15.4) + 0.25 + 0.60,
             rampa=dict(y0=-3.07, y1=-2.30, largo_m=0.80, ang_deg=15.0, z_fin=zd(15.4) + 0.25 - 0.80 * math.sin(math.radians(15.0))),
-            nota='A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)')
+            tobogan_estribor=dict(x0=14.75, x1=16.0, y0=2.30, y1=3.07, largo_m=0.80, ang_deg=15.0, nota='A3-225 (Ord. 3/18 8.6.8; decision para Ana: rampa/portillo a ambas bandas en lugar de 2.a balsa +126 kg): tobogan abatible a estribor, la balsa baja por la rampa interior de la cuna (0,97 m) y se arrastra 4,5 m por cubierta (45-63 kgf); +8 kg [EST]'),
+            portillos=[dict(banda='babor', x0=14.8, x1=16.0), dict(banda='estribor', x0=14.8, x1=16.0)],
+            nota='A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible); A3-225: lanzamiento por una u otra banda (3/18 8.6.8) con tobogan a estribor')
+# A3-225 (A4-221/222): EPIRB en gabinete externo del mamparo lateral de la timonera (Ord. 3/18 1.3.2); escalas de embarco 3,2 m (8.4.5, calado minimo)
+EPIRB = dict(nombre='Gabinete de EPIRB 406 MHz (G-EPIRB) con zafa hidrostatica, cara externa del mamparo lateral de estribor de la timonera', x0=8.80, x1=9.00, y0=1.60, y1=1.80, z0=4.45, z1=4.85,
+             nota='A3-225 (Ord. 3/18 1.3.2; A4-221): a popa de S_LAT_E (x 10,2-10,9) y de S_VENT_E (x 11,5-12,1); 2,0-2,4 m sobre la cubierta (sobre cabezas, no reduce el pasillo lateral); 0,20 m bajo el techo sin voladizo: zafa libre; dimensiones del gabinete [EST], plano del fabricante [NV]')
+ESC_EMBARCO = dict(nombre='Escalas de embarco 2 x 3,2 m (11 peldanos, 6,5 kg c/u), una por portillo de la balsa', largo_m=3.2, peldanos=11, banda=['babor', 'estribor'], x=15.4,
+                   nota='A3-225 (A4-222; Ord. 3/18 8.4.5): L = francobordo 1,86 (rosca sin margen, T 0,852) + 0,75 (Hs/2) + 0,15 + 0,40 = 3,16 m <= 3,2; el literal (asiento 10 grados y escora 20 grados) se trata como equivalencia: consulta a Prefectura')
 REUNION = dict(nombre='Puesto de reunion (0,35 m2/persona x 11 = 3,85 m2) en crujia, junto a la balsa (cuna a babor)', x0=14.0, x1=16.0, y0=-1.50, y1=0.45, nota='A3-216: sobre el lugar liberado por la cuna de crujia; antes y -2,35...-0,40', )
 REUNION['area'] = r2((REUNION['x1'] - REUNION['x0']) * (REUNION['y1'] - REUNION['y0']))
 yoff = REUNION['y0']
@@ -428,7 +435,7 @@ EQUIPOS = [
 EQUIPOS += PAN_E4
 # A3-96: escotilla de servicio de la caja de cadenas (BH5 sin aberturas bajo cubierta): enrasada, estanca, sin brazola
 ESC_CAD = dict(id='ESC_CAD', nombre='Escotilla de inspeccion/limpieza de la caja de cadenas (cubierta de proa)', x0=18.20, x1=18.80, y0=-0.30, y1=0.30, area_m2=0.36, z=zd(18.50),
-               nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]')
+               nota='A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]; A3-225 (A4-219, 7/94 3.6): tapa ESTANCA con junta y cierres (el pique lindante puede inundarse sin reducir la reserva de flotabilidad)')
 # A3-96: paneles de inspeccion de tanques de E4 en el extremo de proa de la cara de pasillo (A4-62: boca 0,40 x 0,55 en la cara de pasillo, ninguna en la tapa)
 PANELES_E4 = [dict(id='BOCA_TAD', tanque='TAD', x0=10.30, x1=10.70, y=+0.55, z0=0.25, z1=0.80, punto_servicio=(10.50, +0.40)),      # A3-104: TAD al bolsillo de popa de estribor (franja 0,35 m junto a la escala)
               dict(id='BOCA_TAN', tanque='TAN', x0=11.60, x1=12.00, y=-0.55, z0=0.25, z1=0.80, punto_servicio=(12.25, -0.40)),
@@ -585,6 +592,11 @@ JUST = {'E1': 'servo/timones: sin tránsito habitual, acceso en puerto con tapa;
         'E4': 'alojamiento: pasillo >= 1,98 m netos (criterio extendido); cuchetas 1,26 m libres', 'E5': 'pañol: sin tránsito', 'E6': 'pique/caja de cadenas: vacío sin tránsito'}
 for k_ in nb: nb[k_]['justificacion'] = JUST[k_]
 ver('Alturas netas de locales tecnicos E1-E3 (sin transito habitual)', 'E1 %.2f, E2 %.2f, E3 %.2f m netos (E3 erguido en el trunk %.2f m); E4 pasillo %.2f m' % (nb['E1']['h_neta'], nb['E2']['h_neta'], nb['E3']['h_neta'], nb['E3']['h_erguido_en_trunk_ESC_SM'], ALOJ['altura_libre_pasillo_min']), '4.6.2.8 aplica a cabina "donde transiten personas": E1-E3 sin transito habitual: no aplica (justificado); E4 >= 1,98', nb['E4']['h_neta_pasillo_min'] >= 1.98)
+# A3-225: verificaciones de EPIRB, tobogan y escalas
+_pas_epirb = (hd(EPIRB['x0']) - 0.10) - YC
+ver('EPIRB en gabinete lateral (3/18 1.3.2)', 'gabinete en x %.2f-%.2f, y +%.2f, z %.2f-%.2f (%.2f m sobre cubierta); pasillo lateral %.2f m sin reducir; techo z 5,05' % (EPIRB['x0'], EPIRB['x1'], EPIRB['y0'], EPIRB['z0'], EPIRB['z1'], EPIRB['z0'] - zd(EPIRB['x0']), _pas_epirb), 'cara externa de un mamparo lateral de la timonera, zafa hidrostatica, libre hacia arriba; cabezas >= 2,0 m', EPIRB['z0'] - zd(EPIRB['x0']) >= 1.95 and EPIRB['z1'] < Z_ROOF and _pas_epirb >= 0.7)
+ver('Balsa: lanzamiento por una u otra banda (3/18 8.6.8)', 'cuna a babor con rampa 15 grados; tobogan abatible a estribor; arrastre 4,5 m por cubierta a 45-63 kgf (2 personas); portillos x 14,8-16,0 ambas bandas (1,20 m vs contenedor 1,156 m)', 'trasladable facilmente para lanzar por una u otra banda; +8 kg [EST] fuera de la cifra +1 042 (0,8 %)', RAFT['x1'] - RAFT['x0'] >= 1.156 + 0.04)
+ver('Escalas de embarco 3,2 m (3/18 8.4.5)', '2 x 3,2 m, 11 peldanos; L necesaria 3,16 m con francobordo de rosca 1,86 m', 'llegar a la flotacion con calado minimo (equivalencia al literal con asiento 10 y escora 20 grados: Prefectura)', ESC_EMBARCO['largo_m'] >= 3.16)
 # area de embarco neta
 A_pro_neta = A_pro - (RAFT['x1'] - RAFT['x0']) * (RAFT['y1'] - RAFT['y0'])
 ver('Area de embarco de proa neta de balsa (N-34)', 'bruta %.1f m2 - balsa %.2f m2 = %.1f m2; escotillas enrasadas no son obstaculo; pasillos laterales libres >= %.2f m' % (A_pro, (RAFT['x1'] - RAFT['x0']) * (RAFT['y1'] - RAFT['y0']), A_pro_neta, pas_min), 'area libre sin obstaculos (4.4.2.1/4.4.2.3): la balsa va sobre cuna junto al eje, fuera de los pasillos laterales', A_pro_neta > 20.0)
@@ -824,11 +836,11 @@ _dm = nuevo['casco'][0] - CASCO_V10
 nuevo['casco'] = (CASCO_V10,) + tuple(nuevo['casco'][1:])
 _Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - 0.15 * _dm, _Wm[1], _Wm[2])
 nuevo['alojamiento_cocina_toilette'] = (M_NUEVA, sum(n[2] * n[3] for n in NUEVOS) / M_NUEVA, sum(n[2] * n[5] for n in NUEVOS) / M_NUEVA)
-# ---- A3-222 (cierre C4 v3, valores_canonicos_C4.md C4-30; A4-213): neto de C4 vs C0 v14 = +981 kg, con el margen de diseno (3,73 t) absorbiendolo (Delta fijo). Items y centros de A4 (c4_pesos_v3.json: fondeo/amarre, salvamento, incendio, mastil/luces, menos lo que C0 ya traia: 150+150+50 fondeo, 275 seguridad, 250 contra incendio)
+# ---- A3-222 (cierre C4 v3, valores_canonicos_C4.md C4-30; A4-213): neto de C4 vs C0 v14 = +1 042 kg (v3.1, A3-225; era +981 en A3-222), con el margen de diseno (3,73 t) absorbiendolo (Delta fijo). Items y centros de A4 (c4_pesos_v3.json: fondeo/amarre, salvamento, incendio, mastil/luces, menos lo que C0 ya traia: 150+150+50 fondeo, 275 seguridad, 250 contra incendio)
 _C4 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'agente4', 'c4_salida', 'c4_pesos_v3.json')))['items']
 M_C4 = sum(i['m'] for i in _C4); X_C4 = sum(i['m'] * i['x'] for i in _C4) / M_C4; Z_C4 = sum(i['m'] * i['z'] for i in _C4) / M_C4; Y_C4 = sum(i['m'] * i['y'] for i in _C4) / M_C4
-nuevo['C4_neto_vs_C0_v14 (A4-213)'] = (M_C4, X_C4, Z_C4)
-_Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C4, _Wm[1], _Wm[2])      # el margen absorbe los +981 kg
+nuevo['C4_neto_vs_C0_v14 (A4-213/219, v3.1)'] = (M_C4, X_C4, Z_C4)
+_Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C4, _Wm[1], _Wm[2])      # el margen absorbe los +1 042 kg (v3.1)
 p('A3-222: C4 neto vs C0 v14 = %+.0f kg en (x %.2f; y %.2f; z %.2f) [centroide de la suma con signo]; margen de diseno %.3f -> %.3f t (absorbe; Delta fijo)' % (1000 * M_C4, X_C4, Y_C4, Z_C4, _Wm[0], _Wm[0] - M_C4))
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w
@@ -859,7 +871,7 @@ J = dict(
                       cubierta_principal='z_cub(x): 2,45 (x=9,75) a 2,55 (espejo) y 3,05 (Ppr)', piso_cabina_timonera=Z_CAB, cielorraso_cabina=Z_TECHO_INT, techo_senales=Z_ROOF, tope_mastil=Z_ROOF + 3.0,
                       flotacion_diseno=0.98),
     mamparos=mamparos, espacios=espacios, cubierta=dict(agarraderas_puertas=AGARRADERAS, perfil=cubierta_pts, regala_m=REGALA, sin_borda=True, areas_embarco=dict(popa=dict(x0=0.0, x1=XC0 - 0.5, area_m2=r2(A_pop)), proa=dict(x0=XC1 + 0.5, x1=20.0, area_m2=r2(A_pro))),
-                    pasillos_laterales=pas, pasamanos=RAIL, cinton=CINTON, puesto_reunion=REUNION, balsa=RAFT, mastil=MAST, techo=ROOF, escotillas_motores=HATCH_MOT, escotillas_servicio=[ESC_CAD],
+                    pasillos_laterales=pas, pasamanos=RAIL, cinton=CINTON, puesto_reunion=REUNION, balsa=RAFT, epirb=EPIRB, escalas_embarco=ESC_EMBARCO, mastil=MAST, techo=ROOF, escotillas_motores=HATCH_MOT, escotillas_servicio=[ESC_CAD],
                     puertas_embarco=[dict(id='PE_POP_E', x0=1.0, x1=2.2, y=+1, nota='abertura de pasamanos popa estribor'), dict(id='PE_POP_B', x0=1.0, x1=2.2, y=-1, nota='popa babor'),
                                      dict(id='PE_PROA', x0=17.0, x1=20.9, y=0, nota='zona de embarco de proa (escala de practico por la roda/amuras)')]),
     alojamiento=dict(ALOJ, paneles_tanques=PANELES_E4, peldano_cucheta=PELDANO_CUCHETA, toilette=bano, cocina=cocina, x_servicios=(X_SERV0, X_SERV1)), toilette=bano, cocina=cocina,

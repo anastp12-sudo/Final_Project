@@ -1,0 +1,21 @@
+caso                                         cond         W     LCG      KG       T asiento cm     GMc
+S0 canonico (margen absorbe 0,981 t)         C1      34.404  8.2258  1.7979  0.9756      +8.13   2.827
+S0 canonico (margen absorbe 0,981 t)         C5      30.731  8.6970  1.8475  0.9418      -7.51   2.439
+S0 canonico (margen absorbe 0,981 t)         C7      29.139  8.7375  1.8290  0.9199      -7.65   2.414
+S0 canonico (margen absorbe 0,981 t)         E3-C5   30.731  8.8409  1.8428  0.9465     -12.91   2.364
+S1 margen NO absorbe (W +0,981 t)            C1      35.447  8.2421  1.7965  0.9904      +6.88   2.826
+S1 margen NO absorbe (W +0,981 t)            C5      31.773  8.6997  1.8443  0.9568      -8.49   2.456
+S1 margen NO absorbe (W +0,981 t)            C7      30.181  8.7389  1.8262  0.9352      -8.60   2.434
+S1 margen NO absorbe (W +0,981 t)            E3-C5   31.773  8.8389  1.8397  0.9615     -13.80   2.383
+S2 retiro de contra incendio C0 = 0          C1      34.404  8.1737  1.7939  0.9735     +10.21   2.865   neto C4 +1292 kg = 35 % del margen ; quedan 2.44 t = 9.8 % de la rosca
+S2 retiro de contra incendio C0 = 0          C5      30.731  8.6386  1.8430  0.9398      -5.32   2.477   neto C4 +1292 kg = 35 % del margen ; quedan 2.44 t = 9.8 % de la rosca
+S2 retiro de contra incendio C0 = 0          C7      29.139  8.6759  1.8242  0.9179      -5.40   2.452   neto C4 +1292 kg = 35 % del margen ; quedan 2.44 t = 9.8 % de la rosca
+S2 retiro de contra incendio C0 = 0          E3-C5   30.731  8.7825  1.8383  0.9446     -10.72   2.401   neto C4 +1292 kg = 35 % del margen ; quedan 2.44 t = 9.8 % de la rosca
+S3 masas C4 agregadas +30 %                  C1      34.404  8.2721  1.8102  0.9775      +6.29   2.785   neto C4 +1617 kg = 43 % del margen ; quedan 2.11 t = 8.5 % de la rosca
+S3 masas C4 agregadas +30 %                  C5      30.731  8.7488  1.8613  0.9435      -9.46   2.396   neto C4 +1617 kg = 43 % del margen ; quedan 2.11 t = 8.5 % de la rosca
+S3 masas C4 agregadas +30 %                  C7      29.139  8.7921  1.8435  0.9216      -9.64   2.370   neto C4 +1617 kg = 43 % del margen ; quedan 2.11 t = 8.5 % de la rosca
+S3 masas C4 agregadas +30 %                  E3-C5   30.731  8.8927  1.8566  0.9482     -14.86   2.323   neto C4 +1617 kg = 43 % del margen ; quedan 2.11 t = 8.5 % de la rosca
+S4 = S2 + S3                                 C1      34.404  8.2199  1.8062  0.9754      +8.37   2.823   neto C4 +1867 kg = 50 % del margen ; quedan 1.86 t = 7.5 % de la rosca
+S4 = S2 + S3                                 C5      30.731  8.6904  1.8568  0.9416      -7.27   2.433   neto C4 +1867 kg = 50 % del margen ; quedan 1.86 t = 7.5 % de la rosca
+S4 = S2 + S3                                 C7      29.139  8.7305  1.8388  0.9197      -7.39   2.407   neto C4 +1867 kg = 50 % del margen ; quedan 1.86 t = 7.5 % de la rosca
+S4 = S2 + S3                                 E3-C5   30.731  8.8343  1.8521  0.9463     -12.66   2.359   neto C4 +1867 kg = 50 % del margen ; quedan 1.86 t = 7.5 % de la rosca

@@ -41,7 +41,7 @@ o(f'  Banda: EN {min(calc_EN(verbose=False,**k)[0] for k in (dict(Dl=24.88),dict
 o('  Hallazgo A2/F63 verificado: Tabla 1 NO tiene filas para EN < 30 y da 192,5 m de cadena (Ø12,5 mm) ya desde EN 30 -> C0 (40 m [EST]) NO cumple la tabla literal.')
 EN_t = fila[0]
 # ---------- 1b. Ord. 7/94 (V-web, NV) ----------
-o('\n-- 1b. Contraste Ord. 7/94 (F63, V-web-parafraseo, NO verificada contra el PDF) --')
+o('\n-- 1b. Ord. 7/94 (F73, V-LOCAL: contexto/texto/OM_PNA_7-94.txt; analisis completo en c4_ord794.py) --')
 Lm = 0.5*(LOA+Lw)
 NE2 = 10.76*Lm*(B/2+D) + 5.38*A     # A en m2 [NV: unidades de A]
 NE1 = Delta_pc**(2/3) + 2*B*((D-0.974+0.0) + 2.60) + 0.1*A  # FB = D - T ~ 1,48 ; sum Hi = 2,60 (casilla)  [NE1 solo servicio irrestricto]
@@ -50,14 +50,14 @@ o(f'  NE1 = D^(2/3) + 2 B (FB + sum Hi) + 0,1 A = {Delta_pc**(2/3):.2f} + 2x{B}x
 C4 = [(1000,50,37,110,11.2,65,46.8,19.9),(1200,65,48,130,11.2,65,55.8,21.9),(1600,90,68,170,12.5,75,70.7,25.9),(2000,125,95,190,14,80,84.7,29.9)]
 def interp(k): 
     lo = [r for r in C4 if r[0] <= NE2][-1]; hi = [r for r in C4 if r[0] > NE2][0]; t = (NE2-lo[0])/(hi[0]-lo[0]); return lo[k]+t*(hi[k]-lo[k])
-o(f'  Tabla C4 interpolada a NE2 {NE2:.0f} (2 anclas): articulada {interp(1):.0f} kg / APA {interp(2):.0f} kg ; cadena {interp(3):.0f} m (Ø 12,5 mm); cabos {interp(5):.0f} m; remolque BS {interp(6):.1f} kN; amarre BS {interp(7):.1f} kN  [V-web: NV]')
+o(f'  Tabla C4 interpolada a NE2 {NE2:.0f} (2 anclas): articulada {interp(1):.0f} kg / APA {interp(2):.0f} kg ; cadena {interp(3):.0f} m (Ø 12,5 mm); cabos {interp(5):.0f} m; remolque BS {interp(6):.1f} kN; amarre BS {interp(7):.1f} kN  [V-local: Ord. 7/94 Tabla C4, texto completo subido por Ana; ver c4_ord794.py]')
 o('  Lectura: Ord. 7/94 C4 da ancla APA ~61 kg (= la del C0), cadena ~156 m y 2 anclas; ABS Tabla 1 da 2 x 120 kg y 192,5 m. Ambas EXCEDEN el 40 m de C0 por 4-5x.')
 # ---------- 2. Opciones ----------
 o('\n-- 2. Opciones de equipo de fondeo (masas: cadena [EST] 0,0218 d2 kg/m stud-link, d en mm, orden de magnitud NV; ancla/molinete catalogo F64) --')
-d = 12.5; mu = 0.0218*d*d
+d = 12.5; mu = 3.7   # kg/m: Ord. 7/94 Tabla B2 'masa aprox. por metro' Ø12,5 con contrete [V-local] (antes 0,0218 d2 = 3,41 de memoria)
 BS1 = d*d*(44-0.08*d)*g/1000     # kN, grado 1, formula ABS Part 2 2-2-2/Tabla 2 de MEMORIA [NV]; contraste Ord.7/94 B3 (F64): 11 mm = 47,7 kN -> x(12,5/11)^2 = 61,6 kN
 BS1_B3 = 47.7*(12.5/11)**2
-o(f'  Cadena Ø12,5 grado 1: masa lineal {mu:.2f} kg/m [EST, C0 supuso 3,7]; carga de rotura BS = d2 (44-0,08 d) g = {BS1:.1f} kN [formula de memoria, NV]; escalado de Ord. 7/94 B3 (47,7 kN a 11 mm) = {BS1_B3:.1f} kN. Se ADOPTA BS = {BS1:.0f} kN para cargas de diseno (cota alta) y {BS1_B3:.0f} kN como cota baja.')
+o(f'  Cadena Ø12,5 grado 1: masa lineal {mu:.2f} kg/m [Ord. 7/94 Tabla B2, V-local; A4 v1-v3 usaba 3,41 de memoria]; carga de rotura BS = d2 (44-0,08 d) g = {BS1:.1f} kN [formula de memoria, NV]; escalado de Ord. 7/94 B3 (47,7 kN a 11 mm) = {BS1_B3:.1f} kN. GRADO 1 = referencia; se ADOPTA GRADO 2 (7/94 2.2.3): BS 92 kN, Tabla B2 [V-local], para cargas de diseno (ver mas abajo).')
 ancla_T1 = fila[2]
 def opcion(nombre, n_anc, m_anc, L_cad, L_cab=0.0, d_cab=0, molinete=57.0):
     m_ch = L_cad*mu; m_rope = L_cab*0.28   # poliamida 3 cordones Ø22: 0,28 kg/m [EST]
@@ -99,12 +99,14 @@ o('  Lectura: 96 m caben con 5x de holgura de volumen; 192,5 m caben con 2,6x pe
 o('  Estibadura: la cadena cae por el tubo de cadena desde el molinete (x 19,0-19,6, z 3,0-3,4) al centro de la caja (x ~18,5): inclinacion de la caida; punta fija al casco con dispositivo de zafa rapida FUERA de la caja (Ord. 7/94 A 3.5) -> acceso por la escotilla ESC_CAD (x 18,35-18,95, 0,6 x 0,6 m) o por el pique (BH5 x 18,0 sin aberturas bajo cubierta: el cable de zafa va por el tubo).')
 # ---------- 4. Molinete ----------
 o('\n-- 4. Molinete (Ord. 7/94 B 3.1.4; ABS 3-5-1/11) --')
-F_izado = 38.8*d*d/1000     # kN, grado 1: 38,8 Dc2 [N] (Ord. 7/94 B 3.1.4, V-web)
-o(f'  Fuerza de izado normativa (30 min a 9 m/min): 38,8 Dc2 = 38,8 x {d}^2 = {38.8*d*d:.0f} N = {F_izado:.2f} kN [Ord. 7/94 B 3.1.4, V-web NV]')
+F_izado = 41.7*d*d/1000     # kN, grado 2: 41,7 Dc2 [N] (Ord. 7/94 B 3.1.4 [V-local])
+o(f'  Fuerza de izado normativa (30 min a 9 m/min): 41,7 Dc2 (grado 2) = 41,7 x {d}^2 = {41.7*d*d:.0f} N = {F_izado:.2f} kN [Ord. 7/94 B 3.1.4, V-local]; potencia mecanica a 9 m/min = {F_izado*1e3*0.15:.0f} W > 1200 W x eta 0,55-0,70: VER c4_ord794.py (D)')
 m_cadena_colgada = lambda prof: (prof*mu + 90.0)*g/1000
 o(f'  Carga real de izado a 20 m de agua (cadena colgada + ancla 90 kg, sin arrastre): {m_cadena_colgada(20):.2f} kN ; a 30 m: {m_cadena_colgada(30):.2f} kN ; con ancla enterrada 3 x peso = ~{3*m_cadena_colgada(20):.1f} kN')
 o('  Maxwell HWC3500 (F64): tiro maximo 1590 kgf = 15,6 kN, estatico 2200 kgf = 21,6 kN, 1200 W 12/24 V, 57 kg, L 515 x 549 x 316 mm, 10 m/min  -> cumple 6,06 kN con holgura 2,6x. Cabe en la caja 0,6 x 0,6 x 0,35 de A3 (MOLINETE x 19,0-19,6).')
 o('  Corriente de molinete: 1200 W / 24 V = 50 A (intermitente, < 5 min por maniobra) -> a C5 (balance electrico).')
+BS_G2 = 92.0   # kN, rotura grado 2 Ø12,5 (Ord. 7/94 Tabla B2 [V-local]; grado 1 = 66 kN); 7/94 2.2.3: grado 1 normalmente NO con APA -> se adopta GRADO 2
+BS1 = BS_G2
 P_ = BS1
 o(f'  Cargas de soporte (ABS 11.3.1): estopor NO unido al molinete: 45 % de B.S. = {0.45*P_:.1f} kN sobre el molinete y 80 % de B.S. = {0.8*P_:.1f} kN sobre el estopor y su soporte (tensiones <= fluencia).')
 # cargas de mar sobre el molinete (11.3.2): ancho de pantalla B_w 0,549, alto H 0,316, largo 0,515
@@ -138,18 +140,18 @@ tau_w2 = F_est/(Lw2*a2)
 o(f'  Con base 250 mm y cateto 5 mm: tau = {tau_w2:.0f} N/mm2 -> {"CUMPLE" if tau_w2<=tau_adm else "NO"}')
 o('  Propuesta para C3 (A4 editara los cuadros de C3 si A3 ratifica): chapa insertada de Al 5083 de 10 mm (0,9 x 0,9 m) bajo molinete+estopor+escobén en cubierta de proa (cubierta E6 5 mm -> 10 mm local), 2 baos reforzados T100x6+50x6 y puntal a la cuaderna #38 (x 19,0); masa +%.0f kg [EST]' % (0.9*0.9*0.010*2700 - 0.9*0.9*0.005*2700 + 2*0.9*(0.1*0.006+0.05*0.006)*2700 + 6.0))
 # ---------- 6. Amarre y remolque ----------
-o('\n-- 6. Amarre y remolque (Ord. 7/94 Tabla C4 [V-web NV]; ABS Tabla 2 solo desde EN 150 -> no aplica; HSC 6.1.3/6.1.4/6.3/6.4) --')
+o('\n-- 6. Amarre y remolque (Ord. 7/94 Tabla C4 [V-local]; ABS Tabla 2 solo desde EN 150 -> no aplica; HSC 6.1.3/6.1.4/6.3/6.4) --')
 BS_tow = interp(6); BS_moor = interp(7)
 o(f'  Remolque: BS >= {BS_tow:.1f} kN (Tabla C4 interpolada a NE2 {NE2:.0f}) ; estachas: BS >= {BS_moor:.1f} kN; ABS 17: A/EN = {A/EN:.2f} {"> 0,9: +1 estacha" if A/EN>0.9 else "<= 0,9"}')
 # control fisico del remolque: resistencia a baja velocidad (REF: c2_resistencia.txt, M3 NTUA fuera de rango; M1/M2 no validos a V<12 kn) -> solo cota
 R6 = 3.4
 o(f'  Control fisico [REF/orden de magnitud]: R(6 kn) casco ~{R6} kN (c2_resistencia.txt M3 NTUA, fuera de rango) x factor dinamico 3-5 = {R6*3:.0f}-{R6*5:.0f} kN << {BS_tow:.0f} kN -> el valor normativo rige; HSC 6.3.3: velocidad maxima de remolque en el manual: 6 kn [propuesta].')
-sw_tow = 1.2*BS_tow
+sw_tow = 1.2*1.6*BS_tow   # cabo de poliamida: BS >= k x 65 kN, k = 1,6 (7/94 4.1.2 a); bita dimensionada para el cabo adoptado
 o(f'  Carga de diseno de la bita de remolque (HSC 6.1.4: margen >= 20 %): 1,2 x BS = {sw_tow:.1f} kN ; SWL marcada (ABS 19.5) <= 80 % = {0.8*sw_tow:.0f} kN')
 sw_moor = 1.2*BS_moor
 o(f'  Cornamusas: diseno 1,2 x {BS_moor:.1f} = {sw_moor:.1f} kN; SWL 80 % = {0.8*sw_moor:.0f} kN')
 # bita de remolque: tubo Al 5083 H116 soldado, carga horizontal en la cabeza a h sobre cubierta
-for Dt, tt in ((168.3, 8.0), (193.7, 8.0), (193.7, 10.0)):
+for Dt, tt in ((193.7, 10.0), (219.1, 10.0), (219.1, 12.5)):
     hh = 0.20
     Z = math.pi/32*(Dt**4-(Dt-2*tt)**4)/Dt     # mm3
     Mf = sw_tow*1e3*hh*1e3                       # N mm
@@ -157,10 +159,10 @@ for Dt, tt in ((168.3, 8.0), (193.7, 8.0), (193.7, 10.0)):
     o(f'  Bita de remolque tubo Ø{Dt}x{tt}: Z = {Z/1e3:.0f} cm3, M = {sw_tow:.1f} kN x {hh} m = {Mf/1e6:.1f} kN m -> sigma = {sig:.0f} N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> {"CUMPLE" if sig<=100 else "NO"}')
 o(f'  Carga a la cubierta de la bita de remolque: H = {sw_tow:.0f} kN a 0,20 m -> momento al piso {sw_tow*0.2:.1f} kN m -> chapa insertada 10 mm y baos T100x6+50x6 (propuesta; elegir el primer diametro de las lineas anteriores que cumple).')
 # pesos de amarre/remolque
-n_estacha, L_estacha = 4, 40.0
+n_estacha, L_estacha = 4, 72.0   # 7/94 Tabla C4 'longitud' 71,2 m (lectura literal, A4-217)
 m_estachas = n_estacha*L_estacha*0.21     # poliamida 3 cordones Ø20: 0,21 kg/m [EST]
-m_remolque = 70.0*0.28 + 2.0              # cabo de remolque Ø22 poliamida 70 m + guardacabo
-o(f'  Estachas: {n_estacha} x {L_estacha:.0f} m poliamida Ø20 mm (>= 20 mm, Ord. 7/94 B 4.1.4; BS ~ 70 kN >= {BS_moor:.1f}) = {m_estachas:.0f} kg ; cabo de remolque 70 m Ø22 = {m_remolque:.0f} kg [EST 0,21/0,28 kg/m NV catalogo]')
+m_remolque = 72.0*0.35 + 2.0              # cabo de remolque poliamida Ø24 (BS >= 1,6 x 65 = 104 kN, 7/94 4.1.2 a) 72 m + guardacabo [EST 0,35 kg/m NV]
+o(f'  Estachas: {n_estacha} x {L_estacha:.0f} m poliamida Ø20 mm (>= 20 mm, Ord. 7/94 B 4.1.4; BS ~ 70 kN >= {BS_moor:.1f}) = {m_estachas:.0f} kg ; cabo de remolque 72 m Ø24 = {m_remolque:.0f} kg [EST 0,21/0,35 kg/m NV catalogo]')
 o('  Bitas/cornamusas (Ord. 7/94 B 4.1.5: >= 2 bitas a proa y 2 a popa): 4 cornamusas abatibles de Al (proa x 19,2 y +-0,9; popa x 0,7 y +-2,3), 2 cornamusas al traves (x 10,5, y +-2,9) y 1 bita de remolque proa (x 19,9 sobre crujia, delante del molinete) + 1 bita de popa de remolque (x 0,5 crujia) = 8 piezas [A3 ubica]. Masas [EST]: 4,5 kg cornamusa abatible x 6 + 14 kg bita x 2 = 55 kg.')
 o('  4.4.2.1 (cubierta sin obstaculos): las cornamusas de las areas de embarco (x 0-7 y 13,5-20) deben ser ABATIBLES o empotradas en el trancanil/cinton (altura < 25 mm plegadas); la bita de remolque y el molinete son excepcion (proa x > 19,0, fuera del area de pasillo y puestos de embarco).')
 # ---------- 7. Pesos y centros -> C0/C1 ----------

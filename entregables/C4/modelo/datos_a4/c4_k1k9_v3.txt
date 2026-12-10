@@ -1,23 +1,23 @@
 == A4: K1-K9 de C1 con pesos C4 v2 (variante A, motor propio c1_motor) ==
-Items C4 v2: 32 partidas, neto +981 kg absorbido por el margen (W de cada condicion sin cambio). Viento del mastil nuevo 1,5 m2 a z 7,0.
-L0       KGv 1.8012 (dKG +3.65 cm) LCG 8.6224 TCG -0.0342 GMc 2.494 T 0.9083 thf 84.3 thcub 33.4 lw1 18.35 cm  K1-K9: CUMPLEN
-C1       KGv 1.7984 (dKG +3.03 cm) LCG 8.2108 TCG -0.0219 GMc 2.833 T 0.9752 thf 74.7 thcub 31.7 lw1 14.92 cm  K1-K9: CUMPLEN
-C2       KGv 1.8132 (dKG +3.07 cm) LCG 8.2001 TCG -0.0239 GMc 2.821 T 0.9690 thf 75.1 thcub 31.8 lw1 15.14 cm  K1-K9: CUMPLEN
-C3       KGv 1.7689 (dKG +3.14 cm) LCG 8.1756 TCG -0.0244 GMc 2.872 T 0.9577 thf 75.9 thcub 32.1 lw1 15.54 cm  K1-K9: CUMPLEN
-C4       KGv 1.8344 (dKG +3.25 cm) LCG 8.4544 TCG -0.0271 GMc 2.621 T 0.9535 thf 79.1 thcub 32.2 lw1 16.09 cm  K1-K9: CUMPLEN
-C5       KGv 1.8539 (dKG +3.40 cm) LCG 8.6801 TCG -0.0295 GMc 2.450 T 0.9411 thf 82.1 thcub 32.5 lw1 16.90 cm  K1-K9: CUMPLEN
-C6       KGv 1.8058 (dKG +3.48 cm) LCG 8.6651 TCG -0.0303 GMc 2.494 T 0.9296 thf 82.9 thcub 32.8 lw1 17.39 cm  K1-K9: CUMPLEN
-C7       KGv 1.8296 (dKG +3.58 cm) LCG 8.7196 TCG -0.0336 GMc 2.425 T 0.9192 thf 84.2 thcub 33.1 lw1 17.95 cm  K1-K9: CUMPLEN
-C8       KGv 1.8249 (dKG +3.08 cm) LCG 8.2529 TCG -0.0252 GMc 2.775 T 0.9696 thf 75.6 thcub 31.8 lw1 15.19 cm  K1-K9: CUMPLEN
-E1-C1    KGv 1.7978 (dKG +3.03 cm) LCG 8.2254 TCG -0.0125 GMc 2.825 T 0.9758 thf 74.8 thcub 31.6 lw1 14.92 cm  K1-K9: CUMPLEN
-E2-C1    KGv 1.7962 (dKG +3.03 cm) LCG 8.2791 TCG +0.0028 GMc 2.793 T 0.9780 thf 75.2 thcub 31.6 lw1 14.91 cm  K1-K9: CUMPLEN
-E3-C1    KGv 1.7942 (dKG +3.03 cm) LCG 8.3393 TCG +0.0267 GMc 2.757 T 0.9803 thf 75.6 thcub 31.5 lw1 14.90 cm  K1-K9: CUMPLEN
-E1-C5    KGv 1.8531 (dKG +3.40 cm) LCG 8.6965 TCG -0.0190 GMc 2.442 T 0.9416 thf 82.2 thcub 32.5 lw1 16.90 cm  K1-K9: CUMPLEN
-E2-C5    KGv 1.8514 (dKG +3.40 cm) LCG 8.7566 TCG -0.0019 GMc 2.411 T 0.9436 thf 82.6 thcub 32.4 lw1 16.88 cm  K1-K9: CUMPLEN
-E3-C5    KGv 1.8491 (dKG +3.40 cm) LCG 8.8240 TCG +0.0249 GMc 2.377 T 0.9457 thf 83.0 thcub 32.4 lw1 16.87 cm  K1-K9: CUMPLEN
-E4-C5    KGv 1.8498 (dKG +3.40 cm) LCG 8.5916 TCG +0.0010 GMc 2.504 T 0.9381 thf 81.6 thcub 32.6 lw1 16.92 cm  K1-K9: CUMPLEN
-H1-C5    KGv 1.8594 (dKG +3.38 cm) LCG 8.6580 TCG -0.0170 GMc 2.459 T 0.9421 thf 81.8 thcub 32.5 lw1 16.83 cm  K1-K9: CUMPLEN
-I1       KGv 1.8194 (dKG +3.19 cm) LCG 8.4350 TCG +0.0964 GMc 2.655 T 0.9608 thf 78.3 thcub 32.0 lw1 15.76 cm  K1-K9: CUMPLEN
+Items C4 v2: 32 partidas, neto +1042 kg absorbido por el margen (W de cada condicion sin cambio). Viento del mastil nuevo 1,5 m2 a z 7,0.
+L0       KGv 1.8009 (dKG +3.62 cm) LCG 8.6405 TCG -0.0342 GMc 2.485 T 0.9089 thf 84.4 thcub 33.4 lw1 18.35 cm  K1-K9: CUMPLEN
+C1       KGv 1.7982 (dKG +3.01 cm) LCG 8.2259 TCG -0.0219 GMc 2.824 T 0.9758 thf 74.8 thcub 31.6 lw1 14.92 cm  K1-K9: CUMPLEN
+C2       KGv 1.8129 (dKG +3.04 cm) LCG 8.2154 TCG -0.0239 GMc 2.812 T 0.9697 thf 75.2 thcub 31.8 lw1 15.14 cm  K1-K9: CUMPLEN
+C3       KGv 1.7686 (dKG +3.11 cm) LCG 8.1912 TCG -0.0244 GMc 2.862 T 0.9583 thf 76.0 thcub 32.1 lw1 15.54 cm  K1-K9: CUMPLEN
+C4       KGv 1.8341 (dKG +3.22 cm) LCG 8.4706 TCG -0.0271 GMc 2.611 T 0.9541 thf 79.2 thcub 32.2 lw1 16.08 cm  K1-K9: CUMPLEN
+C5       KGv 1.8536 (dKG +3.37 cm) LCG 8.6970 TCG -0.0295 GMc 2.441 T 0.9417 thf 82.2 thcub 32.5 lw1 16.90 cm  K1-K9: CUMPLEN
+C6       KGv 1.8055 (dKG +3.45 cm) LCG 8.6824 TCG -0.0303 GMc 2.485 T 0.9302 thf 83.0 thcub 32.8 lw1 17.39 cm  K1-K9: CUMPLEN
+C7       KGv 1.8293 (dKG +3.55 cm) LCG 8.7374 TCG -0.0336 GMc 2.416 T 0.9198 thf 84.3 thcub 33.1 lw1 17.95 cm  K1-K9: CUMPLEN
+C8       KGv 1.8247 (dKG +3.05 cm) LCG 8.2683 TCG -0.0252 GMc 2.766 T 0.9702 thf 75.8 thcub 31.8 lw1 15.18 cm  K1-K9: CUMPLEN
+E1-C1    KGv 1.7976 (dKG +3.01 cm) LCG 8.2405 TCG -0.0125 GMc 2.816 T 0.9764 thf 74.9 thcub 31.6 lw1 14.92 cm  K1-K9: CUMPLEN
+E2-C1    KGv 1.7960 (dKG +3.01 cm) LCG 8.2942 TCG +0.0028 GMc 2.783 T 0.9785 thf 75.3 thcub 31.6 lw1 14.91 cm  K1-K9: CUMPLEN
+E3-C1    KGv 1.7940 (dKG +3.01 cm) LCG 8.3544 TCG +0.0267 GMc 2.748 T 0.9809 thf 75.8 thcub 31.5 lw1 14.89 cm  K1-K9: CUMPLEN
+E1-C5    KGv 1.8528 (dKG +3.37 cm) LCG 8.7134 TCG -0.0190 GMc 2.433 T 0.9422 thf 82.3 thcub 32.5 lw1 16.89 cm  K1-K9: CUMPLEN
+E2-C5    KGv 1.8511 (dKG +3.37 cm) LCG 8.7735 TCG -0.0019 GMc 2.402 T 0.9441 thf 82.7 thcub 32.4 lw1 16.88 cm  K1-K9: CUMPLEN
+E3-C5    KGv 1.8488 (dKG +3.37 cm) LCG 8.8409 TCG +0.0249 GMc 2.368 T 0.9463 thf 83.1 thcub 32.3 lw1 16.87 cm  K1-K9: CUMPLEN
+E4-C5    KGv 1.8495 (dKG +3.37 cm) LCG 8.6085 TCG +0.0010 GMc 2.495 T 0.9387 thf 81.7 thcub 32.6 lw1 16.91 cm  K1-K9: CUMPLEN
+H1-C5    KGv 1.8591 (dKG +3.35 cm) LCG 8.6748 TCG -0.0170 GMc 2.450 T 0.9427 thf 81.9 thcub 32.5 lw1 16.83 cm  K1-K9: CUMPLEN
+I1       KGv 1.8191 (dKG +3.16 cm) LCG 8.4508 TCG +0.0964 GMc 2.646 T 0.9614 thf 78.4 thcub 32.0 lw1 15.76 cm  K1-K9: CUMPLEN
 C1ref    KGv 1.7681 (dKG +0.00 cm) LCG 8.1756 TCG +0.0066 GMc 2.886 T 0.9738 thf 74.4 thcub 31.7 lw1 14.23 cm  K1-K9: CUMPLEN
 C5ref    KGv 1.8199 (dKG +0.00 cm) LCG 8.6407 TCG +0.0024 GMc 2.506 T 0.9398 thf 81.9 thcub 32.6 lw1 16.12 cm  K1-K9: CUMPLEN
 E3-C5ref KGv 1.8151 (dKG +0.00 cm) LCG 8.7846 TCG +0.0568 GMc 2.432 T 0.9445 thf 82.7 thcub 32.4 lw1 16.09 cm  K1-K9: CUMPLEN
@@ -49,15 +49,15 @@ E3-C5ref KGv 1.8151 (dKG +0.00 cm) LCG 8.7846 TCG +0.0568 GMc 2.432 T 0.9445 thf
   E3-C5ref K8: margen recalculado +42.7482 vs publicado 42.75  (d -0.0018)
 
 == Diferencias por criterio (peor caso entre condiciones C4 v2 vs v14), K1-K9 ==
-  K1: mayor perdida de margen -0.0594 en L0 (margen resultante +2.3444)
-  K2: mayor perdida de margen -0.0200 en L0 (margen resultante +0.5459)
+  K1: mayor perdida de margen -0.0688 en L0 (margen resultante +2.3350)
+  K2: mayor perdida de margen -0.0206 en L0 (margen resultante +0.5453)
   K3: mayor perdida de margen -1.0000 en C1 (margen resultante +29.0000)
-  K4: mayor perdida de margen -0.0059 en L0 (margen resultante +0.1787)
-  K5: mayor perdida de margen -0.0040 en L0 (margen resultante +0.1158)
-  K6: mayor perdida de margen -0.0099 en L0 (margen resultante +0.2895)
-  K7: mayor perdida de margen -0.0347 en L0 (margen resultante +0.2003)
-  K8: mayor perdida de margen +0.2269 en C4 (margen resultante +39.1169)
-  K9: mayor perdida de margen -0.1509 en E1-C5 (margen resultante +4.5530)
+  K4: mayor perdida de margen -0.0062 en L0 (margen resultante +0.1784)
+  K5: mayor perdida de margen -0.0041 en L0 (margen resultante +0.1157)
+  K6: mayor perdida de margen -0.0104 en L0 (margen resultante +0.2890)
+  K7: mayor perdida de margen -0.0349 en L0 (margen resultante +0.2001)
+  K8: mayor perdida de margen +0.3235 en I1 (margen resultante +38.4435)
+  K9: mayor perdida de margen -0.1525 en E1-C5 (margen resultante +4.5514)
 
 Criterios que NO cumplen en las 18 condiciones: 0 (ninguno)
 (v14: 0 incumplimientos en la variante A: [])

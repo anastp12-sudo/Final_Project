@@ -35,7 +35,7 @@ evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] central: 72 s (<= 
 evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesimista: 125 s (<= 180 s; margen 55 s)
 evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_babor: 125 s (<= 180 s; margen 55 s)
 evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_popa: 125 s (<= 180 s; margen 55 s)
-A3-222: C4 neto vs C0 v14 = +981 kg en (x 10.01; y -1.00; z 2.81) [centroide de la suma con signo]; margen de diseno 3.057 -> 2.076 t (absorbe; Delta fijo)
+A3-222: C4 neto vs C0 v14 = +1042 kg en (x 10.44; y -0.94; z 2.74) [centroide de la suma con signo]; margen de diseno 3.057 -> 2.014 t (absorbe; Delta fijo)
 --- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
 A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
-con este arreglo       : Delta 32.51 t  LCG 8.18 m (0.419 Lw)  KG 1.79 m ; LCB hidrostatico 8.345 m (0.428 Lw) -> LCG-LCB = -0.17 m (-0.9 % Lw)
+con este arreglo       : Delta 32.51 t  LCG 8.19 m (0.420 Lw)  KG 1.79 m ; LCB hidrostatico 8.345 m (0.428 Lw) -> LCG-LCB = -0.15 m (-0.8 % Lw)

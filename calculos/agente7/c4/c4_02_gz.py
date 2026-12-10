@@ -26,7 +26,7 @@ if __name__ == "__main__":
     A = cargas()
     conds = sys.argv[1:] or list(A.keys())
     jobs = [(k, A[k]["W"], A[k]["LCG"], A[k]["KGv"]) for k in conds]
-    fn = os.path.join(H, "salida", "gz_c4_a7.json")
+    fn = os.path.join(H, os.environ.get("C4_SAL", "salida"), "gz_c4_a7.json")
     res = json.load(open(fn)) if os.path.exists(fn) else {}
     with Pool(6) as p:
         for cond, out in p.imap_unordered(curva, jobs):

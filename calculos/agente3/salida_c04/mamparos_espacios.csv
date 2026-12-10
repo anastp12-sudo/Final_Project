@@ -4,7 +4,7 @@ mamparo,BH1,Mamparo de local de servomotor/timones,2.0,2.0,4,4,,"estanco; recort
 mamparo,BH2,Mamparo de popa de sala de maquinas,5.5,5.5,11,11,,"estanco (pasaje de ejes paralelos y +-1,10 con prensaestopas a z 0,77, v14)"
 mamparo,BH3,Mamparo de proa de sala de maquinas,10.0,10.0,20,20,,estanco + puerta/escotilla no requerida
 mamparo,BH4,Mamparo de proa del local de servicios,14.0,14.0,28,28,,estanco
-mamparo,BH5,Mamparo de colision,18.0,18.0,36,36,,"estanco, sin aberturas bajo cubierta"
+mamparo,BH5,Mamparo de colision,18.0,18.0,36,36,,"estanco, sin aberturas bajo cubierta; A3-225 (Ord. 7/94 3.6, A4-219): pasa-mamparos estancos o sin pasos; la caja de cadenas drena a la mar por gravedad con valvula de retencion (boca z >= 1,40, 0,48 m sobre la flotacion de proa)"
 espacio,E1,Local de servomotor y timones,0.0,2.0,0,4,1.0,"servo hidraulico x2 (circuitos independientes), vastagos de timon, bomba de emergencia, luz y salida por escotilla de cubierta de popa"
 espacio,E2,Local de auxiliares y tanques de combustible,2.0,5.5,4,11,0.9,"tanques laterales de combustible (zona), grupo electrogeno, 4 baterias (2 por motor, Ord. 4.9), tableros, tanque de aceite, CO2/extincion fija"
 espacio,E3,Sala de maquinas,5.5,10.0,11,20,0.7,"2 motores clase DI13/D16 + reductores, ventilacion, filtros Racor; pasillo central 1,1 m entre motores"

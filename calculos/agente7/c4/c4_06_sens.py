@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import c4_common as C
 M = C.M; c = C.V14.CascoT(801)
 rows = list(csv.DictReader(open(C.ITEMS)))
-Mn = json.load(open(os.path.join(H, "salida", "c4_00.json")))["Mn"]
+Mn = json.load(open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "c4_00.json")))["Mn"]
 def cond(name, mod):
     l = []
     for r in rows:
@@ -43,4 +43,4 @@ for tag, mod in (("S2 retiro de contra incendio C0 = 0", S2), ("S3 masas C4 agre
         W, LCG, KG, TCG, T, a, GM = run(k, mod2, tag)
         netkg = (Mn + d)*1000
         P(f"{tag:44s} {k:6s} {W:7.3f} {LCG:7.4f} {KG:7.4f} {T:7.4f} {a:+10.2f} {GM:7.3f}   neto C4 {netkg:+.0f} kg = {(Mn+d)/3.7315*100:.0f} % del margen ; quedan {(3.7315-Mn-d):.2f} t = {(3.7315-Mn-d)/24.877*100:.1f} % de la rosca")
-open(os.path.join(H, "salida", "c4_06_sens.txt"), "w").write("\n".join(L))
+open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "c4_06_sens.txt"), "w").write("\n".join(L))

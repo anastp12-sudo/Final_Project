@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import c4_common as C4; V14 = C4.V14; M = C4.M
 cargas = C4.cargas
 R = os.path.abspath(os.path.join(H, "..", ".."))
-A = cargas(); G = json.load(open(os.path.join(H, "salida", "gz_c4_a7.json")))
+A = cargas(); G = json.load(open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "gz_c4_a7.json")))
 # viento: v14 48,7 m2 con centroide 2,4617 m s/l.b. (incluye mastil 1,0 m2 a z 6,2, segun A4); C4: mastil 1,6 m2 a z 7,0 reemplaza al anterior
 AREA = 48.7 - 1.0 + 1.6; ZC_BASE = (48.7*(1.51+0.9517) - 1.0*6.2 + 1.6*7.0)/AREA; P_VIENTO, PHI1 = 504.0, 15.0
 L = []
@@ -151,5 +151,5 @@ for k in ["K1","K2","K4","K5","K6","K7","K8","K9"]:
 P("K3 minimo: " + str(min((r["K3"][0], cnd) for cnd, r in res.items())))
 P("\nAngulos de inundacion y borde (A7) por condicion: thf_N, th_deck, GMc(slope)")
 for cnd, r in res.items(): P(f"  {cnd:7s} thf_N {r['thf_N']:5.1f} borde {r['th_deck']:5.1f} esc.est {r['phi_est']:6.2f} GM(pend) {r['GM']:.3f}  lw1 {100*r['lw1']:.2f} cm")
-json.dump({k: {kk: vv for kk, vv in v.items() if kk != "flood"} for k, v in res.items()}, open(os.path.join(H, "salida", "criterios_c4_a7.json"), "w"), default=lambda o: float(o) if hasattr(o, "__float__") else str(o), indent=1)
-open(os.path.join(H, "salida", "c4_03_criterios.txt"), "w").write("\n".join(L))
+json.dump({k: {kk: vv for kk, vv in v.items() if kk != "flood"} for k, v in res.items()}, open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "criterios_c4_a7.json"), "w"), default=lambda o: float(o) if hasattr(o, "__float__") else str(o), indent=1)
+open(os.path.join(H, os.environ.get("C4_SAL", "salida"), "c4_03_criterios.txt"), "w").write("\n".join(L))

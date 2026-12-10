@@ -1,0 +1,53 @@
+== 1. NE2 de la Ord. 7/94 (A4-216) ==
+L = 20.25 m, B/2 + D = 5.45 m, A = 48.15 m2 -> NE2 = 1447 (A4 1 447). Sensibilidad: +-6 m2 de A -> 1414..1479
+90 kg HHP cumple 7/94 2.3.1 b) (84,5 kg = 1,4 x 60,3) mientras NE2 <= 1 526 (A4): holgura 79 = 14.8 m2 de A
+84,5 kg = 1,4 x 0,75 x 80,4 = 84.4 kg: coincide; ABS rige (90 kg, +6.5 %).
+Cadena gr. 2 Ø12,5: 96,25 m x 3,7 kg/m (Tabla B2) = 356.1 kg (A4 356) vs gr.1 con 3,41 = 328.2: +28 kg
+Cargas de soporte (ABS 11.3.1) con rotura 92 kN gr.2: estopor 80 % = 73.6 kN (antes 52,7 con 66 kN); molinete/freno 45 % = 41.4 kN. Izado 41,7 Dc2 = 6.52 kN, P = F v = 977 W
+
+== 2. Pesos netos C4 v3.1 vs C0 v14 (items de A4, recalculados) ==
+suma de items: +1042.5 kg (A4 +1 042)
+fondeo/amarre (ancla, molinete, estopor, cadena, cabos, bitas, bitas abatibles, -C0 ancla/cadena/estachas): +324.8 kg (A4 +325)
+Delta fijo (margen 3,73 t absorbe): dLCG +6.86 cm (A4 +5,03 con margen en x 8,78); dKG +2.95 cm (A4 +3,01); dTCG -2.85 cm (A4 -2,85/-2,19 con condicion)
+Con el margen consumido descontado de su centro (A3-222): dLCG(A4) = +5.03 cm; margen consumido 1042 kg -> queda 2.69 t (27.9 % del margen usado; 10.8 % de la rosca 24,88 t)
+Cifras canonicas adoptadas (motor C1 de A4, c4_k1k9_v3.txt): LCG 8,176 -> 8,226 m; KG 1,768 -> 1,798 m; asiento 9,9 -> 7.9 cm por popa (dtrim +1.96 cm proa); GMc C1 2,824 m (min. E3-C5 2,368 m >= 2,25-2,30)
+
+== 3. Bitas: tension por flexion del tubo (Al; admisible 100 N/mm2 [EST/C3]) ==
+biton popa 125 kN: Ø193.7 x 10.0: W = 252 cm3, sigma = 99 N/mm2 (CUMPLE)
+biton popa 125 kN: Ø219.1 x 10.0: W = 328 cm3, sigma = 76 N/mm2 (CUMPLE)
+biton popa 125 kN: Ø219.1 x 12.5: W = 397 cm3, sigma = 63 N/mm2 (CUMPLE)
+Brida de 2 ramales a 17,4 grados: 54.5 kN/ramal x 1,2 = 65.4 kN (A4 54,5 / 65,4); bitas 9/10 de proa tubo Ø168,3 x 8: sigma = 85 N/mm2 (A4 85); capacidad de diseno de bita 78 kN > 65,4
+Masa extra del biton Ø219,1x10 vs Ø193,7x8 (tubo de 0,30 m): 1.5 kg [EST] (dentro de los 55 kg de 'cornamusas + bitas' +-30 %)
+4.1.5: altura util >= 140 mm = 4 vueltas Ø20 (80 mm) + 60: bitas abatibles desplegadas con 0,20 m (brazo de calculo) >= 0,14; plegadas < 25 mm: mecanismo con pasador (3 tubos de bisagra) = proveedor [NV]
+
+== 4. Escalas de embarco 3,2 m (3/18 8.4.5, calado minimo) ==
+Rosca sin margen 24,88 t -> T medio 0.852 m (A4 0,845; sin asiento); francobordo en portillo x 14,8-16,0: 1.79-1.86 m (A4 1,82 en x 15,3)
+L = fb 1.86 + 0,15 + 0,40 + 0,75 = 3.16 m <= 3,20 (margen 0.04 m): 2 x 3,2 m (11 peldanos de 0,30 m: 3.3 m) CUMPLE; 3,0 m no (3.16 > 3,0). Literal con asiento 10 y escora 20: fb + 1,31 + 0,96 = 4.13 m: inalcanzable -> equivalencia (Parte A 5/8.4.5 2.a frase), consulta a Prefectura
+
+== 5. Lanzamiento por una u otra banda (3/18 8.6.8): rampa/portillo a ambas bandas (decision A3 para Ana, 1 balsa) ==
+Cuna babor x 14,75-16,0, |y| 1,60-2,30, +0,25 m. Hacia babor: rampa 0,80 m a 15 grados (A3-217): 45-57 kgf [mu 0,1-0,2]
+Hacia estribor: baja por la rampa interior de la cuna (0,25/sen 15 = 0.97 m, retener 33 kgf) y se arrastra sobre cubierta a lo ancho (mu 0,3-0,5 antideslizante, sobre 2 patines/rodillos mu <= 0,15): 19-63 kgf = 2 personas; recorrido de y -1,60 a +2,90 = 4,5 m
+Portillo estribor x 14,8-16,0 (1,20 m) vs contenedor 1,156 m: holgura 0,044 m (justa, igual que babor) ; en estribor la balsa sale por un tobogan abatible de 0,80 m a 15 grados con tope a la altura del cinturon (+0,05) y cae al agua (las balsas se ensayan con caida de estiba [NV: SOLAS LSA 4.1.1.2: 18 m]); masa +8 kg [EST], eje y +2,9 (efecto en TCG 0.674 mm)
+El recorrido de arrastre cruza el puesto de reunion (x 14-16, y -1,50...+0,45): se usa solo en el momento del lanzamiento; zafa hidrostatica (4-17) es el medio principal. Con 3 tripulantes (8.3.3: 1 encargado de la balsa). 2.a balsa: +126 kg (+12 % de +1 042; 3,4 % del margen) NO adoptada: Ana decide, esta alternativa queda como opcion registrada
+
+== 6. EPIRB en gabinete externo del mamparo lateral de la timonera (3/18 1.3.2) ==
+Mamparo lateral estribor y = +1,60 (planta x 7,5-12,1); gabinete 0,20 x 0,40 x 0,20 m en x 8.90 (a popa de S_LAT_E x 10,2-10,9 y de S_VENT x 11,5-12,1), z 4.45-4.85 = 2.00-2.40 m sobre la cubierta (z 2.45): libre de cabezas (>= 2,0 m), 0,20 m bajo el techo (z 5,05) sin voladizo: zafa hacia arriba libre; pasillo lateral 1.30 m (el gabinete a >= 2 m de altura no lo reduce)
+Masa/centro del bloque 'EPIRB+zafa+SART+VHF' (8,4 kg): el EPIRB (~2 kg) pasa de (11,0; 0; 5,0) a (8,9; +1,7; 4,65): dLCG -0.000 mm, dTCG 0.000 mm: nulo
+
+== 7. Caja de cadenas, BH5, tapa ESC_CAD, drenaje (7/94 3.5/3.6) ==
+BH5 (x 18,0) estanco sin aberturas bajo cubierta (C0 v14); caja de cadenas x 18,2-19,06 en E6 (a proa de BH5), piso z 1,40; tubo de cadena en x 18,96 baja de cubierta a la caja; ESC_CAD x 18,20-18,80 enrasada y estanca sin brazola (A3-96): CUMPLE lo pedido (A4-219); falta: junta/6 tornillos o cierre rapido con retenes y pasa-mamparos estancos de los cables del molinete (C5)
+Drenaje de la caja: piso z 1,40 a 0.48 m sobre la flotacion de proa (T 0.92); semimanga del casco a z 1,40 en x 18,5: 0.581 m -> escora de inmersion de la boca ~ 40 grados (valvula de retencion: no cuenta como abertura de inundacion; A7 la incluye en la lista de C1)
+Volumen de caja requerido 1,1 d2 L / 1e5 = 0.165 m3 (Ø12,5; igual con gr. 2) de 0,974 m3: 17 %
+
+== 8. Estiba de cabos en el panol E5 (7/94 4; A4-218) ==
+Poliamida 3 cordones: 4 x Ø20 x 72 m + Ø24 x 72 m = 0.123 m3 neto; adujado (llenado 50 % [EST]) 0.25 m3; masa 4 x 72 x 0,21 + 72 x 0,35 = 86 kg (A4 88 con 60+27)
+Panol E5 x 14,0-18,0, piso z 1,0, 3 modulos (A3-96): volumen bruto util ~ 7 m3 [EST: 4,0 x 2,2 x 1,5 x 50 %] >> 0.25 m3: CABE
+Cable/BS: poliamida Ø24 con BS >= 104 kN [NV catalogo: ~90-105 kN]: ratifico CONDICIONADO al certificado del fabricante (Parte A 4); si < 104 kN, Ø26 (+4 kg [EST], sin efecto en pesos)
+
+== 9. L6/L7 y cofre de CO2: correccion de A3-222 ==
+Cofre x 4.30-5.10, |y| 2.35-2.85, tope z 3.97. Angulo desde el eje de PROA 26.6-36.2 grados => desde el eje de POPA 143.8-153.4 grados; el sector de L6/L7 es +-67,5 grados del eje de popa: el cofre queda FUERA (A4-223 tiene razon).
+Error de A3-222 (revision c4_222_ratificacion.py y V14b de c4_luces.py): calculo atan2(y, x - x_L6) = angulo desde la proa y lo rotulo 'desde el eje de popa': por eso conclui que el cofre estaba 'dentro de +-67,5'. Retiro esa justificacion. Cualquier objeto a proa de L6 (x > 0,40) esta a >= 90 grados del eje de popa: nada obstruye el sector.
+Decision: L6 z 3,75 (1.21 m sobre cubierta; 0.31 m sobre el pasamanos de 0,90 m), L7 z 5,75 (2,00 m sobre L6, Anexo I 2(i) [NV literal]). El poste de popa baja 0,40 m (menos viento y masa), sin efecto en pesos ni K1-K9.
+
+== 10. Cargas para C3 (no se rehace C3: solo lista) ==
+Estopor/escoben/chapa bajo molinete: 0,80 x 92 = 73,6 kN (antes 52,7 con gr.1 66 kN); molinete 0,45 x 92 = 41,4 kN; bitas de proa 9/10: 65,4 kN por ramal (antes 41 kN; bita 78 kN OK); biton de popa abatible: 125 kN (antes 78) con Ø219,1x10; guias/pasacabos SWL <= 80 % de 125 = 100 kN. Refuerzo local de cubierta/cuadernas bajo cada uno: recalcular en C3 (chapa insertada 10 mm de 0,9 x 0,9 m y 4 pernos M16 8.8 para 52,7 kN: relacion de carga 1.40)

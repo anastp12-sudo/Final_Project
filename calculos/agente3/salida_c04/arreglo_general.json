@@ -72,7 +72,7 @@
    "nombre": "Mamparo de colision",
    "x": 18.0,
    "cuaderna": 36,
-   "funcion": "estanco, sin aberturas bajo cubierta"
+   "funcion": "estanco, sin aberturas bajo cubierta; A3-225 (Ord. 7/94 3.6, A4-219): pasa-mamparos estancos o sin pasos; la caja de cadenas drena a la mar por gravedad con valvula de retencion (boca z >= 1,40, 0,48 m sobre la flotacion de proa)"
   }
  ],
  "espacios": [
@@ -537,7 +537,49 @@
     "ang_deg": 15.0,
     "z_fin": 2.716792137907307
    },
-   "nota": "A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible)"
+   "tobogan_estribor": {
+    "x0": 14.75,
+    "x1": 16.0,
+    "y0": 2.3,
+    "y1": 3.07,
+    "largo_m": 0.8,
+    "ang_deg": 15.0,
+    "nota": "A3-225 (Ord. 3/18 8.6.8; decision para Ana: rampa/portillo a ambas bandas en lugar de 2.a balsa +126 kg): tobogan abatible a estribor, la balsa baja por la rampa interior de la cuna (0,97 m) y se arrastra 4,5 m por cubierta (45-63 kgf); +8 kg [EST]"
+   },
+   "portillos": [
+    {
+     "banda": "babor",
+     "x0": 14.8,
+     "x1": 16.0
+    },
+    {
+     "banda": "estribor",
+     "x0": 14.8,
+     "x1": 16.0
+    }
+   ],
+   "nota": "A3-216: babor, dentro del portillo del pasamanos (x 14,8-16,0); masa 126 kg + cuna ~20 kg [EST]; lejos de motores y tanques (>= 4 m de BH3, E3/E4 no son combustible); A3-225: lanzamiento por una u otra banda (3/18 8.6.8) con tobogan a estribor"
+  },
+  "epirb": {
+   "nombre": "Gabinete de EPIRB 406 MHz (G-EPIRB) con zafa hidrostatica, cara externa del mamparo lateral de estribor de la timonera",
+   "x0": 8.8,
+   "x1": 9.0,
+   "y0": 1.6,
+   "y1": 1.8,
+   "z0": 4.45,
+   "z1": 4.85,
+   "nota": "A3-225 (Ord. 3/18 1.3.2; A4-221): a popa de S_LAT_E (x 10,2-10,9) y de S_VENT_E (x 11,5-12,1); 2,0-2,4 m sobre la cubierta (sobre cabezas, no reduce el pasillo lateral); 0,20 m bajo el techo sin voladizo: zafa libre; dimensiones del gabinete [EST], plano del fabricante [NV]"
+  },
+  "escalas_embarco": {
+   "nombre": "Escalas de embarco 2 x 3,2 m (11 peldanos, 6,5 kg c/u), una por portillo de la balsa",
+   "largo_m": 3.2,
+   "peldanos": 11,
+   "banda": [
+    "babor",
+    "estribor"
+   ],
+   "x": 15.4,
+   "nota": "A3-225 (A4-222; Ord. 3/18 8.4.5): L = francobordo 1,86 (rosca sin margen, T 0,852) + 0,75 (Hs/2) + 0,15 + 0,40 = 3,16 m <= 3,2; el literal (asiento 10 grados y escora 20 grados) se trata como equivalencia: consulta a Prefectura"
   },
   "mastil": {
    "x": 8.3,
@@ -616,7 +658,7 @@
     "y1": 0.3,
     "area_m2": 0.36,
     "z": 2.926003271038354,
-    "nota": "A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]"
+    "nota": "A3-96: enrasada y estanca sin brazola (R-12; 4.4.1), a popa del molinete (x 19,0-19,6) y sobre la caja de cadenas (x 18,2-19,8); A3-222 (A4-202): corrida de x 18,35-18,95 a x 18,20-18,80 para dejar 0,103 m libres al tubo de cadena O114 (x 18,96) y su brazola; acceso para inspeccion/limpieza solo en puerto; 0,60 x 0,60 m; masa +0,02 t [EST]; A3-225 (A4-219, 7/94 3.6): tapa ESTANCA con junta y cierres (el pique lindante puede inundarse sin reducir la reserva de flotabilidad)"
    }
   ],
   "puertas_embarco": [
@@ -2826,9 +2868,9 @@
   },
   "arreglo": {
    "Delta": 32.508,
-   "LCG": 8.177,
-   "LCG_Lw": 0.419,
-   "KG": 1.787
+   "LCG": 8.193,
+   "LCG_Lw": 0.42,
+   "KG": 1.786
   },
   "LCB_hidro": 8.344783794775667
  },
@@ -2889,7 +2931,7 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 2.076228244813002,
+   "peso_t": 2.014474807313002,
    "x": 8.78,
    "z": 1.75
   },
@@ -2933,10 +2975,10 @@
    "x": 12.185,
    "z": 1.37
   },
-  "C4_neto_vs_C0_v14 (A4-213)": {
-   "peso_t": 0.9807217551869988,
-   "x": 10.014,
-   "z": 2.814
+  "C4_neto_vs_C0_v14 (A4-213/219, v3.1)": {
+   "peso_t": 1.0424751926869986,
+   "x": 10.439,
+   "z": 2.742
   }
  },
  "desglose_fondeo_defensas": {
@@ -3673,6 +3715,24 @@
    "item": "Alturas netas de locales tecnicos E1-E3 (sin transito habitual)",
    "valor": "E1 1.42, E2 1.48, E3 1.66 m netos (E3 erguido en el trunk 2.15 m); E4 pasillo 2.00 m",
    "requisito": "4.6.2.8 aplica a cabina \"donde transiten personas\": E1-E3 sin transito habitual: no aplica (justificado); E4 >= 1,98",
+   "cumple": true
+  },
+  {
+   "item": "EPIRB en gabinete lateral (3/18 1.3.2)",
+   "valor": "gabinete en x 8.80-9.00, y +1.60, z 4.45-4.85 (2.00 m sobre cubierta); pasillo lateral 1.30 m sin reducir; techo z 5,05",
+   "requisito": "cara externa de un mamparo lateral de la timonera, zafa hidrostatica, libre hacia arriba; cabezas >= 2,0 m",
+   "cumple": true
+  },
+  {
+   "item": "Balsa: lanzamiento por una u otra banda (3/18 8.6.8)",
+   "valor": "cuna a babor con rampa 15 grados; tobogan abatible a estribor; arrastre 4,5 m por cubierta a 45-63 kgf (2 personas); portillos x 14,8-16,0 ambas bandas (1,20 m vs contenedor 1,156 m)",
+   "requisito": "trasladable facilmente para lanzar por una u otra banda; +8 kg [EST] fuera de la cifra +1 042 (0,8 %)",
+   "cumple": true
+  },
+  {
+   "item": "Escalas de embarco 3,2 m (3/18 8.4.5)",
+   "valor": "2 x 3,2 m, 11 peldanos; L necesaria 3,16 m con francobordo de rosca 1,86 m",
+   "requisito": "llegar a la flotacion con calado minimo (equivalencia al literal con asiento 10 y escora 20 grados: Prefectura)",
    "cumple": true
   },
   {

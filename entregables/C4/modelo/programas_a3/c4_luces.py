@@ -45,7 +45,7 @@ P("Conclusion: ninguna de las dos cotas sirve; la luz de tope de una lancha de 2
 # ------------------------------------------------------------------ 3. DEFINICION DE LUCES (PROPUESTA)
 # (id, nombre, color, alcance MN, arco deg, x, y, z, capa, fabricante candidato [NV])
 Z_L1 = 9.15; Z_L8 = 7.10; Z_L2 = 8.65; Z_L3 = 6.55; Z_SIDE = 6.30; X_SIDE = 8.00; Y_SIDE = 1.55
-X_STERN, Z_STERN, Z_TOWL = 0.40, 4.15, 6.15      # A3-222 (A4-209): L6 3,75 -> 4,15 (el cofre de CO2, tope z 3,97, tapaba el sector de popa); L7 a 2,00 m de L6 (Anexo I 2(i))
+X_STERN, Z_STERN, Z_TOWL = 0.40, 3.75, 5.75      # A3-225 (A4-223, C4-V25 de A7): vuelve a L6 z 3,75 / L7 z 5,75; el cofre de CO2 (x 4,3-5,1) esta a proa de L6 y a 143,8-153,4 grados del eje de popa: NO tapa el sector (A3-222 habia rotulado mal el angulo); L7 a 2,00 m de L6 (Anexo I 2(i))
 CUNA_DEG = -2.0                                    # A3-222 (A4-201): lamparas de L1/L8/L4/L5 inclinadas 2 grados hacia abajo (proa-abajo)
 X_ANC, Z_ANC = 12.80, Z_ROOF + 1.20
 R_TWIN = 0.30                                           # los faroles gemelos de L2/L3 estan a +-0,30 m del eje del palo (proa/popa)
@@ -107,8 +107,9 @@ chk("V15", "Luz de remolque: sobre la luz de popa, en linea vertical", "Regla 24
 tau = A["sala_maquinas"]["eje"]["tau_deg"]
 chk("V15b", "Separacion L6-L7 (popa-remolque) en la misma vertical", "Anexo I 2(i) [NV literal; F65]", ">= 2,00 m", "%.2f m (L6 z %.2f, L7 z %.2f; poste abatible de %.2f m s/cubierta)" % (Z_TOWL - Z_STERN, Z_STERN, Z_TOWL, Z_TOWL - zd(X_STERN)), Z_TOWL - Z_STERN >= 2.0 - 1e-9, "A3-222: antes 1,00 m [PH]")
 _co = [e for e in A["equipos"] if e["id"] == "CO2"][0]; _z_cofre = _co["z1"]
-_mar = [abs(math.degrees(math.atan2(abs(yy), xx - X_STERN))) for xx in (_co["x0"], _co["x1"]) for yy in (_co["y0"], _co["y1"])]
-chk("V14b", "Luz de popa L6 libre del cofre de CO2 (tope z %.2f, marcaciones %.1f-%.1f deg del eje de popa)" % (_z_cofre, min(_mar), max(_mar)), "Anexo I 9(a): sin obstruccion en el sector de 135 deg", "luz sobre el tope del cofre", "L6 z %.2f = %.2f m sobre el cofre" % (Z_STERN, Z_STERN - _z_cofre), Z_STERN > _z_cofre, "con z 3,75 el cofre tapaba ~10 deg del sector (A4-209)")
+_mar_proa = [abs(math.degrees(math.atan2(abs(yy), xx - X_STERN))) for xx in (_co["x0"], _co["x1"]) for yy in (_co["y0"], _co["y1"])]
+_mar = [180.0 - a for a in _mar_proa]      # marcacion desde el eje de POPA (A3-225: A3-222 habia rotulado el angulo desde proa como desde popa)
+chk("V14b", "Luz de popa L6 fuera de la sombra del cofre de CO2 (tope z %.2f; marcaciones desde el eje de popa %.1f-%.1f deg)" % (_z_cofre, min(_mar), max(_mar)), "Anexo I 9(a): sin obstruccion en el sector de 135 deg (+-67,5 deg del eje de popa)", "cofre fuera del sector (>= 67,5 deg)", "cofre a %.1f-%.1f deg del eje de popa (a proa de L6)" % (min(_mar), max(_mar)), min(_mar) > 67.5, "A3-225 (A4-223): con L6 z 3,75 nada obstruye el sector; A3-222 lo habia justificado con un angulo mal rotulado")
 chk("V19b", "Cuna de lamparas de L1/L8/L4/L5: -2 deg (proa-abajo)", "Anexo I 10: 100 % entre +-5 deg del horizonte; >= 60 % hasta +-7,5 deg", "trim dinamico + cabeceo dentro de +-5 deg", "trim dinamico %.1f deg [EST]: sin cuna margen de cabeceo %.1f deg; con cuna %.1f deg" % (tau, 5.0 - abs(tau), 5.0 - abs(tau + CUNA_DEG)), abs(tau + CUNA_DEG) <= 5.0, "A3-222 (A4-201); optica certificada [NV]")
 chk("V16", "Luz de fondeo: una sola, donde mejor se vea (L < 50 m)", "Regla 30(a)(i), (c)", "1 luz 360 deg", "x %.2f, z %.2f (%.2f m sobre cubierta)" % (X_ANC, Z_ANC, Z_ANC - zd(X_ANC)), True, "palo de fondeo en el borde de proa del techo")
 # alcance
@@ -189,7 +190,7 @@ L = Lamina("C4-02 Luces y marcas", W, H)
 ox, oz = 1.5, 12.8                                  # origen del perfil: x=0 -> ox ; z=0 -> oz
 X = lambda x: ox + x; Z = lambda z: oz + z
 L.text((0.6, H - 0.9), "PLANO C4-02  LUCES Y MARCAS (COLREG 72, Reglas 20-31 y Anexo I) - LANCHA DE PRACTICOS  LOA 21,00 m  B 6,00 m (BOA 6,55 m)", 0.38, "TEXTO", bold=True)
-L.text((0.6, H - 1.5), "Dibujo base: v14 (arreglo_general.json), x desde el espejo (+proa), z desde la linea base, cotas en metros, escala sugerida 1:50. Estado: v14 con A3-222 (L6 z 4,15; L7 z 6,15; mastil O193,7 x 5 sin riostras; lamparas con cuna de -2 grados). [NV] = a confirmar con el texto IMO / hoja del fabricante.", 0.17)
+L.text((0.6, H - 1.5), "Dibujo base: v14 (arreglo_general.json), x desde el espejo (+proa), z desde la linea base, cotas en metros, escala sugerida 1:50. Estado: v14 con A3-222/A3-225 (L6 z 3,75; L7 z 5,75 (A4-223); mastil O193,7 x 5 sin riostras; lamparas con cuna de -2 grados). [NV] = a confirmar con el texto IMO / hoja del fabricante.", 0.17)
 # casco perfil
 xs = np.linspace(0, XT, 200)
 deck = [(X(x), Z(zd(x))) for x in xs]; keel = [(X(x), Z(zk(x))) for x in xs]

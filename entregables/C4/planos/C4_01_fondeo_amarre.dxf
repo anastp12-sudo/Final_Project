@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.9186574076
+2461385.088229167
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.9186574076
+2461385.088229167
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-1EF
+1F0
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{BE69DE7D-C0DE-47B2-804F-8C681990FBDD}
+{61686D47-723C-4F91-A532-3D178E561B6F}
   9
 $VERSIONGUID
   2
-{41FFCF80-3EA9-4062-B112-82D2B38CF4F3}
+{746AAFC7-5699-492B-A645-4292310746CC}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -5757,7 +5757,7 @@ AcDbText
  40
 300.0
   1
-PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14)  [A3-222: ratificado con A4; un ancla HHP condicionada a Prefectura y a Ana]
+PLANO C4-01  DISPOSICION DEL EQUIPO DE AMARRE Y FONDEO - LANCHA DE PRACTICOS LOA 21,00 m (v14) 
  11
 600.0
  21
@@ -5789,7 +5789,7 @@ AcDbText
  40
 150.0
   1
-Elementos numerados (1-20) para la descripcion de la maniobra. Equipo A4-192 (propuesta B1): UN ancla HHP 90 kg + 96,25 m de cadena Ø12,5 gr.1 (ABS EN 50,6 -> UA3: 2 x 120 kg + 192,5 m = tabla literal, no adoptada); molinete Maxwell HWC3500; estopor. Muelle ilustrativo a babor.
+Elementos numerados (1-20) para la descripcion de la maniobra. Equipo A4-192 (propuesta B1): UN ancla HHP 90 kg + 96,25 m de cadena Ø12,5 GRADO 2 (3,7 kg/m, rotura 92 kN; Ord. 7/94 2.2.3, A4-217/A3-225; ABS EN 50,6 -> UA3: 2 x 120 kg + 192,5 m = tabla literal, no adoptada; 7/94 2.3.1 b: 84,5 kg y 92,8 m: cumple); molinete Maxwell HWC3500 [certificado 3.1.4/3.1.5 pendiente]; estopor. Muelle ilustrativo a babor.
  11
 600.0
  21
@@ -16505,7 +16505,7 @@ AcDbText
  40
 110.0
   1
-Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque BS >= 65 kN (70 m): a proa por brida de 2 ramales a las bitas 9/10 via guias 11/12 (la bita central de proa x 19,9 de A4-194 choca con molinete/estopor/ancla: no se adopta), a popa por el biton 20. Bitas/cornamusas abatibles en las zonas de embarco (4.4.2.1); estachas 4 x 40 m Ø20 (BS >= 24,4 kN); SWL marcado (ABS 3-5-1/19).
+Cabos de amarre y defensas (estiba en panol E5, ESC_PP): A largo de proa, B spring de proa, C spring de popa, D largo de popa; remolque poliamida Ø24 BS >= 104 kN (72 m; Ord. 7/94 4.1.2 k = 1,6; o acero BS >= 65 kN): a proa por brida de 2 ramales a las bitas 9/10 via guias 11/12 (la bita central de proa x 19,9 de A4-194 choca con molinete/estopor/ancla: no se adopta), a popa por el biton 20. Bitas/cornamusas abatibles en las zonas de embarco (4.4.2.1); 4 estachas poliamida Ø20 x 72 m (BS >= 39 kN; Tabla C4: 24,4 kN x k 1,6; minimo 2); SWL marcado (ABS 3-5-1/19).
  11
 600.0
  21
@@ -16537,7 +16537,7 @@ AcDbText
  40
 110.0
   1
-Refuerzos locales (A4-193/194): chapa insertada Al 5083 10 mm de 0,9 x 0,9 m bajo molinete/estopor/escoben, 4 pernos M16 8.8 + 2 calzas; bitas 78 kN: refuerzo bajo cubierta -> C3.
+Refuerzos locales (A4-193/194): chapa insertada Al 5083 10 mm de 0,9 x 0,9 m bajo molinete/estopor/escoben, 4 pernos M16 8.8 + 2 calzas; bitas de proa 65,4 kN por ramal (brida), biton de popa 125 kN, estopor/chapa 73,6 kN (cadena gr. 2), molinete 41,4 kN: refuerzo bajo cubierta -> C3 (A3-225: lista, no recalculado).
  11
 600.0
  21
@@ -17601,7 +17601,7 @@ AcDbText
  40
 85.0
   1
-estiba la cadena de 96,25 m (Ø12,5 gr.1, 328 kg)
+estiba la cadena de 96,25 m (Ø12,5 gr.2, 3,7 kg/m, 356 kg)
  11
 7540.0
  21
@@ -19697,7 +19697,7 @@ AcDbText
  40
 85.0
   1
-Biton de remolque central ABATIBLE (cabo BS >= 65 kN, 70 m; bita tubo Al Ø193,7 x 8: A4-194)
+Biton de remolque central ABATIBLE (poliamida Ø24, BS >= 104 kN, 72 m; carga de diseno 125 kN; bita tubo Al Ø219,1 x 10, sigma 76 N/mm2: A4-218/A3-225)
  11
 1140.0000000000002
  21
@@ -20373,17 +20373,41 @@ TEXT
 100
 AcDbEntity
   8
+TEXTO
+100
+AcDbText
+ 10
+600.0
+ 20
+22915.0
+ 30
+0.0
+ 40
+126.0
+  1
+[A3-222: ratificado con A4; un ancla HHP condicionada a Prefectura y a Ana]
+100
+AcDbText
+  0
+TEXT
+  5
+1EE
+330
+17
+100
+AcDbEntity
+  8
 0
 100
 AcDbText
  10
 0.0
  20
--391.8024112525117
+-446.780977896852
  30
 0.0
  40
-107.74566309444073
+122.86476892163431
   1
 Proyecto Final - Lancha de practicos LOA 21 m - C4 Seguridad del equipo - Agente 5 (entregables) - [completar: alumna/legajo/fecha] - C4_01_fondeo_amarre
 100
@@ -20391,7 +20415,7 @@ AcDbText
   0
 TEXT
   5
-1EE
+1EF
 330
 17
 100
@@ -20405,13 +20429,13 @@ AcDbText
  10
 0.0
  20
--636.6789182853315
+-726.0190890823845
  30
 0.0
  40
-97.95060281312793
+111.695244474213
   1
-NOTA [NV]: Equipo de fondeo: 1 ancla HHP 90 kg + 96,25 m cadena Ø12,5 gr.1 [cond. a Prefectura]; Maxwell HWC3500 (F64). Masas de cadena y B.S. [EST/NV]. 90 kg: Ap. 3-5-A1, HP certificado >= 1,65 t PENDIENTE; EN 50,1-50,6 (UA2/UA3).
+NOTA [NV]: v3.1 (Ord. 7/94 y 3/18): 1 ancla HHP 90 kg (APA >= 84,5 kg, 7/94 2.3.1 b) + 96,25 m cadena O12,5 GRADO 2 (3,7 kg/m, rotura 92 kN); Maxwell HWC3500 (F64): >= 2 kW o certificado PENDIENTE (7/94 3.1.4); remolque poliamida O24 BS >= 104 kN 72 m; 4 amarras O20 72 m. Un ancla: consulta a Prefectura. Certificados (7/94 Parte A 4) y de Sociedad Clasificadora PENDIENTES.
 100
 AcDbText
   0
@@ -21517,7 +21541,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:43:02.672042+00:00
+1.4.5 @ 2026-12-10T01:49:23.302218+00:00
   0
 VISUALSTYLE
   5
@@ -22229,7 +22253,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:02:52.792118+00:00
+1.4.5 @ 2026-12-10T02:07:03.291584+00:00
   0
 ENDSEC
   0

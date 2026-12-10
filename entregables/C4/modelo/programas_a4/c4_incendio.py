@@ -78,6 +78,7 @@ o(f'  A-60 equivalente (60 min, 7.4.1.1/7.4.2.2 elevado riesgo): BH2 + BH3 + cub
 A30 = A_BH1 + A_cub2
 o(f'  A-30 (30 min, riesgo moderado: E1/E2 a vias de salida): BH1 + cubierta E2 = {A30:.1f} m2 x {k30} kg/m2 [ISOVER U SeaProtect Slab 66 A-30 LR23165765SF; 3,3 kg/m2 lana + fijaciones EST] = {A30*k30:.0f} kg')
 A_TF = 2*(2.65*1.857 + 2.65*1.33*0.5 + 1.857*1.33*0.5)
+o(f'  AREA TOTAL DE AISLACION (canonica, corregida 2026-12-10 por A7 C4-V25 / A4-223): A-60 {A60:.1f} + A-30 {A30:.1f} = {A60+A30:.1f} m2 (antes se citaba "~54 m2", cifra sin respaldo en este calculo); masa {A60*k60*1.10+A30*k30:.0f} kg con +10 % de prolongacion 450 mm sobre el A-60 = 385 kg canonico [EST -30/+40 %]; el recalculo en kg no cambia: era solo el rotulo del area.')
 o(f'  OPCIONAL (equivalencia de 7.5.2 para TF de Al en E2): aislante A-60 en caras interiores de los 2 TF: ~{A_TF:.0f} m2 x {k60} = {A_TF*k60:.0f} kg [EST geometria; no incluido en el total base].')
 m_aisl = A60*k60*1.10 + A30*k30
 o(f'  Total aislacion estructural = {m_aisl:.0f} kg (x ~8,0 m, z ~1,7)  [orden de magnitud: banda -30/+40 %]')

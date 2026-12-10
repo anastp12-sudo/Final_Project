@@ -487,12 +487,12 @@ def tabla(x0, y0, titulo, cols, filas, rh=5.0, h=2.1):
 
 # características principales
 carac = [('Eslora total LOA', '21,00 m'), ('Eslora en flotación Lw = Lpp', '19,50 m'), ('Manga B (BOA con cintón)', '6,00 m (6,55 m)'),
-         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga', '34,40 t (casco 10,9-14,3 t: 32,56-36,47 t)'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,974 m / 1,28 m'),
+         ('Puntal D (en x = 9,75 m)', '2,45 m'), ('Δ plena carga', '34,40 t (casco 10,9-14,3 t: 32,56-36,47 t)'), ('Calado T diseño (Lw/2, con asiento) / navegacional', '0,976 m / 1,28 m'),
          ('Condición de salida / llegada', 'Δ 33,98 t; T 0,968 m / Δ 30,73 t; T 0,940 m'), ('Rosca (casco Al 12,5 t, banda 10,9-14,3 t) / porte bruto', '28,61 t (margen 3,73 t) / 5,80 t'),
          ('Propulsión (hélices de paso fijo)', '2 x D16 MH 551 kW [NV] + ZF 2050 A; 2 x 5 palas Ø 1,00 m, 770 rpm, en túnel'), ('P_B servicio / MCR req. / V al 90 % MCR', '977 kW / 1 118 kW (referencia) / 23,9 kn calma (21,8 kn con +15 %)'),
          ('Consumo de diseño a 21 kn', '247 L/h = 11,77 L/MN (referencia / orden de magnitud)'), ('Combustible útil (tanque 2 x 2 305 L geom.)', '4 315 L (3,67 t)'), ('Autonomía a 21 kn', '367 MN (306 MN con 20 % de reserva)'),
          ('Personas', '11 (8 prácticos + 3 trip.)'), ('Zona / reglas', 'Bahía Blanca - Río de la Plata / Ord. 4-17 (Ag. 2)'),
-         ('KG / KMt plena carga / GMt sólido', '1,768 m / 4,654 m (con asiento) / GMc 2,89 m (llegada 2,51 m)'), ('Asiento plena carga / LCG', '9,9 cm por popa (0,29°) / 8,176 m'),
+         ('KG / KMt plena carga / GMt sólido', '1,798 m / 4,622 m (con asiento) / GMc 2,82 m (llegada 2,44 m) [C4 v3.1]'), ('Asiento plena carga / LCG', '8,0 cm por popa (0,24°) / 8,226 m [C4 v3.1]'),
          ('Piso de cabina / umbral de puertas', '+2,95 m / 494 mm (popa), 484 mm (lat.)'), ('Alojamiento E4', '2 cuchetas 2,00 x 0,75 m; piso +0,36 m'),
          ('Eje / ψ / caja motor-reductor', 'ε 7,33° / ψ 11,32° / ejes ∥ crujía; túnel d/D 4 %'), ('Parabrisas / mantenimiento E3', '15° tope a proa + visera; parche 2,2 x 1,3 m, cáncamos ≥ 2 t')]
 tabla(636, 572, 'CUADRO DE CARACTERÍSTICAS PRINCIPALES (valores canónicos C0)', [('Característica', 82), ('Valor', 113)], carac, 4.5, 1.9)

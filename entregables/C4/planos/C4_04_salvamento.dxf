@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.918796296
+2461385.0883564814
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.918796296
+2461385.0883564814
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-271
+278
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{5DD73E27-48AF-46D6-88D0-25C6DB779082}
+{FC458AE4-354D-45AF-96BB-22286455FDA1}
   9
 $VERSIONGUID
   2
-{63A8775F-6DEF-48CA-8DF3-ABC5297C174A}
+{BBF2B610-7B0C-481B-81A9-D5F5E6A4BCD6}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -3613,7 +3613,7 @@ ACAD
   0
 APPID
   5
-26C
+272
 330
 3
 100
@@ -3627,7 +3627,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-26D
+273
 330
 3
 100
@@ -5757,7 +5757,7 @@ AcDbText
  40
 300.0
   1
-PLANO C4-04  MEDIOS Y DISPOSITIVOS DE SALVAMENTO Y EVACUACION - PLANTA Y PERFIL (v14) [A3-222: ratificado con A4: cuna elevada a babor con rampa, escalas 3 m, SART 2, pirotecnia 6/6/2]
+PLANO C4-04  MEDIOS Y DISPOSITIVOS DE SALVAMENTO Y EVACUACION - PLANTA Y PERFIL (v14)
  11
 600.0
  21
@@ -16425,21 +16425,21 @@ AcDbPolyline
  70
 1
  10
-8900.0
+10000.0
  20
-20400.0
+17800.0
  10
-9100.0
+10200.0
  20
-20400.0
+17800.0
  10
-9100.0
+10200.0
  20
-20600.0
+18000.000000000004
  10
-8900.0
+10000.0
  20
-20600.0
+18000.000000000004
   0
 HATCH
   5
@@ -16483,21 +16483,21 @@ SOLID
  93
 4
  10
-8900.0
+10000.0
  20
-20400.0
+17800.0
  10
-9100.0
+10200.0
  20
-20400.0
+17800.0
  10
-9100.0
+10200.0
  20
-20600.0
+18000.000000000004
  10
-8900.0
+10000.0
  20
-20600.0
+18000.000000000004
  97
 0
  75
@@ -16519,9 +16519,9 @@ SALVAM
 100
 AcDbText
  10
-9000.0
+10100.0
  20
-20465.0
+17865.000000000004
  30
 0.0
  40
@@ -16531,9 +16531,9 @@ AcDbText
  72
 1
  11
-9000.0
+10100.0
  21
-20465.0
+17865.000000000004
  31
 0.0
 100
@@ -16557,21 +16557,21 @@ AcDbPolyline
  70
 1
  10
-8900.0
+10000.0
  20
-10600.0
+10050.0
  10
-9100.0
+10200.0
  20
-10600.0
+10050.0
  10
-9100.0
+10200.0
  20
-10799.999999999998
+10250.0
  10
-8900.0
+10000.0
  20
-10799.999999999998
+10250.0
   0
 HATCH
   5
@@ -16615,21 +16615,21 @@ SOLID
  93
 4
  10
-8900.0
+10000.0
  20
-10600.0
+10050.0
  10
-9100.0
+10200.0
  20
-10600.0
+10050.0
  10
-9100.0
+10200.0
  20
-10799.999999999998
+10250.0
  10
-8900.0
+10000.0
  20
-10799.999999999998
+10250.0
  97
 0
  75
@@ -16651,9 +16651,9 @@ SALVAM
 100
 AcDbText
  10
-9000.0
+10100.0
  20
-10665.0
+10115.0
  30
 0.0
  40
@@ -16663,9 +16663,9 @@ AcDbText
  72
 1
  11
-9000.0
+10100.0
  21
-10665.0
+10115.0
  31
 0.0
 100
@@ -22593,7 +22593,7 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-ZONA
+SALVAM
 100
 AcDbPolyline
  90
@@ -22601,21 +22601,21 @@ AcDbPolyline
  70
 1
  10
-15200.0
+15950.0
  20
-16850.0
+16530.0
  10
-18200.0
+17200.0
  20
-16850.0
+16530.0
  10
-18200.0
+17200.0
  20
-22350.0
+17300.0
  10
-15200.0
+15950.0
  20
-22350.0
+17300.0
   0
 TEXT
   5
@@ -22625,23 +22625,23 @@ TEXT
 100
 AcDbEntity
   8
-ZONA
+SALVAM
 100
 AcDbText
  10
-15299.999999999998
+15799.999999999998
  20
-17150.000000000004
+16350.000000000002
  30
 0.0
  40
-100.0
+90.0
   1
-ZONA DE LANZAMIENTO (3,0 x 5,5 m, sin obstaculos; portillos x 14,8-16,0)
+tobogan abatible estribor 0,80 m / 15 grados (A3-225)
  11
-15299.999999999998
+15799.999999999998
  21
-17150.000000000004
+16350.000000000002
  31
 0.0
 100
@@ -22649,7 +22649,7 @@ AcDbText
  73
 1
   0
-LWPOLYLINE
+LINE
   5
 1FE
 330
@@ -22657,31 +22657,23 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-ZONA
+RUTA2
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbLine
  10
-15200.0
+16600.0
  20
-16850.0
- 10
-18200.0
- 20
-16850.0
- 10
-18200.0
- 20
-15350.000000000002
- 10
-15200.0
- 20
-15350.000000000002
+20600.0
+ 30
+0.0
+ 11
+16600.0
+ 21
+17300.0
+ 31
+0.0
   0
-TEXT
+LINE
   5
 1FF
 330
@@ -22689,31 +22681,23 @@ TEXT
 100
 AcDbEntity
   8
-ZONA
+RUTA2
 100
-AcDbText
+AcDbLine
  10
-15299.999999999998
+16600.0
  20
-16200.000000000004
+17300.0
  30
 0.0
- 40
-100.0
-  1
-ZONA LIBRE sobre el agua (sin helices ni descargas)
  11
-15299.999999999998
+16650.23843513243
  21
-16200.000000000004
+17462.407203151353
  31
 0.0
-100
-AcDbText
- 73
-1
   0
-LWPOLYLINE
+LINE
   5
 200
 330
@@ -22721,29 +22705,21 @@ LWPOLYLINE
 100
 AcDbEntity
   8
-ZONA
+RUTA2
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbLine
  10
-15200.0
+16600.0
  20
-22350.0
- 10
-18200.0
- 20
-22350.0
- 10
-18200.0
- 20
-23850.0
- 10
-15200.0
- 20
-23850.0
+17300.0
+ 30
+0.0
+ 11
+16549.761564867575
+ 21
+17462.407203151353
+ 31
+0.0
   0
 TEXT
   5
@@ -22753,6 +22729,198 @@ TEXT
 100
 AcDbEntity
   8
+RUTA2
+100
+AcDbText
+ 10
+16700.0
+ 20
+18600.0
+ 30
+0.0
+ 40
+80.0
+  1
+arrastre de la balsa a estribor
+ 11
+16700.0
+ 21
+18600.0
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+202
+330
+17
+100
+AcDbEntity
+  8
+ZONA
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+15200.0
+ 20
+16850.0
+ 10
+18200.0
+ 20
+16850.0
+ 10
+18200.0
+ 20
+22350.0
+ 10
+15200.0
+ 20
+22350.0
+  0
+TEXT
+  5
+203
+330
+17
+100
+AcDbEntity
+  8
+ZONA
+100
+AcDbText
+ 10
+15299.999999999998
+ 20
+17150.000000000004
+ 30
+0.0
+ 40
+100.0
+  1
+ZONA DE LANZAMIENTO (3,0 x 5,5 m, sin obstaculos; portillos x 14,8-16,0, ambas bandas)
+ 11
+15299.999999999998
+ 21
+17150.000000000004
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+204
+330
+17
+100
+AcDbEntity
+  8
+ZONA
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+15200.0
+ 20
+16850.0
+ 10
+18200.0
+ 20
+16850.0
+ 10
+18200.0
+ 20
+15350.000000000002
+ 10
+15200.0
+ 20
+15350.000000000002
+  0
+TEXT
+  5
+205
+330
+17
+100
+AcDbEntity
+  8
+ZONA
+100
+AcDbText
+ 10
+15299.999999999998
+ 20
+16200.000000000004
+ 30
+0.0
+ 40
+100.0
+  1
+ZONA LIBRE sobre el agua (sin helices ni descargas)
+ 11
+15299.999999999998
+ 21
+16200.000000000004
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+206
+330
+17
+100
+AcDbEntity
+  8
+ZONA
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+15200.0
+ 20
+22350.0
+ 10
+18200.0
+ 20
+22350.0
+ 10
+18200.0
+ 20
+23850.0
+ 10
+15200.0
+ 20
+23850.0
+  0
+TEXT
+  5
+207
+330
+17
+100
+AcDbEntity
+  8
 ZONA
 100
 AcDbText
@@ -22779,7 +22947,7 @@ AcDbText
   0
 TEXT
   5
-202
+208
 330
 17
 100
@@ -22811,7 +22979,7 @@ AcDbText
   0
 TEXT
   5
-203
+209
 330
 17
 100
@@ -22843,7 +23011,7 @@ AcDbText
   0
 LINE
   5
-204
+20A
 330
 17
 100
@@ -22867,7 +23035,7 @@ AcDbLine
   0
 TEXT
   5
-205
+20B
 330
 17
 100
@@ -22899,7 +23067,7 @@ AcDbText
   0
 TEXT
   5
-206
+20C
 330
 17
 100
@@ -22931,7 +23099,7 @@ AcDbText
   0
 TEXT
   5
-207
+20D
 330
 17
 100
@@ -22963,7 +23131,7 @@ AcDbText
   0
 TEXT
   5
-208
+20E
 330
 17
 100
@@ -22995,7 +23163,7 @@ AcDbText
   0
 TEXT
   5
-209
+20F
 330
 17
 100
@@ -23027,7 +23195,7 @@ AcDbText
   0
 LINE
   5
-20A
+210
 330
 17
 100
@@ -23051,7 +23219,7 @@ AcDbLine
   0
 TEXT
   5
-20B
+211
 330
 17
 100
@@ -23083,7 +23251,7 @@ AcDbText
   0
 TEXT
   5
-20C
+212
 330
 17
 100
@@ -23115,7 +23283,7 @@ AcDbText
   0
 TEXT
   5
-20D
+213
 330
 17
 100
@@ -23147,7 +23315,7 @@ AcDbText
   0
 TEXT
   5
-20E
+214
 330
 17
 100
@@ -23165,7 +23333,7 @@ AcDbText
  40
 85.0
   1
-100 % de 11 personas (Ord. 4-17 Ag. 3); 1 balsa (2 = analogia HSC 8.10.1.1, decision de Ana); lanzamiento a mano 34-57 kgf (A4-1
+100 % de 11 personas (Ord. 4-17 Ag. 3); 1 balsa (2 = analogia HSC 8.10.1.1; 3/18 100 % por banda + 150 % salvo < 185 kg: 126 kg 
  11
 6940.0
  21
@@ -23179,7 +23347,7 @@ AcDbText
   0
 TEXT
   5
-20F
+215
 330
 17
 100
@@ -23211,7 +23379,7 @@ AcDbText
   0
 LINE
   5
-210
+216
 330
 17
 100
@@ -23235,7 +23403,7 @@ AcDbLine
   0
 TEXT
   5
-211
+217
 330
 17
 100
@@ -23267,7 +23435,7 @@ AcDbText
   0
 TEXT
   5
-212
+218
 330
 17
 100
@@ -23285,7 +23453,7 @@ AcDbText
  40
 85.0
   1
-MSS026 (arriar balsa) / sin simbolo propio - Portillo del pasamanos pa
+MSS026 (arriar balsa) / sin simbolo propio - Portillo del pasamanos y 
  11
 1140.0000000000002
  21
@@ -23299,7 +23467,7 @@ AcDbText
   0
 TEXT
   5
-213
+219
 330
 17
 100
@@ -23331,7 +23499,7 @@ AcDbText
   0
 TEXT
   5
-214
+21A
 330
 17
 100
@@ -23349,7 +23517,7 @@ AcDbText
  40
 85.0
   1
-abertura 1,20 m en x 14,8-16,0 (4.4.3: pasamanos continuo; portillo con cierre); freibord en x 15,3: 1.69 m > 1,5 m (HSC 8.7.5):
+abertura 1,20 m en x 14,8-16,0 (4.4.3: pasamanos continuo; portillo con cierre); babor: rampa fija de la cuna; estribor: tobogan
  11
 6940.0
  21
@@ -23363,7 +23531,7 @@ AcDbText
   0
 TEXT
   5
-215
+21B
 330
 17
 100
@@ -23395,7 +23563,7 @@ AcDbText
   0
 LINE
   5
-216
+21C
 330
 17
 100
@@ -23419,7 +23587,7 @@ AcDbLine
   0
 TEXT
   5
-217
+21D
 330
 17
 100
@@ -23451,7 +23619,7 @@ AcDbText
   0
 TEXT
   5
-218
+21E
 330
 17
 100
@@ -23483,7 +23651,7 @@ AcDbText
   0
 TEXT
   5
-219
+21F
 330
 17
 100
@@ -23515,7 +23683,7 @@ AcDbText
   0
 TEXT
   5
-21A
+220
 330
 17
 100
@@ -23547,7 +23715,7 @@ AcDbText
   0
 TEXT
   5
-21B
+221
 330
 17
 100
@@ -23579,7 +23747,7 @@ AcDbText
   0
 LINE
   5
-21C
+222
 330
 17
 100
@@ -23603,7 +23771,7 @@ AcDbLine
   0
 TEXT
   5
-21D
+223
 330
 17
 100
@@ -23635,7 +23803,7 @@ AcDbText
   0
 TEXT
   5
-21E
+224
 330
 17
 100
@@ -23667,7 +23835,7 @@ AcDbText
   0
 TEXT
   5
-21F
+225
 330
 17
 100
@@ -23699,7 +23867,7 @@ AcDbText
   0
 TEXT
   5
-220
+226
 330
 17
 100
@@ -23731,7 +23899,7 @@ AcDbText
   0
 TEXT
   5
-221
+227
 330
 17
 100
@@ -23763,7 +23931,7 @@ AcDbText
   0
 LINE
   5
-222
+228
 330
 17
 100
@@ -23787,7 +23955,7 @@ AcDbLine
   0
 TEXT
   5
-223
+229
 330
 17
 100
@@ -23819,7 +23987,7 @@ AcDbText
   0
 TEXT
   5
-224
+22A
 330
 17
 100
@@ -23851,7 +24019,7 @@ AcDbText
   0
 TEXT
   5
-225
+22B
 330
 17
 100
@@ -23883,7 +24051,7 @@ AcDbText
   0
 TEXT
   5
-226
+22C
 330
 17
 100
@@ -23915,7 +24083,7 @@ AcDbText
   0
 TEXT
   5
-227
+22D
 330
 17
 100
@@ -23947,7 +24115,7 @@ AcDbText
   0
 LINE
   5
-228
+22E
 330
 17
 100
@@ -23971,7 +24139,7 @@ AcDbLine
   0
 TEXT
   5
-229
+22F
 330
 17
 100
@@ -24003,7 +24171,7 @@ AcDbText
   0
 TEXT
   5
-22A
+230
 330
 17
 100
@@ -24035,7 +24203,7 @@ AcDbText
   0
 TEXT
   5
-22B
+231
 330
 17
 100
@@ -24067,7 +24235,7 @@ AcDbText
   0
 TEXT
   5
-22C
+232
 330
 17
 100
@@ -24099,7 +24267,7 @@ AcDbText
   0
 TEXT
   5
-22D
+233
 330
 17
 100
@@ -24131,7 +24299,7 @@ AcDbText
   0
 LINE
   5
-22E
+234
 330
 17
 100
@@ -24155,7 +24323,7 @@ AcDbLine
   0
 TEXT
   5
-22F
+235
 330
 17
 100
@@ -24187,7 +24355,7 @@ AcDbText
   0
 TEXT
   5
-230
+236
 330
 17
 100
@@ -24219,7 +24387,7 @@ AcDbText
   0
 TEXT
   5
-231
+237
 330
 17
 100
@@ -24251,7 +24419,7 @@ AcDbText
   0
 TEXT
   5
-232
+238
 330
 17
 100
@@ -24269,7 +24437,7 @@ AcDbText
  40
 85.0
   1
-soporte en el techo (techo, borde de popa) de liberacion automatica
+GABINETE en la cara externa del mamparo lateral de la timonera (Ord. 3/18 1.3.2), estribor, 2,0-2,4 m sobre la cubierta, zafa hi
  11
 6940.0
  21
@@ -24283,7 +24451,7 @@ AcDbText
   0
 TEXT
   5
-233
+239
 330
 17
 100
@@ -24301,7 +24469,7 @@ AcDbText
  40
 85.0
   1
-techo x 7,8 / y -0,9
+mamparo lateral estribor x 8,9 / y +1,60 / z 4,45-4,85
  11
 28439.999999999996
  21
@@ -24315,7 +24483,7 @@ AcDbText
   0
 LINE
   5
-234
+23A
 330
 17
 100
@@ -24339,7 +24507,7 @@ AcDbLine
   0
 TEXT
   5
-235
+23B
 330
 17
 100
@@ -24371,7 +24539,7 @@ AcDbText
   0
 TEXT
   5
-236
+23C
 330
 17
 100
@@ -24403,7 +24571,7 @@ AcDbText
   0
 TEXT
   5
-237
+23D
 330
 17
 100
@@ -24435,7 +24603,7 @@ AcDbText
   0
 TEXT
   5
-238
+23E
 330
 17
 100
@@ -24467,7 +24635,7 @@ AcDbText
   0
 TEXT
   5
-239
+23F
 330
 17
 100
@@ -24499,7 +24667,7 @@ AcDbText
   0
 LINE
   5
-23A
+240
 330
 17
 100
@@ -24523,7 +24691,7 @@ AcDbLine
   0
 TEXT
   5
-23B
+241
 330
 17
 100
@@ -24555,7 +24723,7 @@ AcDbText
   0
 TEXT
   5
-23C
+242
 330
 17
 100
@@ -24587,7 +24755,7 @@ AcDbText
   0
 TEXT
   5
-23D
+243
 330
 17
 100
@@ -24619,7 +24787,7 @@ AcDbText
   0
 TEXT
   5
-23E
+244
 330
 17
 100
@@ -24651,7 +24819,7 @@ AcDbText
   0
 TEXT
   5
-23F
+245
 330
 17
 100
@@ -24683,7 +24851,7 @@ AcDbText
   0
 LINE
   5
-240
+246
 330
 17
 100
@@ -24707,7 +24875,7 @@ AcDbLine
   0
 TEXT
   5
-241
+247
 330
 17
 100
@@ -24739,7 +24907,7 @@ AcDbText
   0
 TEXT
   5
-242
+248
 330
 17
 100
@@ -24771,7 +24939,7 @@ AcDbText
   0
 TEXT
   5
-243
+249
 330
 17
 100
@@ -24803,7 +24971,7 @@ AcDbText
   0
 TEXT
   5
-244
+24A
 330
 17
 100
@@ -24835,7 +25003,7 @@ AcDbText
   0
 TEXT
   5
-245
+24B
 330
 17
 100
@@ -24867,7 +25035,7 @@ AcDbText
   0
 LINE
   5
-246
+24C
 330
 17
 100
@@ -24891,7 +25059,7 @@ AcDbLine
   0
 TEXT
   5
-247
+24D
 330
 17
 100
@@ -24923,7 +25091,7 @@ AcDbText
   0
 TEXT
   5
-248
+24E
 330
 17
 100
@@ -24955,7 +25123,7 @@ AcDbText
   0
 TEXT
   5
-249
+24F
 330
 17
 100
@@ -24987,7 +25155,7 @@ AcDbText
   0
 TEXT
   5
-24A
+250
 330
 17
 100
@@ -25019,7 +25187,7 @@ AcDbText
   0
 TEXT
   5
-24B
+251
 330
 17
 100
@@ -25051,7 +25219,7 @@ AcDbText
   0
 LINE
   5
-24C
+252
 330
 17
 100
@@ -25075,7 +25243,7 @@ AcDbLine
   0
 TEXT
   5
-24D
+253
 330
 17
 100
@@ -25107,7 +25275,7 @@ AcDbText
   0
 TEXT
   5
-24E
+254
 330
 17
 100
@@ -25139,7 +25307,7 @@ AcDbText
   0
 TEXT
   5
-24F
+255
 330
 17
 100
@@ -25171,7 +25339,7 @@ AcDbText
   0
 TEXT
   5
-250
+256
 330
 17
 100
@@ -25203,7 +25371,7 @@ AcDbText
   0
 TEXT
   5
-251
+257
 330
 17
 100
@@ -25235,7 +25403,7 @@ AcDbText
   0
 LINE
   5
-252
+258
 330
 17
 100
@@ -25259,7 +25427,7 @@ AcDbLine
   0
 TEXT
   5
-253
+259
 330
 17
 100
@@ -25291,7 +25459,7 @@ AcDbText
   0
 TEXT
   5
-254
+25A
 330
 17
 100
@@ -25309,7 +25477,7 @@ AcDbText
  40
 85.0
   1
-LSS018 (E053) - Escalas de embarco de 3,0 m (10 peldanos) en los porti
+LSS018 (E053) - Escalas de embarco de 3,2 m (11 peldanos) en los porti
  11
 1140.0000000000002
  21
@@ -25323,7 +25491,7 @@ AcDbText
   0
 TEXT
   5
-255
+25B
 330
 17
 100
@@ -25355,7 +25523,7 @@ AcDbText
   0
 TEXT
   5
-256
+25C
 330
 17
 100
@@ -25373,7 +25541,7 @@ AcDbText
  40
 85.0
   1
-L >= 1,75 (francobordo max.) + 0,75 (Hs/2) + 0,15 + 0,40 (bajo agua) = 3,05 m -> 3,0 m (A4-204, A3-222: una de 2 m solo llega a 
+L >= fb 1,86 (rosca sin margen, T 0,85) + 0,75 (Hs/2) + 0,15 + 0,40 (bajo agua) = 3,16 m -> 3,2 m (A4-222, A3-225); 6,5 kg c/u; 
  11
 6940.0
  21
@@ -25387,7 +25555,7 @@ AcDbText
   0
 TEXT
   5
-257
+25D
 330
 17
 100
@@ -25419,7 +25587,7 @@ AcDbText
   0
 LINE
   5
-258
+25E
 330
 17
 100
@@ -25443,7 +25611,7 @@ AcDbLine
   0
 TEXT
   5
-259
+25F
 330
 17
 100
@@ -25475,7 +25643,7 @@ AcDbText
   0
 TEXT
   5
-25A
+260
 330
 17
 100
@@ -25507,7 +25675,7 @@ AcDbText
   0
 TEXT
   5
-25B
+261
 330
 17
 100
@@ -25539,7 +25707,7 @@ AcDbText
   0
 TEXT
   5
-25C
+262
 330
 17
 100
@@ -25571,7 +25739,7 @@ AcDbText
   0
 TEXT
   5
-25D
+263
 330
 17
 100
@@ -25603,7 +25771,7 @@ AcDbText
   0
 LINE
   5
-25E
+264
 330
 17
 100
@@ -25627,7 +25795,7 @@ AcDbLine
   0
 TEXT
   5
-25F
+265
 330
 17
 100
@@ -25659,7 +25827,7 @@ AcDbText
   0
 TEXT
   5
-260
+266
 330
 17
 100
@@ -25691,7 +25859,7 @@ AcDbText
   0
 TEXT
   5
-261
+267
 330
 17
 100
@@ -25723,7 +25891,7 @@ AcDbText
   0
 TEXT
   5
-262
+268
 330
 17
 100
@@ -25755,7 +25923,7 @@ AcDbText
   0
 TEXT
   5
-263
+269
 330
 17
 100
@@ -25787,7 +25955,7 @@ AcDbText
   0
 LINE
   5
-264
+26A
 330
 17
 100
@@ -25811,7 +25979,7 @@ AcDbLine
   0
 LINE
   5
-265
+26B
 330
 17
 100
@@ -25835,7 +26003,7 @@ AcDbLine
   0
 LINE
   5
-266
+26C
 330
 17
 100
@@ -25859,7 +26027,7 @@ AcDbLine
   0
 LINE
   5
-267
+26D
 330
 17
 100
@@ -25883,7 +26051,7 @@ AcDbLine
   0
 LINE
   5
-268
+26E
 330
 17
 100
@@ -25907,7 +26075,7 @@ AcDbLine
   0
 LINE
   5
-269
+26F
 330
 17
 100
@@ -25931,7 +26099,7 @@ AcDbLine
   0
 LINE
   5
-26A
+270
 330
 17
 100
@@ -25955,7 +26123,7 @@ AcDbLine
   0
 LWPOLYLINE
   5
-26B
+271
 330
 17
 100
@@ -25987,7 +26155,31 @@ AcDbPolyline
   0
 TEXT
   5
-26F
+275
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+600.0
+ 20
+23915.0
+ 30
+0.0
+ 40
+126.0
+  1
+[A3-222/225: ratificado con A4: cuna elevada a babor con rampa y tobogan a estribor, escalas 3,2 m, EPIRB en gabinete lateral, rampa/portillo a ambas bandas, SART 2, pirotecnia 6/6/2; A3-225]
+100
+AcDbText
+  0
+TEXT
+  5
+276
 330
 17
 100
@@ -25999,11 +26191,11 @@ AcDbText
  10
 0.0
  20
--414.2371064969859
+-380.0
  30
 0.0
  40
-113.91520428667114
+104.50000000000001
   1
 Proyecto Final - Lancha de practicos LOA 21 m - C4 Seguridad del equipo - Agente 5 (entregables) - [completar: alumna/legajo/fecha] - C4_04_salvamento
 100
@@ -26011,7 +26203,7 @@ AcDbText
   0
 TEXT
   5
-270
+277
 330
 17
 100
@@ -26025,13 +26217,13 @@ AcDbText
  10
 0.0
  20
--673.1352980576021
+-617.5
  30
 0.0
  40
-103.55927662424648
+95.0
   1
-NOTA [NV]: Simbolos: codigos A.1116(30) (LSS/MES/EES) segun F71; FIGURAS esquematicas [NV: reemplazar por simbolos oficiales]. Sin simbolo en F71 = dibujo propio.
+NOTA [NV]: Simbolos: codigos A.1116(30) (LSS/MES/EES) segun F71; FIGURAS esquematicas [NV]. Sin simbolo en F71 = dibujo propio. Tobogan/portillo a ambas bandas en vez de 2.a balsa: PROPUESTA a confirmar por la alumna. EPIRB en gabinete lateral (3/18 1.3.2); escalas 3,2 m.
 100
 AcDbText
   0
@@ -27125,7 +27317,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-26E
+274
   0
 DICTIONARYVAR
   5
@@ -27137,7 +27329,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T21:43:04.449383+00:00
+1.4.5 @ 2026-12-10T01:49:24.962301+00:00
   0
 VISUALSTYLE
   5
@@ -27841,7 +28033,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-26E
+274
 330
 2D
 100
@@ -27849,7 +28041,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-09T22:03:04.292918+00:00
+1.4.5 @ 2026-12-10T02:07:14.967673+00:00
   0
 ENDSEC
   0

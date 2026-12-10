@@ -1,0 +1,49 @@
+== 1. NE2 = 10,76 L (B/2 + D) + 5,38 A (7/94 Parte C 1.2) ==
+  L = (21.0+19.5)/2 = 20.25 m ; B = 6.0 (1.8: maxima, fuera de miembros) ; D = 2.45 (1.9: de quilla a bao de la cubierta continua mas elevada; trancanil 2,45 / crujia 2.510 a media eslora)
+  Flotacion de maxima carga C1: T(x=9,75) = 0.9756 m, asiento th +0.239 gr (+ popa)
+  A casco x 0-19,58 sobre la flotacion: con arrufo, WL horizontal 31.30 ; con asiento 31.31 ; sin arrufo (nota b, fb de media eslora constante) 28.87 m2 (A4: 31,34 / 29,6 sin arrufo)
+  A casilla (x 7,5-13,258, techo z 5,05): con arrufo/cubierta de crujia 14.47 ; sin arrufo 14.62 m2 (A4 14,82 / 14,0)
+  NE2 [con arrufo + casilla + 2,0 extra (A4 criterio)]: A 47.78 -> NE2 = 1187.5 + 5,38 x 47.78 = 1445 ; Tabla C4: articulada 80.3 kg, APA 60.2 kg, cadena 154.5 m Ø12.5, cabos 71.1 m, remolque 64.9 kN, amarre 24.3 kN
+  NE2 [con arrufo, sin extra]: A 45.78 -> NE2 = 1187.5 + 5,38 x 45.78 = 1434 ; Tabla C4: articulada 79.6 kg, APA 59.7 kg, cadena 153.4 m Ø12.5, cabos 70.8 m, remolque 64.5 kN, amarre 24.2 kN
+  NE2 [sin arrufo (nota b) + extra 2,0]: A 45.50 -> NE2 = 1187.5 + 5,38 x 45.50 = 1432 ; Tabla C4: articulada 79.5 kg, APA 59.6 kg, cadena 153.2 m Ø12.5, cabos 70.8 m, remolque 64.5 kN, amarre 24.2 kN
+  NE2 [sin arrufo, sin extra (literal nota a/b)]: A 43.50 -> NE2 = 1187.5 + 5,38 x 43.50 = 1422 ; Tabla C4: articulada 78.8 kg, APA 59.1 kg, cadena 152.2 m Ø12.5, cabos 70.5 m, remolque 64.1 kN, amarre 24.1 kN
+  A4: NE2 1 447 (1 434-1 447) ; remolque 65,0 ; amarre 24,4 ; APA 60,3 ; cadena 154,7 ; cabos 71,2 -> verificado NE2 1445; con D de crujia (2.510) NE2 1458
+    sensibilidad NE2 1385: APA 57.2, 1,4 APA = 80.1 kg ; 0,6 cadena = 89.1 m ; remolque 62.7 ; k 1,6: 100.3 ; amarre 23.7 ; k1,6 38.0
+    sensibilidad NE2 1445: APA 60.2, 1,4 APA = 84.3 kg ; 0,6 cadena = 92.7 m ; remolque 64.9 ; k 1,6: 103.9 ; amarre 24.3 ; k1,6 39.0
+    sensibilidad NE2 1505: APA 63.2, 1,4 APA = 88.5 kg ; 0,6 cadena = 96.3 m ; remolque 67.1 ; k 1,6: 107.4 ; amarre 24.9 ; k1,6 39.9
+  90 kg cumple 2.3.1 b) (1,4 x APA) mientras NE2 <= 1526  (A4 1 526).  Alternativa 2.3.1 a) 2 x 0,9 APA = 54.2 kg c/u
+
+== 2. Parte A 1.4 NGV: v >= 3,7 V^0,1667: V = 33.56 m3 -> 6.65 m/s ; 21 kn = 10.80 m/s -> NGV. Con V a 85 % D (si 1.10 'flotacion que define la eslora' fuera 85 % del puntal): V < 34 -> umbral < 6.65: igual NGV. (A4 6,65 / 10,80 OK)
+
+== 3. Cadena Ø12,5 (Tabla B2, l. 581: gr.1 46/66 ; gr.2 66/92 ; gr.3 92/132 ; 3,7 kg/m) ==
+  rotura gr.1 por formula IACS 9,81 d2 (44-0,08 d) = 65.9 kN ~ 66 ; gr.2 = 1,4 x = 92.2 kN ~ 92 (la Tabla B2 rotula 'kg' pero numericamente son kN: 66 kgf serian 0,65 kN, fisicamente imposible) ; prueba/rotura 0.697 y 0.717
+  masa 96,25 x 3,7 = 356.1 kg (A4 356,1 ; +28.2 kg vs 328) ; 96,25/27,5 = 3.50 largos ; 3 largos = 82.5 m ; caja 0,165/0,974 m3
+  Cargas de soporte (ABS 11.3): estopor 0,8 x 92 = 73.6 kN ; freno/embrague 3.1.5: 0,45 x 92 = 41.4 kN (gr.1: 29.7) ; incremento vs gr.1 0,8 x 65,9 = 52.7: x1.40
+
+== 4. Molinete 3.1.4 (gr.2): tiro 6516 N = 6.52 kN x 30 min a 9 m/min ; P mecanica = 977 W (A4 977 W) ; gr.1 6.06 kN ; 30 min a 9 m/min = 4,5 m: recorre 270 m: 'n' del texto = 30 min
+   HWC3500 1 200 W x eta 0.55: 660 W < 977 W requeridos ; con 2 000 W: 1100 W >=
+   HWC3500 1 200 W x eta 0.7: 840 W < 977 W requeridos ; con 2 000 W: 1400 W >=
+   3.1.5: freno aplicado/embrague desacoplado resiste 45 % de la carga de rotura de la cadena mayor = 41.4 kN vs HWC3500 estatico 21,6 kN (F64 2 200 kgf): NO cumple literal -> cociente 0.52
+   Nota: 3.1.5 refiere el 45 % a la 'carga minima de rotura indicada para el tipo de cadena mayor que pueda izar' (el cabrestante), no a la cadena instalada: si el HWC3500 acepta cadena Ø12,5 gr.2 la cifra es 41,4 kN; si sólo gr.1 sería 29,7 kN (tampoco cumple 21,6)
+
+== 5. Cabos (4.1.2 a: 'Resistencia Rotura Equivalente = k x Resistencia Fibra Natural', k Poliamida 1,6; 4.1.4: Ø >= 20 mm) ==
+  Lectura literal: remolque 64.9 x 1,6 = 103.9 kN ; amarre 24.3 x 1,6 = 39.0 kN (A4 104,0 / 39,0) ; lectura inversa: 40.6 / 15.2 kN (A4 40,6 / 15,2)
+  Tabla C4 'Longitud con linea' = 71.1 m -> 72 m; masas [EST NV catalogo 0,21 / 0,35 kg/m]: 4 x 72 x 0,21 = 60.5 ; 72 x 0,35 + 2 = 27.2 ; total 87.7 kg (A4 88 ; A3 86)
+  4.1.2 c) Tablas B4/B5 (l. 672-765): B5 (remolque) empieza en cable de acero Ø18 -> nailon 30 mm (columna 'Nylon'); B4 (amarre) empieza en acero Ø11 -> nailon 18 mm. Un remolque de 65 kN en acero 6x24 (K ~ 0,33, 1570 N/mm2) seria Ø ~ 11.2 mm: FUERA del rango de la tabla (< 18): el minimo de la tabla (nailon Ø30) excede el Ø24 adoptado si se aplicase el piso de la tabla. OBSERVACION (no discrepancia numerica).
+
+== 6. Bita de remolque (carga de diseno 1,2 x BS cabo; brazo 0,20 m; admisible 100 N/mm2 = criterio A4, no del texto 7/94) ==
+  F = 1,2 x 103.9 = 124.6 kN (A4 125) ; con 104,0 exactos: 124.8
+   tubo Ø193.7x10.0: Z = 252.1 cm3 ; sigma = 98.9 N/mm2 (arm 0,20 m) ; arm 0,25: 123.6 ; D/t = 19.4
+   tubo Ø219.1x10.0: Z = 328.5 cm3 ; sigma = 75.9 N/mm2 (arm 0,20 m) ; arm 0,25: 94.9 ; D/t = 21.9
+   tubo Ø219.1x12.5: Z = 396.6 cm3 ; sigma = 62.8 N/mm2 (arm 0,20 m) ; arm 0,25: 78.6 ; D/t = 17.5
+   tubo Ø168.3x8.0: Z = 154.2 cm3 ; sigma = 161.7 N/mm2 (arm 0,20 m) ; arm 0,25: 202.1 ; D/t = 21.0
+  Brida de proa: guias |y| 1,25 ; vertice a 4 m -> 17.35 gr ; ramal = 104/(2 cos) = 54.48 kN ; x1,2 = 65.4 kN (A4 54,5 / 65,4) ; Ø168,3x8: Z 154.2 cm3 (A4 154) -> sigma = 84.8 N/mm2 (A4 85) ; resultante en el vertice 2 x 54.5 cos = 104.0
+  Con alpha 20 gr (guias mas abiertas / vertice a 3,4 m): ramal 55.3 kN -> sigma 86.1
+
+== 7. Escalas de embarco 3/18 8.4.5 (calado minimo: rosca sin margen) ==
+  rosca sin margen W 24.877 t (A4 24,877) LCG 8.550 KG 1.767 -> T(9,75) 0.8498 m (A4 0,845; A3 0,852), asiento +2.4 cm (+ popa)
+   x 14.8: zd 2.640 flotacion 0.844 francobordo 1.797 m ; L = fb + 0,15 + 0,40 + 0,75 [formula A4-200, no verificable: 0,15/0,40/0,75 son supuestos de A4] = 3.10 m ; peldanos 11 x 0,30 = 3,3 m
+   x 15.3: zd 2.668 flotacion 0.843 francobordo 1.825 m ; L = fb + 0,15 + 0,40 + 0,75 [formula A4-200, no verificable: 0,15/0,40/0,75 son supuestos de A4] = 3.12 m ; peldanos 11 x 0,30 = 3,3 m
+   x 16.0: zd 2.711 flotacion 0.842 francobordo 1.869 m ; L = fb + 0,15 + 0,40 + 0,75 [formula A4-200, no verificable: 0,15/0,40/0,75 son supuestos de A4] = 3.17 m ; peldanos 11 x 0,30 = 3,3 m
+   Literal 8.4.5 (asiento 10 gr proa arriba alrededor del LCF 8.04 m + escora 20 gr): +1.28 (A4 1,31) + 0.96 (|y| 2,8; A4 0,96) = 4.11 m de francobordo (A4 4,09 ; A3 4,13) ; con la formula +1,30: 5.41 m
+   3,0 m: francobordo maximo 1.87 + 1,30 = 3.17 > 3,0 (corta) ; 3,2 m: margen +0.03 m

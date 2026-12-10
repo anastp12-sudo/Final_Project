@@ -81,3 +81,18 @@ Convenciones: x desde el espejo (+proa), y + estribor, z desde la línea base. v
 | `salida_c04/` (`arreglo_general.json`, `verificaciones_c04.csv`, `circulacion_*`, `valores_finales_C0.md`, `resumen_c04.txt`) | Regenerados | idem |
 
 **A5 debe refrescar** en `entregables/C0/modelo/arreglo/`: `arreglo_general.json`, `verificaciones_c04.csv`, `valores_finales_C0.md`, `circulacion_c06*.csv/txt/png`, `evacuacion_c04.csv`, `croquis_arreglo_c04.png`, `resumen_c04.txt`; y las copias de `salida_c4s` (4 planos C4_01…04 .dxf/.png, cuadros csv) y `informe_C0.md` (cuna, cofre, mástil, valores finales). **No regenerados:** `salida_c1/` y `c1_*` (A4: C1 no se regenera).
+
+## 8. Cierre C4 v3.1 aplicado a C0 v14 (A3-225…231, 2026-12-10; ratificado con A4-216…223)
+
+| Archivo | Qué cambió |
+|---|---|
+| `calculos/agente3/c04_arreglo.py` | `balsa` con tobogán estribor y portillos de ambas bandas; `epirb` (gabinete lateral estribor x 8,8–9,0, z 4,45–4,85); `escalas_embarco` 2 × 3,2 m; 3 verificaciones nuevas; notas BH5/ESC_CAD estancos y drenaje; pesos desde `c4_pesos_v3.json` v3.1 (+1 042 kg) |
+| `calculos/agente3/c06_circulacion.py` | solo notas (evacuación 174,9 / 125,4 s sin cambio) |
+| `calculos/agente3/c4_cubierta_seguridad.py` | planos C4_01/03/04: cadena gr. 2, remolque Ø24 104 kN 72 m, 4 estachas 72 m, bitón Ø219,1×10, EPIRB lateral, escalas 3,2 m, tobogán a estribor |
+| `calculos/agente3/c4_luces.py` | L6 z 3,75, L7 z 5,75; V14b corregida; plano C4_02 |
+| `calculos/agente3/c04_valores_finales.py` | LCG 8,226, KG 1,798, asiento 7,9 cm por popa, GMc 2,824; fila de cierre C4 v3.1 |
+| `calculos/agente3/c4_225_ratificacion.py`, `salida_c4s/c4_225_ratificacion.txt` | revisión reproducible |
+
+**A5 debe refrescar** en `entregables/C0/modelo/arreglo/`: `arreglo_general.json`, `verificaciones_c04.csv` (117 filas), `valores_finales_C0.md`, `circulacion_c06*.csv/txt/png`, `evacuacion_c04.csv`, `croquis_arreglo_c04.png`, `resumen_c04.txt`; copias de `salida_c4s` (4 planos C4_01…04 .dxf/.png, cuadros csv, `c4_luces_verificacion.*`) e `informe_C0.md` (cifras +1 042 kg, LCG 8,226, asiento 7,9 cm, L6/L7 3,75/5,75, EPIRB lateral, escalas 3,2 m, tobogán a estribor, tabla fondeo 7/94 vs ABS, certificados, inventario del CNSN, aislación 75,5 m²).
+
+**Impacto en C3 (solo listado, C3 no se rehace):** refuerzo bajo estopor/molinete **73,6 kN** (antes 52,7); molinete 41,4 kN; bitas de proa **65,4 kN por ramal** (antes 41); **bitón de popa 125 kN** (antes 78) con tubo Ø219,1×10; guías SWL ≤ 100 kN; refuerzo bajo el tobogán/portillo de estribor (simétrico al de babor). **A7/C1:** incluir la boca de drenaje de la caja de cadenas (con retención). **A4:** sumar +8 kg del tobogán en v3.2.
