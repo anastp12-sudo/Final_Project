@@ -1709,3 +1709,29 @@ TABLA|Fondeo y amarre: Ord. 7/94 (texto local) vs ABS HSC 3-5-1 vs equipo adopta
 - **Pendientes de la ronda 4:** certificado de ancla y cadena; molinete (≥ 2 kW o certificado); poliamida Ø24 con B.S. ≥ 104 kN [NV]; consultas a Prefectura (línea única, k = 1,6, vigencia de la Ord. 2/87, escala 8.4.5); margen remanente 10,8 % < 15 % (`informe_C4`, sección 8).
 
 NOTA|Las tablas de los anexos históricos (D a H) conservan los valores de las versiones previas, rotulados como tales. Las cifras de C1 (cuadernillo de estabilidad) se calcularon con los pesos de la v14 antes de C4; las de C4 v3.1 son las de `c4_k1k9_v3.csv`. KMt con asiento = KG + GMt de `valores_finales_C0.md`.
+
+# Anexo J. Coherencia con el cierre C5 v2 (sistemas auxiliares de máquinas)
+
+Este anexo registra la coherencia con el cierre **C5 v2** (sistemas auxiliares de máquinas; `equipo/registro_cambios_v14.md` secciones 9 y 9b; A3-232…244 ratificadas con A4-224…242; entrega `entregables/C5/`, cifras de `valores_canonicos_C5.md` v2 y verificación de A7 C5-V01…V32). El peso neto de C5 respecto de C0 v14 es **+797 kg sin escape de gases y +997 kg con escape** [EST ±30 %; banda +558…+1 036 kg sin escape], que el margen de 3,73 t absorbe. **Acumulado C4 v3.1 + C5: +2 039 kg = 55 % del margen; quedan 1,69 t = 6,8 % de la rosca, de modo que el criterio interno del 15 % ya no se cumple (era 10,8 % tras C4): decide la alumna.** El desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,099 m** (−7,7 cm), KG 1,768 → **1,796 m** (+2,8 cm), asiento 9,9 → **12,9 cm por popa** (límite 17 cm), GMc de C1 2,886 → **2,907 m**; K1–K9 cumplen en las 18 condiciones (mínimo GMc 2,447 m en E3-C5; K8 +33,8°). Autonomía: 11,80 L/MN, **366 MN totales y 305 MN con reserva del 20 %** [REF / orden de magnitud].
+
+- **Combustible:** consumo 139,4 L/h por motor al MCR y 248 L/h a 21 kn; los dos tanques integrales hacen de almacenamiento y servicio (sin tanque diario); 4 válvulas de cierre rápido con mando desde cubierta; llenado DN50 y venteo DN65 en las posiciones de C1 (x 3,50 y 4,20 m, |y| 1,95 m).
+- **Refrigeración:** circuito cerrado agua-glicol con agua de mar abierta (375 kW por motor [EST], 51,5 m^{3}/h de diseño, DI 102), dos cajones de mar con válvula de fondo en línea y **3 descargas por el espejo** (2 × DN100 a z 1,75 m y 1 × DN65 a z 1,90 m) con retención de cierre positivo (Ord. 5/03 Ap. I 1.3.13 a).
+- **Lubricación:** cárter 50 + 8 L y reductor 20 L por lado [EST], reserva limpia de 118 L, descarga de aceite usado a tierra.
+- **Achique, lastre e incendio:** colector DN50 con BA1/BA2 (toma de fuerza, 25 m^{3}/h nominales, ~20 reales) y BA4 con separador; **lastre no aplica**; incendio con **BA3 de 25 m^{3}/h eléctrica en E1 con banco dedicado** y **colector DN65 sobre cubierta con VA-1** (HSC 7.7.5).
+- **Escape de gases (faltaba en C0/C1):** escape húmedo DN250 por motor a |y| 1,40 m, z 1,95 m, con cuello de ganso y boca a z 2,90 m (+200 kg [EST ±35 %]). **Decisiones abiertas para la alumna:** opción de BA3, colector de cubierta, altura de boca y silenciador del escape, margen del 15 % y acceso a gatas bajo el escape.
+- **Pendientes [NV]:** Ord. 1/20, 3/05 y 8/99, MARPOL, ABS HSC Parte 4, ISO 15540/15541, fichas del D16 MH y ZF 2050 A, simbología de cátedra.
+
+**Efecto en el arreglo general (A3-241/244):** el modelo `arreglo_general.json` incorpora `sistemas_c5` (componentes, **34 tuberías con ruta real (104 m)**, 3 descargas al espejo y el escape DN250 con su cuello de ganso); `verificaciones_c04.csv` pasa a **122 filas** (5 verificaciones de C5). Mapa de circulación con los componentes de C5 como obstáculos: R6c 0,65 m, R6d 0,64 / 0,70 m y R6e 0,62 / 0,70 m (todos ≥ 0,60 m); la evacuación (174,9 s, límite 180 s) **no cambia**. BA3 y su banco quedan en E1 (x 1,45–1,95 m, |y| 0,34–0,80 m), BA1/BA2 en el frente de los motores (x 9,05–9,60 m), BA4 y el separador en E2 babor, la bomba y el manifold de aceite en E2 babor (x 3,00–3,35 m) y los cajones de mar en x 6,10–6,60 m. **Observación abierta:** el escape a z 1,80–2,10 m deja 0,90 m de altura libre sobre el piso de E2 sobre las bocas de hombre de los tanques y los prefiltros (acceso a gatas; alternativa B sin demostrar).
+
+TABLA|Cambios del cierre C5 v2 respecto del cierre C4 v3.1 (A4, `valores_canonicos_C5.md` v2; A3-242…244)
+| Magnitud | C0 v14 con C4 v3.1 | Con C5 v2 | Fuente |
+|---|---|---|---|
+| Peso neto de C5 | ítem global de 0,462 t de tuberías y sistemas | **+797 kg** sin escape; **+997 kg** con escape (200 kg) | C5-50…52, 63 |
+| Acumulado C4 + C5 | +1 042 kg (28 % del margen) | **+2 039 kg (55 %)**; quedan 1,69 t = **6,8 %** | C5-52 |
+| LCG / KG plena carga | 8,226 / 1,798 m | **8,099 / 1,796 m** (respecto de v14: 8,176 / 1,768) | C5-53 |
+| Asiento | 7,9 cm por popa | **12,9 cm por popa** (límite 17 cm) | C5-53 |
+| GMc de C1 / mínimo | 2,824 / 2,368 m | **2,907 / 2,447 m** (E3-C5) | C5-54 |
+| Aberturas nuevas | – | 3 descargas del espejo y boca del escape (z 2,90 m); no gobiernan K8 (A7 C5-V26) | C5-25, 60 |
+| Autonomía [REF] | 367 / 306 MN | **366 / 305 MN** (+1,6 % sobre 360 MN, ρ 0,84: +0,3 %) | C5-03; A7 C5-V02 |
+
+NOTA|Los cuerpos y los anexos históricos de este informe conservan los valores de las versiones previas (v14 y cierre C4 v3.1), rotulados como tales; este anexo da los de C5 v2.

@@ -1,0 +1,39 @@
+== C5.3 LUBRICACION (A4) ==
+
+-- 1. Volumenes de aceite [EST/NV: fichas D16 MH y ZF 2050 A sin volumenes en lo leido] --
+  Carter D16 [EST]: 50 L (0,09 L/kW; motores de 16 L tipicos 38-60 L: banda -25/+20 %) + filtros/enfriador 8 L = 58 L por motor ; reductor ZF 2050 A [EST] 20 L (banda 12-25 L).
+  Primera carga total = 156 L = 137 kg (aceite de los motores NO esta en el peso seco de ficha 1 750 kg).
+  Consumo de aceite 0,3 g/kWh (tipico bueno): energia de la travesia 300 MN a 21 kn = 13957 kWh -> 4.2 kg = 4.8 L (5 % de los carteres)
+  Consumo de aceite 0,5 g/kWh (limite de garantia tipico [NV]): energia de la travesia 300 MN a 21 kn = 13957 kWh -> 7.0 kg = 7.9 L (8 % de los carteres)
+  Consumo de aceite 1,0 g/kWh (motor desgastado): energia de la travesia 300 MN a 21 kn = 13957 kWh -> 14.0 kg = 15.9 L (16 % de los carteres)
+  Tanques de C0 (arreglo A3): ACEITE_LIMPIO 120 L netos (118 L utiles) y ACEITE_SUCIO 120 L (E2, x 3,55-4,15, |y| 0,4-1,2, z 0,9-1,163; 126 L geometricos c/u).
+  Reserva: un recambio completo de UN motor (50 L) + un reductor (20 L) = 70 L = 59 % de la reserva limpia (118 L): queda 48 L; reponer 300 MN a 1 g/kWh = 16 L: CUMPLE ampliamente.
+  Aceite usado: cambio de UN motor + su reductor = 70 L (+filtros ~8.0 L de residuo) <= 118 L (66 %): cabe; el cambio de AMBOS motores y reductores = 140 L = 118 % -> se hace en dos tandas o con descarga a tierra entre ellas. Si el carter fuera 60 L (+20 %): 160 L = 135 %: la reserva y el tanque sucio siguen alcanzando para un motor.
+
+-- 2. Trasiego (llenado/ cambio de aceite) --
+    10 L/min por DI 16 (Ø20x2) a 15 C (nu 150 cSt SAE 15W-40 [EST]): v = 0.83 m/s, Re 88 (laminar), dp (6 m, 5 K) = 83.3 kPa
+    10 L/min por DI 16 (Ø20x2) a 40 C (nu 90 cSt SAE 15W-40 [EST]): v = 0.83 m/s, Re 147 (laminar), dp (6 m, 5 K) = 50.4 kPa
+    10 L/min por DI 16 (Ø20x2) a 70 C (nu 25 cSt SAE 15W-40 [EST]): v = 0.83 m/s, Re 531 (laminar), dp (6 m, 5 K) = 14.9 kPa
+    10 L/min por DI 13 (Ø16x1,5) a 15 C (nu 150 cSt SAE 15W-40 [EST]): v = 1.26 m/s, Re 109 (laminar), dp (6 m, 5 K) = 191.1 kPa
+    10 L/min por DI 13 (Ø16x1,5) a 40 C (nu 90 cSt SAE 15W-40 [EST]): v = 1.26 m/s, Re 181 (laminar), dp (6 m, 5 K) = 115.8 kPa
+    10 L/min por DI 13 (Ø16x1,5) a 70 C (nu 25 cSt SAE 15W-40 [EST]): v = 1.26 m/s, Re 653 (laminar), dp (6 m, 5 K) = 34.2 kPa
+  ADOPTADO: lineas Ø20x2 inox (DI 16) con v <= 1 m/s; bomba de engranajes 24 V de 10 L/min (0,6 m3/h), presion 3 bar, reversible: (a) extrae aceite usado del carter de cada motor y del reductor por su valvula de vaciado (flexible + valvula de bola con tapon) hacia ACEITE_SUCIO; (b) repone desde ACEITE_LIMPIO a cada carter y reductor (manifold de 5 valvulas de bola en E2/E3 con cartel). Tiempo de cambio: 58 L a 10 L/min = 6 min.
+  Potencia de la bomba: Q dp = 10/60000 x 300 kPa = 50 W hidraulicos, ~143 W electricos (~6 A a 24 V, intermitente); alternativa: bomba manual de palanca de doble efecto (se cuenta ambas: manual en emergencia).
+  Descarga del aceite usado: a tierra (instalacion portuaria, conexion de brida estandar en cubierta; "conexion universal de descarga" de MARPOL Anexo I Reg. 13: [NV]); NO hay descarga al mar; tanques sucio y sentinas/lodos (100 L) con conexion a tierra por la misma toma.
+
+-- 3. Disposiciones aplicables --
+  - HSC 10.2.5 [V-local]: lo de 10.2.4.1 y 10.2.4.4-10.2.4.8 (fuga, no sobre superficies calientes, goteo, medicion del nivel, rebose a lugar seguro) + (.1) ventanillas indicadoras permitidas si resisten fuego; (.2) tubos de sondeo en maquinas con cierre; (.3) tanques de aceite < 500 L (los de 120 L) pueden NO tener valvulas de cierre por telemando: se omiten las valvulas remotas de aceite y se usan valvulas de bola con manija (simplifica y reduce peso).
+  - HSC 7.5.2 [V-local]: el aluminio se acepta en los colectores de aceite (carter) y alojamientos de filtros montados en el motor; los tanques de aceite de reserva de E2 (PI >= 60 C) pueden estar en zona de riesgo si son de acero o equivalente: E2 es "B para tanques" (A3-219): aluminio aceptable, A3 conserva el rotulo.
+  - Ord. 4-17 4.7.1/4.7.2 [V-local]: alarma VISUAL y SONORA de baja presion de aceite y alta temperatura de refrigeracion en timoneria y sala de maquinas; instrumentos en ambos puestos de: rpm, presion de aceite, temperatura de agua, carga de baterias (V/A). Se agregan (practica) temperatura/presion de aceite del reductor y nivel de los tanques de aceite.
+  - Ventilacion del carter: cerrada con separador de neblina de aceite y retorno al carter (estandar D16 [NV]); sin tubo de venteo al exterior; si el fabricante pide venteo se conduce a cubierta con trampa (HSC 10.2.4.8).
+  - Uniones y pantallas (HSC 10.2.2): lineas de aceite fuera de superficies calientes, flexibles aprobados solo hasta el motor; bandeja de goteo bajo manifold de aceite y bombas.
+
+-- 4. Masas y centros [EST +-30 %] --
+  aceite de carter y filtros de 2 motores (2 x 58 L x 0,88)                     102.1 kg  x  7.75 y +0.00 z 1.00
+  aceite de los 2 reductores ZF (2 x 20 L x 0,88)                                35.2 kg  x  6.90 y +0.00 z 0.95
+  tubo Ø20x2 inox lineas de trasiego (~18 m) + aceite dentro                     19.5 kg  x  5.00 y +0.00 z 1.20
+  bomba de trasiego 24 V reversible + bomba manual + manifold 5 valvulas         14.5 kg  x  4.80 y +0.00 z 1.00
+  5 flexibles de vaciado con valvula/tapon                                        4.0 kg  x  7.00 y +0.00 z 0.85
+  sensores de presion/temperatura de aceite (motores y reductores), cableado, nivel de tanques    6.0 kg  x  7.50 y +0.00 z 1.20
+  bandeja de goteo, soportes, abrazaderas                                        10.0 kg  x  5.00 y +0.00 z 1.00
+  TOTAL lubricacion = 191 kg (de los cuales 137 kg son aceite de carteres y reductores) (centro x 6.92, z 1.01)

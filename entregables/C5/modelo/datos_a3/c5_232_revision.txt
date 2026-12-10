@@ -1,0 +1,81 @@
+== A3-232...: revision de C5 (A4-224...234) - recalculo independiente ==
+
+-- 1. COMBUSTIBLE (A4-224/225) --
+  Consumo a 21 kn: 977 kW x 0.215 kg/kWh / 0.85 = 247.1 L/h = 11.77 L/MN (A4 11,80 incluye alternadores +0,28 %: 11.80) -> reproduce.
+  300 MN + 20 %: 4248 L vs 4 315 L utiles (+1.6 %): autonomia 366 MN totales / 305 con reserva 20 % [REF: el consumo viene de la propulsion Savitsky +-20-30 %]. Reproduce A4-224.
+  v en Ø22x2 (DI 18) a 300 L/h: 0.33 m/s
+  v en Ø22x2 (DI 18) a 600 L/h: 0.65 m/s
+  v en Ø22x2 (DI 18) a 900 L/h: 0.98 m/s
+  Depresion en la entrada del motor (prefiltro limpio) con la ruta A3 (L 4.4 m incl. tubo en tanque, bomba del motor a z 1,45): linea 3.3 + elevacion 11.8 + filtro 5 = 20.1 kPa = 0.20 bar (A4: 0,18/0,33 con L 5 m, z 1,20). Limite del D16 [NV] -> la elevadora 24 V queda PREVISTA (masa contada), se instala si la ficha pide < 0,3 bar.
+  Depresion en la entrada del motor (prefiltro sucio) con la ruta A3 (L 4.4 m incl. tubo en tanque, bomba del motor a z 1,45): linea 3.3 + elevacion 11.8 + filtro 20 = 35.1 kPa = 0.35 bar (A4: 0,18/0,33 con L 5 m, z 1,20). Limite del D16 [NV] -> la elevadora 24 V queda PREVISTA (masa contada), se instala si la ficha pide < 0,3 bar.
+  Longitud real de tubo de combustible segun las rutas A3: Ø22 22.7 m + Ø28 1.1 m (+ 4 flexibles de 1,0 m) = 23.8 m vs 32 m de A4 (tubo + trasiego + manifold): A4 CONSERVADOR (+35 %); se conserva su masa (cubre ramales, bridas y repuestos).
+  Calor del retorno por motor: 405 kg/h x 2,0 kJ/kgK x 25 K = 5.6 kW por tanque (A4 5,4 kW con q_mcr = 139,4 L/h; aqui q por motor a 21 kn). Con U x A del tanque (G ~ 3,0-3,6 kW/K [EST]) -> sobreelevacion ~1.7 K; con 2 motores en un tanque ~3.4 K: conclusion de A4 (sin enfriador, prohibida la alimentacion cruzada prolongada) CONFIRMADA como orden de magnitud [EST].
+
+-- 2. LLENADO, VENTEO, SONDEO (A4-226) --
+  OBJECION 1 (posiciones): A4-226 pone las bocas de llenado en x 3,9 / |y| 2,75 y habla de cabeza de venteo "a z 3,87"; C1 ya tiene (A3-134 R2c, A4-105 (3), A4-112): llenado x 3,50 |y| 1,95 z 2,935 (brazola 0,45), venteo x 4,20 |y| 1,95 z 3,077 (brazola 0,60); thf libre 76,4-87,3 grados; asiento fijo 67,2/69,3 (A3). Se MANTIENEN: |y| 1,95 (<= 2,0 de A4-226) y sobre el tanque (y_int 1,87).
+  Rebose a caudal pleno (250 L/min = 15 m3/h; falla de la alarma de 95 %), venteo DN50 (DI 52): v 1.96 m/s, friccion+accesorios 8.3 kPa + estatica hasta la boca z 3.077 = 10.2 kPa -> 18.5 kPa sobre la tapa = 2.22 m de gasoil (A4, con boca z 3,87 y L 2,0: 16,8 kPa)
+  Rebose a caudal pleno (250 L/min = 15 m3/h; falla de la alarma de 95 %), venteo DN65 (DI 66): v 1.22 m/s, friccion+accesorios 3.1 kPa + estatica hasta la boca z 3.077 = 10.2 kPa -> 13.2 kPa sobre la tapa = 1.59 m de gasoil (A4, con boca z 3,87 y L 2,0: 16,8 kPa)
+  Regla ABS HSC 3-2-2/9.1 (como la aplica C3): z_vent 2.93 -> altura de proyecto 2.572 m (p1 2.572, p2 1.707, p3 2.317) sobre la linea base
+  Regla ABS HSC 3-2-2/9.1 (como la aplica C3): z_vent 3.077 -> altura de proyecto 2.670 m (p1 2.670, p2 1.707, p3 2.317) sobre la linea base
+  El rebose a caudal pleno equivale a una columna a z = 4.08 m (DN50) vs altura de proyecto de la regla (z_vent real 3,077) 2.67 m: la regla (2/3) queda +1.41 m por debajo del caso de falla. Es el mismo criterio de A4 (caso de falla con alarma de 95 % y llenado limitado): se RATIFICA el criterio, no la cifra de 16,8 kPa (dependia de la boca a 3,87).
+    variante: venteo DN50 a 125 L/min: 12.3 kPa = 1.48 m de gasoil sobre la tapa
+    variante: venteo DN65 a 250 L/min: 13.2 kPa = 1.59 m de gasoil sobre la tapa
+  PROPUESTA A3 (venteo): DN65 (area 1,6 x el llenado; ABS pide >= 1,25 x [NV: Parte 4 no leida]) para bajar la contrapresion; C3 (v14.2, no se rehace) debe confirmar que la presion de prueba de la regla cubre la columna de rebose (lista en `registro_cambios_v14.md` §9).
+    angulo simple (asiento 0, T 1,014): boca |y| 1.95 z 3.077 -> 46.6 grados ; (C1 motor, asiento libre: 76,4-87,3 grados para las de A3-134)
+    angulo simple (asiento 0, T 1,014): boca |y| 1.95 z 2.935 -> 44.6 grados ; (C1 motor, asiento libre: 76,4-87,3 grados para las de A3-134)
+    angulo simple (asiento 0, T 1,014): boca |y| 2.75 z 2.935 -> 34.9 grados ; (C1 motor, asiento libre: 76,4-87,3 grados para las de A3-134)
+
+-- 3. REFRIGERACION (A4-227/228) --
+  Energia del combustible 1405 kW; calor al mar 375 kW (27 % del combustible; escape ~31 %, radiacion ~3 %: cierra 1403 vs 1405 kW) [EST +-25 %, ficha NV].
+  Caudal: nominal 41.2 m3/h, diseno (+25 %) 51.5 m3/h; v en DI 102: 1.75 m/s ; en DI 89: 2.30 ; en DI 76: 3.16.
+  Con el achique de BA1/BA2 a la descarga DN100 (A3: ver 6): 76.5 m3/h -> v 2.60 m/s (<= 3,0 de practica).
+  Aspiracion con la ruta A3 (L 3.6 m, no 3,0): 0.91 m c.a. (A4 0,89); descarga (L 7.5 m): 0.92 m c.a. (A4 0,92) -> reproducen.
+  Cajon de mar x 6,10-6,60, |y| 0,15-0,50: hueco bajo el piso z 0,70 = 0.55 m (y 0,15) a 0.43 m (y 0,50) [A4 dice >= 0,49: solo vale hasta |y| ~0,3]; rejilla 230 x 230 (50 % libre) -> 0.54 m/s.
+  OBSERVACION 2 (estructura, para C3): el cajon interrumpe el longitudinal de fondo y = 0,30 en x 6,10-6,60 (A3 c3_171: longitudinales cada 0,30 m; varengas BU en x 6,0 y 7,0) -> marco de cajon soldado + refuerzo local [+8 kg, EST]; C3 no se rehace: queda en la lista de la seccion 9 del registro.
+  OBSERVACION 3 (colador/valvula): la valvula de fondo queda bajo el piso (vastago al piso, 10.3.9) y el colador de cesto SOBRE el piso; A4 lo ubica a x 6,28-6,50, |y| 0,40-0,62, y con A3 (mapa de circulacion c06) el paso al reductor (6,1; 1,1) queda 0,57 m < 0,60: A3 lo corre a x 6,38-6,62, |y| 0,39-0,54 (cuerpo compacto 0,24 x 0,15 [EST], contra el frente del motor x 6,50 con |y| < 0,55) y la manguera sube en x 6,50, |y| 0,46: paso 0,67 m (R6c cumple); NO se admiten mas objetos en el pasillo (BA4 y separador pasan a E2).
+  ACLARACION (x 0-3,0): "ninguna toma ni descarga en x 0-3,0" es correcto para el FONDO y COSTADO; los 3 pasacascos del espejo (x 0) estan 1,75-1,90 m sobre la quilla y 0,74-0,89 m sobre la flotacion en reposo, entre los tuneles (|y| 0,46 y 0,75 contra tuneles |y| 0,55-1,65) y no inyectan aire ni agua al flujo de las helices (z helice 0,23; cielo del tunel 0,77).
+
+-- 4. LUBRICACION (A4-229) --
+  Primera carga 156 L = 137 kg; un recambio (motor + reductor) 70 L = 59 % de la reserva limpia 118,2 L; con filtros 78 L = 66 % del tanque sucio; ambos 140 L = 132 % -> 2 tandas. Reproduce A4-229 (volumenes [EST]: ficha NV).
+  Ubicacion A3: bomba reversible 24 V + manifold de 5 valvulas a BABOR de E2 (x 2,85-3,50, y -0,78...-1,15; TAB esta a estribor): A4 los puso a x 4,8, z 1,0, que cae sobre BAT_E/BAT_B (x 4,2-5,2) y la escotilla ESC_AUX (x 4,8-5,5). Los tanques TAC_L (babor) y TAC_S (estribor) estan a x 3,55-4,15: la linea de aceite limpio queda corta (<= 1,0 m).
+
+-- 5. ACHIQUE (A4-230) --
+  HSC 10.3.6: d = 25 + 1,68 sqrt(L (B+D)) = 46.6 mm -> DN50 (DI 50) [V-local]. Cada bomba debe poder dar 2 m/s en el colector: 14.1 m3/h (10.3.5) [V-local]. Parte C (naves de carga, <= 12 personas): 10.10.1 = 2 bombas a motor, una puede ser de propulsion [V-local]. Reproduce.
+  OBJECION 4 (DN50 con 25 m3/h): v = 3.54 m/s; dp de aspiracion del colector DN50 (L 12 m): 77 kPa + elevacion 1,0 m (10 kPa) = 87 kPa -> la bomba autocebante (aspiracion practica <= 60 kPa [EST]) NO entrega 25 m3/h por el colector DN50: se autolimita a ~20 m3/h (>= 14,1 m3/h exigido: CUMPLE 10.3.5); por la aspiracion de emergencia/mar DN65 SI da los 25 m3/h (v 2.03 m/s). No hace falta cambiar el colector; hay que rotular el caudal real de achique [REF].
+  OBJECION 5 (HSC 10.3.8, texto local): "aspiracion de sentina de emergencia ... conectada a la mayor bomba de accionamiento a motor disponible que NO sea una bomba de achique, una bomba de propulsion o una de aceite". A4 la conecta a BA1/BA2, que SON las bombas de achique. Propuesta A3: aspiracion de emergencia DN65 desde el pique aft de E3 (x 5,75) a una valvula de inyeccion de sentina en la aspiracion de la BOMBA DE REFRIGERACION de cada motor (51,5 m3/h, la mayor bomba a motor que no es de achique); valvula antirretorno + valvula de 3 vias [NV: el fabricante del D16 debe aceptar agua de sentina en la bomba de mar].
+  Descarga de BA1/BA2 (modo achique): A4 la lleva por un DN50 hasta el espejo (L ~9 m); A3 la une a la descarga de refrigeracion DN100 de cada banda aguas abajo del bucle (tramo B_D de 4,0 m, DN65 con retencion): la bomba solo funciona con su motor en marcha (la descarga de refrigeracion fluye). BA3 (E1) descarga por un DN65 propio al espejo (|y| 0,75, z 1,90). Total de pasacascos del espejo = 3 (2 x DN100 + 1 x DN65), IGUAL que A4 (2 x DN100 + 1 x DN50).
+  BA4 (membrana 1,2 m3/h) y separador 15 ppm: A4 los dejo en x 8,2-9,0, |y| 0,3-0,52, sobre el pie de ESC_SM (x 8,15; A3 exige "pie sin objetos laterales") y dentro del pasillo de 1,10 m: se PASAN a E2 babor contra BH1, FUERA de los pasos (BA4 x 2,05-2,35, |y| 1,32-1,60; separador x 2,05-2,45, |y| 1,65-2,05): en estribor chocaban con el paso hacia TF_E y en el centro-babor cerraban el paso de 0,35 m entre ellos y la bomba de aceite (c06: 0,36 m < 0,60). Aspira de E1/E2/E3 por los ramales y descarga a TSL (E3, x 7,2-7,8) por DN25 (L ~6 m).
+  Ubicacion de BA1/BA2: A4 x 7,2 (no dijo y). La toma de fuerza del D16 es del lado libre del cigueñal (frente del motor = x 9,0; el reductor esta a popa, x 6,5): se ubican a x 9,05-9,60, |y| 0,85-1,25 (hay 1,0 m entre motor y BH3) [NV: PTO del D16 MH].
+
+-- 6. INCENDIO (A4-232) --
+  OBJECION 6 (HSC 7.7.5.1-7.7.5.3, texto local): al menos 2 bombas de fuentes independientes, CADA UNA >= 25 m3/h y >= 2/3 de la de achique; 7.7.5.2: un incendio en cualquier compartimiento NO debe dejar fuera a todas; 7.7.5.3: valvulas aisladoras fuera del espacio de maquinas y, con ellas cerradas, todas las bocas (salvo las del propio local) alimentadas por una bomba fuera de ese local por tuberias que no lo atraviesen. A4: BA1 y BA2 estan ambas en E3 y BA3 es de 10 m3/h (< 25): con fuego en E3 quedaria una bomba de 10 m3/h = NO cumple 7.7.5.1/2.
+  Bomba de 25 m3/h a 350 kPa: P hidraulica 2431 W; al eje (eta 0.55) 4.4 kW; electrica con motor eta 0,85: 5.2 kW = 217 A a 24 V (A4: 216 A "inviable" desde el alternador/banco de 200 Ah).
+  Con una bomba mejor (eta 0,65): 4.4 kW = 183 A; 30 min = 92 Ah; banco dedicado 2 x 12 V 150 Ah en serie (24 V, 150 Ah nominales, ~98 Ah utiles a 1,2 C [EST, Peukert]) -> cumple 30 min con margen 1,0x [criterio propio: la HSC no fija autonomia de la bomba]. Masa banco 2 x 42 kg + soporte/cables 15 kg = 99 kg; bomba + motor 35 kg; valvulas/tuberia 6 kg = 140 kg vs 18 kg de A4 (+122 kg).
+  PROPUESTA A3 (a decidir con Ana): BA3 = 25 m3/h a 350 kPa, ELECTRICA 24 V con banco dedicado en E1 (fuera de E3, fuente independiente: cumple 7.7.5.1-.2). Alternativas: (b) motobomba diesel independiente 5-6 kW (~90 kg + combustible; otro local a clasificar); (c) tomar los 4,4 kW de las 4 baterias de arranque de E2 (sin masa, pero resta reserva de 4.9.1). Se adopta (a) en los pesos por ser la opcion mas pesada y conservadora.
+  Colector (7.7.5.3): A4 lo tiende dentro de E3 (22 m desde x 7). A3: colector DN65 SOBRE CUBIERTA (estribor, y 2,45, z 2,60; 11,1 m desde x 2,3 hasta H2 x 13,4) con la subida de BA1/BA2 en x 9,55 y VA-1 (valvula aisladora sobre cubierta, accesible, fuera de E3) y la de BA3 en x 2,30; H3 (babor) por un ramal propio de BA3 (4,2 m). Con VA-1 cerrada (fuego en E3) BA3 alimenta H1, H2 y H3 sin pasar por E3. H1 (5,9; 1,9) y H2 (13,4; 1,9) quedan a 0,55 m del colector (ramal corto). Condiciones: canaleta/proteccion de media cana y rampa en el cruce de la puerta S_LAT_E (x 10,55) [la hoja abierta barre por encima: umbral 0,484 m]; [NV: Ord. 3/05 puede exigir otra cosa].
+  Chorro por hidrante 12,5 m3/h; boquilla 14.4 mm a 250 kPa [practica]; manguera Ø38 15 m: dp = 59 kPa; colector DN65 13.6 m a 25 m3/h: dp = 23 kPa (v 2.03 m/s) -> 350 kPa en bomba OK (A4: 350).
+
+-- 7. LASTRE (A4-231) --
+  +1 t = 1.18 kN de resistencia a 21 kn (R/Delta 0,12 [REF]) -> 21 kW al freno (2.1 % de 977 kW). HSC 10.4.1/10.4.2 [V-local]: no se lleva lastre en tanques de combustible y el trasiego para compensar escora debe estar aislado de circuitos de lastre -> el trasiego A4-226 (bomba 24 V, valvulas propias) cumple. RATIFICO: no aplica lastre.
+
+-- 8. TRAYECTORIAS REALES (c5_modelo.py): interferencias, holguras y penetraciones --
+  32 tuberias modeladas; 104 m en total. Interferencias contra equipos/tanques/columnas de escala/ejes/tuneles/bocas de hombre (margen 0,02 m): F_S2_E: PF_E:-0.011; F_S2_B: PF_B:-0.011; R_A_E: STR_E:-0.057;VF_E:-0.037;SC_E:-0.057; R_D_E: ME_E:0.003; R_S_E: ME_E:-0.008; R_A_B: STR_B:-0.057;VF_B:-0.037;SC_B:-0.057; R_D_B: ME_B:0.003; R_S_B: ME_B:-0.008; L_TL: TAC_L:-0.01;MAN_L:-0.01; B_O3: BA3:-0.038; I_BA3E: BA3:-0.038 [solo los extremos que se conectan al cajon, a la valvula/colador y al motor]
+  Entre tuberias: sin cruces ni contactos (separacion >= 0,015 m entre superficies).
+    R_D_E: holgura al cielo (cara inferior de viga, 0,15 m bajo cubierta) 0.050 m
+    F_R_E: holgura al cielo (cara inferior de viga, 0,15 m bajo cubierta) 0.307 m
+    F_X_R: holgura al cielo (cara inferior de viga, 0,15 m bajo cubierta) 0.074 m
+    F_X_S: holgura al cielo (cara inferior de viga, 0,15 m bajo cubierta) 0.107 m
+    B_D_E: holgura al cielo (cara inferior de viga, 0,15 m bajo cubierta) 0.153 m
+  Holgura minima al cielo = 0,05 m en la descarga DN100 (bucle z 2,20 a x 7,2: CAJON mas critico del arreglo): el bucle de refrigeracion queda en la ventana de ESC_MOT (x 5,3-7,5, y 0,45-1,75): TRAMO DESMONTABLE BRIDADO (se saca para izar el motor; el borde del parche es y 0,45 y la tuberia esta a y 0,46).
+  Pasamamparos BH2: 10 -> F_S2_E DN20, F_R_E DN20, F_S2_B DN20, F_R_B DN20, R_D_E DN100, R_D_B DN100, L_B DN15, L_X DN15, B_COL DN50, I_COL_E DN65
+  Pasamamparos BH1: 4 -> R_D_E DN100, R_D_B DN100, B_COL DN50, I_BA3E DN65
+  Pasamamparos BH3: 1 -> I_COL_E DN65
+  OBSERVACION 7 (escape de gases): el escape de los 2 motores no esta definido en C5 ni en C0 (E3_ESCAPE_GASES = FALTA en C1). Si baja por |y| 1,1 a z >= 1,5 hasta el espejo (A3-134) CHOCA con TAB (z hasta 1,80 en x 2,64-3,45, y 0,65-1,25) y compite con el corredor |y| 0,46 de la descarga: o TAB baja a z <= 1,3 o el escape sale por |y| 1,35-1,60 (sobre los TF? no: TF empieza a |y| 1,87) o se adopta ESCAPE HUMEDO (la descarga de refrigeracion DN100 mezclada con el escape: es la practica en motores de este porte). A ABIERTO para A4/A5 (no es parte de los 4 planos).
+
+-- 9. PESOS Y CENTROS (A4-233) --
+  A4: 43 partidas C5/neto = +598.5 kg (A4-233: +599); C4 v3.1 en el json: +1042 kg (A4: +1 042). Reproduce.
+  Efecto del neto A4 (Delta fijo, margen centro x 8.78, z 1.75; W 34.405 t): dLCG -6.38 cm, dKG -0.48 cm, dTCG +0.00 cm [A4: LCG 8,226 -> 8,162 = -6,4 cm; KG 1,798 -> 1,793 = -0,5 cm]: coincide
+  A3 ajusta 7 partidas nuevas y reubica 8 (ver c5_items_A3.csv): NETO A3 = +811 kg (A4 +599; diferencia +212 kg: BA3 25 m3/h y banco +122, achique/ramales +28, aspiracion +17, emergencia +6, cajones +8, colector de cubierta +15, pasamamparos +12, venteos DN65 +4) banda +-30 %: +567...+1054 kg [EST]
+  Efecto del neto A3 con Delta fijo: dLCG -9.67 cm, dKG -0.38 cm, dTCG +0.08 cm
+  Acumulado C4 v3.1 (+1042 kg) + C5 A3 (+811) = +1853 kg = 50 % del margen de 3,73 t; quedan 1.88 t = 7.5 % de la rosca sin margen 24,88 t (criterio interno 15 %: ya incumplido desde C4; A4 daba 8,4 %)
+  LCG C1 (aprox.) 8.226 -> 8.129 m ; KG 1.7982 -> 1.7944 m (valores finales: los recalcula el motor de C1, ver c5_232_k1k9.txt)

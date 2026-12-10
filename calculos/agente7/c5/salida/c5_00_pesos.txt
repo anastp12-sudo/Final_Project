@@ -1,0 +1,32 @@
+== A7 C5-V00: suma de partidas C5 (52 filas de A3, ajustes de A4-241 incluidos) ==
+  partidas 52  (sistemas 51 + escape 1)
+  neto sin escape  = +796.60 kg  (A4/A3: +796,6 / +796,5 ; canonico +797)
+  neto con escape  = +996.60 kg  (canonico +997)
+  bruto C5 = 1368.6 kg ; retiros = -572.0 kg (C0 -462 ; C4-15 -110)  [A4 C5-50: bruto sin escape 1 368 kg]
+    rama combustible                 129.0 kg
+    rama refrigeracion               540.0 kg
+    rama lubricacion                 197.3 kg
+    rama achique+incendio+otros      502.3 kg
+    rama retiros                    -572.0 kg
+  (el reparto por rama es mio por palabras clave: solo orientativo; el total es lo que se compara)
+
+-- Comprobaciones fisicas independientes de partidas grandes --
+  tubo inox 316L Ø22x2: 0.993 kg/m x 32 m = 31.8 kg (A3 32,2) ; combustible dentro DI 18 x 32 m x 0,85 = 6.9 kg (A3 6,9)
+  tubo inox Ø20x2 x 18 m = 16.1 kg + aceite dentro (DI 16, 0,88) 3.2 kg = 19.3 kg (A3 19,5)
+  agua en mangueras DI 102: 8.38 kg/m (A3 8,4) ; aspiracion 2 x 3 m llena + descarga 2 x 7,5 m al 70 % = 138.2 kg (A3 138,2)
+  glicol 2 x 60 L x 1,06 = 127.2 kg (A3 127,2) [volumen EST, ficha NV] ; aceite carter 2 x 58 L x 0,88 = 102.1 (A3 102,1) ; ZF 2 x 20 x 0,88 = 35.2 (A3 35,2)
+  colector de incendio DN65 (DI 66) 21,6 m lleno: agua 73.9 kg ; A3 130,2 total con canaleta 15 -> tubo+soportes 41.3 kg = 1.91 kg/m (Al Ø76,1x3,5: 2.16 kg/m)
+  banco 2 x 12 V 150 Ah: 2 x 42 kg + 15 kg = 99 kg (A3) [42 kg/bateria: orden de magnitud AGM 150 Ah, ficha NV]
+
+-- Escape DN250 (A4-240, A3-243) --
+  suma de A4: 74 + 24 + 28 + 16 + 20 + 15 = 177 kg (A4 imprime '189'; A3-243 corrige a 177)  -> adoptado 200 [EST +-35 %]
+  tubo inox 316L Ø254x1,5 = 9.40 kg/m ; manguera de escape humedo reforzada [EST 4-5,5 kg/m (A4)] ; ruta por linea x 7,2 -> 0,15 + subida 1,0 ~ 8,1 m: 2 lineas = 77 kg (manguera 4,75 kg/m) / 152 kg (inox 1,5 mm) (A3-243: ~146 solo tubo)
+  banda con agua retenida (~25-30 kg) y accesorios 103 kg: 207 (manguera) ... 282 kg (inox) ; adoptado 200 -> dentro de la banda +-35 % si es manguera; con inox el tubo solo es 1,7 x lo supuesto por A4 (74 kg)
+
+C1 base C4 (A7): W 34.4043 LCG 8.2258 KG 1.7979 TCG -0.0219  | C5 sin escape: neto +796.6 kg ; (margen absorbe, centro x 8,78 z 1,75) dLCG -9.51 cm ; dKG -0.37 cm ; dTCG +0.09 cm
+
+C1 base C4 (A7): W 34.4043 LCG 8.2258 KG 1.7979 TCG -0.0219  | C5 con escape: neto +996.6 kg ; (margen absorbe, centro x 8,78 z 1,75) dLCG -12.70 cm ; dKG -0.19 cm ; dTCG +0.09 cm
+  A4 (C5-53, solo C5 con escape): dLCG -12,70 cm ; dKG -0,19 cm [A3-242] ; acumulado C4+C5 LCG 8,176 -> 8,099 (-7,7 cm), KG 1,768 -> 1,796 (+2,8 cm)
+  Acumulado C4 + C5 = 2039 kg = 54.6 % del margen de 3,7315 t ; quedan 1.693 t = 6.80 % de la rosca sin margen 24,877 t (A4: +2 039 kg, 55 %, 1,69 t, 6,8 %)
+  sin escape: 1839 kg = 49.3 % (A4 1 839 kg, 49 %)
+  banda [EST +-30 %] del neto sin escape: +558 ... +1036 kg (A4 +558...+1 036). OJO: la banda +-30 % se aplica al BRUTO C5 (1369 kg -> +-411 kg): +386 ... +1207 kg con los retiros (-572) fijos

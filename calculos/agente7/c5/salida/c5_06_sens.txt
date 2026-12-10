@@ -1,0 +1,14 @@
+caso                                         cond         W     LCG      KG       T asiento cm     GMc extra C5 kg
+S0 canonico                                  C1      34.404  8.0989  1.7960  0.9703     +13.19   2.913           0
+S0 canonico                                  E3-C5   30.731  8.6987  1.8406  0.9419      -7.58   2.445           0
+S0 canonico                                  C5      30.731  8.5548  1.8454  0.9369      -2.18   2.522           0
+S1 bruto C5 +30 %                            C1      34.404  8.0527  1.7920  0.9684     +15.04   2.947         471
+S1 bruto C5 +30 %                            E3-C5   30.731  8.6470  1.8361  0.9401      -5.64   2.479         471
+S1 bruto C5 +30 %                            C5      30.731  8.5032  1.8408  0.9351      -0.24   2.557         471
+S2 bruto C5 -30 %                            C1      34.404  8.1450  1.8000  0.9723     +11.35   2.878        -471
+S2 bruto C5 -30 %                            E3-C5   30.731  8.7504  1.8452  0.9436      -9.52   2.412        -471
+S2 bruto C5 -30 %                            C5      30.731  8.6065  1.8499  0.9387      -4.12   2.488        -471
+S3 margen NO absorbe (W +0,997 t de C5)      C1      35.401  8.1180  1.7947  0.9845     +11.93   2.909           0
+S3 margen NO absorbe (W +0,997 t de C5)      E3-C5   31.727  8.7013  1.8378  0.9562      -8.51   2.461           0
+S3 margen NO absorbe (W +0,997 t de C5)      C5      31.727  8.5619  1.8424  0.9514      -3.20   2.537           0
+nota S3: items C5 y C4 sumados con el margen reducido en el CSV; 'no absorbe' = restituir al margen el neto C5 (0,9966 t) como masa adicional: W + 0,997 t

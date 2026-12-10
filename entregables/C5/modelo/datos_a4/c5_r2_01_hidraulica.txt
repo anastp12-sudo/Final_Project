@@ -1,0 +1,47 @@
+== C5 ronda 2 (A4) parte 1: hidraulica ==
+
+-- 1. Llenado/venteo: rebose a caudal pleno (falla de la alarma 95 %) --
+  venteo DN50 (DI 52) a 250 L/min: v 1.96 m/s, dp 7.1 kPa + estatica hasta la boca 10.2 kPa = 17.2 kPa sobre la tapa = columna a z 3.92 m
+  venteo DN50 (DI 52) a 125 L/min: v 0.98 m/s, dp 1.8 kPa + estatica hasta la boca 10.2 kPa = 12.0 kPa sobre la tapa = columna a z 3.30 m
+  venteo DN65 (DI 66) a 250 L/min: v 1.22 m/s, dp 2.6 kPa + estatica hasta la boca 10.2 kPa = 12.8 kPa sobre la tapa = columna a z 3.39 m
+  venteo DN65 (DI 66) a 125 L/min: v 0.61 m/s, dp 0.7 kPa + estatica hasta la boca 10.2 kPa = 10.8 kPa sobre la tapa = columna a z 3.16 m
+  venteo DN80 (DI 80) a 250 L/min: v 0.83 m/s, dp 1.2 kPa + estatica hasta la boca 10.2 kPa = 11.3 kPa sobre la tapa = columna a z 3.22 m
+  venteo DN80 (DI 80) a 125 L/min: v 0.41 m/s, dp 0.3 kPa + estatica hasta la boca 10.2 kPa = 10.5 kPa sobre la tapa = columna a z 3.11 m
+  Regla de C3 (A3-233, abs 3-2-2/9.1): altura de proyecto 2,67 m con la boca a 3,077 m (la propia estatica hasta la boca, 3,077 - 1,857 = 1,22 m = 10,2 kPa, ya pone la columna en z 3,08 > 2,67 aunque el caudal sea cero): el rebose NO es un caso nuevo de la regla; es el caso "tanque lleno hasta la boca", que C3 (v14.2) aplico con la altura de la regla. A4 coincide con A3: se ratifica el criterio (alarma 95 % + llenado limitado) y se pide a C3/A7 confirmar la presion de prueba (columna 3,08-3,45 m).
+  DECISION A4 ronda 2: venteo DN65 (columna a z 3.39 m a 250 L/min; 3.16 m con limitador de llenado a 125 L/min en la boca, cartel y orificio calibrado). DN50: 3.92 m. DN80 (3.22 m) no se justifica: ahorra 0,2 m de columna y agranda la brazola. A3 calculo 18,5 kPa (DN50) / 13,2 (DN65); A4 17.2 / 12.8 kPa: diferencia < 7 % (K de accesorios 3,3 contra el de A3).
+
+-- 2. Colector de achique DN50 con BA1/BA2 de 25 m3/h: caudal real --
+  L  6.0 m, Q  14.1 m3/h: v 1.99 m/s, dp friccion+acc  17.9 kPa + elevacion 1 m (9,8) =  27.7 kPa vs 60 kPa admisible [EST]
+  L  6.0 m, Q  20.0 m3/h: v 2.83 m/s, dp friccion+acc  35.7 kPa + elevacion 1 m (9,8) =  45.5 kPa vs 60 kPa admisible [EST]
+  L  6.0 m, Q  25.0 m3/h: v 3.54 m/s, dp friccion+acc  55.5 kPa + elevacion 1 m (9,8) =  65.3 kPa vs 60 kPa admisible [EST]
+    -> caudal maximo por DN50 con aspiracion <= 60 kPa: 23.8 m3/h (L 6 m)
+  L 12.0 m, Q  14.1 m3/h: v 1.99 m/s, dp friccion+acc  23.3 kPa + elevacion 1 m (9,8) =  33.1 kPa vs 60 kPa admisible [EST]
+  L 12.0 m, Q  20.0 m3/h: v 2.83 m/s, dp friccion+acc  46.2 kPa + elevacion 1 m (9,8) =  56.0 kPa vs 60 kPa admisible [EST]
+  L 12.0 m, Q  25.0 m3/h: v 3.54 m/s, dp friccion+acc  71.5 kPa + elevacion 1 m (9,8) =  81.3 kPa vs 60 kPa admisible [EST]
+    -> caudal maximo por DN50 con aspiracion <= 60 kPa: 20.9 m3/h (L 12 m)
+  L 15.0 m, Q  14.1 m3/h: v 1.99 m/s, dp friccion+acc  26.0 kPa + elevacion 1 m (9,8) =  35.8 kPa vs 60 kPa admisible [EST]
+  L 15.0 m, Q  20.0 m3/h: v 2.83 m/s, dp friccion+acc  51.4 kPa + elevacion 1 m (9,8) =  61.2 kPa vs 60 kPa admisible [EST]
+  L 15.0 m, Q  25.0 m3/h: v 3.54 m/s, dp friccion+acc  79.5 kPa + elevacion 1 m (9,8) =  89.3 kPa vs 60 kPa admisible [EST]
+    -> caudal maximo por DN50 con aspiracion <= 60 kPa: 19.8 m3/h (L 15 m)
+  Conclusion: BA1/BA2 son de 25 m3/h NOMINALES; por el colector DN50 entregan ~20 m3/h [REF/EST ±25 %, ficha de la bomba NV]; >= 14,1 m3/h exigidos (HSC 10.3.5): CUMPLE. A3 acierta; se rotula "25 nominal / ~20 real por DN50".
+
+-- 3. Aspiracion de emergencia (HSC 10.3.8, texto local): "conectada a la mayor bomba de accionamiento a motor que NO sea de achique, de propulsion o de aceite" --
+  Texto leido [V-local]: la regla EXCLUYE las bombas de achique: BA1/BA2 de A4-230 SON las de achique -> A4 estaba equivocado; la candidata es la bomba de agua de mar del motor (51,5 m3/h de diseno). No es bomba de propulsion (propulsion = helice/eje) ni de aceite. Se ratifica A3-236(a).
+  DN65 (DI 66) a  25.0 m3/h: v 2.03 m/s, dp  11.3 kPa + elevacion (bomba z 0,85 - sentina z 0,16 = 0,7 m) 7.0 kPa = 18.3 kPa
+  DN65 (DI 66) a  35.0 m3/h: v 2.84 m/s, dp  22.0 kPa + elevacion (bomba z 0,85 - sentina z 0,16 = 0,7 m) 7.0 kPa = 29.0 kPa
+  DN65 (DI 66) a  51.5 m3/h: v 4.18 m/s, dp  47.4 kPa + elevacion (bomba z 0,85 - sentina z 0,16 = 0,7 m) 7.0 kPa = 54.4 kPa
+  Caudal maximo por DN65 con depresion <= 40 kPa [EST: bomba de impulsor flexible 0,4 bar; ficha D16 NV]: 43 m3/h (>= 25 m3/h de achique, >= 14,1 de HSC 10.3.5): CUMPLE. Condiciones: colador accesible en la inyeccion (el impulsor y el intercambiador de agua de mar del motor no admiten lodos), valvula de 3 vias con enclavamiento (mar/sentina, nunca ambas), antirretorno, cartel; ACEPTACION DEL FABRICANTE [NV]: si Volvo no la acepta, plan B = aspiracion de emergencia a la bomba mayor NO de achique = la BA3 (si se mantiene como bomba de incendio de 25 m3/h, ya es una bomba a motor [electrico] distinta de BA1/BA2: 10.3.8 pide "bomba de accionamiento a motor", la electrica sirve).
+
+-- 4. BA3 25 m3/h, 350 kPa electrica 24 V (HSC 7.7.5.1-.3) --
+  bomba eta 0,55 (A4): hidraulica 2431 W, al eje 4.42 kW, electrica 5.20 kW -> 217 A a 24 V ; 30 min = 108 Ah ; 20 min = 72 Ah
+  bomba eta 0,55 (A4): hidraulica 2431 W, al eje 4.42 kW, electrica 5.20 kW -> 236 A a 22 V ; 30 min = 118 Ah ; 20 min = 79 Ah
+  bomba eta 0,65 (A3): hidraulica 2431 W, al eje 3.74 kW, electrica 4.40 kW -> 183 A a 24 V ; 30 min = 92 Ah ; 20 min = 61 Ah
+  bomba eta 0,65 (A3): hidraulica 2431 W, al eje 3.74 kW, electrica 4.40 kW -> 200 A a 22 V ; 30 min = 100 Ah ; 20 min = 67 Ah
+  Banco 2 x 12 V 150 Ah en serie: util a 1,2-1,5 C ~ 98 Ah [EST, Peukert k ~ 0,65] -> autonomia a 183 A: 32 min ; a 217 A: 27 min ; a 236 A (22 V, eta 0,55): 25 min
+  Lectura A4: con eta de bomba 0,65 [A3, EST] el banco da ~32 min (cumple 30 min, criterio PROPIO: la HSC no fija autonomia de la bomba); con eta 0,55 [A4] da ~27 min. Margen justo: se rotula [EST] y se pide ficha (A2). Cargador/aislador 24 V 20 A (3 kg) para reponer 98 Ah en ~5 h: A3 no lo conto -> +4 kg. Contactor de 250 A y cable 70 mm2 corto (<1 m): caida < 0,3 V.
+  Alternativas (decide Ana): (b) motobomba diesel independiente 5-6 kW ~90 kg + combustible + escape/aire: otro local a clasificar; (c) tomar los 4,4 kW de las 4 baterias de arranque de E2: sin masa, resta la reserva de arranque (Ord. 4-17 4.9.1) y quedan en E2 contiguo a E3 (aceptable para 7.7.5.2 solo si E2 no es el compartimiento del incendio). A4 RATIFICA (a) como base de pesos por ser la mas pesada y la unica que no requiere locales nuevos.
+
+-- 5. Descargas del espejo y caudal unido (A3-236 c) --
+  DN100 (DI 102) con refrigeracion 51,5 + achique 25 = 76.5 m3/h: v 2.60 m/s (<= 3,0 de practica), dp 21.3 kPa en 7,5 m (cargada solo con el motor en marcha: la BA es por PTO).
+  Descargas por el espejo CANONICAS = 3 pasacascos: 2 x DN100 (refrigeracion + achique PTO de cada banda, y +-0,46, z 1,75) + 1 x DN65 (BA3, y +0,75, z 1,90). A4-228 decia "2 x DN100 + 1 x DN50" y el texto de C5-25 solo 2 x DN100 (de ahi las lecturas de 3 y 4 al sumar el ramal de BA3 aparte). Con la union de A3 el DN50 de achique de A4 DESAPARECE (no se cuenta dos veces).
+  Salvedad: BA1/BA2 (PTO) solo achican con su motor en marcha: con ambos motores parados por inundacion de E3 el achique de E3 queda solo en la BA3 (25 m3/h, DN65) por el colector de emergencia: CONSISTENTE con que BA3 sea de 25 m3/h.

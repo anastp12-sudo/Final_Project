@@ -1,0 +1,116 @@
+== A7 C5-V1: consumo y autonomia ==
+  P_B 21 kn 977.0 kW x 0.215 kg/kWh / 0.85 = 247.1 L/h por los 2 motores (11.768 L/MN)
+  P_B 21 kn 977.0 kW x 0.215 kg/kWh / 0.84 = 250.1 L/h por los 2 motores (11.908 L/MN)
+  alternadores 1,9 kW / 0,7 x 0,215 / 0,85 = 0.69 L/h ; + C5 0,05 -> total 247.9 L/h = 11.803 L/MN (A4 248 L/h = 11,80 L/MN)
+  necesario 300 MN = 3541 L ; con reserva 20 % = 4249 L ; util 4315 L (2305 geom, 98 % = 2191 por TF) -> margen +66 L (+1.6 %)
+  autonomia total 366 MN ; con reserva 20 % 305 MN (A4: 366 / 305)
+    sensibilidad P_B -10 %: 10.63 L/MN -> 406 MN totales / 338 con 20 %
+    sensibilidad P_B +10 %: 12.98 L/MN -> 332 MN totales / 277 con 20 %
+    sensibilidad P_B +20 %: 14.16 L/MN -> 305 MN totales / 254 con 20 %
+    sensibilidad P_B 941 kW (mi cadena V14-21): 11.37 L/MN -> 380 MN totales / 316 con 20 %
+  P_B de servicio maxima admisible para cumplir 300 MN + 20 % = 995 kW (+1.9 % sobre 977; menos alternadores: 992 kW) -> margen +1,6 % en volumen: el resultado es [REF] (propulsion +-20-30 %): NO es dato de diseno
+  MCR 551 kW x 2 x 0,215 / 0,85 = 278.7 L/h (139.4 por motor; A4 139,4)
+  ficha D16 (web A4): rho ref 0,84 y sfoc 196-215: con 0,84 y 0,215 -> 250.8 L/h ; con sfoc 0,200 y 0,85 -> 230.6 L/h
+  tubo DI 18: 300 L/h -> 0.33 m/s (A4 0,33/0,65/0,98)
+  tubo DI 18: 600 L/h -> 0.65 m/s (A4 0,33/0,65/0,98)
+  tubo DI 18: 900 L/h -> 0.98 m/s (A4 0,33/0,65/0,98)
+  retorno 461 L/h = 392 kg/h x cp 2,0 x 25 K = 5.44 kW (A4 5,44)
+  1 grado de escora (A4 C5-11): GMc 2,9 -> tan(1 grado) x 34,4 x 2,9 = 1.74 t.m ; desbalance entre TF d = momento/2,31 m (TCG de cada TF +-2,31) = 0.754 t (A4 0,73 con GMc 2,82)
+
+== A7 C5-V2: refrigeracion ==
+  calor al mar 375 kW por motor [fracciones de practica 0,40/0,25/0,03; ficha NV] dT 8 K fq 1.0: 41.2 m3/h = 11.5 L/s
+  calor al mar 375 kW por motor [fracciones de practica 0,40/0,25/0,03; ficha NV] dT 8 K fq 1.25: 51.5 m3/h = 14.3 L/s
+  calor al mar 375 kW por motor [fracciones de practica 0,40/0,25/0,03; ficha NV] dT 10 K fq 1.25: 41.2 m3/h = 11.5 L/s
+  calor al mar 375 kW por motor [fracciones de practica 0,40/0,25/0,03; ficha NV] dT 6 K fq 1.25: 68.7 m3/h = 19.1 L/s
+  caudal de diseno 51.5 m3/h por motor ; 0,075 m3/h/kW nominal = 0.075
+  DI 89: v 2.30 m/s a 51.5 m3/h
+  DI 102: v 1.75 m/s a 51.5 m3/h
+  aspiracion L 3,0 m, sumaK 5,15 (A4): dp 9.08 kPa = 0.90 m c.a. (A4 0,89) ; v 1.75
+  descarga L 7,5 m, sumaK 4,5: dp 9.52 kPa = 0.95 m c.a. (A4 0,92)
+  descarga unida DN100 76.5 m3/h: v 2.60 m/s (<= 3,0 [practica]) ; con DN50 real 20 m3/h: 2.43 m/s ; dp friccion en 7,5 m 5.3 kPa (A4 21,3 con K)
+  inyeccion de escape 15-20 m3/h: 29-39 % del caudal de la bomba de mar [de diseno 51.5]; la descarga al espejo queda con 31.5-36.5 m3/h
+  keel cooler descartado: 220 kW / (500 W/m2K x 15 K) = 29.3 m2 por motor (A4 29)
+  ventilacion E3: calor 2 % del combustible x 2 motores = 56 kW -> 8380 m3/h (dT 20 K) -> entrada a 4 m/s 0.58 m2 [REF]  (A4 2 %: 8 380 m3/h, 0,58 m2; el propio balance C5-21 da ~42 kW por motor = 3 % de radiacion/conveccion a E3)
+  ventilacion E3: calor 3 % del combustible x 2 motores = 84 kW -> 12570 m3/h (dT 20 K) -> entrada a 4 m/s 0.87 m2 [REF]  (A4 2 %: 8 380 m3/h, 0,58 m2; el propio balance C5-21 da ~42 kW por motor = 3 % de radiacion/conveccion a E3)
+
+== A7 C5-V3: achique (HSC 10.3.5-10.3.8) ==
+  Lw 19,5 (HSC 1.4.33 envuelta sumergida): d = 25 + 1,68 sqrt(L (B+D)) = 46.57 mm -> DN50 (DI 50) cumple
+  L reglas 19,58: d = 25 + 1,68 sqrt(L (B+D)) = 46.61 mm -> DN50 (DI 50) cumple
+  LOA 21,0: d = 25 + 1,68 sqrt(L (B+D)) = 47.38 mm -> DN50 (DI 50) cumple
+  L 20,25: d = 25 + 1,68 sqrt(L (B+D)) = 46.98 mm -> DN50 (DI 50) cumple
+  bomba >= 14.14 m3/h a 2 m/s en DI 50 (10.3.5) ; 2/3 = 9.4 (7.7.5.1) -> incendio rige 25 m3/h
+  caudal real por DN50 (K aspiracion 6.3 [EST de A4], agua dulce 1000 kg/m3, eps 0,05 mm, elevacion 1 m = 9,8 kPa, aspiracion admisible 60 kPa [EST A4]):
+    L  6.0 m: Qmax  23.7 m3/h (A4 23,8/20,9/19,8) ; a 25 m3/h v 3.54 m/s dp 65.4 kPa
+    L 12.0 m: Qmax  20.8 m3/h (A4 23,8/20,9/19,8) ; a 25 m3/h v 3.54 m/s dp 81.6 kPa
+      (L 12 m, aspiracion admisible 40 kPa: Qmax 16.1 m3/h)
+      (L 12 m, aspiracion admisible 80 kPa: Qmax 24.7 m3/h)
+    L 15.0 m: Qmax  19.7 m3/h (A4 23,8/20,9/19,8) ; a 25 m3/h v 3.54 m/s dp 89.7 kPa
+  nota: aun con 40 kPa admisibles el caudal supera 14,1 m3/h -> 10.3.5 cumple con holgura (>= 1,2x en el peor caso)
+  emergencia DN65 L 3 m K 4.4: 25.0 m3/h v 2.03 m/s dp 11.3 + estatica 0,7 m 7.0 = 18.3 kPa
+  emergencia DN65 L 3 m K 4.4: 35.0 m3/h v 2.84 m/s dp 22.0 + estatica 0,7 m 7.0 = 29.0 kPa
+  emergencia DN65 L 3 m K 4.4: 51.5 m3/h v 4.18 m/s dp 47.4 + estatica 0,7 m 7.0 = 54.5 kPa
+  caudal max. por DN65 con depresion <= 40 kPa [EST] = 42.9 m3/h (A4 43)
+  manguera DN100 rota: Q = Cd A sqrt(2 g h), h 0,38 m, Cd 0,6 / 0,62: 46.3 / 47.9 m3/h (A4 48,2 = Cd 0,62: orificio de borde vivo)
+      con Cd 1,0: 77.2 m3/h ; en 60 s 1.29 m3 ; con Cd 0,6 0.77 m3 -> A4 usa Cd 0,62 (reproducido); con Cd 1,0 (tubo roto sin contraccion) seria cota superior 77 m3/h
+
+== A7 C5-V4: bombas de incendio 25 m3/h a 350 kPa y banco ==
+  boquilla 12,5 m3/h a 250 kPa (Cd 0.97): Ø 14.3 mm (A4 14,4)
+  manguera Ø38 x 15 m a 12,5 m3/h: v 3.06 m/s ; dp con rugosidad lisa 32.7 kPa ; con eps 0,5 mm (lona/goma) 77.9 kPa ; con eps 1,5 mm 119.4 kPa (A4 59)
+  colector DN65 12 m a 25 m3/h: v 2.03 m/s dp friccion 7.8 kPa (A4 19 con accesorios) ; elevacion 2,1 m = 20.6 kPa ; valvulas/lanza 15 kPa
+  presion de bomba con manguera 32 kPa: 337 kPa
+  presion de bomba con manguera 59 kPa: 364 kPa
+  presion de bomba con manguera 90 kPa: 395 kPa
+  potencia hidraulica 25 m3/h x 350 kPa = 2431 W (A4 2431)
+  eta 0.65: eje 3.74 kW ; (A4 usa eta bomba como global bomba+motor, sin eta de motor DC separada) -> corriente a 24 V 156 A ; a 22 V 170 A
+  eta 0.55: eje 4.42 kW ; (A4 usa eta bomba como global bomba+motor, sin eta de motor DC separada) -> corriente a 24 V 184 A ; a 22 V 201 A
+    con motor DC eta 0.85: bomba 0.65: 4.40 kW elec. = 183 A a 24 V ; 200 A a 22 V
+    con motor DC eta 0.85: bomba 0.55: 5.20 kW elec. = 217 A a 24 V ; 236 A a 22 V
+    con motor DC eta 0.8: bomba 0.65: 4.67 kW elec. = 195 A a 24 V ; 212 A a 22 V
+    con motor DC eta 0.8: bomba 0.55: 5.52 kW elec. = 230 A a 24 V ; 251 A a 22 V
+  Autonomia del banco 2 x 12 V 150 Ah (SERIE = 24 V 150 Ah; no 300 Ah), Peukert t = H (C/(I H))^n, H = 20 h:
+    I 183 A (1.22 C): n 1.05:   42 min | n 1.1:   36 min | n 1.2:   26 min | n 1.3:   19 min ; 'util 98 Ah' de A4 -> 32 min
+    I 217 A (1.45 C): n 1.05:   35 min | n 1.1:   30 min | n 1.2:   21 min | n 1.3:   15 min ; 'util 98 Ah' de A4 -> 27 min
+    I 236 A (1.57 C): n 1.05:   32 min | n 1.1:   27 min | n 1.2:   19 min | n 1.3:   14 min ; 'util 98 Ah' de A4 -> 25 min
+    I 255 A (1.70 C): n 1.05:   30 min | n 1.1:   25 min | n 1.2:   17 min | n 1.3:   12 min ; 'util 98 Ah' de A4 -> 23 min
+  exponente de Peukert implicito en la cifra de A4: 32 min a 183 A -> n = 1.135 ; 27 min a 217 A -> n = 1.128 (tipico plomo-acido 1,1-1,3; AGM 1,05-1,15) ; para 30 min a 217 A haria falta n <= 1.096
+  capacidad necesaria para 30 min a 217 A con n 1,2: C tal que 20 (C/(217x20))^1,2 = 0,5 h -> C = 201 Ah ; n 1,1 -> 152 Ah ; n 1,3 -> 254 Ah (por bateria en serie: igual)
+  carga: 98 Ah / 20 A = 4.9 h (A4 ~5 h) ; cable 70 mm2 Cu 1 m ida+vuelta a 217 A: R = 0.491 mOhm -> caida 0.107 V
+
+== A7 C5-V5: llenado, venteo y rebose vs columna de C3 ==
+  estatica hasta la boca: (3.077 - 1.857) = 1.220 m x 850 x g = 10.17 kPa (A4 10,2)
+  DN50 DI 52 250 L/min: v 1.96 m/s dp 6.99 kPa -> total 17.2 kPa -> columna z 3.92 m
+  DN50 DI 52 125 L/min: v 0.98 m/s dp 1.81 kPa -> total 12.0 kPa -> columna z 3.29 m
+  DN65 DI 66 250 L/min: v 1.22 m/s dp 2.58 kPa -> total 12.7 kPa -> columna z 3.39 m
+  DN65 DI 66 125 L/min: v 0.61 m/s dp 0.67 kPa -> total 10.8 kPa -> columna z 3.16 m
+  DN80 DI 80 250 L/min: v 0.83 m/s dp 1.16 kPa -> total 11.3 kPa -> columna z 3.22 m
+  DN80 DI 80 125 L/min: v 0.41 m/s dp 0.30 kPa -> total 10.5 kPa -> columna z 3.11 m
+  llenado DN50 DI 52 a 250 L/min: v 1.96 m/s (A4 1,96) ; relacion de areas venteo/llenado DN65 = 1.61
+  ABS 3-2-2/9.1 (texto local l. 2998-3026): h = mayor de (1) 2/3 de (tapa -> rebose) sobre la tapa, (2) 2/3 hasta la cubierta principal, (3) >= max(0,01 L + 0,15; 0,46) sobre la tapa; pt = mayor de N3 h y rho g (1+0,5 nxx) h2:
+    z_vent 2.93: z_inf 0.2: p1 2.572 p2 1.707 p3 2.317 -> h 2.372 m ; N3 h = 23.2 kN/m2 ; 2.a ecuacion (nxx 1,0) 25.0 -> pt 25.0
+    z_vent 2.93: z_inf 1.0: p1 2.572 p2 1.973 p3 2.317 -> h 1.572 m ; N3 h = 15.4 kN/m2 ; 2.a ecuacion (nxx 1,0) 12.9 -> pt 15.4
+    z_vent 2.93: z_inf 1.6: p1 2.572 p2 2.173 p3 2.317 -> h 0.972 m ; N3 h = 9.5 kN/m2 ; 2.a ecuacion (nxx 1,0) 3.9 -> pt 9.5
+    z_vent 2.93: z_inf 1.857: p1 2.572 p2 2.259 p3 2.317 -> h 0.715 m ; N3 h = 7.0 kN/m2 ; 2.a ecuacion (nxx 1,0) 0.0 -> pt 7.0
+    z_vent 3.077: z_inf 0.2: p1 2.670 p2 1.707 p3 2.317 -> h 2.470 m ; N3 h = 24.2 kN/m2 ; 2.a ecuacion (nxx 1,0) 25.0 -> pt 25.0
+    z_vent 3.077: z_inf 1.0: p1 2.670 p2 1.973 p3 2.317 -> h 1.670 m ; N3 h = 16.4 kN/m2 ; 2.a ecuacion (nxx 1,0) 12.9 -> pt 16.4
+    z_vent 3.077: z_inf 1.6: p1 2.670 p2 2.173 p3 2.317 -> h 1.070 m ; N3 h = 10.5 kN/m2 ; 2.a ecuacion (nxx 1,0) 3.9 -> pt 10.5
+    z_vent 3.077: z_inf 1.857: p1 2.670 p2 2.259 p3 2.317 -> h 0.813 m ; N3 h = 8.0 kN/m2 ; 2.a ecuacion (nxx 1,0) 0.0 -> pt 8.0
+  altura de proyecto: z_vent 2,93 -> 2.572 m (la que usa C3: c3_abs_regla.p_tanque z_vent=2.93) ; z_vent 3,077 -> 2.670 m (A3/A4 citan 2,67: es la de 3,077)
+  prueba ABS 3-7-1 Tabla 1 (tanque profundo): mayor de tope del rebose (z 3.077) o 2,4 m sobre la tapa (z 4.257) -> columna de prueba z 4.257 m > columna de rebose 3.39 m
+
+== A7 C5-V6: escape humedo DN250 ==
+  gas 0.935 kg/s a 90 C (mezcla): rho 0.972 kg/m3 -> 0.96 m3/s
+  gas 0.935 kg/s a 500 C (seco, tras turbina): rho 0.457 kg/m3 -> 2.05 m3/s
+  DN200 DI 203: v 29.7 m/s q 430 Pa ; Re 2.79e+05 f 0.0183 ; friccion monofasica (8.1 m) 313 Pa + K 6.1 = 2621 Pa -> 2.93 kPa ; con mezcla bifasica x2-3: 5.9-8.8 kPa [A4 2,1 (DN250) / 5,1 (DN200)] ; columna de agua en el riser 0,95 m = 9.55 kPa
+  DN250 DI 254: v 19.0 m/s q 175 Pa ; Re 2.23e+05 f 0.0181 ; friccion monofasica (8.1 m) 101 Pa + K 6.1 = 1069 Pa -> 1.17 kPa ; con mezcla bifasica x2-3: 2.3-3.5 kPa [A4 2,1 (DN250) / 5,1 (DN200)] ; columna de agua en el riser 0,95 m = 9.55 kPa
+  a ralenti: caudal de gas ~1/10 -> friccion despreciable ; columna de agua acumulada 0,95 m x 100 % = 9.55 kPa ; x 50 % = 4.77 kPa (A3 cota fisica 9,5-9,6 kPa; A4 6,7 con 50 %) ; limite D16 [NV, tipico 10 kPa] -> sin margen si el riser se llena
+  calor al escape ~31 % del combustible = 436 kW ; 500 -> 90 C: m cp dT = 422 kW (cp gas 1,1 kJ/kgK; A4 422) ; agua minima (25 -> 80 C, sin evaporar) = 6.90 m3/h (A4 6,6)
+  (si se evapora parte del agua: calor latente 2 257 kJ/kg: 673 kg/h solo evaporando -> minimo muy inferior)
+
+== A7 C5-V7: descargas del espejo ==
+  boca z 1.75 |y| 0.46: tg(phi) = (z - T)/|y| con T 1.014 -> 58.0 grados (aprox. de cuerpo rigido sin forma de casco; el motor de A7 da el valor real)
+  boca z 1.75 |y| 0.5: tg(phi) = (z - T)/|y| con T 1.014 -> 55.8 grados (aprox. de cuerpo rigido sin forma de casco; el motor de A7 da el valor real)
+  boca z 1.9 |y| 0.75: tg(phi) = (z - T)/|y| con T 1.014 -> 49.8 grados (aprox. de cuerpo rigido sin forma de casco; el motor de A7 da el valor real)
+  boca z 1.75 |y| 0.46: tg(phi) = (z - T)/|y| con T 0.9703 -> 59.5 grados (aprox. de cuerpo rigido sin forma de casco; el motor de A7 da el valor real)
+  boca z 2.9 |y| 1.4: tg(phi) = (z - T)/|y| con T 0.9703 -> 54.0 grados (aprox. de cuerpo rigido sin forma de casco; el motor de A7 da el valor real)
+  flotacion de averia final en el espejo 1.72 m: boca z 1,75 -> sobre (-3 cm) ; z 1,90 -> sobre (-18 cm) ; boca de escape z 2,90 -> sobre (-118 cm)
+  flotacion de averia final en el espejo 2.01 m: boca z 1,75 -> sumergida (+26 cm) ; z 1,90 -> sumergida (+11 cm) ; boca de escape z 2,90 -> sobre (-89 cm)

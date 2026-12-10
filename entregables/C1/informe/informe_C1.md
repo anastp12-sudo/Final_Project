@@ -1543,3 +1543,39 @@ TABLA|Condiciones principales con los pesos de C4 v3.1 (A4, `c4_k1k9_v3.txt`)
 - Mástil: Ø193,7 × 5 mm, tope a z 9,25 m, área expuesta 1,6 m^{2} a z 7,0 m (antes 1,5 m^{2}); calado aéreo 9,25 m sobre la línea base (8,28 m sobre la flotación; abatido 5,8 m).
 - Si el margen no absorbiera los +1 042 kg: Δ 35,446 t (+3,03 %), T +1,36 cm, dKG +2,87 cm, dLCG +6,65 cm (informativo).
 - **Aberturas de inundación (a A7/A3):** agregar a la lista de C1 la boca de drenaje de la caja de cadenas (válvula de retención, piso de la caja a 0,48 m sobre la flotación de proa; escora de inmersión ≈ 40°; A3-228). El archivo de aberturas de este cuadernillo no se modificó. El tobogán de estribor (+8 kg [EST]) no está incluido en los pesos (A4 lo suma en la v3.2).
+
+# Anexo E. Coherencia con el cierre C5 v2 (sistemas auxiliares de máquinas)
+
+Este anexo registra la coherencia con el cierre **C5 v2** (sistemas auxiliares de máquinas; `equipo/registro_cambios_v14.md` secciones 9 y 9b; A3-232…244 ratificadas con A4-224…242; entrega `entregables/C5/`, cifras de `valores_canonicos_C5.md` v2 y verificación de A7 C5-V01…V32). El peso neto de C5 respecto de C0 v14 es **+797 kg sin escape de gases y +997 kg con escape** [EST ±30 %; banda +558…+1 036 kg sin escape], que el margen de 3,73 t absorbe. **Acumulado C4 v3.1 + C5: +2 039 kg = 55 % del margen; quedan 1,69 t = 6,8 % de la rosca, de modo que el criterio interno del 15 % ya no se cumple (era 10,8 % tras C4): decide la alumna.** El desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,099 m** (−7,7 cm), KG 1,768 → **1,796 m** (+2,8 cm), asiento 9,9 → **12,9 cm por popa** (límite 17 cm), GMc de C1 2,886 → **2,907 m**; K1–K9 cumplen en las 18 condiciones (mínimo GMc 2,447 m en E3-C5; K8 +33,8°). Autonomía: 11,80 L/MN, **366 MN totales y 305 MN con reserva del 20 %** [REF / orden de magnitud].
+
+- **Combustible:** consumo 139,4 L/h por motor al MCR y 248 L/h a 21 kn; los dos tanques integrales hacen de almacenamiento y servicio (sin tanque diario); 4 válvulas de cierre rápido con mando desde cubierta; llenado DN50 y venteo DN65 en las posiciones de C1 (x 3,50 y 4,20 m, |y| 1,95 m).
+- **Refrigeración:** circuito cerrado agua-glicol con agua de mar abierta (375 kW por motor [EST], 51,5 m^{3}/h de diseño, DI 102), dos cajones de mar con válvula de fondo en línea y **3 descargas por el espejo** (2 × DN100 a z 1,75 m y 1 × DN65 a z 1,90 m) con retención de cierre positivo (Ord. 5/03 Ap. I 1.3.13 a).
+- **Lubricación:** cárter 50 + 8 L y reductor 20 L por lado [EST], reserva limpia de 118 L, descarga de aceite usado a tierra.
+- **Achique, lastre e incendio:** colector DN50 con BA1/BA2 (toma de fuerza, 25 m^{3}/h nominales, ~20 reales) y BA4 con separador; **lastre no aplica**; incendio con **BA3 de 25 m^{3}/h eléctrica en E1 con banco dedicado** y **colector DN65 sobre cubierta con VA-1** (HSC 7.7.5).
+- **Escape de gases (faltaba en C0/C1):** escape húmedo DN250 por motor a |y| 1,40 m, z 1,95 m, con cuello de ganso y boca a z 2,90 m (+200 kg [EST ±35 %]). **Decisiones abiertas para la alumna:** opción de BA3, colector de cubierta, altura de boca y silenciador del escape, margen del 15 % y acceso a gatas bajo el escape.
+- **Pendientes [NV]:** Ord. 1/20, 3/05 y 8/99, MARPOL, ABS HSC Parte 4, ISO 15540/15541, fichas del D16 MH y ZF 2050 A, simbología de cátedra.
+
+**Alcance:** las tablas de este cuadernillo se calcularon con los pesos de C0 v14 antes de C4 y de C5 (motor de C1 sin regenerar, decisión de A4); los valores siguientes son los del mismo motor corrido por A4 con los pesos de C5 v2 (+2 039 kg acumulados con C4), variante A (`calculos/agente4/c5_salida/c5_k1k9_v2.txt`, verificado por A7 con módulos propios: diferencias K1–K7 ≤ 0,006).
+
+TABLA|Condiciones principales con los pesos de C4 v3.1 + C5 v2 (A4, `c5_k1k9_v2.txt`; C1ref y C5ref son las condiciones sin cambio)
+| Condición | KG [m] | LCG [m] | GMc [m] | T [m] | θ_{f} [°] | K1–K9 |
+|---|---|---|---|---|---|---|
+| L0 | 1,7985 | 8,4878 | 2,570 | 0,9039 | 83,5 | CUMPLEN |
+| C1 | 1,7962 | 8,0989 | 2,907 | 0,9706 | 73,8 | CUMPLEN |
+| C2 | 1,8110 | 8,0868 | 2,896 | 0,9644 | 74,3 | CUMPLEN |
+| C3 | 1,7666 | 8,0597 | 2,949 | 0,9530 | 75,0 | CUMPLEN |
+| C4 | 1,8321 | 8,3347 | 2,695 | 0,9491 | 78,4 | CUMPLEN |
+| C5 | 1,8514 | 8,5548 | 2,523 | 0,9369 | 81,4 | CUMPLEN |
+| C6 | 1,8033 | 8,5366 | 2,568 | 0,9254 | 82,1 | CUMPLEN |
+| C7 | 1,8270 | 8,5875 | 2,499 | 0,9150 | 83,4 | CUMPLEN |
+| C8 | 1,8227 | 8,1393 | 2,849 | 0,9651 | 74,8 | CUMPLEN |
+| E3-C5 | 1,8466 | 8,6987 | 2,447 | 0,9417 | 82,2 | CUMPLEN |
+| I1 | 1,8171 | 8,3173 | 2,729 | 0,9565 | 77,5 | CUMPLEN |
+| C1ref | 1,7681 | 8,1756 | 2,886 | 0,9738 | 74,4 | CUMPLEN |
+| C5ref | 1,8199 | 8,6407 | 2,506 | 0,9398 | 81,9 | CUMPLEN |
+
+- **K1–K9 cumplen en las 18 condiciones (168 criterios, 0 incumplimientos).** Peores márgenes: K1 +2,297 (E3-C5), K2 +0,515, K3 29,0° (C8), K4 +0,170, K5 +0,110, K6 +0,274, K7 +0,197 (C7), **K8 +33,8° (C1)**, K9 +2,94 (I1). Mínimo GMc operativo E3-C5 **2,447 m** (regla ≥ 2,25–2,30 m); con ±30 % de masa de C5, A7 obtiene un mínimo de 2,412 m y un asiento de hasta 15,0 cm (dentro de 17 cm).
+- **Aberturas de inundación (K8):** se agregan las **3 descargas del espejo** (2 × DN100 en x 0, |y| 0,46, z 1,75 m y 1 × DN65 en |y| 0,75, z 1,90 m, con retención de cierre positivo) y la **boca del escape** (cuello de ganso en x 0,15, |y| 1,40, z 2,90 m). Con el motor de A7 θ_{f} ≥ 88° en C1, E3-C5, C7 y L0: **no gobiernan K8**, que sigue rigiendo el llenado de combustible (74,3° en C1). Llenado y venteo **no cambian de posición** (x 3,50 / 4,20 m, |y| 1,95 m, z 2,935 / 3,077 m); el venteo pasa a DN65.
+- La flotación final de avería del espejo (1,72–2,01 m, sección 12) sumerge las bocas de z 1,75 y 1,90 m con 2,01 m (+26 y +11 cm) y no con 1,72 m (DN100 3 cm sobre el agua): dependen de la retención de cierre positivo según el caso (A7 C5-V28).
+- **`E3_ESCAPE_GASES`** pasa de «FALTA» a **definido** (escape húmedo DN250, boca z 2,90 m). Incendio: hidrantes H1 (x 5,9; y +1,9), H2 (x 13,4; +1,9), H3 (x 1,8; −1,9) y subida del colector de cubierta (y 2,45, z 2,60 m); sin efecto en la estabilidad más que el peso.
+- Tablas GM/KG/LCG y hojas de condición: usar los KG y LCG de esta tabla para operar con el equipo de C4 y C5; las tablas anteriores quedan como v14 base. Si el margen no absorbiera el Δ de +2 039 kg: Δ +5,93 %, T +2,67 cm, KG +2,56 cm (informativo).

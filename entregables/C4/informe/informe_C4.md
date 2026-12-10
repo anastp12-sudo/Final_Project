@@ -842,3 +842,29 @@ VISTA|entregables/C4/planos/C4_02_luces_marcas.png|Plano C4_02: luces y marcas e
 VISTA|entregables/C4/planos/C4_03_incendio.png|Plano C4_03: seguridad contra incendio y evacuación, planta y perfil, con cuadro de referencia (símbolos [NV] esquemáticos).
 
 VISTA|entregables/C4/planos/C4_04_salvamento.png|Plano C4_04: medios y dispositivos de salvamento y evacuación, planta y perfil, con cuadro de referencia (símbolos [NV] esquemáticos).
+
+VERTICAL
+
+# Anexo B. Coherencia con el cierre C5 v2 (sistemas auxiliares de máquinas)
+
+Este anexo registra la coherencia con el cierre **C5 v2** (sistemas auxiliares de máquinas; `equipo/registro_cambios_v14.md` secciones 9 y 9b; A3-232…244 ratificadas con A4-224…242; entrega `entregables/C5/`, cifras de `valores_canonicos_C5.md` v2 y verificación de A7 C5-V01…V32). El peso neto de C5 respecto de C0 v14 es **+797 kg sin escape de gases y +997 kg con escape** [EST ±30 %; banda +558…+1 036 kg sin escape], que el margen de 3,73 t absorbe. **Acumulado C4 v3.1 + C5: +2 039 kg = 55 % del margen; quedan 1,69 t = 6,8 % de la rosca, de modo que el criterio interno del 15 % ya no se cumple (era 10,8 % tras C4): decide la alumna.** El desplazamiento de plena carga **no cambia (34,404 t)**. Cambian los centros: LCG 8,176 → **8,099 m** (−7,7 cm), KG 1,768 → **1,796 m** (+2,8 cm), asiento 9,9 → **12,9 cm por popa** (límite 17 cm), GMc de C1 2,886 → **2,907 m**; K1–K9 cumplen en las 18 condiciones (mínimo GMc 2,447 m en E3-C5; K8 +33,8°). Autonomía: 11,80 L/MN, **366 MN totales y 305 MN con reserva del 20 %** [REF / orden de magnitud].
+
+- **Combustible:** consumo 139,4 L/h por motor al MCR y 248 L/h a 21 kn; los dos tanques integrales hacen de almacenamiento y servicio (sin tanque diario); 4 válvulas de cierre rápido con mando desde cubierta; llenado DN50 y venteo DN65 en las posiciones de C1 (x 3,50 y 4,20 m, |y| 1,95 m).
+- **Refrigeración:** circuito cerrado agua-glicol con agua de mar abierta (375 kW por motor [EST], 51,5 m^{3}/h de diseño, DI 102), dos cajones de mar con válvula de fondo en línea y **3 descargas por el espejo** (2 × DN100 a z 1,75 m y 1 × DN65 a z 1,90 m) con retención de cierre positivo (Ord. 5/03 Ap. I 1.3.13 a).
+- **Lubricación:** cárter 50 + 8 L y reductor 20 L por lado [EST], reserva limpia de 118 L, descarga de aceite usado a tierra.
+- **Achique, lastre e incendio:** colector DN50 con BA1/BA2 (toma de fuerza, 25 m^{3}/h nominales, ~20 reales) y BA4 con separador; **lastre no aplica**; incendio con **BA3 de 25 m^{3}/h eléctrica en E1 con banco dedicado** y **colector DN65 sobre cubierta con VA-1** (HSC 7.7.5).
+- **Escape de gases (faltaba en C0/C1):** escape húmedo DN250 por motor a |y| 1,40 m, z 1,95 m, con cuello de ganso y boca a z 2,90 m (+200 kg [EST ±35 %]). **Decisiones abiertas para la alumna:** opción de BA3, colector de cubierta, altura de boca y silenciador del escape, margen del 15 % y acceso a gatas bajo el escape.
+- **Pendientes [NV]:** Ord. 1/20, 3/05 y 8/99, MARPOL, ABS HSC Parte 4, ISO 15540/15541, fichas del D16 MH y ZF 2050 A, simbología de cátedra.
+
+**Seguridad contra incendio y achique, coherentes con BA1–BA3:** el sistema de **C4-15** (2 motobombas con 3 hidrantes, 0,110 t) **se reemplaza** por el de C5, y esos 110 kg se restan del neto de C5 para no contarlos dos veces. En concreto: (1) **BA1 y BA2** son bombas de 25 m^{3}/h por toma de fuerza en el frente de cada motor (E3) [NV]; (2) **BA3** de 25 m^{3}/h a 350 kPa, **eléctrica de 24 V en E1** con **banco dedicado de 2 × 12 V 150 Ah** (la HSC 7.7.5.1-.2 exige dos bombas independientes de ≥ 25 m^{3}/h y que un incendio en un compartimiento no las deje todas fuera: BA1/BA2 están ambas en E3); la autonomía de 27–32 min no está demostrada (A7 C5-V13: 15–26 min con Peukert 1,2–1,3); (3) **colector DN65 sobre cubierta** en estribor con **VA-1** fuera del espacio de máquinas (7.7.5.3), hidrantes H1 (x 5,9; y +1,9), H2 (x 13,4; +1,9) y H3 (x 1,8; −1,9) con mangueras Ø38 × 15 m (12,5 m^{3}/h por hidrante, dos chorros simultáneos: Ord. 3/18 8.11.4.1 b), con canaletas CAN-1…3 donde cruza la banda de embarco y el umbral de S_LAT_E; (4) el **achique** usa BA1/BA2 por el colector DN50 (≈ 20 m^{3}/h reales ≥ 14,1 m^{3}/h), la aspiración de emergencia a la bomba de agua de mar (HSC 10.3.8), BA3 y BA4; con ambos motores parados por inundación de E3 el achique queda solo en BA3. El **CO₂ fijo no cambia** (2 × 45 kg en cofre de cubierta, DN20 Sch 80).
+
+**Efecto en los demás cálculos de C4:** acumulado C4 + C5 de +2 039 kg (55 % del margen; quedan 6,8 % de la rosca, no 10,8 %: el criterio del 15 % sigue incumplido); LCG 8,099 m, KG 1,796 m, asiento 12,9 cm por popa, GMc 2,907 m. Los pesos de C4 v3.1 (+1 042 kg) no se modifican. **Cargas eléctricas:** sumadas a C4 (molinete de 1,2 kW, luces, detección), el total medio navegando es 1,99 kW frente a 5,3–6,2 kW del alternador; si el molinete pasa a ≥ 2 kW por la Ord. 7/94 3.1.4, la corriente sube. El drenaje de la caja de cadenas (Ord. 7/94 3.6) sale al mar por gravedad con retención; no es una abertura nueva de C5.
+
+TABLA|Sistema contra incendio y achique: C4 v3.1 frente a C5 v2
+| Elemento | C4 v3.1 | C5 v2 |
+|---|---|---|
+| Bombas de incendio | 2 motobombas ≥ 25 m^{3}/h (toma de fuerza y eléctrica) en E2/E3 | BA1/BA2 por toma de fuerza (E3) + **BA3 eléctrica con banco en E1** |
+| Colector | no definido | DN65 sobre cubierta, VA-1 sobre cubierta |
+| Hidrantes | 3 (H1, H2, H3) | 3, con H3 por ramal propio de BA3 |
+| Achique | en el ítem global de tuberías de C0 | colector DN50, BA1/BA2/BA4, aspiración de emergencia, 8 alarmas de sentina |
+| Peso | C4-15: 0,110 t | se resta y se reemplaza por 565 kg de achique e incendio en C5 |

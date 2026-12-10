@@ -1,0 +1,62 @@
+== C5.2 REFRIGERACION (A4) ==
+
+-- 1. Balance de calor por motor a MCR (rating 2: 551 kW @ 1 900 rpm) [EST +-25 %, ficha NV] --
+  Energia del combustible = 1405 kW. Fracciones tipicas de diesel rapido sobrealimentado (practica; NO de la ficha): camisa+aceite 0,40 P, postenfriador 0,25 P, reductor 0,03 P.
+    agua de camisa + aceite del motor                   220 kW
+    aire de sobrealimentacion (postenfriador)           138 kW
+    reductor ZF 2050 A (perdidas 3 % de P)               17 kW
+    TOTAL cedido al agua de mar = 375 kW por motor (0.68 P ; 27 % del combustible); resto: escape ~436 kW, radiacion/convec. a E3 ~42 kW
+
+-- 2. Caudal de agua de mar (circuito abierto) --
+  Q = fq x Qcedido / (rho cp dT)  [m3/h por motor]; fq = +-25 % de incertidumbre del calor; dT = salto del agua de mar (<= 10 K, practica: evita incrustacion/ataque)
+    dT  6.0 K: fq 0.75:  41.2  fq 1.0:  55.0  fq 1.25:  68.7
+    dT  8.0 K: fq 0.75:  30.9  fq 1.0:  41.2  fq 1.25:  51.5
+    dT 10.0 K: fq 0.75:  24.7  fq 1.0:  33.0  fq 1.25:  41.2
+  ADOPTADO PARA DIMENSIONAR TUBERIAS: dT 8 K, calor +25 % -> 51.5 m3/h = 14.3 L/s por motor (nominal 41.2 m3/h = 0.075 m3/h por kW: practica 0,07-0.10 m3/h/kW). El caudal REAL lo fija la bomba del motor [NV]: las tuberias deben pasar el de la bomba (se pide a A2).
+  Alternativa descartada, refrigeracion por quilla (keel cooler): calor de camisa+aceite 0,40 P = 220 kW; con U ~ 500 W/m2K y MLDT 15 K -> 29 m2 por motor (59 m2 los dos = 72 % del fondo mojado 82 m2): INVIABLE en el fondo de un planeo con tunel; ademas el postenfriador exigiria igual agua de mar.
+  Se adopta: circuito CERRADO de agua-glicol (50 %) en cada motor con intercambiador de calor montado en el motor (configuracion estandar D16 MH [NV]) refrigerado por agua de mar; circuito de mar ABIERTO: toma de fondo -> valvula de fondo -> colador -> bomba del motor (acoplada) -> postenfriador/intercambiador/enfriador de aceite del reductor -> descarga.
+
+-- 3. Tuberias de agua de mar (manguera reforzada con espiral + tubo Al; ISO 15540/15541 [NV]) --
+  Criterio de practica (SIN fuente en repo): aspiracion <= 2,0 m/s; impulsion/descarga <= 3,0 m/s (Al/PRFV/CuNi ~3).
+    DI 76 (3")      : v a 51.5 m3/h = 3.16 m/s ; a 41.2 m3/h = 2.52 m/s
+    DI 89 (3 1/2")  : v a 51.5 m3/h = 2.30 m/s ; a 41.2 m3/h = 1.84 m/s
+    DI 102 (4")     : v a 51.5 m3/h = 1.75 m/s ; a 41.2 m3/h = 1.40 m/s
+  ADOPTADO: DI 102 mm (4") en aspiracion y descarga: v 1.75 m/s a +25 % (<= 2,0 aspiracion).
+  Aspiracion (toma -> bomba): L 3.0 m, sumaK 5.15 (rejilla 1,5 + valvula 0,15 + colador 2,0 + 3 codos): dp = 8.98 kPa = 0.89 m c.a. (criterio de practica <= 2 m c.a. de perdida en la aspiracion [NV: limite del fabricante])
+  Depresion en la boca de la bomba (bomba a z ~1,1 m sobre la quilla, flotacion de reposo 0,98 m; en planeo la presion del fondo es MAYOR: carga dinamica ~ 5.6 kPa si la superficie de apoyo ~60 m2 [EST]) = 10.2 kPa = 0.10 bar (limite de depresion de la bomba del motor [NV])
+  Descarga: E3 -> espejo (L 7.5 m, sumaK 4.5): dp = 9.27 kPa = 0.92 m ; bucle de seguridad en E3 a z 2,20 (sobre la flotacion 1.22 m, no es sifon): carga de la bomba por tuberias = 3.03 m c.a. (+ perdidas internas del motor [NV]); retropresion en la salida: despreciable (0 kPa).
+  Descarga: 2 bocas (una por motor) DN100 por el ESPEJO, y = +-0,50, z 1,75 m (0,74 m sobre la flotacion de plena carga en el espejo, T_pp 1,014 m), con chapaleta antirretorno exterior y bucle interior a z 2,20: (a) sobre la flotacion, sin valvula de casco (no hay descarga bajo la linea de flotacion en servicio); (b) a popa de las helices (x 1,3): el agua de descarga no entra al tunel ni al flujo de las helices ni se airea su entrada; (c) a 21 kn el espejo esta seco (planeo).
+    Escora a la que la boca (y 0,50, z 1,75) toca la flotacion de reposo con la boca del lado bajo: tg = (1,75-1,014)/0,50 -> 56 grados (> 40 grados de K8): la boca queda sobre el limite de K8 (con z 1,45 serian 41 grados: se subio a 1,75); A7 la incluye en la lista de aberturas de C1 como abertura con chapaleta.
+  Ord. 5/03 (Apendice I 1.3.13, texto local OM_5-03_PNA_Francobordo.txt l. 596-613 [V-local]): (a) toda descarga que atraviese el casco desde espacios bajo la cubierta de trabajo lleva medios accesibles contra la entrada de agua: normalmente VALVULA AUTOMATICA DE RETENCION con medio seguro de cierre accionable desde lugar accesible e INDICADOR abierta/cerrada (no se exige si el tubo es de espesor suficiente y no hay riesgo de ingreso); (b) en maquinas tripuladas las tomas y descargas principales y auxiliares esenciales pueden tener el mando en su lugar, accesible y con indicador; (c) accesorios del forro y valvulas de ACERO, BRONCE u otro material DUCTIL APROBADO, y tramos entre forro y valvula de acero (en buques no de acero la Administracion puede aprobar otros). Ap. I 1.4.7 (texto de embarcaciones de rada < 18 m, referencia): valvula de cierre en toda toma/descarga y de no retorno si la boca esta a < 350 mm de la flotacion; en escapes humedos tramo a >= 350 mm sobre la flotacion.
+  APLICACION (propuesta): (1) valvulas de fondo y de descarga de BRONCE (o bronce-aluminio) con cuerpo aislado del casco de Al por aislantes dielectricos; Marelon/compuesto NO es "acero, bronce u otro material ductil" -> solo con aprobacion de Prefectura; (2) los tramos pasacasco son tubo corto de Al 5083 soldado al forro (aprobacion de la Administracion: buque no de acero) y valvula a continuacion; (3) cada descarga (2 de refrigeracion DN100 y 1 de achique DN50 en el espejo, a 0,74 m sobre la flotacion > 350 mm) con valvula de retencion de cierre positivo accesible e indicador, ademas de la chapaleta exterior; (4) en E3 (tripulada ocasionalmente) los mandos pueden estar en el lugar (1.3.13 b): valvulas de fondo con vastago prolongado hasta el piso (HSC 10.3.9) e indicador. MARPOL, Ord. 1/20, 3/05 y 8/99: [NV].
+
+-- 4. Tomas de fondo (cajones de mar) y tunel/ejes paralelos --
+    x  6.0: quilla z 0.112; fondo en y 0,30: z 0.212; y 0,55: z 0.295; pantoque y 2.72 z 1.017; hueco bajo el piso de E3 (z 0,70) en crujia 0.59 m, en y 0,30 0.49 m
+    x  6.5: quilla z 0.098; fondo en y 0,30: z 0.199; y 0,55: z 0.283; pantoque y 2.68 z 0.998; hueco bajo el piso de E3 (z 0,70) en crujia 0.60 m, en y 0,30 0.50 m
+    x  7.0: quilla z 0.085; fondo en y 0,30: z 0.187; y 0,55: z 0.272; pantoque y 2.62 z 0.976; hueco bajo el piso de E3 (z 0,70) en crujia 0.61 m, en y 0,30 0.51 m
+    x  8.0: quilla z 0.063; fondo en y 0,30: z 0.167; y 0,55: z 0.253; pantoque y 2.50 z 0.928; hueco bajo el piso de E3 (z 0,70) en crujia 0.64 m, en y 0,30 0.53 m
+    x  9.0: quilla z 0.044; fondo en y 0,30: z 0.150; y 0,55: z 0.239; pantoque y 2.35 z 0.878; hueco bajo el piso de E3 (z 0,70) en crujia 0.66 m, en y 0,30 0.55 m
+    Rejilla con relacion de area neta 2.5 x area del tubo (82 cm2): neta 204 cm2, bruta (50 % abierta) 409 cm2 = 202 x 202 mm; velocidad de pasaje a +25 %: 0.70 m/s
+    Rejilla con relacion de area neta 3.0 x area del tubo (82 cm2): neta 245 cm2, bruta (50 % abierta) 490 cm2 = 221 x 221 mm; velocidad de pasaje a +25 %: 0.58 m/s
+    Rejilla con relacion de area neta 4.0 x area del tubo (82 cm2): neta 327 cm2, bruta (50 % abierta) 654 cm2 = 256 x 256 mm; velocidad de pasaje a +25 %: 0.44 m/s
+  ADOPTADO (propuesta): 2 cajones de mar de aluminio soldados al fondo (uno por motor, SC_E y SC_B) en x 6,10-6,60, |y| 0,15-0,50 (bajo el piso del pasillo entre motores, hueco >= 0,5 m), rejilla enrasada con el forro de 230 x 230 mm (relacion de area neta 3,2), valvula de fondo de pasaje total DN100 de BRONCE con aislante dielectrico (Ord. 5/03 Ap. I 1.3.13 c), vastago prolongado hasta el piso (HSC 10.3.9: vastagos de valvulas de toma de mar prolongados hasta sobre el piso), colador Y tipo cesto de limpieza desde el pasillo, y una conexion DN65 en cada cajon para la bomba de incendio/achique (ver C5.4).
+  Ubicacion en x 6,1-6,6: (i) a proa del eje de salida (x 3,66) y de la helice (x 1,3) en el tunel (tunel x <= 3,0): no capta la estela ni burbujas del tunel; (ii) con trimado dinamico 4 grados y Lk ~ Lw (C0), el fondo en x 6-7 esta mojado y a presion >= la hidrostatica; (iii) a >= 0,5 m del pozo de sentinas x 8,8-9,4; (iv) cada cajon debajo del lado del motor que sirve (y +-0,3) con interconexion cruzada DN65 solo para incendio/achique.
+  Ejes paralelos (y = +-1,10, ejes con inclinacion 7,33 grados, prensaestopas en BH2 a z 0,77): las lineas de mar y descarga van a y = +-0,45-0,50 (corredor central de 1,10 m, sobre el piso o bajo el), sin cruzar los ejes; en E2 pasan por encima de BAT_E/BAT_B (z 0,9-1,4; a y 0,45-1,15): tendido aereo a z 1,6-2,2 con soportes a BH2 (pasamamparos DN100 estancos a z ~2,0). Fuera del tunel: SIN descargas ni tomas dentro de x 0-3,0 (zona de helices).
+  Cierre del eje en BH2 (prensaestopas de empaquetadura o cierre mecanico tipo PSS [NV]): refrigeracion/lubricacion con 5 L/min [EST] = 0.30 m3/h por derivacion DN12 desde la impulsion de la bomba de mar de cada motor (v = 1.06 m/s en DI 10) ; el cojinete del arbotante (x 1,875) se lubrica por agua de mar circulante (cutless).
+  Galvanico (casco Al 5083): seacocks y bridas con aislacion dielectrica, tuberia de mar en Al 5083/6061 o manguera; sin cobre/bronce en contacto con el casco; ánodos Al-Zn-In en cajones (A4 C3 anotó ánodos) [practica].
+
+-- 5. DATO PARA A3 (no pedido): aire de combustion y ventilacion de E3 (HSC 10.6/10.7; hoy "FALTA" en C1) [REF] --
+  Aire de combustion: 0.92 kg/s = 2755 m3/h por motor (5510 m3/h los dos) a 1,2 kg/m3. Calor a E3 (2 % del combustible por motor, escape aislado) = 56 kW -> 8380 m3/h para dT 20 K. El aire de combustion ya enfria: caudal total ~ 8380 m3/h con 1.5 x el de combustion; entrada a 4 m/s: 0.58 m2 de abertura neta (E3 mide ~40 m3: 210 renov/h); salida a 6 m/s con ventiladores detenibles desde fuera y mariposas (HSC 7.6.2/7.6.4 y CO2 7.7.3.3.5) [A3: aberturas en la caja del mamparo de popa de cabina |y| 0,5-0,9, A3-221; verificar con ficha de aire del D16 NV].
+
+-- 6. Masas y centros (lista; agua incluida en tuberias llenas) [EST +-30 %] --
+  mangueras DI 102 reforzadas: aspiracion 2 x 3 m + descarga 2 x 7,5 m           63.0 kg  x  5.00 y +0.00 z 1.40
+  agua de mar en mangueras (DI 102 llena: 8,4 kg/m; descarga 70 % llena)        138.2 kg  x  5.00 y +0.00 z 1.40
+  2 cajones de mar Al + rejilla + anodos                                         28.0 kg  x  6.35 y +0.00 z 0.35
+  2 valvulas de fondo DN100 de bronce + vastago prolongado + indicador           18.0 kg  x  6.35 y +0.00 z 0.55
+  2 coladores Y DN100                                                            12.0 kg  x  6.35 y +0.00 z 0.80
+  2 valvulas de retencion de cierre positivo DN100 (bronce) + 2 chapaletas + 2 pasacascos Al + 2 pasamamparos   31.0 kg  x  0.60 y +0.00 z 1.70
+  2 intercambiadores/enfriador de aceite ZF 2050 A (externos) + lineas           20.0 kg  x  7.00 y +0.00 z 1.00
+  derivaciones DN12 a sellos de eje + valvulas                                    5.0 kg  x  5.60 y +0.00 z 0.90
+  refrigerante glicol 50 % en circuitos cerrados (2 x 60 L [EST] x 1,06)        127.2 kg  x  7.75 y +0.00 z 1.30
+  soportes, abrazaderas, aislantes dielectricos, anodos                          14.0 kg  x  5.50 y +0.00 z 1.20
+  TOTAL refrigeracion (sin motor) = 456 kg (centro x 5.75, z 1.25)

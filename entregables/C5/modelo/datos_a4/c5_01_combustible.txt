@@ -1,0 +1,78 @@
+== C5.1 COMBUSTIBLE (A4) ==
+
+-- 1. Consumo de motores principales y auxiliares --
+  Plena potencia (rating 2): 551 kW x 0.215 kg/kWh / 0.85 kg/L = 139.4 L/h por motor (279 L/h los dos); energia de combustible 1405 kW (PCI 42 700 kJ/kg) -> rendimiento al freno 39.2 %
+  Servicio 21 kn: P_B = 977 kW (88,7 % de 1 102) -> 247 L/h = 11.77 L/MN (124 L/h por motor) [REF, C0 A4-176]
+  AUXILIARES: la lancha NO tiene motor auxiliar ni grupo electrogeno (C0-15, A4-29/A3-61: 2 alternadores 24 V uno por motor, Ord. 4-17 4.9.4; banco 24 V 200 Ah; inversor 3 kVA). El combustible de "auxiliares" es la carga mecanica de los alternadores sobre los motores principales (y de la bomba de incendio por toma de fuerza solo en emergencia/ejercicio).
+  Carga electrica media navegando 1,9 kW (A4-29) / eta alternador+correa 0.7 = 2.71 kW mecanicos -> 0.69 L/h = 0.033 L/MN (0.28 % del consumo de propulsion): despreciable pero se suma.
+  Consumo total de proyecto a 21 kn = 247.1 + 0.69 + 0.05 (C5) = 247.9 L/h = 11.803 L/MN
+  Autonomia 300 MN: 3541 L ; con reserva 20 % (convencion C0): 4249 L  vs util 4315 L -> margen +66 L (+1.6 %); autonomia total 366 MN ; con reserva 20 % 305 MN (C0: 367/306 MN; el consumo de alternadores y de C5 resta ~0,3 %) [REF/orden de magnitud: la propulsion es Savitsky +-20-30 %]
+  NOTA: el resultado depende de la propulsion de C2/C4 (+-20-30 %): NO es dato de diseno, sino verificacion de que C5 no consume la reserva (autonomia = +1,7 % sobre 360 MN).
+
+-- 2. Caudales por motor (alimentacion y retorno) [EST/NV: ficha D16 sin datos de caudal] --
+  Sensibilidad x0.5: alimentacion 300 L/h = 2.2 x consumo MCR (139 L/h); retorno 161 L/h
+  Sensibilidad x1.0: alimentacion 600 L/h = 4.3 x consumo MCR (139 L/h); retorno 461 L/h
+  Sensibilidad x1.5: alimentacion 900 L/h = 6.5 x consumo MCR (139 L/h); retorno 761 L/h
+
+-- 3. Tuberias de alimentacion/retorno (tubo inox AISI 316L, Ø22 x 2 mm, DI 18 mm; HSC 7.5.4/10.2.4.9: acero u otro aprobado) --
+  Criterio de practica (SIN fuente en repo): aspiracion <= 1,0 m/s; impulsion/retorno <= 1,5 m/s.
+    caudal 300 L/h: v = 0.33 m/s en DI 18 ; en DI 16 (Ø20x2) 0.41 ; en DI 14 0.54
+    caudal 600 L/h: v = 0.65 m/s en DI 18 ; en DI 16 (Ø20x2) 0.83 ; en DI 14 1.08
+    caudal 900 L/h: v = 0.98 m/s en DI 18 ; en DI 16 (Ø20x2) 1.24 ; en DI 14 1.62
+    Depresion en la entrada del motor (prefiltro limpio): linea 3.6 kPa (L 5.0 m, v 0.65 m/s, Re 2358, f 0.051) + elevacion 9.7 kPa (1.16 m) + filtro 5.0 kPa = 18.3 kPa = 0.18 bar
+    Depresion en la entrada del motor (prefiltro sucio): linea 3.6 kPa (L 5.0 m, v 0.65 m/s, Re 2358, f 0.051) + elevacion 9.7 kPa (1.16 m) + filtro 20.0 kPa = 33.3 kPa = 0.33 bar
+    Limite de depresion de alimentacion del D16 MH: [NV] (tipico de motores de esta clase 0,2-0,4 bar). Propuesta: se deja prevista una bomba elevadora electrica 24 V (cebado/elevadora, 0,6-1 m3/h) por linea, que se INSTALA SOLO si la ficha impone < 0,3 bar; hasta tener la ficha se cuenta su masa (conservador). Prefiltro/separador de agua duplex conmutable en marcha (10-30 um) con caudal nominal >= 900 L/h, instalado en E2 a z ~ 0,95 (bajo el nivel de la bomba).
+
+-- 4. Calor del retorno y temperatura del combustible (sin enfriador de combustible) --
+  Retorno por motor = 461 L/h = 392 kg/h, calentamiento 25 K [EST] -> calor al tanque 5.44 kW por tanque (un motor por tanque; en trasiego cruzado, 2 motores en uno: 10.88 kW).
+  Chapa de cada tanque en contacto con el exterior: mojada (bajo z 0,98) 2.4 m2 (el pantoque esta a z ~1,0: solo el fondo toca el agua), seca (costado hasta la tapa, aire/salpicadura) 2.2 m2 ; U mojada 100, seca 25 W/m2K [EST] -> conductancia 291 W/K -> sobreelevacion del combustible 18.7 K sobre el ambiente exterior (un motor por tanque) ; con 2 motores sobre UN tanque (alimentacion cruzada prolongada): 37.3 K.
+  Con mar/aire a 25 C: combustible a ~44 C (un motor por tanque) y ~62 C (dos motores en un tanque): el primer caso esta holgado; el segundo queda cerca de 50-55 C. El limite de temperatura de alimentacion del D16 es [NV] (tipico 50-70 C): SIN enfriador de combustible mientras cada motor consuma de su tanque; se PROHIBE la alimentacion cruzada prolongada (solo emergencia/trasiego) y se deja prevista una conexion para un enfriador de placas Al-mar (5-10 kW) si la ficha indica retorno > +25 K o limite < 50 C. Todo [EST]: el +25 K del retorno es hipotesis (la ficha no lo da).
+
+-- 5. Trasiego entre tanques y escora por desbalance --
+  Desbalance entre tanques 0.20 t (11 % de un tanque): momento 0.46 t.m -> escora 0.27 grados (GMc 2.82 m; C0 criterio interno <= 1 grado)
+  Desbalance entre tanques 0.50 t (27 % de un tanque): momento 1.16 t.m -> escora 0.68 grados (GMc 2.82 m; C0 criterio interno <= 1 grado)
+  Desbalance entre tanques 0.74 t (40 % de un tanque): momento 1.71 t.m -> escora 1.01 grados (GMc 2.82 m; C0 criterio interno <= 1 grado)
+  Desbalance admisible para 1 grado = 0.73 t (862 L): se admite sin trasiego hasta ~0,3 t; el consumo normal es simetrico (cada motor de su tanque). Para rebalancear tras operar con UN motor: bomba de trasiego.
+  Bomba de trasiego 24 V (engranajes, 30 L/min = 1,8 m3/h, presion 1,5 bar): tubo Ø28x1,5 (DI 25): v = 1.02 m/s (<= 1,0 aspiracion), dp 5 m = 5.3 kPa. Tiempo para mover 431 L (la mitad del desbalance admisible) = 14 min; para igualar 700 L = 23 min. Potencia hidraulica 75 W, electrica ~167 W (~7 A a 24 V, intermitente).
+
+-- 6. Llenado, venteo y rebose (HSC 10.2.4.7/10.2.4.8: venteos y rebose a lugar seguro, no a espacios de maquinas/tripulacion; C3 uso z_vent 2,93) --
+  Llenado a 250 L/min (15 m3/h; manguera de surtidor de gasoil comercial 100-400 L/min [EST]): DI 52 (Ø57x2,5 Al/inox): v = 1.96 m/s
+  Llenado a 250 L/min (15 m3/h; manguera de surtidor de gasoil comercial 100-400 L/min [EST]): DI 40: v = 3.32 m/s
+  Tiempo de llenado de 4 382 L netos (98 %) con 2 bocas en simultaneo, 2 x 125 L/min: 18 min
+  Boca de llenado: DN50, tubo recto desde la cubierta (z 2,53) hasta la tapa del tanque (z 1,857) = 0,68 m con valvula de retencion en el tanque; llenado por cada banda sobre su tanque (x ~3,9, |y| ~2,75).
+  Rebose/venteo DI 52 mm, un tanque recibe los 250 L/min: v = 1.96 m/s (liquido), dp friccion+accesorios 7.9 kPa ; carga estatica hasta la boca (z 2.93 - tapa 1.857 = 1.07 m) = 8.9 kPa ; presion maxima sobre la tapa = 16.8 kPa = 2.02 m de gasoil
+    C3 (c3_abs_regla.p_tanque) toma z_vent 2,93: la carga de rebose aqui calculada equivale a una boca a z = 3.87 m. El rebose a caudal pleno (solo si falla la alarma de 95 %) da una carga mayor que la regla de C3: se acepta como caso de falla; para no depender de ello se LIMITA el caudal de llenado a 250 L/min con alarma de nivel alto (A3/C3 verifican que la presion de prueba de la regla cubra esta carga o la suba). Area de venteo/area de llenado = 1.00 (= 1,0: el rebose evacua el caudal de llenado completo).
+  Angulo de inundacion de las cabezas de venteo (abiertas, goosenecks a z 2,93; criterio K8 de C1: thf >= 40 grados; T plena carga 0,976-1,014 m): la boca toca la flotacion cuando tg(phi) = (z - T)/y (boca del lado bajo)
+    boca en |y| 2.90, z 2.93: phi = 33.5 grados
+    boca en |y| 2.90, z 3.30: phi = 38.2 grados
+    boca en |y| 2.50, z 2.93: phi = 37.5 grados
+    boca en |y| 2.50, z 3.30: phi = 42.4 grados
+    boca en |y| 2.20, z 2.93: phi = 41.1 grados
+    boca en |y| 2.20, z 3.30: phi = 46.1 grados
+    boca en |y| 1.95, z 2.93: phi = 44.5 grados
+    boca en |y| 1.95, z 3.30: phi = 49.5 grados
+    boca en |y| 1.60, z 2.93: phi = 50.1 grados
+    boca en |y| 1.60, z 3.30: phi = 55.0 grados
+  => cabezas de venteo NO en el borde (|y| 2,9: 33 grados, bajo el limite de 40): propuesta |y| <= 2,0 (44,5 grados con z 2,93; 55 con z 3,30) por ej. sobre el borde interior del tanque (y 1,87-1,95), o gooseneck mas alto, o cierre automatico por flotador. Los tapones de llenado y de sondeo son de cubierta enrasados con cierre estanco (cerrados): no cuentan. A7 incluye las cabezas de venteo en la lista de aberturas de C1 (A3-221: ventilacion E1/E2 sigue FALTA).
+  Sondeo: HSC 10.2.4.7.1 prohibe tubos de sondeo que terminen en espacios de maquinas: se adopta medicion por sensor de nivel hidrostatico (transmisor 4-20 mA) por tanque con indicador en timonera (HSC 10.2.4.7.2: "otros indicadores") + tubo de sondeo recto (Ø25) desde la cubierta con tapon roscado, extremo superior en cubierta (nunca en E2/E3); alarma de nivel bajo al 20 % y alto al 95 %.
+
+-- 7. Valvulas de cierre rapido (HSC 7.5.3 [V-local]: valvula directamente en el tanque, cerrable desde fuera del espacio) --
+  4 valvulas de cierre rapido (esfericas de acero inox con mando por cable Bowden a una caja en cubierta de popa x ~5,6 junto al cofre de CO2 y al mando de CO2; una por conexion al tanque: suministro y retorno de cada tanque) + llenado con retencion; el venteo no lleva valvula. Cierre accionado tambien por el pulsador "PARADA DE EMERGENCIA DE COMBUSTIBLE" de timonera con electroválvula de parada del motor (corta el motor y cierra con servo [EST]).
+  Conexiones del tanque (todas por la TAPA, ninguna bajo el nivel): aspiracion (tubo bajado hasta 25 mm del fondo en un pozo de sedimentos), retorno (entrada a 100 mm bajo la tapa, sin tubo sumergido), trasiego, llenado, venteo/rebose, sonda de nivel, sondeo. Purga de agua/lodos: desde el pozo por el tubo de aspiracion con bomba manual de membrana hasta el tanque de sentinas/lodos (SENTINAS_LODOS) o recipiente: NO hay conexion en el fondo del casco (evita perforaciones bajo la flotacion).
+  Manifold de E2 (x ~ 4,8): por motor un selector de 3 vias en L (aspiracion propio/cruzado) acoplado mecanicamente a otro en el retorno (el motor siempre devuelve al tanque del que aspira); retorno sin cierre posible (selector sin posicion cerrada). Pasamamparos de BH2 con casquillo de acero soldado y brida (tuberias de combustible fuera de E3 en lo posible; a proa de alojamientos nunca: HSC 10.2.3 cumple, el combustible esta a popa de E4).
+  Flexibles: solo el ultimo tramo al motor y el tubo entre soporte y motor (tipo aprobado, ISO 15540/15541 [NV], HSC 10.2.4.9); pantallas/mamparas contra chorros a superficies calientes (10.2.2); detector de fugas/bandeja en E2 bajo el manifold y el prefiltro (10.2.4.6 "bandejas de goteo"): conectada a la sentina de E2.
+
+-- 8. Masas y centros (lista de materiales; [EST +-30 %]) --
+  tubo Ø22x2 inox 316L: 2 motores x (aspir. 5 + retorno 5 m) + manifold/trasiego 12 m    32.2 kg  x  5.50 y +0.00 z 1.20
+  combustible dentro de las tuberias (DI 18, 32 m)                           6.9 kg  x  5.50 y +0.00 z 1.20
+  4 valvulas de cierre rapido con cable y caja de mandos                    10.2 kg  x  5.00 y +0.00 z 1.60
+  2 selectores de 3 vias (suministro) + 2 (retorno)                          3.2 kg  x  4.80 y +0.00 z 1.00
+  2 prefiltros/separadores duplex                                           14.0 kg  x  5.20 y +0.00 z 0.95
+  2 flexibles aprobados x 2 por motor (1,0 m)                                5.6 kg  x  6.50 y +0.00 z 1.20
+  bomba de trasiego 24 V + filtro                                            6.0 kg  x  4.80 y +0.00 z 1.00
+  2 elevadoras electricas 24 V (opcion, por ficha)                           5.0 kg  x  5.20 y +0.00 z 1.00
+  llenado 2 x DN50 + retencion + venteos 2 x DN50 + sondeos 2 x Ø25 (aluminio, ~1,5 m c/u)    21.3 kg  x  4.00 y +0.00 z 2.10
+  2 transmisores de nivel + cableado + alarma                                3.6 kg  x  3.80 y +0.00 z 1.80
+  soportes, abrazaderas, pasamamparos, aislantes dielectricos, bandeja de goteo    18.0 kg  x  5.00 y +0.00 z 1.20
+  bomba manual de purga de sedimentos + lineas                               3.0 kg  x  4.00 y +0.00 z 1.50
+  TOTAL combustible = 129 kg (centro x 5.01, z 1.35)
