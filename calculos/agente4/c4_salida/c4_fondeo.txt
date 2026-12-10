@@ -16,24 +16,24 @@
   Banda: EN 50.3-54.5: todo dentro de UA2-UA3 (EN 40-59) [estimo: EN > 50 -> UA3]. EN < 50 daria UA2 (2 x 100 kg, misma cadena 192,5 m).
   Hallazgo A2/F63 verificado: Tabla 1 NO tiene filas para EN < 30 y da 192,5 m de cadena (Ø12,5 mm) ya desde EN 30 -> C0 (40 m [EST]) NO cumple la tabla literal.
 
--- 1b. Contraste Ord. 7/94 (F63, V-web-parafraseo, NO verificada contra el PDF) --
+-- 1b. Ord. 7/94 (F73, V-LOCAL: contexto/texto/OM_PNA_7-94.txt; analisis completo en c4_ord794.py) --
   NE2 = 10,76 L (B/2 + D) + 5,38 A, L = (LOA+Lw)/2 = 20.25 m: = 1188 + 259 = 1447  [A en m2: supuesto NV]
   NE1 = D^(2/3) + 2 B (FB + sum Hi) + 0,1 A = 10.58 + 2x6.0x(1.48+2.60) + 4.82 = 64.3 (Tabla C1 NO disponible: NV)
-  Tabla C4 interpolada a NE2 1447 (2 anclas): articulada 80 kg / APA 60 kg ; cadena 155 m (Ø 12,5 mm); cabos 71 m; remolque BS 65.0 kN; amarre BS 24.4 kN  [V-web: NV]
+  Tabla C4 interpolada a NE2 1447 (2 anclas): articulada 80 kg / APA 60 kg ; cadena 155 m (Ø 12,5 mm); cabos 71 m; remolque BS 65.0 kN; amarre BS 24.4 kN  [V-local: Ord. 7/94 Tabla C4, texto completo subido por Ana; ver c4_ord794.py]
   Lectura: Ord. 7/94 C4 da ancla APA ~61 kg (= la del C0), cadena ~156 m y 2 anclas; ABS Tabla 1 da 2 x 120 kg y 192,5 m. Ambas EXCEDEN el 40 m de C0 por 4-5x.
 
 -- 2. Opciones de equipo de fondeo (masas: cadena [EST] 0,0218 d2 kg/m stud-link, d en mm, orden de magnitud NV; ancla/molinete catalogo F64) --
-  Cadena Ø12,5 grado 1: masa lineal 3.41 kg/m [EST, C0 supuso 3,7]; carga de rotura BS = d2 (44-0,08 d) g = 65.9 kN [formula de memoria, NV]; escalado de Ord. 7/94 B3 (47,7 kN a 11 mm) = 61.6 kN. Se ADOPTA BS = 66 kN para cargas de diseno (cota alta) y 62 kN como cota baja.
+  Cadena Ø12,5 grado 1: masa lineal 3.70 kg/m [Ord. 7/94 Tabla B2, V-local; A4 v1-v3 usaba 3,41 de memoria]; carga de rotura BS = d2 (44-0,08 d) g = 65.9 kN [formula de memoria, NV]; escalado de Ord. 7/94 B3 (47,7 kN a 11 mm) = 61.6 kN. GRADO 1 = referencia; se ADOPTA GRADO 2 (7/94 2.2.3): BS 92 kN, Tabla B2 [V-local], para cargas de diseno (ver mas abajo).
   A  ABS Tabla 1 literal: 2 x 120 kg sin cepo + 192,5 m Ø12,5
-      ancla(s) 240 kg + cadena 656 kg (192.5 m) + cabo 0 kg (0.0 m) = 896 kg (+ molinete 57 kg = 953 kg)
+      ancla(s) 240 kg + cadena 712 kg (192.5 m) + cabo 0 kg (0.0 m) = 952 kg (+ molinete 57 kg = 1009 kg)
   A2 ABS Tabla 1 con 2 HHP (-25 %): 2 x 90 kg + 192,5 m
-      ancla(s) 180 kg + cadena 656 kg (192.5 m) + cabo 0 kg (0.0 m) = 836 kg (+ molinete 57 kg = 893 kg)
+      ancla(s) 180 kg + cadena 712 kg (192.5 m) + cabo 0 kg (0.0 m) = 892 kg (+ molinete 57 kg = 949 kg)
   B1 PROPUESTA: 1 HHP 90 kg + cadena 96,25 m (mitad de la Tabla 1, ABS 3-5-1/5.1; HSC 6.1.1/6.2.1)
-      ancla(s) 90 kg + cadena 328 kg (96.25 m) + cabo 0 kg (0.0 m) = 418 kg (+ molinete 57 kg = 475 kg)
+      ancla(s) 90 kg + cadena 356 kg (96.25 m) + cabo 0 kg (0.0 m) = 446 kg (+ molinete 57 kg = 503 kg)
   B2 alterna liviana: 1 HHP 90 kg + 20 m cadena + 144 m poliamida (ABS 5.5: cabo >= 1,5 x 96,25 m)
-      ancla(s) 90 kg + cadena 68 kg (20.0 m) + cabo 40 kg (144.4 m) = 199 kg (+ molinete 57 kg = 256 kg)
+      ancla(s) 90 kg + cadena 74 kg (20.0 m) + cabo 40 kg (144.4 m) = 204 kg (+ molinete 57 kg = 261 kg)
   C  C0 actual [EST]: 1 HHP 60 kg + 40 m
-      ancla(s) 60 kg + cadena 136 kg (40.0 m) + cabo 0 kg (0.0 m) = 196 kg (+ molinete 57 kg = 253 kg)
+      ancla(s) 60 kg + cadena 148 kg (40.0 m) + cabo 0 kg (0.0 m) = 208 kg (+ molinete 57 kg = 265 kg)
   Referencia C0: ancla+molinete 0,15 t + cadena 0,15 t = 0,30 t.
 
 -- 2b. Poder de agarre requerido (ABS Ap. 3-5-A1: HP = 0,0195 A Vw2 + 0,114 D L Vc^1,825 + 7,74 Np Ap Vc2, [kgf?] NV) --
@@ -56,37 +56,37 @@
   Estibadura: la cadena cae por el tubo de cadena desde el molinete (x 19,0-19,6, z 3,0-3,4) al centro de la caja (x ~18,5): inclinacion de la caida; punta fija al casco con dispositivo de zafa rapida FUERA de la caja (Ord. 7/94 A 3.5) -> acceso por la escotilla ESC_CAD (x 18,35-18,95, 0,6 x 0,6 m) o por el pique (BH5 x 18,0 sin aberturas bajo cubierta: el cable de zafa va por el tubo).
 
 -- 4. Molinete (Ord. 7/94 B 3.1.4; ABS 3-5-1/11) --
-  Fuerza de izado normativa (30 min a 9 m/min): 38,8 Dc2 = 38,8 x 12.5^2 = 6062 N = 6.06 kN [Ord. 7/94 B 3.1.4, V-web NV]
-  Carga real de izado a 20 m de agua (cadena colgada + ancla 90 kg, sin arrastre): 1.55 kN ; a 30 m: 1.89 kN ; con ancla enterrada 3 x peso = ~4.7 kN
+  Fuerza de izado normativa (30 min a 9 m/min): 41,7 Dc2 (grado 2) = 41,7 x 12.5^2 = 6516 N = 6.52 kN [Ord. 7/94 B 3.1.4, V-local]; potencia mecanica a 9 m/min = 977 W > 1200 W x eta 0,55-0,70: VER c4_ord794.py (D)
+  Carga real de izado a 20 m de agua (cadena colgada + ancla 90 kg, sin arrastre): 1.61 kN ; a 30 m: 1.97 kN ; con ancla enterrada 3 x peso = ~4.8 kN
   Maxwell HWC3500 (F64): tiro maximo 1590 kgf = 15,6 kN, estatico 2200 kgf = 21,6 kN, 1200 W 12/24 V, 57 kg, L 515 x 549 x 316 mm, 10 m/min  -> cumple 6,06 kN con holgura 2,6x. Cabe en la caja 0,6 x 0,6 x 0,35 de A3 (MOLINETE x 19,0-19,6).
   Corriente de molinete: 1200 W / 24 V = 50 A (intermitente, < 5 min por maniobra) -> a C5 (balance electrico).
-  Cargas de soporte (ABS 11.3.1): estopor NO unido al molinete: 45 % de B.S. = 29.7 kN sobre el molinete y 80 % de B.S. = 52.7 kN sobre el estopor y su soporte (tensiones <= fluencia).
+  Cargas de soporte (ABS 11.3.1): estopor NO unido al molinete: 45 % de B.S. = 41.4 kN sobre el molinete y 80 % de B.S. = 73.6 kN sobre el estopor y su soporte (tensiones <= fluencia).
   Cargas de mar (11.3.2a): Px = 200 kN/m2 x B x H = 200 x 0.549 x 0.316 = 34.7 kN ; Py = 150 x f x L x H, f = min(1+B/H, 2,5) = 2.50 -> 61.0 kN
   Pernos M12 8.8: R_tracc = Px h/(4 x) + Py h/(4 y) - Rs = 13.3+19.8-0.14 = 33.0 kN/perno ; prueba 50.6 kN -> coef. 1.53 (>= 2,0: NO) ; corte horizontal 17.5 kN/perno (a calzas/topes)
   Pernos M16 8.8: R_tracc = Px h/(4 x) + Py h/(4 y) - Rs = 13.3+19.8-0.14 = 33.0 kN/perno ; prueba 94.2 kN -> coef. 2.85 (>= 2,0: OK) ; corte horizontal 17.5 kN/perno (a calzas/topes)
   Las cargas de la cadena (45-80 % B.S.) son TRACCION en el plano de cubierta hacia proa: se reaccionan por el estopor/escobén y los topes (calzas) -> usar 4 x M16 8.8 (o A4-70) + 2 calzas de corte, y chapa insertada.
 
 -- 5. Refuerzo local de cubierta de proa (C4.1.7 -> C3) --
-  Estopor: F = 0,8 B.S. = 52.7 kN sobre 2 cordones x 150 mm, garganta 2.83 mm: tau = 62 N/mm2 vs 0,6 x 125 (HAZ 5083, C3) = 75 -> CUMPLE
-  Con base 250 mm y cateto 5 mm: tau = 30 N/mm2 -> CUMPLE
+  Estopor: F = 0,8 B.S. = 73.6 kN sobre 2 cordones x 150 mm, garganta 2.83 mm: tau = 87 N/mm2 vs 0,6 x 125 (HAZ 5083, C3) = 75 -> NO CUMPLE: aumentar cordon/longitud
+  Con base 250 mm y cateto 5 mm: tau = 42 N/mm2 -> CUMPLE
   Propuesta para C3 (A4 editara los cuadros de C3 si A3 ratifica): chapa insertada de Al 5083 de 10 mm (0,9 x 0,9 m) bajo molinete+estopor+escobén en cubierta de proa (cubierta E6 5 mm -> 10 mm local), 2 baos reforzados T100x6+50x6 y puntal a la cuaderna #38 (x 19,0); masa +21 kg [EST]
 
--- 6. Amarre y remolque (Ord. 7/94 Tabla C4 [V-web NV]; ABS Tabla 2 solo desde EN 150 -> no aplica; HSC 6.1.3/6.1.4/6.3/6.4) --
+-- 6. Amarre y remolque (Ord. 7/94 Tabla C4 [V-local]; ABS Tabla 2 solo desde EN 150 -> no aplica; HSC 6.1.3/6.1.4/6.3/6.4) --
   Remolque: BS >= 65.0 kN (Tabla C4 interpolada a NE2 1447) ; estachas: BS >= 24.4 kN; ABS 17: A/EN = 0.95 > 0,9: +1 estacha
   Control fisico [REF/orden de magnitud]: R(6 kn) casco ~3.4 kN (c2_resistencia.txt M3 NTUA, fuera de rango) x factor dinamico 3-5 = 10-17 kN << 65 kN -> el valor normativo rige; HSC 6.3.3: velocidad maxima de remolque en el manual: 6 kn [propuesta].
-  Carga de diseno de la bita de remolque (HSC 6.1.4: margen >= 20 %): 1,2 x BS = 78.0 kN ; SWL marcada (ABS 19.5) <= 80 % = 62 kN
+  Carga de diseno de la bita de remolque (HSC 6.1.4: margen >= 20 %): 1,2 x BS = 124.8 kN ; SWL marcada (ABS 19.5) <= 80 % = 100 kN
   Cornamusas: diseno 1,2 x 24.4 = 29.2 kN; SWL 80 % = 23 kN
-  Bita de remolque tubo Ø168.3x8.0: Z = 154 cm3, M = 78.0 kN x 0.2 m = 15.6 kN m -> sigma = 101 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> NO
-  Bita de remolque tubo Ø193.7x8.0: Z = 208 cm3, M = 78.0 kN x 0.2 m = 15.6 kN m -> sigma = 75 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> CUMPLE
-  Bita de remolque tubo Ø193.7x10.0: Z = 252 cm3, M = 78.0 kN x 0.2 m = 15.6 kN m -> sigma = 62 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> CUMPLE
-  Carga a la cubierta de la bita de remolque: H = 78 kN a 0,20 m -> momento al piso 15.6 kN m -> chapa insertada 10 mm y baos T100x6+50x6 (propuesta; elegir el primer diametro de las lineas anteriores que cumple).
-  Estachas: 4 x 40 m poliamida Ø20 mm (>= 20 mm, Ord. 7/94 B 4.1.4; BS ~ 70 kN >= 24.4) = 34 kg ; cabo de remolque 70 m Ø22 = 22 kg [EST 0,21/0,28 kg/m NV catalogo]
+  Bita de remolque tubo Ø193.7x10.0: Z = 252 cm3, M = 124.8 kN x 0.2 m = 25.0 kN m -> sigma = 99 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> CUMPLE
+  Bita de remolque tubo Ø219.1x10.0: Z = 328 cm3, M = 124.8 kN x 0.2 m = 25.0 kN m -> sigma = 76 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> CUMPLE
+  Bita de remolque tubo Ø219.1x12.5: Z = 397 cm3, M = 124.8 kN x 0.2 m = 25.0 kN m -> sigma = 63 N/mm2 vs 0,8 x 125 (HAZ 5083, soldadura de base) = 100 -> CUMPLE
+  Carga a la cubierta de la bita de remolque: H = 125 kN a 0,20 m -> momento al piso 25.0 kN m -> chapa insertada 10 mm y baos T100x6+50x6 (propuesta; elegir el primer diametro de las lineas anteriores que cumple).
+  Estachas: 4 x 72 m poliamida Ø20 mm (>= 20 mm, Ord. 7/94 B 4.1.4; BS ~ 70 kN >= 24.4) = 60 kg ; cabo de remolque 72 m Ø24 = 27 kg [EST 0,21/0,35 kg/m NV catalogo]
   Bitas/cornamusas (Ord. 7/94 B 4.1.5: >= 2 bitas a proa y 2 a popa): 4 cornamusas abatibles de Al (proa x 19,2 y +-0,9; popa x 0,7 y +-2,3), 2 cornamusas al traves (x 10,5, y +-2,9) y 1 bita de remolque proa (x 19,9 sobre crujia, delante del molinete) + 1 bita de popa de remolque (x 0,5 crujia) = 8 piezas [A3 ubica]. Masas [EST]: 4,5 kg cornamusa abatible x 6 + 14 kg bita x 2 = 55 kg.
   4.4.2.1 (cubierta sin obstaculos): las cornamusas de las areas de embarco (x 0-7 y 13,5-20) deben ser ABATIBLES o empotradas en el trancanil/cinton (altura < 25 mm plegadas); la bita de remolque y el molinete son excepcion (proa x > 19,0, fuera del area de pasillo y puestos de embarco).
 
 -- 7. Pesos y centros (C4.1.5): B1 propuesta vs C0 --
-  Nuevo (B1): ancla HHP 90 kg 90 kg; molinete HWC3500 57 kg; estopor+escobén+boza 23 kg; cadena 96,25 m 328 kg; estachas+remolque 55 kg; cornamusas+bitas 55 kg = 608 kg ; C0 retirado -350 kg -> neto +258 kg
-  Efecto (neto absorbido por el margen de 3,73 t, Delta fijo): dLCG +6.1 cm, dKG +0.28 cm, asiento +2.4 cm por proa (C1 asiento +9,9 cm por popa -> +7.5 cm por popa)
-  Sin margen (Delta crece): dDelta +258 kg, dT +0.34 cm, dLCG +6.5 cm, dKG +0.26 cm
-  B2 (20 m cadena + 144 m poliamida): neto +39 kg; dLCG +0.2 cm; dKG +0.18 cm; asiento +0.1 cm por proa
-  A literal 2 x 120 + 192,5 m: neto +856 kg; dLCG +23.7 cm; dKG +0.84 cm; asiento +9.3 cm por proa
+  Nuevo (B1): ancla HHP 90 kg 90 kg; molinete HWC3500 57 kg; estopor+escobén+boza 23 kg; cadena 96,25 m 356 kg; estachas+remolque 88 kg; cornamusas+bitas 55 kg = 669 kg ; C0 retirado -350 kg -> neto +319 kg
+  Efecto (neto absorbido por el margen de 3,73 t, Delta fijo): dLCG +7.6 cm, dKG +0.25 cm, asiento +3.0 cm por proa (C1 asiento +9,9 cm por popa -> +6.9 cm por popa)
+  Sin margen (Delta crece): dDelta +319 kg, dT +0.42 cm, dLCG +8.1 cm, dKG +0.23 cm
+  B2 (20 m cadena + 144 m poliamida): neto +77 kg; dLCG +0.9 cm; dKG +0.19 cm; asiento +0.3 cm por proa
+  A literal 2 x 120 + 192,5 m: neto +945 kg; dLCG +25.8 cm; dKG +0.86 cm; asiento +10.1 cm por proa

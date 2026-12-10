@@ -35,7 +35,7 @@ for r in A4:
     if r['n'].startswith('cofre'): r['m'] = 0.038; r['y'] = -2.6; r['z'] = 3.2; r['n'] = 'cofre de CO2 1,5 m de alto + soporte (A3-218)'     # +3 kg por 1,5 m en vez de 1,35 m
     if r['n'].startswith('CO2'): r['y'] = -2.6; r['z'] = 3.0
     if r['n'].startswith('balsa'): r['y'] = -1.95; r['x'] = 15.4; r['z'] = 3.0              # cuna elevada a babor, |y| 1,60-2,30
-    if r['n'].startswith('escalas'): r['m'] = 0.012; r['n'] = 'escalas de embarco 3,0 m (2 x 6 kg)'
+    if r['n'].startswith('escalas'): r['m'] = 0.013; r['n'] = 'escalas de embarco 3,2 m (2 x 6,5 kg; A4-222: calado minimo 3./18 8.4.5)'
     if r['n'].startswith('deteccion'): r['m'] = 0.028; r['n'] = 'deteccion + 2 camaras TV + termicos (HSC 7.7.1)'
     if r['n'].startswith('EPIRB'): r['m'] = 0.0084; r['n'] = 'EPIRB + zafa + 2 SART + 2 VHF + reflector'
     v3.append(r)
@@ -47,8 +47,8 @@ v3 += [dict(n='dispositivo articulado de recuperacion (C0 lo tenia: A3-220)', m=
        dict(n='bitas abatibles en zonas de embarco (A3-216; 4 x 1,5 kg) [EST]', m=0.006, x=10.5, z=2.6, y=0.0),
        dict(n='mastil Ø193,7x5 sin riostras, +1,2 m, luces nuevas y cable (A4-209)', m=0.030, x=8.30, z=7.34, y=0.0)]
 o(f'\n  CANONICO v3: {tot(v3)*1000:+.0f} kg  (A4 v2 {tot(v2)*1000:+.0f}; A3 +957)')
-o('  Puente A4 v2 +1 152 -> v3: +45 dispositivo (A3 correcto) -250 contra incendio C0 (A3 correcto) +20 cuna +6 bitas abatibles +5 mastil Ø193,7 (30 vs 25 kg) +3 cofre 1,5 m = +%.0f kg ; el resto (escalas 3 m, portillos, SART, TV/termicos) ya estaba en v2.' % (tot(v3)*1000))
-o('  Puente A3 +957 -> v3: -30 (doble conteo de extintores/botiquin: no acepto) +30 mastil +3 TV/termicos +4 escalas 3 m +4 portillos +3,4 SART +3 cofre +6 bitas = %+.0f kg (A3-220 no incluia lo de A3-211..214 ni lo nuevo).' % (957-30+30+3+4+4+3.4+3+6))
+o('  Puente A4 v2 +1 152 -> v3: +45 dispositivo (A3 correcto) -250 contra incendio C0 (A3 correcto) +20 cuna +6 bitas abatibles +5 mastil Ø193,7 (30 vs 25 kg) +3 cofre 1,5 m = +981 kg (v3 original) ; luego Ord. 7/94 (A4-216..219: cadena gr. 2 masa 3,7 kg/m +28 kg, remolque Ø24 y 4 amarras x 72 m +33 kg) y 3/18 8.4.5 (escalas 3,2 m +1 kg) = +%.0f kg (v3.1, 2026-12-10).' % (tot(v3)*1000))
+o('  Puente A3 +957 -> v3 (version 2026-12-09, +981 antes de 7/94 y 3/18; ver linea anterior para v3.1): -30 (doble conteo de extintores/botiquin: no acepto) +30 mastil +3 TV/termicos +4 escalas 3 m +4 portillos +3,4 SART +3 cofre +6 bitas = %+.0f kg (A3-220 no incluia lo de A3-211..214 ni lo nuevo).' % (957-30+30+3+4+4+3.4+3+6))
 # tabla por rama
 def rama(nm, l):
     r = efecto_pesos([(a['n'], a['m'], a['x'], a['z']) for a in l]); My = sum(a['m']*a['y'] for a in l)

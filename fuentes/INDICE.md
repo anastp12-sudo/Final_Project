@@ -73,6 +73,8 @@
 | F70 | `F70_C4_catalogos_salvamento.md`: balsas 12 pers. (Survitec 85-126 kg, Viking sin dim.), chalecos Lalizas, EPIRB SmartFind G8, hombre al agua NV | Catálogo | C4.4 |
 | F71 | `F71_C4_simbolos_OMI_A1116_A952.md`: A.1116(30) (MES/EES/LSS/FES, SIS001-052; ISO 7010/17631) y A.952(23) (1.1-3.3) con códigos y nombres; figuras NV | Normativa (símbolos; V-web-parafraseo) | C4.3.5, C4.4.3, C4.0.5 |
 | F72 | `F72_C4_acceso_bloqueos_y_pedido_a_la_alumna.md`: curl 403, WebFetch solo parafrasea; **lista de documentos que debe aportar la alumna** y advertencias para A3/A4/A5/A7 | Registro de acceso | C4.0.2 |
+| F73 | `F73_C4_Ord_PNA_7-94_fondeo_amarre_remolque.md`: Ord. 7/94 (texto local completo): embarcación pequeña, NGV, NE2 y Tabla C4, APA ≥ 75 %, cadena/ensayos/Tabla B2, molinete 3.1.4, cabos sintéticos k = 1,6, bitas, certificados (Parte A 4), RdlP 2.3 y NGV 2.9.1 | Normativa (V-local, subida por la alumna) | C4.1 |
+| F74 | `F74_C4_Ord_PNA_3-18_salvamento.md`: Ord. 3/18 (texto local completo): **4.6 remite a 4-17 para lanchas de práctico**; Anexos 1/2, pirotecnia (deroga 2/87), EPIRB/SART, aros, chalecos, balsas, escala 8.4.5 | Normativa (V-local, subida por la alumna) | C4.4 |
 | N01 | Ordenanza 4-17 PNA (local: `contexto/normativa/`) y copia oficial https://www.argentina.gob.ar/sites/default/files/2019/03/1-2017-4.pdf | Normativa | C0.1.1, C0.2.5, C0.2.13 |
 
-Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-09 (F63-F72 agregadas para C4).
+Resumen de hallazgos: ver respuesta final del Agente 2. Fecha de última actualización: 2026-12-10 (F63-F72 agregadas para C4; F73-F74: Ord. 7/94 y 3/18 locales).

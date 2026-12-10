@@ -18,7 +18,7 @@ tabla = [
  ('Cohetes con paracaidas', 'Ord. 3/18 1.4 (<24 m): 3 ; HSC 8.2.3: 12 ; Ord. 2/87 NV', 6, '2x el minimo de 3/18; estuche estanco en la timonera'),
  ('Bengalas de mano', 'Ord. 3/18 1.4: 4', 6, 'idem'),
  ('Señales fumigenas flotantes', 'Ord. 3/18 1.4: 2', 2, 'idem'),
- ('EPIRB 406 MHz con zafa hidrostatica (categoria 1)', 'Ord. 3/18 1.3; HSC 8.2 (analogia)', 1, 'banda de estribor de la cabina, techo (z 5,05)'),
+ ('EPIRB 406 MHz con zafa hidrostatica (categoria 1)', 'Ord. 3/18 1.3; HSC 8.2 (analogia)', 1, 'v3.1 (A4-221, Ord. 3/18 1.3.2): gabinete en la cara EXTERNA de un mamparo lateral de la timonera con zafa hidrostatica (antes: techo de la cabina, z 5,05; ver c4_ord794.py sec. H)'),
  ('SART / AIS-SART', 'Ord. 3/18 1.2 (1 por banda); HSC 8.2.1 (naves >= 500 GT: analogia)', 1, 'timonera'),
  ('VHF portatil bidireccional (GMDSS)', 'Ord. 3/18 1.1: 2', 2, 'timonera/cargador'),
  ('VHF fijo + segundo equipo independiente', 'Ord. 4-17 Ag.3 instrumental (1)', 2, 'timonera (C5)'),

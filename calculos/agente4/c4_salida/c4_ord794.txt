@@ -1,0 +1,88 @@
+== A. ORD. 7/94 (V-local): numeral NE2 y Tabla C4 ==
+Parte A 1.2: embarcacion pequena = L < 24 m (LOA 21,00): SI. Parte A 1.4: NAVE DE GRAN VELOCIDAD si v [m/s] >= 3,7 V^0,1667 (V = volumen de carena en la flotacion de L)
+  V = 34.404/1,025 = 33.56 m3 -> 3,7 V^0,1667 = 6.65 m/s ; v max (21 kn de servicio) = 10.80 m/s -> NGV (Parte C 2.9.1: minimo UN ancla con su cadena y medios de izado; la asignacion queda a criterio de Prefectura)
+  L = (LOA + Lw)/2 = (21.0 + 19.5)/2 = 20.25 m ; B = 6.0 m ; D = 2.45 m (puntal, 1.9 Parte A)
+  A (area lateral sobre la flotacion de maxima carga, WL 0.974): casco con arrufo real 31.34 + casilla 14.82 + antenas/baranda 2.0 = 48.15 m2 ; sin arrufo (nota b) 28.90 + 14.97 + 2.0 = 45.87 m2
+  NE2 [A con arrufo (cota alta)  ] = 10,76 x 20.25 x (3.00 + 2.45) + 5,38 x 48.15 = 1447
+  NE2 [A sin arrufo (nota b)     ] = 10,76 x 20.25 x (3.00 + 2.45) + 5,38 x 45.87 = 1434
+  NE2 [A + 6 m2                  ] = 10,76 x 20.25 x (3.00 + 2.45) + 5,38 x 54.15 = 1479
+  NE2 [A - 6 m2                  ] = 10,76 x 20.25 x (3.00 + 2.45) + 5,38 x 39.87 = 1402
+  Tabla C4 interpolada (nota a: lineal, EXCEPTO diametro de cadena = numeral inmediato superior) a NE2 = 1447 [entre 1200 y 1600], DOS anclas: articulada 80.4 kg ; APA 60.3 kg (>= 75 % de la articulada: 60.3, 1.1.5) ; cadena 154.7 m ; Ø 12.5 mm (sin y con contrete) ; cabos 71.2 m ; carga de rotura remolque 65.0 kN, amarre 24.4 kN ; amarras minimo 2 (nota b)
+  Valor del 1.1.2: cada ancla puede variar 7 % si el total no baja: APA minima por ancla 56.1 kg
+
+-- Zona de operacion: Rio de la Plata exterior/Recalada (perfil_operacional_local.md; Ord. 4-17 Ag.3 zona I) -> 7/94 Parte C 2.3 (RdlP); NO 2.2 (fondeo protegido <= 10 MN: Recalada esta a ~130 MN del puerto base) --
+  2.3.1 b): 1 ancla con peso 40 % mayor (60.3 x 1,4 = 84.5 kg APA) y cadena 40 % menor (154.7 x 0,6 = 92.8 m), Ø 12.5 mm  | 2.3.1 a): 2 anclas de 0,9 x 60.3 = 54.3 kg y 154.7 m cada una
+  2.3.2: embarcaciones de servicio que solo fondeen en emergencia: UNA sola linea a consideracion de la Autoridad ; 2.9.1 (NGV): minimo un ancla con cadena y medios de izado, a criterio de Prefectura -> UNA ancla es admisible pero SUJETA a aprobacion de Prefectura (consulta).
+  2.3.3 / 2.2.6: reemplazo de cadena por cabo solo si NE2 <= 1000: NE2 = 1447 > 1000 -> NO (la alternativa B2 de A4-188, 20 m de cadena + cabo, NO es admisible con 7/94: DESCARTADA).
+  ABS HSC 3-5-1 (EN 50,6 -> UA3: 2 x 120 kg y 192,5 m; HHP -25 % = 90 kg; un ancla con la mitad de la cadena, 5.1) = 90 kg y 96.25 m
+  MAS EXIGENTE (por componente): ancla 90 kg (ABS 90 vs 7/94 84.5); cadena 96.25 m (ABS 96,25 vs 7/94 92.8); diametro 12.5 mm = ABS 12,5 -> ADOPTADO: 1 HHP 90 kg + 96,25 m Ø12,5 (la propuesta vigente CUMPLE ambas; margen sobre 7/94: ancla +6.6%, cadena +3.7%)
+  Sensibilidad: 90 kg cumple 2.3.1 b) mientras APA req <= 64.3 kg <=> NE2 <= 1526 (hoy 1447; holgura 79 = 14.7 m2 de A o 0.36 m de puntal) -> robusto; la cadena: 0,6 x L_tab <= 96,25 <=> L_tab <= 160.4 m (hoy 154.7)
+
+-- B. Ancla: 1.1.5 (APA >= 75 % de la articulada, agarre >= 2x o certificado de Sociedad Clasificadora), 1.3 pruebas, 1.1.6 arganeo --
+  APA 90 kg >= 0,75 x articulada requerida (80.4 -> 60.3 kg): OK ; con la tolerancia de 1.1.2 (-7 %): 83.7 kg
+  1.3.1: APA > 56 kg -> prueba de resistencia: masa de prueba = 4/3 x 90 = 120 kg -> Tabla B1: 44.3 (unidad rotulada "kg" en el texto; coincide con kN de IACS UR A1: 120 kg -> 44,3 kN [inferencia]) aplicada en las unas a l/3 de la punta (1.3.2)
+  1.1.6: Dp (perno del arganeo) >= 1,4 Dc = 1,4 x 12.5 = 17.5 mm (ficha del fabricante; pedido A2)
+  Parte A 4: TODO equipo con CERTIFICADO DEL FABRICANTE (ancla, cadena, molinete, cabos) con identificacion y caracteristicas; 1.1.5: el agarre 2x se acredita con ensayos de fondeadero o certificado de Sociedad Clasificadora reconocida (ABS/LR/DNV de la HHP elegida).
+
+-- C. Cadena: 2.2.3 (grado 1 normalmente NO con APA), Tabla B2 (V-local) --
+  Tabla B2 Ø12,5 con contrete: grado 1 prueba 46 / rotura 66 ; grado 2 prueba 66 / rotura 92 ; grado 3 92/132 (valores rotulados "kg" en el texto; = kN: 66 kN coincide con d2(44-0,08d) g/1000 = 65.9 kN del ABS) ; masa aprox. 3.7 kg/m (A4 usaba 3,41 por formula de memoria: SE CORRIGE a 3.7)
+  => ADOPTADO grado 2 (Ø12,5; K2 = 92 kN, 1.39x el grado 1; 2.2.3 prohibe "normalmente" el grado 1 con APA). Ensayos: 3 impactos / 100 m y rotura de 3 eslabones por cada 100 m (2.3.1-2.3.2); cada largo de 27,5 m se prueba a la carga de prueba (2.3.4). 96,25 m = 3,5 largos de 27,5 m (un largo parcial: pedir al fabricante).
+  masa cadena = 96,25 x 3.7 = 356 kg (antes 328 kg: +28 kg)
+
+-- D. Molinete: 3.1.2-3.1.5, 3.3.2 --
+  3.1.4 (grado 2): tiro de izado 41,7 Dc2 = 41,7 x 12.5^2 = 6516 N = 6.52 kN durante 30 min a 9 m/min (grado 1: 6.06 kN). Potencia mecanica en el barbotin = F v = 6516 x 0,15 m/s = 977 W
+    Maxwell HWC3500 1 200 W (F64): eta electromec. 0.55 -> 660 W disponibles < 977 W requeridos
+    Maxwell HWC3500 1 200 W (F64): eta electromec. 0.70 -> 840 W disponibles < 977 W requeridos
+    Maxwell RC12HD 2 000 W (F64): eta electromec. 0.55 -> 1100 W disponibles >= 977 W requeridos
+    Maxwell RC12HD 2 000 W (F64): eta electromec. 0.70 -> 1400 W disponibles >= 977 W requeridos
+  => con 1 200 W el cumplimiento de 3.1.4 durante 30 min NO esta demostrado [duty continuo del HWC3500: NV; el fabricante da tiro maximo 15,6 kN intermitente]. Pedido A2/fabricante: certificado (Parte A 4 y 3.1.6) o cambiar a un molinete de >= 1,8-2 kW (p. ej. RC12HD 2 kW, 12 m/min, 40 kg: dimensiones NV).
+  3.1.5: con el freno aplicado y el embrague desacoplado debe resistir 45 % de la rotura de la cadena mayor = 0,45 x 92 = 41.4 kN (grado 1: 29.7 kN) ; Maxwell HWC3500 estatico 2 200 kgf = 21,6 kN (F64: no aclara si es retencion del freno) -> NO cumple literal: la carga la toma el ESTOPOR (3.1.3 exige estopor entre molinete y escobén; ABS 11.3.1: 80 % B.S. al estopor) ; se solicita equivalencia (Parte A 5 / 3.1.6) o ficha con freno >= 41 kN.
+  3.1.2: barbotin de >= 5 alojamientos; freno y acople en UNA linea (cadena < 26 mm) ; 3.3.2: prueba a bordo de freno/acople y de izado a 9 m/min con 3 largos (82,5 m) sumergidos: la prueba exige 82,5 m: nuestra cadena es 96,25 m (3,5 largos) -> alcanza.
+  Cargas de soporte con grado 2 (ABS 11.3.1): estopor/soporte 80 % B.S. = 73.6 kN (era 52,7 con grado 1) ; molinete 45 % = 41.4 kN
+
+-- E. Caja de cadenas (3.5, 3.6) --
+  3.5: chicote con dispositivo de desenganche rapido FUERA de la caja (ya: acceso por ESC_CAD, cable de zafa por el tubo) ; 3.6: la caja esta dentro del pique de proa (x 18,2-19,0, a proa de BH5 x 18,0): puede drenar al pique; los mamparos y acceso que lindan con espacios cuya inundacion reduzca la reserva de flotabilidad deben ser ESTANCOS (BH5 estanco y tapa de ESC_CAD estanca); medios de drenaje: caja con fondo z 1,4 sobre la flotacion (T proa 0,92 m + trim): drenaje por gravedad a la mar con valvula de retencion [propuesta].
+
+-- F. Cabos de remolque y amarre: 4.1.2 (fibra sintetica), 4.1.4, 4.1.5 --
+  Tabla C4 (NE2 1447): remolque 65.0 kN ; amarre 24.4 kN ; longitud 71.2 m ("longitud con linea": se aplica por prudencia al cabo de remolque Y a cada amarra: A4 usaba 40 m en estachas -> NO CUMPLE esa lectura) ; minimo 2 amarras
+  4.1.2 a): las cargas de C valen para acero o fibra natural; para POLIAMIDA la resistencia de rotura equivalente = k x natural, k = 1.6 -> remolque 104.0 kN ; amarre 39.0 kN [lectura LITERAL, la mas exigente; si se interpretara al reves seria 40.6 / 15.2 kN: consulta a Prefectura]. 4.1.4: diametro de fibra >= 20 mm ; 4.1.2 b/c: diametro tambien por Tablas B4/B5 (mayor de los tres).
+  ADOPTADO: remolque poliamida 3 cordones Ø24 mm (BS >= 104 kN [catalogo NV: ~100-105 kN: confirmar Ø26 si <104]) x 72 m ; o cable de acero galvanizado ISO 2232 con BS >= 65 kN ; amarras poliamida Ø20 mm (BS >= 39 kN; Ø20 da ~70 kN [NV]) x 72 m ; 4 amarras (2 bitas en cada extremo, 4.1.5) = ABS 17 +1 (A/EN 0.95 > 0,9)
+  masas [EST, NV catalogo: 0,21 kg/m Ø20, 0,35 kg/m Ø24]: 4 x 72 m x 0,21 = 60 kg ; remolque 72 m x 0,35 + 2 = 27 kg -> total 88 kg (antes 55 kg: +33 kg)
+  Carga de diseno de la bita de remolque (HSC 6.1.4 +20 %) con el cabo de poliamida adoptado: 1,2 x 104 = 125 kN (antes 78 kN con 65 kN)
+    bita tubo Al Ø193.7x10.0: Z = 252 cm3 ; sigma = 99 N/mm2 vs 100 -> CUMPLE
+    bita tubo Al Ø219.1x10.0: Z = 328 cm3 ; sigma = 76 N/mm2 vs 100 -> CUMPLE
+    bita tubo Al Ø219.1x12.5: Z = 397 cm3 ; sigma = 63 N/mm2 vs 100 -> CUMPLE
+  4.1.5: >= 2 bitas a proa y 2 a popa, de altura suficiente para adujar 4 vueltas del cabo de amarre: 4 vueltas x Ø20 = 80 mm + 60 mm de libre = altura util >= 140 mm sobre el pie (las bitas ABATIBLES de A3-216 en zonas de embarco deben tener ese resalto util al desplegarse; plegadas < 25 mm segun Ord. 4-17 4.4.2.1).
+  3.7: pasacabos/guias: HSC 6.1.3 y ABS 19 (SWL <= 80 % de la carga de diseno, marcado y plano de remolque y amarre).
+
+-- G. Resumen fondeo: propuesta vigente vs 7/94 vs ABS --
+  | Anclas | 1 HHP 90 kg | 1 APA >= 84 kg (2.3.1 b); 2.3.2/2.9.1: una linea a criterio de Prefectura | 2 x 120 sin cepo / 1 HHP 90 (5.1, 9) | CUMPLE (90 >= 84,6) sujeto a aprobacion de 1 linea |
+  | Cadena | Ø12,5 gr.1 96,25 m | Ø12,5 ; 93 m ; gr. 2 con APA (2.2.3) | 192,5 m / 2 = 96,25 m; Ø12,5 gr.1 | CAMBIA: gr. 2 (+26 kN de rotura); masa 3,7 kg/m |
+  | Cabo de remolque | >= 65 kN, 70 m | 65.0 kN acero/natural ; poliamida x1,6 = 104 kN ; 71 m | Tabla 2 ABS no aplica (< EN 150) | CAMBIA: poliamida Ø24, 72 m, BS >= 104 kN |
+  | Estachas | 4 x 40 m Ø20 | >= 2 ; 24.4 kN (poliamida 39 kN) ; 71 m | ABS 17: +1 por A/EN > 0,9 | CAMBIA: 4 x 72 m Ø20 (longitud: lectura literal) |
+  | Molinete | HWC3500 1,2 kW | tiro 6.52 kN x 30 min a 9 m/min; freno 41 kN | ABS 11.5: certificado de fabricante | ABIERTO: potencia/freno a certificar |
+  | Certificados | sin tratar | Parte A 4: certificado del fabricante de todo el equipo | ABS: certificado/tipo | AGREGAR al informe C4 |
+
+
+== H. ORD. 3/18 (V-local) vs Ord. 4-17 Ag.3 vs C4.4 ==
+3/18 4.6 (V-local, l. 256): "Las embarcaciones certificadas para el servicio de practicos cumpliran con las disposiciones de la Ordenanza Nº 4/17" -> las CANTIDADES las fija 4-17 Agregado 3 (zona I: maritima y Rio de la Plata). 3/18 conserva: (4.1) puntos 7 y 8 para todos los buques "salvo disposicion expresa" (el preambulo del 8 aclara que depende de la factibilidad tecnica en buques pequenos); Anexo 1/2 y Agregado 3-18 son analogia.
+3/18 Art. 4 deroga el Anexo 4 "Pirotecnia" de la Ord. 2/87 y el cuadro "Elementos de Salvamento" de su Anexo 5; la Ord. 4-17 Ag.3 dice "Pirotecnia: acorde a Ordenanza 2-87" -> la pirotecnia vigente de 2/87 fue sustituida por 3/18 Anexo 1 (1.4) [inferencia: consulta a Prefectura]: L < 24 m: 3 cohetes, 4 bengalas de mano, 2 fumigenas flotantes (pueden ser de mano).
+  | Balsa inflable | 4-17 Ag.3 zona I: 100 % de las personas, zafa hidrostatica (nota 3); zonas II/III: NO SOLAS paquete E | Anexo 1 (3.1/3.2): 100 % por banda (+150 % si >185 kg o no trasladable); 8.6.5 zafa; 8.9.11 zafa si prof. > 4 m | HSC 8.10.1.1: 100 %, minimo 2 | 1 balsa 12 pers. |
+  | Chalecos | 4-17: SOLAS 100 % = 11 | Anexo 1 2.2.1 carga 150 % = 16,5 (17); pasaje 105 % | HSC 8.3: 100 % + 10 % | 17 |
+  | Aros | 4-17 zona I: 4 (dos simples) | Anexo 1 2.1.3 carga 8-24 m: 2 ; 2.1.4 aro con rabiza >= 27,5 m a cada banda ; 2.1.6 >= 4 aros: la mitad con luz | HSC 8.3: luz+humo | 4 (2 con luz+fumigena, rabiza 30 m por banda) |
+  | Pirotecnia | 4-17: "acorde a 2/87" (anexo derogado por 3/18) | Anexo 1 1.4: L < 24: 3 cohetes / 4 bengalas / 2 fumigenas | HSC 8.2.3: 12 cohetes | 6 / 6 / 2 |
+  | EPIRB | 4-17 no lo detalla | Anexo 1 1.3: G-EPIRB 406 MHz en gabinete en la cara externa de un mamparo lateral de la timonera, zafa hidrostatica; RdlP exterior: Anexo 2 1.3 idem salvo < 3 MN de costa | HSC 8.2 | 1 G-EPIRB categoria 1 |
+  | SART / AIS-SART | 4-17 no lo detalla | Anexo 1 1.2: 1 por banda; con UNA sola embarcacion de supervivencia basta 1 (1.2.2) | HSC 8.2.1 | 2 (1 por banda: mas exigente) |
+  | VHF portatil | 4-17: 2 VHF fijos (el segundo independiente) | Anexo 1 1.1.1: 2 portatiles ; 1.1.3: con una sola balsa: 1 | HSC 8.2 | 2 |
+
+-- Cuando 3/18 pide MAS que C4.4 vigente --
+  (1) EPIRB: gabinete en la cara EXTERNA de un mamparo lateral de la timonera (Anexo 1 1.3.2): C4.4 lo tenia en el techo de la cabina (z 5,05, banda de estribor): reubicar en gabinete lateral exterior con zafa hidrostatica (el techo no es "mamparo lateral"); A3 mueve.
+  (2) Balsa por una u otra banda (8.6.8): la cuna elevada A3-217 lanza SOLO por babor por rampa. Con una balsa de 126 kg (< 185 kg de 3.1.2) y zafa hidrostatica (flota libre y se infla desde cualquier banda al hundirse) la lectura 4-17 (1 balsa 100 %) se mantiene; PERO para lanzamiento manual hacia estribor la balsa debe poder trasladarse en cubierta: cuna con rodillos y rampa en ambos portillos (45-57 kgf 2 personas, A4-200) -> propuesta A4: rampa/portillo a ambas bandas (A3) o 2.a balsa (+126 kg, decide Ana).
+  (3) Escala de embarco (8.4.5): escala de un solo tramo desde la cubierta hasta la flotacion con CALADO MINIMO con asiento 10 grados y escora 20 grados; "podran autorizarse otros medios de embarco para balsas" -> la rampa + escala 3,0 m son ese medio: el largo literal de 8.4.5 se calcula abajo (informativo).
+  Escala 8.4.5 literal: francobordo en x 15,3 en rosca sin margen = zd 2.668 - T 0.845 = 1.82 m (+ asiento 10 grados por proa: 1.31 m ; + escora 20 grados a |y| 2,8: 0.96 m) = 4.09 m: inalcanzable para una escala portatil -> equivalencia (6.4) por rampa; en condicion normal (sin asiento/escora) 1.82 m: la escala debe medir 3.12 m (= francobordo + 0,15 + 0,40 + 0,75 de la formula A4-200): 3,0 m queda 0,12 m CORTA con calado minimo -> ADOPTAR 3,2 m (11 peldanos; +1 kg c/u).
+  (4) 8.4.2: puesto de reunion >= 0,35 m2/persona = 3,85 m2 (ya 3,90). 8.2.2: chalecos, aros y balsa MARCADOS con nombre y matricula. 8.2.1: carteles ilustrados de operacion junto a la balsa (simbolos IMO A.1116: C4.4.3). 8.6.1.3: 2 tripulantes preparan el embarco y el lanzamiento en < 5 min (rampa 45-57 kgf: OK). 8.6.4: boza permanente de la balsa amarrada al buque. 8.9.1: sin dispositivo de lanzamiento (balsa < 185 kg y embarco desde < 4,5 m de la flotacion: 1,7 m).
+  (5) 2.1.4 / 2.1.3: aro con rabiza flotante >= max(2 x altura de estiba s/ flotacion minima, 27,5 m); L < 15 m 15 m: aqui L = 21 -> 27,5 m: C4.4 usaba 30 m (cumple) ; 2.1.5-2.1.6: con 4 aros, la mitad (2) con luz de encendido automatico y SIN rabiza; los 2 con fumigena/rabiza van uno por banda: ya.
+  (6) 8.3 dotacion: personas con formacion para reunir y ayudar (los 3 tripulantes) y encargado de la balsa (8.3.3: en buques pequenos puede ser una persona familiarizada); 8.1.1: cuadro de obligaciones solo con > 10 tripulantes (aqui 3: no obligatorio, pero se recomienda un plano/instrucciones: Ord. 4-17 6/Ag.3); 9.1: el Certificado de Seguridad de la Navegacion lleva el INVENTARIO de salvamento (Anexos 4/5 del Agregado): el informe C4.4 debe incluir esa lista.
+  (7) 7.1: dispositivos aprobados u homologados por Prefectura tipo SOLAS; 7.3: balsas Tipo I ISO 9650-1 (no aplican: se usa SOLAS paquete A, que 4-17 exige con zafa).
+  (8) Zona: Ord. 4-17 zona I (maritima y Rio de la Plata) rige; si Prefectura aplicara 3/18 Anexo 2 (RdlP/fluvial) los requisitos serian menores en cohetes (igual 3) y EPIRB solo en RdlP exterior a > 3 MN de la costa: C4.4 queda por encima.
+  RESULTADO: la lista C4.4 (1 balsa 12 pers., 17 chalecos, 4 aros, 6/6/2 pirotecnia, G-EPIRB, 2 SART, 2 VHF) CUMPLE 4-17 y 3/18 (analogia) en cantidades; cambios: ubicacion del EPIRB (gabinete lateral), rampa a ambas bandas o 2.a balsa, marcado de equipos, inventario en CNSN, y la aprobacion tipo SOLAS (7.1) de cada articulo.

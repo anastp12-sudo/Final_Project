@@ -40,6 +40,7 @@
   Areas [m2]: BH2 (E2|E3, z 0,7-cubierta) = 9.71 ; BH3 (E3|E4, z 0,7-cubierta; el lado E4 llega a z 0,36: 9.86) = 8.93 ; BH1 (E1|E2) = 8.92 ; cubierta de E3 (x 5,5-10,0) = 27.00 ; cubierta de E2 = 20.94
   A-60 equivalente (60 min, 7.4.1.1/7.4.2.2 elevado riesgo): BH2 + BH3 + cubierta E3 = 45.6 m2 x 5.3 kg/m2 [Rockwool SeaRox FM 6050 ALU, 75 mm, un lado, F68] = 242 kg ; prolongacion 450 mm (7.3.4) +~10 % = 266 kg
   A-30 (30 min, riesgo moderado: E1/E2 a vias de salida): BH1 + cubierta E2 = 29.9 m2 x 4.0 kg/m2 [ISOVER U SeaProtect Slab 66 A-30 LR23165765SF; 3,3 kg/m2 lana + fijaciones EST] = 119 kg
+  AREA TOTAL DE AISLACION (canonica, corregida 2026-12-10 por A7 C4-V25 / A4-223): A-60 45.6 + A-30 29.9 = 75.5 m2 (antes se citaba "~54 m2", cifra sin respaldo en este calculo); masa 385 kg con +10 % de prolongacion 450 mm sobre el A-60 = 385 kg canonico [EST -30/+40 %]; el recalculo en kg no cambia: era solo el rotulo del area.
   OPCIONAL (equivalencia de 7.5.2 para TF de Al en E2): aislante A-60 en caras interiores de los 2 TF: ~16 m2 x 5.3 = 84 kg [EST geometria; no incluido en el total base].
   Total aislacion estructural = 385 kg (x ~8,0 m, z ~1,7)  [orden de magnitud: banda -30/+40 %]
   Requisitos (7.4.2.4): Al estructura portante: temp. del nucleo <= +200 C sobre ambiente a los 30/60 min -> las certificaciones A-30/A-60 de F68 (Al >= 4 mm) lo cubren [NV: casco de 8-10 mm en BH2/BH3, mas grueso que el ensayado: aceptable]; aislante del lado de E3 (fuego solo de ese lado: "Restricted Application", F68).
