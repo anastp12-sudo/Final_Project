@@ -13,7 +13,8 @@ import motor as MO, c1_geom as G, c1_crit as K
 import c1_run as RUN
 SAL = os.path.join(H, 'c4_salida')
 TAG = os.environ.get('C4_TAG', '')   # '' = v2 (A4-206); 'v3' = cierre canonico A4-208+ (c4_pesos_v3.json)
-SAL5 = os.path.join(H, 'c5_salida'); W_ = json.load(open(os.path.join(SAL5, 'c5_pesos.json')))
+C5TAG = os.environ.get('C5_TAG', '')   # '' = v1 (A4-233); '_v2' = canonico ronda 2 (c5_pesos_v2.json, descargas+escape como aberturas K8)
+SAL5 = os.path.join(H, 'c5_salida'); W_ = json.load(open(os.path.join(SAL5, 'c5_pesos%s.json' % C5TAG)))
 MAST = (1.6, 7.0)   # v3: tubo Ø193,7 (A4-209)
 XM_, ZM_ = 8.78, 1.75
 items = W_['items']
@@ -38,6 +39,8 @@ if __name__ == '__main__':
     RUN._init(); Ma, F = RUN._G['A'], RUN._G['F']; cc = F.c
     cur = {cid: q for cid, var, q in res}
     aber, sin_coord = G.aberturas()
+    if C5TAG == '_v2':
+        aber += [dict(id='C5_DESC_REFR_DN100_E (espejo y 0,46 z 1,75)', clase='N', x0=0.0, x1=0.0, ymax=0.46, z=1.75, estado='A4-235', brazola=''), dict(id='C5_DESC_BA3_DN65 (espejo y 0,75 z 1,90)', clase='N', x0=0.0, x1=0.0, ymax=0.75, z=1.90, estado='A4-235', brazola=''), dict(id='C5_ESCAPE cuello de ganso (x 0,15 y 1,40 z 2,90)', clase='N', x0=0.10, x1=0.20, ymax=1.40, z=2.90, estado='A4-238 propuesta', brazola='')]
     xs_b = np.linspace(0.0, cc.x_top, 85); borde = [(float(x), float(cc.hd(x)), float(cc.zd(x))) for x in xs_b]
     L = []; CSV = []
     def P(s=''): print(s); L.append(s)
@@ -86,6 +89,6 @@ if __name__ == '__main__':
     P(f'\nCriterios que NO cumplen en las {len([c for c in conds if not c["ref"]])} condiciones: {len(nno)} ' + ('; '.join(f"{r['cond']} {r['K']}" for r in nno) if nno else '(ninguno)'))
     old_no = [k for k, v in old.items() if v['cumple'] == 'NO']
     P(f'(v14: {len(old_no)} incumplimientos en la variante A: {old_no[:6]})')
-    with open(os.path.join(SAL5, 'c5_k1k9.csv'), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(SAL5, 'c5_k1k9%s.csv' % C5TAG), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, fieldnames=list(CSV[0].keys())); w.writeheader(); w.writerows(CSV)
-    open(os.path.join(SAL5, 'c5_k1k9.txt'), 'w', encoding='utf-8').write('\n'.join(L))
+    open(os.path.join(SAL5, 'c5_k1k9%s.txt' % C5TAG), 'w', encoding='utf-8').write('\n'.join(L))

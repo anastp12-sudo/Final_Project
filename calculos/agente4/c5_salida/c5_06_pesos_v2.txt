@@ -1,0 +1,28 @@
+== C5 ronda 2 (A4): neto de pesos ==
+  A4 v1 (A4-233) = +598.5 kg ; A3 (A3-239, c5_items_A3.csv, 50 partidas) = +810.6 kg ; diferencia +212.1 kg
+
+-- Conciliacion partida por partida: variacion sobre la base A4 v1 (+598,5 kg), kg --
+  partida / motivo                                                                                                     A3  A4 v2
+  BA3 25 m3/h 350 kPa 24 V (35) + valvulas/tuberia (6) = 41 en lugar de BA3 10 m3/h (18)  [HSC 7.7.5.1 leido: >= 25 m3/h; A4 ratifica]     23     23
+  Banco dedicado 2 x 12 V 150 Ah (84) + soporte y cables 70 mm2 (15)  [autonomia 27-32 min segun eta de bomba; decide Ana (a)/(b)/(c)]     99     99
+  Cargador/aislador 24 V 20 A + contactor 250 A (A3 no lo conto)                                                        0      4
+  Descarga DN65 propia de BA3 al espejo + 2 ramales DN65 de BA1/BA2 a la descarga de refrigeracion                     28     28
+  Credito: la descarga DN50 de achique de A4 v1 (9 kg) desaparece en el esquema de A3                                   0     -9
+  Aspiracion de refrigeracion con ruta real (3,64 m contra 3,0 m)                                                      17     15
+  Aspiracion de emergencia a la bomba de mar de cada motor (HSC 10.3.8)                                                 6      6
+  Marco y refuerzo de fondo de los 2 cajones de mar (interrumpen el longitudinal y 0,30; C3)                            8      8
+  Colector de incendio de cubierta: canaleta de proteccion (la tuberia es la misma de A4)                              15     15
+  Pasamamparos adicionales (A3 12; A4 recuenta 5)                                                                      12      5
+  Venteos DN65 en lugar de DN50                                                                                         4      4
+  TOTAL variacion sobre A4 v1                                                                                         212    198   (A3: 598,5 + 212 = 810.5 ~ 811 ; A4 v2: 598,5 + 198 = 796.5)
+  Posiciones: se adoptan las de A3 (c5_items_A3.csv) para las partidas reubicadas que A4 ratifica (BA1/BA2 PTO x 9,3; BA4+separador E2 babor x 2,2; bomba/manifold de aceite babor x 3,25; prefiltros x 5,32; colector de cubierta x 7,6 z 2,55; BA3+banco E1 x 1,7).
+
+  NETO CANONICO C5 v2 (sistemas, sin escape) = +810.6 (A3) + (-9 -7 -2 +4) = +796.6 kg   [A4 v1 +598.5 ; A3 +810.6] ; banda +-30 %: +558...+1036
+  + ESCAPE de gases (propuesta nueva, ausente en C0) = +200 kg  -> NETO C5 v2 con escape = +996.6 kg
+  Longitudes de tubo: A4 supuso 127 m en total (combustible 32, aceite 18, mangueras de mar 21, achique 34, incendio 22); A3 modelo 104 m (combustible 28,4, mar 25,9, achique 19,6, aceite 10,2, incendio 20,4). La holgura de ~23 m (~26 kg) NO se acredita: cubre los ramales no modelados (E1/E4/E5/E6), flexibles, bridas y repuestos (criterio simetrico al de A3 para el combustible: "A4 conservador, se conserva su masa").
+
+-- Efecto (margen absorbe, Delta fijo) --
+  solo C5 v2 con escape: dLCG -12.70 cm, dKG -0.19 cm, asiento -4.95 cm (+ proa) ; sin escape: dLCG -9.51, dKG -0.37
+  C4 v3.1 +1042 + C5 v2 +997 = +2039 kg = 55 % del margen de 3.73 t ; quedan 1.69 t = 6.8 % de la rosca sin margen (24.88 t; criterio interno 15 %, ya incumplido desde C4: decide Ana)
+  LCG 8.176 -> 8.099 m (-7.67 cm) ; KG 1.768 -> 1.796 m (+2.81 cm) ; asiento 9,9 -> 12.9 cm por popa (limite 17) ; TCG -2.76 cm
+  Si el margen NO absorbiera: dDelta +2039 kg (+5.93 %), dT +2.67 cm, dKG +2.56 cm ; autonomia [REF] 346 MN totales = 15.2 % de reserva sobre 300 MN

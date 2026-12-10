@@ -1,0 +1,50 @@
+== C5 ronda 2 (A4) parte 2: geometria (verificacion independiente de A3) ==
+
+-- 1. Cajon de mar: hueco bajo el piso (z 0,70) --
+  x 6.10 |y| 0.15: fondo del casco z 0.159 -> hueco 0.541 m
+  x 6.35 |y| 0.15: fondo del casco z 0.152 -> hueco 0.548 m
+  x 6.60 |y| 0.15: fondo del casco z 0.146 -> hueco 0.554 m
+  x 6.10 |y| 0.30: fondo del casco z 0.209 -> hueco 0.491 m
+  x 6.35 |y| 0.30: fondo del casco z 0.203 -> hueco 0.497 m
+  x 6.60 |y| 0.30: fondo del casco z 0.197 -> hueco 0.503 m
+  x 6.10 |y| 0.50: fondo del casco z 0.276 -> hueco 0.424 m
+  x 6.35 |y| 0.50: fondo del casco z 0.270 -> hueco 0.430 m
+  x 6.60 |y| 0.50: fondo del casco z 0.264 -> hueco 0.436 m
+  A4-228 decia >= 0,49 m (valia hasta |y| ~0,3); en |y| 0,50 el hueco es 0.43 m: A3 TIENE RAZON (0,43).
+  Consecuencia no vista por A3: cajon (0,31 m, z 0,27-0,58) + valvula de fondo DN100 con husillo vertical (cuerpo ~0,22 m con brida) = 0,53 m > hueco 0.43 m: la valvula NO entra encima del cajon. Solucion A4: valvula en linea con eje HORIZONTAL en la cara de proa del cajon (z centro 0,42; OD 0,22 -> 0,31-0,53 < 0,70), husillo vertical prolongado al piso (HSC 10.3.9). A3 debe redibujar VF_E/VF_B (caja x 6,60-6,82, z 0,31-0,53); la masa no cambia. El colador Y (STR) queda aguas abajo, sobre el piso.
+
+-- 2. E2: ancho libre de paso desde ESC_AUX2 / ESC_AUX hasta quedar a 0,45 m de cada equipo (rejilla 12,5 mm; obstaculos = arreglo + C5 de A3) --
+  Criterio: >= 0,60 m (mismo del mapa c06 de A3). Metodo propio de A4 (distancia al obstaculo >= w/2 y conectividad).
+  -> ESC_AUX (otra escala)                             : ancho libre 0.79 m OK
+  -> BA4 (bomba de membrana)                           : ancho libre 0.90 m OK
+  -> SEP (separador 15 ppm)                            : ancho libre 0.53 m < 0,60 !
+  -> BL (bomba de aceite)                              : ancho libre 1.26 m OK
+  -> MAN_L (manifold de aceite)                        : ancho libre 0.90 m OK
+  -> boca de hombre TF_B (x 3,6-4,0; y -1,87..-1,4)    : ancho libre 0.51 m < 0,60 !
+  -> boca de hombre TF_E                               : ancho libre 0.61 m OK
+  -> PF_B (prefiltro babor)                            : ancho libre 0.61 m OK
+  -> PF_E (prefiltro estribor)                         : ancho libre 0.61 m OK
+  -> BT (trasiego combustible)                         : ancho libre 0.61 m OK
+  -> TAB (tablero)                                     : ancho libre 1.25 m OK
+  -> BAT_E (baterias)                                  : ancho libre 1.09 m OK
+  -> BAT_B                                             : ancho libre 1.09 m OK
+  Contrapropuesta A4 (BL x 3,00-3,35, y -1,15..-0,78; MAN_L x 3,00-3,35, y -0,78..-0,50; el resto igual):
+    -> SEP (separador 15 ppm)                            : 0.66 m OK
+    -> boca de hombre TF_B (x 3,6-4,0; y -1,87..-1,4)    : 0.65 m OK
+    -> BA4 (bomba de membrana)                           : 0.95 m OK
+    -> BL (bomba de aceite)                              : 0.96 m OK
+    -> MAN_L (manifold de aceite)                        : 1.26 m OK
+  Posicion A4-229 original (x 4,8 centrada): cae sobre ESC_AUX (x 4,8-5,5, y +-0,35) y BAT (x 4,2-5,2): interseccion con ESC_AUX en y y x -> 0.35 m en x : A3 TIENE RAZON, la ubicacion de A4 no era viable.
+
+-- 3. E3: pasillo del colador (desde ESC_E3 hasta quedar a 0,45 m de la brida del reductor y del pasillo central) --
+  ESC_E3 -> brida del reductor E (x 6,5; y 0,55..1,65)  : ancho libre 0.63 m OK
+  ESC_E3 -> brida del reductor B                        : ancho libre 0.58 m < 0,60 !
+  ESC_E3 -> pasillo central a proa (x 7,4; y +-0,3)     : ancho libre 0.59 m < 0,60 !
+  Variante A4-228 (colador x 6,28-6,50, |y| 0,40-0,62): ESC_E3 -> brida del reductor E: 0.63 m
+
+-- 4. E1: acceso a BA3, banco y servos desde ESC_POP (x 0,9-1,5, y +-0,3) con BA3 + banco de A3 (x 1,45-1,95, y 0,34-0,80) --
+  ESC_POP -> servo E (x 0,3-1,3; y 0,85-1,65)        : ancho libre 0.89 m OK
+  ESC_POP -> servo B                                 : ancho libre 1.29 m OK
+  ESC_POP -> BA3 (x 1,45-1,95; y 0,34-0,80)          : ancho libre 1.25 m OK
+  ESC_POP -> BH1 / paso a E2 (x 2,0; y 0)            : ancho libre 1.39 m OK
+  Banco 99 kg en estante z 1,42-1,75 sobre BA3: fijacion estructural a varenga/cubierta, caja ventilada y con tapa (gases de recarga; Ord. 4-17 4.9) [nota para A3; masa del estante en los 15 kg de soporte].
