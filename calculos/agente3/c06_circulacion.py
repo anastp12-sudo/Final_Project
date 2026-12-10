@@ -322,7 +322,7 @@ def build_N2(rebatida=False):
     for e in J['equipos']:
         if e['esp'] in ('E1', 'E2') and e['id'] not in ('PANOL_E5',):
             L.add_obst(L.m_rect(e['x0'], e['x1'], e['y0'], e['y1']), e['id'], 'rect', (e['x0'], e['y0'], e['x1'] - e['x0'], e['y1'] - e['y0']), '#d6d6a0')
-    # A3-241 (C5, propuesta): componentes de sistemas auxiliares que emergen del piso (bombas, filtros, manifolds, colador, BA3/banco, separador); cajones de mar y valvulas de fondo quedan bajo el piso
+    # A3-241/243 (C5 v2, acordada con A4 salvo observacion de acceso): componentes de sistemas auxiliares que emergen del piso (bombas, filtros, manifolds, colador, BA3/banco, separador); cajones de mar y valvulas de fondo quedan bajo el piso
     for _k, _c in J.get('sistemas_c5', {}).get('componentes', {}).items():
         _b = _c['caja']
         if _k.startswith(('SC_', 'VF_', 'SEL_')) or _b[5] < 0.95 or _b[0] > 10.0: continue
@@ -778,6 +778,7 @@ def make_figures(accs, cab, deck):
 
 # ================================================================================ SALIDAS
 ACEPTADAS = {   # rutas sin solucion minima: se aceptan con justificacion y se propone alternativa (A3-96)
+    # A3-243 (C5 v2): NOTA, no es una ruta del mapa de planta: el escape humedo DN250 (|y| 1,25-1,55, z 1,80-2,10; 0,90 m sobre el piso de E2) pasa por ENCIMA del punto de trabajo de las bocas de hombre de TF (R6d: (3,8; +-1,55)) y del acceso a los prefiltros PF (x 5,2-5,5, |y| 1,9-2,3): el ancho en planta cumple (>= 0,60 m) pero la altura libre bajo el caño es 0,90 m (a gatas). Observacion abierta A3-243 (A4 decide: aceptar o correr el caño a |y| 2,30 sobre los TF)
     'R6c E3 cara EXTERIOR': 'cara exterior del motor contra el forro (piso 0,13-0,31 m): no es ruta necesaria (filtros, bomba de agua, correas y alternador estan al frente/interior); alternativa para la alumna: motor 0,3 m hacia crujia (pasillo 1,10 -> 0,50 m: peor) o aceptar atencion por 3 caras [NV: manual del fabricante, A4-60.1b]',
     'R11a S_LAT': 'con ESC_ALOJ abierta, desde las puertas laterales se llega al borde de la abertura por un cuello de esquina de 0,42-0,50 m (butaca P6/P7 contra el borde de la abertura; A3-100: el valor gobernante es la distancia esquina-esquina 0,41-0,42 m que mide A7 (0,418), no el rayo perpendicular a la ruta de A3 (0,50/0,47); se adopta 0,42 m: pasa de perfil, no con hombros 0,50); es una ruta de ocasion: se ingresa al alojamiento por S_POP/pasillo central (0,70 m) o de perfil sin equipo; alternativa para la alumna: chaflanar 0,20 m las esquinas de la tapa o correr ESC_ALOJ 0,15 m mas a proa (choca con la consola)',
     'R11c': 'ambas tapas abiertas a la vez dejan un cuello de esquina de 0,42 m (butaca P6/P7 contra el borde de la abertura): se PROHIBE con traba mutua (cada tapa cumple abierta sola: R11a/R11b); alternativa para la alumna: correr ESC_ALOJ >= 0,30 m a proa (choca con la consola x 12,2) o retrasar las filas 2',

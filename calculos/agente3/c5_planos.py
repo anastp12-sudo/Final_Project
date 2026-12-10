@@ -4,7 +4,7 @@ Cada plano: planta + perfil de E1-E3 (rutas REALES de c5_modelo.py, mismas que s
 (almacenamiento -> distribucion -> descargas, flechas de flujo), un color y un tipo de linea por servicio, lista de simbolos con caracteristicas
 (material, diametro, tipo de valvula, caudal, presion) y notas de instalacion.
 Simbologia: ISO 10628-2 / ISO 14617 SIMPLIFICADA [NV: simbologia de catedra no disponible]. Normas faltantes (Ord. 1/20, 3/05, 8/99, MARPOL, ABS Parte 4): [NV].
-Estado: PROPUESTA A3-232...241 (pendiente de ratificacion de A4).  Sin regresiones (R2 n/a).
+Estado: C5 v2 (A3-232...243 con A4-235...242): ACORDADA con A4, salvo la observacion abierta de acceso bajo el escape; decide Ana: opcion de BA3, colector de cubierta, altura de boca y silenciador del escape.  Sin regresiones (R2 n/a).
 Reproducir: cd calculos/agente3 && python3 c5_planos.py
 """
 import os, sys, math
@@ -18,7 +18,7 @@ W_, H_ = 34.0, 25.6
 SC = 1.30                      # unidades de lamina por metro de buque
 XP, YPC, ZP0 = 2.0 + 0.3 * SC, 17.7, 7.3     # origen de la planta (x=0), crujia de la planta, linea base del perfil
 NV = "[NV: simbologia de catedra no disponible]"
-FECHA = "2026-12-10"
+FECHA = "2026-12-10 (v2)"
 
 def P(x, y): return (XP + SC * x, YPC - SC * y)       # planta: proa a la derecha, estribor (y+) hacia abajo
 def Q(x, z): return (XP + SC * x, ZP0 + SC * z)       # perfil
@@ -113,16 +113,42 @@ def sim(L, tipo, pos, capa, tag, lado=1, vista="ambas", **kw):
         else: D.sim_valvula(L, c, capa, 0.08, tipo)
         L.text((c[0] + 0.0, c[1] + (0.17 if v == "planta" else -0.19)), tag, 0.12, "TEXTO", "center", "bottom" if v == "planta" else "top")
 
+def escape_dib(L):
+    """escape humedo DN250 (A4-240, A3-243): planta + perfil, mezclador, cuello de ganso z 2,90"""
+    for n in ("E", "B"):
+        t = M.PIPES["E_ESC_" + n]; pts = t["pts"]
+        L.poly([P(p[0], p[1]) for p in pts], "ESCAPE", False, ls="-", lw=3.2)
+        L.poly([Q(p[0], p[2]) for p in pts], "ESCAPE", False, ls="-", lw=3.2)
+        s = 1 if n == "E" else -1
+        sim(L, "bola", (6.50, s * 1.40, 2.02), "ESCAPE", f"MZ-{n}", vista="ambas")
+        sim(L, "retencion", (0.02, s * 1.40, 2.80), "ESCAPE", f"AR-{n}", vista="perfil")
+        D.sim_descarga(L, P(0.02, s * 1.40), "ESCAPE", 0.09)
+        flecha_pipe(L, "E_ESC_" + n, "ESCAPE", "planta", 0.40, inv=True)
+        L.text(P(3.3, s * 1.40 - s * 0.32), "ESCAPE HUMEDO DN250 " + n + " (DI 254, OD 0,30)", 0.11, "ESCAPE", "center")
+        L.line(P(7.0, s * 0.46), P(6.5, s * 1.40), "ESCAPE", "--", 1.2)
+    L.text(Q(1.0, 3.12), "cuello de ganso z 2,90 (boca x 0,02, |y| 1,40): 0,89 m sobre la flotacion final de averia (2,01)", 0.11, "ESCAPE")
+    L.text(Q(3.3, 1.55), "escape DN250: z 1,95 (pend. 0,01 a popa), tramo bajo ESC_MOT desmontable", 0.1, "ESCAPE")
+
+CANALETAS = [(2.30, 7.00, "zona de embarco de popa"), (10.15, 10.95, "puerta lateral S_LAT_E"), (9.35, 9.75, "subida de BA1/BA2")]
+def canaletas(L):
+    """canaletas/protecciones del colector de cubierta (A4-239; A3-243)"""
+    for x0, x1, txt in CANALETAS:
+        L.poly([P(x0, 2.28), P(x1, 2.28), P(x1, 2.62), P(x0, 2.62)], "INCE", True, lw=1.3, relleno="#f4b9b9")
+        L.poly([Q(x0, 2.46), Q(x1, 2.46), Q(x1, 2.70), Q(x0, 2.70)], "INCE", True, lw=1.3, relleno="#f4b9b9")
+    L.text(P(4.6, 2.00), "CAN-1: canaleta rasante con tapa y rampa\n(banda de embarco de popa x 2,3-7,0)", 0.1, "INCE", "center")
+    L.text(P(10.55, 3.05), "CAN-2: puerta S_LAT_E\n(umbral 0,484 m)", 0.1, "INCE", "center")
+    L.text(P(9.55, 1.95), "CAN-3: subida\nBA1/BA2", 0.1, "INCE", "center")
+
 def marco(L, titulo, n, sub):
     L.rect(0.3, 0.3, W_ - 0.3, H_ - 0.3, "TABLA", lw=2.0)
     L.text((0.7, H_ - 0.85), titulo, 0.42, "TEXTO", bold=True)
     L.text((0.7, H_ - 1.35), sub, 0.2, "TEXTO")
-    L.text((0.7, H_ - 1.7), "Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (propuesta A3-232...241; A4 ratifica) - " + FECHA, 0.15, "TEXTO")
+    L.text((0.7, H_ - 1.7), "Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v2: A3-232...243 / A4-235...242, acordada; escape = base de pesos, observacion de acceso abierta) - " + FECHA, 0.15, "TEXTO")
     L.text((0.7, H_ - 2.0), "Unidades: m, mm (DN = diametro nominal), kPa, m3/h. Ejes: x desde el espejo (+proa), y + estribor, z desde la linea base. Simbologia ISO 10628-2/14617 simplificada " + NV, 0.15, "TEXTO")
     # bloque de titulo
     L.rect(0.3, 0.3, W_ - 0.3, 1.5, "TABLA", lw=1.5)
     L.text((0.6, 1.0), f"PLANO C5-{n:02d}/04  {titulo}", 0.3, "TEXTO", bold=True)
-    L.text((0.6, 0.5), "Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: PROPUESTA hasta ratificacion de A4. Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.", 0.14, "TEXTO")
+    L.text((0.6, 0.5), "Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v2 acordada con A4 (ver decisiones A3-242/243). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.", 0.14, "TEXTO")
     # barra de escala
     x0 = W_ - 8.5
     L.line((x0, 0.75), (x0 + 5 * SC, 0.75), "TEXTO", lw=2.0)
@@ -171,7 +197,8 @@ def plano1():
         sim(L, "sensor", (3.0, s * 2.40, 1.50), "SENS", f"LT-{n}", vista="planta", t="L")
         D.sim_descarga(L, P(3.5, s * 1.95), "COMB_V", 0.07)
     sim(L, "bola", (4.63, 0.0, 2.20), "COMB_S", "VX-S", vista="ambas"); sim(L, "bola", (4.38, 0.0, 2.24), "COMB_R", "VX-R", vista="ambas")
-    sim(L, "bomba", (4.43, -1.58, 1.30), "COMB_S", "BT", vista="planta", m="E")
+    sim(L, "bomba", (4.43, -1.66, 1.30), "COMB_S", "BT", vista="planta", m="E")
+    escape_dib(L)
     L.text(P(3.5, 2.7), "boca de llenado\nz 2,935 (brazola 0,45)", 0.1, "COMB_V", "center"); L.text(P(4.4, 2.55), "venteo DN65\nz 3,077", 0.1, "COMB_V", "left")
     L.text(Q(3.0, 3.25), "LLENADO DN50 x2 (A3-134)  x 3,50  |y| 1,95", 0.12, "COMB_V"); L.text(Q(4.5, 3.25), "VENTEO DN65 x2  x 4,20  |y| 1,95", 0.12, "COMB_V")
     L.text(P(6.5, 2.5), "F_S2/F_R: pasamamparos BH2 DN20 (4)", 0.11, "COMB_S"); L.text(P(6.3, -2.2), "flexibles aprobados 1,0 m x 4 al motor", 0.11, "COMB_S")
@@ -222,6 +249,7 @@ def plano1():
         "3. Ninguna tuberia de combustible pasa sobre baterias ni tableros: los cruces F_X (z 2,20-2,24) pasan por el techo de E2 sobre el pasillo; separacion minima entre tuberias 0,015 m; apoyos cada 0,8 m con abrazaderas aislantes (dielectricas) de Al.",
         "4. Pasamamparos BH2: 4 x DN20 (suministro/retorno por banda), con manguito y brida de cierre; ninguna toma en el fondo; no hay tuberias de combustible en el espacio de la sentina.",
         "5. Bandeja de goteo bajo prefiltros y valvulas; piso de E2 sin conexiones de rebose a sentina; alimentacion cruzada prolongada PROHIBIDA (aumenta 3,4 K el tanque con 2 motores: A3-233).",
+        "6b. ESCAPE DN250 (magenta, ver C5-02): cruza E2 a |y| 1,40, z 1,80-2,10; F_T corrido a |y| 1,66 (holgura 0,10 m); F_X_S/F_X_R pasan por encima a 0,04 / 0,09 m; el tramo caliente inicial (500 C, aislado) queda a ~0,45 m de F_S2/F_R: escudo termico [NV: guia D16]. Observacion abierta: altura libre bajo el caño 0,90 m.",
         "6. Elevadora 24 V PREVISTA (masa contada): se instala si la ficha del D16 pide depresion < 0,3 bar (calculada 0,20-0,35 bar) [NV: ficha].",
         "7. Llenado/venteo: posiciones de C1 (A3-134): x 3,50 / 4,20, |y| 1,95; venteo DN65 propuesto (A3-234) para bajar la contrapresion de rebose a 13,2 kPa (DN50: 18,5 kPa); C3 debe confirmar la presion de prueba.",
         "8. Normas: HSC Code 2000 7.5 y 10 (leido); Ord. 4-17 PNA 4.7-4.9 (leida); Ord. 1/20, 3/05, 8/99 [NV]; ISO 7840 / 10088 [NV]. Posicion de tomas y dp admisible del D16: [NV]."], ancho=19.5)
@@ -231,21 +259,22 @@ def plano1():
 def plano2():
     L = Lamina("C5-02 refrigeracion", W_, H_); marco(L, "REFRIGERACION", 2, "Agua de mar: cajon de mar - valvula de fondo - colador - bomba del motor - motor/ZF - bucle - descarga por el espejo; circuito cerrado glicol")
     casco(L, ""); equipo_base(L, ("ME_E", "ME_B", "TF_E", "TF_B", "TAB", "BAT_E", "BAT_B", "SERVO_E", "SERVO_B", "TAC_L", "TAC_S", "TSL"))
-    comp_box(L, ("SC_E", "SC_B", "VF_E", "VF_B", "STR_E", "STR_B"), "REFR_A", {"SC_E": "SC-E", "SC_B": "SC-B", "VF_E": "", "VF_B": "", "STR_E": "ST-E", "STR_B": "ST-B"})
+    comp_box(L, ("SC_E", "SC_B", "VF_E", "VF_B", "STR_E", "STR_B"), "REFR_A", {"SC_E": "SC-E", "SC_B": "SC-B", "VF_E": "VF", "VF_B": "VF", "STR_E": "ST-E", "STR_B": "ST-B"})
     for n in ("E", "B"):
         tubo(L, "R_A_" + n, "REFR_A", "-", 2.2); tubo(L, "R_D_" + n, "REFR_D", "--", 2.2); tubo(L, "R_S_" + n, "REFR_C", ":", 1.5)
         flecha_pipe(L, "R_A_" + n, "REFR_A", "perfil", 0.65); flecha_pipe(L, "R_D_" + n, "REFR_D", "planta", 0.35); flecha_pipe(L, "R_D_" + n, "REFR_D", "perfil", 0.75)
     for s, n in ((1, "E"), (-1, "B")):
         sim(L, "cajon", (6.35, s * 0.32, 0.45), "REFR_A", f"SC-{n}", vista="perfil")
-        sim(L, "fondo", (6.35, s * 0.32, 0.70), "REFR_A", f"VF-{n}", vista="ambas")
+        sim(L, "fondo", (6.71, s * 0.33, 0.42), "REFR_A", f"VF-{n}", vista="ambas")
         sim(L, "bomba", (9.15, s * 0.60, 0.85), "REFR_A", f"BM-{n}", vista="ambas", m="P")
         sim(L, "retencion", (0.30, s * 0.46, 1.77), "REFR_D", f"NRV-{n}", vista="ambas")
         sim(L, "descarga", (0.0, s * 0.46, 1.75), "REFR_D", f"D-{n}", vista="planta")
         sim(L, "bola", (5.8, s * 0.80, 1.30), "REFR_C", f"VS-{n}", vista="planta")
-        L.text(P(7.2, s * 0.52 - s * 0.2), "bucle z 2,20", 0.1, "REFR_D", "center")
+        L.text(P(7.2, s * 0.52 - s * 0.2), "bucle z 2,00", 0.1, "REFR_D", "center")
+    escape_dib(L)
     sim(L, "retencion", (0.60, 0.75, 1.92), "ACHI", "NRV-3", vista="ambas"); sim(L, "descarga", (0.0, 0.75, 1.90), "ACHI", "D3 (BA3)", vista="planta")
     L.text(P(0.3, 1.25), "espejo: 3 pasacascos x 0\n(2 DN100 + 1 DN65 BA3)", 0.11, "REFR_D")
-    L.text(P(6.0, -1.15), "caja de mar\nx 6,10-6,60\n|y| 0,15-0,50", 0.1, "REFR_A", "center")
+    L.text(P(6.0, -1.15), "caja de mar x 6,10-6,60, |y| 0,15-0,50\nVF EN LINEA x 6,60-6,82 (z 0,31-0,53)", 0.1, "REFR_A", "center")
     # esquema funcional
     xs0 = 22.0
     L.text((xs0, 24.1), "ESQUEMA FUNCIONAL - REFRIGERACION (por motor)", 0.2, "TEXTO", bold=True)
@@ -262,7 +291,7 @@ def plano2():
     L.text((xs0 + 5.6, 20.5), "375 kW al mar por motor [EST +-25 %]", 0.09, "TEXTO")
     L.line((xs0 + 7.7, 21.6), (xs0 + 8.4, 21.6), "REFR_D", "--", 2.2); L.arrow((xs0 + 7.8, 21.6), (xs0 + 8.3, 21.6), "REFR_D", 0.14, 1.6)
     L.line((xs0 + 8.4, 21.6), (xs0 + 8.4, 23.1), "REFR_D", "--", 2.2); L.line((xs0 + 8.4, 23.1), (xs0 + 9.5, 23.1), "REFR_D", "--", 2.2)
-    L.text((xs0 + 8.5, 23.2), "bucle z 2,20 (> flotacion 1,23 m)", 0.1, "TEXTO")
+    L.text((xs0 + 8.5, 23.2), "bucle z 2,00 (> flotacion 1,02 m; cielo 0,25 m)", 0.1, "TEXTO")
     L.line((xs0 + 9.5, 23.1), (xs0 + 9.5, 22.3), "REFR_D", "--", 2.2); D.sim_valvula(L, (xs0 + 9.5, 21.9), "retencion", 0.09, rot=-math.pi / 2)
     L.text((xs0 + 8.1, 21.85), "NRV positiva", 0.1, "TEXTO"); L.arrow((xs0 + 9.5, 21.7), (xs0 + 9.5, 21.2), "REFR_D", 0.14, 1.6); D.sim_descarga(L, (xs0 + 9.5, 21.0), "REFR_D", 0.11); L.text((xs0 + 8.6, 20.55), "descarga por el espejo (D, z 1,75)", 0.1, "TEXTO")
     # sello de eje
@@ -271,27 +300,29 @@ def plano2():
     # achique que se une
     L.text((xs0 + 0.1, 19.9), "ACHIQUE BA1/BA2 (PTO del motor) descarga DN65 a esta descarga, aguas abajo del bucle (76,5 m3/h: 2,60 m/s)", 0.1, "ACHI")
     L.line((xs0 + 8.9, 19.8), (xs0 + 9.5, 19.8), "ACHI", "--", 1.5)
-    L.text((xs0 + 0.1, 19.2), "Lazos: 2 circuitos independientes (E y B). Mangueras DI 102: aspiracion 3,74 m, descarga 7,5 m, v 1,75 m/s", 0.1, "TEXTO")
-    leyenda_lineas(L, xs0, 18.6, [("REFR_A", "-", 2.2, "aspiracion agua de mar (manguera DI 102 + tubo Al)"), ("REFR_D", "--", 2.2, "descarga (Al Ø114x4 + mangueras)"), ("REFR_C", ":", 1.5, "derivacion DN12 a sellos de eje (CuNi Ø16x1)"), ("ACHI", "--", 1.5, "union de la descarga de achique (DN65)")])
+    L.text((xs0 + 0.1, 19.2), "Lazos: 2 circuitos independientes (E y B). Mangueras DI 102: aspiracion 4,9 m (VF en linea), descarga 7,3 m, v 1,75 m/s", 0.1, "TEXTO")
+    L.line((xs0 + 6.0, 21.2), (xs0 + 6.0, 19.9), "ESCAPE", "--", 1.4); L.text((xs0 + 6.1, 19.6), "inyeccion DN50 15-20 m3/h al codo-mezclador del escape (DN250 humedo)", 0.09, "ESCAPE")
+    leyenda_lineas(L, xs0, 18.6, [("REFR_A", "-", 2.2, "aspiracion agua de mar (manguera DI 102 + tubo Al)"), ("REFR_D", "--", 2.2, "descarga (Al Ø114x4 + mangueras)"), ("REFR_C", ":", 1.5, "derivacion DN12 a sellos de eje (CuNi Ø16x1)"), ("ACHI", "--", 1.5, "union de la descarga de achique (DN65)"), ("ESCAPE", "-", 3.2, "escape humedo DN250 (inyeccion DN50 desde R_D)")])
     f = [["SC-E/B", "cajon de mar x2, rejilla 230x230 (50 % libre,\nv 0,54 m/s), anodos, marco de fondo", "Al 5083", "230x230", "--", "51,5 m3/h", "dp reja < 1 kPa"],
-         ["VF-E/B", "valvula de fondo con vastago prolongado\nal piso e indicador (HSC 10.3.9)", "bronce naval", "100", "bola/mariposa\n(a bridas)", "51,5 m3/h", "PN 10"],
+         ["VF-E/B", "valvula de fondo EN LINEA (eje horizontal, cara de\nproa del cajon, x 6,60-6,82), vastago al piso (10.3.9)", "bronce naval", "100", "bola/mariposa\n(a bridas)", "51,5 m3/h", "PN 10"],
          ["ST-E/B", "colador Y de cesto, sobre el piso\n(cuerpo compacto 0,24x0,15 [EST])", "bronce", "100", "--", "51,5 m3/h", "dp 2 kPa"],
-         ["R_A", "aspiracion: manguera reforzada DI 102\n+ tubo (L 3,74 m, 0,91 m c.a.)", "EPDM trenzado\n+ Al", "114 (DI 102)", "--", "v 1,75 m/s", "ISO 15540/15541 [NV]"],
+         ["R_A", "aspiracion: manguera reforzada DI 102\n+ tubo (L 4,9 m con VF en linea, ~0,95 m c.a.)", "EPDM trenzado\n+ Al", "114 (DI 102)", "--", "v 1,75 m/s", "ISO 15540/15541 [NV]"],
          ["BM-E/B", "bomba de agua de mar del motor\n(inyeccion de achique de emergencia)", "(motor)", "100", "--", "51,5 m3/h", "[NV: ficha D16]"],
-         ["R_D", "descarga: tubo Al + mangueras,\nbucle z 2,20 (L 7,5 m, 0,92 m c.a.)", "Al Ø114x4", "114", "tramo\ndesmontable", "51,5 m3/h", "--"],
+         ["R_D", "descarga: tubo Al + mangueras,\napice z 2,00 (L 7,3 m, 0,92 m c.a.)", "Al Ø114x4", "114", "tramo\ndesmontable", "51,5 m3/h", "--"],
          ["NRV-E/B", "valvula de retencion de cierre positivo\n+ chapaleta + pasacasco al espejo", "bronce", "100", "retencion\ncierre positivo", "51,5-76,5 m3/h", "PN 10"],
          ["VS-E/B", "derivacion DN12 a sello de eje\n(agua limpia de refrigeracion)", "CuNi Ø16x1", "12", "bola", "[EST]", "--"],
          ["GLICOL", "circuito cerrado 50 % (2 x 60 L [EST])\nintercambiador + enfriador ZF", "(motor)", "--", "--", "--", "[NV: ficha]"],
-         ["D", "3 pasacascos en el espejo (z 1,75-1,90,\n0,74-0,89 m sobre la flotacion)", "bronce", "100/100/65", "--", "--", "--"]]
+         ["D", "3 pasacascos en el espejo (z 1,75-1,90,\n0,74-0,89 m sobre la flotacion)", "bronce", "100/100/65", "--", "--", "--"],
+         ["ESC-E/B", "escape humedo, 1 linea por motor: codo-mezclador,\nBH2/BH1 con pasamuros de camisa, riser x 0,15,\ncuello de ganso z 2,90 con antirretorno", "silicona reforzada /\ninox 316L fino", "250 (DI 254)", "antirretorno", "0,94 kg/s gas +\n15-20 m3/h agua", "2 kPa plena carga;\n<= ~10 ralenti [NV]"]]
     tabla_simbolos(L, xs0 - 0.2, 12.4, f, colw=(1.0, 3.6, 1.6, 1.2, 1.3, 1.3, 1.5))
     notas(L, 0.7, 6.4, [
-        "1. Cada motor con su cajon de mar propio, valvula de fondo con vastago al piso (accionable desde el pasillo) y colador por encima del piso para limpieza; no hay tomas ni descargas en fondo/costado a proa del espejo en x 0-3,0 (tuneles de helice): las descargas salen por el espejo, 0,74-0,89 m sobre la flotacion (no inyectan aire ni agua al flujo de las helices).",
+        "1. Cada motor con su cajon de mar propio, valvula de fondo EN LINEA con vastago al piso (accionable desde el pasillo; no entra sobre el cajon: hueco 0,43 m en |y| 0,50) y colador por encima del piso para limpieza; no hay tomas ni descargas en fondo/costado a proa del espejo en x 0-3,0 (tuneles de helice): las descargas salen por el espejo, 0,74-0,89 m sobre la flotacion (no inyectan aire ni agua al flujo de las helices).",
         "2. El cajon de mar interrumpe el longitudinal de fondo y 0,30 en x 6,10-6,60: marco de cajon soldado + refuerzo local (C3, +8 kg [EST]).",
-        "3. Mangueras de refrigeracion de DI 102 reforzadas, resistentes al fuego en E3 [ISO 15540/15541: NV]; abrazaderas dobles inox; apoyos cada 0,5 m; el bucle de descarga a z 2,20 (holgura al cielo 0,05 m) es un TRAMO DESMONTABLE BRIDADO que se retira para izar el motor por ESC_MOT.",
+        "3. Mangueras de refrigeracion de DI 102 reforzadas, resistentes al fuego en E3 [ISO 15540/15541: NV]; abrazaderas dobles inox; apoyos cada 0,5 m; el bucle de descarga con apice a z 2,00 (1,02 m sobre la flotacion; holgura al cielo 0,25 m) es un TRAMO DESMONTABLE BRIDADO que se retira para izar el motor por ESC_MOT.",
         "4. Union de descargas de achique (BA1/BA2) y refrigeracion aguas abajo del bucle: la bomba de achique solo trabaja con su motor en marcha; la retencion del ramal DN65 evita retorno hacia la sentina.",
         "5. Aislacion dielectrica entre tuberia de Al, bronce y acero; anodos en cajones; Al 5083 con abrazaderas aisladas. Conexiones de entrada de aire/gases en el bucle: sifon (anti-sifon) por encima de la flotacion maxima de escora.",
-        "6. Escape de gases: NO esta definido en C0/C1 (E3_ESCAPE_GASES = FALTA); la refrigeracion de un escape humedo (si se adopta) agregaria una inyeccion en esta descarga: pendiente de A4/A5.",
-        "7. K8: los 3 pasacascos del espejo no inundan antes de 40 grados (peor margen +35,2 grados en C3, c5_232_k1k9.txt); NRV de cierre positivo en cada uno.",
+        "6. ESCAPE DE GASES HUMEDO (A4-240, base de pesos +200 kg [EST +-35 %]): 1 linea DN250 por motor a |y| 1,40, z 1,95 (pend. 0,01 a popa), BH2/BH1 con pasamuros de camisa, riser en x 0,15 y cuello de ganso con antirretorno z 2,90 (0,89 m sobre la flotacion final de averia 2,01 m); inyeccion DN50 de 15-20 m3/h desde la descarga R_D; contrapresion ~2 kPa a plena carga y <= ~10 kPa a ralenti con el riser lleno [EST +-40 %; limite del D16 NV]. Decide Ana: altura de boca y silenciador (+40 kg por linea [NV]). Observacion abierta: bajo el caño, a 0,90 m del piso, quedan las bocas de hombre de TF y los prefiltros.",
+        "7. K8: los 3 pasacascos del espejo no inundan antes de 40 grados (peor margen +33,8 grados en C1 incluyendo la boca del escape, c5_242_k1k9.txt); NRV de cierre positivo en cada uno.",
         "8. Datos del D16 MH / ZF 2050 A (calor, caudal de bomba, conexiones): [NV: ficha del fabricante]; Ord. 1/20 y 3/05 [NV]."], ancho=19.5)
     L.save(os.path.join(OUT, "C5_02_refrigeracion"))
 
@@ -302,9 +333,9 @@ def plano3():
     comp_box(L, ("BL", "MAN_L"), "LUB", {"BL": "BL", "MAN_L": "MAN-L"})
     for k, (c, ls, lw) in {"L_B": ("LUB", "-", 2.0), "L_X": ("LUB", "--", 2.0), "L_TS": ("LUB", ":", 1.8), "L_TL": ("LUB", "-.", 1.8)}.items(): tubo(L, k, c, ls, lw)
     for k in ("L_B", "L_X"): flecha_pipe(L, k, "LUB", "planta", 0.8); flecha_pipe(L, k, "LUB", "planta", 0.8, inv=True)
-    sim(L, "bomba", (3.02, -0.97, 1.30), "LUB", "BL 24 V", vista="ambas", m="E")
+    sim(L, "bomba", (3.17, -0.97, 1.12), "LUB", "BL 24 V", vista="ambas", m="E")
     for i, p in enumerate([(3.28, -0.97, 1.30), (3.34, -0.97, 1.30), (3.40, -0.97, 1.30), (3.46, -0.97, 1.30)]): pass
-    for k, (tag, pos) in enumerate([("V1", (3.5, -0.97, 1.5)), ("V2", (3.5, -0.2, 2.2)), ("V3", (3.5, 0.97, 1.9)), ("V4", (3.5, 0.8, 1.6)), ("V5", (3.5, -0.97, 1.15))]):
+    for k, (tag, pos) in enumerate([("V1", (3.18, -0.64, 1.46)), ("V2", (3.18, -0.64, 2.0)), ("V3", (3.5, 0.97, 1.9)), ("V4", (3.5, 0.8, 1.6)), ("V5", (3.45, -0.80, 1.10))]):
         sim(L, "bola", pos, "LUB", tag, vista="ambas")
     for s, n in ((1, "E"), (-1, "B")):
         sim(L, "bola", (5.0, s * 0.97, 1.62), "LUB", f"VD-{n}", vista="planta"); sim(L, "sensor", (7.6, s * 1.45, 1.1), "SENS", f"PT-{n}", vista="planta", t="P")
@@ -330,8 +361,8 @@ def plano3():
     L.text((xs0, 17.5), "CONEXION A TIERRA (descarga de aceite usado/sentinas a instalacion de recepcion: MARPOL / Ord. 8/99 [NV: textos no disponibles]):", 0.1, "LUB")
     D.sim_descarga(L, (xs0 + 0.2, 17.0), "LUB", 0.08); L.text((xs0 + 0.5, 16.9), "brida normalizada a cubierta (estribor), bomba manual del pique", 0.1, "TEXTO")
     leyenda_lineas(L, xs0, 16.1, [("LUB", "-", 2.0, "L_B: manifold -> motor B / reductor (reversible)"), ("LUB", "--", 2.0, "L_X: manifold -> motor E (cruce z 2,20)"), ("LUB", ":", 1.8, "L_TS: a TAC-S (aceite usado)"), ("LUB", "-.", 1.8, "L_TL: desde TAC-L (aceite limpio)")])
-    f = [["BL", "bomba de trasiego reversible 24 V\n10 L/min + bomba manual (E2 babor)", "bronce/fund.", "15", "autocebante", "0,6 m3/h", "<= 300 kPa"],
-         ["MAN-L", "manifold de aceite, 5 valvulas de bola\nx 3,25-3,50, y -0,78...-1,15", "inox 316L", "15", "bola 1/4 v.", "--", "PN 10"],
+    f = [["BL", "bomba de trasiego reversible 24 V 10 L/min\n+ bomba manual (E2 babor, x 3,00-3,35)", "bronce/fund.", "15", "autocebante", "0,6 m3/h", "<= 300 kPa"],
+         ["MAN-L", "manifold de aceite, 5 valvulas de bola\nx 3,00-3,35, y -0,78...-0,50", "inox 316L", "15", "bola 1/4 v.", "--", "PN 10"],
          ["V1-V5", "bola: B / cruce / E / usado / limpio\n(rotuladas, enclavadas)", "inox 316L", "15", "bola", "--", "PN 10"],
          ["L_B, L_X", "lineas de recambio carter/reductor\n(18 m de tubo Ø20x2 + aceite)", "inox 316L Ø20x2", "15", "--", "v 0,1-0,5 m/s", "--"],
          ["TAC-L/S", "tanques aceite limpio (118 L utiles) y\nusado (sucio), venteo a cubierta", "Al 5083", "--", "--", "--", "sondeo + LT"],
@@ -341,9 +372,9 @@ def plano3():
          ["CONEX", "conexion de descarga a tierra + bomba\nmanual del pique", "inox 316L", "40 [EST]", "bola", "--", "MARPOL [NV]"]]
     tabla_simbolos(L, xs0 - 0.2, 12.4, f, colw=(1.0, 3.6, 1.7, 1.0, 1.3, 1.3, 1.5))
     notas(L, 0.7, 6.4, [
-        "1. Bomba y manifold a babor de E2 (x 2,85-3,50, y -0,78...-1,15): A4 los habia ubicado en x 4,8 sobre las baterias y la escotilla ESC_AUX; TAB esta a estribor. Los tanques TAC-L (babor) y TAC-S (estribor) quedan a x 3,55-4,15: la linea de aceite limpio es corta (<= 1,0 m).",
+        "1. Bomba (x 3,00-3,35, y -1,15...-0,78) y manifold (x 3,00-3,35, y -0,78...-0,50) a babor de E2, corridos desde x 2,85-3,50 por A4-237: acceso a la boca de hombre de TF_B y al separador 0,64-0,70 m (c06 R6d). A4 los habia ubicado en x 4,8 sobre las baterias y la escotilla ESC_AUX; TAB esta a estribor. Los tanques TAC-L (babor) y TAC-S (estribor) quedan a x 3,55-4,15: la linea de aceite limpio es corta (<= 1,0 m).",
         "2. Los motores y reductores llevan su lubricacion propia (bomba y filtros del motor, [NV: ficha]); este sistema solo hace RECAMBIO y TRASIEGO en puerto. Volumenes: carter 50 + 8 L, ZF 20 L, un recambio completo = 70 L = 59 % de la reserva limpia (118 L); con filtros 78 L = 66 % del tanque sucio [EST].",
-        "3. Tuberias de aceite: inox 316L Ø20x2, cruce a estribor por el techo de E2 (z 2,20) sobre el pasillo y las dos lineas de combustible (separacion >= 0,015 m); ninguna linea de aceite sobre baterias ni tableros (HSC 10.2.3: aceite bajo la cabina: interpretacion pendiente, [EST]).",
+        "3. Tuberias de aceite (11 m reales; A4 asumio 18 m): inox 316L Ø20x2, cruce a estribor por el techo de E2 (z 2,20, holgura al cielo 0,13 m) sobre el pasillo y las dos lineas de combustible (separacion >= 0,015 m); ninguna linea de aceite sobre baterias ni tableros (HSC 10.2.3: aceite bajo la cabina: interpretacion pendiente, [EST]).",
         "4. Todas las valvulas del manifold con letrero fijo (V1-V5) y bandeja de goteo; el aceite usado se trasiega al tanque sucio y a tierra: nunca a sentina (MARPOL [NV]).",
         "5. Pasamamparos BH2: 2 x DN15 (L_B, L_X) con manguito; flexibles de vaciado con valvula/tapon en motores y reductores.",
         "6. Las posiciones de los puntos de vaciado, de la PTO y de los sensores en D16/ZF son [NV: ficha del fabricante]; Ord. 1/20, 3/05, 8/99 y MARPOL: [NV]."], ancho=19.5)
@@ -368,12 +399,13 @@ def plano4():
     sim(L, "3vias", (9.55, 1.0, 1.5), "INCE", "VA", vista="perfil")
     sim(L, "bola", (9.55, 2.45, 2.7), "INCE", "VA-1", vista="ambas")
     for tag, (x, y) in (("H1", (5.9, 1.9)), ("H2", (13.4, 1.9)), ("H3", (1.8, -1.95))): sim(L, "hidrante", (x, y, 2.65), "INCE", tag, vista="ambas")
+    canaletas(L)
     sim(L, "retencion", (0.60, 0.75, 1.92), "ACHI", "NRV-3", vista="ambas"); sim(L, "descarga", (0.0, 0.75, 1.90), "ACHI", "D3", vista="planta")
     sim(L, "retencion", (6.4, 0.46, 1.9), "ACHI", "NRV-A", vista="planta")
     sim(L, "cajon", (5.75, 0.0, 0.2), "ACHI", "TSL/pique E3", vista="perfil")
     for s, n in ((1, "E"), (-1, "B")): sim(L, "sensor", (7.5, s * 0.2, 0.9), "SENS", f"LS-{n}", vista="planta", t="S")
     L.text(P(10.6, 3.0), "CO2 (C4): cofre en cubierta de popa (x 4,3-5,1; y -2,35...-2,85), no en el espacio protegido", 0.1, "INCE")
-    L.text(P(7.0, 3.35), "colector de incendio DN65 sobre cubierta, y 2,45, z 2,60 (x 2,3 -> 13,4)", 0.12, "INCE")
+    L.text(P(7.0, 3.35), "colector de incendio DN65 sobre cubierta, y 2,45, z 2,60 (x 2,3 -> 13,4); I_BA3E/B bajo cubierta a z 2,25", 0.12, "INCE")
     # esquema funcional
     xs0 = 22.0
     L.text((xs0, 24.1), "ESQUEMA FUNCIONAL - ACHIQUE E INCENDIO (A3-238/239/240)", 0.2, "TEXTO", bold=True)
@@ -417,11 +449,11 @@ def plano4():
     notas(L, 0.7, 6.4, [
         "1. HSC 10.3.6: colector d = 25 + 1,68 sqrt(L (B+D)) = 46,6 mm -> DN50; con 25 m3/h el DN50 llega a 3,54 m/s y la bomba autocebante se autolimita a ~20 m3/h (>= 14,1 m3/h exigidos, 10.3.5): cumple; por la aspiracion DN65 de emergencia da 25 m3/h.",
         "2. HSC 10.3.8: la aspiracion de emergencia se conecta a la mayor bomba de accionamiento a motor que NO sea de achique: bomba de agua de mar de cada motor (valvula de inyeccion + antirretorno + DN65) [NV: aceptacion del fabricante del motor]. BA1/BA2 en E3 y BA3 en E1: fuentes independientes (HSC 7.7.5.1/.2).",
-        "3. HSC 7.7.5.3: valvulas aisladoras fuera de E3 (VA-1 sobre cubierta): con fuego en E3, BA3 alimenta H1, H2 y H3 sin pasar por E3 (H3 por ramal propio). Colector DN65 de cubierta con apoyos cada 1,0 m, canaleta protegida donde cruza la puerta S_LAT_E, drenaje a cubierta.",
+        "3. HSC 7.7.5.3: valvulas aisladoras fuera de E3 (VA-1 sobre cubierta): con fuego en E3, BA3 alimenta H1, H2 y H3 sin pasar por E3 (H3 por ramal propio). Colector DN65 de cubierta con apoyos cada 1,0 m, canaletas rasantes con tapa y rampa (CAN-1 banda de embarco de popa x 2,3-7,0; CAN-2 puerta S_LAT_E x 10,15-10,95, umbral 0,484 m; CAN-3 subida de BA1/BA2), drenaje a cubierta (+15 kg). I_BA3E/I_BA3B subidos a z 2,25 para dejar paso al escape DN250 (0,11 m sobre su cara superior).",
         "4. Cada descarga al espejo con retencion de cierre positivo; B_D de achique une a la descarga de refrigeracion aguas abajo del bucle (v 2,60 m/s con 76,5 m3/h); BA3 DN65 propio (|y| 0,75, z 1,90): 3 pasacascos en el espejo (2 x DN100 + 1 x DN65).",
         "5. Sentinas: BA4 aspira los ramales E1/E2/E3 y descarga por el separador de 15 ppm a TSL; flotadores de sentina en E1-E3 con alarma en timonera; conexion a tierra de aceite/sentinas: MARPOL / Ord. 8/99 [NV].",
         "6. Lastre: NO APLICA (HSC 10.4); la compensacion de escora se hace por consumo alternado de combustible (A3-239).",
-        "7. Fuentes: HSC Code 2000 7.7.5, 10.2, 10.3, 10.4, 10.10 (leido); Ord. 5/03 Ap. I 1.3.13 (leida por A4); Ord. 3/05 [NV]; ABS HSC Parte 4 [NV]. Pesos C5 propuestos +811 kg (A4 +599): ver c5_232_revision.txt."], ancho=19.5)
+        "7. Fuentes: HSC Code 2000 7.7.5, 10.2, 10.3, 10.4, 10.10 (leido); Ord. 5/03 Ap. I 1.3.13 (leida por A4); Ord. 3/05 [NV]; ABS HSC Parte 4 [NV]. Pesos C5 canonicos v2 +797 kg sin escape (+200 kg escape): ver c5_242_revision.txt."], ancho=19.5)
     L.save(os.path.join(OUT, "C5_04_achique_lastre_incendio"))
 
 if __name__ == "__main__":

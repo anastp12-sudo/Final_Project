@@ -114,3 +114,16 @@ Cifras: neto C5 +811 kg (A4 +599); acumulado C4+C5 +1 853 kg = 50 % del margen (
 - **C3 (no se rehace, solo listado):** presión de prueba del tanque contra rebose por DN65 (13,2 kPa); interrupción del longitudinal y 0,30 y marco de los cajones de mar (+8 kg); apoyos y subida del colector de cubierta; pasamamparos (BH1 4, BH2 10, BH3 1); parche de ESC_MOT contra el tramo desmontable del bucle de descarga; BA3 + banco en E1 (+140 kg).
 - **C4:** el sistema contra incendio de C4-15 (motobombas + 3 hidrantes, 0,110 t) se reemplaza por el de C5 (BA3 25 m³/h, colector de cubierta, VA-1, H1/H2/H3); CO₂ sin cambio.
 - **Decisiones para Ana:** opción de BA3 (eléctrica con banco / diésel / baterías de arranque); colector de incendio en cubierta; escape de gases; criterio del margen 15 % ya incumplido.
+
+
+### 9b. Cierre C5 ronda 2 aplicado (A3-242…244, 2026-12-10; ratificado con A4-235…242; observación de acceso bajo el escape abierta)
+Neto C5 **+797 kg sin escape + 200 kg de escape = +997 kg** (canónico A4 v2); acumulado C4+C5 +2 039 kg = 55 % del margen (quedan 1,69 t = 6,8 %); C1 LCG 8,099, KG 1,796, GMc 2,907, asiento 12,9 cm por popa; K1–K9 sin incumplimientos (K8 +33,8°; mín. GMc E3-C5 2,447).
+| Archivo | Qué cambió |
+|---|---|
+| `calculos/agente3/c5_modelo.py` | VF en línea (x 6,60–6,82, z 0,31–0,53); R_A 4,9 m; ápice R_D z 2,00; BL/MAN_L x 3,00–3,35; I_BA3 z 2,25; F_T |y| 1,66; escape DN250 `E_ESC_E/B` (34 tuberías) |
+| `calculos/agente3/c5_242_revision.py`, `c5_242_k1k9.py` | revisión independiente (escape, contrapresión, interferencias, pesos v2) y K1–K9 |
+| `calculos/agente3/c04_arreglo.py` | pesos v2; `sistemas_c5.escape`, ápice, VF; 5 verificaciones C5 (122 filas) |
+| `calculos/agente3/c06_circulacion.py` | obstáculos nuevos; R6d 0,64/0,70, R6c 0,65, R6e 0,62/0,70; nota de acceso bajo el escape |
+| `calculos/agente3/c04_valores_finales.py` | fuente `c5_242_k1k9.txt`; fila «Cierre C5 v2» |
+| `calculos/agente3/c5_planos.py`, `c5_dib.py`, `salida_c5/` | 4 planos regenerados (escape, VF, ápice, BL/MAN_L, canaletas); `v1_respaldo/` con la versión anterior; `c5_232_revision.py` queda como v1 (NO re-ejecutar) |
+**A5 debe refrescar:** `arreglo_general.json`, `verificaciones_c04.csv` (122 filas), `valores_finales_C0.md`, `circulacion_c06*`, `croquis_arreglo_c04.png`, `resumen_c04.txt`, copia de `salida_c5/` e `informe_C0.md`. **C1/A7:** boca del escape (cuello de ganso z 2,90) en K8; `E3_ESCAPE_GASES` ya definido. **C3:** presión de prueba de TF con columna a z 3,08–3,39 m; pasamuros de camisa DN250 en BH1/BH2; descargas del espejo bajo la flotación final de avería. **Decide Ana:** opción de BA3, colector de cubierta, altura de boca y silenciador del escape, margen 15 %. **Pedido a A2:** guía de instalación del D16 MH (contrapresión máxima, temperatura de gas, silenciador).

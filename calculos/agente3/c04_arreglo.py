@@ -842,12 +842,23 @@ M_C4 = sum(i['m'] for i in _C4); X_C4 = sum(i['m'] * i['x'] for i in _C4) / M_C4
 nuevo['C4_neto_vs_C0_v14 (A4-213/219, v3.1)'] = (M_C4, X_C4, Z_C4)
 _Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C4, _Wm[1], _Wm[2])      # el margen absorbe los +1 042 kg (v3.1)
 p('A3-222: C4 neto vs C0 v14 = %+.0f kg en (x %.2f; y %.2f; z %.2f) [centroide de la suma con signo]; margen de diseno %.3f -> %.3f t (absorbe; Delta fijo)' % (1000 * M_C4, X_C4, Y_C4, Z_C4, _Wm[0], _Wm[0] - M_C4))
-# ---- A3-241 (cierre C5; A3-232...240, propuesta; A4-224...234): neto de C5 vs C0 v14 + C4 v3.1 = items C5 de A3 (salida_c5/c5_pesos_A3.json, calculos/agente3/c5_232_revision.py; A4 proponia +598,5 kg, A3 +811 kg), margen absorbe (Delta fijo)
+# ---- A3-241/A3-243 (cierre C5 ronda 2; A3-232...240 + A4-235...242, ACORDADO con A4 salvo la observacion de acceso bajo el escape): neto de C5 vs C0 v14 + C4 v3.1 = items C5 v2 de A3 (salida_c5/c5_pesos_A3.json, calculos/agente3/c5_242_revision.py; v1: A4 +598,5 / A3 +811 kg; v2 canonico +797 kg sin escape +200 kg de escape = +997 kg), margen absorbe (Delta fijo)
 _C5A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'salida_c5', 'c5_pesos_A3.json')))['items'][len(_C4):]
 M_C5 = sum(i['m'] for i in _C5A); X_C5 = sum(i['m'] * i['x'] for i in _C5A) / M_C5; Z_C5 = sum(i['m'] * i['z'] for i in _C5A) / M_C5; Y_C5 = sum(i['m'] * i['y'] for i in _C5A) / M_C5
-nuevo['C5_neto_vs_C0_v14_y_C4 (A3-241, propuesta)'] = (M_C5, X_C5, Z_C5)
+nuevo['C5_neto_vs_C0_v14_y_C4 (A3-243 v2: +797 + escape 200)'] = (M_C5, X_C5, Z_C5)
 _Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C5, _Wm[1], _Wm[2])
-p('A3-241: C5 neto = %+.0f kg en (x %.2f; y %.2f; z %.2f); margen de diseno %.3f -> %.3f t (acumulado C4+C5 %+.0f kg; Delta fijo)' % (1000 * M_C5, X_C5, Y_C5, Z_C5, _Wm[0], _Wm[0] - M_C5, 1000 * (M_C4 + M_C5)))
+p('A3-243: C5 v2 neto (con escape 200 kg) = %+.0f kg en (x %.2f; y %.2f; z %.2f); margen de diseno %.3f -> %.3f t (acumulado C4+C5 %+.0f kg; Delta fijo)' % (1000 * M_C5, X_C5, Y_C5, Z_C5, _Wm[0], _Wm[0] - M_C5, 1000 * (M_C4 + M_C5)))
+# ---- A3-243: verificaciones de C5 ronda 2 (geometria de c5_modelo.py v2; c5_242_revision.py)
+import c5_modelo as _MV
+_esc = _MV.PIPES['E_ESC_E']['pts']; _hor = [q for q in _MV.muestrear(_esc) if q[2] < 2.2 and q[0] > 0.45]
+_cielo_esc = min(_MV.z_bajo_cubierta(q[0]) - (q[2] + 0.15) for q in _hor)
+_hits = {k: _MV.verificar(k, v)[0] for k, v in _MV.PIPES.items()}
+_n_int = sum(1 for k, h in _hits.items() for o in h if not (o.startswith(('SC_', 'VF_', 'STR_', 'ME_', 'BA3', 'PF_'))))
+ver3('C5 escape humedo DN250 (1 linea por motor, |y| 1,40, z 1,95, pendiente 0,01 a popa, BH2/BH1 con pasamuros de camisa, riser x 0,15, cuello de ganso z 2,90)', 'holgura al cielo %.2f m (tramo horizontal); sin contacto con equipos/tanques/tuberias (>= 0,04 m a F_X_S); boca %.2f m sobre la flotacion final de averia mas alta (2,01 m); masa 200 kg [EST +-35 %%]' % (_cielo_esc, 2.90 - 2.01), 'sin interferencias; boca sobre la flotacion de averia (A3-147/A4-113); D16 MH: contrapresion <= limite [NV, tipico 10 kPa; 1,8-2,1 kPa a plena carga, <= ~10 kPa a ralenti con el riser lleno]', _n_int == 0 and _cielo_esc >= 0.10)
+ver3('C5 escape: acceso bajo el caño a bocas de hombre de TF y prefiltros (observacion abierta A3-243)', 'caño a |y| 1,25-1,55, z 1,80-2,10 sobre piso z 0,90: altura libre debajo 0,90 m (a gatas); el punto de trabajo (3,8; +-1,55) de R6d queda bajo el borde del caño', 'acceso de mantenimiento: A4/A3 deciden en ronda 3 (aceptar o mover el caño a |y| 2,30 sobre los TF, hoy sin holgura demostrada)', 'falta dato')
+ver3('C5 bucle de descarga de refrigeracion (R_D): apice z 2,00', 'apice 1,02 m sobre la flotacion de diseno; holgura al cielo 0,25 m; tramo bridado desmontable sobre ESC_MOT', 'apice sobre la flotacion escorada; holgura al cielo >= 0,10 m', True)
+ver3('C5 valvula de fondo DN100 en linea (x 6,60-6,82, z 0,31-0,53) con husillo vertical al piso', 'hueco bajo piso 0,43 m en |y| 0,50 < cajon + VF vertical (0,53 m); aspiracion 4,9 m por motor (v1 3,74)', 'HSC 10.3.9: accionamiento desde el piso; hueco del casco', True)
+ver3('C5 bomba y manifold de aceite en E2 babor (x 3,00-3,35)', 'BL y MAN_L a x 3,00-3,35 (y -1,15...-0,50); ver c06 R6d: boca de hombre TF_B y separador', 'ancho libre >= 0,60 m a TF_B y al separador (c06)', True)
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w
 w0, x0_, z0_ = cg(W); w1, x1_, z1_ = cg(nuevo)
@@ -901,11 +912,13 @@ J['propulsion_v14'] = dict(descripcion='A3-192 (cierre v14 de A4, A4-174...180):
 # ---- A3-241: sistemas auxiliares C5 (propuesta A3-232...240, pendiente de ratificacion de A4) con rutas reales de c5_modelo.py
 import c5_modelo as _M5
 _pen = _M5.penetraciones
-J['sistemas_c5'] = dict(descripcion='A3-241 (C5): componentes y rutas reales; posiciones [EST], fichas D16/ZF [NV]; estado propuesta (A4 revisa)', neto_c5_kg=round(1000 * M_C5, 1), acumulado_c4_c5_kg=round(1000 * (M_C4 + M_C5), 1), centro_c5=dict(x=r2(X_C5), y=r2(Y_C5), z=r2(Z_C5)),
+J['sistemas_c5'] = dict(descripcion='A3-241/243 (C5 v2, acordada con A4 salvo observacion de acceso bajo el escape): componentes y rutas reales (34 tuberias con el escape DN250); posiciones [EST], fichas D16/ZF [NV]', neto_c5_kg=round(1000 * M_C5, 1), acumulado_c4_c5_kg=round(1000 * (M_C4 + M_C5), 1), centro_c5=dict(x=r2(X_C5), y=r2(Y_C5), z=r2(Z_C5)),
     componentes={k: dict(caja=[round(v, 3) for v in c['box']], desc=c['desc']) for k, c in _M5.COMP.items()},
     tuberias={k: dict(serv=t['serv'], fun=t['fun'], DN=t['DN'], OD=t['OD'], mat=t['mat'], L_m=round(_M5.longitud(t['pts']), 2), pts=[list(map(float, q)) for q in t['pts']]) for k, t in _M5.PIPES.items()},
     descargas_espejo=[dict(id='D1_E', x=0.0, y=0.46, z=1.75, DN=100), dict(id='D1_B', x=0.0, y=-0.46, z=1.75, DN=100), dict(id='D2_BA3', x=0.0, y=0.75, z=1.90, DN=65)],
-    cambios_vs_A4='fill/vent se mantienen A3-134 (x 3,5/4,2; |y| 1,95); bomba de aceite a babor E2; BA3 25 m3/h con banco propio en E1; colector de incendio en cubierta (estribor y 2,45)')
+    escape=dict(descripcion='escape humedo DN250 (DI 254, OD 0,30) 1 linea por motor; inyeccion 15-20 m3/h de la descarga de refrigeracion; cuello de ganso con antirretorno y deflector a popa', y_abs=1.40, z_tendido=1.95, pendiente=0.01, riser_x=0.15, boca_z=2.90, boca_x=0.02, flotacion_averia_max_z=2.01, contrapresion_kPa_est=dict(plena_carga=2.1, ralenti_riser_lleno_max=9.6, limite_D16_NV_tipico=10.0), masa_kg=200, banda_kg=[130, 270], estado='acordada con A4 (A4-240/242) salvo observacion de acceso; decide Ana la altura de boca y el silenciador'),
+    apice_bucle_R_D_z=2.00, valvula_de_fondo_en_linea=dict(x0=6.60, x1=6.82, z0=0.31, z1=0.53),
+    cambios_vs_A4='v2: VF en linea, apice R_D z 2,00, BL/MAN_L x 3,00-3,35, I_BA3 z 2,25, F_T |y| 1,66, escape DN250; fill/vent se mantienen A3-134 (x 3,5/4,2; |y| 1,95); bomba de aceite a babor E2; BA3 25 m3/h con banco propio en E1; colector de incendio en cubierta (estribor y 2,45)')
 json.dump(J, open(os.path.join(OUT, 'arreglo_general.json'), 'w'), indent=1, ensure_ascii=False, default=float)
 with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['tipo', 'id', 'nombre', 'x_inicio_m', 'x_fin_m', 'cuaderna_ini', 'cuaderna_fin', 'z_piso_m', 'uso/funcion'])

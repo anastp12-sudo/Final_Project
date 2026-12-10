@@ -17,7 +17,7 @@ CAPAS = {  # nombre: (aci, color mpl)
     "AUX": (9, "#aaaaaa"), "SIMB": (1, "#d00000"), "ZONA": (5, "#3b78d8"),
     # servicios C5 (A3-241): un color y un tipo de linea por servicio
     "COMB_S": (30, "#b8590a"), "COMB_R": (40, "#d89a3c"), "COMB_V": (42, "#8c6a2f"), "REFR_A": (5, "#1f5fbf"), "REFR_D": (4, "#00a0b4"), "REFR_C": (140, "#6f8fd0"),
-    "LUB": (52, "#8a6d00"), "ACHI": (3, "#14803c"), "INCE": (1, "#d00000"), "AIRE": (8, "#7d7d7d"), "SENS": (6, "#8a2be2"), "TANQUE": (8, "#777777"), "EQUIPO": (7, "#222222"),
+    "ESCAPE": (6, "#b0176b"), "LUB": (52, "#8a6d00"), "ACHI": (3, "#14803c"), "INCE": (1, "#d00000"), "AIRE": (8, "#7d7d7d"), "SENS": (6, "#8a2be2"), "TANQUE": (8, "#777777"), "EQUIPO": (7, "#222222"),
 }
 LT = {"-": "CONTINUOUS", "--": "DASHED", ":": "DOT", "-.": "DASHDOT"}
 def _ls(ls): return {"-": "-", "--": "--", ":": ":", "-.": "-."}.get(ls, "-")

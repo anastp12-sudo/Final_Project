@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""c5_232_revision.py - A3 (C5): revision independiente de A4-224...234 (C5 sistemas auxiliares de maquinas) y generacion de pesos A3.
+"""[VERSION 1, SUPERADA por c5_242_revision.py (A3-242): NO re-ejecutar, sobrescribiria c5_pesos_A3.json v2] c5_232_revision.py - A3 (C5): revision independiente de A4-224...234 (C5 sistemas auxiliares de maquinas) y generacion de pesos A3.
 Recalcula SIN importar el codigo de A4 (solo lee su c5_pesos.json y los datos de arreglo); la geometria sale de c5_modelo.py.
 Salidas (salida_c5/): c5_232_revision.txt, c5_rutas.csv, c5_penetraciones.csv, c5_pesos_A3.json, c5_items_A3.csv.
 Reproducir: cd calculos/agente3 && python3 -I c5_232_revision.py          Sin regresiones (R2 n/a).

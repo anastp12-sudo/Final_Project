@@ -1,10 +1,11 @@
 {
- "masa_t": 1.8529825988912005,
- "neto_c5_t": 0.810507406204202,
- "neto_c5_A4_t": 0.5985074062042021,
- "dLCG": -0.09674519647425704,
- "dKG": -0.003790111138987481,
- "dTCG": 0.0008372329603255341,
+ "masa_t": 2.0389825988912005,
+ "neto_c5_t": 0.996507406204202,
+ "neto_c5_sin_escape_t": 0.7965074062042019,
+ "neto_c5_A4_t": 0.9966,
+ "dLCG": -0.1269669665658135,
+ "dKG": -0.0019211967370110247,
+ "dTCG": 0.000903502397907281,
  "items": [
   {
    "n": "ancla HHP 90 kg",
@@ -483,8 +484,8 @@
    "y": 0.0
   },
   {
-   "n": "C5: pasamamparos DN65/DN50/DN32 en BH1-BH3 (6) + 1 descarga de achique en el espejo (retencion de cierre positivo + chapaleta + pasacasco)",
-   "m": 0.018,
+   "n": "C5: pasamamparos DN65/DN50/DN32 en BH1-BH3 (6) + 1 descarga de achique en el espejo (retencion de cierre positivo + chapaleta + pasacasco) [A3-242: -9 kg, la DN50 desaparece con la DN65 propia de BA3]",
+   "m": 0.009,
    "x": 3.5,
    "z": 1.5,
    "y": 0.0
@@ -532,8 +533,8 @@
    "y": 0.0
   },
   {
-   "n": "C5-A3: pasamamparos adicionales reales (BH1/BH2: 4 DN100, 4 DN50-65, 10 de Ø20) frente a los 6 de A4",
-   "m": 0.012,
+   "n": "C5-A3: pasamamparos adicionales reales (BH1/BH2: 4 DN100, 4 DN50-65, 10 de Ø20) frente a los 6 de A4 [A3-242: 5 kg]",
+   "m": 0.005,
    "x": 3.8,
    "y": 0.0,
    "z": 1.5
@@ -560,8 +561,8 @@
    "z": 1.7
   },
   {
-   "n": "C5-A3: aspiracion de refrigeracion con ruta real (3,74 m en lugar de 3,0 m: +0,74 m x 2 de manguera DI 102 con agua)",
-   "m": 0.017,
+   "n": "C5-A3: aspiracion de refrigeracion con ruta real (3,74 m en lugar de 3,0 m: +0,74 m x 2 de manguera DI 102 con agua) [A3-242: 15 kg (holgura de longitudes cubre el extra de la ruta con VF en linea)]",
+   "m": 0.015,
    "x": 7.7,
    "y": 0.0,
    "z": 0.5
@@ -579,6 +580,20 @@
    "x": 6.35,
    "y": 0.0,
    "z": 0.3
+  },
+  {
+   "n": "C5-A4: cargador/aislador 24 V 20 A del banco de BA3 (recarga en ~5 h) + contactor 250 A",
+   "m": 0.004,
+   "x": 1.7,
+   "y": 0.57,
+   "z": 1.2
+  },
+  {
+   "n": "C5-A4: ESCAPE de gases humedo DN250 x 2 lineas (codo-mezclador, cuello de ganso, pasamuros, soportes, agua retenida) [EST +-35 %; NO estaba en C0]",
+   "m": 0.2,
+   "x": 3.3,
+   "y": 0.0,
+   "z": 2.05
   }
  ]
 }

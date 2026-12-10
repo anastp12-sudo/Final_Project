@@ -1,4 +1,4 @@
-filas CIRC agregadas a verificaciones_c04.csv: 28 (total 145)
+filas CIRC agregadas a verificaciones_c04.csv: 28 (total 150)
 === RESUMEN circulacion v11 (P60/P50) vs v10 (A3-92) ===
 R1 proa-E                                        P60 [operacion frecuente   ] L 9.9   w v10 0.41  v11 0.51  req 0.5  h 1.95  cumple v10 True  v11 True  | 
 R1 proa-B                                        P60 [operacion frecuente   ] L 10.0  w v10 0.41  v11 0.51  req 0.5  h 1.95  cumple v10 True  v11 True  | 
@@ -29,7 +29,7 @@ R6c E3 cara EXTERIOR motor B (7,75; -1,72)       P50 [mantenimiento ocasional] L
 R6c-S E3 (servicio, ESC_SM rebatida) frente moto P50 [mantenimiento ocasional] L 3.6   w v10       v11 0.81  req 0.6  h 1.66  cumple v10       v11 True  | 
 R6c-S E3 (servicio, ESC_SM rebatida) frente moto P50 [mantenimiento ocasional] L 3.6   w v10       v11 0.81  req 0.6  h 1.66  cumple v10       v11 True  | 
 R6d E2 boca de hombre TF_E (3,8; +1,55)          P50 [mantenimiento ocasional] L 5.3   w v10 0.36  v11 0.64  req 0.6  h 1.48  cumple v10 False v11 True  | 
-R6d E2 boca de hombre TF_B (3,8; -1,55)          P50 [mantenimiento ocasional] L 4.8   w v10 0.49  v11 0.61  req 0.6  h 1.48  cumple v10 False v11 True  | 
+R6d E2 boca de hombre TF_B (3,8; -1,55)          P50 [mantenimiento ocasional] L 4.8   w v10 0.49  v11 0.7   req 0.6  h 1.48  cumple v10 False v11 True  | 
 R6d E2 tableros TAB (2,75; +0,30)                P50 [mantenimiento ocasional] L 2.4   w v10 0.81  v11 0.81  req 0.6  h 1.48  cumple v10 True  v11 True  | 
 R6d E2 CO2 (3,0; -0,30)                          P50 [mantenimiento ocasional] L 2.2   w v10 0.81  v11 0.81  req 0.6  h 1.48  cumple v10 True  v11 True  | 
 R6d E2 caja aceite TAC_S (3,85; +0,25)           P50 [mantenimiento ocasional] L 1.4   w v10 1.01  v11 0.88  req 0.6  h 1.48  cumple v10 True  v11 True  | 
