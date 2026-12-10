@@ -2868,9 +2868,9 @@
   },
   "arreglo": {
    "Delta": 32.508,
-   "LCG": 8.193,
-   "LCG_Lw": 0.42,
-   "KG": 1.786
+   "LCG": 8.091,
+   "LCG_Lw": 0.415,
+   "KG": 1.782
   },
   "LCB_hidro": 8.344783794775667
  },
@@ -2931,7 +2931,7 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 2.014474807313002,
+   "peso_t": 1.2039674011088,
    "x": 8.78,
    "z": 1.75
   },
@@ -2979,6 +2979,11 @@
    "peso_t": 1.0424751926869986,
    "x": 10.439,
    "z": 2.742
+  },
+  "C5_neto_vs_C0_v14_y_C4 (A3-241, propuesta)": {
+   "peso_t": 0.810507406204202,
+   "x": 4.673,
+   "z": 1.589
   }
  },
  "desglose_fondeo_defensas": {
@@ -4006,5 +4011,1212 @@
    "seguridad_x": 16.0,
    "nota": "A3-192/193"
   }
+ },
+ "sistemas_c5": {
+  "descripcion": "A3-241 (C5): componentes y rutas reales; posiciones [EST], fichas D16/ZF [NV]; estado propuesta (A4 revisa)",
+  "neto_c5_kg": 810.5,
+  "acumulado_c4_c5_kg": 1853.0,
+  "centro_c5": {
+   "x": 4.673,
+   "y": 0.036,
+   "z": 1.589
+  },
+  "componentes": {
+   "PF_E": {
+    "caja": [
+     5.17,
+     5.48,
+     1.93,
+     2.27,
+     0.95,
+     1.42
+    ],
+    "desc": "prefiltro/separador duplex 10-30 um (A3-241: junto a la cabeza del tanque, fuera del pasillo BAT-TF de 0,72 m)"
+   },
+   "SEL_E": {
+    "caja": [
+     5.2,
+     5.42,
+     1.97,
+     2.22,
+     1.5,
+     1.8
+    ],
+    "desc": "selectores de 3 vias acoplados (suministro/retorno) sobre el prefiltro"
+   },
+   "SC_E": {
+    "caja": [
+     6.1,
+     6.6,
+     0.15,
+     0.5,
+     0.27,
+     0.58
+    ],
+    "desc": "cajon de mar Al + rejilla 230x230"
+   },
+   "VF_E": {
+    "caja": [
+     6.2,
+     6.5,
+     0.22,
+     0.44,
+     0.58,
+     0.7
+    ],
+    "desc": "valvula de fondo bronce DN100 (vastago al piso)"
+   },
+   "STR_E": {
+    "caja": [
+     6.38,
+     6.62,
+     0.39,
+     0.54,
+     0.72,
+     0.95
+    ],
+    "desc": "colador Y de cesto DN100 compacto 0,24 x 0,15 (sobre el piso, limpieza desde el pasillo; A3-241: corrido +0,10 m en x para dejar 0,67 m de pasillo hacia el reductor)"
+   },
+   "BP_E": {
+    "caja": [
+     9.05,
+     9.6,
+     0.85,
+     1.25,
+     0.76,
+     1.2
+    ],
+    "desc": "bomba autocebante 25 m3/h por toma de fuerza (frente del motor) [NV: PTO]"
+   },
+   "PF_B": {
+    "caja": [
+     5.17,
+     5.48,
+     -2.27,
+     -1.93,
+     0.95,
+     1.42
+    ],
+    "desc": "prefiltro/separador duplex 10-30 um (A3-241: junto a la cabeza del tanque, fuera del pasillo BAT-TF de 0,72 m)"
+   },
+   "SEL_B": {
+    "caja": [
+     5.2,
+     5.42,
+     -2.22,
+     -1.97,
+     1.5,
+     1.8
+    ],
+    "desc": "selectores de 3 vias acoplados (suministro/retorno) sobre el prefiltro"
+   },
+   "SC_B": {
+    "caja": [
+     6.1,
+     6.6,
+     -0.5,
+     -0.15,
+     0.27,
+     0.58
+    ],
+    "desc": "cajon de mar Al + rejilla 230x230"
+   },
+   "VF_B": {
+    "caja": [
+     6.2,
+     6.5,
+     -0.44,
+     -0.22,
+     0.58,
+     0.7
+    ],
+    "desc": "valvula de fondo bronce DN100 (vastago al piso)"
+   },
+   "STR_B": {
+    "caja": [
+     6.38,
+     6.62,
+     -0.54,
+     -0.39,
+     0.72,
+     0.95
+    ],
+    "desc": "colador Y de cesto DN100 compacto 0,24 x 0,15 (sobre el piso, limpieza desde el pasillo; A3-241: corrido +0,10 m en x para dejar 0,67 m de pasillo hacia el reductor)"
+   },
+   "BP_B": {
+    "caja": [
+     9.05,
+     9.6,
+     -1.25,
+     -0.85,
+     0.76,
+     1.2
+    ],
+    "desc": "bomba autocebante 25 m3/h por toma de fuerza (frente del motor) [NV: PTO]"
+   },
+   "BT": {
+    "caja": [
+     4.25,
+     4.62,
+     -1.72,
+     -1.44,
+     0.95,
+     1.3
+    ],
+    "desc": "bomba de trasiego de combustible 24 V 30 L/min"
+   },
+   "BL": {
+    "caja": [
+     2.85,
+     3.2,
+     -1.15,
+     -0.78,
+     0.95,
+     1.3
+    ],
+    "desc": "bomba de trasiego de aceite 24 V 10 L/min reversible"
+   },
+   "MAN_L": {
+    "caja": [
+     3.25,
+     3.5,
+     -1.15,
+     -0.78,
+     0.95,
+     1.3
+    ],
+    "desc": "manifold de aceite (5 valvulas de bola)"
+   },
+   "BA3": {
+    "caja": [
+     1.45,
+     1.95,
+     0.34,
+     0.8,
+     1.0,
+     1.35
+    ],
+    "desc": "electrobomba de incendio/achique 25 m3/h (propuesta A3)"
+   },
+   "BAT3": {
+    "caja": [
+     1.45,
+     1.95,
+     0.34,
+     0.8,
+     1.42,
+     1.75
+    ],
+    "desc": "banco dedicado BA3 2 x 12 V 150 Ah en estante sobre la bomba (A3-241: huella 0,50 x 0,46; libera el acceso al servo)"
+   },
+   "BA4": {
+    "caja": [
+     2.05,
+     2.35,
+     -1.6,
+     -1.32,
+     0.95,
+     1.2
+    ],
+    "desc": "bomba de membrana de sentinas 24 V"
+   },
+   "SEP": {
+    "caja": [
+     2.05,
+     2.45,
+     -2.05,
+     -1.65,
+     0.95,
+     1.4
+    ],
+    "desc": "separador 15 ppm"
+   }
+  },
+  "tuberias": {
+   "F_S_E": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 0.72,
+    "pts": [
+     [
+      4.75,
+      2.1,
+      1.95
+     ],
+     [
+      5.32,
+      2.1,
+      1.95
+     ],
+     [
+      5.32,
+      2.1,
+      1.8
+     ]
+    ]
+   },
+   "F_S2_E": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 1.9,
+    "pts": [
+     [
+      5.3,
+      1.96,
+      1.1
+     ],
+     [
+      5.5,
+      1.96,
+      1.1
+     ],
+     [
+      6.2,
+      1.7,
+      1.1
+     ],
+     [
+      6.2,
+      1.7,
+      1.45
+     ],
+     [
+      6.8,
+      1.68,
+      1.45
+     ]
+    ]
+   },
+   "F_R_E": {
+    "serv": "COMB",
+    "fun": "retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 3.6,
+    "pts": [
+     [
+      6.8,
+      1.68,
+      1.58
+     ],
+     [
+      6.3,
+      1.74,
+      1.58
+     ],
+     [
+      5.5,
+      1.74,
+      1.2
+     ],
+     [
+      5.3,
+      1.74,
+      1.2
+     ],
+     [
+      5.3,
+      1.74,
+      2.0
+     ],
+     [
+      4.45,
+      1.74,
+      2.0
+     ],
+     [
+      4.45,
+      2.1,
+      2.0
+     ]
+    ]
+   },
+   "F_S_B": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 0.72,
+    "pts": [
+     [
+      4.75,
+      -2.1,
+      1.95
+     ],
+     [
+      5.32,
+      -2.1,
+      1.95
+     ],
+     [
+      5.32,
+      -2.1,
+      1.8
+     ]
+    ]
+   },
+   "F_S2_B": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 1.9,
+    "pts": [
+     [
+      5.3,
+      -1.96,
+      1.1
+     ],
+     [
+      5.5,
+      -1.96,
+      1.1
+     ],
+     [
+      6.2,
+      -1.7,
+      1.1
+     ],
+     [
+      6.2,
+      -1.7,
+      1.45
+     ],
+     [
+      6.8,
+      -1.68,
+      1.45
+     ]
+    ]
+   },
+   "F_R_B": {
+    "serv": "COMB",
+    "fun": "retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 3.6,
+    "pts": [
+     [
+      6.8,
+      -1.68,
+      1.58
+     ],
+     [
+      6.3,
+      -1.74,
+      1.58
+     ],
+     [
+      5.5,
+      -1.74,
+      1.2
+     ],
+     [
+      5.3,
+      -1.74,
+      1.2
+     ],
+     [
+      5.3,
+      -1.74,
+      2.0
+     ],
+     [
+      4.45,
+      -1.74,
+      2.0
+     ],
+     [
+      4.45,
+      -2.1,
+      2.0
+     ]
+    ]
+   },
+   "F_X_S": {
+    "serv": "COMB",
+    "fun": "cruce suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 6.28,
+    "pts": [
+     [
+      5.32,
+      2.05,
+      1.8
+     ],
+     [
+      5.32,
+      2.05,
+      2.2
+     ],
+     [
+      4.63,
+      2.05,
+      2.2
+     ],
+     [
+      4.63,
+      -2.05,
+      2.2
+     ],
+     [
+      5.32,
+      -2.05,
+      2.2
+     ],
+     [
+      5.32,
+      -2.05,
+      1.8
+     ]
+    ]
+   },
+   "F_X_R": {
+    "serv": "COMB",
+    "fun": "cruce retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 3.96,
+    "pts": [
+     [
+      4.38,
+      1.74,
+      2.0
+     ],
+     [
+      4.38,
+      1.74,
+      2.24
+     ],
+     [
+      4.38,
+      -1.74,
+      2.24
+     ],
+     [
+      4.38,
+      -1.74,
+      2.0
+     ]
+    ]
+   },
+   "F_T": {
+    "serv": "COMB",
+    "fun": "trasiego",
+    "DN": 25,
+    "OD": 0.028,
+    "mat": "inox 316L Ø28x1,5",
+    "L_m": 1.1,
+    "pts": [
+     [
+      4.43,
+      -1.58,
+      1.3
+     ],
+     [
+      4.43,
+      -1.58,
+      2.2
+     ],
+     [
+      4.63,
+      -1.58,
+      2.2
+     ]
+    ]
+   },
+   "F_LL_E": {
+    "serv": "COMB",
+    "fun": "llenado",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.04,
+    "pts": [
+     [
+      3.5,
+      1.95,
+      2.935
+     ],
+     [
+      3.5,
+      1.95,
+      1.9
+     ]
+    ]
+   },
+   "F_V_E": {
+    "serv": "COMB",
+    "fun": "venteo/rebose",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.27,
+    "pts": [
+     [
+      4.2,
+      1.95,
+      1.9
+     ],
+     [
+      4.2,
+      1.95,
+      3.0
+     ],
+     [
+      4.35,
+      1.95,
+      3.077
+     ]
+    ]
+   },
+   "R_A_E": {
+    "serv": "REFR",
+    "fun": "aspiracion",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "manguera reforzada DI 102 + tubo Al",
+    "L_m": 3.64,
+    "pts": [
+     [
+      6.35,
+      0.32,
+      0.66
+     ],
+     [
+      6.35,
+      0.32,
+      0.8
+     ],
+     [
+      6.5,
+      0.46,
+      0.8
+     ],
+     [
+      6.5,
+      0.46,
+      0.45
+     ],
+     [
+      9.0,
+      0.48,
+      0.45
+     ],
+     [
+      9.15,
+      0.6,
+      0.85
+     ]
+    ]
+   },
+   "R_D_E": {
+    "serv": "REFR",
+    "fun": "descarga",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "tubo Al Ø114x4 + tramos de manguera",
+    "L_m": 7.47,
+    "pts": [
+     [
+      7.2,
+      0.52,
+      1.95
+     ],
+     [
+      7.2,
+      0.46,
+      2.2
+     ],
+     [
+      5.5,
+      0.46,
+      2.05
+     ],
+     [
+      2.0,
+      0.46,
+      1.9
+     ],
+     [
+      0.0,
+      0.46,
+      1.75
+     ]
+    ]
+   },
+   "R_S_E": {
+    "serv": "REFR",
+    "fun": "sello de eje",
+    "DN": 12,
+    "OD": 0.016,
+    "mat": "cobre-niquel Ø16x1",
+    "L_m": 1.84,
+    "pts": [
+     [
+      7.2,
+      0.8,
+      1.6
+     ],
+     [
+      5.5,
+      1.1,
+      0.95
+     ]
+    ]
+   },
+   "B_D_E": {
+    "serv": "ACHI",
+    "fun": "descarga de BA a la linea de descarga de refrigeracion DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.96,
+    "pts": [
+     [
+      9.3,
+      1.05,
+      1.55
+     ],
+     [
+      9.3,
+      0.46,
+      1.6
+     ],
+     [
+      6.4,
+      0.46,
+      1.65
+     ],
+     [
+      6.4,
+      0.46,
+      2.12
+     ]
+    ]
+   },
+   "F_LL_B": {
+    "serv": "COMB",
+    "fun": "llenado",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.04,
+    "pts": [
+     [
+      3.5,
+      -1.95,
+      2.935
+     ],
+     [
+      3.5,
+      -1.95,
+      1.9
+     ]
+    ]
+   },
+   "F_V_B": {
+    "serv": "COMB",
+    "fun": "venteo/rebose",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.27,
+    "pts": [
+     [
+      4.2,
+      -1.95,
+      1.9
+     ],
+     [
+      4.2,
+      -1.95,
+      3.0
+     ],
+     [
+      4.35,
+      -1.95,
+      3.077
+     ]
+    ]
+   },
+   "R_A_B": {
+    "serv": "REFR",
+    "fun": "aspiracion",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "manguera reforzada DI 102 + tubo Al",
+    "L_m": 3.64,
+    "pts": [
+     [
+      6.35,
+      -0.32,
+      0.66
+     ],
+     [
+      6.35,
+      -0.32,
+      0.8
+     ],
+     [
+      6.5,
+      -0.46,
+      0.8
+     ],
+     [
+      6.5,
+      -0.46,
+      0.45
+     ],
+     [
+      9.0,
+      -0.48,
+      0.45
+     ],
+     [
+      9.15,
+      -0.6,
+      0.85
+     ]
+    ]
+   },
+   "R_D_B": {
+    "serv": "REFR",
+    "fun": "descarga",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "tubo Al Ø114x4 + tramos de manguera",
+    "L_m": 7.47,
+    "pts": [
+     [
+      7.2,
+      -0.52,
+      1.95
+     ],
+     [
+      7.2,
+      -0.46,
+      2.2
+     ],
+     [
+      5.5,
+      -0.46,
+      2.05
+     ],
+     [
+      2.0,
+      -0.46,
+      1.9
+     ],
+     [
+      0.0,
+      -0.46,
+      1.75
+     ]
+    ]
+   },
+   "R_S_B": {
+    "serv": "REFR",
+    "fun": "sello de eje",
+    "DN": 12,
+    "OD": 0.016,
+    "mat": "cobre-niquel Ø16x1",
+    "L_m": 1.84,
+    "pts": [
+     [
+      7.2,
+      -0.8,
+      1.6
+     ],
+     [
+      5.5,
+      -1.1,
+      0.95
+     ]
+    ]
+   },
+   "B_D_B": {
+    "serv": "ACHI",
+    "fun": "descarga de BA a la linea de descarga de refrigeracion DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.96,
+    "pts": [
+     [
+      9.3,
+      -1.05,
+      1.55
+     ],
+     [
+      9.3,
+      -0.46,
+      1.6
+     ],
+     [
+      6.4,
+      -0.46,
+      1.65
+     ],
+     [
+      6.4,
+      -0.46,
+      2.12
+     ]
+    ]
+   },
+   "L_B": {
+    "serv": "LUBR",
+    "fun": "trasiego aceite babor",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 3.02,
+    "pts": [
+     [
+      3.5,
+      -0.97,
+      1.3
+     ],
+     [
+      3.5,
+      -0.97,
+      1.62
+     ],
+     [
+      6.2,
+      -0.97,
+      1.62
+     ]
+    ]
+   },
+   "L_X": {
+    "serv": "LUBR",
+    "fun": "cruce aceite a estribor",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 5.8,
+    "pts": [
+     [
+      3.5,
+      -0.97,
+      1.62
+     ],
+     [
+      3.5,
+      -0.97,
+      2.2
+     ],
+     [
+      3.5,
+      0.97,
+      2.2
+     ],
+     [
+      3.5,
+      0.97,
+      1.62
+     ],
+     [
+      6.2,
+      0.97,
+      1.62
+     ]
+    ]
+   },
+   "L_TS": {
+    "serv": "LUBR",
+    "fun": "aceite usado a ACEITE_SUCIO (TAC_S)",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 1.16,
+    "pts": [
+     [
+      3.5,
+      0.8,
+      2.2
+     ],
+     [
+      3.5,
+      0.8,
+      1.1
+     ],
+     [
+      3.56,
+      0.8,
+      1.1
+     ]
+    ]
+   },
+   "L_TL": {
+    "serv": "LUBR",
+    "fun": "aceite limpio desde ACEITE_LIMPIO (TAC_L)",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 0.26,
+    "pts": [
+     [
+      3.56,
+      -0.97,
+      1.1
+     ],
+     [
+      3.5,
+      -0.97,
+      1.1
+     ],
+     [
+      3.5,
+      -0.97,
+      1.3
+     ]
+    ]
+   },
+   "B_COL": {
+    "serv": "ACHI",
+    "fun": "colector de achique DN50",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x3",
+    "L_m": 9.0,
+    "pts": [
+     [
+      0.6,
+      0.0,
+      0.45
+     ],
+     [
+      2.0,
+      0.0,
+      0.45
+     ],
+     [
+      5.5,
+      0.0,
+      0.45
+     ],
+     [
+      9.6,
+      0.0,
+      0.45
+     ]
+    ]
+   },
+   "B_O3": {
+    "serv": "ACHI",
+    "fun": "descarga de BA3 (E1) al espejo DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 2.34,
+    "pts": [
+     [
+      1.55,
+      0.62,
+      1.35
+     ],
+     [
+      1.55,
+      0.86,
+      1.35
+     ],
+     [
+      1.55,
+      0.86,
+      1.9
+     ],
+     [
+      0.0,
+      0.75,
+      1.9
+     ]
+    ]
+   },
+   "B_EM": {
+    "serv": "ACHI",
+    "fun": "aspiracion de emergencia E3 DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 0.29,
+    "pts": [
+     [
+      5.75,
+      0.0,
+      0.16
+     ],
+     [
+      5.75,
+      0.0,
+      0.45
+     ]
+    ]
+   },
+   "I_COL_E": {
+    "serv": "INCE",
+    "fun": "colector de incendio DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 11.1,
+    "pts": [
+     [
+      2.3,
+      2.45,
+      2.6
+     ],
+     [
+      13.4,
+      2.45,
+      2.62
+     ]
+    ]
+   },
+   "I_RIS": {
+    "serv": "INCE",
+    "fun": "subida E3 -> cubierta DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 2.47,
+    "pts": [
+     [
+      9.3,
+      1.05,
+      1.55
+     ],
+     [
+      9.3,
+      1.05,
+      2.0
+     ],
+     [
+      9.55,
+      2.45,
+      2.0
+     ],
+     [
+      9.55,
+      2.45,
+      2.6
+     ]
+    ]
+   },
+   "I_BA3E": {
+    "serv": "INCE",
+    "fun": "BA3 (E1) -> cubierta estribor DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.44,
+    "pts": [
+     [
+      1.8,
+      0.62,
+      1.35
+     ],
+     [
+      1.8,
+      0.86,
+      1.35
+     ],
+     [
+      1.8,
+      0.86,
+      2.1
+     ],
+     [
+      1.95,
+      2.45,
+      2.1
+     ],
+     [
+      2.3,
+      2.45,
+      2.1
+     ],
+     [
+      2.3,
+      2.45,
+      2.6
+     ]
+    ]
+   },
+   "I_BA3B": {
+    "serv": "INCE",
+    "fun": "BA3 (E1) -> H3 babor DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.39,
+    "pts": [
+     [
+      1.8,
+      0.86,
+      2.1
+     ],
+     [
+      1.7,
+      0.86,
+      2.1
+     ],
+     [
+      1.7,
+      -0.7,
+      2.12
+     ],
+     [
+      1.8,
+      -1.95,
+      2.12
+     ],
+     [
+      1.8,
+      -1.95,
+      2.6
+     ]
+    ]
+   }
+  },
+  "descargas_espejo": [
+   {
+    "id": "D1_E",
+    "x": 0.0,
+    "y": 0.46,
+    "z": 1.75,
+    "DN": 100
+   },
+   {
+    "id": "D1_B",
+    "x": 0.0,
+    "y": -0.46,
+    "z": 1.75,
+    "DN": 100
+   },
+   {
+    "id": "D2_BA3",
+    "x": 0.0,
+    "y": 0.75,
+    "z": 1.9,
+    "DN": 65
+   }
+  ],
+  "cambios_vs_A4": "fill/vent se mantienen A3-134 (x 3,5/4,2; |y| 1,95); bomba de aceite a babor E2; BA3 25 m3/h con banco propio en E1; colector de incendio en cubierta (estribor y 2,45)"
  }
 }

@@ -322,6 +322,11 @@ def build_N2(rebatida=False):
     for e in J['equipos']:
         if e['esp'] in ('E1', 'E2') and e['id'] not in ('PANOL_E5',):
             L.add_obst(L.m_rect(e['x0'], e['x1'], e['y0'], e['y1']), e['id'], 'rect', (e['x0'], e['y0'], e['x1'] - e['x0'], e['y1'] - e['y0']), '#d6d6a0')
+    # A3-241 (C5, propuesta): componentes de sistemas auxiliares que emergen del piso (bombas, filtros, manifolds, colador, BA3/banco, separador); cajones de mar y valvulas de fondo quedan bajo el piso
+    for _k, _c in J.get('sistemas_c5', {}).get('componentes', {}).items():
+        _b = _c['caja']
+        if _k.startswith(('SC_', 'VF_', 'SEL_')) or _b[5] < 0.95 or _b[0] > 10.0: continue
+        L.add_obst(L.m_rect(_b[0], _b[1], _b[2], _b[3]), 'C5 ' + _k, 'rect', (_b[0], _b[2], _b[1] - _b[0], _b[3] - _b[2]), '#c7b3e0')
     # mamparos estancos sin puerta (x 2,0 / 5,5 / 10,0): obstaculo de 0,06 m
     for xb in (2.0, 5.5, 10.0): L.add_obst(L.m_rect(xb - 0.03, xb + 0.03, -3.0, 3.0), 'mamparo', None, None)
     for xb in (2.0, 5.5, 10.0): L.items.append(('rect', (xb - 0.03, -3.0, 0.06, 6.0), '#222222', None))

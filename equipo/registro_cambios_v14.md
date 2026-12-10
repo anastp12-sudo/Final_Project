@@ -96,3 +96,21 @@ Convenciones: x desde el espejo (+proa), y + estribor, z desde la línea base. v
 **A5 debe refrescar** en `entregables/C0/modelo/arreglo/`: `arreglo_general.json`, `verificaciones_c04.csv` (117 filas), `valores_finales_C0.md`, `circulacion_c06*.csv/txt/png`, `evacuacion_c04.csv`, `croquis_arreglo_c04.png`, `resumen_c04.txt`; copias de `salida_c4s` (4 planos C4_01…04 .dxf/.png, cuadros csv, `c4_luces_verificacion.*`) e `informe_C0.md` (cifras +1 042 kg, LCG 8,226, asiento 7,9 cm, L6/L7 3,75/5,75, EPIRB lateral, escalas 3,2 m, tobogán a estribor, tabla fondeo 7/94 vs ABS, certificados, inventario del CNSN, aislación 75,5 m²).
 
 **Impacto en C3 (solo listado, C3 no se rehace):** refuerzo bajo estopor/molinete **73,6 kN** (antes 52,7); molinete 41,4 kN; bitas de proa **65,4 kN por ramal** (antes 41); **bitón de popa 125 kN** (antes 78) con tubo Ø219,1×10; guías SWL ≤ 100 kN; refuerzo bajo el tobogán/portillo de estribor (simétrico al de babor). **A7/C1:** incluir la boca de drenaje de la caja de cadenas (con retención). **A4:** sumar +8 kg del tobogán en v3.2.
+
+## 9. Cierre C5 aplicado a C0 v14 (A3-232…241, 2026-12-10; PROPUESTA pendiente de ratificación de A4-224…234)
+| Archivo | Qué cambió |
+|---|---|
+| `calculos/agente3/c04_arreglo.py` | bloque C5 (+811 kg desde `salida_c5/c5_pesos_A3.json`, margen absorbe, Δ fijo); `sistemas_c5` en `arreglo_general.json` (componentes, 32 tuberías con rutas reales, 3 descargas al espejo) |
+| `calculos/agente3/c06_circulacion.py` | componentes de C5 como obstáculos; R6c 0,65 m, R6d 0,61 m, R6e 0,62 m; evacuación 174,9 s sin cambio |
+| `calculos/agente3/c04_valores_finales.py` | fuente K1–K9 = `salida_c5/c5_232_k1k9.txt`; asiento por LCG; fila «Cierre C5» |
+| `calculos/agente3/c5_modelo.py`, `c5_232_revision.py`, `c5_232_k1k9.py`, `c5_dib.py`, `c5_planos.py` | modelo, recálculo, K1–K9, utilidad de dibujo y 4 planos |
+| `calculos/agente3/salida_c5/` | `c5_232_revision.txt`, `c5_232_k1k9.txt/csv`, `c5_pesos_A3.json`, `c5_items_A3.csv`, `c5_rutas.csv`, `c5_penetraciones.csv`, 4 planos `C5_0x_*.dxf/.png` |
+
+Cifras: neto C5 +811 kg (A4 +599); acumulado C4+C5 +1 853 kg = 50 % del margen (quedan 1,88 t = 7,5 % de la rosca sin margen); C1 LCG 8,129, KG 1,794, GMc 2,890, T 0,972, asiento ≈ 11,8 cm por popa; K1–K9 sin incumplimientos en 18 condiciones (mínimo GMc E3-C5 2,431; K8 +35,2°).
+
+**A5 debe refrescar:** en `entregables/C0/modelo/arreglo/`: `arreglo_general.json`, `verificaciones_c04.csv`, `valores_finales_C0.md`, `circulacion_c06*.csv/txt/png`, `croquis_arreglo_c04.png`, `resumen_c04.txt`, copia de `salida_c5/` (4 planos) e `informe_C0.md` (+811 kg, +1 853 kg acumulados, LCG/KG/GMc/asiento nuevos, BA3 25 m³/h + banco, colector de cubierta, VA-1, descargas al espejo, [NV] listados).
+- **C1 (A7):** 3 aberturas nuevas en el espejo (2×DN100 z 1,75 y 1×DN65 z 1,90, con retención de cierre positivo) en K8; llenado/venteo sin cambio de posición, venteo DN65; hidrantes H1/H2/H3 y subida de colector en cubierta; tablas GM/KG/LCG y hojas de condición con los valores nuevos; `E3_ESCAPE_GASES = FALTA`.
+- **C2:** consumo/autonomía sin cambio (11,77 L/MN; 366/305 MN [REF]); carga de las PTO de BA1/BA2 sobre el motor [NV].
+- **C3 (no se rehace, solo listado):** presión de prueba del tanque contra rebose por DN65 (13,2 kPa); interrupción del longitudinal y 0,30 y marco de los cajones de mar (+8 kg); apoyos y subida del colector de cubierta; pasamamparos (BH1 4, BH2 10, BH3 1); parche de ESC_MOT contra el tramo desmontable del bucle de descarga; BA3 + banco en E1 (+140 kg).
+- **C4:** el sistema contra incendio de C4-15 (motobombas + 3 hidrantes, 0,110 t) se reemplaza por el de C5 (BA3 25 m³/h, colector de cubierta, VA-1, H1/H2/H3); CO₂ sin cambio.
+- **Decisiones para Ana:** opción de BA3 (eléctrica con banco / diésel / baterías de arranque); colector de incendio en cubierta; escape de gases; criterio del margen 15 % ya incumplido.

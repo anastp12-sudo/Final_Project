@@ -1,4 +1,4 @@
-Base (v14 plena carga C1 SUMA, casillaje 1,4 t, casco 12,5 t, con vidrio 12+12): Delta 34.404312350335736 t, LCG 8.183545451551634 m, KG 1.7676702070055812 m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util 4315 L
+Base (v14 plena carga C1 SUMA, casillaje 1,4 t, casco 12,5 t, con vidrio 12+12): Delta 34.404312350335736 t, LCG 8.175552267522852 m, KG 1.7681497980473084 m, b 5,15 m, beta 19,1, eps 9,9 (eje 8,5 + rocker 1,4), eta_o 0,58, margen de servicio 15 %, sfoc 0,215 kg/kWh (21 kn); util 4315 L
  V kn    Cv   tau   R kN  PE kW PB serv  %MCR   sfoc    L/h   L/MN aut. total MN aut. c/res.20 % t 350 MN h comb. 350 MN L reserva 350 MN %
  21.0  1.52  3.99   40.3    435     908    82  0.215    230  10.93           395             329       16.7           3826               13
  19.0  1.38  4.11   38.7    378     788    72  0.215    199  10.49           411             343       18.4           3672               17

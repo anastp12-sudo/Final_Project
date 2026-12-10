@@ -842,6 +842,12 @@ M_C4 = sum(i['m'] for i in _C4); X_C4 = sum(i['m'] * i['x'] for i in _C4) / M_C4
 nuevo['C4_neto_vs_C0_v14 (A4-213/219, v3.1)'] = (M_C4, X_C4, Z_C4)
 _Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C4, _Wm[1], _Wm[2])      # el margen absorbe los +1 042 kg (v3.1)
 p('A3-222: C4 neto vs C0 v14 = %+.0f kg en (x %.2f; y %.2f; z %.2f) [centroide de la suma con signo]; margen de diseno %.3f -> %.3f t (absorbe; Delta fijo)' % (1000 * M_C4, X_C4, Y_C4, Z_C4, _Wm[0], _Wm[0] - M_C4))
+# ---- A3-241 (cierre C5; A3-232...240, propuesta; A4-224...234): neto de C5 vs C0 v14 + C4 v3.1 = items C5 de A3 (salida_c5/c5_pesos_A3.json, calculos/agente3/c5_232_revision.py; A4 proponia +598,5 kg, A3 +811 kg), margen absorbe (Delta fijo)
+_C5A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'salida_c5', 'c5_pesos_A3.json')))['items'][len(_C4):]
+M_C5 = sum(i['m'] for i in _C5A); X_C5 = sum(i['m'] * i['x'] for i in _C5A) / M_C5; Z_C5 = sum(i['m'] * i['z'] for i in _C5A) / M_C5; Y_C5 = sum(i['m'] * i['y'] for i in _C5A) / M_C5
+nuevo['C5_neto_vs_C0_v14_y_C4 (A3-241, propuesta)'] = (M_C5, X_C5, Z_C5)
+_Wm = nuevo['margen_de_diseno']; nuevo['margen_de_diseno'] = (_Wm[0] - M_C5, _Wm[1], _Wm[2])
+p('A3-241: C5 neto = %+.0f kg en (x %.2f; y %.2f; z %.2f); margen de diseno %.3f -> %.3f t (acumulado C4+C5 %+.0f kg; Delta fijo)' % (1000 * M_C5, X_C5, Y_C5, Z_C5, _Wm[0], _Wm[0] - M_C5, 1000 * (M_C4 + M_C5)))
 def cg(D):
     w = sum(v[0] for v in D.values()); return w, sum(v[0] * v[1] for v in D.values()) / w, sum(v[0] * v[2] for v in D.values()) / w
 w0, x0_, z0_ = cg(W); w1, x1_, z1_ = cg(nuevo)
@@ -892,6 +898,14 @@ J['propulsion_v14'] = dict(descripcion='A3-192 (cierre v14 de A4, A4-174...180):
     eje=dict(eps_deg=r2(EPS), psi_deg=r2(PSI), brida=(X_FL, Y_FL, r2(Z_FL)), arbotante_x=r2(X_ARB), salida_casco_x=r2(x_exit), L_expuesto_m=r2(L_EXP), z_en_BH1=r2(eje_z(X_BH['BH1'])), z_en_BH2=r2(eje_z(X_BH['BH2'])), motor_inclinacion_deg=r2(EPS - 10.0)),
     pesos=dict(motor_reductor_mas_t=DM_MOT, tunel_t=W_TUN, helices_t=W_HEL, margen_mas_t=r2(0.15 * (DM_MOT + W_TUN + W_HEL)), delta_C1_esperado_t=r2(DM_MOT + W_TUN + W_HEL + 0.15 * (DM_MOT + W_TUN + W_HEL))),
     corrimientos=dict(fondeo_movil_x=X_FONDEO_MOV, seguridad_x=X_SEG, nota='A3-192/193'))
+# ---- A3-241: sistemas auxiliares C5 (propuesta A3-232...240, pendiente de ratificacion de A4) con rutas reales de c5_modelo.py
+import c5_modelo as _M5
+_pen = _M5.penetraciones
+J['sistemas_c5'] = dict(descripcion='A3-241 (C5): componentes y rutas reales; posiciones [EST], fichas D16/ZF [NV]; estado propuesta (A4 revisa)', neto_c5_kg=round(1000 * M_C5, 1), acumulado_c4_c5_kg=round(1000 * (M_C4 + M_C5), 1), centro_c5=dict(x=r2(X_C5), y=r2(Y_C5), z=r2(Z_C5)),
+    componentes={k: dict(caja=[round(v, 3) for v in c['box']], desc=c['desc']) for k, c in _M5.COMP.items()},
+    tuberias={k: dict(serv=t['serv'], fun=t['fun'], DN=t['DN'], OD=t['OD'], mat=t['mat'], L_m=round(_M5.longitud(t['pts']), 2), pts=[list(map(float, q)) for q in t['pts']]) for k, t in _M5.PIPES.items()},
+    descargas_espejo=[dict(id='D1_E', x=0.0, y=0.46, z=1.75, DN=100), dict(id='D1_B', x=0.0, y=-0.46, z=1.75, DN=100), dict(id='D2_BA3', x=0.0, y=0.75, z=1.90, DN=65)],
+    cambios_vs_A4='fill/vent se mantienen A3-134 (x 3,5/4,2; |y| 1,95); bomba de aceite a babor E2; BA3 25 m3/h con banco propio en E1; colector de incendio en cubierta (estribor y 2,45)')
 json.dump(J, open(os.path.join(OUT, 'arreglo_general.json'), 'w'), indent=1, ensure_ascii=False, default=float)
 with open(os.path.join(OUT, 'mamparos_espacios.csv'), 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['tipo', 'id', 'nombre', 'x_inicio_m', 'x_fin_m', 'cuaderna_ini', 'cuaderna_fin', 'z_piso_m', 'uso/funcion'])
