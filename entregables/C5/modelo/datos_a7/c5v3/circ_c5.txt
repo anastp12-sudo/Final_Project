@@ -1,0 +1,52 @@
+=== A7 C5 v3 - E1 (piso z 1,00) ===
+  E1: altura libre neta sobre piso en x 1,0: 1.439 m; ESC_POP abertura x 0.9-1.5, y -0.3..0.3
+  -- hmin 0.0 (altura libre exigida sobre el piso)
+  E1 pie ESC_POP (1,2;0) -> servo E (frente, 0,8; 0,70) h>=0.0: ancho libre 1.160 m (cuello x=0.67 y=0.27); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 1.44
+  E1 pie ESC_POP -> servo B (0,8; -0,70) h>=0.0: ancho libre 1.200 m (cuello x=0.69 y=-0.27); L=0.2 m; 50:OK 60:OK; altura libre min en ruta 1.44
+  E1 pie ESC_POP -> BI1 cara de crujia (1,65; 0,12) h>=0.0: ancho libre 1.160 m (cuello x=1.31 y=-0.27); L=0.7 m; 50:OK 60:OK; altura libre min en ruta 1.43
+  -- hmin 0.9 (altura libre exigida sobre el piso)
+  E1 pie ESC_POP (1,2;0) -> servo E (frente, 0,8; 0,70) h>=0.9: ancho libre 1.160 m (cuello x=0.67 y=0.27); L=0.5 m; 50:OK 60:OK; altura libre min en ruta 1.44
+  E1 pie ESC_POP -> servo B (0,8; -0,70) h>=0.9: ancho libre 1.200 m (cuello x=0.69 y=-0.27); L=0.2 m; 50:OK 60:OK; altura libre min en ruta 1.44
+  E1 pie ESC_POP -> BI1 cara de crujia (1,65; 0,12) h>=0.9: ancho libre 1.160 m (cuello x=1.31 y=-0.27); L=0.7 m; 50:OK 60:OK; altura libre min en ruta 1.43
+  E1 pie A3 (1.55, 0.0) -> servo E (0,8; 0,70): ancho libre 0.320 m (cuello x=1.15 y=0.31); L=1.1 m; 50:NO 60:NO; altura libre min en ruta 1.43
+  E1 pie A3 (1.55, 0.0) -> servo B (0,8; -0,70): ancho libre 0.360 m (cuello x=0.81 y=-0.69); L=1.0 m; 50:NO 60:NO; altura libre min en ruta 1.43
+  E1 pie A3 (1.55, 0.0) -> BI1 cara (1,65; 0,12): ancho libre 0.400 m (cuello x=1.65 y=0.11); L=0.2 m; 50:NO 60:NO; altura libre min en ruta 1.43
+  separaciones directas (cajas): BI1-servo E: dx +0.00 (solapan en x), dy +0.100 m ; BI1 cara de proa a ESC_POP abertura (x1 1,5): -0.20 ; WL_E y 0,85-1,27 vs servo (y 0,85-1,65): ver arriba
+=== A7 C5 v3 - E2 (piso z 0,90) ===
+  -- E2 sin cruces de tuberia ni escape (control, como v2)
+  E2 pie ESC_AUX (5,1;0) -> boca TF_E (3,8; 1,55) h>=1.4: ancho libre 0.640 m (cuello x=2.33 y=0.67); L=5.4 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> boca TF_B (3,8; -1,55) h>=1.4: ancho libre 0.671 m (cuello x=2.69 y=-0.41); L=4.7 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> TAB (2,75; 0,30) h>=1.4: ancho libre 0.760 m (cuello x=2.75 y=0.29); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> CO2 (3,0; -0,30) h>=1.4: ancho libre 0.400 m (cuello x=3.01 y=-0.31); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.48
+  E2 pie ESC_AUX2 (2,15;0) -> ESC_AUX (5,1;0) h>=1.4: ancho libre 0.800 m (cuello x=3.55 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> boca TF_E (3,8; 1,55) h>=1.3: ancho libre 0.640 m (cuello x=2.33 y=0.67); L=5.4 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> boca TF_B (3,8; -1,55) h>=1.3: ancho libre 0.671 m (cuello x=2.69 y=-0.41); L=4.7 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> TAB (2,75; 0,30) h>=1.3: ancho libre 0.760 m (cuello x=2.75 y=0.29); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  E2 pie ESC_AUX (5,1;0) -> CO2 (3,0; -0,30) h>=1.3: ancho libre 0.400 m (cuello x=3.01 y=-0.31); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.48
+  E2 pie ESC_AUX2 (2,15;0) -> ESC_AUX (5,1;0) h>=1.3: ancho libre 0.800 m (cuello x=3.55 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 1.48
+  -- E2 con escape y cruces (v3)
+  E2 pie ESC_AUX (5,1;0) -> boca TF_E (3,8; 1,55) h>=1.3: RUTA IMPOSIBLE (ni con 0,02 m)
+  E2 pie ESC_AUX (5,1;0) -> boca TF_B (3,8; -1,55) h>=1.3: RUTA IMPOSIBLE (ni con 0,02 m)
+  E2 pie ESC_AUX (5,1;0) -> TAB (2,75; 0,30) h>=1.3: ancho libre 0.760 m (cuello x=2.75 y=0.29); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  E2 pie ESC_AUX (5,1;0) -> CO2 (3,0; -0,30) h>=1.3: ancho libre 0.400 m (cuello x=3.01 y=-0.31); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.35
+  E2 pie ESC_AUX2 (2,15;0) -> ESC_AUX (5,1;0) h>=1.3: ancho libre 0.800 m (cuello x=3.55 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  E2 pie ESC_AUX (5,1;0) -> boca TF_E (3,8; 1,55) h>=0.9: ancho libre 0.640 m (cuello x=2.33 y=0.67); L=5.4 m; 50:OK 60:OK; altura libre min en ruta 0.97
+  E2 pie ESC_AUX (5,1;0) -> boca TF_B (3,8; -1,55) h>=0.9: ancho libre 0.671 m (cuello x=2.69 y=-0.41); L=4.7 m; 50:OK 60:OK; altura libre min en ruta 0.98
+  E2 pie ESC_AUX (5,1;0) -> TAB (2,75; 0,30) h>=0.9: ancho libre 0.760 m (cuello x=2.75 y=0.29); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  E2 pie ESC_AUX (5,1;0) -> CO2 (3,0; -0,30) h>=0.9: ancho libre 0.400 m (cuello x=3.01 y=-0.31); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.35
+  E2 pie ESC_AUX2 (2,15;0) -> ESC_AUX (5,1;0) h>=0.9: ancho libre 0.800 m (cuello x=3.55 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  E2 pie ESC_AUX (5,1;0) -> boca TF_E (3,8; 1,55) h>=0.0: ancho libre 0.640 m (cuello x=2.33 y=0.67); L=5.4 m; 50:OK 60:OK; altura libre min en ruta 0.97
+  E2 pie ESC_AUX (5,1;0) -> boca TF_B (3,8; -1,55) h>=0.0: ancho libre 0.671 m (cuello x=2.69 y=-0.41); L=4.7 m; 50:OK 60:OK; altura libre min en ruta 0.98
+  E2 pie ESC_AUX (5,1;0) -> TAB (2,75; 0,30) h>=0.0: ancho libre 0.760 m (cuello x=2.75 y=0.29); L=2.5 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  E2 pie ESC_AUX (5,1;0) -> CO2 (3,0; -0,30) h>=0.0: ancho libre 0.400 m (cuello x=3.01 y=-0.31); L=2.2 m; 50:NO 60:NO; altura libre min en ruta 1.35
+  E2 pie ESC_AUX2 (2,15;0) -> ESC_AUX (5,1;0) h>=0.0: ancho libre 0.800 m (cuello x=3.55 y=-0.01); L=2.1 m; 50:OK 60:OK; altura libre min en ruta 1.35
+  pasillo BAT_E-TF_E a x 4,7: TF_E y_int 1.87 - BAT_E y1 1.15 = 0.72 m ; escape ocupa |y| 0,85-1,15 (z 1,85-2,15): proyeccion sobre el pasillo 0,00 m
+=== A7 C5 v3 - E5 (panol, piso z 1,00) ===
+  ESC_PP abertura x 15.3-15.9 y -1.0..-0.4; centro (15.600000000000001, -0.7); hull semimanga a z 1,05: x 14: 1.68, x 15,35: 1.37, x 17,8: 0.57
+  E5 pie ESC_PP (15.600000000000001, -0.7) -> BI2 cara de crujia (15,35; 0,20) h>=0.0: ancho libre 0.520 m (cuello x=15.35 y=0.21); L=1.0 m; 50:OK 60:NO; altura libre min en ruta 1.58
+  E5 pie ESC_PP -> centro panol (16,6; 0) h>=0.0: ancho libre 0.600 m (cuello x=15.61 y=-0.69); L=1.5 m; 50:OK 60:NO; altura libre min en ruta 1.60
+  E5 pie ESC_PP (15.600000000000001, -0.7) -> BI2 cara de crujia (15,35; 0,20) h>=0.9: ancho libre 0.520 m (cuello x=15.35 y=0.21); L=1.0 m; 50:OK 60:NO; altura libre min en ruta 1.58
+  E5 pie ESC_PP -> centro panol (16,6; 0) h>=0.9: ancho libre 0.600 m (cuello x=15.61 y=-0.69); L=1.5 m; 50:OK 60:NO; altura libre min en ruta 1.60
+  E5 pie ESC_PP -> pasillo central frente a BI2 (15,35; 0,0): ancho libre 0.600 m (cuello x=15.61 y=-0.69); L=0.8 m; 50:OK 60:NO; altura libre min en ruta 1.58
+  E5: maximo circulo inscripto 1.160 m ; pasillo central entre modulos: y -0.45..0.45 = 0.90 m
+  estiba perdida: modulo E original x 14,2-17,8 y 0,45-1,00 z 1,0-1,8 = 1.584 m3 ; actual (partido) = 1.276 m3 ; perdida 0.308 m3 (A3: 0,31)

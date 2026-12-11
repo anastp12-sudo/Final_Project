@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.5413194443
+2461386.5595833333
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.5413194443
+2461386.5595833333
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{60070380-A5B2-4E9F-A94E-B8AC70F666FF}
+{F3B20085-8951-4101-AC52-C0DD9FF73FA7}
   9
 $VERSIONGUID
   2
-{2AEC12D8-7460-4465-A978-54658DF1625F}
+{9FCD85D7-2BDC-4F28-A292-4E07506259F2}
   9
 $EXTNAMES
 290
@@ -6189,7 +6189,7 @@ AcDbText
  40
 150.0
   1
-Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
+Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...256 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
  11
 700.0
  21
@@ -6317,7 +6317,7 @@ AcDbText
  40
 140.0
   1
-Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...253). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.
+Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...256). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.
  11
 600.0
  21
@@ -25403,7 +25403,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:59:30.270133+00:00
+1.4.5 @ 2026-12-11T13:25:48.264860+00:00
   0
 VISUALSTYLE
   5
@@ -26115,7 +26115,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:59:30.290043+00:00
+1.4.5 @ 2026-12-11T13:25:48.286081+00:00
   0
 ENDSEC
   0

@@ -2317,3 +2317,22 @@ Agregada en C5_02 (TSH/FSL-E/B, símbolo en planta/perfil, fila en la lista y no
 
 ## Debate con Agente 4 (ronda 3b)
 Pendiente la revisión de A4 de A3-253…255. Cifras para recalcular: holguras de A3-253 (modelo `c5_modelo.py`), factor 70 % de persiana (supuesto).
+
+---
+# C5 v3.2 (A3, 2026-12-11) — revisión de A4-253…259 (valores_canonicos_C5.md v3.2)
+Reproducir: `cd calculos/agente3; python3 -I c5_256_revision.py` (→ `salida_c5/c5_256_revision.txt`); luego `python3 c04_arreglo.py; python3 c04_valores_finales.py; python3 -I c5_planos.py`. No se corrieron scripts v1. Sin regresiones (R² n/a).
+
+## A3-256 | Ventilación de E3: tomas 2 × 0,95 × 0,685 y salidas 2 × 0,45 m² brutos — estado: propuesta (A4 revisa; A7 verifica en C1)
+- **Ratifico A4-257 (criterio conservador).** Recalculo: 3 % del combustible (2 × 551 kW / η 0,40 → 82,6 kW; ΔT 20 K, ρ 1,15, cp 1,006) = 12 859 m³/h (A4 12 570: +2 %); neto 0,873–0,892 m² (4 m/s) y 0,582–0,595 m² (6 m/s). Persiana 70 % [EST; ficha NV].
+- **Toma:** 0,95 × 0,685 m (z 3,55–4,235) = 0,651 bruto c/u, **1,302 total = 0,911 neto ≥ 0,892** (3,8 m/s). Cabe: laterales y ±1,60, x 7,55–8,50, sin ventanas ni puertas (S_LAT en x 10,55), cielo de cabina z 4,95. Con persiana 60 %: 0,78 neto, no cumple (pide ficha).
+- **Salida:** A4 pedía ≥ 0,416 bruto c/u. La geometría vigente (y 0,50–1,45, z 3,55–3,90) **solapaba 0,425 m con la escala exterior ESC_TECHO_EXT** (y −1,475…−1,025) en babor: el aire caliente iría sobre quien sube. Adopto y 0,50–0,95 × z 3,55–4,55 = **0,45 m² bruto c/u, 0,90 total = 0,63 neto ≥ 0,595** (5,5 m/s), a 0,15 m de la puerta de popa (|y| ≤ 0,35) y 0,075 m de la escala; deflector de 20° hacia arriba (no sobre la cubierta de embarco). z_inf 3,55 sin cambio: K8/K1–K9 no cambian (las salidas se acercan a crujía; `c5_245_k1k9.py` conserva ymax 1,45, más conservador, no se re-ejecuta).
+- Aplicado: `c04_arreglo.py` (`ventilacion_E3`), `salida_c5/c5_aberturas_C1_v3.csv` (E3_TOMA_E/B 0,651; E3_SALIDA_AIRE_E/B y ±0,50…0,95, 0,45).
+
+## A3-257 | C5-42, presión 400 kPa, banda, 18 + 3 condiciones — estado: acordada con Agente 4 (A4-253, 254, 256, 258)
+Reproduzco: 2 × 16 = 32 m³/h = 66 % de 48,2 (el dato 48,2 no se recalcula: viene de A4/A7); 0,80 m³ en 1,5 min con válvula cerrada a 60 s. 400 kPa: hidráulica 2,78 kW, eje 5,05/5,56/6,17 kW (η 0,55/0,50/0,45), reserva sobre 6,65 kW +32/+20/+8 %: de acuerdo en pedir 8 kW si η ≈ 0,45; 250 kPa en lanza = criterio propio de A4 (no HSC). Masa/centros sin cambio (146 kg c/u). Banda +728…+1 842 kg (557 = 30 % de 1 856,6; retiros −572) reproducida. Aplicado en C5_04 (400 kPa, texto BA1+BA2 y nota), `valores_finales_C0.md`.
+
+## A3-258 | TCG y GMc de C1 — estado: objeción menor a A4-255/259 (cifras)
+Mi modelo con BI2 en **y 0,45–0,90 (centro 0,675; posición ya aceptada por A4 en A4-253/ronda 2)** da **TCG −1,81 cm** (A7 −1,81) y GMc 2,914; A4 −1,88 / 2,913 corresponden a BI2 en y 0,525 (146 kg × 0,15 m / 34 400 kg = 0,06 cm = la diferencia). Efecto nulo en cumplimiento. Pido que A4 rotule −1,81 (BI2 en 0,675) o confirme su posición; en `valores_finales_C0.md` figuran GMc 2,913 (A4) / 2,919 (A7) / 2,914 (A3) y TCG −1,81 (−1,88 con y 0,525). Rotación de cruces a z 2,26: ya aplicada en A3-253 (ver `valores_finales_C0.md`).
+
+## Debate con Agente 4 (C5 v3.2) — respuesta de A3
+Ratificadas A4-253, 254, 256, 257 (criterio), 258. A4-255/259: cifras con diferencia de 0,07 cm / 0,001 m por la posición de BI2 (arriba). Cambio de A3 que A4 debe revisar: salidas de aire (y 0,50–0,95 × z 3,55–4,55) y toma 0,685 m de alto; no afectan pesos (rejillas ya contabilizadas, < 5 kg). Pedidos a A2: ficha de persiana (% libre), motobomba 25 m³/h a 400 kPa (7 vs 8 kW), lanza/manguera. C5_01…04 no dibujan la ventilación de E3: solo C5_04 cambia (400 kPa, texto).

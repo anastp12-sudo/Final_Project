@@ -1,0 +1,28 @@
+== (1) Ventilacion de E3 ==
+  eta_t 0.4: calor a E3 82.6 kW -> Q 3.57 m3/s = 12859 m3/h (A4: 12 570)
+  eta_t 0.42: calor a E3 78.7 kW -> Q 3.40 m3/s = 12247 m3/h (A4: 12 570)
+  A4 12 570 m3/h: toma neta 0.873 m2 (4 m/s), salida neta 0.582 m2 (6 m/s)
+  A3 12 850 m3/h: toma neta 0.892 m2 (4 m/s), salida neta 0.595 m2 (6 m/s)
+  Persiana 70 % libre [EST; ficha NV]:
+  TOMA adoptada 0.95 x 0.685 (z 3,55-4.235) = 0.651 m2 bruto c/u; total 1.302; neto 0.911 vs 0.892 (A3) / 0.873 (A4): OK; v 3.83 m/s
+  SALIDA adoptada y 0.5-0.95 x z 3.55-4.55 = 0.450 m2 bruto c/u; total 0.900; neto 0.630 vs 0.595 (A3) / 0.582 (A4): OK; v 5.54 m/s
+  Con la salida anterior 0,95 x 0,35 = 0,33 c/u: neto 0.462 -> v 7.56 m/s (no cumple 6 m/s)
+  Persiana 60 %: toma neta con 1,30 bruto = 0.780 vs 0.873 -> NO (pedir ficha); salida 0,90 bruto = 0.540 vs 0.582 -> NO
+
+== (2) Cabe en la cara de popa de la casilla (x 7,50) y en los costados ==
+  Cara de popa, y de babor a estribor: ESC_TECHO_EXT babor y -1,475...-1,025 (centro -1,25, ancho 0,45); puerta de popa |y| <= 0,35 (ancho 0,70); salidas |y| 0,50-0,95.
+  Holgura salida-puerta 0.150 m; salida B-escala 0.075 m (con la salida anterior |y| 0,50-1,45 la de babor SOLAPABA 0,425 m con la escala: el aire caliente a 6 m/s da sobre quien sube)
+  Altura: z 3,55-4,55 = umbral 1,10 m / tope 2.10 m sobre cubierta (zd ~2,45); techo z 5,05: queda 0,50 m; deflector a 20 grados hacia arriba (no sobre la cubierta de embarco).
+  Tomas laterales y +-1,60, x 7,55-8,50, z 3,55-4,235: sin ventanas ni puertas laterales en x < 10,2 (S_LAT x 10,55); cielo de cabina z 4,95 > 4,235; sin interferencia con ESC_TECHO_EXT (mamparo de popa).
+  z_inf de ambas aberturas = 3,55 (sin cambio): K8 y K1-K9 no cambian (las salidas se acercan a crujia: margen igual o mejor).
+
+== (3) Motobombas a 400 kPa ==
+  380 kPa: hidraulica 2.64 kW; eje 4.80/5.28/5.86 kW (eta 0,55/0,50/0,45); 7 kW x 0,95 = 6,65: reserva +39/+26/+13 %
+  400 kPa: hidraulica 2.78 kW; eje 5.05/5.56/6.17 kW (eta 0,55/0,50/0,45); 7 kW x 0,95 = 6,65: reserva +32/+20/+8 %
+  BA1+BA2 = 2 x 16 = 32 m3/h = 66 % de 48,2 m3/h; neto +16.2 m3/h; 60 s: 0.80 m3 -> 1.5 min
+  Rotura DN100: 48,2 m3/h es dato de A4/A7 (no recalculado aqui); la cuenta aritmetica de A4-253 se reproduce.
+
+== (4) TCG / GMc / banda ==
+  A3 (c5_245_k1k9.txt, BI2 en y 0,45-0,90, centro 0,675): C1 TCG -1,81 cm, GMc 2,914. A4: TCG -1,88 (con BI2 en y 0,525, ver c5_k1k9_v3: A4 conserva la posicion v2/1 de su propio motor), GMc 2,913; A7 -1,81 y 2,919.
+  Efecto de BI2 desplazada 0,15 m: 146 kg x 0,15 m / 34 400 kg = 0.06 cm  = diferencia entre -1,88 y -1,81 (0,07 cm): coherente.
+  Banda: +-30 % de 1856.6 = +-557; retiros -572: +728 ... +1842 kg (A4-256: +728...+1 842: OK)

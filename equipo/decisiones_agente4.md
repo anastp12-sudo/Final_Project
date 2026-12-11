@@ -2810,3 +2810,31 @@ Pesos: A3 +1 284,5 vs A4 +1 284,6 kg (0,01 %): **neto canónico v3.1 = +1 285 kg
 
 ### Debate con Agente 3 (C5 ronda 3, ronda 2) — resumen
 **Ratificado y cerrado:** A3-245…252. **A4 acepta ambas objeciones** (cruces por encima; BI2 en y 0,45–0,90). **A3 debe aplicar/aclarar (menor):** (1) cruces a z ≈ 2,26 equilibrado si el cielo local lo permite (hoy 0,030 m al escape), tramos continuos sin juntas y camisa estanca; (2) declarar si las aberturas de E3 (0,437 / 0,33 m²) son netas; (3) agregar la alarma de temperatura/flujo del mezclador a la lista de C5_02 (plano). Nada más cambia en el arreglo ni en los planos de A3. Pedidos a A2 sin cambio (fichas de motobomba, waterlift, D16 MH: contrapresión, silenciador, PTO).
+
+---
+# C5 v3.2 (A4, 2026-12-11) — correcciones tras la verificación de A7 (C5v3-V01…V28)
+Cálculo reproducible: `calculos/agente4/c5_r3_05_v32.py` → `c5_salida/c5_r3_05_v32.txt` (correr sin `-I`). Tabla: `c5_salida/valores_canonicos_C5.md` (v3.2; v3.1 en `valores_canonicos_C5_v31_respaldo.md`). Sin regresiones (R² n/a). Todo **propuesta**: A3 revisa (A3-253 en adelante); A7 reverifica.
+
+## A4-253 | C5-42: BA1+BA2 no igualan la rotura DN100 — estado: propuesta
+BA1+BA2 = 2 × 16 = **32 m³/h = 66 %** de los 48,2 m³/h (el «≈ 46–50» era de 2 bombas de 25 m³/h con PTO, v2). Ingreso neto +16 m³/h: válvula cerrada a 60 s → 0,80 m³ achicados en 1,5 min (a 120 s: 3,0 min); sin cerrar, 3,09 m³ netos bajo el piso en ≈ 11 min. Se reescribe C5-42 sin afirmar igualdad; sigue valiendo: válvulas accesibles, alarma de 2 etapas. No cambia pesos ni arreglo.
+
+## A4-254 | Presión de motobombas: 250 kPa es criterio propio; adoptar 400 kPa — estado: propuesta (A3 revisa: potencia/pesos de BI)
+HSC 7.7.5 no fija presión en lanza (A7 V11/V28 confirma): **250 kPa = criterio propio de A4** [EST]. Rango necesario con manguera rugosa (ε 0,15–0,5 mm), colector DI 66/70, 17–18 m, K 4–6: **358–391 kPa**; 380 quedaba −2,9 %. **Adopto 400 kPa** (+2,2 % sobre el máximo; +12 % sobre el mínimo). Efecto: hidráulica 2,64 → 2,78 kW; eje 5,05/5,56/6,17 kW (η 0,55/0,50/0,45); reserva del motor de 7 kW × 0,95: +32/+20/+8 % (con η 0,45 casi sin holgura: pedir 8 kW o la ficha); consumo 1,76 L/h, tanque 15 L = 8,5 h (7,6 h con η 0,45). **Masa y centros sin cambio** (146 kg c/u, clase 7–8 kW): no toca K1–K9. Con 300 kPa en lanza se necesitan 408–441 kPa: 400 no lo cubre (se define con ficha de lanza/manguera [NV], pedido A2). A3: rótulos 380 → 400 kPa en C5_04.
+
+## A4-255 | C5-53: TCG −1,88 cm — estado: propuesta
+TCG de C1 con C5 = **−1,88 cm** (K1–K9 de A4, `c5_k1k9_v3.txt`); A7 −1,81 (BI2 en y 0,675 vs 0,525). El «−2,54» (C5-53, `c5_07_pesos_v3.txt`) no salía de ninguna cuenta: se retira. `c5_07_pesos_v3.txt` conserva la errata (archivo de salida viejo; no se regenera: sin cambio de cálculo, vale esta nota).
+
+## A4-256 | Banda de pesos sobre el bruto — estado: propuesta
+±30 % se aplica a lo estimado: bruto con escape 1 856,6 kg → ±557 kg, retiros −572 fijos: **+728…+1 842 kg** (sin escape +471…+1 366). Reemplaza +899…+1 670 (A7 C5v3-V02: la anterior subestimaba). El canónico +1 285 kg no cambia.
+
+## A4-257 | Ventilación de E3: criterio conservador y áreas netas/brutas — estado: propuesta (A3 dibuja)
+Adopto el criterio conservador: **0,87 m² netos de entrada a 4 m/s y 0,58 m² netos de salida a 6 m/s** (12 570 m³/h, 3 %, ΔT 20 K [REF]; rango de incertidumbre 0,87–1,45 m²). Con persiana 70 % libre [EST; ficha NV], **A3 debe dibujar:** toma **≥ 1,25 m² brutos** (hoy 2 × 0,95 × 0,66 = 1,254: cumple con +0,6 %, sin holgura; recomiendo **2 × 0,65 = 1,30 m²** → 0,91 neta); salida **≥ 0,83 m² brutos (≥ 0,416 c/u)**, hoy 2 × 0,33 = 0,66 → 0,462 neta = 7,56 m/s: no cumple (el criterio físico mínimo de 0,33 m² sin aire de combustión sí). Con persiana 60 %: toma 1,46 m², no cumple la geometría actual → pedir ficha. Sustituye la condición de A4-251.
+
+## A4-258 | Recuento de condiciones K1–K9 — estado: propuesta
+Son **18 condiciones + 3 de referencia** (C1ref, C5ref, E3-C5ref; sin cambio de pesos): 18 × 9 = 162 criterios, 0 incumplimientos; v3.1 («16 condiciones, 144») contaba mal las filas de `c5_k1k9_v3.txt`. Márgenes mínimos sin cambio.
+
+## A4-259 | GMc de C1 — estado: propuesta
+GMc C1 **2,913 m (A4)** vs 2,919 (A7), mínimo E3-C5 2,453 vs 2,451: diferencia ≤ 0,006 m por BI2 en y y aberturas; se rotula con ambos valores en C5-54. Sin efecto en el cumplimiento.
+
+### Debate con Agente 3 (C5 v3.2) — qué debe aplicar A3
+1) C5_04: presión 400 kPa (no 380) y rotular 250 kPa en lanza como criterio de A4, no HSC; reescribir el texto de BA1+BA2 (32 m³/h, no igualan los 48 m³/h). 2) C5-53: TCG −1,88 cm; banda +728…+1 842 kg (informe). 3) «18 condiciones + 3 de referencia» y GMc C1 2,913 (A4)/2,919 (A7). 4) E3 (C1/planos): toma ≥ 1,25 m² brutos (recomendado 2 × 0,65), salida ≥ 0,83 m² brutos (≥ 0,416 c/u; hoy 0,33 c/u no cumple 6 m/s). 5) Pedido A2: ficha de persiana (% libre), motobomba (curva a 25 m³/h y 400 kPa, motor 7 vs 8 kW), lanza/manguera. 6) Neto +1 285 kg, centros y K1–K9 no cambian.

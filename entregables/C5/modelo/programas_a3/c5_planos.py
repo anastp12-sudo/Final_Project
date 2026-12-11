@@ -4,7 +4,7 @@ Cada plano: planta + perfil de E1-E3 (rutas REALES de c5_modelo.py, mismas que s
 (almacenamiento -> distribucion -> descargas, flechas de flujo), un color y un tipo de linea por servicio, lista de simbolos con caracteristicas
 (material, diametro, tipo de valvula, caudal, presion) y notas de instalacion.
 Simbologia: ISO 10628-2 / ISO 14617 SIMPLIFICADA [NV: simbologia de catedra no disponible]. Normas faltantes (Ord. 1/20, 3/05, 8/99, MARPOL, ABS Parte 4): [NV].
-Estado: C5 v3 CONVENCIONAL (decision de Ana; A3-245...253 con A4-243...248): PROPUESTA de A3 pendiente de ratificacion de A4 en lo que cambia (L_X/F_X sobre el escape, BI2 en y 0,45-0,90, waterlift a |y| 1,06); decide Ana: altura de boca, margen 15 %.  Sin regresiones (R2 n/a).
+Estado: C5 v3 CONVENCIONAL (decision de Ana; A3-245...256 con A4-243...248): PROPUESTA de A3 pendiente de ratificacion de A4 en lo que cambia (L_X/F_X sobre el escape, BI2 en y 0,45-0,90, waterlift a |y| 1,06); decide Ana: altura de boca, margen 15 %.  Sin regresiones (R2 n/a).
 Reproducir: cd calculos/agente3 && python3 c5_planos.py
 """
 import os, sys, math
@@ -150,12 +150,12 @@ def marco(L, titulo, n, sub):
     L.rect(0.3, 0.3, W_ - 0.3, H_ - 0.3, "TABLA", lw=2.0)
     L.text((0.7, H_ - 0.85), titulo, 0.42, "TEXTO", bold=True)
     L.text((0.7, H_ - 1.35), sub, 0.2, "TEXTO")
-    L.text((0.7, H_ - 1.7), "Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - " + FECHA, 0.15, "TEXTO")
+    L.text((0.7, H_ - 1.7), "Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...256 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - " + FECHA, 0.15, "TEXTO")
     L.text((0.7, H_ - 2.0), "Unidades: m, mm (DN = diametro nominal), kPa, m3/h. Ejes: x desde el espejo (+proa), y + estribor, z desde la linea base. Simbologia ISO 10628-2/14617 simplificada " + NV, 0.15, "TEXTO")
     # bloque de titulo
     L.rect(0.3, 0.3, W_ - 0.3, 1.5, "TABLA", lw=1.5)
     L.text((0.6, 1.0), f"PLANO C5-{n:02d}/04  {titulo}", 0.3, "TEXTO", bold=True)
-    L.text((0.6, 0.5), "Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...253). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.", 0.14, "TEXTO")
+    L.text((0.6, 0.5), "Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...256). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.", 0.14, "TEXTO")
     # barra de escala
     x0 = W_ - 8.5
     L.line((x0, 0.75), (x0 + 5 * SC, 0.75), "TEXTO", lw=2.0)
@@ -427,7 +427,7 @@ def detalle_E5(L, x0, y0, sc=2.35):
     L.line(f(15.55, -0.45), f(15.55, 0.45), "COTAS", lw=0.8); L.text(f(15.58, 0.0), "0,90", 0.1, "COTAS")
 
 def plano4():
-    L = Lamina("C5-04 achique lastre incendio", W_, H_); marco(L, "ACHIQUE - LASTRE - INCENDIO", 4, "Sentinas E1-E3 con 2 bombas electricas 24 V y BA4 - lastre NO APLICA - incendio: 2 motobombas diesel autonomas BI1 (E1) y BI2 (E5), 380 kPa, colector de cubierta con aisladoras")
+    L = Lamina("C5-04 achique lastre incendio", W_, H_); marco(L, "ACHIQUE - LASTRE - INCENDIO", 4, "Sentinas E1-E3 con 2 bombas electricas 24 V y BA4 - lastre NO APLICA - incendio: 2 motobombas diesel autonomas BI1 (E1) y BI2 (E5), 400 kPa, colector de cubierta con aisladoras")
     casco(L, ""); equipo_base(L, ("ME_E", "ME_B", "TF_E", "TF_B", "TAB", "BAT_E", "BAT_B", "SERVO_E", "SERVO_B", "TAC_L", "TAC_S", "TSL"))
     comp_box(L, ("BP_E", "BP_B", "BI1", "BA4", "SEP"), "ACHI", {"BP_E": "BA1", "BP_B": "BA2", "BI1": "BI1", "BA4": "BA4", "SEP": "SEP 15ppm"})
     st = {"B_COL": ("ACHI", "--", 2.4), "B_D_E": ("ACHI", "--", 2.0), "B_D_B": ("ACHI", "--", 2.0), "B_EM": ("ACHI", ":", 2.0),
@@ -469,18 +469,18 @@ def plano4():
     L.text((xs0, 20.4), "EMERGENCIA (HSC 10.3.8): aspiracion DN65 del pique E3 -> valvula de inyeccion en la aspiracion de la bomba de agua de mar del motor [NV: fabricante]; plan B: BI1", 0.09, "ACHI")
     # incendio
     L.text((xs0, 19.7), "INCENDIO (rojo): 2 motobombas diesel autonomas, ninguna en E3 (HSC 7.7.5.1-.3)", 0.15, "INCE", bold=True)
-    D.sim_bomba(L, (xs0 + 0.5, 18.7), "INCE", 0.22, "E"); L.text((xs0 + 0.5, 18.2), "BI1 (E1)\n25 m3/h\n380 kPa", 0.09, "TEXTO", "center", "top")
-    D.sim_bomba(L, (xs0 + 9.3, 18.7), "INCE", 0.22, "E"); L.text((xs0 + 9.3, 18.2), "BI2 (E5)\n25 m3/h\n380 kPa", 0.09, "TEXTO", "center", "top")
-    L.line((xs0 + 0.75, 18.7), (xs0 + 9.05, 18.7), "INCE", "-", 3.4); L.text((xs0 + 3.0, 18.9), "COLECTOR DN65 sobre cubierta, 380 kPa", 0.1, "TEXTO")
+    D.sim_bomba(L, (xs0 + 0.5, 18.7), "INCE", 0.22, "E"); L.text((xs0 + 0.5, 18.2), "BI1 (E1)\n25 m3/h\n400 kPa", 0.09, "TEXTO", "center", "top")
+    D.sim_bomba(L, (xs0 + 9.3, 18.7), "INCE", 0.22, "E"); L.text((xs0 + 9.3, 18.2), "BI2 (E5)\n25 m3/h\n400 kPa", 0.09, "TEXTO", "center", "top")
+    L.line((xs0 + 0.75, 18.7), (xs0 + 9.05, 18.7), "INCE", "-", 3.4); L.text((xs0 + 3.0, 18.9), "COLECTOR DN65 sobre cubierta, 400 kPa", 0.1, "TEXTO")
     for k, (xx, tag) in enumerate(((xs0 + 2.4, "VA-A (x 7,6)"), (xs0 + 6.8, "VA-B (x 12)"))):
         D.sim_valvula(L, (xx, 18.7), "bola", 0.09); L.text((xx, 18.25), tag, 0.09, "TEXTO", "center", "top")
     for k, tag in enumerate(("H3", "H1", "H2")):
         xx = xs0 + 1.4 + k * 3.0; L.line((xx, 18.7), (xx, 17.1), "INCE", "-", 2.2); D.sim_hidrante(L, (xx, 16.9), "INCE", 0.18); L.text((xx, 16.5), f"{tag} DN40\nmanguera Ø38x15 m\nlanza 12,5 m3/h", 0.09, "TEXTO", "center", "top")
     L.text((xs0, 15.4), "BI1: tanque 15 L, bateria 12 V 50 Ah propia, escape DN40 humedo, ventilacion 2 x DN150. Las aisladoras seccionan el colector en 3 tramos.", 0.09, "INCE")
     L.text((xs0, 15.0), "LASTRE: NO APLICA. Delta fijo; +1 t = +21 kW (2,1 %); HSC 10.4.1/10.4.2: sin lastre en tanques de combustible, trasiego aislado (A3-239).", 0.09, "TEXTO")
-    leyenda_lineas(L, xs0, 14.5, [("ACHI", "--", 2.4, "achique DN50/DN65 (Al 5083)"), ("ACHI", ":", 2.0, "aspiracion de emergencia DN65"), ("INCE", "-", 3.0, "incendio DN65 (Al 5083), 380 kPa"), ("ESCAPE", "-", 1.6, "escape humedo DN40 de BI1/BI2")])
+    leyenda_lineas(L, xs0, 14.5, [("ACHI", "--", 2.4, "achique DN50/DN65 (Al 5083)"), ("ACHI", ":", 2.0, "aspiracion de emergencia DN65"), ("INCE", "-", 3.0, "incendio DN65 (Al 5083), 400 kPa"), ("ESCAPE", "-", 1.6, "escape humedo DN40 de BI1/BI2")])
     f = [["BA1/BA2", "bombas de achique ELECTRICAS 24 V autocebantes\n(frente del motor, x 9,15-9,55), sin PTO", "bronce", "50", "autocebante", "16 m3/h\n(2,26 m/s)", "42-52 kPa, 28 A"],
-         ["BI1/BI2", "motobombas diesel 7-8 kW autonomas (E1 y E5)\ntanque 15 L, bateria 12 V 50 Ah, 146 kg c/u", "bronce / inox", "65", "autocebante", "25 m3/h", "380 kPa, eje 5-6 kW"],
+         ["BI1/BI2", "motobombas diesel 7-8 kW autonomas (E1 y E5)\ntanque 15 L, bateria 12 V 50 Ah, 146 kg c/u", "bronce / inox", "65", "autocebante", "25 m3/h", "400 kPa, eje 5,1-6,2 kW"],
          ["BA4+SEP", "membrana 1,2 m3/h 24 V + separador\n15 ppm (E2 babor, a BH1)", "bronce/Al", "25", "membrana", "1,2 m3/h", "15 ppm [NV]"],
          ["B_COL", "colector de achique E1-E3, bajo piso y 0", "Al 5083 Ø57x3", "50", "--", "14,1 req.", "v 2 m/s"],
          ["VR/3V", "6 valvulas de aspiracion 3 vias + 8 de\nramal con retencion (ramales DI 32-40)", "bronce", "32-65", "3 vias /\nretencion", "--", "PN 10"],
@@ -492,7 +492,7 @@ def plano4():
          ["CO2", "2 cilindros 45 kg en cofre de cubierta\n(C4, sin cambio)", "acero", "--", "--", "--", "[C4]"]]
     tabla_simbolos(L, xs0 - 0.2, 12.3, f, colw=(1.0, 3.5, 1.5, 0.9, 1.3, 1.3, 1.5), h=0.095)
     notas(L, 0.7, 6.4, [
-        "1. HSC 10.3.6: colector d = 25 + 1,68 sqrt(L (B+D)) = 46,6 mm -> DN50; BA1/BA2 electricas de 16 m3/h dan 2,26 m/s en DN50 (>= 2,0 de 10.3.5; >= 14,1 m3/h): el caudal real es el nominal (A4-244); por la aspiracion DN65 de emergencia da mas.",
+        "1. HSC 10.3.6: colector d = 25 + 1,68 sqrt(L (B+D)) = 46,6 mm -> DN50; BA1/BA2 electricas de 16 m3/h dan 2,26 m/s en DN50 (>= 2,0 de 10.3.5; >= 14,1 m3/h): el caudal real es el nominal (A4-244). BA1+BA2 = 32 m3/h = 66 % de la rotura de un DN100 (48,2 m3/h): NO la igualan (A4-253); con la valvula cerrada a 60 s se achican 0,80 m3 en 1,5 min; sin cerrar, ingreso neto +16 m3/h. 400 kPa en BI1/BI2 cubre 358-391 kPa necesarios con 250 kPa en la lanza (250 kPa = criterio propio de A4, HSC 7.7.5 no fija presion; A4-254); por la aspiracion DN65 de emergencia da mas.",
         "2. HSC 10.3.8: la aspiracion de emergencia se conecta a la mayor bomba de accionamiento a motor que NO sea de achique: bomba de agua de mar de cada motor (valvula de inyeccion + antirretorno + DN65) [NV: aceptacion del fabricante]; plan B: BI1. HSC 7.7.5.1/.2: BI1 (E1) y BI2 (E5) con motor, combustible y arranque propios: fuentes independientes, ninguna en E3.",
         "3. HSC 7.7.5.3: con fuego en E3 el colector de cubierta no atraviesa ningun espacio de maquinas; las aisladoras VA-A (x 7,6) y VA-B (x 12) seccionan el colector. Canaletas rasantes con tapa y rampa: CAN-1 banda de embarco de popa x 2,3-7,0; CAN-2 puerta S_LAT_E x 10,15-10,95 (umbral 0,484 m); CAN-3 cruce de popa de BI1 a H3 (x 1,85-2,05, y -1,95...+0,62; el colector NO cruza E1 bajo cubierta: escape a |y| 1,00 z 2,00 y 0,06 m de holgura).",
         "4. Cada descarga al espejo con retencion de cierre positivo; B_D de achique une a la descarga de refrigeracion aguas abajo del bucle (51,5 + 16 m3/h en DN100: 2,4 m/s): 2 pasacascos DN100 en el espejo (sin la DN65 de BA3). BI1/BI2 se prueban por un hidrante (manguera), sin descarga propia.",

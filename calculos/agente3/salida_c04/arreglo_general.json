@@ -5526,29 +5526,32 @@
    "nota": "motor diesel 7-8 kW refrigerado por agua, tanque 15 L, bateria 12 V 50 Ah propia, escape humedo DN40 con cuello de ganso z >= 2,9, ventilacion 2 x DN150 con coaming; ninguna en E3 (HSC 7.7.5); aisladoras de cubierta en x 7,6 y 12"
   },
   "ventilacion_E3": {
-   "criterio": "3 % del combustible como calor a E3 (A4-247 d)",
-   "caudal_m3h": 12580,
+   "criterio": "3 % del combustible como calor a E3 (A4-247 d); Q 12 570-12 850 m3/h, dT 20 K [REF]; persiana 70 % libre [EST; ficha NV]",
+   "caudal_m3h": 12570,
    "entrada_neta_m2": 0.87,
    "salida_m2": 0.58,
    "tomas_E3_TOMA_E_B": {
     "x0": 7.55,
     "x1": 8.5,
-    "alto": 0.66,
-    "area_m2_c_u": 0.627,
-    "area_neta_m2_c_u": 0.439,
+    "alto": 0.685,
+    "area_m2_c_u": 0.651,
+    "area_neta_m2_c_u": 0.456,
+    "total_bruto_m2": 1.302,
+    "total_neto_m2": 0.911,
     "z_inf": 3.55,
-    "nota": "A3-253: 0,95 x 0,66 bruta con persiana ~70 % libre [EST]; antes 0,437 bruta"
+    "z_sup": 4.235,
+    "nota": "A3-256 (A4-257): 0,95 x 0,685 bruta, 2 x 0,65 = 1,30 m2 bruto -> 0,91 neto >= 0,87-0,89 a 4 m/s; antes 0,627 bruta (1,254, sin holgura)"
    },
    "salidas_E3_SALIDA_E_B": {
     "x": 7.5,
     "y0": 0.5,
-    "y1": 1.45,
+    "y1": 0.95,
     "z0": 3.55,
-    "z1": 3.9,
-    "area_m2_c_u": 0.33,
-    "tipo": "bruta (neta ~0,23; total neto 0,46 < 0,58 conservador, pendiente A4/A7)"
+    "z1": 4.55,
+    "area_m2_c_u": 0.45,
+    "tipo": "bruta; 0,90 total -> 0,63 neto >= 0,58-0,60 a 5,5 m/s; cara de popa de la casilla, entre la puerta (|y| <= 0,35) y la escala exterior de babor (|y| 1,025-1,475), deflector 20 grados hacia arriba"
    },
-   "estado": "propuesta A3 (A3-248/253); A7 verifica en C1"
+   "estado": "propuesta A3 (A3-248/253/256); A7 verifica en C1"
   },
   "apice_bucle_R_D_z": 2.0,
   "valvula_de_fondo_en_linea": {

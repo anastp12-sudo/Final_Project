@@ -1,4 +1,4 @@
-CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Autoría: [completar: nombre de la alumna]|Base: C0 v14 con cierres C4 v3.1 y C5 v3.1 (opción convencional pedida por la alumna; A4-243…252 y A3-245…255); cifras desde `valores_canonicos_C5.md` (v3.1, 2026-12-11)|Estado: propuesta para la alumna (versión C5 v3.1, 2026-12-11), con las decisiones de la sección 11 resueltas por su pedido, las pocas que siguen abiertas y los pendientes [NV] declarados (sección 12)
+CARATULA|Alumna / grupo: [completar]|Docente / cátedra: [completar]|Fecha de entrega: [completar]|Legajo: [completar]|Autoría: [completar: nombre de la alumna]|Base: C0 v14 con cierres C4 v3.1 y C5 v3.2 (opción convencional pedida por la alumna; A4-243…259 y A3-245…258; verificación de A7 C5v3-V01…V28); cifras desde `valores_canonicos_C5.md` (v3.2, 2026-12-11)|Estado: propuesta para la alumna (versión C5 v3.2, 2026-12-11), con las decisiones de la sección 11 resueltas por su pedido, las pocas que siguen abiertas y los pendientes [NV] declarados (sección 12)
 
 # Índice
 
@@ -23,7 +23,7 @@ TABLA|Simbología utilizada en el informe
 | f_{q} | factor de incertidumbre del calor (0,75 a 1,25) | – |
 | L, B, D | eslora de reglas (19,5 m), manga (6,00 m) y puntal (2,45 m) | m |
 | BA1, BA2, BA4 | bombas de achique: BA1/BA2 eléctricas 24 V de 16 m^{3}/h (sin toma de fuerza); BA4 de servicio con separador | – |
-| BI1, BI2 | motobombas diésel autónomas de incendio de 25 m^{3}/h a 380 kPa, en E1 y E5 | – |
+| BI1, BI2 | motobombas diésel autónomas de incendio de 25 m^{3}/h a 400 kPa, en E1 y E5 | – |
 | WL | silenciador waterlift del escape húmedo (uno por línea, en E1) | – |
 | VF, SC, ST | válvula de fondo, cajón de mar y colador | – |
 | NRV | válvula de retención de cierre positivo | – |
@@ -36,16 +36,17 @@ TABLA|Simbología utilizada en el informe
 
 # Resumen
 
-Este informe es la memoria técnica de los **sistemas auxiliares de máquinas** de la lancha de prácticos (L_{OA} 21,00 m, Δ 34,404 t, 2 × Volvo Penta D16 MH 551 kW a 1 900 rpm con inversores ZF 2050 A, hélice de paso fijo, 8 prácticos + 3 tripulantes, 21 kn, 300 MN). Contiene el esquema funcional de combustible, refrigeración, lubricación y achique/lastre/incendio (planos C5_01 a C5_04), la verificación de diámetros y caudales con fórmulas numeradas, las normas aplicadas y cómo se implementaron, y el efecto sobre pesos, estabilidad y autonomía. **Esta es la versión C5 v3.1:** la alumna pidió «la opción más convencional y sin complicaciones», y con ese criterio se resolvieron las decisiones que la v2 había dejado abiertas (motobombas diésel autónomas en lugar de una electrobomba con banco, achique eléctrico sin toma de fuerza, escape húmedo con silenciador waterlift, colector de incendio sobre cubierta). Las cifras son las canónicas de `valores_canonicos_C5.md` v3.1 (A4, acordada con A3 en A4-243…252 / A3-245…255). Resultados principales:
+Este informe es la memoria técnica de los **sistemas auxiliares de máquinas** de la lancha de prácticos (L_{OA} 21,00 m, Δ 34,404 t, 2 × Volvo Penta D16 MH 551 kW a 1 900 rpm con inversores ZF 2050 A, hélice de paso fijo, 8 prácticos + 3 tripulantes, 21 kn, 300 MN). Contiene el esquema funcional de combustible, refrigeración, lubricación y achique/lastre/incendio (planos C5_01 a C5_04), la verificación de diámetros y caudales con fórmulas numeradas, las normas aplicadas y cómo se implementaron, y el efecto sobre pesos, estabilidad y autonomía. **Esta es la versión C5 v3.2** (la v3.1 corregida con la verificación de A7 y las decisiones A4-253…259 / A3-256…258): la alumna pidió «la opción más convencional y sin complicaciones», y con ese criterio se resolvieron las decisiones que la v2 había dejado abiertas (motobombas diésel autónomas en lugar de una electrobomba con banco, achique eléctrico sin toma de fuerza, escape húmedo con silenciador waterlift, colector de incendio sobre cubierta). Las cifras son las canónicas de `valores_canonicos_C5.md` v3.2 (A4; acordada con A3 en A4-243…252 / A3-245…255 y revisada en A4-253…259 / A3-256…258; lo que A3 objeta se rotula con ambos valores). Resultados principales:
 
 - **Combustible.** Sin cambios respecto de la v2: consumo de **139,4 L/h por motor** al MCR y **248 L/h = 11,80 L/MN** a 21 kn [REF]; **4 249 L necesarios con reserva del 20 % contra 4 315 L útiles (+1,6 %)**, es decir 366 MN totales y 305 MN con reserva [REF / orden de magnitud]. Sin motor auxiliar ni tanque diario; 4 válvulas de cierre rápido con mando desde cubierta (HSC 7.5.3). Las cañerías de cruce (F_X) pasan por encima del escape a z 2,26 m.
 - **Refrigeración.** Circuito cerrado agua-glicol 50 % por motor con **agua de mar abierta** (bomba acoplada al motor): **375 kW por motor [EST ±25 %]**, **51,5 m^{3}/h** de diseño, tuberías **DI 102 mm a 1,75 m/s**, dos cajones de mar con válvula de fondo en línea y **dos descargas DN100 por el espejo** (desaparece la DN65 de la BA3) con retención de cierre positivo (Ord. 5/03 Ap. I 1.3.13 a).
 - **Lubricación.** Sin cambios: cárter de 50 + 8 L por motor y 20 L por reductor [EST; fichas NV]; primera carga 156 L = 137 kg; reserva limpia de 118 L; descarga de aceite usado a tierra. La línea L_X cruza sobre el escape a z 2,26 m.
-- **Achique.** Colector **DN50** (46,6 mm según HSC 10.3.6) con **BA1/BA2 eléctricas de 24 V y 16 m^{3}/h, sin toma de fuerza** (2,26 m/s en DN50 ≥ 2,0 m/s; 28 A cada una), aspiración de emergencia a la bomba de mar de cada motor (10.3.8) y BA4 con separador de 15 ppm. **Lastre: no aplica.**
-- **Incendio.** **Dos motobombas diésel autónomas idénticas, BI1 en E1 y BI2 en E5, de 25 m^{3}/h a 380 kPa** (la presión necesaria es 362–366 kPa: el 350 kPa de la v2 no la cubría), con tanque, batería y arranque propios; ninguna está en E3 (HSC 7.7.5.1-.2). Colector DN65 sobre cubierta de BI1 a BI2 con 3 hidrantes y 2 válvulas aisladoras, **sin subida desde E3**.
-- **Escape de gases** (faltaba en C0/C1): escape húmedo DN250 por motor a **|y| 1,00, z 2,00** con **silenciador waterlift en E1** y cuello de ganso con boca a z 2,90 m; libera el pasillo entre baterías y tanques (la observación de acceso «a gatas» de la v2 queda cerrada).
-- **Efecto global.** Peso neto de C5: **+919 kg sin escape y +1 285 kg con escape (tubo 200 + waterlift 166)** [EST ±30 %]; acumulado C4 + C5 **+2 327 kg = 62 % del margen de 3,73 t**; quedan **1,40 t = 5,6 % de la rosca** (el criterio interno del 15 % **ya se incumplía desde C4**; la opción convencional cuesta unos 290 kg más que la v2). LCG 8,176 → **8,091 m**, KG 1,768 → **1,795 m**, asiento 9,9 → **13,2 cm por popa** (límite 17 cm), GMc de C1 **2,913 m**; K1–K9 cumplen en las 18 condiciones, sin incumplimientos (mínimo GMc 2,453 m en E3-C5).
-- **Decisiones:** resueltas por pedido de la alumna: bomba de incendio, achique, colector de cubierta, silenciador y acceso bajo el escape. **Siguen abiertas:** altura de la boca del escape y margen del 15 % (sección 11). **Pendientes [NV]:** Ord. 1/20, 3/05 y 8/99, MARPOL, ABS HSC Parte 4, ISO 15540/15541, fichas del D16 MH, del ZF 2050 A, de la motobomba, del waterlift y de la bomba de achique, y simbología de cátedra (sección 12).
+- **Achique.** Colector **DN50** (46,6 mm según HSC 10.3.6) con **BA1/BA2 eléctricas de 24 V y 16 m^{3}/h, sin toma de fuerza** (2,26 m/s en DN50 ≥ 2,0 m/s; 28 A cada una; **BA1 + BA2 = 32 m^{3}/h = 66 % de los 48,2 m^{3}/h de una rotura DN100: no la igualan**, hay que cerrar la válvula de fondo), aspiración de emergencia a la bomba de mar de cada motor (10.3.8) y BA4 con separador de 15 ppm. **Lastre: no aplica.**
+- **Incendio.** **Dos motobombas diésel autónomas idénticas, BI1 en E1 y BI2 en E5, de 25 m^{3}/h a 400 kPa** (la presión necesaria es 358–391 kPa según la rugosidad de la manguera; **los 250 kPa en la lanza son criterio de A4, no de la HSC 7.7.5**; motor de 7–8 kW, pendiente de ficha), con tanque, batería y arranque propios; ninguna está en E3 (HSC 7.7.5.1-.2). Colector DN65 sobre cubierta de BI1 a BI2 con 3 hidrantes y 2 válvulas aisladoras, **sin subida desde E3**.
+- **Escape de gases** (faltaba en C0/C1): escape húmedo DN250 por motor a **|y| 1,00, z 2,00** con **silenciador waterlift en E1** y cuello de ganso con boca a z 2,90 m; libera el pasillo entre baterías y tanques (la observación de acceso «a gatas» de la v2 queda cerrada **solo en planta**: el acceso a las bocas de TF pasa bajo el escape con 0,97 m de altura libre, A7 C5v3-V23; sección 7.3).
+- **Efecto global.** Peso neto de C5: **+919 kg sin escape y +1 285 kg con escape (tubo 200 + waterlift 166)** [EST ±30 %]; acumulado C4 + C5 **+2 327 kg = 62 % del margen de 3,73 t**; quedan **1,40 t = 5,6 % de la rosca** (el criterio interno del 15 % **ya se incumplía desde C4**; la opción convencional cuesta unos 290 kg más que la v2); banda sobre el bruto **+728…+1 842 kg** [EST]. LCG 8,176 → **8,091 m**, KG 1,768 → **1,795 m**, asiento 9,9 → **13,2 cm por popa** (límite 17 cm), TCG **−1,81 cm** (−1,88 con BI2 en y 0,525), GMc de C1 **2,913 m (A4) / 2,919 m (A7) / 2,914 m (A3)**; K1–K9 cumplen en **18 condiciones + 3 de referencia**, sin incumplimientos (mínimo GMc 2,453 m en E3-C5; A7 2,451 m).
+- **Ventilación de E3 [REF].** 12 570–12 859 m^{3}/h (criterio del 3 %, ΔT 20 K supuestos); tomas **2 × 0,95 × 0,685 m = 1,30 m^{2} brutos** y salidas **2 × 0,45 m^{2} = 0,90 m^{2} brutos**, con persiana del 70 % libre **supuesta** (ficha pendiente): 0,91 y 0,63 m^{2} netos, que cubren 0,87–0,89 y 0,58–0,60 m^{2}.
+- **Decisiones:** resueltas por pedido de la alumna: bomba de incendio, achique, colector de cubierta, silenciador y acceso bajo el escape. **Siguen abiertas:** altura de la boca del escape y margen del 15 % (sección 11); además, de la verificación de A7, la circulación en E1 y E5 al límite, la contrapresión a ralentí sin margen demostrado y el acceso bajo el escape (sección 14). **Pendientes [NV]:** Ord. 1/20, 3/05 y 8/99, MARPOL, ABS HSC Parte 4, ISO 15540/15541, fichas del D16 MH, del ZF 2050 A, de la motobomba, del waterlift y de la bomba de achique, y simbología de cátedra (sección 12).
 - **Planos:** C5_01 combustible, C5_02 refrigeración, C5_03 lubricación, C5_04 achique, lastre e incendio (`.dxf`, `.pdf`, `.png`).
 
 # 1. Alcance, método y fuentes
@@ -81,7 +82,7 @@ TABLA#t12|Normas aplicadas y su implementación en el proyecto
 
 ## 1.3 Fuentes de verdad y método
 
-- Cifras canónicas: `calculos/agente4/c5_salida/valores_canonicos_C5.md` **v3.1** (A4, ronda 3 y su segunda ronda; respaldos v1, v2 y v3 en la misma carpeta) y decisiones **A4-243…252 / A3-245…255** con el protocolo de debate A3–A4 de CLAUDE.md. Lo marcado «acordada» fue ratificado por ambos; lo «propuesta» espera a la otra parte o a la alumna. Las decisiones A3-232…244 / A4-224…242 siguen vigentes en lo que la v3.1 no cambia. **A3-253…255 (cruces a z 2,26, aberturas de E3, alarma del mezclador) están a la espera de la revisión de A4.**
+- Cifras canónicas: `calculos/agente4/c5_salida/valores_canonicos_C5.md` **v3.2** (A4, ronda 3 y sus correcciones; respaldos v1, v2, v3 y v3.1 en la misma carpeta) y decisiones **A4-243…259 / A3-245…258** con el protocolo de debate A3–A4 de CLAUDE.md. Lo marcado «acordada» fue ratificado por ambos; lo «propuesta» espera a la otra parte o a la alumna. Las decisiones A3-232…244 / A4-224…242 siguen vigentes en lo que la v3.1 no cambia. A3-253…255 (cruces a z 2,26, aberturas de E3, alarma del mezclador) fueron aceptadas por A4 en su segunda ronda; A4-253…259 y A3-256…258 (v3.2) quedan como «propuesta» hasta la ratificación mutua: A3 objeta solo la cifra de TCG y GMc (A3-258, por la posición de BI2).
 - Cálculos reproducibles en `calculos/agente4/c5_salida/` (`c5_01` a `c5_07_pesos_v3`, `c5_r2_01` a `c5_r2_03`, `c5_r3_01` a `c5_r3_04`, `c5_k1k9_v3`) y en `calculos/agente3/salida_c5/` (`c5_245_revision`, `c5_245_k1k9`, rutas, penetraciones, ítems de peso, `c5_aberturas_C1_v3.csv`). Se copian a `modelo/` del entregable.
 - **No se usa ninguna regresión** (R² n/a). Las fórmulas son normativas (HSC) o de hidráulica y termodinámica elementales. Las cifras con incertidumbre del orden de ±30 % o más (calor cedido, caudales de combustible, escape, pesos) se rotulan [EST] o [REF] y se usan para dimensionar con sensibilidad, no como dato fino.
 - **No existen fichas del D16 MH ni del ZF 2050 A en `fuentes/`.** La web (2026-12-10) dio solo consumo específico 196–215 g/kWh, poder calorífico 42 700 kJ/kg, densidad de referencia 840 kg/m^{3} y alternador 24 V/110 A (publicaciones Volvo Penta 47708488 y 47706705). Todo lo que depende de calor cedido, caudales, volumen de cárter, depresión admisible o toma de fuerza es [NV] o [EST] con sensibilidad.
@@ -117,7 +118,7 @@ TABLA#t12|Normas aplicadas y su implementación en el proyecto
 - **Llenado y venteo:** llenado DN50 por banda en **x 3,50, |y| 1,95, z 2,935** (brazola 0,45 m) y venteo/rebose DN65 en **x 4,20, |y| 1,95, z 3,077** (brazola 0,60 m): son las posiciones de C1 (A3-134; A4-235 retiró las de A4-226, que eran un error). Alarma de nivel al 95 %.
 - **Seguridad:** 4 válvulas de cierre rápido (suministro y retorno de cada tanque) en la tapa, con mando por cable a una caja en cubierta de popa (x ≈ 5,6) y pulsador de «parada de emergencia de combustible» en timonera (HSC 7.5.3, 10.2.4.5). Todas las conexiones salen por la tapa: aspiración a 25 mm del fondo, sin conexión en el fondo del casco; purga de lodos con bomba manual.
 - **Auxiliares:** no hay motor auxiliar; el consumo de los alternadores (1,9 kW + 0,08 kW) suma **0,7 L/h (+0,28 %)** al de propulsión. Las motobombas de incendio BI1/BI2 llevan **tanque propio de 15 L** y no toman del combustible de los motores.
-- **Cruces sobre el escape (v3.1):** los tramos de cruce F_X_S/F_X_B (suministro de la banda opuesta) y F_X_R (retorno) pasan **por encima** del escape húmedo (|y| 1,00, z 2,00) a **z 2,26 m** (z 2,25 en x 5,32), con 0,051–0,063 m al escape aislado y 0,052–0,070 m al cielo (A3-253; A4-249). La superficie del escape aislado queda a 54–61 °C en servicio (186 °C si falla la inyección de agua, de ahí la alarma del mezclador): el tubo de combustible a 0,03 m sube 3,4 K, margen > 160 K a la autoignición del gasoil [NV]. Los cruces van **continuos, sin juntas ni uniones** sobre la camisa estanca del escape, que protege del goteo y la condensación (sección 7.3).
+- **Cruces sobre el escape (v3.1 y v3.2):** los tramos de cruce F_X_S/F_X_B (suministro de la banda opuesta) y F_X_R (retorno) pasan **por encima** del escape húmedo (|y| 1,00, z 2,00) a **z 2,26 m** (z 2,25 en x 5,32), con 0,051–0,063 m al escape aislado y 0,052–0,070 m al cielo (A3-253; A4-249). La superficie del escape aislado queda a 54–61 °C en servicio (186 °C si falla la inyección de agua, de ahí la alarma del mezclador): el tubo de combustible a 0,03 m sube 3,4 K, margen > 160 K a la autoignición del gasoil [NV]. Los cruces van **continuos, sin juntas ni uniones** sobre la camisa estanca del escape, que protege del goteo y la condensación (sección 7.3).
 
 ## 3.2 Verificación de consumo y autonomía
 
@@ -229,10 +230,10 @@ TABLA#t43|Componentes del sistema de refrigeración (plano C5_02)
 | Colador Y DN100 | bronce, 0,24 × 0,15 m, sobre el piso para limpieza | acordada |
 | Bomba de agua de mar | del motor (acoplada, convencional); inyección del achique de emergencia | ficha D16 [NV] |
 | Mangueras DI 102 | reforzadas con espiral, resistentes al fuego en E3; ISO 15540/15541 [NV] | propuesta |
-| Retención de cierre positivo DN100 (×2) | bronce, indicador y chapaleta en el espejo | propuesta v3.1 (la DN65 de la v2 desaparece) |
+| Retención de cierre positivo DN100 (×2) | bronce, indicador y chapaleta en el espejo | propuesta v3.2 (la DN65 de la v2 desaparece) |
 | Circuito glicol 50 % | 2 × 60 L [EST]; intercambiador y enfriador de aceite ZF | [NV] ficha |
 | Derivación DN12 | 5 L/min [EST] al sello de BH2 | propuesta |
-| Escape húmedo y waterlift | ver sección 7 y plano C5_02 | propuesta v3.1 |
+| Escape húmedo y waterlift | ver sección 7 y plano C5_02 | propuesta v3.2 |
 
 
 # 5. C5.3 Sistema de lubricación
@@ -282,7 +283,7 @@ TABLA#t53|Componentes del sistema de lubricación (plano C5_03)
 - **BA1/BA2:** bombas **eléctricas de 24 V, autocebantes, de 16 m^{3}/h**, **sin toma de fuerza** (A4-244; la toma de fuerza del D16 es [NV] y era lo menos convencional): una por banda y por banco de arranque (fuentes independientes, HSC 10.3.5), de 0,66 kW = 28 A cada una en el peor caso (E1) [EST]; sin banco dedicado. Quedan en el frente de los motores (x 9,15–9,55) pero pueden ir a cualquier lugar accesible de E2/E3. Aspiran del colector DN50 y descargan al espejo por la salida DN100 de refrigeración.
 - **Aspiración de emergencia (HSC 10.3.8):** el texto exige conectarla a la mayor bomba accionada por motor que **no sea de achique**; BA1/BA2 son de achique, por lo que se conecta a la **bomba de agua de mar de cada motor** (DN65, hasta ~43 m^{3}/h) con válvula de tres vías enclavada, colador y antirretorno; **aceptación del fabricante [NV]**.
 - **BA4:** bomba de membrana de 24 V (1,2 m^{3}/h) con separador de hidrocarburos de 15 ppm en E2 babor contra BH1, que descarga a un tanque de lodos y, de ahí, a tierra; no hay descarga de sentinas de servicio al mar (MARPOL [NV]).
-- **Incendio (v3.1, opción convencional):** **dos motobombas diésel autónomas idénticas, BI1 en E1** (x 1,30–2,00, y 0,30–0,75, z 1,00–1,65) **y BI2 en E5** (x 15,00–15,70, y 0,45–0,90, dentro del módulo de estiba de estribor, que se parte; A3-247), de **25 m^{3}/h a 380 kPa**, motor de la clase 7–8 kW refrigerado por agua, **tanque propio de 15 L**, **batería propia 12 V 50 Ah con arranque manual de respaldo**, escape húmedo DN40 con cuello de ganso (boca z ≥ 2,9 m) y ventilación 2 × DN150 con coaming. **Ninguna está en E3.** Colector **DN65 sobre cubierta**, estribor (|y| 2,45, z 2,60, x 2,3 → 14), de BI1 a BI2, con 3 hidrantes (H1 en x 5,9, H2 en x 13,4, H3 en x 1,8), mangueras Ø38 × 15 m y **2 válvulas aisladoras sobre cubierta (VA-A en x 7,6 y VA-B en x 12)** que lo seccionan; **sin subida desde E3**. BI1 sube por un pasacubierta en x 1,95, y 0,62 y el ramal a H3 cruza la cubierta de popa en la canaleta CAN-3 redefinida (x 1,85–2,05); BI2 se arranca también con un pulsador remoto en timonera (local cerrado por escotilla). CO₂ fijo sin cambio respecto de C4 (2 × 45 kg en cofre de cubierta).
+- **Incendio (v3.2, opción convencional):** **dos motobombas diésel autónomas idénticas, BI1 en E1** (x 1,30–2,00, y 0,30–0,75, z 1,00–1,65) **y BI2 en E5** (x 15,00–15,70, y 0,45–0,90, dentro del módulo de estiba de estribor, que se parte; A3-247), de **25 m^{3}/h a 400 kPa**, motor de la clase 7–8 kW refrigerado por agua (**pedir 8 kW o la ficha de la bomba**: con η 0,45 la reserva es de solo 8 %), **tanque propio de 15 L**, **batería propia 12 V 50 Ah con arranque manual de respaldo**, escape húmedo DN40 con cuello de ganso (boca z ≥ 2,9 m) y ventilación 2 × DN150 con coaming. **Ninguna está en E3.** Colector **DN65 sobre cubierta**, estribor (|y| 2,45, z 2,60, x 2,3 → 14), de BI1 a BI2, con 3 hidrantes (H1 en x 5,9, H2 en x 13,4, H3 en x 1,8), mangueras Ø38 × 15 m y **2 válvulas aisladoras sobre cubierta (VA-A en x 7,6 y VA-B en x 12)** que lo seccionan; **sin subida desde E3**. BI1 sube por un pasacubierta en x 1,95, y 0,62 y el ramal a H3 cruza la cubierta de popa en la canaleta CAN-3 redefinida (x 1,85–2,05); BI2 se arranca también con un pulsador remoto en timonera (local cerrado por escotilla). CO₂ fijo sin cambio respecto de C4 (2 × 45 kg en cofre de cubierta).
 
 ## 6.2 Colector y bombas de achique
 
@@ -303,29 +304,29 @@ con alturas de elevación totales de 42, 49 y 52 kPa (E3, E2, E1: L = 6, 12, 15 
 TABLA#t62|Escenarios de ingreso de agua en E3 (A4, `c5_04_achique_lastre_incendio.txt`; [EST]; la última columna corrige la v2 con las bombas de 16 m^{3}/h)
 | Escenario | Ingreso | Efecto |
 |---|---|---|
-| Rotura de una manguera DN100 junto a la válvula de fondo (carga 0,38 m) | 48,2 m^{3}/h = 13,4 L/s | en 60 s el nivel sube a z 0,34 m (piso a 0,70 m); BA1 + BA2 dan 2 × 16 = 32 m^{3}/h, **no igualan** el ingreso (neto 16,2 m^{3}/h): hay que cerrar la válvula de fondo o sumar la aspiración de emergencia (~43 m^{3}/h) |
+| Rotura de una manguera DN100 junto a la válvula de fondo (carga 0,38 m) | 48,2 m^{3}/h = 13,4 L/s | en 60 s el nivel sube a z 0,34 m (piso a 0,70 m); BA1 + BA2 dan 2 × 16 = 32 m^{3}/h = **66 %** del ingreso, **no lo igualan** (neto +16,2 m^{3}/h): con la válvula cerrada a 60 s achican los 0,80 m^{3} en 1,5 min (3,0 min si se cierra a 120 s); sin cerrar, los 3,09 m^{3} netos bajo el piso se llenan en ≈ 11 min; hay que cerrar la válvula de fondo o sumar la aspiración de emergencia (~43 m^{3}/h) |
 | Falla del cierre de eje (carga 0,21 m) | 3,1 m^{3}/h por eje | alarma de nivel de E3; una sola bomba de 16 m^{3}/h lo supera |
 | Agujero de 50 mm en el fondo de E3 (no reglamentario) | 17,6 m^{3}/h | BA1 + BA2 (32 m^{3}/h) lo superan; una sola (16 m^{3}/h) no |
 
-**Observación de A5 a confirmar por A4:** el valor canónico C5-42 conserva la frase de la v2 («BA1 + BA2 ≈ 46–50 m^{3}/h lo igualan»), que correspondía a ≈ 20 m^{3}/h reales por bomba de 25 m^{3}/h nominales; con 16 m^{3}/h por bomba ya no vale, y la tabla anterior es el cálculo corregido. No viola HSC 10.3.5 (que pide 14,1 m^{3}/h por bomba) y no cambia pesos ni K1–K9. De ahí: válvulas de fondo accesibles y cerrables desde el piso, y alarma de nivel de E3 en dos etapas (aviso en z 0,45 m, alarma alta en z 0,60 m).
+**Corrección de A4-253 (v3.2), que recoge la observación de A5:** la frase de la v2 («BA1 + BA2 ≈ 46–50 m^{3}/h lo igualan») correspondía a ≈ 20 m^{3}/h reales por bomba de 25 m^{3}/h nominales con toma de fuerza; con 16 m^{3}/h por bomba ya no vale y C5-42 queda reescrito sin afirmar igualdad. No viola HSC 10.3.5 (que pide 14,1 m^{3}/h por bomba) y no cambia pesos ni K1–K9. De ahí: válvulas de fondo accesibles y cerrables desde el piso, y alarma de nivel de E3 en dos etapas (aviso en z 0,45 m, alarma alta en z 0,60 m).
 
 ## 6.3 Bombas de incendio y colector
 
-HSC 7.7.5.1-.2 (texto leído): al menos **2 bombas de fuentes independientes, cada una de ≥ 25 m^{3}/h** (y ≥ 2/3 de la de achique: 10,7 m^{3}/h), y un incendio en un compartimiento no debe dejarlas todas fuera de servicio. Sin toma de fuerza solo quedan dos fuentes posibles: el motor diésel autónomo o la bomba eléctrica, y la eléctrica de 25 m^{3}/h exige 4,8–5,9 kW = 200–245 A contra 110 A del alternador (la v2 resolvía esto con un banco de 2 × 12 V 150 Ah cuya autonomía de 27–32 min A7 no pudo demostrar: C5-V13). **Se adopta lo convencional: dos motobombas diésel idénticas, BI1 en E1 y BI2 en E5**, cada una con motor, combustible y arranque propios; E1 y E5 son compartimientos distintos separados por E2–E4, de modo que un incendio en uno no deja fuera a la otra, y **ninguna está en E3**. Una sola motobomba no cumpliría «≥ 2 independientes». El chorro por hidrante:
+HSC 7.7.5.1-.2 (texto leído; **7.7.5 no fija presión en la lanza**, A7 C5v3-V11/V28): al menos **2 bombas de fuentes independientes, cada una de ≥ 25 m^{3}/h** (y ≥ 2/3 de la de achique: 10,7 m^{3}/h), y un incendio en un compartimiento no debe dejarlas todas fuera de servicio. Sin toma de fuerza solo quedan dos fuentes posibles: el motor diésel autónomo o la bomba eléctrica, y la eléctrica de 25 m^{3}/h exige 4,8–5,9 kW = 200–245 A contra 110 A del alternador (la v2 resolvía esto con un banco de 2 × 12 V 150 Ah cuya autonomía de 27–32 min A7 no pudo demostrar: C5-V13). **Se adopta lo convencional: dos motobombas diésel idénticas, BI1 en E1 y BI2 en E5**, cada una con motor, combustible y arranque propios; E1 y E5 son compartimientos distintos separados por E2–E4, de modo que un incendio en uno no deja fuera a la otra, y **ninguna está en E3**. Una sola motobomba no cumpliría «≥ 2 independientes». El chorro por hidrante:
 
-EQ|19|Q_{h} = 12,5 m^{3}/h = 3,47 L/s a 250 kPa en la lanza → Ø boquilla = √(4 Q / (π · 0,97 · √(2 Δp/ρ))) = 14,4 mm [práctica: la presión en la lanza no figura en el HSC leído, NV]
+EQ|19|Q_{h} = 12,5 m^{3}/h = 3,47 L/s a 250 kPa en la lanza → Ø boquilla = √(4 Q / (π · 0,97 · √(2 Δp/ρ))) = 14,4 mm [**250 kPa = criterio propio de A4, no HSC**; con 300 kPa en la lanza harían falta 408–441 kPa]
 
 (A3 recalcula 12,7 m^{3}/h por chorro, 25,4 m^{3}/h con dos). La presión necesaria con la **longitud real del colector** (≈ 18 m de BI1 al hidrante más lejano, 12 m era el supuesto de la v2):
 
-EQ|20|p_{bomba} = 250 + 59 (manguera Ø38 × 15 m, 3,06 m/s) + 23 (colector DN65 de 18 m, 2,03 m/s) + 19 (elevación 1,85 m) + 15 (hidrante) = 366 kPa  → se especifica **380 kPa** nominal (+3,8 %)
+EQ|20|p_{bomba} = 250 + 59 (manguera Ø38 × 15 m, 3,06 m/s) + 23 (colector DN65 de 18 m, 2,03 m/s) + 19 (elevación 1,85 m) + 15 (hidrante) = 366 kPa con manguera lisa; con manguera rugosa (ε 0,15–0,5 mm), colector DI 66/70 de 17–18 m y K 4–6 el rango es **358–391 kPa** (A7: 337–389 kPa) → se especifica **400 kPa** nominal (+2,2 % sobre el máximo, +12 % sobre el mínimo) [EST]
 
-**Corrección respecto de la v2:** el 350 kPa adoptado en A4-232 no cubría ni el 364 kPa de su propio cálculo (−4 %); con 380 kPa hay margen. A3 obtiene 355–356 kPa con el DI 70 del tubo Ø76×3 del modelo (360 con DI 66): 380 kPa queda ratificado con ≥ 4 % (A3-245). La presión en la lanza y los 250 kPa son criterio de práctica [NV]: la HSC 7.7.5 no fija presión.
+**Correcciones respecto de la v2 y la v3.1:** el 350 kPa de la v2 no cubría ni su propio cálculo (−4 %); los 380 kPa de la v3.1 (A3 obtiene 355–360 kPa con el DI 70 y 66 del tubo Ø76×3) quedaban −2,2…−2,9 % bajo el extremo pesimista de A7 con manguera rugosa. **A4-254 adopta 400 kPa** (A3-257 lo ratifica). Los 250 kPa en la lanza son **criterio propio de A4 [EST]**; la boquilla y la manguera se definen con la ficha [NV] (pedido a A2).
 
-EQ|21|P_{hid} = Q · p = (25/3 600) · 380 · 10^{3} = 2,64 kW;  P_{eje} = 2,64 / (0,55 a 0,45) = 4,8 a 5,9 kW;  P_{motor} = 5,28 · 1,20 / 0,95 = 6,7 kW → clase 7–8 kW (10 CV)
+EQ|21|P_{hid} = Q · p = (25/3 600) · 400 · 10^{3} = 2,78 kW;  P_{eje} = 2,78 / (0,55 a 0,45) = 5,05 a 6,17 kW;  P_{motor} = 5,56 · 1,20 / 0,95 = 7,0 kW (η 0,50) → clase 7–8 kW; reserva de un motor de 7 kW × 0,95 = 6,65 kW sobre el eje: +32 / +20 / +8 % (η 0,55 / 0,50 / 0,45) → **pedir 8 kW o la ficha**
 
 (eficiencia de bomba autocebante pequeña 0,50 [EST]; 1,20 de reserva; 0,95 por clima de 40 °C). Autonomía y arranque:
 
-EQ|22|t = V_{tanque} / q = 15 L / 1,7 L/h = 8,8 h  (A4 cita 8,9 h; criterio propio ≥ 3 h, la HSC no fija autonomía)
+EQ|22|t = V_{tanque} / q = 15 L / 1,76 L/h = 8,5 h  (7,6 h con η 0,45; criterio propio ≥ 3 h, la HSC no fija autonomía)
 
 con batería propia de 12 V 50 Ah y arranque manual de respaldo (no depende del banco de 24 V ni de otro motor), refrigeración con ~1,5 m^{3}/h tomados de la descarga de la propia bomba (ΔT 3 K) y escape húmedo DN40 con esa agua. Cada motobomba pesa **146 kg** (85 motor, bomba y bancada; 18 tanque con gasoil; 20 batería; 10 aspiración con válvula de fondo y colador; 8 escape; 5 ventilación) [EST ±30 %; A3 obtiene 152 kg por suma propia, 4 %]. **Todo es [EST]: no existen fichas de motobomba en el repositorio** (pedido a A2).
 
@@ -344,15 +345,15 @@ HSC 10.4 solo regula las naves que lo tienen. Sin tanques ni bombas de lastre: +
 TABLA#t66|Componentes del sistema de achique, lastre e incendio (plano C5_04)
 | Componente | Función y especificación | Estado |
 |---|---|---|
-| BA1 / BA2 | eléctricas 24 V autocebantes, 16 m^{3}/h (2,26 m/s en DN50), 28 A c/u, una por banda/banco; **sin toma de fuerza** | propuesta v3.1 (reemplaza la PTO); ficha [NV] |
-| BI1 (E1) / BI2 (E5) | motobombas diésel autónomas idénticas, 25 m^{3}/h a 380 kPa, motor clase 7–8 kW, tanque 15 L, batería 12 V 50 Ah y arranque manual, escape DN40, ventilación 2 × DN150; 146 kg c/u | propuesta v3.1 (reemplazan la BA3 y su banco); fichas [NV] |
+| BA1 / BA2 | eléctricas 24 V autocebantes, 16 m^{3}/h (2,26 m/s en DN50), 28 A c/u, una por banda/banco; **sin toma de fuerza** | propuesta v3.2 (reemplaza la PTO); ficha [NV] |
+| BI1 (E1) / BI2 (E5) | motobombas diésel autónomas idénticas, 25 m^{3}/h a 400 kPa, motor clase 7–8 kW (ficha pendiente: 7 u 8 kW), tanque 15 L, batería 12 V 50 Ah y arranque manual, escape DN40, ventilación 2 × DN150; 146 kg c/u | propuesta v3.2 (reemplazan la BA3 y su banco); fichas [NV] |
 | BA4 + separador | membrana 24 V, 1,2 m^{3}/h, separador de 15 ppm [NV], E2 babor | acordada |
 | Colector de achique DN50 | Al 5083 Ø57×3, bajo el piso; ramales DI 25–40 con colador y retención | acordada |
 | Aspiración de emergencia DN65 | a la bomba de agua de mar de cada motor, válvula de 3 vías enclavada; plan B: BI1 | propuesta; aceptación del fabricante [NV] |
-| Colector de incendio DN65 | Al 5083 Ø76×3 sobre cubierta de BI1 a BI2, canaletas CAN-1…3 | propuesta v3.1 |
-| VA-A / VA-B | aisladoras sobre cubierta en x 7,6 y x 12 (reemplazan la VA-1 de x 9,55) | propuesta v3.1 |
+| Colector de incendio DN65 | Al 5083 Ø76×3 sobre cubierta de BI1 a BI2, canaletas CAN-1…3 | propuesta v3.2 |
+| VA-A / VA-B | aisladoras sobre cubierta en x 7,6 y x 12 (reemplazan la VA-1 de x 9,55) | propuesta v3.2 |
 | Hidrantes H1…H3 | DN40, manguera Ø38 × 15 m con lanza, 12,5 m^{3}/h c/u | acordada (C4) |
-| Retenciones de descarga (×2) | cierre positivo con indicador y chapaleta en las 2 DN100 del espejo (Ord. 5/03 Ap. I 1.3.13 a) | propuesta v3.1 |
+| Retenciones de descarga (×2) | cierre positivo con indicador y chapaleta en las 2 DN100 del espejo (Ord. 5/03 Ap. I 1.3.13 a) | propuesta v3.2 |
 | Flotadores de sentina (8) y panel | alarma en timonera (HSC 10.3.12) | propuesta |
 | CO₂ fijo | 2 × 45 kg, cofre de cubierta; DN20 Sch 80 | C4 |
 
@@ -368,7 +369,7 @@ El escape no estaba definido en C0/C1 (`E3_ESCAPE_GASES = FALTA`); se define aqu
 
 EQ|23|V = (π/4) · D^{2} · L = (π/4) · 0,42^{2} · 0,80 = 0,111 m^{3} = 111 L;  m = 38 kg (chapa inox 3 mm +20 %) + 45 kg (agua retenida al 40 %) = 83 kg por línea  (166 kg las dos)
 
-- **Acceso en E2 (observación abierta de A3-243, ahora cerrada):** bajar el escape de |y| 1,40 a |y| 1,00 lo saca del pasillo entre baterías y tanques (**0 cm del pasillo BAT–TF de 0,72 m**; 0,50 m sobre BAT y 0,077 m sobre el TAB): las bocas de hombre de los tanques y los prefiltros quedan libres hasta el cielo y la altura útil de E2 vuelve a 1,3–1,5 m; en el mapa de circulación las bocas de TF_E / TF_B quedan a 0,64 / 0,70 m (antes 0,36 / 0,49 m). El escape seco y la ruta B (|y| 2,30) se descartan; el plan B de A4 (|y| 1,40 con acceso por la escotilla de cubierta) no hace falta.
+- **Acceso en E2 (observación abierta de A3-243, cerrada en planta; A7 C5v3-V23 la mantiene como observación en altura):** bajar el escape de |y| 1,40 a |y| 1,00 lo saca del pasillo entre baterías y tanques (**0 cm del pasillo BAT–TF de 0,72 m**; 0,50 m sobre BAT y 0,077 m sobre el TAB): las bocas de hombre de los tanques y los prefiltros quedan libres hasta el cielo y la altura útil de E2 vuelve a 1,3–1,5 m; en el mapa de circulación las bocas de TF_E / TF_B quedan a 0,64 / 0,70 m (antes 0,36 / 0,49 m). El escape seco y la ruta B (|y| 2,30) se descartan; el plan B de A4 (|y| 1,40 con acceso por la escotilla de cubierta) no hace falta. **Reserva vigente (A7 C5v3-V23):** A7 reproduce los anchos (TF_E 0,640 m, TF_B 0,671 m desde el pie de ESC_AUX), pero la ruta a las bocas de TF cruza la franja |y| 0,85–1,15 **bajo el escape con 0,97 m de altura libre sobre el piso** (más 3 líneas de caños a 1,35 m): con una altura exigida ≥ 1,30 m la ruta no existe y el acceso sigue siendo agachado, junto a una superficie de 54–61 °C. La observación está «cerrada» solo en planta; **decide la alumna** si acepta el acceso agachado o pide otra disposición (A3 precisará el criterio de altura libre en C5/C6). Los cruces de F_X_S, F_X_R, L_X y L_TS a 1,35 m de altura libre conviene señalizarlos o protegerlos, y F_X_S en x 4,63 tiene solo +0,7 mm sobre los 0,05 m de A4 (sin tolerancia de montaje; A7 C5v3-V19).
 
 ## 7.2 Gases y contrapresión
 
@@ -380,7 +381,7 @@ EQ|24|Q_{agua,mín} = Q_{c,esc} / (c_{p} · ΔT) = 422 kW / (4,18 · 55) = 1,83 
 
 EQ|25|p_{ralentí} = ρ_{m} g h = 1 025 · 9,81 · 0,95 = 9,6 kPa (riser lleno);  4,8 kPa con 50 % de llenado (supuesto)
 
-es decir un **rango de 4,8 a 9,6 kPa (A3 con 0,99 m: 4,9–9,9 kPa), que roza el límite típico de 10 kPa [NV]: no hay margen demostrado a ralentí**. El waterlift ayuda porque vacía la columna al parar y evita el reflujo (si la ficha lo admite). **Corrige el «6,7 kPa» de la v2** (sumaba una fricción inexistente a esa carga). DN250 se mantiene (DN200 daría 5,1 y 9,7 kPa); confirmar con la guía del D16 la contrapresión máxima y si exige silenciador (pedido a A2).
+es decir un **rango de 4,8 a 9,6 kPa (A3 con 0,99 m: 4,9–9,9 kPa; A7: 5,0–10,0 kPa, columna de 0,99 m), que roza el límite típico de 10 kPa [NV]: no hay margen demostrado a ralentí (A7 C5v3-V21)**; el waterlift contiene el reflujo del riser (50 L) con solo 15 L de holgura [EST]. El waterlift ayuda porque vacía la columna al parar y evita el reflujo (si la ficha lo admite). **Corrige el «6,7 kPa» de la v2** (sumaba una fricción inexistente a esa carga). DN250 se mantiene (DN200 daría 5,1 y 9,7 kPa); confirmar con la guía del D16 la contrapresión máxima y si exige silenciador (pedido a A2).
 
 ## 7.3 Cruces, temperatura y verificación geométrica
 
@@ -397,15 +398,15 @@ es decir un **rango de 4,8 a 9,6 kPa (A3 con 0,99 m: 4,9–9,9 kPa), que roza el
 
 Un solo criterio (A4-247 d): el calor cedido al local es el **3 %** del combustible por motor (el balance de C5-21 da 42 kW por motor); el 2 % de la v1/v2 (8 380 m^{3}/h, 0,58 m^{2}) omitía un punto sin base y caía del lado inseguro (A7, C5-V29):
 
-EQ|26|Q_{aire} ≈ 12 570 m^{3}/h (84 kW, ΔT 20 K);  A_{entrada} = 12 570 / 3 600 / 4 m/s = 0,87 m^{2} netos;  A_{salida} = 12 570 / 3 600 / 6 m/s = 0,58 m^{2} [REF; ficha NV]
+EQ|26|Q_{aire} ≈ 12 570 m^{3}/h (84 kW, ΔT 20 K; A3 con η_{t} 0,40: 82,6 kW = 12 859 m^{3}/h);  A_{entrada} = 12 570 / 3 600 / 4 m/s = 0,87 m^{2} netos (0,89 con 12 859);  A_{salida} = 12 570 / 3 600 / 6 m/s = 0,58 m^{2} netos (0,60) [REF; ficha NV; rango de incertidumbre 0,87–1,45 m^{2} (ΔT 12–20 K, 3–5 %)]
 
-El aire de combustión (5 510 m^{3}/h) sale por el escape, de modo que la salida mínima física es 0,33 m^{2}; se conserva 0,58 m^{2} por prudencia. **Aberturas de A3 (A3-248, A3-254):** dos tomas de 0,95 × 0,66 m (0,627 m^{2} **brutos** = 0,439 m^{2} netos c/u con persiana de ~70 % libre [EST], 0,878 m^{2} ≥ 0,87) y dos salidas en la cara de popa de la casilla de 0,33 m^{2} brutos c/u (~0,46 m^{2} netos en total: ≥ 0,33 m^{2} pero **< 0,58 m^{2}**: **pendiente de A4 y A7**; opción: z 3,55–3,99 = 0,418 m^{2} brutos c/u). La ventilación de E1 y E5 (motobombas) es aparte (2 × DN150 c/u). Lista en `calculos/agente3/salida_c5/c5_aberturas_C1_v3.csv`; no altera pesos ni K1–K9 (z_inf 3,55 m).
+El aire de combustión (5 510 m^{3}/h) sale por el escape, de modo que la salida mínima física es 0,33 m^{2}; se conserva 0,58 m^{2} por prudencia (criterio conservador adoptado en A4-257). **Aberturas de A3 (A3-256, v3.2), con persiana de ~70 % libre [EST; ficha NV]:** dos tomas de **0,95 × 0,685 m** (x 7,55–8,50, z 3,55–4,235) = 0,651 m^{2} **brutos** c/u, **1,302 m^{2} en total = 0,911 m^{2} netos ≥ 0,89** (3,8 m/s); dos salidas en la cara de popa de la casilla de **y 0,50–0,95 × z 3,55–4,55 = 0,45 m^{2} brutos** c/u, **0,90 m^{2} en total = 0,63 m^{2} netos ≥ 0,60** (5,5 m/s), con deflector de 20° hacia arriba. (La v3.1 traía tomas de 0,66 m de alto y salidas de 0,33 m^{2} brutos con |y| hasta 1,45 m: la salida de babor se solapaba 0,425 m con la escala exterior, y sus 0,46 m^{2} netos daban 7,56 m/s, no cumplían los 6 m/s.) **Con persiana de 60 % libre la toma neta sería 0,78 m^{2} y la salida 0,54 m^{2}: no cumplirían; la ficha de persiana es crítica** (pedido a A2). La ventilación de E1 y E5 (motobombas) es aparte (2 × DN150 c/u). Lista en `calculos/agente3/salida_c5/c5_aberturas_C1_v3.csv` (toma 0,651 y salida 0,45 m^{2} brutos); z_{inf} = 3,55 m no cambia, de modo que ni los pesos (rejillas < 5 kg) ni K8/K1–K9 cambian. A4 revisa la geometría y A7 la verifica en C1.
 
 # 8. Efecto en pesos, estabilidad y autonomía
 
 ## 8.1 Pesos
 
-TABLA#t81|Pesos de C5 v3.1 por sistema (A4, `c5_07_pesos_v3.txt`; [EST ±30 %])
+TABLA#t81|Pesos de C5 v3.2 por sistema (A4, `c5_07_pesos_v3.txt`; [EST ±30 %])
 | Sistema | Masa [kg] | Observación |
 |---|---|---|
 | Combustible | 133 | A4 v1 129 + venteos DN65 +4 |
@@ -416,15 +417,15 @@ TABLA#t81|Pesos de C5 v3.1 por sistema (A4, `c5_07_pesos_v3.txt`; [EST ±30 %])
 | Escape de gases | 366 | tubo 200 + 2 waterlift 166; no estaba en C0 |
 | **Bruto C5 con escape** | **1 856** | |
 
-EQ|27|Δm_{neto} = 1 490 − 462 (C0) − 110 (C4-15) = **+919 kg** sin escape;  +919 + 366 = **+1 285 kg** con escape  (banda +899…+1 670 kg [EST ±30 %])
+EQ|27|Δm_{neto} = 1 490 − 462 (C0) − 110 (C4-15) = **+919 kg** sin escape;  +919 + 366 = **+1 285 kg** con escape  (banda **+728…+1 842 kg** [EST]: ±30 % de lo estimado, es decir del bruto con escape de 1 856,6 kg = ±557 kg, con los retiros de −572 kg fijos; sin escape +471…+1 366 kg; la banda de la v3.1, ±30 % del neto, subestimaba: A7 C5v3-V02, A4-256)
 
-Conciliación v2 → v3.1: +997 → +1 285 kg = **+288 kg** (motobombas +292, línea de BI2 +8, silenciadores +166; −144 de BA3, banco y cargador; −20 de bombas de achique; −14 de la descarga DN65). A3 recalculó partida por partida desde su v2 y obtiene **+918,5 / +1 284,5 kg frente a +918,6 / +1 284,6 kg de A4 (0,01 %)** (A3-249; A4-252). No se suman los +2,6 kg de los cruces ni los ~8 kg de la bandeja sobre el TAB: están dentro de la banda. Las dos motobombas (292 kg) cuestan +148 kg netos sobre la BA3 con banco y cargador (144 kg). **El costo de lo convencional es de unos 290 kg sobre la v2**; si A2 confirmara una toma de fuerza del D16 MH, BI2 podría reemplazarse por bombas accionadas por el motor (ahorro ≈ 150 kg), pero no se adopta sin ficha.
+Conciliación v2 → v3.2 (el neto no cambia respecto de la v3.1): +997 → +1 285 kg = **+288 kg** (motobombas +292, línea de BI2 +8, silenciadores +166; −144 de BA3, banco y cargador; −20 de bombas de achique; −14 de la descarga DN65). A3 recalculó partida por partida desde su v2 y obtiene **+918,5 / +1 284,5 kg frente a +918,6 / +1 284,6 kg de A4 (0,01 %)** (A3-249; A4-252). No se suman los +2,6 kg de los cruces ni los ~8 kg de la bandeja sobre el TAB: están dentro de la banda. Las dos motobombas (292 kg) cuestan +148 kg netos sobre la BA3 con banco y cargador (144 kg). **El costo de lo convencional es de unos 290 kg sobre la v2**; si A2 confirmara una toma de fuerza del D16 MH, BI2 podría reemplazarse por bombas accionadas por el motor (ahorro ≈ 150 kg), pero no se adopta sin ficha.
 
 ## 8.2 Margen de pesos, centros y estabilidad
 
 - **Acumulado C4 + C5:** +1 042 + 1 285 = **+2 327 kg = 62 % del margen de 3,73 t**; quedan **1,40 t = 5,6 % de la rosca**. El **criterio interno del 15 % ya se incumple desde C4** (quedaba 10,8 %) y ahora más: decide la alumna.
-- **Centros** (el margen absorbe, Δ fijo = 34,404 t): LCG 8,176 → **8,091 m** (−8,5 cm); KG 1,768 → **1,795 m** (+2,7 cm); asiento 9,9 → **13,2 cm por popa** (límite 17 cm; v2 12,9 cm); TCG −2,54 cm. Solo C5: ΔLCG −13,5 cm, ΔKG −0,3 cm.
-- **K1–K9 con el motor de C1** sin modificar, con mástil v3 y con las aberturas de K8 actualizadas (**2 × DN100 del espejo**, cuello de ganso del escape a |y| 1,00, escapes DN40 y ventilaciones de BI1/BI2): **cumplen las 18 condiciones, sin incumplimientos** (A4 cita 144 criterios sobre 16 condiciones de proyecto; `c5_k1k9_v3.txt` lista 18 condiciones más 3 de referencia y A3-250 reproduce el resultado). Peores márgenes: K1 +2,303 (E3-C5), K2 +0,516, K3 29,0° (C8), K4 +0,170, K5 +0,110, K6 +0,275, K7 +0,198 (C7), **K8 +33,8° (C1; las aberturas nuevas no gobiernan, rige TF_LLENADO)**, K9 +2,89 (I1). GMc de C1 **2,913 m**; mínimo en E3-C5 **2,453 m** (regla ≥ 2,25–2,30 m). El control sin cambios reproduce C1 a ±0,002. **La verificación independiente de A7 sobre la v3.1 aún no existe** (sección 14).
+- **Centros** (el margen absorbe, Δ fijo = 34,404 t): LCG 8,176 → **8,091 m** (−8,5 cm); KG 1,768 → **1,795 m** (+2,7 cm); asiento 9,9 → **13,2 cm por popa** (límite 17 cm; v2 12,9 cm); **TCG de C1 con C5 = −1,81 cm** (BI2 en y 0,45–0,90, centro 0,675; A3 y A7) o −1,88 cm (K1–K9 de A4, con BI2 en y 0,525: 146 kg × 0,15 m / 34 400 kg = 0,06 cm de diferencia, sin efecto en el cumplimiento); **el «−2,54 cm» de la v3.1 no salía de ninguna cuenta y se retira** (A4-255, A7 C5v3-V05). Solo C5: ΔLCG −13,5 cm, ΔKG −0,3 cm.
+- **K1–K9 con el motor de C1** sin modificar, con mástil v3 y con las aberturas de K8 actualizadas (**2 × DN100 del espejo**, cuello de ganso del escape a |y| 1,00, escapes DN40 y ventilaciones de BI1/BI2): **cumplen las 18 condiciones + 3 de referencia sin cambio de pesos (C1ref, C5ref, E3-C5ref): 18 × 9 = 162 criterios, sin incumplimientos** (la v3.1 decía «16 condiciones, 144 criterios» por contar mal las filas de `c5_k1k9_v3.txt`: A4-258; A3-250 reproduce el resultado y A7 también, C5v3-V08). Peores márgenes: K1 +2,303 (E3-C5), K2 +0,516, K3 29,0° (C8), K4 +0,170, K5 +0,110, K6 +0,275, K7 +0,198 (C7), **K8 +33,8° (C1; las aberturas nuevas no gobiernan, rige TF_LLENADO)**, K9 +2,89 (I1). GMc de C1 **2,913 m (A4) / 2,919 m (A7) / 2,914 m (A3)**; mínimo en E3-C5 **2,453 m (A4) / 2,451 m (A7)** (regla ≥ 2,25–2,30 m; diferencias ≤ 0,006 m por la posición de BI2 y las aberturas, A4-259). El control sin cambios reproduce C1 a ±0,002. **A7 reproduce pesos, centros y K1–K9** (|ΔGMc| ≤ 0,006 m; sección 14; sensibilidad del bruto ±30 %: GMc mínimo 2,416 m y asiento 15,2 cm, dentro de los límites).
 
 @@K1K9@@
 
@@ -447,7 +448,7 @@ TABLA#t91|Especificaciones de los equipos principales y estado de la ficha
 |---|---|---|---|
 | Motor Volvo Penta D16 MH | 551 kW a 1 900 rpm (régimen 2), 24 V/110 A, sfoc 196–215 g/kWh, PCI 42 700 kJ/kg, peso seco 1 750 kg | F49, F53, publicaciones Volvo 47708488/47706705 | ficha parcial; **guía de instalación [NV]** |
 | Reductor ZF 2050 A | con ángulo; aceite 20 L [EST]; enfriador por agua de mar | F50, F53 | **ficha [NV]** |
-| Motobombas de incendio BI1/BI2 | diésel clase 7–8 kW, 25 m^{3}/h a 380 kPa, tanque 15 L, batería 12 V 50 Ah, escape húmedo DN40, 146 kg | cálculo (sección 6.3) | **ficha [NV]** (pedido a A2) |
+| Motobombas de incendio BI1/BI2 | diésel clase 7–8 kW (pedir 8 kW o ficha), 25 m^{3}/h a 400 kPa, tanque 15 L, batería 12 V 50 Ah, escape húmedo DN40, 146 kg | cálculo (sección 6.3) | **ficha [NV]** (pedido a A2) |
 | Bombas de achique BA1/BA2 | eléctricas 24 V autocebantes, 16 m^{3}/h, 28 A, sin toma de fuerza | cálculo (sección 6.2) | **ficha [NV]** |
 | Silenciador waterlift | Ø420 × 800 mm, 111 L, inox 3 mm, 83 kg con agua retenida; contrapresión 0,6 kPa | cálculo (sección 7) | **ficha [NV]**; ¿lo exige el D16? |
 | BA4 + separador 15 ppm | membrana 24 V, 1,2 m^{3}/h | cálculo | **[NV]**; MARPOL |
@@ -461,9 +462,9 @@ TABLA#t91|Especificaciones de los equipos principales y estado de la ficha
 - **Caudal de combustible de alimentación** 600 L/h por motor (×0,5…×1,5) y calentamiento del retorno 25 K [EST].
 - **Volúmenes de aceite** (50 + 8 L por motor, 20 L por reductor) [EST]; consumo de aceite 0,3–1,0 g/kWh.
 - **Velocidades de práctica** (aspiración ≤ 1,0 m/s combustible y ≤ 2,0 m/s mar; descarga ≤ 3,0 m/s) y depresión de aspiración del achique ≤ 60 kPa [EST]: sin fuente en el repositorio.
-- **Chorro de incendio** de 12,5 m^{3}/h a 250 kPa en la lanza (práctica); eficiencia de bomba autocebante 0,45–0,55; motor de motobomba con 1,20 de reserva y 0,95 por clima; consumo 270 g/kWh (1,7 L/h) y masas de BI1/BI2 [EST ±30 %]; bomba de achique de 16 m^{3}/h con eficiencia global 0,35.
+- **Chorro de incendio** de 12,5 m^{3}/h a 250 kPa en la lanza (criterio propio de A4, no HSC [EST]); eficiencia de bomba autocebante 0,45–0,55; motor de motobomba con 1,20 de reserva y 0,95 por clima; consumo 270 g/kWh (1,7 L/h) y masas de BI1/BI2 [EST ±30 %]; bomba de achique de 16 m^{3}/h con eficiencia global 0,35.
 - **Escape:** 500 °C tras la turbina, 0,94 kg/s por motor, agua de inyección 15–20 m^{3}/h, llenado del riser a ralentí 50–100 %, waterlift con K ≈ 3 y 40 % de agua retenida, conductividad de la aislación [EST ±40 %]; 220 °C de superficie máxima y autoignición del gasoil 225–250 °C [NV].
-- **Ventilación de E3 [REF] (C5-27):** ya con el criterio único del 3 % (12 570 m^{3}/h, 0,87 m^{2} netos de entrada y 0,58 m^{2} de salida); las **salidas de aire de A3 (0,46 m^{2} netos) quedan por debajo de 0,58 m^{2}**: decide A4/A7 (sección 7.5); A7 verifica las aberturas en C1.
+- **Ventilación de E3 [REF] (C5-27):** criterio único del 3 % (12 570–12 859 m^{3}/h; ΔT 20 K y 3 % son supuestos, rango 0,87–1,45 m^{2}); con las aberturas de A3-256 y persiana del 70 % **supuesta** (ficha pendiente) cumplen entrada y salida (0,91 y 0,63 m^{2} netos); con 60 % no cumplirían (sección 7.5).
 - **Descargas del espejo y avería:** quedan **2 × DN100** (sin la DN65). Con la flotación final de avería de 2,01 m la boca de z 1,75 m queda sumergida (+26 cm) y con 1,72 m queda 3 cm sobre el agua (A7 C5-V28): dependen de la retención de cierre positivo según el caso; el escape (z 2,90 m) queda 0,89–1,18 m sobre. BI2 (E5) lleva su válvula de fondo DN65 bajo la flotación de proyecto: la considera A7 en C1 (A3-247).
 
 # 13. Fuentes consultadas
@@ -472,38 +473,46 @@ TABLA#t91|Especificaciones de los equipos principales y estado de la ficha
 - Ordenanzas PNA: 4-17 (4.7, 4.8, 4.9), 3/79 (F42), 5/03 Ap. I 1.3.13 (F32, F40), 7/94 (F73, 3.6), 3/18 (F74, 8.11.4).
 - ABS HSC Parte 3 (`contexto/normativa/ABS_HSC_estructura.pdf.txt`); Parte 4 [NV].
 - Motores y reductores: F49, F50, F53; Volvo Penta, publicaciones 47708488 y 47706705 (leídas 2026-12-10).
-- Cálculos: `calculos/agente4/c5_salida/` y `calculos/agente3/salida_c5/`; decisiones A3-232…255 y A4-224…252 (`equipo/decisiones_agente3.md`, `equipo/decisiones_agente4.md`); `equipo/registro_cambios_v14.md` secciones 9, 9b y 9c; valores canónicos v3.1.
+- Cálculos: `calculos/agente4/c5_salida/` y `calculos/agente3/salida_c5/`; decisiones A3-232…258 y A4-224…259 (`equipo/decisiones_agente3.md`, `equipo/decisiones_agente4.md`); `equipo/registro_cambios_v14.md` secciones 9, 9b, 9c y 9d; valores canónicos v3.2; verificación de A7 (sección «C5 v3» de `equipo/verificaciones_agente7.md`).
 - Coherencia: C4 (cierre v3.1, `entregables/C4/`), C1 (motor de estabilidad), C2 (propulsión y consumo), C3 (estructura).
 
 # 14. Hallazgos de la verificación (Agente 7)
 
 ## 14.1 Síntesis
 
-**No existe todavía una verificación del Agente 7 sobre la versión C5 v3.1** (la sección «C5 v3» de `equipo/verificaciones_agente7.md` no está cargada al 2026-12-11); cuando exista, `gen_informe_md.py` la toma de ese archivo y se regenera el informe. Lo que sigue es la verificación de la **versión v2** (C5-V01…V32, `calculos/agente7/c5/`), cuyas conclusiones se trasladan a la v3.1 así:
+A7 verificó la v3.1 en la sección «C5 v3» de `equipo/verificaciones_agente7.md` (28 verificaciones, C5v3-V01…V28; cálculo propio en `calculos/agente7/c5v3/`). **Reproduce** pesos (+918,6 / +1 284,6 kg; 0,0 %), centros, hidrostáticas y K1–K9 en las 18 condiciones (|ΔGMc| ≤ 0,006 m), la hidráulica del achique y de las motobombas, las holguras de los cruces, la masa del waterlift y la térmica del escape. Sus observaciones y cómo quedan en la v3.2:
 
-TABLA|Hallazgos del Agente 7 sobre la v2 y su situación en la v3.1
-| Hallazgo (v2) | Situación en la v3.1 |
+TABLA|Hallazgos de A7 sobre la v3.1 y su situación en la v3.2
+| Hallazgo (A7) | Situación en la v3.2 |
 |---|---|
-| Consumo, autonomía, caudales y velocidades de refrigeración, d del colector, rebose, K1–K9 (diferencias K1–K7 ≤ 0,006) | **vigentes sin cambio** (combustible, refrigeración y lubricación no cambian); K1–K9 de la v3.1 son de A4 y A3, **sin verificación de A7 todavía** |
-| C5-V13: banco de la BA3 no demostrado (15–26 min con Peukert 1,2–1,3) | **superado**: la BA3 y su banco desaparecen; BI1/BI2 son diésel con batería de arranque propia |
-| Caudal real del DN50 con bomba de 25 m^{3}/h (~20 m^{3}/h) y potencia de BA3 | **reemplazado** por BA1/BA2 eléctricas de 16 m^{3}/h (2,26 m/s) y motobombas de 25 m^{3}/h a 380 kPa (la presión de 350 kPa de la v2 queda corregida) |
-| C5-V16: altura de proyecto de C3 con z_vent 2,93 m (2,572 m y no 2,67 m) | **vigente** (sección 3.5; pendiente de C3) |
-| C5-V19 / escape: suma 177 kg y no 189; masa solo válida con silicona; normas 10.8.2/10.8.3; contrapresión a ralentí | **incorporado**: tubo 200 kg, 4,8–9,6 kPa a ralentí sin margen demostrado; waterlift +166 kg **no verificado por A7** |
-| C5-V28: descargas del espejo bajo la flotación de avería | **vigente** para las 2 DN100; la DN65 desaparece |
-| C5-V29: ventilación de E3 al 2 % (lado inseguro) | **corregido** a 3 % (12 570 m^{3}/h, 0,87 / 0,58 m^{2}); aberturas de A3 a verificar por A7 en C1 |
-| Presión de incendio de 350 kPa como criterio de práctica | **vigente como criterio [NV]**; la bomba se especifica a 380 kPa |
+| V02: banda del neto subestimada (±30 % se aplica al bruto) | **resuelto** (A4-256): **+728…+1 842 kg** |
+| V05: «TCG −2,54 cm» de C5-53 sin base | **resuelto** (A4-255): −1,81 (A3, A7; BI2 en y 0,675) / −1,88 cm (A4; y 0,525); el −2,54 se retira |
+| V11/V28: la presión de 380 kPa cubre 337–389 kPa (−2,2 % bajo el máximo con manguera rugosa) y los 250 kPa en lanza no son HSC | **resuelto** (A4-254): **400 kPa**, rotulado 250 kPa como criterio propio de A4 [EST]; falta la ficha de manguera/lanza |
+| V12: reserva del motor de 7 kW de solo 13 % con η 0,45 | **vigente** (con 400 kPa, +8 %): pedir 8 kW o ficha de la bomba (A2) |
+| V15/V16: ventilación de E3: toma solo cumple con persiana ≥ 70 % (+0,9 %) y la salida (0,46 m^{2} netos, 7,56 m/s) no cumplía 6 m/s | **resuelto en geometría** (A4-257, A3-256): tomas 2 × 0,95 × 0,685, salidas 2 × 0,45 m^{2} brutos; **sigue vigente que el 70 % es supuesto** (con 60 % no cumple) y que 3 % / ΔT 20 K son [REF] |
+| C5-42 (reportado por A5): BA1 + BA2 no igualan la rotura DN100 | **resuelto** (A4-253): 32 m^{3}/h = 66 % de 48,2 |
+| V13: gasoil de BI1/BI2 (15 L) en E1/E5 con escape DN40 y waterlift a 0,15 m | **abierto** (A3): confirmar que C4 cuenta el tanque en el CO₂/aislación de E1; el detector de C4 cubre E1 |
+| V19: cruces a z 2,26 con ≥ 0,05 m; F_X_S x 4,63 con +0,7 mm sobre 0,05 m; altura libre 1,35 m | **vigente**: sin tolerancia de montaje; señalizar/proteger los caños a 1,35 m |
+| V21: contrapresión a ralentí 5,0–10,0 kPa contra el típico 10 kPa [NV]; reflujo del riser 50 L con 15 L de holgura | **vigente, sin margen demostrado**: pedir la guía del D16 (A2) |
+| V23: el acceso a las bocas de TF pasa bajo el escape con 0,97 m de altura libre | **vigente**: «cerrado» solo en planta (sección 7.3); decide la alumna |
+| V24: circulación E1: no reproduce 0,62/0,74 m; BI1 roza la abertura de ESC_POP (0,05 m de la escala); waterlift a 0,10–0,15 m | **abierto** (A3): verificar el pie de ESC_POP (1,2 vs 1,55) y que 0,05 m al costado de BI1 admiten el cuerpo |
+| V25: circulación E5: escotilla ESC_PP 0,600 m (límite ≥ 0,60), pasillo 0,90 m | **vigente, en el límite** (sin holgura) |
+| V26: descargas del espejo DN100 (z 1,75) y flotación de avería 1,72–2,01 m | **vigente**: con 2,01 m quedan sumergidas (+26 cm) y con 1,72 m 3 cm sobre el agua; depende de la retención; falta indicar en el plano qué caso sumerge cada boca |
+| V17/V18/V22: térmica del escape, calentamiento de los tubos, masa del waterlift | OK [EST]; la protección real es la alarma de T/flujo del mezclador |
+| V01, V03, V04, V06…V10, V14, V27: pesos, acumulado, centros, K1–K9, K8, sensibilidad, achique, autonomía | **OK** |
+| C5-V16 (v2): altura de proyecto de C3 con z_vent 2,93 m (2,572 m y no 2,67 m) | **vigente** (sección 3.5; pendiente de C3) |
 
-## 14.2 Informe del Agente 7 sobre la versión v2 (texto completo, histórico, sección C5 de `equipo/verificaciones_agente7.md`)
+**No verificado por A7 (no es discrepancia):** fichas de motobomba, waterlift, bomba eléctrica, D16 MH (contrapresión, silenciador, temperatura de gas), persiana de E3 (% libre), k de la aislación, 220 °C de superficie y autoignición 225–250 °C, Ord. 1/20, 3/05, 8/99, MARPOL y ABS Parte 4; ventilación y escape DN40 de BI1/BI2, aspiración de BI2, longitud de ramales, presión de prueba de C3 con las cargas locales de 146 kg, trazados 3D fuera de los cruces y E1/E2/E5 y la curva real de la bomba.
 
-Las cifras de pesos (+797 / +997 kg), centros y alternativas de este texto corresponden a la v2 y **no a la v3.1**.
+## 14.2 Informe del Agente 7 sobre la versión v3.1 (texto completo, sección «C5 v3» de `equipo/verificaciones_agente7.md`)
+
+Las cifras entre «Valor A3/A4» corresponden a la **v3.1** y, donde la v3.2 las corrigió, se indica en 14.1. La verificación de la **v2** (C5-V01…V32) sigue en el mismo archivo y se trasladó a la v3.1 en la versión anterior de este informe.
 
 @@A7@@
 
-A3APAISADO
-
 # Anexo A. Planos de C5
 
-Los planos (`.dxf` de AutoCAD con capas normalizadas, `.pdf` vectorial y `.png`) están en `entregables/C5/planos/`. Escala sugerida 1:50 (cotas en metros en el modelo; el DXF está en milímetros). Cada plano trae el rótulo de entrega con [completar: alumna/legajo/fecha] y una nota [NV]; los rótulos son los del dibujo de A3 (v3.1) y no se reposicionaron; en los cuatro planos algunos textos quedan cercanos entre sí y se leen mejor en el `.dxf` ampliado.
+Los planos (`.dxf` de AutoCAD con capas normalizadas, `.pdf` vectorial y `.png`) están en `entregables/C5/planos/`. Escala sugerida 1:50 (cotas en metros en el modelo; el DXF está en milímetros). Cada plano trae el rótulo de entrega con [completar: alumna/legajo/fecha] y una nota [NV]; los rótulos son los del dibujo de A3 (v3.2) y no se reposicionaron; en los cuatro planos algunos textos quedan cercanos entre sí y se leen mejor en el `.dxf` ampliado.
 
 VISTA|entregables/C5/planos/C5_01_combustible.png|Plano C5_01: sistema de combustible (planta, perfil, esquema funcional con sentido de flujo, lista de símbolos y notas).
 
@@ -511,7 +520,7 @@ VISTA|entregables/C5/planos/C5_02_refrigeracion.png|Plano C5_02: sistema de refr
 
 VISTA|entregables/C5/planos/C5_03_lubricacion.png|Plano C5_03: sistema de lubricación, trasiego y descarga de aceite usado.
 
-VISTA|entregables/C5/planos/C5_04_achique_lastre_incendio.png|Plano C5_04: achique con bombas eléctricas, lastre (no aplica) e incendio con motobombas BI1 (E1) y BI2 (E5) a 380 kPa, colector de cubierta con aisladoras VA-A y VA-B y canaletas CAN-1…3.
+VISTA|entregables/C5/planos/C5_04_achique_lastre_incendio.png|Plano C5_04: achique con bombas eléctricas, lastre (no aplica) e incendio con motobombas BI1 (E1) y BI2 (E5) a 400 kPa (250 kPa en lanza = criterio de A4), colector de cubierta con aisladoras VA-A y VA-B y canaletas CAN-1…3.
 
 VERTICAL
 

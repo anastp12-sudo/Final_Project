@@ -1,0 +1,35 @@
+== C5 v3.2 (A4) ==
+
+-- (a) C5-42: rotura DN100 48.2 m3/h vs BA1+BA2 = 2x16.0 = 32 m3/h (66 % del ingreso): NO lo igualan; ingreso neto 16.2 m3/h
+  valvula cerrada a 60 s: entran 0.80 m3; con BA1+BA2 se achican en 1.5 min
+  valvula cerrada a 120 s: entran 1.61 m3; con BA1+BA2 se achican en 3.0 min
+  valvula NO cerrada: neto 16.2 m3/h -> llena los 3.09 m3 netos bajo el piso (z 0,70) en 11.4 min
+
+-- (b) presion en descarga: lanza P_l + manguera + colector + elevacion 1,85 m + valvula 15 kPa --
+  lanza 250 kPa: necesaria 358-391 kPa (manguera eps 0,15-0,5 mm; colector DI 66/70, L 17/18, K 4-6)
+  lanza 300 kPa: necesaria 408-441 kPa (manguera eps 0,15-0,5 mm; colector DI 66/70, L 17/18, K 4-6)
+  adoptada 380 kPa (lanza 250): vs max 391: -2.9 % ; vs min 358: +6.3 % ; con lanza 300 (max 441): -13.9 %
+  adoptada 400 kPa (lanza 250): vs max 391: +2.2 % ; vs min 358: +11.9 % ; con lanza 300 (max 441): -9.4 %
+  adoptada 420 kPa (lanza 250): vs max 391: +7.3 % ; vs min 358: +17.5 % ; con lanza 300 (max 441): -4.8 %
+  P=380 kPa: hidraulica 2639 W
+     eta 0.55: eje 4.80 kW ; reserva del motor 7 kW x 0,95 = 6,65: +39 % ; consumo 1.52 L/h -> tanque 15 L 9.8 h
+     eta 0.5: eje 5.28 kW ; reserva del motor 7 kW x 0,95 = 6,65: +26 % ; consumo 1.68 L/h -> tanque 15 L 8.9 h
+     eta 0.45: eje 5.86 kW ; reserva del motor 7 kW x 0,95 = 6,65: +13 % ; consumo 1.86 L/h -> tanque 15 L 8.1 h
+  P=400 kPa: hidraulica 2778 W
+     eta 0.55: eje 5.05 kW ; reserva del motor 7 kW x 0,95 = 6,65: +32 % ; consumo 1.60 L/h -> tanque 15 L 9.3 h
+     eta 0.5: eje 5.56 kW ; reserva del motor 7 kW x 0,95 = 6,65: +20 % ; consumo 1.76 L/h -> tanque 15 L 8.5 h
+     eta 0.45: eje 6.17 kW ; reserva del motor 7 kW x 0,95 = 6,65: +8 % ; consumo 1.96 L/h -> tanque 15 L 7.6 h
+  Masa: sin cambio (motor clase 7-8 kW; 146 kg c/u). Efecto en C1/K1-K9: ninguno.
+
+-- (c) banda de pesos: +-30 % del BRUTO (1856.6 kg) = +-557 kg; retiros fijos 572.0: neto +728 ... +1842 kg
+  sin escape (bruto 1 490,6): +471 ... +1366 kg
+
+-- (d) E3: 12570 m3/h: entrada neta 0.873 m2 (4 m/s), salida neta 0.582 m2 (6 m/s) [criterio conservador; REF]
+  persiana 70 % libre: brutas necesarias entrada 1.247 m2 (c/u 0.624), salida 0.831 m2 (c/u 0.416)
+  A3-248/254: toma 2 x 0,95 x 0,66 = 1.254 bruta -> 0.878 neta (+0.6 %; 3.98 m/s); salida 2 x 0,33 = 0,66 bruta -> 0.462 neta (7.56 m/s: NO cumple 6)
+  si la persiana libera 60 %: toma necesaria bruta 1.455 m2, salida 0.970 m2
+  si la persiana libera 50 %: toma necesaria bruta 1.746 m2, salida 1.164 m2
+  recomendado: toma 2 x 0,65 = 1.30 m2 bruta -> 0.910 neta (3.84 m/s, margen +4 %)
+
+-- TCG C1 con C5 (c5_k1k9_v3.txt): -1,88 cm (el -2,54 del v3.1 no salia de ninguna cuenta)
+GMc C1 2,913 (A4) / 2,919 (A7); minimo E3-C5 2,453 (A4) / 2,451 (A7)

@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.541365741
+2461386.55962963
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.541365741
+2461386.55962963
   9
 $TDUUPDATE
  40
@@ -549,7 +549,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-2F7
+2F8
   9
 $SURFTAB1
  70
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{C2C19DF9-CE60-4977-8607-FE99739F818A}
+{78619612-00C8-4DF7-84A9-A71E44FBFDD8}
   9
 $VERSIONGUID
   2
-{BAE0AAF3-DB85-4595-B5F0-F44F9D59C839}
+{C532CFB4-0F90-4AC4-8DF1-3B4715A688A8}
   9
 $EXTNAMES
 290
@@ -3949,7 +3949,7 @@ ACAD
   0
 APPID
   5
-2F4
+2F5
 330
 3
 100
@@ -3963,7 +3963,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-2F5
+2F6
 330
 3
 100
@@ -6157,7 +6157,7 @@ AcDbText
  40
 200.0
   1
-Sentinas E1-E3 con 2 bombas electricas 24 V y BA4 - lastre NO APLICA - incendio: 2 motobombas diesel autonomas BI1 (E1) y BI2 (E5), 380 kPa, colector de cubierta con aisladoras
+Sentinas E1-E3 con 2 bombas electricas 24 V y BA4 - lastre NO APLICA - incendio: 2 motobombas diesel autonomas BI1 (E1) y BI2 (E5), 400 kPa, colector de cubierta con aisladoras
  11
 700.0
  21
@@ -6189,7 +6189,7 @@ AcDbText
  40
 150.0
   1
-Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
+Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...256 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
  11
 700.0
  21
@@ -6317,7 +6317,7 @@ AcDbText
  40
 140.0
   1
-Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...253). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.
+Dibujo: Agente 3 (calculos/agente3/c5_planos.py). Estado: C5 v3 convencional, propuesta de A3 (ver decisiones A3-245...256). Posiciones de tomas/PTO/conexiones del D16 y ZF: [NV: ficha del fabricante]. Cotas en m salvo indicacion.
  11
 600.0
  21
@@ -19443,7 +19443,7 @@ AcDbText
  40
 90.0
   1
-380 kPa
+400 kPa
  72
 1
  11
@@ -19627,7 +19627,7 @@ AcDbText
  40
 90.0
   1
-380 kPa
+400 kPa
  72
 1
  11
@@ -19685,7 +19685,7 @@ AcDbText
  40
 100.0
   1
-COLECTOR DN65 sobre cubierta, 380 kPa
+COLECTOR DN65 sobre cubierta, 400 kPa
  11
 25000.0
  21
@@ -20755,7 +20755,7 @@ AcDbText
  40
 130.0
   1
-incendio DN65 (Al 5083), 380 kPa
+incendio DN65 (Al 5083), 400 kPa
  11
 23550.0
  21
@@ -21683,7 +21683,7 @@ AcDbText
  40
 95.0
   1
-380 kPa, eje 5-6 kW
+400 kPa, eje 5,1-6,2 kW
  11
 31340.0
  21
@@ -24515,7 +24515,7 @@ AcDbText
  40
 150.0
   1
-1. HSC 10.3.6: colector d = 25 + 1,68 sqrt(L (B+D)) = 46,6 mm -> DN50; BA1/BA2 electricas de 16 m3/h dan 2,26 m/s en DN50 (>= 2,0 de 10.3.5; >= 14,1 m3/h): el caudal real es el nominal (A4-244); por la aspiracion DN65 de emergencia da
+1. HSC 10.3.6: colector d = 25 + 1,68 sqrt(L (B+D)) = 46,6 mm -> DN50; BA1/BA2 electricas de 16 m3/h dan 2,26 m/s en DN50 (>= 2,0 de 10.3.5; >= 14,1 m3/h): el caudal real es el nominal (A4-244). BA1+BA2 = 32 m3/h = 66 % de la rotura de
  11
 700.0
  21
@@ -24547,7 +24547,7 @@ AcDbText
  40
 150.0
   1
-     mas.
+     un DN100 (48,2 m3/h): NO la igualan (A4-253); con la valvula cerrada a 60 s se achican 0,80 m3 en 1,5 min; sin cerrar, ingreso neto +16 m3/h. 400 kPa en BI1/BI2 cubre 358-391 kPa necesarios con 250 kPa en la lanza (250 kPa =
  11
 700.0
  21
@@ -24573,17 +24573,17 @@ AcDbText
  10
 700.0
  20
-5652.500000000001
+5675.000000000001
  30
 0.0
  40
 150.0
   1
-2. HSC 10.3.8: la aspiracion de emergencia se conecta a la mayor bomba de accionamiento a motor que NO sea de achique: bomba de agua de mar de cada motor (valvula de inyeccion + antirretorno + DN65) [NV: aceptacion del fabricante]; plan
+     criterio propio de A4, HSC 7.7.5 no fija presion; A4-254); por la aspiracion DN65 de emergencia da mas.
  11
 700.0
  21
-5652.500000000001
+5675.000000000001
  31
 0.0
 100
@@ -24611,7 +24611,7 @@ AcDbText
  40
 150.0
   1
-     B: BI1. HSC 7.7.5.1/.2: BI1 (E1) y BI2 (E5) con motor, combustible y arranque propios: fuentes independientes, ninguna en E3.
+2. HSC 10.3.8: la aspiracion de emergencia se conecta a la mayor bomba de accionamiento a motor que NO sea de achique: bomba de agua de mar de cada motor (valvula de inyeccion + antirretorno + DN65) [NV: aceptacion del fabricante]; plan
  11
 700.0
  21
@@ -24637,17 +24637,17 @@ AcDbText
  10
 700.0
  20
-5225.000000000002
+5247.500000000002
  30
 0.0
  40
 150.0
   1
-3. HSC 7.7.5.3: con fuego en E3 el colector de cubierta no atraviesa ningun espacio de maquinas; las aisladoras VA-A (x 7,6) y VA-B (x 12) seccionan el colector. Canaletas rasantes con tapa y rampa: CAN-1 banda de embarco de popa x
+     B: BI1. HSC 7.7.5.1/.2: BI1 (E1) y BI2 (E5) con motor, combustible y arranque propios: fuentes independientes, ninguna en E3.
  11
 700.0
  21
-5225.000000000002
+5247.500000000002
  31
 0.0
 100
@@ -24675,7 +24675,7 @@ AcDbText
  40
 150.0
   1
-     2,3-7,0; CAN-2 puerta S_LAT_E x 10,15-10,95 (umbral 0,484 m); CAN-3 cruce de popa de BI1 a H3 (x 1,85-2,05, y -1,95...+0,62; el colector NO cruza E1 bajo cubierta: escape a |y| 1,00 z 2,00 y 0,06 m de holgura).
+3. HSC 7.7.5.3: con fuego en E3 el colector de cubierta no atraviesa ningun espacio de maquinas; las aisladoras VA-A (x 7,6) y VA-B (x 12) seccionan el colector. Canaletas rasantes con tapa y rampa: CAN-1 banda de embarco de popa x
  11
 700.0
  21
@@ -24701,17 +24701,17 @@ AcDbText
  10
 700.0
  20
-4797.500000000002
+4820.000000000002
  30
 0.0
  40
 150.0
   1
-4. Cada descarga al espejo con retencion de cierre positivo; B_D de achique une a la descarga de refrigeracion aguas abajo del bucle (51,5 + 16 m3/h en DN100: 2,4 m/s): 2 pasacascos DN100 en el espejo (sin la DN65 de BA3). BI1/BI2 se
+     2,3-7,0; CAN-2 puerta S_LAT_E x 10,15-10,95 (umbral 0,484 m); CAN-3 cruce de popa de BI1 a H3 (x 1,85-2,05, y -1,95...+0,62; el colector NO cruza E1 bajo cubierta: escape a |y| 1,00 z 2,00 y 0,06 m de holgura).
  11
 700.0
  21
-4797.500000000002
+4820.000000000002
  31
 0.0
 100
@@ -24739,7 +24739,7 @@ AcDbText
  40
 150.0
   1
-     prueban por un hidrante (manguera), sin descarga propia.
+4. Cada descarga al espejo con retencion de cierre positivo; B_D de achique une a la descarga de refrigeracion aguas abajo del bucle (51,5 + 16 m3/h en DN100: 2,4 m/s): 2 pasacascos DN100 en el espejo (sin la DN65 de BA3). BI1/BI2 se
  11
 700.0
  21
@@ -24765,17 +24765,17 @@ AcDbText
  10
 700.0
  20
-4370.000000000003
+4392.500000000003
  30
 0.0
  40
 150.0
   1
-5. Sentinas: BA4 aspira los ramales E1/E2/E3 y descarga por el separador de 15 ppm a TSL; flotadores de sentina en E1-E3 con alarma en timonera; conexion a tierra de aceite/sentinas: MARPOL / Ord. 8/99 [NV].
+     prueban por un hidrante (manguera), sin descarga propia.
  11
 700.0
  21
-4370.000000000003
+4392.500000000003
  31
 0.0
 100
@@ -24797,17 +24797,17 @@ AcDbText
  10
 700.0
  20
-4145.000000000003
+4167.500000000003
  30
 0.0
  40
 150.0
   1
-6. BI1 (E1, x 1,30-2,00, y 0,30-0,75): acceso al servo E 0,62 m y a la cara de BI1 0,74 m (c06 R6e); BI2 (E5): hueco del modulo de estiba de estribor (y 0,45-0,90; A4 y 0,30-0,75 chocaba con el modulo y achicaba el pasillo central a
+5. Sentinas: BA4 aspira los ramales E1/E2/E3 y descarga por el separador de 15 ppm a TSL; flotadores de sentina en E1-E3 con alarma en timonera; conexion a tierra de aceite/sentinas: MARPOL / Ord. 8/99 [NV].
  11
 700.0
  21
-4145.000000000003
+4167.500000000003
  31
 0.0
 100
@@ -24835,7 +24835,7 @@ AcDbText
  40
 150.0
   1
-     0,75 m). Arranque electrico local y manual; pulsador de arranque remoto en timonera recomendado para BI2 (local cerrado) [practica, EST].
+6. BI1 (E1, x 1,30-2,00, y 0,30-0,75): acceso al servo E 0,62 m y a la cara de BI1 0,74 m (c06 R6e); BI2 (E5): hueco del modulo de estiba de estribor (y 0,45-0,90; A4 y 0,30-0,75 chocaba con el modulo y achicaba el pasillo central a
  11
 700.0
  21
@@ -24861,17 +24861,17 @@ AcDbText
  10
 700.0
  20
-3717.5000000000027
+3740.0000000000027
  30
 0.0
  40
 150.0
   1
-7. Lastre: NO APLICA (HSC 10.4); la compensacion de escora se hace por consumo alternado de combustible (A3-239). Fuentes: HSC Code 2000 7.7.5, 10.2, 10.3, 10.4, 10.10 (leido); Ord. 5/03 Ap. I 1.3.13 (leida por A4); Ord. 3/05 [NV]; ABS
+     0,75 m). Arranque electrico local y manual; pulsador de arranque remoto en timonera recomendado para BI2 (local cerrado) [practica, EST].
  11
 700.0
  21
-3717.5000000000027
+3740.0000000000027
  31
 0.0
 100
@@ -24899,7 +24899,7 @@ AcDbText
  40
 150.0
   1
-     HSC Parte 4 [NV]. Pesos C5 canonicos v3 +919 kg sin escape (+366 kg escape con waterlift): ver c5_245_revision.txt.
+7. Lastre: NO APLICA (HSC 10.4); la compensacion de escora se hace por consumo alternado de combustible (A3-239). Fuentes: HSC Code 2000 7.7.5, 10.2, 10.3, 10.4, 10.10 (leido); Ord. 5/03 Ap. I 1.3.13 (leida por A4); Ord. 3/05 [NV]; ABS
  11
 700.0
  21
@@ -24911,9 +24911,41 @@ AcDbText
  73
 1
   0
-LWPOLYLINE
+TEXT
   5
 2F3
+330
+17
+100
+AcDbEntity
+  8
+TEXTO
+100
+AcDbText
+ 10
+700.0
+ 20
+3312.5000000000027
+ 30
+0.0
+ 40
+150.0
+  1
+     HSC Parte 4 [NV]. Pesos C5 canonicos v3 +919 kg sin escape (+366 kg escape con waterlift): ver c5_245_revision.txt.
+ 11
+700.0
+ 21
+3312.5000000000027
+ 31
+0.0
+100
+AcDbText
+ 73
+1
+  0
+LWPOLYLINE
+  5
+2F4
 330
 17
 100
@@ -26033,7 +26065,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-2F6
+2F7
   0
 DICTIONARYVAR
   5
@@ -26045,7 +26077,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:59:34.108316+00:00
+1.4.5 @ 2026-12-11T13:25:52.068677+00:00
   0
 VISUALSTYLE
   5
@@ -26749,7 +26781,7 @@ X-Ray
   0
 DICTIONARYVAR
   5
-2F6
+2F7
 330
 2D
 100
@@ -26757,7 +26789,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:59:34.138966+00:00
+1.4.5 @ 2026-12-11T13:25:52.090888+00:00
   0
 ENDSEC
   0

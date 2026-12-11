@@ -1,0 +1,7 @@
+BI1-WL_E: distancia 3D 0.150 m (dx 0.10 dy 0.10 dz 0.05)
+BI1-SERVO_E: distancia 3D 0.100 m (dx 0.00 dy 0.10 dz 0.00)
+WL_E-SERVO_E: distancia 3D 0.100 m (dx 0.00 dy 0.00 dz 0.10)
+BI1-SERVO_B: distancia 3D 1.150 m (dx 0.00 dy 1.15 dz 0.00)
+cielo sobre BI1: zd(x 1,3..2,0) = 2.523..2.509 - 0,15 - tope BI1 1.65 = 0.709 .. 0.723 m (A3 0,72)
+cielo sobre waterlift (x 0,4-1,2): 0.255 .. 0.271 m (A4 0,26 hasta cielo)
+BI1 a la abertura ESC_POP (x 0,9-1,5, |y|<=0,3): dx -0.20 m (solapa en y 0,30: caja BI1 y 0,30-0,75 vs abertura y<=0,30: contacto en y)
