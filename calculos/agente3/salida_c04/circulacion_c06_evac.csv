@@ -1,36 +1,40 @@
 escenario,persona,salida,L_cabina_m,t_llegada_s,cola_s,L_cubierta_m,t_reunion_s,t_balsa_s
-central,P5,S_LAT_B,0.41,40.4,0.0,3.83,52.8,49.8
-central,P6,S_LAT_B,0.86,40.9,2.1,3.83,55.4,52.4
+central,T3,S_VENT_B,0.25,40.2,0.0,2.59,54.5,51.4
+central,T2,S_VENT_B,0.72,40.7,5.5,2.59,60.5,57.4
+central,T1,S_VENT_E,0.2,40.2,0.0,5.0,57.4,53.2
+central,P8,S_LAT_E,0.41,40.4,0.0,6.27,55.8,51.6
+central,P7,S_LAT_E,0.83,40.8,2.2,6.27,58.4,54.2
 central,P2,S_POP,2.31,42.3,0.0,9.56,61.9,58.8
 central,P3,S_POP,2.34,42.3,2.6,9.56,64.5,61.4
 central,P4,S_POP,2.93,42.9,4.6,9.56,67.1,64.0
 central,P1,S_POP,2.94,42.9,7.2,9.56,69.7,66.6
-central,T1,S_VENT_E,0.2,40.2,0.0,5.0,57.4,53.2
-central,T3,S_VENT_B,0.25,40.2,0.0,2.59,54.5,51.4
-central,T2,S_VENT_B,0.72,40.7,5.5,2.59,60.5,57.4
-central,P8,S_LAT_E,0.41,40.4,0.0,6.27,55.8,51.6
-central,P7,S_LAT_E,0.83,40.8,2.2,6.27,58.4,54.2
+central,P5,S_LAT_B,0.41,40.4,0.0,3.83,52.8,49.8
+central,P6,S_LAT_B,0.86,40.9,2.1,3.83,55.4,52.4
 central,cocinero (E4),ESC_EMERG,0.44,40.4,0.0,1.39,59.6,54.6
 central,usuario toilette (E4),ESC_ALOJ + puerta,1.3,41.3,0.0,3.83,64.1,59.1
 central,CU_B (durmiente),ESC_EMERG,1.18,103.2,0.0,1.39,122.4,117.4
 central,CU_E (durmiente),ESC_ALOJ + puerta,0.59,102.6,0.0,3.83,125.4,120.4
 central,maquinista E3,ESC_E3 (alt. ESC_SM 63 s),1.95,,0.0,,62.7,
-pesimista,P5,S_LAT_B,0.41,75.6,0.0,3.83,96.4,89.0
-pesimista,P6,S_LAT_B,0.86,76.2,3.8,3.83,100.8,93.4
+pesimista,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
+pesimista,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
+pesimista,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
+pesimista,P8,S_LAT_E,0.41,75.6,0.0,6.27,100.5,91.5
+pesimista,P7,S_LAT_E,0.83,76.2,3.8,6.27,104.9,95.9
 pesimista,P2,S_POP,2.31,78.3,0.0,9.56,108.7,101.3
 pesimista,P3,S_POP,2.34,78.3,4.4,9.56,113.1,105.7
 pesimista,P4,S_POP,2.93,79.2,8.0,9.56,117.5,110.1
 pesimista,P1,S_POP,2.94,79.2,12.4,9.56,121.9,114.6
-pesimista,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
-pesimista,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
-pesimista,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
-pesimista,P8,S_LAT_E,0.41,75.6,0.0,6.27,100.5,91.5
-pesimista,P7,S_LAT_E,0.83,76.2,3.8,6.27,104.9,95.9
+pesimista,P5,S_LAT_B,0.41,75.6,0.0,3.83,96.4,89.0
+pesimista,P6,S_LAT_B,0.86,76.2,3.8,3.83,100.8,93.4
 pesimista,cocinero (E4),ESC_EMERG,0.44,75.6,0.0,1.39,105.4,95.4
 pesimista,usuario toilette (E4),ESC_ALOJ + puerta,1.3,76.9,0.0,3.83,111.9,101.9
 pesimista,CU_B (durmiente),ESC_EMERG,1.18,140.7,0.0,1.39,170.4,160.4
 pesimista,CU_E (durmiente),ESC_ALOJ + puerta,0.59,139.8,0.0,3.83,174.9,164.9
 pesimista,maquinista E3,ESC_E3 (alt. ESC_SM 105 s),1.95,,0.0,,105.0,
+pesim_bloqueo_babor,P2,S_POP,2.31,78.3,0.0,9.56,108.7,101.3
+pesim_bloqueo_babor,P3,S_POP,2.34,78.3,4.4,9.56,113.1,105.7
+pesim_bloqueo_babor,P4,S_POP,2.93,79.2,8.0,9.56,117.5,110.1
+pesim_bloqueo_babor,P1,S_POP,2.94,79.2,12.4,9.56,121.9,114.6
 pesim_bloqueo_babor,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
 pesim_bloqueo_babor,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
 pesim_bloqueo_babor,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
@@ -38,16 +42,14 @@ pesim_bloqueo_babor,P8,S_LAT_E,0.41,75.6,0.0,6.27,100.5,91.5
 pesim_bloqueo_babor,P7,S_LAT_E,0.83,76.2,3.8,6.27,104.9,95.9
 pesim_bloqueo_babor,P6,S_LAT_E,2.04,77.9,6.5,6.27,109.3,100.3
 pesim_bloqueo_babor,P5,S_LAT_E,2.49,78.6,10.3,6.27,113.7,104.8
-pesim_bloqueo_babor,P2,S_POP,2.31,78.3,0.0,9.56,108.7,101.3
-pesim_bloqueo_babor,P3,S_POP,2.34,78.3,4.4,9.56,113.1,105.7
-pesim_bloqueo_babor,P4,S_POP,2.93,79.2,8.0,9.56,117.5,110.1
-pesim_bloqueo_babor,P1,S_POP,2.94,79.2,12.4,9.56,121.9,114.6
 pesim_bloqueo_babor,cocinero (E4),ESC_EMERG,0.44,75.6,0.0,1.39,105.4,95.4
 pesim_bloqueo_babor,usuario toilette (E4),ESC_ALOJ + puerta,1.3,76.9,0.0,3.83,111.9,101.9
 pesim_bloqueo_babor,CU_B (durmiente),ESC_EMERG,1.18,140.7,0.0,1.39,170.4,160.4
 pesim_bloqueo_babor,CU_E (durmiente),ESC_ALOJ + puerta,0.59,139.8,0.0,3.83,174.9,164.9
 pesim_bloqueo_babor,maquinista E3,ESC_E3 (alt. ESC_SM 105 s),1.95,,0.0,,105.0,
 pesim_bloqueo_popa,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
+pesim_bloqueo_popa,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
+pesim_bloqueo_popa,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
 pesim_bloqueo_popa,P5,S_LAT_B,0.41,75.6,0.0,3.83,96.4,89.0
 pesim_bloqueo_popa,P6,S_LAT_B,0.86,76.2,3.8,3.83,100.8,93.4
 pesim_bloqueo_popa,P8,S_LAT_E,0.41,75.6,0.0,6.27,100.5,91.5
@@ -56,24 +58,22 @@ pesim_bloqueo_popa,P2,S_LAT_E,3.22,79.6,4.8,6.27,109.3,100.3
 pesim_bloqueo_popa,P3,S_LAT_E,3.24,79.6,9.2,6.27,113.7,104.8
 pesim_bloqueo_popa,P4,S_LAT_E,3.85,80.5,12.8,6.27,118.2,109.2
 pesim_bloqueo_popa,P1,S_LAT_E,3.86,80.5,17.2,6.27,122.6,113.6
-pesim_bloqueo_popa,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
-pesim_bloqueo_popa,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
 pesim_bloqueo_popa,cocinero (E4),ESC_EMERG,0.44,75.6,0.0,1.39,105.4,95.4
 pesim_bloqueo_popa,usuario toilette (E4),ESC_ALOJ + puerta,1.3,76.9,0.0,3.83,111.9,101.9
 pesim_bloqueo_popa,CU_B (durmiente),ESC_EMERG,1.18,140.7,0.0,1.39,170.4,160.4
 pesim_bloqueo_popa,CU_E (durmiente),ESC_ALOJ + puerta,0.59,139.8,0.0,3.83,174.9,164.9
 pesim_bloqueo_popa,maquinista E3,ESC_E3 (alt. ESC_SM 105 s),1.95,,0.0,,105.0,
-pesim_bloqueo_lat_E,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
-pesim_bloqueo_lat_E,P5,S_LAT_B,0.41,75.6,0.0,3.83,96.4,89.0
-pesim_bloqueo_lat_E,P6,S_LAT_B,0.86,76.2,3.8,3.83,100.8,93.4
-pesim_bloqueo_lat_E,P7,S_LAT_B,2.05,77.9,6.5,3.83,105.3,97.9
-pesim_bloqueo_lat_E,P8,S_LAT_B,2.49,78.6,10.3,3.83,109.7,102.3
-pesim_bloqueo_lat_E,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
-pesim_bloqueo_lat_E,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
 pesim_bloqueo_lat_E,P2,S_POP,2.31,78.3,0.0,9.56,108.7,101.3
 pesim_bloqueo_lat_E,P3,S_POP,2.34,78.3,4.4,9.56,113.1,105.7
 pesim_bloqueo_lat_E,P4,S_POP,2.93,79.2,8.0,9.56,117.5,110.1
 pesim_bloqueo_lat_E,P1,S_POP,2.94,79.2,12.4,9.56,121.9,114.6
+pesim_bloqueo_lat_E,T3,S_VENT_B,0.25,75.4,0.0,2.59,99.7,92.3
+pesim_bloqueo_lat_E,T2,S_VENT_B,0.72,76.0,9.3,2.59,109.7,102.3
+pesim_bloqueo_lat_E,P5,S_LAT_B,0.41,75.6,0.0,3.83,96.4,89.0
+pesim_bloqueo_lat_E,P6,S_LAT_B,0.86,76.2,3.8,3.83,100.8,93.4
+pesim_bloqueo_lat_E,P7,S_LAT_B,2.05,77.9,6.5,3.83,105.3,97.9
+pesim_bloqueo_lat_E,P8,S_LAT_B,2.49,78.6,10.3,3.83,109.7,102.3
+pesim_bloqueo_lat_E,T1,S_VENT_E,0.2,75.3,0.0,5.0,103.6,94.6
 pesim_bloqueo_lat_E,cocinero (E4),ESC_EMERG,0.44,75.6,0.0,1.39,105.4,95.4
 pesim_bloqueo_lat_E,usuario toilette (E4),ESC_ALOJ + puerta,1.3,76.9,0.0,3.83,111.9,101.9
 pesim_bloqueo_lat_E,CU_B (durmiente),ESC_EMERG,1.18,140.7,0.0,1.39,170.4,160.4

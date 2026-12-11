@@ -322,7 +322,7 @@ def build_N2(rebatida=False):
     for e in J['equipos']:
         if e['esp'] in ('E1', 'E2') and e['id'] not in ('PANOL_E5',):
             L.add_obst(L.m_rect(e['x0'], e['x1'], e['y0'], e['y1']), e['id'], 'rect', (e['x0'], e['y0'], e['x1'] - e['x0'], e['y1'] - e['y0']), '#d6d6a0')
-    # A3-241/243 (C5 v2, acordada con A4 salvo observacion de acceso): componentes de sistemas auxiliares que emergen del piso (bombas, filtros, manifolds, colador, BA3/banco, separador); cajones de mar y valvulas de fondo quedan bajo el piso
+    # A3-245 (C5 v3 convencional): componentes de sistemas auxiliares que emergen del piso (BI1 en E1, bombas, filtros, manifolds, colador, separador, waterlift sobre el servo); BI2 (E5) se agrega en build_N3. Antes A3-241/243 (v2: BA3/banco); cajones de mar y valvulas de fondo quedan bajo el piso
     for _k, _c in J.get('sistemas_c5', {}).get('componentes', {}).items():
         _b = _c['caja']
         if _k.startswith(('SC_', 'VF_', 'SEL_')) or _b[5] < 0.95 or _b[0] > 10.0: continue
@@ -360,6 +360,8 @@ def build_N3():
     for pe in [e for e in J['equipos'] if e['id'].startswith('PANOL_E5')]:      # v11: estiba en modulos laterales + pasillo central 0,90 y pozo bajo la escotilla
         L.add_obst(L.m_rect(pe['x0'], pe['x1'], pe['y0'], pe['y1']), pe['id'], 'rect', (pe['x0'], pe['y0'], pe['x1'] - pe['x0'], pe['y1'] - pe['y0']), '#d9c7a0')
     L.items.append(('rect', (15.0, -1.0, 0.9, 0.6), '#ffffff', 'pozo escotilla ESC_PP'))
+    _b2 = J['sistemas_c5']['componentes']['BI2']['caja']      # A3-245: BI2 (motobomba de incendio) en el hueco del modulo de estribor
+    L.add_obst(L.m_rect(_b2[0], _b2[1], _b2[2], _b2[3]), 'C5 BI2', 'rect', (_b2[0], _b2[2], _b2[1] - _b2[0], _b2[3] - _b2[2]), '#c7b3e0')
     for cc in [e for e in J['equipos'] if e['id'].startswith('CAJA_CAD')]:      # v13 (A3-118): tramo ancho |y|<=0,5 hasta x 18,6 + nicho de proa que sigue al casco
         L.items.append(('rect', (cc['x0'], cc['y0'], cc['x1'] - cc['x0'], cc['y1'] - cc['y0']), '#bfbfbf', 'caja de cadenas' if cc['id'] == 'CAJA_CAD' else None))
     L.add_obst(L.m_rect(18.03 - 0.03, 18.03 + 0.03, -2, 2), 'BH5 colision', None, None)
@@ -523,7 +525,7 @@ def rest(recs, accs, det):
     tour('R6c-S E3 (servicio, ESC_SM rebatida)', 'servicio de motores en puerto desde ESC_E3 con ESC_SM rebatida contra el trunk', (6.0, 0.0), [('frente motor E (9,5; +0,42)', (9.5, 0.42)), ('frente motor B (9,5; -0,42)', (9.5, -0.42))], 'A4-60.1b; F11 HSC 4.7.13 analogia; A3-96 (escala rebatible)', lv='N2s', note='v11: con la escala bajada (navegacion) el frente queda a 0,25 m laterales de la escala: no se atiende en navegacion.')
     tour('R6d E2', 'inspeccion E2 desde el pie de ESC_AUX', (5.1, 0.0), [('boca de hombre TF_E (3,8; +1,55)', (3.8, 1.55)), ('boca de hombre TF_B (3,8; -1,55)', (3.8, -1.55)), ('tableros TAB (2,75; +0,30)', (2.75, 0.30)), ('CO2 (3,0; -0,30)', (3.0, -0.30)),
         ('caja aceite TAC_S (3,85; +0,25)', (3.85, 0.25)), ('baterias BAT_E (4,7; +0,25)', (4.7, 0.25)), ('baterias BAT_B (4,7; -0,25)', (4.7, -0.25)), ('prensaestopas BH2 lado E2 (5,25; +1,5)', (5.25, 1.5)), ('pie de ESC_AUX2 (2,4; 0)', (2.4, 0.0))], 'A4-60; F11 HSC 4.7.13/4.7.17')
-    tour('R6e E1', 'inspeccion E1 desde el pie de ESC_POP', (1.55, 0.0), [('servo E (0,8; +0,70)', (0.8, 0.70)), ('servo B (0,8; -0,70)', (0.8, -0.70))], 'A3-41 (E1 solo en puerto); A3-192 (v14): servos en y +-0,85...1,65 (vastagos en y +-1,10, brazo de 0,25 m): punto de servicio en la cara de crujia (y +-0,70)')
+    tour('R6e E1', 'inspeccion E1 desde el pie de ESC_POP', (1.55, 0.0), [('servo E (0,8; +0,70)', (0.8, 0.70)), ('servo B (0,8; -0,70)', (0.8, -0.70)), ('BI1 cara de crujia (A3-245; 1,65; 0,12)', (1.65, 0.12))], 'A3-41 (E1 solo en puerto); A3-192 (v14): servos en y +-0,85...1,65 (vastagos en y +-1,10, brazo de 0,25 m): punto de servicio en la cara de crujia (y +-0,70)')
     # ---------- (7) pasillos laterales de cubierta
     for sg, nm in ((1, 'estribor'), (-1, 'babor')):
         for per in ('P50', 'P60'):
@@ -552,7 +554,7 @@ def rest(recs, accs, det):
     for per in ('P50',):
         a = Acc('R10a', 'cubierta -> panol de proa E5 por ESC_PP (escotilla 0,60 x 0,60, 6 peldanos) y recorrido del panol', 'A3-41 (E5 sin transito); F11 HSC 4.7.18', 0.60, 0.0, per)
         a.seg('N0', (10.55, -2.0), (15.6, -1.3), per=per, label='cubierta>escotilla'); vert(a, 'ESC_PP')
-        for tg, nm in (((16.6, 0.0), 'centro panol'), ((14.45, 0.0), 'a popa'), ((17.5, 0.0), 'a proa')):
+        for tg, nm in (((16.6, 0.0), 'centro panol'), ((14.45, 0.0), 'a popa'), ((17.5, 0.0), 'a proa'), ((15.35, 0.20), 'BI2 cara de crujia (15,35; 0,20)')):
             a.seg('N3', (15.30, -0.70), tg, per=per, hmin=1.2, v=V_CAB, label=nm, trim=0.15)
         accs[(a.rid, per)] = a; recs.append(a.rec('N0+N3', extra='h neta E5 1,51 m (sin transito).'))
         a = Acc('R10b', 'cubierta -> molinete / fondeo y amarre en proa (estacion de trabajo junto al molinete)', 'Ord. 4.4.2.3 (area de embarco proa); 4.4.3', 0.70, 0.0, per)
@@ -778,7 +780,7 @@ def make_figures(accs, cab, deck):
 
 # ================================================================================ SALIDAS
 ACEPTADAS = {   # rutas sin solucion minima: se aceptan con justificacion y se propone alternativa (A3-96)
-    # A3-243 (C5 v2): NOTA, no es una ruta del mapa de planta: el escape humedo DN250 (|y| 1,25-1,55, z 1,80-2,10; 0,90 m sobre el piso de E2) pasa por ENCIMA del punto de trabajo de las bocas de hombre de TF (R6d: (3,8; +-1,55)) y del acceso a los prefiltros PF (x 5,2-5,5, |y| 1,9-2,3): el ancho en planta cumple (>= 0,60 m) pero la altura libre bajo el caño es 0,90 m (a gatas). Observacion abierta A3-243 (A4 decide: aceptar o correr el caño a |y| 2,30 sobre los TF)
+    # A3-245 (C5 v3): el escape pasa a |y| 1,00 z 2,00 sobre BAT/TAB: ya NO cruza el pasillo BAT-TF (|y| 1,15-1,87): los puntos de trabajo de TF (3,8; +-1,55) y los prefiltros quedan libres hasta el cielo (observacion de A3-243 cerrada). L_X/F_X_S cruzan por encima del escape a z 2,23-2,24 (altura libre 1,32 m sobre el piso de E2).
     'R6c E3 cara EXTERIOR': 'cara exterior del motor contra el forro (piso 0,13-0,31 m): no es ruta necesaria (filtros, bomba de agua, correas y alternador estan al frente/interior); alternativa para la alumna: motor 0,3 m hacia crujia (pasillo 1,10 -> 0,50 m: peor) o aceptar atencion por 3 caras [NV: manual del fabricante, A4-60.1b]',
     'R11a S_LAT': 'con ESC_ALOJ abierta, desde las puertas laterales se llega al borde de la abertura por un cuello de esquina de 0,42-0,50 m (butaca P6/P7 contra el borde de la abertura; A3-100: el valor gobernante es la distancia esquina-esquina 0,41-0,42 m que mide A7 (0,418), no el rayo perpendicular a la ruta de A3 (0,50/0,47); se adopta 0,42 m: pasa de perfil, no con hombros 0,50); es una ruta de ocasion: se ingresa al alojamiento por S_POP/pasillo central (0,70 m) o de perfil sin equipo; alternativa para la alumna: chaflanar 0,20 m las esquinas de la tapa o correr ESC_ALOJ 0,15 m mas a proa (choca con la consola)',
     'R11c': 'ambas tapas abiertas a la vez dejan un cuello de esquina de 0,42 m (butaca P6/P7 contra el borde de la abertura): se PROHIBE con traba mutua (cada tapa cumple abierta sola: R11a/R11b); alternativa para la alumna: correr ESC_ALOJ >= 0,30 m a proa (choca con la consola x 12,2) o retrasar las filas 2',

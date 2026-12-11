@@ -1,11 +1,11 @@
 {
- "masa_t": 2.0389825988912005,
- "neto_c5_t": 0.996507406204202,
- "neto_c5_sin_escape_t": 0.7965074062042019,
- "neto_c5_A4_t": 0.9966,
- "dLCG": -0.1269669665658135,
- "dKG": -0.0019211967370110247,
- "dTCG": 0.000903502397907281,
+ "masa_t": 2.3269825988912007,
+ "neto_c5_t": 1.2845074062042021,
+ "neto_c5_sin_escape_t": 0.9185074062042021,
+ "neto_c5_A4_t": 1.2846,
+ "dLCG": -0.13483326506893806,
+ "dKG": -0.0029803451166070145,
+ "dTCG": 0.0038193576515041417,
  "items": [
   {
    "n": "ancla HHP 90 kg",
@@ -449,18 +449,11 @@
    "y": 0.0
   },
   {
-   "n": "C5: 2 bombas PTO autocebantes 25 m3/h (c/u 14 kg + soporte + toma de fuerza 7 kg) [A3: frente del motor x 9,3]",
-   "m": 0.048,
+   "n": "C5-A4 v3: 2 bombas de achique electricas 24 V 16 m3/h (11 kg + 3 kg de cable/rele c/u), sin PTO [frente del motor x 9,3; A3-245: 28 kg]",
+   "m": 0.028,
    "x": 9.3,
    "z": 0.95,
    "y": 0.0
-  },
-  {
-   "n": "C5-A3: BA3 electrobomba 25 m3/h 350 kPa 24 V (35 kg) + valvulas/tuberia (6 kg) en E1",
-   "m": 0.041,
-   "x": 1.7,
-   "z": 1.18,
-   "y": 0.57
   },
   {
    "n": "C5: bomba de membrana de sentinas 24 V + filtro/separador 15 ppm [A3: E2 babor x 2,2 contra BH1, junto al separador]",
@@ -547,15 +540,8 @@
    "z": 2.4
   },
   {
-   "n": "C5-A3: banco dedicado BA3 2 x 12 V 150 Ah (2 x 42 kg) + soporte + cables 70 mm2 (15 kg)",
-   "m": 0.099,
-   "x": 1.7,
-   "y": 0.57,
-   "z": 1.58
-  },
-  {
-   "n": "C5-A3: descarga de BA3 DN65 propia al espejo (retencion de cierre positivo + chapaleta + pasacasco) y ramales DN65 de BA1/BA2 a la descarga de refrigeracion (2 x 4 m)",
-   "m": 0.028,
+   "n": "C5-A4 v3: ramales DN65->DN50 de BA1/BA2 a la descarga de refrigeracion (sin descarga propia al espejo) [A3-245: 14 kg]",
+   "m": 0.014,
    "x": 3.0,
    "y": 0.0,
    "z": 1.7
@@ -582,18 +568,39 @@
    "z": 0.3
   },
   {
-   "n": "C5-A4: cargador/aislador 24 V 20 A del banco de BA3 (recarga en ~5 h) + contactor 250 A",
-   "m": 0.004,
-   "x": 1.7,
-   "y": 0.57,
-   "z": 1.2
-  },
-  {
    "n": "C5-A4: ESCAPE de gases humedo DN250 x 2 lineas (codo-mezclador, cuello de ganso, pasamuros, soportes, agua retenida) [EST +-35 %; NO estaba en C0]",
    "m": 0.2,
    "x": 3.3,
    "y": 0.0,
    "z": 2.05
+  },
+  {
+   "n": "C5-A4 v3: BI1 motobomba diesel 25 m3/h 380 kPa con tanque 15 L, bateria propia, escape humedo DN40 y ventilacion, en E1 [A3-245: x 1,30-2,00, y 0,30-0,75]",
+   "m": 0.146,
+   "x": 1.65,
+   "y": 0.525,
+   "z": 1.325
+  },
+  {
+   "n": "C5-A4 v3: BI2 motobomba diesel 25 m3/h 380 kPa (identica) en E5 [A3-245: x 15,00-15,70, y 0,45-0,90 en el hueco del modulo de estribor del panol]",
+   "m": 0.146,
+   "x": 15.35,
+   "y": 0.675,
+   "z": 1.325
+  },
+  {
+   "n": "C5-A4 v3: BI2 linea DN65 al colector de cubierta + detector de humo E5 [A3-245: colector total 21,5 m = 21,6 m de v2: longitud sin cambio]",
+   "m": 0.008,
+   "x": 14.5,
+   "y": 0.9,
+   "z": 2.0
+  },
+  {
+   "n": "C5-A4 v3: 2 silenciadores waterlift DN250 (cuerpo 420 x 800, 38 kg + 45 kg de agua retenida c/u) en E1, |y| 1,00, z 1,91",
+   "m": 0.166,
+   "x": 0.8,
+   "y": 0.0,
+   "z": 1.91
   }
  ]
 }

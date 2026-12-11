@@ -1,0 +1,37 @@
+=== (1) Vidrio del parabrisas: carga A3-63 (p 24,1 kPa, paño 1,1 x 0,9 m, beta 0,376, sigma adm 30 MPa) ===
+t monolitico equivalente requerido = sqrt(beta p b^2 / sigma) = 15.6 mm (A3-63: 15,7; A4: 15,6)
+laminado (h+h, PVB 1,52): h_ef segun grado de acople w (w=0 sin acople, 0,3 PVB 20 C carga corta [EST], 1 monolitico)
+  h    w=0    w=0,3   w=1  | cumple 15,6 mm con w=0?  w minimo para cumplir
+   8+8   10.1   13.3   17.5 | NO  w >= 0.64
+  10+10  12.6   16.4   21.5 | NO  w >= 0.23
+  12+12  15.1   19.5   25.5 | SI  w >= 0.03
+=> 8+8 NO equivale a 15,7 mm (A4 tiene razon: 10,1 mm sin acople; solo cumple con w >= 0.64)
+=> 12+12: h_ef(w=0) = 15.1 mm (-3 % vs 15,6: tension +6 % = 31,8 MPa, aun < 120 MPa caracteristicos del templado, FS 3,8); con w>=0,05 cumple. ADOPTADO 12+12 [EST] (A4-55 coincide).
+
+geometria: altura inclinada 1.19 m ; ancho frontal 2.00 + chaflanes 2.16 = 4.16 m ; area vidrio = 4.96 m2 (A4: 5,4 m2 con chaflanes de 1,27 m)
+  8+8    42 kg/m2 -> 0.21 t (area A3) / 0.23 t (area A4 5,4 m2)
+  10+10  52 kg/m2 -> 0.26 t (area A3) / 0.28 t (area A4 5,4 m2)
+  12+12  62 kg/m2 -> 0.31 t (area A3) / 0.33 t (area A4 5,4 m2)
+  + montantes/visera 0,03 t. Bruto 12+12 = 0.34-0.37 t. Vidrio vigente (45 grados, 8 mm templado?) NO esta en la tabla de pesos de A3 (era parte de la superestructura de A4): A4-55 estima 0,05 t.
+  => incremento adoptado 0,30 t (x 12,9; z 4,4) = A4-55 [EST]. La masa 0,04 t de A3-63 estaba mal (error de 7 veces): CORREGIDA. Efecto: +0,30 t = +0,8 % de Delta; KG +0.021 m (z 4,4 vs KG 1,84).
+
+=== (2) Spray rails: beneficio vs costo (regimen 21 kn, tau 3,2-4,1, lambda 3,3) ===
+  dR 0.66 kN -> P_E +7.1 kW (1.54 % de P_E 462 kW), MCR req +16.5 kW (/(eta_S eta_G 0,9)... 1,15 mar)
+  dR 0.85 kN -> P_E +9.2 kW (1.99 % de P_E 462 kW), MCR req +21.3 kW (/(eta_S eta_G 0,9)... 1,15 mar)
+  dR 1.00 kN -> P_E +10.8 kW (2.34 % de P_E 462 kW), MCR req +25.0 kW (/(eta_S eta_G 0,9)... 1,15 mar)
+  tanque 4150 L: reserva sin rails 18.4 % | con rails 0,85 kN (11.91 L/MN, escalado por P_E) 16.1 %
+  tanque 4315 L: reserva sin rails 23.1 % | con rails 0,85 kN (11.91 L/MN, escalado por P_E) 20.7 %
+  Beneficio (A3-64): cortina balistica H = 0,7-1,3 m (hasta 2,0 m peor caso) sobre flotacion; trancanil de proa a 1,7-2,1 m; base del parabrisas a 2.82 m sobre flotacion (z 3,80 - 0,98): la lamina NO supera el trancanil en mar calmo con o sin rail.
+  La raiz de spray (x 17-18, beta 41-52 grados) esta en el tramo donde el rail pierde efecto (A3-64) y lambda 3,3 = casco entero mojado: no hay planeo puro; en Hs 4 m la velocidad baja y el agua verde la genera la ola, no la lamina de proa (el rail no actua).
+  Costo: +0,85 kN (+2 % R, fuente: ninguna, [EST]), +0,1 t, +0.23 L/MN (70 L por 300 MN) y -2,7 pt de reserva. Beneficio cuantificable: 0. => DESCARTADOS (A3-79).
+  Nota C2/ensayo: ensayo de modelo con video del spray (Fn_V 1,9) y, si la alumna lo pide, rails atornillados/soldados de 0,08 m (x 10-17) en pruebas de mar; con tanque 4 315 L la reserva con rails seria 20.7 % (>= 20 %): reversible.
+
+=== (3) Tanque ===
+tanque x 2,5-5,15, y 1,87-3,20, z2 1,857: ver verificaciones_c04.csv ("Combustible cabe en E2": 4 327 L utiles A3 vs 4 315 A4 = +0,3 %); cofferdam BH2 5,50-5,15 = 0,35 m [EST, sin norma en fuentes/]; hueco a viga 0,52 m
+reserva (A4 v9): 4315/(300*11,68)-1 = 23.1 % ; con 4 232 L (x2 5,10): 20.8 %
+
+=== (4) Criterio de trimado ===
+  plena (A4 v9)          asiento 4.9 cm = 0.14 grados ; LCG-LCB -0.59 % Lw
+  llegada 10 % (A4 v9)   asiento 10.4 cm = 0.31 grados ; LCG-LCB +1.53 % Lw
+  0,5 grados sobre Lw = 17.0 cm. Relacion de v9 en llegada: 0.31 grados <-> 1,53 % Lw => 0,5 grados ~ 2,5 % Lw (la regla +-1 % Lw es 0,2 grados).
+  Fuentes: F06 (NTUA 1999): trim inicial +-0,5 grados sin efecto notable; F07 (NTUA 2002): trim por proa 0,8 grados REDUCE R, por popa 0,5 grados lo AUMENTA. => criterio: asiento por popa <= 0,5 grados (y por proa <= 0,5 grados); la llegada (0,30 grados por proa) es favorable.

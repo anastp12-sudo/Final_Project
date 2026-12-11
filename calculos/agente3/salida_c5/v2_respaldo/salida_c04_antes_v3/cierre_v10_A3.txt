@@ -1,0 +1,7 @@
+Plena carga v10 (A3: casco.py + centros de A3, margen de rosca SUMA 28,694 t)
+  Delta 34.490 t (A4 34.489) | LCG 8.231 m (A4 8.211; dif +0.020 m) | KG 1.867 m (A4 1.864; dif +0.003)
+  T(Lw/2) con asiento = 0.9696 m (A4 0.969) ; Tpp 1.003 / Tpr 0.936 ; asiento +0.195 grados = 6.3 cm por popa (A4 7.4 cm)
+  T0 a quilla paralela (calado_para_delta) = 0.9750 m  -> T0 - T(Lw/2) = 5.4 mm
+  Explicacion de los 6 mm: A3-84 (T 0,975) uso T0 (flotacion SIN asiento, derivada de Delta 34,49 t); A4 usa T(Lw/2) con el asiento de equilibrio. Con asiento 0,2 grados el volumen se redistribuye (LCF 7.97 m = 0.409 Lw, a popa de Lw/2: con asiento por popa T(Lw/2) < T0; dT = asiento x (Lw/2 - LCF)); no es una discrepancia de pesos. Con la MISMA definicion A3 y A4 difieren 1 mm.
+  KMt con asiento 4.770 m ; GMt solido con asiento 2.902 m (A4 con asiento 2,919); sin asiento 2.793 m (A4 2.787)
+  LCG-LCB -0.164 m = -0.84 % Lw (A4 -0,95 %) ; criterio asiento <= 0,5 grados: cumple

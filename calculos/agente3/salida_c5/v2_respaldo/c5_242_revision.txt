@@ -1,0 +1,53 @@
+== A3-242: revision de C5 ronda 2 (A4-235...242) - recalculo independiente ==
+
+-- 1. ESCAPE DE GASES HUMEDO DN250 (A4-240) --
+  Combustible 118.5 kg/h = 0.0329 kg/s (1405 kW); gases 0.936 kg/s por motor al MCR (aire 0.903 [EST] + gasoil). Calor al escape 31 % = 436 kW (A4: 435) -> reproduce.
+  Enfriar de 500 a 90 C: 422 kW (A4 422). Agua minima solo calentando 25 -> 80 C: 1.92 kg/s = 6.7 m3/h (A4 6,6): sin vaporizacion; con vaporizacion parcial menos. Se inyectan 15-20 m3/h (la bomba del motor da 51,5 m3/h: 29-39 %).
+  Gas mezclado a 90 C: rho 0.973 kg/m3 (aire), caudal 0.96 m3/s [A4 1,06 incluye vapor de agua evaporado; +10 %].
+  Contrapresion [EST +-40 %]: friccion bifasica (Lockhart-Martinelli, C=20) + accesorios (K 6,1: codos, mezclador, cuello de ganso con antirretorno, boca) + columna de agua en el riser (0,95 m):
+    DN200 plena carga: v 29.7 m/s, q 430 Pa, X 0.17; friccion 1.79 + accesorios 2.62 + columna (2 % de agua) 0.19 = 4.6 kPa
+    DN200 ralenti (gas y agua 1/10): v 3.0 m/s; con 50 % del riser lleno (A4) 4.8 kPa; COTA SUPERIOR con riser 100 % lleno 9.6 kPa (rho g h = 9.5 kPa)
+    DN250 plena carga: v 19.0 m/s, q 175 Pa, X 0.18; friccion 0.58 + accesorios 1.07 + columna (2 % de agua) 0.19 = 1.8 kPa
+    DN250 ralenti (gas y agua 1/10): v 1.9 m/s; con 50 % del riser lleno (A4) 4.8 kPa; COTA SUPERIOR con riser 100 % lleno 9.6 kPa (rho g h = 9.5 kPa)
+  Lectura: A4 da DN250 2,1 / 6,7 kPa y DN200 5,1 / 9,7 (plena carga / ralenti). A3: DN250 1.8 / 4.8 y DN200 4.6 / 4.8: la plena carga REPRODUCE dentro de +-40 % [EST]; a ralenti A4 suma una friccion de 4,8 kPa que con 1/10 del caudal de gas no existe (A3: solo columna de agua), de modo que a ralenti ambos diametros dan lo mismo y lo decide el llenado del riser (50 % es un supuesto; cota fisica = columna completa 9.5 kPa + perdidas ~ 10 kPa = el limite TIPICO [NV] del D16: no hay margen demostrado a ralenti). Se RATIFICA DN250 (a plena carga 1,8-2,1 contra 4,6-5,1 kPa de DN200) y se agrega la condicion: confirmar con la guia del D16 (contrapresion maxima, inyeccion a ralenti, antirretorno/silenciador). El salto de 0,95 m no se puede reducir: la boca se fija en z 2,90 por la flotacion final de averia (1,72-2,01 m, A3-147/A4-113).
+  Altura de boca: z 2,90 = 1.92 m sobre la flotacion de diseno 0,98 y 0.89 m sobre la flotacion de averia final mas alta (2,01 m, T_LL): RATIFICADO (la decision de altura es de Ana; A4 la deja abierta).
+  Masa del escape (2 lineas): tubo 74 + codos_mezcla 24 + cuellos 28 + pasamuros 16 + soportes 20 + derivaciones_DN50 15 = 177 kg (A4 escribe 189: la suma correcta es 177; error aritmetico de 12 kg, inocuo). Longitud modelada 15.2 m de DN250: 4.9 kg/m = solo manguera de silicona reforzada (4-5,5 kg/m); con chapa inox 316L de 1,5 mm serian 9.6 kg/m x 15.2 m = 146 kg de tubo. Agua retenida en las bases de riser (al parar): ~31 kg. Se ADOPTA 200 kg = 177 + ~23 kg de agua retenida y holgura, banda 130-270 kg [EST +-35 %] (A3-147: 200-300 kg; +40 kg por linea si el D16 exige silenciador [NV]). Posicion: x 3,3, z 2,05 (A4); recalculo de centroide por partes x 3.59, z 2.05: dif. < 0,35 m = 0.20 cm de LCG (despreciable).
+
+-- 2. INTERFERENCIAS Y HOLGURAS CON EL MODELO v2 (c5_modelo.py: 34 tuberias, escape incluido) --
+  34 tuberias, 122.2 m (v1: 32 tuberias, 104 m). Contactos (solo los extremos que se conectan a cajon, VF, colador, motor, bomba): F_S2_E: PF_E:-0.011; F_S2_B: PF_B:-0.011; R_A_E: VF_E:-0.057;STR_E:-0.057; R_S_E: ME_E:-0.008; R_A_B: VF_B:-0.057;STR_B:-0.057; R_S_B: ME_B:-0.008; E_ESC_E: ME_E:-0.03; E_ESC_B: ME_B:-0.03; B_O3: BA3:-0.038; I_BA3E: BA3:-0.038
+  Entre tuberias (separacion de superficies >= 0,015 m): sin contactos
+  E_ESC_E (|y| 1,40, z 1,95..2,02 con pendiente 0,01): holgura al cielo en el tramo horizontal 0.142 m (A4 0,211 a z 1,95 plano; el extremo del motor queda 0,07 m mas alto por la pendiente); a otras tuberias: F_X_S 0.042, F_X_R 0.085, I_BA3E 0.094, F_R_E 0.179 m
+  E_ESC_B (|y| 1,40, z 1,95..2,02 con pendiente 0,01): holgura al cielo en el tramo horizontal 0.142 m (A4 0,211 a z 1,95 plano; el extremo del motor queda 0,07 m mas alto por la pendiente); a otras tuberias: F_X_S 0.042, F_X_R 0.085, I_BA3B 0.095, F_T 0.097 m
+  I_BA3E / I_BA3B subidos a z 2,25 (cielo local 2,35-2,38): holgura tuberia-cielo I_BA3E 0.072, I_BA3B 0.072 m; sobre el escape (cara superior z 2,10): 0.112 m (A4: era 0,035/0,0 con z 2,10) -> ACEPTADO.
+  F_T corrido de |y| 1,58 a 1,66 (BT x 4,25-4,62, |y| 1,44-1,72: sigue dentro de la huella de la bomba): holgura al escape babor 0.096 m (A4: 0,017) -> ACEPTADO.
+  Pasamamparos (con el escape): BH1: 6; BH2: 12; BH3: 1 (el escape agrega 2 en BH1 y 2 en BH2, Ø0,30 con camisa, ya contados en los 16 kg de pasamuros de A4-240).
+  OBSERVACION A3 (circulacion/mantenimiento, no es una interferencia volumetrica): el escape (|y| 1,25-1,55, z 1,80-2,10, 0,90 m sobre el piso de E2) cruza la franja y 1,15-1,87 entre BAT y TF, que es el acceso a las bocas de hombre de TF (x 3,6-4,0, y 1,40-1,87; punto de trabajo (3,8; +-1,55) de R6d) y a los prefiltros PF (x 5,17-5,48, |y| 1,93-2,27; servicio frecuente). Debajo del caño la altura libre es 0,90 m (a gatas, no agachado: el criterio de c06 para E3 es 1,66 m). A4 no lo evaluo (solo volumenes).
+    alternativa B (escape por la banda exterior |y| 2.25, z 2,05, sobre los TF): contactos {'ME_E': -0.03, 'TF_E': 0.002}; holgura al casco 0.27 m; sobre la tapa del TF (z 1,857): 0.008 m con pendiente (<0,05 m: no hay lugar para refuerzos/bridas de la tapa [NV]; ademas el caño pasa sobre PF/SEL con 0,10 m)
+    alternativa B (escape por la banda exterior |y| 2.30, z 2,05, sobre los TF): contactos {'ME_E': -0.03, 'TF_E': 0.002}; holgura al casco 0.22 m; sobre la tapa del TF (z 1,857): 0.008 m con pendiente (<0,05 m: no hay lugar para refuerzos/bridas de la tapa [NV]; ademas el caño pasa sobre PF/SEL con 0,10 m)
+    alternativa B (escape por la banda exterior |y| 2.35, z 2,05, sobre los TF): contactos {'ME_E': -0.03, 'TF_E': 0.002}; holgura al casco 0.17 m; sobre la tapa del TF (z 1,857): 0.008 m con pendiente (<0,05 m: no hay lugar para refuerzos/bridas de la tapa [NV]; ademas el caño pasa sobre PF/SEL con 0,10 m)
+  -> A3 RATIFICA el trazado A de A4 (|y| 1,40, z 1,95) como base de C0 (sin interferencia volumetrica, holguras >= 0,04 m) y deja ABIERTA la observacion de acceso (A4 decide con A3 en la ronda 3: aceptar acceso agachado/a gatas a TF y PF [mantenimiento ocasional/semanal], o ruta B que hoy queda a 0,00-0,06 m de la tapa del TF).
+  CALOR: el tramo inicial (1 m desde la turbina, ~500 C, aislado) queda a ~0,45 m de F_S2/F_R (|y| 1,68-1,74, z 1,10-1,58): aislar/escudo termico y verificar distancia a combustible con la guia del D16 [NV] (HSC 7.5/10.2: superficies < 220 C lejos de combustible).
+
+-- 3. APICE DEL BUCLE R_D (A4-236 f) --
+  apice z 2.20: holgura al cielo 0.050 m; interferencias {'ME_E': 0.003}; sobre la flotacion 1.22 m = escora equivalente atan(1.22/0,46) = 69 grados
+  apice z 2.00: holgura al cielo 0.250 m; interferencias {}; sobre la flotacion 1.02 m = escora equivalente atan(1.02/0,46) = 66 grados
+  -> ratificado el apice z 2,00 (R_D en c5_modelo: (7,20; 0,46; 2,00) -> (5,50; 0,46; 1,97) -> (2,00; 0,46; 1,90) -> espejo (0; 0,46; 1,75)); la linea baja siempre hacia popa (sin sifon). B_D ahora cierra en R_D a z 1,99.
+
+-- 4. CAJON DE MAR Y VALVULA DE FONDO (A4-236 d) --
+  hueco bajo el piso (z 0,70) a |y| 0,50: 0.43 m; cajon 0,31 + VF con husillo vertical 0,22 = 0,53 m > 0.43 m: NO entra encima (A4 tiene razon). VF EN LINEA: caja x 6,60-6,82, z 0,31-0,53 (eje horizontal en la cara de proa del cajon), husillo vertical hasta el piso (HSC 10.3.9) -> ratificado.
+  CONSECUENCIA (A4 no la vio): la aspiracion pasa por VF -> subida x 6,92 -> colador (x 6,38-6,62) -> bajada bajo el piso a |y| 0,62 -> bomba: L = 4.90 m por motor (v1: 3,74; A4 supuso 3,64). Extra 2.5 m de manguera DI 102 x 11,4 kg/m = +29 kg [EST]. NO se suma al neto: A4-241 no acredita ~23 m de holgura de longitud (127 m supuestos contra 104 m modelados, ~26 kg); esta ruta consume ~2.5 m de esa holgura (queda 20 m). Perdida de carga: v 1,75 m/s, longitud +1.3 m ~ +0.04 m c.a. (aspiracion 0,91 -> ~0.95 m c.a.; bomba autocebante: <= 6 m c.a. [EST]) -> cumple.
+
+-- 5. BOMBA Y MANIFOLD DE ACEITE (A4-237 contrapropuesta) --
+  BL x 3,00-3,35, y -1,15...-0,78 ; MAN_L x 3,00-3,35, y -0,78...-0,50 (A4): TAB (x 2,64-3,45, y +0,65...+1,25) queda del otro lado de la crujia; TAC_L empieza en x 3,55. Con ellos como obstaculos el mapa de circulacion (c06, rutas R6d) da:
+    L_B: L 3.48 m, contactos {}, cielo 0.682
+    L_X: L 5.79 m, contactos {}, cielo 0.125
+    L_TS: L 1.16 m, contactos {}, cielo 0.125
+    L_TL: L 0.54 m, contactos {}, cielo 1.224
+  Longitud real de aceite 11.0 m (A4: 10,2; asumio 18 m = conservador, masa conservada). L_X cruza a estribor a z 2,20 (cielo 0,125); L_B/L_X pasan a 0,22 m sobre BAT: bandeja de goteo ya contada.
+
+-- 6. NETO DE PESOS CANONICO v2 (A4-241) --
+  Base A3 v1: +810.5 kg. Cambios de A4-241 recalculados: descarga DN50 de achique duplicada -9; pasamamparos 12 -> 5 kg -7; aspiracion 17 -> 15 kg -2; cargador/aislador +4; escape (separado) +200 -> neto C5 v2 sin escape +796.5 kg ; con escape +996.5 kg ; A4 v2: +796.6 / +996.6 (dif 0.09 kg).
+  Verificacion de los -14 kg: (i) el esquema de A3 tiene 3 pasacascos al espejo (2 x DN100 + 1 x DN65 de BA3, ya en los +28 kg de A3-239) y A4 v1 tenia ademas una DN50 de achique (9 kg dentro de sus 18 kg): doble conteo, -9 CORRECTO; (ii) pasamamparos: de los 15 reales (BH1 4, BH2 10, BH3 1) A4 ya tenia 6 en su partida y 12 de combustible/refrigeracion dentro de sus soportes; el aumento neto real es 2 DN100 + 2 Ø20 = ~5 kg: -7 ACEPTADO (inocuo: 0,9 % del neto); (iii) aspiracion 15 en vez de 17 (3,64 m de ruta de A4): con la ruta nueva (VF en linea) sube a ~4,8 m: lo cubre la holgura de longitudes no acreditada (ver 4); (iv) cargador +4 kg: A3 lo omitio, ACEPTADO.
+  Efecto del neto v2 con escape (Delta fijo): dLCG -12.70 cm, dKG -0.19 cm, dTCG +0.09 cm [A4: LCG -12,70 cm, KG -0,19 cm sobre C4 v3.1 sin tocar]. Sin escape: -9.51 / -0.37 cm (A4 -9,51 / -0,37).
+  Acumulado C4 v3.1 (+1042 kg) + C5 v2 (+997 kg) = +2039 kg = 55 % del margen de 3,73 t; quedan 1.69 t = 6.8 % de la rosca sin margen 24,88 t (A4: +2 039 = 55 %; 1,69 t = 6,8 %). Criterio interno 15 %: ya incumplido desde C4 (decide Ana).
+  Banda +-30 % del neto C5 sin escape: +558...+1035 kg; neto A3 v1 +811 vs A4 v2 +797: dif 14 kg = 1.7 % << 30 %: sin desacuerdo sustantivo; se adopta el canonico de A4 (+797 / +997).

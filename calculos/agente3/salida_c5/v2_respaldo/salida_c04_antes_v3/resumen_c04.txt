@@ -1,0 +1,42 @@
+--- Motores/ejes (C0.4.6) --- y_motor 1.10, carter (0,60 m) con fondo z=0.729 sobre el forro (0.679 en y=1.40); cigueñal z=1.279
+helice (1.30, +-1.10, 0.230) D=1.00, luz casco-pala 0.04 m; brida a x=6.50
+inclinacion del eje: reductor directo 11.4 grados | reductor angular (descenso 0.38 m) 7.3 grados | adoptado: angular -> 7.3 grados (A4-13 uso 6 grados + 1,2 de rocker)
+verificacion del arreglo C0.4.1 (A3-25): brida z=1,00, carter z=0.45 vs forro z=0.68 en y=1,75 (motor y=1,45): el carter quedaba FUERA del casco (error corregido)
+salida del eje por el fondo en x = 3.66 m (eje z=0.53); tramo expuesto 2.36 m desde el hub (arbotante en x 1.875 sobre el techo del tunel, A3-190; zona cubierta por el tunel hasta x 2.99)
+helice: punta inferior z=-0.270 (calado total 1.25 m vs 1,58 supuesto en A3-16); luz casco-pala 0.04 m; cobertura sobre la pala (flotacion-punta superior) 0.25 m = 0.25 D
+carter motor z=0.73 vs forro bajo el borde exterior del carter z=0.57: luz 0.16 m (bancadas de altura ~0,05-0,10 m); tapa del motor z=2.18 vs cubierta 2.46
+pasillo central de sala de maquinas entre motores: 1.10 m (>= 0,8); espacio libre a proa del motor: 1.00 m (BH3 x=10,0)
+--- Tanques ---
+  TF_E: V bruto 2.23 m3, centroide (3.84, 2.30, 1.40)
+  TF_B: V bruto 2.23 m3, centroide (3.84, -2.30, 1.40)
+  TAD: V bruto 0.49 m3, centroide (10.70, 1.10, 0.70)
+  TAN: V bruto 0.59 m3, centroide (11.69, -1.08, 0.70)
+  TAG: V bruto 0.59 m3, centroide (11.69, 1.08, 0.70)
+  TAC_L: V bruto 0.13 m3, centroide (3.85, -0.80, 1.03)
+  TAC_S: V bruto 0.13 m3, centroide (3.85, 0.80, 1.03)
+  TSL: V bruto 0.10 m3, centroide (7.50, 0.00, 0.21)
+combustible: zonas laterales E2 = 4.45 m3 brutos (2 x 2.23) -> con 5 % de estructura/expansion 4.23 m3 vs 4,30 m3 (A4-11, informativo: zona bruta completa; el tanque final v9 de 4 315 L utiles x 2,5-5,15 con cofferdam se verifica en la fila Combustible cabe en E2): zona completa insuficiente: se usa el tanque final con cofferdam (no es defecto)
+--- Cabina --- 11 butacas (8 practicos + 3 tripulantes)
+paso entre filas 1.120 m = 620 (ocupacion) + 500 mm (entre personas) >= 120 mm al respaldo siguiente: OK
+pasillos internos (>=0,50 m): central 0.70 = puertas 0,70 (popa y laterales; >= 0,60 de 4.5), transversal 0.71, entre tripulantes 0.70 (escotilla abierta) / 1.43 (cerrada), frente a consola 0.73 (todos >= 0,70): OK
+altura libre interior: 2.00 m (piso 2.95 -> cielorraso 4.95) >= 1,98: OK
+umbral de puertas exteriores (piso de cabina - cubierta) en puertas (x=7,5 y 10,55) 0.492 m >= 0,45 m (Ord. 4.5, Rio de la Plata exterior); puerta de popa 0,50 m (reduccion permitida 50 mm en mamparo popel)
+salidas: puertas popa (crujia) y laterales x=10.55 (0,70 x 1.95 m, abren hacia afuera), ventanas de escape a proa x 11,50-12,10 (0,60 x 0,80), techo 0,36 m2: OK
+--- Visibilidad desde el puesto del patron (ojos x=11.10 z=4.50): altura minima visible sobre cubierta [m]
+  hacia proa: {'14.0': 0.772, '15.0': 0.332, '16.0': -0.116, '17.0': -0.578, '18.0': -1.057, '19.5': -1.817}
+  hacia popa: {'0.5': -0.002, '1.5': 0.204, '3.0': 0.508, '5.0': 0.9, '7.0': 1.283}
+  => cabeza y torso de personas de pie (altura 1,0-1,7 m) visibles en toda el area de proa (x>=14) y de popa (x<=7); los pies quedan ocultos en los primeros metros: refuerzo con camara de popa y ventanas laterales bajas
+--- Cubierta --- anchos libres de pasillo lateral (de cabina a pasamanos/trancanil): [(3.5, 2.898), (6.0, 2.9), (7.5, 1.3), (10.0, 1.3), (12.0, 1.275), (13.0, 1.226)]
+minimo en la zona de cabina: 1.23 m (>= 0,70 requerido): OK
+area libre de embarco de popa x=0..7.0: 39.4 m2 ; de proa x=13.5..20,0: 25.3 m2
+puesto de reunion: 3.90 m2 (>= 3,85) dentro de cubierta: True; distancia a motores >= 5.0 m
+A3-192: eps(3D) 7.33 grados (proyectado x-z 7.33); planta 0.00; psi = 11.32 grados (tau 3.99); huelgo punta-TECHO del tunel (3D) 0.042 m = 0.042 D (vertical 0.040 m; sin tunel el disco quedaria a 0.010 m del fondo: el tunel es necesario); cobertura 0.25 D
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] central: 72 s (<= 180 s; margen 108 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesimista: 125 s (<= 180 s; margen 55 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_babor: 125 s (<= 180 s; margen 55 s)
+evacuacion [EST, solo cabina; completa con E4 en c06 CIRC R8] pesim_bloqueo_popa: 125 s (<= 180 s; margen 55 s)
+A3-222: C4 neto vs C0 v14 = +1042 kg en (x 10.44; y -0.94; z 2.74) [centroide de la suma con signo]; margen de diseno 3.057 -> 2.014 t (absorbe; Delta fijo)
+A3-243: C5 v2 neto (con escape 200 kg) = +997 kg en (x 4.40; y 0.03; z 1.68); margen de diseno 2.014 -> 1.018 t (acumulado C4+C5 +2039 kg; Delta fijo)
+--- Efecto del arreglo en LCG/KG (pesos de A4, tabla_pesos_centros_final.csv) ---
+A4 (hipotesis previa): Delta 34.88 t  LCG 8.06 m (0.413 Lw)  KG 1.65 m
+con este arreglo       : Delta 32.51 t  LCG 8.06 m (0.413 Lw)  KG 1.78 m ; LCB hidrostatico 8.345 m (0.428 Lw) -> LCG-LCB = -0.29 m (-1.5 % Lw)

@@ -1,0 +1,6 @@
+condicion,Delta_t,LCG_m,LCG_sobre_Lw,KG_m,T_m,asiento_cm_(+proa),Tpp_m,Tpr_m,LCB_m,LCG-LCB_m,LCG-LCB_%Lw,KMt_m,GM_solido_m,GM_corr_SL_m
+"Plena carga de diseno (consumibles 100 %, residuos 100 %)",34.405,8.188,0.4199,1.761,0.974,-10.0,1.021,0.927,8.443,-0.255,-1.31,4.646,2.885,2.885
+"Salida (consumibles 100 %, residuos 0 %)",33.981,8.177,0.4193,1.775,0.968,-10.7,1.018,0.918,8.451,-0.274,-1.41,4.649,2.874,2.874
+"Media carga (consumibles 50 %, residuos 50 %)",32.152,8.430,0.4323,1.781,0.953,-1.6,0.960,0.945,8.472,-0.042,-0.21,4.469,2.688,2.675
+"Llegada operativa (combustible 25 % = reserva intacta, agua 50 %, residuos 100 %)",31.344,8.569,0.4395,1.791,0.946,3.3,0.930,0.962,8.481,0.088,0.45,4.376,2.584,2.575
+"Llegada (consumibles 10 %, residuos 100 %)",30.731,8.655,0.4438,1.806,0.940,6.0,0.911,0.969,8.489,0.166,0.85,4.318,2.512,2.506

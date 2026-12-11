@@ -1,0 +1,44 @@
+=== 1. Tanque de combustible A4-44 (x 2,50-5,05; y 1,87-3,20; z 0-1,857) integrado por malla propia ===
+  V geometrico c/u 2227.8 L (A4: 2216,8) ; util c/u 2085.3 L -> 2 tanques 4171 L (A4: 4150,0) ; centroide x 3.790 y 2.311 z 1.397 (A4: 3,79 / 2,36 / 1,44)
+  masa de combustible lleno (98 %, f_estr 0,97, rho 0,85): 3.600 t (A4: 2 x 1,791 = 3,582)
+  zd (cubierta en crujia/trancanil) minimo en x 2,5-5,05: 2.470 m ; hueco tapa-viga (viga 0,09) = 0.523 m (A4: 0,522)
+  Semimanga del casco a z 1,857: x2,5 2.850 / x3,8 2.880 / x5,05 2.883 m (>= 3,20 ? el tanque llega al costado)
+  Interferencias 3D del tanque (caja recta) con equipos/espacios de arreglo_general.json:
+    -> 0 solapes. Corredores (y): BAT_E y1 1,15 -> 0.72 m ; TAB y1 1,15 -> 0.72 m ; TAC y 1,20 -> 0.67 m. BH1 x 2,0: 0.50 m ; BH2 x 5,5: 0.45 m
+  Zona TF de arreglo_general.json (A3) VIGENTE: x 2.5-5.15, y_int 1.87, z1 1.857 -> el JSON NO refleja aun el tanque de A4-44 (y_int 1,87 / z2 1,857 / x 2,5-5,05): A3 debe regenerarlo (A3-65).
+
+=== 2. Cierre de pesos, T, asiento, KG, GMt (propio; casco de A3) ===
+  Grupos sin margen 25.803 t ; items nuevos A3-40/41 0.581 t ; ELEC 0,100 t ; margen 15 % = 3.973 t (A4: 3,973 t) -> rosca 30.457 t (A4: 30,457)
+  Plena carga   Delta 36.128 t | LCG 8.221 m (0.4216 Lw) | KG 1.820 | T(Lw/2) 0.990 m | asiento +6.4 cm (+popa) | LCG-LCB -0.155 m = -0.79 % Lw | KMt 4.683 / con asiento 4.792 | GMt 2.86 / 2.97
+  Salida        Delta 35.704 t | LCG 8.217 m (0.4214 Lw) | KG 1.833 | T(Lw/2) 0.985 m | asiento +6.7 cm (+popa) | LCG-LCB -0.163 m = -0.84 % Lw | KMt 4.675 / con asiento 4.791 | GMt 2.84 / 2.96
+  Llegada 10 %  Delta 32.566 t | LCG 8.655 m (0.4439 Lw) | KG 1.868 | T(Lw/2) 0.958 m | asiento -8.5 cm (+popa) | LCG-LCB +0.249 m = +1.28 % Lw | KMt 4.631 / con asiento 4.484 | GMt 2.76 / 2.62
+  (A4 v8: 36,11/35,69/32,57 t ; LCG-LCB -0,76/-0,83/+1,31 ; KG 1,818/1,832/1,862 ; GMt 2,87-2,97/2,84-2,96/2,77-2,62.  Residuos y aceite: masas simplificadas de A4-01/14; el combustible al 10 % usa centroide del tanque lleno: error < 0,01 m en LCG.)
+  Motores+reductores: cp 2.958 t = 2.85 kg/kW sobre 1 038 kW (A4-10: 2,4 kg/kW = 2.49 t; la diferencia +0.47 t es conservadora; F04: 1,94 kg/kW solo motor)
+
+  Llegada: LCG-LCB excede +1 % Lw por 0.054 m ; momento a corregir 1.77 t.m ; p.ej. mover los motores (2,958 t) 0.60 m a popa (BH2 a 1,00 m: NO cabe) o 0,5 t de lastre/equipo 3.5 m a popa
+
+=== 3. Savitsky 1964 propio (b 5,15; beta 19,14; apendices +12 %; aire Cd 0,8; eps 9,25 gr) ===
+  Plena carga libre  : tau 3.25 gr, lam 3.47, Lk/Lw 1.173, R 38.9 kN  (A4: libre Lk/Lw 1,175, tau 3,24)
+  Plena carga acotado: tau 4.11 gr, Lk/Lw 1.000, R 42.8 kN, LCG equiv 7.58 m (A4: R 42,4, tau 4,10)  -> libre/acotado 0.909
+  eta_o 0.58: PE 462 kW ; P_B calma 838 ; servicio +15 % 964 ; MCR req. 1071 kW (+3.2 % vs 1 038)
+  eta_o 0.62: PE 462 kW ; P_B calma 784 ; servicio +15 % 902 ; MCR req. 1002 kW (-3.5 % vs 1 038)
+  Consumo de diseno 11.61 L/MN (244 L/h) (A4 11,52) ; esperado 9.00 L/MN (A4 8,93) ; 300 MN = 3482 L ; reserva con 4 150 L = 19.2 % ; autonomia 358 MN (298 con 20 %)
+  Nota: el consumo de diseno ya incluye +15 % de mar; con el esperado la reserva es 54 %. La reserva 20 % se aplica sobre un consumo ya cargado (doble conservadurismo).
+  Llegada a 21 kn (Delta 32.57 t): R/Delta = 0.1203 con LCG real ; 0.1203 con LCG-LCB = +1,00 % Lw  (dif +0.00 %)
+  Plena carga R/Delta 0.1207
+    barrido LCG 7.92 m (-2.33 % Lw): R 42.8 kN, tau 4.11
+    barrido LCG 8.22 m (-0.79 % Lw): R 42.8 kN, tau 4.11
+    barrido LCG 8.52 m (+0.75 % Lw): R 42.8 kN, tau 4.11
+  Sensibilidad de R a LCG con Savitsky LIBRE (sin tope Lk; no fisico si Lk>Lw, solo indicador) y con el acotado (R constante por construccion):
+    LCG-LCB -2.33 % Lw: libre tau 3.62 gr, Lk/Lw 1.09, R 40.5 kN
+    LCG-LCB -1.56 % Lw: libre tau 3.43 gr, Lk/Lw 1.13, R 39.7 kN
+    LCG-LCB -0.79 % Lw: libre tau 3.25 gr, Lk/Lw 1.17, R 38.9 kN
+    LCG-LCB -0.02 % Lw: libre tau 3.08 gr, Lk/Lw 1.22, R 38.2 kN
+    LCG-LCB +0.75 % Lw: libre tau 2.93 gr, Lk/Lw 1.26, R 37.6 kN
+    LCG-LCB +1.52 % Lw: libre tau 2.78 gr, Lk/Lw 1.30, R 37.0 kN
+  Llegada, Savitsky libre: R/Delta 0.1059 (LCG real, +1.28 %) vs 0.1063 (+1,00 %): -0.40 %
+
+=== 4. Eje / hélice A4-40..42 (geometria de arreglo_general.json) ===
+  hub [1.3   1.75  0.152] brida [6.5        1.1        0.86884609] L 5.289 m: eps 3D 7.79 gr ; planta 7.13 gr ; psi(tau 4,10) 13.83 gr (A4: 7,79 / 7,13 / 13,83)
+  huelgo punta-casco 3D = 0.181 m = 0.201 D (A4: 0,181 m = 0,201 D ; F19: 0,15-0,20 D) ; punta mas baja z -0.294 ; calado a esa cota 1.278 (A4)
+  cobertura estatica: punta superior z 0.598 -> sumergencia 0.382 m = 0.42 D (A4: 0,42 D)

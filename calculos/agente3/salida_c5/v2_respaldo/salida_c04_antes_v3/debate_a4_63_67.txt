@@ -1,0 +1,59 @@
+=== 1. CASCO Al 5083-H116: verificacion independiente de A4-64 ===
+Areas (mi integracion de poligono_seccion): fondo 86.5, costados 71.8, cubierta 107.8 m2; total 266 m2 (A4: 86,5/71,8/107,8)
+sigma_d = min(0,6*240; 0,9*125) = 112.5 MPa (A4 uso 100 MPa)
+t requerido [mm] (s 0,35 / 0,40 m) y presion [kPa, EST]:
+  fondo   : P 50-65 kPa -> 5.2-6.8 mm  (A4 adopta bajo/central/alto: 7/5/4, 8/6/5, 9/6/6; minimos de armado por soldadura/corrosion 4-5 mm)
+  costado : P 25-35 kPa -> 3.7-5.0 mm  (A4 adopta bajo/central/alto: 7/5/4, 8/6/5, 9/6/6; minimos de armado por soldadura/corrosion 4-5 mm)
+  cubierta: P 12-18 kPa -> 2.6-3.6 mm  (A4 adopta bajo/central/alto: 7/5/4, 8/6/5, 9/6/6; minimos de armado por soldadura/corrosion 4-5 mm)
+Rigidizadores por conteo: longitudinales 1.17 t + marcos 1.02 t = 2.19 t (A4: 1,32 / 2,02 / 2,76 t)
+Mi central (chapa 8/6/5 = 4.49 t, resto de A4): 11.03 t  vs A4 central 10,85 t
+Elementos NO contados por A4 (omisiones): brazolas/regala, vigas de cubierta del parche 2,2x1,3 m + cancamos, bancadas reforzadas por 551 kW, basamentos de quilla/ejes/timones, mamparos de tanque. Estimacion +8..+15 % -> 11.9..12.7 t
+  A4 central 10,9: 41.0 kg/m2 de envolvente (266 m2)
+  A4 alto 12,5: 47.0 kg/m2 de envolvente (266 m2)
+  vigente 14,33: 53.8 kg/m2 de envolvente (266 m2)
+Conclusion: el escantillonado se reproduce (+-3 %); el valor depende de P [EST] y de omisiones: banda 10,9-14,3, esperado corregido ~12,2.
+
+=== 1b. Efecto de 12,5 t (en lugar de 14,33): Delta, T, LCB, LCG, KG ===
+dW = -2.11 t (casco -1.83 t y margen 15 % -0.27 t) -> Delta 34.49 t; LCG 8.215 m (antes 8.253); KG 1.863 m (antes 1.837)
+  Delta  36.60 t: T casco 1.002 m, LCB 8.364 m (0.4289 Lw), KMt 4.695, GMt 2.858; LCG-LCB 8.253-8.364 = -0.111 m = -0.57 % Lw; asiento ~ atan(dx/GML)
+  Delta  34.49 t: T casco 0.975 m, LCB 8.390 m (0.4302 Lw), KMt 4.661, GMt 2.798; LCG-LCB 8.215-8.390 = -0.175 m = -0.90 % Lw; asiento ~ atan(dx/GML)
+  Delta  32.59 t: T casco 0.950 m, LCB 8.413 m (0.4315 Lw), KMt 4.615, GMt 2.778; LCG-LCB 8.253-8.413 = -0.160 m = -0.82 % Lw; asiento ~ atan(dx/GML)
+  asiento estatico Delta 36.60: -0.13 deg (criterio A3-80 <= 0,5)
+  asiento estatico Delta 34.49: -0.20 deg (criterio A3-80 <= 0,5)
+
+=== 2. POTENCIA / MOTOR ===
+  v9 14,33 t  R 43.0 kN | MCR req.: eta 0.55:  1137 | eta 0.58:  1078 | eta 0.62:  1008 | eta 0.65:   962
+  12,5 t      R 40.4 kN | MCR req.: eta 0.55:  1068 | eta 0.58:  1012 | eta 0.62:   947 | eta 0.65:   903
+  Rosca +10 % sobre 12,5 t (W+3,08 t): 1109 kW (eta 0,58)
+  Instalar 2x551 = 1102 kW; 2x519 = 1038 kW (no existe como rating). Margen 4.11 (21 kn al 90 % MCR en calma) con 1102: ver abajo
+  Cabida en E3 (caja del conjunto motor+reductor 2,5 x 1,10 x 1,45 m en x 6,5-9,0; z 0,619-2,069):
+   caja 6.5 9.0 0.55 1.6500000000000001 0.6188460923531138 2.068846092353114 eje 7.849039135683868
+   x 6.5 z 0.62: semimanga casco 1.55 m -> luz lateral al motor (y 1,65): -0.10 m
+   x 6.5 z 1.5: semimanga casco 2.81 m -> luz lateral al motor (y 1,65): +1.16 m
+   x 6.5 z 2.07: semimanga casco 2.92 m -> luz lateral al motor (y 1,65): +1.27 m
+   x 7.5 z 0.62: semimanga casco 1.59 m -> luz lateral al motor (y 1,65): -0.06 m
+   x 7.5 z 1.5: semimanga casco 2.77 m -> luz lateral al motor (y 1,65): +1.12 m
+   x 7.5 z 2.07: semimanga casco 2.91 m -> luz lateral al motor (y 1,65): +1.26 m
+   x 9.0 z 0.62: semimanga casco 1.62 m -> luz lateral al motor (y 1,65): -0.03 m
+   x 9.0 z 1.5: semimanga casco 2.68 m -> luz lateral al motor (y 1,65): +1.03 m
+   x 9.0 z 2.07: semimanga casco 2.87 m -> luz lateral al motor (y 1,65): +1.22 m
+   cubierta en x 6,5/9,0: z 2.46/2.45 m; luz sobre el motor (z1 2,069): 0.39/0.38 m
+  Catalogo (fuentes/motores_preliminar.md): DI13 1 285-1 295 kg, rating 331-772 kW (SIN 551 explicito); D16MH 478 y 551 kW (BWB, F09 muestra solo 478); sin largo/ancho/alto de ninguno: [NV].
+
+=== 3. BETA +-2 grados ===
+beta_pts base: [[0.0, 16.0], [0.25, 18.0], [0.5, 20.0], [0.75, 27.0], [0.95, 52.0], [1.04, 62.0]]
+ dbeta -2: T 0.963 m LCB 0.4300 Lw KMt 4.805 GMt 2.968 | Savitsky R 41.8 kN, MCR req. 1046 kW, tau 3.94 deg
+ dbeta +0: T 1.002 m LCB 0.4289 Lw KMt 4.695 GMt 2.858 | Savitsky R 43.0 kN, MCR req. 1078 kW, tau 4.14 deg
+ dbeta +2: T 1.041 m LCB 0.4283 Lw KMt 4.390 GMt 2.553 | Savitsky R 44.4 kN, MCR req. 1111 kW, tau 4.34 deg
+ (beta_pts de 0,2 a 0,8 Lw desplazados; hull sin re-ajuste: orden de magnitud. La aceleracion vertical sube al bajar beta: ver A3-54/56)
+
+=== 4. ANCHO INTERIOR DE CABINA vs B = 6,00 ===
+Fila 1 yc: [-1.025, -0.575, 0.575, 1.025] ancho butaca 0,45; pasillo central =  0.35 x2
+Ancho interior 3.00 m = pasillo 0,70 + 4 x 0,45 = 2.50 m + 2 x 0.25 m de holgura lateral (butaca contra ventana)
+Escaleras: ESC_SM (y +-0,35, 0,60 util) en el pasillo central 0,70: libre 0,05 m por lado en la abertura; ESC_ALOJ y -0,45..+0,25 en pasillo transversal 0,71
+ x  7.50: semimanga cubierta 3.00 m; cabina ext 1.60 m; pasillo lateral de cubierta 1.40 m (>= 0,70 requerido)
+ x  9.50: semimanga cubierta 3.00 m; cabina ext 1.60 m; pasillo lateral de cubierta 1.40 m (>= 0,70 requerido)
+ x 10.55: semimanga cubierta 3.00 m; cabina ext 1.60 m; pasillo lateral de cubierta 1.40 m (>= 0,70 requerido)
+ x 12.10: semimanga cubierta 2.97 m; cabina ext 1.60 m; pasillo lateral de cubierta 1.37 m (>= 0,70 requerido)
+ x 13.00: semimanga cubierta 2.93 m; cabina ext 1.00 m; pasillo lateral de cubierta 1.93 m (>= 0,70 requerido)
+B minimo por cabina + pasillos laterales 0,70 = 4.60 m < 6,00 (BOA 6,55): la cabina NO gobierna B; lo gobiernan Lw/b 3-5, sala de maquinas (motores y +-1,65, tanques |y| 3,20) y estabilidad.

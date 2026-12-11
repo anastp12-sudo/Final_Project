@@ -1,0 +1,17 @@
+A3-104: efecto de cocina y toilette BAJO CUBIERTA (E4) y de TAD/TAG sobre la tabla v11+v12 de A4 [masas EST]
+id | m v12 x/y/z -> m v13 x/y/z
+cocina (mesada, pileta, anafe, heladera 45 L, muebles)         0.090 (7.95; +0.95; 3.40) -> 0.090 (13.20; +0.85; 0.95)
+toilette (inodoro, lavamanos, griferia)                        0.045 (7.95; -0.95; 3.35) -> 0.045 (13.20; -1.00; 0.80)
+viveres (estiba en alacenas de la cocina)                      0.050 (8.00; +0.00; 3.40) -> 0.050 (13.20; +0.85; 1.00)
+tabiques/puerta/solado/pedestal del toilette (nuevo)           0.000 (13.20; -1.00; 0.80) -> 0.035 (13.20; -1.00; 0.80)  [+15 % margen]
+campana + ventilador + ducto 150 + hongo (nuevo)               0.000 (12.90; +0.95; 3.00) -> 0.020 (12.90; +0.95; 3.00)  [+15 % margen]
+extractor WC + ducto 100 + hongo (nuevo)                       0.000 (12.90; -0.95; 3.00) -> 0.010 (12.90; -0.95; 3.00)  [+15 % margen]
+revestimiento incombustible del anafe (nuevo)                  0.000 (13.60; +0.90; 1.50) -> 0.010 (13.60; +0.90; 1.50)  [+15 % margen]
+bomba de aguas grises + valvulas antirretorno (nuevo)          0.000 (12.00; +0.90; 0.50) -> 0.008 (12.00; +0.90; 0.50)  [+15 % margen]
+TAD agua dulce 200 L (liquido 100 %)                           0.200 (11.60; +1.26; 0.67) -> 0.200 (10.70; +1.26; 0.66)
+TAG aguas grises 100 L (liquido 100 %): babor -> ESTRIBOR      0.100 (10.70; -1.18; 0.57) -> 0.100 (11.59; +1.17; 0.58)
+
+Delta 34.592 -> 34.687 t (+0.095 t = +0.28 %) ; LCG 8.222 -> 8.259 m (+0.037 m = +0.19 % Lw) ; KG 1.8746 -> 1.8608 m (-0.0138 m) ; GMt 2.780 -> 2.794 m
+calado medio +0.12 cm ; asiento estatico +1.4 cm hacia proa (brazo LCG-LCB +0.037 m: de -0.174 a -0.137 m, A4 v11: -0,174 m = -0,89 % Lw -> -0.70 % Lw ; |.| <= 1 % Lw mejora)
+TCG +0.0074 m (TAG de babor a estribor: +0.257 t m) -> escora +0.15 grados (estribor) con tanques llenos; compensable con la estiba (pañol/repuestos a babor) o trasvase de combustible (A4 decide).
+Conclusion: |dDelta| 0.28 %, dLCG +0.037 m, dKG -0.0138 m, escora 0.15 grados: no cambia potencia ni tanques de combustible; GMt +0,014 m; mejora levemente el trimado; A4 reemplaza las masas [EST].

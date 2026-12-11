@@ -30,8 +30,7 @@ C5: 5 flexibles de vaciado con valvula/tapon,4.0,7.0,0.0,0.85
 "C5: bandeja de goteo, soportes, abrazaderas",10.0,5.0,0.0,1.0
 "C5-A3: colector de incendio DN65 Al sobre cubierta (21,6 m con subidas y ramal de BA3) + agua + canaleta de proteccion (15 kg)",130.2,7.6,0.0,2.55
 C5: colector de achique DN50 Al (20 m) + ramales DI 32-40 (14 m) + retenciones,48.2,6.0,0.0,0.6
-"C5: 2 bombas PTO autocebantes 25 m3/h (c/u 14 kg + soporte + toma de fuerza 7 kg) [A3: frente del motor x 9,3]",48.0,9.3,0.0,0.95
-C5-A3: BA3 electrobomba 25 m3/h 350 kPa 24 V (35 kg) + valvulas/tuberia (6 kg) en E1,41.0,1.7,0.57,1.18
+"C5-A4 v3: 2 bombas de achique electricas 24 V 16 m3/h (11 kg + 3 kg de cable/rele c/u), sin PTO [frente del motor x 9,3; A3-245: 28 kg]",28.0,9.3,0.0,0.95
 "C5: bomba de membrana de sentinas 24 V + filtro/separador 15 ppm [A3: E2 babor x 2,2 contra BH1, junto al separador]",19.0,2.2,-1.46,1.1
 "C5: 3 hidrantes DN40 + 3 mangueras Ø38 x 15 m con lanza (7,5 + 3 + 2 kg c/u)",42.9,6.5,0.0,2.4
 "C5: valvulas: 6 de aislacion DN65, 6 de aspiracion de 3 vias, 8 de ramal con retencion",54.6,6.5,0.0,1.0
@@ -44,10 +43,12 @@ C4-15: 2 motobombas + piping + 3 hidrantes (se rehacen en C5),-85.0,7.5,0.0,1.4
 C4-15: mangueras 2 x 15 m + lanzas (se rehacen en C5),-25.0,9.0,0.0,2.8
 "C5-A3: pasamamparos adicionales reales (BH1/BH2: 4 DN100, 4 DN50-65, 10 de Ø20) frente a los 6 de A4 [A3-242: 5 kg]",5.0,3.8,0.0,1.5
 "C5-A3: venteos DN65 en lugar de DN50 (2 x 1,9 m)",4.0,4.2,0.0,2.4
-C5-A3: banco dedicado BA3 2 x 12 V 150 Ah (2 x 42 kg) + soporte + cables 70 mm2 (15 kg),99.0,1.7,0.57,1.58
-C5-A3: descarga de BA3 DN65 propia al espejo (retencion de cierre positivo + chapaleta + pasacasco) y ramales DN65 de BA1/BA2 a la descarga de refrigeracion (2 x 4 m),28.0,3.0,0.0,1.7
+C5-A4 v3: ramales DN65->DN50 de BA1/BA2 a la descarga de refrigeracion (sin descarga propia al espejo) [A3-245: 14 kg],14.0,3.0,0.0,1.7
 "C5-A3: aspiracion de refrigeracion con ruta real (3,74 m en lugar de 3,0 m: +0,74 m x 2 de manguera DI 102 con agua) [A3-242: 15 kg (holgura de longitudes cubre el extra de la ruta con VF en linea)]",15.0,7.7,0.0,0.5
 C5-A3: aspiracion de emergencia de E3 a la bomba de mar de cada motor (valvula de inyeccion + antirretorno + DN65),6.0,6.0,0.0,0.6
 "C5-A3: marco y refuerzo local de fondo de los 2 cajones de mar (interrumpen el longitudinal y 0,30)",8.0,6.35,0.0,0.3
-C5-A4: cargador/aislador 24 V 20 A del banco de BA3 (recarga en ~5 h) + contactor 250 A,4.0,1.7,0.57,1.2
 "C5-A4: ESCAPE de gases humedo DN250 x 2 lineas (codo-mezclador, cuello de ganso, pasamuros, soportes, agua retenida) [EST +-35 %; NO estaba en C0]",200.0,3.3,0.0,2.05
+"C5-A4 v3: BI1 motobomba diesel 25 m3/h 380 kPa con tanque 15 L, bateria propia, escape humedo DN40 y ventilacion, en E1 [A3-245: x 1,30-2,00, y 0,30-0,75]",146.0,1.65,0.525,1.325
+"C5-A4 v3: BI2 motobomba diesel 25 m3/h 380 kPa (identica) en E5 [A3-245: x 15,00-15,70, y 0,45-0,90 en el hueco del modulo de estribor del panol]",146.0,15.35,0.675,1.325
+"C5-A4 v3: BI2 linea DN65 al colector de cubierta + detector de humo E5 [A3-245: colector total 21,5 m = 21,6 m de v2: longitud sin cambio]",8.0,14.5,0.9,2.0
+"C5-A4 v3: 2 silenciadores waterlift DN250 (cuerpo 420 x 800, 38 kg + 45 kg de agua retenida c/u) en E1, |y| 1,00, z 1,91",166.0,0.8,0.0,1.91

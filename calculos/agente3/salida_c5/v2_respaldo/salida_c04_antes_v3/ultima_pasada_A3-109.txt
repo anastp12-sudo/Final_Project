@@ -1,0 +1,15 @@
+(2) TOILETTE: solado z 0.52; altura libre h(x) = zd(x) - 0.09 - solado
+   x 12.50: h 1.917 m < 1,98
+   x 13.00: h 1.941 m < 1,98
+   x 13.30: h 1.955 m < 1,98
+   x 13.60: h 1.970 m < 1,98
+   x 13.85: h 1.983 m >= 1,98
+   x 13.90: h 1.985 m >= 1,98
+   h >= 1,98 desde x = 13.80 m; h minima 1.917 m (x 12,5); de pie >= 1,90 m en todo el local: True
+   circulo util del local (A7 C0-CK10): 0,68 m en (13,11; -0,89); franja 0,79 x 0,40 m = espacio inodoro-pared de popa (no es el espacio de uso)
+   puerta 0,60 m = ancho minimo de puerta interior (4.5) y ruta 0,60-0,64 m: usuario entra de frente y se gira dentro del circulo de 0,68 m (> 0,60 de hombros con chaleco/equipo: P60)
+(4) BOCAS TAN/TAG: tanques de A4 v12 x 11,2-12,0; escala ESC_ALOJ con pie en x 12,09, cuerpo |y| <= 0,30 (+0,15 de holgura del cuerpo = 0,45); cara de pasillo |y| = 0,55
+   BOCA_TAD: boca x 10.30-10.70 (dentro del tanque), servicio (10.50; +0.40): alcance al centro 0.15 m, al borde mas cercano 0.15 m (<= 0,60 m: mano/antebrazo; boca de mano, no de hombre); holgura lateral boca-cuerpo de escala: 0.10 m
+   BOCA_TAN: boca x 11.60-12.00 (dentro del tanque), servicio (12.25; -0.40): alcance al centro 0.47 m, al borde mas cercano 0.29 m (<= 0,60 m: mano/antebrazo; boca de mano, no de hombre); holgura lateral boca-cuerpo de escala: 0.10 m
+   BOCA_TAG: boca x 11.60-12.00 (dentro del tanque), servicio (12.25; +0.40): alcance al centro 0.47 m, al borde mas cercano 0.29 m (<= 0,60 m: mano/antebrazo; boca de mano, no de hombre); holgura lateral boca-cuerpo de escala: 0.10 m
+(5) CUCHETA: saltos piso -> peldanos -> colchon: [0.24, 0.25, 0.25] m (max 0.25 <= 0,25-0,30 ergonomico); masa 0.012 t [EST] (antes 0,006): +0.006 t < 0,02 t (despreciable)
