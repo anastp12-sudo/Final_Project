@@ -41,6 +41,10 @@ if __name__ == '__main__':
     aber, sin_coord = G.aberturas()
     if C5TAG == '_v2':
         aber += [dict(id='C5_DESC_REFR_DN100_E (espejo y 0,46 z 1,75)', clase='N', x0=0.0, x1=0.0, ymax=0.46, z=1.75, estado='A4-235', brazola=''), dict(id='C5_DESC_BA3_DN65 (espejo y 0,75 z 1,90)', clase='N', x0=0.0, x1=0.0, ymax=0.75, z=1.90, estado='A4-235', brazola=''), dict(id='C5_ESCAPE cuello de ganso (x 0,15 y 1,40 z 2,90)', clase='N', x0=0.10, x1=0.20, ymax=1.40, z=2.90, estado='A4-238 propuesta', brazola='')]
+    if C5TAG == '_v3':   # ronda 3 convencional: sin descarga DN65 de BA3; cuello de ganso del escape a |y| 1,00; exhaustos DN40 y ventilaciones de BI1 (E1) y BI2 (E5)
+        aber += [dict(id='C5_DESC_REFR_DN100_E (espejo y 0,46 z 1,75)', clase='N', x0=0.0, x1=0.0, ymax=0.46, z=1.75, estado='A4-243', brazola=''), dict(id='C5_ESCAPE cuello de ganso (x 0,15 y 1,00 z 2,90)', clase='N', x0=0.10, x1=0.20, ymax=1.00, z=2.90, estado='A4-243 propuesta', brazola=''),
+                 dict(id='C5_BI1_ESC DN40 (x 0,40 y 0,60 z 2,90)', clase='N', x0=0.35, x1=0.45, ymax=0.60, z=2.90, estado='A4-243', brazola=''), dict(id='C5_BI1_VENT (x 1,2 y 0,8 z 3,00)', clase='N', x0=1.1, x1=1.3, ymax=0.80, z=3.00, estado='A4-243', brazola=''),
+                 dict(id='C5_BI2_ESC DN40 (x 15,4 y 0,6 z 3,10)', clase='N', x0=15.35, x1=15.45, ymax=0.60, z=3.10, estado='A4-243', brazola=''), dict(id='C5_BI2_VENT (x 15,0 y 0,8 z 3,15)', clase='N', x0=14.9, x1=15.1, ymax=0.80, z=3.15, estado='A4-243', brazola='')]
     xs_b = np.linspace(0.0, cc.x_top, 85); borde = [(float(x), float(cc.hd(x)), float(cc.zd(x))) for x in xs_b]
     L = []; CSV = []
     def P(s=''): print(s); L.append(s)

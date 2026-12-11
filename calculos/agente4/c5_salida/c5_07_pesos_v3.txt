@@ -1,0 +1,18 @@
+== C5 ronda 3 (A4): neto canonico v3 ==
+  v2: 52 partidas C5, neto +996.6 kg
+  - QUITA  C5-A3: BA3 electrobomba 25 m3/h 350 kPa 24 V (35 kg) + valvulas/tuberia (6 kg) en E1                41.0 kg
+  - QUITA  C5-A3: banco dedicado BA3 2 x 12 V 150 Ah (2 x 42 kg) + soporte + cables 70 mm2 (15 kg)             99.0 kg
+  - QUITA  C5-A4: cargador/aislador 24 V 20 A del banco de BA3 (HSC 7.7.5: recarga en ~5 h) + contactor 250     4.0 kg
+  ~ CAMBIA C5-A3: descarga de BA3 DN65 propia al espejo (retencion de cierre positivo + cha    28.0 ->    14.0 kg
+  ~ CAMBIA C5: 2 bombas PTO autocebantes 25 m3/h (c/u 14 kg + soporte + toma de fuerza 7 kg    48.0 ->    28.0 kg
+  + ENTRA  C5-A4 v3: BI1 motobomba diesel 25 m3/h 380 kPa con tanque 15 L, bateria propia, escape humedo DN   146.0 kg  x  1.65 y +0.52 z 1.35
+  + ENTRA  C5-A4 v3: BI2 motobomba diesel 25 m3/h 380 kPa (identica) en E5 (x 15,0-15,7, y 0,30-0,75) + lin   146.0 kg  x 15.35 y +0.52 z 1.35
+  + ENTRA  C5-A4 v3: BI2 linea DN65 al colector de cubierta + detector de humo E5                               8.0 kg  x 14.50 y +0.90 z 2.00
+  + ENTRA  C5-A4 v3: 2 silenciadores waterlift DN250 (cuerpo 420 x 800, 38 kg + 45 kg de agua retenida c/u)   166.0 kg  x  0.80 y +0.00 z 1.91
+
+  NETO C5 v3: sistemas sin escape +918.6 kg ; escape (tubo 200 + waterlift 166) +366 kg ; TOTAL +1284.6 kg   (v2 +996.6: delta +288.0 kg ; banda +-30 % +899...+1670)
+  Delta v3-v2 por concepto: motobombas +292+8 ; bombas de achique -20 ; BA3+banco+cargador -144 ; descarga DN65 -14 ; silenciadores +166 = +288 kg
+  Solo C5 v3: dLCG -13.48 cm, dKG -0.28 cm, asiento -5.26 cm (+ proa)
+  C4 v3.1 +1042 + C5 v3 +1285 = +2327 kg = 62 % del margen de 3.73 t ; quedan 1.40 t = 5.6 % de la rosca sin margen (criterio 15 % ya incumplido desde C4: decide Ana)
+  LCG 8.176 -> 8.091 m (-8.46 cm) ; KG 1.768 -> 1.795 m (+2.73 cm) ; asiento 9,9 -> 13.2 cm por popa (limite 17) ; TCG -2.54 cm
+  Si el margen NO absorbiera: dDelta +2327 kg (+6.76 %), dT +3.05 cm, dKG +2.44 cm ; autonomia [REF] 343 MN totales = 14.3 % de reserva sobre 300 MN
