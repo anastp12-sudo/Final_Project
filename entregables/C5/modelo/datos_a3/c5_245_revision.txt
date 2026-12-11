@@ -1,0 +1,58 @@
+== A3-245: revision de C5 ronda 3 (A4-243...248) - recalculo independiente ==
+
+-- 1. MOTOBOMBAS DE INCENDIO (A4-243): presion, potencia y masa --
+  Boquilla 14,4 mm a 250 kPa: 12.7 m3/h por chorro -> 2 chorros = 25.4 m3/h (HSC 7.7.5: bomba >= 25 m3/h; reproduce A4).
+  DI 70 (Ø76x3, modelo A3), BI1 -> H2 (~18 m): v 1.80 m/s, friccion+accesorios (K 3.0) 13.6 kPa; lanza 250 + manguera 59 + tubo 14 + elevacion 1,85 m 18 + valvula 15 = 356 kPa
+  DI 70 (Ø76x3, modelo A3), BI2 -> H3 (~17 m): v 1.80 m/s, friccion+accesorios (K 3.0) 13.1 kPa; lanza 250 + manguera 59 + tubo 13 + elevacion 1,85 m 18 + valvula 15 = 355 kPa
+  DI 66 (A4), BI1 -> H2 (~18 m): v 2.03 m/s, friccion+accesorios (K 3.0) 17.9 kPa; lanza 250 + manguera 59 + tubo 18 + elevacion 1,85 m 18 + valvula 15 = 360 kPa
+  DI 66 (A4), BI2 -> H3 (~17 m): v 2.03 m/s, friccion+accesorios (K 3.0) 17.2 kPa; lanza 250 + manguera 59 + tubo 17 + elevacion 1,85 m 18 + valvula 15 = 359 kPa
+  Longitud REAL de colector en el modelo v3: BI1 -> BI2 por cubierta 18.8 m (I_COL_E 12.8 + I_BI1 3.1 + I_BI2 2.9); al hidrante mas lejano de cada bomba ~17-18 m (A4) -> RATIFICADO: 380 kPa (> ~362-366 kPa necesarios, margen ~4 %; A3: con DI 70 la necesaria es ~360 kPa).
+  eta bomba 0.55: hidraulica 2.64 kW (a 380 kPa; A4 2,64 a 365) -> eje 4.80 kW
+  eta bomba 0.5: hidraulica 2.64 kW (a 380 kPa; A4 2,64 a 365) -> eje 5.28 kW
+  eta bomba 0.45: hidraulica 2.64 kW (a 380 kPa; A4 2,64 a 365) -> eje 5.86 kW
+  Motor diesel de la clase 7-8 kW: eje 5,3-6,0 kW x 1,20 (reserva) / 0,95 (clima 40 C) = 6,7-7,6 kW continuos -> clase 7-8 kW (10 CV) RATIFICADA [EST; ficha NV]. Con 380 kPa (no 365) el eje al 0,50 es 5,28 kW (A4 5,28 reproduce).
+  Masa por motobomba: A4 146 kg (motor_bomba_bancada 85 + tanque_15L_gasoil 18 + bateria 20 + aspiracion_vf_colador 10 + escape_DN40 8 + ventilacion 5). A3 bottom-up [EST]: motor 62 + bomba 16 + bancada 12 = 90; tanque+gasoil 17.6; bateria+caja 20; aspiracion DN65 con VF + colador 10; escape DN40 10 (tubo inox Ø48x1,5 ~3,3 kg/m + cuello de ganso); ventilacion 5 = 152 kg -> dif. 4 % << 30 %: se adoptan 146 kg (A4). Fichas NV.
+
+-- 2. SILENCIADOR WATERLIFT EN E1 (A4-246) --
+  Cuerpo Ø420 x 800 mm: V 111 L; superficie 1.333 m2; chapa inox 3 mm +20 % (baffles, bridas) 38.4 kg; agua retenida 40 % 45.4 kg -> 83.8 kg por linea, 168 kg las dos (A4 166): reproduce.
+  Gas mezclado 1.06 m3/s en DN250 (DI 254): v 20.9 m/s, q 233 Pa. K del waterlift [EST]: expansion 0.40 + salida 0,5 + deflector 1,2 = 2.10 (A4 adopta 3: conservador) -> dp 0.49-0.70 kPa (A4 0,6). Plena carga: 1,8-2,1 (tubo) + 0.5-0.7 = 2.3-2.8 kPa [EST +-40 %] (A4 2,4-2,7): RATIFICADO.
+  Ralenti: columna de agua en el riser, centro del waterlift (z 1,91) a la boca (2,90) = 0.99 m: rho g h = 10.0 kPa si el riser estuviera lleno (A4: 0,95 m, 9,6 kPa; diferencia 4 %), 50 % = 5.0 kPa -> rango 4,9-9,9 kPa: igual que A4 (4,8-9,6); limite tipico 10 kPa [NV]: SIN margen demostrado a ralenti; el waterlift evita el reflujo al parar y vacia la columna (vale solo si la ficha lo admite). Condicion: guia del D16 MH (pedido A2).
+  Masa tubo + waterlift: 200 + 166 = 366 kg [EST +-35 %, banda 240-490]; el tubo no cambia de longitud (7,6 m modelados por linea; el waterlift reemplaza ~0,8 m de tubo por linea: -9 kg ya dentro de la banda).
+
+-- 3. GEOMETRIA v3 (c5_modelo.py: 37 tuberias, 21 componentes) --
+  37 tuberias, 127.0 m. Contactos (solo los extremos que se conectan a motor, bomba, cajon, VF, colador, BI): F_S2_E: PF_E:-0.011; F_S2_B: PF_B:-0.011; R_A_E: VF_E:-0.057;STR_E:-0.057; R_S_E: ME_E:-0.008; R_A_B: VF_B:-0.057;STR_B:-0.057; R_S_B: ME_B:-0.008; E_ESC_E: ME_E:-0.03; E_ESC_B: ME_B:-0.03; A_BI1: BI1:-0.038; A_BI2: BI2:-0.038
+  Entre tuberias (separacion de superficies >= 0,015 m): sin contactos
+  E_ESC_E (|y| 1,00, z 2,00..2,07, pend. 0,01 a popa): holgura al cielo (tramo horizontal) 0.092 m (A4 0,092); a otras tuberias: F_X_S 0.052, F_X_R 0.055, L_X 0.065, L_TS 0.101 m; a equipos/tanques: TAB 0.077, SERVO_E 0.252, BI1 0.290, BH_TF_E 0.373, BAT_E 0.494 m
+  E_ESC_B (|y| 1,00, z 2,00..2,07, pend. 0,01 a popa): holgura al cielo (tramo horizontal) 0.092 m (A4 0,092); a otras tuberias: F_X_S 0.052, F_X_R 0.055, L_X 0.201, L_B 0.257 m; a equipos/tanques: SERVO_B 0.252, BH_TF_B 0.373, BAT_B 0.494, COL_ESC_AUX 0.500, COL_ESC_AUX2 0.500 m
+  Sobre TAB (x 2,64-3,45, z top 1,80): generatriz inferior del escape 1.88 m -> 0.08 m (A4 0,05-0,10); sobre BAT (top 1,40): 0.50 m; bajo el cielo 0,09 m.
+  OBSERVACION NUEVA (A3): el tramo sobre el TAB (tableros electricos) lleva un caño con agua de refrigeracion (90 C, condensacion) a 0,08 m: sin juntas bridadas en x 2,5-3,6, con bandeja deflectora/goteo y aislacion (practica; ~8 kg [EST], absorbidos por la banda +-35 % del escape; no se suman).
+
+  -- A4-246: "bajar L_X y F_X_S/F_X_B a z <= 1,70 en los cruces" --
+  L_X (x 3,50): tope del escape z 2.186; piso de E2 z 0.9; cielo z 2.335. A4 (z 1,70): altura libre bajo el caño sobre el piso 0.79 m (el cruce atraviesa TODO el ancho de E2 incluido el pasillo de crujia |y| < 0,45 por el que pasan R6d: pie de ESC_AUX (5,1; 0) -> TAB (2,75), CO2, TAC_S, ESC_AUX2): NO transitable ni agachado (el cielo de E2 deja 1,43 m sobre el piso) -> la ruta de servicio quedaria cortada.
+     A3-253: cruce POR ENCIMA del escape a z 2.26 (tramo continuo sin juntas sobre la camisa estanca): holgura 0.063 m al escape aislado (>= 0,05), 0.064 m al cielo (>= 0,05); altura libre bajo el caño 1.35 m (pasillo de E2 sin cambio; v2/v3.0: z 2,23-2,24, 0,03 al escape). F_X_S sube a z 2,25 en x 5,32 (cielo 0,052; a 2,26 daba 0,047 < 0,05).
+  F_X_S (x 4,63): tope del escape z 2.198; piso de E2 z 0.9; cielo z 2.323. A4 (z 1,70): altura libre bajo el caño sobre el piso 0.79 m (el cruce atraviesa TODO el ancho de E2 incluido el pasillo de crujia |y| < 0,45 por el que pasan R6d: pie de ESC_AUX (5,1; 0) -> TAB (2,75), CO2, TAC_S, ESC_AUX2): NO transitable ni agachado (el cielo de E2 deja 1,43 m sobre el piso) -> la ruta de servicio quedaria cortada.
+     A3-253: cruce POR ENCIMA del escape a z 2.26 (tramo continuo sin juntas sobre la camisa estanca): holgura 0.051 m al escape aislado (>= 0,05), 0.052 m al cielo (>= 0,05); altura libre bajo el caño 1.35 m (pasillo de E2 sin cambio; v2/v3.0: z 2,23-2,24, 0,03 al escape). F_X_S sube a z 2,25 en x 5,32 (cielo 0,052; a 2,26 daba 0,047 < 0,05).
+  L_X vertical a |y| 0,97 (v2) estaba DENTRO de la huella del escape (|y| 0,85-1,15): v3 baja a |y| 1,30 (0,15 m del escape) y pasa por debajo del escape a z 1,62 (generatriz sup. 1,63 vs inf. del escape 1.90: 0.27 m). L_TS (aceite usado) baja a |y| 0,74.
+
+  -- E1: BI1 y accesos --
+  BI1 (x 1,30-2,00, y 0,30-0,75, z 1,00-1,65): al servo E (x 0,3-1,3, y 0,85-1,65): 0.10 m en planta (esquina); a la abertura de ESC_POP (x 0,9-1,5, |y| 0,3): 0.00 m (contacto en la esquina x 1,30-1,50, y 0,30); al waterlift: 0.14 m; cielo local 2.37: 0.72 m sobre BI1.
+  -> el acceso al servo E y a BI1 se verifica con el mapa de circulacion (c06, ruta R6e E1; ver resultado abajo): si el ancho cae < 0,60 m se pasa a plan B (cofre en cubierta de popa).
+  Waterlift E (x 0,40-1,20, |y| 0,85-1,27 [eje a 1,06: A3-246], z 1,70-2,12): cielo 0.263 m; sobre el servo E (top 1,60): 0.10 m (A4 0,10); +0.00 m de solape lateral con el servo (al ras de la cara de crujia del servo): se pierde el acceso vertical al servo por encima (los servos se atienden por la cara de crujia, R6e: punto (0,8; +-0,70))
+  BI2 (x 15,00-15,70, y 0,45-0,90, z 1,00-1,65): casco a z 1,0: semimanga 1.40-1.20 m > 0,90 (OK); z 1,65: 1.89; fondo a |y| 0,75: z 0.53 < piso 1,0 (OK); cielo 2.52 (0,85 m sobre BI2).
+  INTERFERENCIA DE A4 (A3-245): A4 ubica BI2 en y 0,30-0,75, pero el modulo de estiba PANOL_E5_E de C0 v14 ocupa x 14,2-17,8, y 0,45-1,00, z 1,0-1,8 -> BI2 (y 0,45-0,75) lo atraviesa, y y 0,30-0,45 invade el pasillo central de 0,90 m (queda 0,75). A3: BI2 en y 0,45-0,90 DENTRO del modulo de estribor, que se parte en 14,2-15,0 y 15,7-17,8 (pierde 0,7 x 0,55 x 0,8 = 0,31 m3 de 3,3 m3 de estiba, 9 %); pasillo central 0,90 m intacto; distancia del pie de ESC_PP (borde y -0,40) a BI2 (y 0,45): 0,85 m [pasillo central].
+  Pasamamparos (con escape a |y| 1,00 y waterlift): BH1: 6; BH2: 12; BH3: 1 (v2: BH1 6, BH2 12, BH3 1; I_RIS y B_O3 desaparecen).
+
+-- 4. VENTILACION DE E3 (A4-247 d, criterio 3 %) --
+  2 %: calor a E3 56 kW (2 motores) -> 8389 m3/h (dT 20 K, rho 1,2); entrada a 4 m/s 0.58 m2; salida a 6 m/s 0.39 m2
+  3 %: calor a E3 84 kW (2 motores) -> 12583 m3/h (dT 20 K, rho 1,2); entrada a 4 m/s 0.87 m2; salida a 6 m/s 0.58 m2
+  Aire de combustion 2 motores 5 510 m3/h [A4]: sale por el escape, no por la salida de aire: salida minima 0.33 m2; se adopta 0,58 m2 (A4, conservador +77 %) [REF].
+  C1 vigente (A3-134): 2 tomas E3_TOMA 0,397 m2 libres c/u = 0,794 m2 < 0,87 -> insuficiente (-9 %); salida de aire: FALTA. A3: tomas A3-248 x 7,55-8,50 x 0,46 m = 0,437 m2 BRUTOS c/u (0,874 m2 brutos) -> A3-253: BRUTAS con persiana (area libre ~70 % [EST; ficha NV]): subidas a x 7,55-8,50 x 0,66 m (z 3,55-4,21) = 0,627 m2 brutos = 0,439 m2 netos c/u (0,878 >= 0,87); SALIDA: 2 rejillas en la cara de popa de la casilla (x 7,50, |y| 0,50-1,45, z 3,55-3,90 = 0,95 x 0,35 = 0,33 m2 c/u, 0,66 m2 >= 0,58), umbral 1,10 m sobre la cubierta; descarga a popa sobre la cubierta de trabajo. A7 verifica en C1 (K8: abertura clase N, phi de inundacion > 84 gr como las tomas).
+
+-- 5. NETO DE PESOS CANONICO v3 (A4-248) --
+  Base A3 v2: +996.5 kg. Cambios de A4-243/244/245/246 recalculados: C5-A3: BA3 electrobomba -41; C5-A3: banco dedicado BA3 -99; C5-A4: cargador/aislador -4; descarga DN65 de BA3 (28 -> 14) -14; bombas de achique PTO 48 -> electricas 28 -20; BI1 +146; BI2 +146; BI2 linea + detector +8; 2 waterlift +166 = +288 kg
+  Neto C5 v3 sin escape +918.5 kg ; escape (tubo 200 + waterlift 166) +366 ; TOTAL +1284.5 kg ; A4 v3: +918.6 / +1284.6 (dif 0.09 kg = 0.01 %).
+  Verificacion de la partida del colector: longitud colector+subidas+ramales v2 20.3 m ; v3 21.5 m (+1.2 m x 5.7 kg/m [Al Ø76x3 + agua] = +7 kg [no se suma: dentro del +-30 %]): los 130,2 kg de v2 se conservan; BI2 solo agrega el detector (A4: +8 kg).
+  Verificacion de BI1/BI2: 146 kg c/u [EST +-30 %: banda 102-190]; v2 tenia BA3 + banco + cargador = 144 kg para UNA bomba: 292 kg de 2 motobombas = +148 kg netos de las bombas de incendio (sin PTO, sin banco de 150 Ah).
+  Efecto del neto v3 (Delta fijo): dLCG -13.48 cm, dKG -0.30 cm, dTCG +0.38 cm [A4 sobre C4 v3.1 sin tocar: ver C5-53; A4 dLCG solo-C5 -13,48 cm, dKG -0,28 cm]. A4 total: LCG 8,176 -> 8,091 m (-8,5 cm), KG 1,768 -> 1,795 (+2,7 cm), asiento 9,9 -> 13,2 cm por popa.
+  Acumulado C4 v3.1 (+1042 kg) + C5 v3 (+1285 kg) = +2327 kg = 62 % del margen de 3,73 t; quedan 1.40 t = 5.6 % de la rosca sin margen 24,88 t (A4: +2 327 = 62 %; 1,40 t = 5,6 %). Criterio interno 15 %: incumplido desde C4 (decide Ana; lo convencional cuesta +288 kg sobre v2).
+  Banda +-30 % del neto C5 total: +899...+1670 kg; A3 +1285 vs A4 +1285: sin desacuerdo; se adopta el canonico de A4 (+919 / +1 285).

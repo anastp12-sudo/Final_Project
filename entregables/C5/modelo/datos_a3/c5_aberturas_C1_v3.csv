@@ -1,0 +1,11 @@
+id,accion,x0,x1,y0,y1,z_inf,area_m2,clase,nota
+E3_TOMA_E,AMPLIAR,7.55,8.50,1.6,1.6,3.55,0.627,N,"A3-253: toma BRUTA con persiana (area libre ~70 % [EST; ficha NV]): 0,95 x 0,66 m (z 3,55-4,21) = 0,627 m2 bruta = 0,439 m2 neta c/u; con la de babor 0,878 m2 netos >= 0,87 (A4-247 d). Antes 0,437 m2 BRUTOS (A3-248). z_inf 3,55 sin cambio (K8 no cambia)"
+E3_TOMA_B,AMPLIAR,7.55,8.50,-1.6,-1.6,3.55,0.627,N,"A3-253: toma BRUTA con persiana (area libre ~70 % [EST; ficha NV]): 0,95 x 0,66 m (z 3,55-4,21) = 0,627 m2 bruta = 0,439 m2 neta c/u; con la de babor 0,878 m2 netos >= 0,87 (A4-247 d). Antes 0,437 m2 BRUTOS (A3-248). z_inf 3,55 sin cambio (K8 no cambia)"
+E3_SALIDA_AIRE_E,NUEVA,7.50,7.50,0.50,1.45,3.55,0.33,N,"rejilla en la cara de popa de la casilla (z 3,55-3,90), umbral 1,10 m sobre cubierta; salida total 0,66 m2 >= 0,58 (A3-248); A3-253: 0,33 m2 BRUTOS c/u (0,66 total); con persiana ~70 % = 0,46 m2 netos: >= 0,33 (minimo fisico) pero < 0,58 (criterio conservador): PENDIENTE A4/A7 (opcion: z 3,55-3,99 = 0,418 bruta c/u)"
+E3_SALIDA_AIRE_B,NUEVA,7.50,7.50,-1.45,-0.50,3.55,0.33,N,"idem babor; A3-253: 0,33 m2 BRUTOS c/u (0,66 total); con persiana ~70 % = 0,46 m2 netos: >= 0,33 (minimo fisico) pero < 0,58 (criterio conservador): PENDIENTE A4/A7 (opcion: z 3,55-3,99 = 0,418 bruta c/u)"
+E3_ESCAPE_GASES,REEMPLAZAR (era FALTA),0.02,0.15,-1.15,1.15,2.90,,N,"2 cuellos de ganso DN250 a |y| 1,00 (boca z 2,90, antirretorno): x 0,02-0,15; NO hay salida de gases en E3 por cubierta"
+C5_DESC_REFR_DN100_E/B,NUEVA,0.0,0.0,0.46,0.46,1.75,0.0079,N,2 pasacascos DN100 en el espejo con retencion de cierre positivo (desaparece la DN65 de BA3 propuesta en v1/v2)
+C5_BI1_ESC DN40,NUEVA,0.30,0.45,0.58,0.58,2.90,0.0013,N,"escape humedo DN40 de BI1, cuello de ganso (A4-243)"
+C5_BI1_VENT,NUEVA,1.1,1.3,0.8,0.8,3.00,0.035,N,2 x DN150 con coaming (A4-243)
+C5_BI2_ESC DN40,NUEVA,15.25,15.35,0.67,0.67,3.10,0.0013,N,escape humedo DN40 de BI2
+C5_BI2_VENT,NUEVA,14.9,15.1,0.9,0.9,3.15,0.035,N,2 x DN150 con coaming

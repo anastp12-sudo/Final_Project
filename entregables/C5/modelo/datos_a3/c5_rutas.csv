@@ -5,8 +5,8 @@ F_R_E,COMB,retorno,20,inox 316L Ø22x2,3.6,motor E -> BH2 -> VCR -> TF_E,,0.307,
 F_S_B,COMB,suministro,20,inox 316L Ø22x2,0.72,TF_B -> VCR -> prefiltro,,0.357,0.732
 F_S2_B,COMB,suministro,20,inox 316L Ø22x2,1.9,prefiltro -> BH2 -> motor B,PF_B:-0.011,0.848,0.738
 F_R_B,COMB,retorno,20,inox 316L Ø22x2,3.6,motor B -> BH2 -> VCR -> TF_B,,0.307,0.768
-F_X_S,COMB,cruce suministro,20,inox 316L Ø22x2,6.28,selector E <-> selector B,,0.107,0.782
-F_X_R,COMB,cruce retorno,20,inox 316L Ø22x2,3.96,selector retorno E <-> B,,0.074,1.128
+F_X_S,COMB,cruce suministro,20,inox 316L Ø22x2,6.38,selector E <-> selector B,,0.052,0.782
+F_X_R,COMB,cruce retorno,20,inox 316L Ø22x2,4.0,selector retorno E <-> B,,0.054,1.128
 F_T,COMB,trasiego,25,"inox 316L Ø28x1,5",1.1,cruce de suministro -> bomba de trasiego (BT),,0.109,1.072
 F_LL_E,COMB,llenado,50,"Al 5083 Ø57x2,5",1.04,boca de llenado cubierta -> TF_E,,-0.08,0.877
 F_V_E,COMB,venteo/rebose,50,"Al 5083 Ø57x2,5",1.27,"TF_E -> cabeza de venteo (gooseneck) z 3,077",,-0.082,0.881
@@ -20,16 +20,19 @@ R_A_B,REFR,aspiracion,100,manguera reforzada DI 102 + tubo Al,4.9,cajon de mar -
 R_D_B,REFR,descarga,100,tubo Al Ø114x4 + tramos de manguera,7.28,"motor B -> bucle (apice z 2,00, A4-236 f) -> BH2 -> BH1 -> espejo",,0.25,2.091
 R_S_B,REFR,sello de eje,12,cobre-niquel Ø16x1,1.84,derivacion DN12 a sello/prensaestopa BH2 eje B,ME_B:-0.008,0.699,1.362
 B_D_B,ACHI,descarga de BA a la linea de descarga de refrigeracion DN65,65,Al 5083 Ø76x3,3.83,BAB (modo achique) -> retencion -> descarga de refrigeracion DN100 (aguas abajo del bucle),,0.283,1.485
-E_ESC_E,ESCAPE,escape humedo DN250,250,acero inox 316L fino o silicona reforzada DI 254 (camisa),7.61,"turbina motor E -> codo-mezclador -> BH2 -> BH1 -> riser x 0,15 -> cuello de ganso z 2,90 (antirretorno, deflector a popa); tramo bajo ESC_MOT desmontable (brida)",ME_E:-0.03,-0.148,1.112
-E_ESC_B,ESCAPE,escape humedo DN250,250,acero inox 316L fino o silicona reforzada DI 254 (camisa),7.61,"turbina motor B -> codo-mezclador -> BH2 -> BH1 -> riser x 0,15 -> cuello de ganso z 2,90 (antirretorno, deflector a popa); tramo bajo ESC_MOT desmontable (brida)",ME_B:-0.03,-0.148,1.112
+E_ESC_E,ESCAPE,escape humedo DN250,250,acero inox 316L fino o silicona reforzada DI 254 (camisa),7.56,"turbina motor E -> codo-mezclador -> BH2 -> BH1 -> riser x 0,15 -> cuello de ganso z 2,90 (antirretorno, deflector a popa); tramo bajo ESC_MOT desmontable (brida)",ME_E:-0.03,-0.142,1.522
+E_ESC_B,ESCAPE,escape humedo DN250,250,acero inox 316L fino o silicona reforzada DI 254 (camisa),7.56,"turbina motor B -> codo-mezclador -> BH2 -> BH1 -> riser x 0,15 -> cuello de ganso z 2,90 (antirretorno, deflector a popa); tramo bajo ESC_MOT desmontable (brida)",ME_B:-0.03,-0.142,1.522
 L_B,LUBR,trasiego aceite babor,15,inox 316L Ø20x2,3.48,manifold -> carter/reductor ME_B (reversible),,0.682,1.818
-L_X,LUBR,cruce aceite a estribor,15,inox 316L Ø20x2,5.79,manifold -> carter/reductor ME_E (reversible),,0.125,1.818
-L_TS,LUBR,aceite usado a ACEITE_SUCIO (TAC_S),15,inox 316L Ø20x2,1.16,manifold -> TAC_S (aceite usado),,0.125,1.893
+L_X,LUBR,cruce aceite a estribor,15,inox 316L Ø20x2,6.26,"manifold -> carter/reductor ME_E (reversible); A3-246: cruza POR ENCIMA del escape (z 2,26; A3-253: >= 0,05 m al escape aislado y al cielo, tramo continuo sin juntas, camisa del escape estanca) y baja a |y| 1,30, fuera de la huella del escape (|y| 0,85-1,15), pasa bajo el escape a z 1,62",,0.065,1.492
+L_TS,LUBR,aceite usado a ACEITE_SUCIO (TAC_S),15,inox 316L Ø20x2,1.22,"manifold -> TAC_S (aceite usado); derivacion de L_X a y 0,74 (0,10 m del escape)",,0.065,1.953
 L_TL,LUBR,aceite limpio desde ACEITE_LIMPIO (TAC_L),15,inox 316L Ø20x2,0.54,TAC_L -> manifold,,1.224,1.722
 B_COL,ACHI,colector de achique DN50,50,Al 5083 Ø57x3,9.0,"sentinas E1 -> E2 -> E3 (bajo piso, y 0)",,1.822,0.411
-B_O3,ACHI,descarga de BA3 (E1) al espejo DN65,65,Al 5083 Ø76x3,2.34,BA3 (modo achique de E1) -> retencion de cierre positivo -> espejo,BA3:-0.038,0.43,1.773
 B_EM,ACHI,aspiracion de emergencia E3 DN65,65,Al 5083 Ø76x3,0.29,sentina E3 -> inyeccion a la bomba de mar del motor (10.3.8),,1.827,0.494
-I_COL_E,INCE,colector de incendio DN65,65,Al 5083 Ø76x3,11.1,"colector de cubierta estribor (x 1,9 -> 13,4)",,,0.376
-I_RIS,INCE,subida E3 -> cubierta DN65,65,Al 5083 Ø76x3,2.47,BA1/BA2 -> VA-1 (cubierta),,-0.118,0.274
-I_BA3E,INCE,BA3 (E1) -> cubierta estribor DN65,65,Al 5083 Ø76x3,3.44,"BA3 -> colector de cubierta (fuera de E3); pasa BH1 a z 2,25 (A3-242: subido desde 2,10 por el escape)",BA3:-0.038,-0.078,0.38
-I_BA3B,INCE,BA3 (E1) -> H3 babor DN65,65,Al 5083 Ø76x3,3.26,BA3 -> hidrante H3 (babor) cruzando E1 sobre los servos,,-0.069,0.871
+I_COL_E,INCE,colector de incendio DN65,65,Al 5083 Ø76x3,12.75,"colector de cubierta estribor (x 1,9 -> 15,05) BI1 - BI2; aisladoras en x 7,6 y 12 (A4-245)",,,0.159
+I_BI1,INCE,BI1 (E1) -> cubierta estribor DN65,65,Al 5083 Ø76x3,3.13,"BI1 -> colector de cubierta; sube vertical por el pasacubierta x 1,95 y 0,62 (A4-243), sin cruzar E1 sobre el escape",,-0.076,0.43
+I_BI1B,INCE,BI1 (E1) -> H3 babor DN65 sobre cubierta,65,Al 5083 Ø76x3,2.72,"tramo de cubierta a H3 (babor) protegido con media cana (CAN-3 redefinida: cruce de popa x 1,85-2,05)",,,0.921
+I_BI2,INCE,BI2 (E5) -> colector de cubierta DN65,65,Al 5083 Ø76x3,2.9,"BI2 -> colector: bajo cubierta a z 2,35 hasta |y| 2,00, pasacubierta y empalme a y 2,45",,,0.159
+E_BI1,ESCAPE,escape humedo DN40 de BI1,40,inox 316L Ø48,2.37,"BI1 -> cuello de ganso z 2,90 (x 0,35, y 0,58)",,-0.023,2.056
+E_BI2,ESCAPE,escape humedo DN40 de BI2,40,inox 316L Ø48,1.75,"BI2 -> cuello de ganso z 3,10 sobre cubierta de proa (x 15,3, y 0,67)",,,1.071
+A_BI1,INCE,aspiracion de BI1 DN65 (valvula de fondo),65,manguera DI 65 + bronce,0.71,"valvula de fondo DN65 en crujia (|y| 0,40, fuera del tunel |y| >= 0,55) -> BI1",BI1:-0.038,1.182,0.474
+A_BI2,INCE,aspiracion de BI2 DN65 (valvula de fondo),65,manguera DI 65 + bronce,0.52,valvula de fondo DN65 bajo el piso de E5 -> BI2,BI2:-0.038,,0.382

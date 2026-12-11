@@ -1,0 +1,34 @@
+== C5 ronda 3 (A4): bombas sin PTO ==
+
+-- (c) Presion en la descarga del incendio (c5_04 §4 con la longitud REAL del colector) --
+  c5_04 (supuesto 12 m): lanza 250 + manguera 59 + colector 19 (v 2.03 m/s) + elevacion 1.85 m 19 + valvula 15 = 362 kPa
+  real BI1 -> H2 (x 1,7 -> 13,4 + subidas ~ 18 m): lanza 250 + manguera 59 + colector 23 (v 2.03 m/s) + elevacion 1.85 m 19 + valvula 15 = 366 kPa
+  real BI2 -> H3 (x 15,3 -> 1,8 ~ 17 m): lanza 250 + manguera 59 + colector 22 (v 2.03 m/s) + elevacion 1.85 m 19 + valvula 15 = 365 kPa
+  CORRECCION (A4-243): el valor 350 kPa adoptado en A4-232 NO cubria el 364 kPa de su propio calculo (4 %, ~14 kPa). Se ESPECIFICA 380 kPa a 25 m3/h en la descarga (>= 364-365 kPa calculado con la longitud real, margen ~4 %): la boquilla de 14.4 mm a 250 kPa se mantiene.
+  eta de bomba 0.55: hidraulica 2639 W -> eje 4.80 kW
+  eta de bomba 0.5: hidraulica 2639 W -> eje 5.28 kW
+  eta de bomba 0.45: hidraulica 2639 W -> eje 5.86 kW
+  Motor diesel: eje 5.28 kW (eta 0,50 de bomba autocebante pequena [EST]) x 1,20 (reserva) / 0,95 (clima 40 C) = 6.7 kW continuos -> se adopta la clase 7-8 kW (10 CV) a 3 000 rpm, refrigerado por agua [EST; ficha NV].
+  Consumo 1.7 L/h a 5.3 kW (270 g/kWh [EST]); tanque propio 15 L -> 8.9 h (criterio propio 3 h: HSC 7.7.5 no fija autonomia). Arranque: electrico con bateria propia 12 V 50 Ah + manivela/arranque manual de respaldo (convencional en motores de esta clase); NO depende del banco de 24 V ni de otro motor.
+  Refrigeracion del motor: toma de ~1,5 m3/h de la propia descarga de la bomba (calor ~ 1,0 x eje = 5 kW -> dT 3 K), y escape HUMEDO DN40 con esa agua + cuello de ganso (boca z >= 2,9; mismo criterio que el escape principal).
+  Aire: combustion 27 m3/h; calor al local ~ 15 % de la potencia del combustible = 2.6 kW -> ventilacion natural 2 aberturas de ~0,02 m2 (DN150) con coaming en cubierta [EST]; cada local lleva detector de humo/calor (C4) ya existente en E1; E5 +1 detector (+0,5 kg).
+
+-- (b) BA1/BA2: bombas de achique ELECTRICAS 24 V autocebantes (HSC 10.3.5: 2 bombas a motor, cada una >= 14,1 m3/h a 2 m/s en el colector DN50) --
+  E3: Q 16.0 m3/h, L 6 m: v 2.26 m/s (>= 2,0), dp 17 kPa; altura total ~ 42 kPa
+  E2: Q 16.0 m3/h, L 12 m: v 2.26 m/s (>= 2,0), dp 24 kPa; altura total ~ 49 kPa
+  E1: Q 16.0 m3/h, L 15 m: v 2.26 m/s (>= 2,0), dp 27 kPa; altura total ~ 52 kPa
+  Potencia electrica por bomba (eta global 0,35 [EST], peor caso E1): 0.66 kW = 28 A a 24 V (el alternador de cada motor da 110 A; la carga continua de C5 es 80 W): sin banco dedicado. Dos bombas en circuitos y bancos de arranque distintos (una por banda/motor): fuentes independientes (10.3.5) [NV: ficha].
+  Ya no hay toma de fuerza: se elimina la dependencia del D16 [NV] y el "20 m3/h reales por DN50": con 16 m3/h la velocidad es 2,3 m/s (cumple 2,0 de 10.3.5) y el caudal real coincide con el nominal.
+
+-- (d) Masas [EST +-30 %, fichas NV] --
+    motor diesel 7-8 kW refrigerado por agua + bomba autocebante 25 m3/h + bancada         85.0 kg
+    tanque propio 15 L + gasoil (12,7 kg)                                                  18.0 kg
+    bateria 12 V 50 Ah + caja + cables                                                     20.0 kg
+    aspiracion DN65 con valvula de fondo + colador + descarga a colector + antirretorno    10.0 kg
+    escape humedo DN40 + cuello de ganso + toma de agua                                     8.0 kg
+    ventilacion 2 x DN150 con coaming                                                       5.0 kg
+  TOTAL por motobomba (BI1 y BI2 identicas) = 146 kg ; las dos = 292 kg
+  Bombas de achique electricas: 2 x (bomba 16 m3/h 11 kg + cable/rele 3 kg) = 28 kg (antes 2 bombas PTO + toma de fuerza = 48 kg: -20 kg)
+  Se eliminan: BA3 electrobomba + valvulas 41 + banco 99 + cargador 4 = 144 kg ; descarga DN65 de BA3 al espejo: -14 kg (la motobomba se prueba por un hidrante; queda el ramal de BA1/BA2 14 kg)
+  Balance de la partida bombas/incendio: +292.0 + 28 - 48 - 144 - 14 = +114 kg respecto de v2.
+  Alternativa si el D16 MH admitiera toma de fuerza (A2): BI2 se reemplaza por las bombas PTO (-); no se adopta sin ficha (convencional = sin PTO).

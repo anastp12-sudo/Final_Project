@@ -1,0 +1,42 @@
+== C5 ronda 3, 2da ronda (A4): revision de A3-246/247/248 ==
+
+-- 1. Superficie del escape humedo: tubo DI 254, e 3 mm; aislacion+camisa 20 mm (OD 0.30; modelo A3) --
+  Normal (gas+agua 90 C, ambiente E2 40 C): T superficie 53.6 C, perdida 72 W/m (R_ins 0.50, R_ext 0.19 K m/W); en 3 m de E2: 0.22 kW por linea (despreciable frente a los 84 kW de E3).
+  Normal (gas+agua 90 C, ambiente E2 45 C): T superficie 57.3 C, perdida 66 W/m (R_ins 0.50, R_ext 0.19 K m/W); en 3 m de E2: 0.20 kW por linea (despreciable frente a los 84 kW de E3).
+  Normal (gas+agua 90 C, ambiente E2 50 C): T superficie 61.0 C, perdida 59 W/m (R_ins 0.50, R_ext 0.19 K m/W); en 3 m de E2: 0.18 kW por linea (despreciable frente a los 84 kW de E3).
+  FALLA de inyeccion de agua (gas seco 500 C [NV: D16, tras turbina], ambiente 50 C, regimen permanente): T superficie 186 C (k lana a T media), sin camisa estanca ni alarma. Limite tipico de superficie expuesta a combustible/aceite 220 C [NV: SOLAS II-2 / HSC, no esta en fuentes/] y autoignicion del gasoil ~225-250 C [NV]: margen 34 K. => alarma de temperatura/flujo en el codo-mezclador (practica estandar) y parada; con ella no se llega al regimen.
+
+-- 2. Cañeria de combustible Ø22 (inox) a distancia g de la superficie del escape --
+  g 30 mm, escape normal (superficie 61 C): pared del tubo QUIETA (motor parado/sin flujo) 53.4 C (F 0.25, aire local 54.1 C); +3.4 K sobre el ambiente.
+  g 30 mm, escape falla (superficie 186 C): pared del tubo QUIETA (motor parado/sin flujo) 99.7 C (F 0.25, aire local 100.3 C); +49.7 K sobre el ambiente.
+  g 50 mm, escape normal (superficie 61 C): pared del tubo QUIETA (motor parado/sin flujo) 52.9 C (F 0.23, aire local 53.3 C); +2.9 K sobre el ambiente.
+  g 50 mm, escape falla (superficie 186 C): pared del tubo QUIETA (motor parado/sin flujo) 93.8 C (F 0.23, aire local 91.2 C); +43.8 K sobre el ambiente.
+  Con flujo (600 L/h = 140 g/s, cp 2000 J/kgK): aun suponiendo que TODO el calor absorbido por 1 m de cruce (<= 1.9 W) va al combustible, sube <= 0.007 K. Despreciable.
+  Combustible en el tanque 44 C (hasta 62 C con 2 motores sobre 1 TF, C5-08) vs punto de inflamacion del gasoil > 60 C [V-local: HSC 7.5.6 >= 35 C; 60 C de C5-04]: el cruce no cambia la temperatura de la linea de suministro; la de retorno ya viene a ~44-62 C (la unica con T apreciable).
+
+-- 3. Cruces POR ENCIMA del escape: holgura al escape aislado y al cielo; posicion equilibrada --
+  L_X (x 3.5): tope del escape 2.186, cielo 2.335, OD 20 mm -> hueco libre 129 mm; A3 z 2.230: 34 mm al escape / 95 mm al cielo; EQUILIBRADO z 2.260: 65 / 65 mm.
+  F_X_S (x 4.63): tope del escape 2.198, cielo 2.323, OD 22 mm -> hueco libre 103 mm; A3 z 2.240: 31 mm al escape / 72 mm al cielo; EQUILIBRADO z 2.260: 52 / 52 mm.
+  Altura libre bajo el caño sobre el piso de E2 (0,90): 2,229-0,90 = 1,33 m (A3) / 1,35 m (equilibrado; cielo 1,43): igual que v2 (1,28 m), ya aceptado en v2; la opcion de A4-246 (z 1,70) da 0,79 m: CORTA el pasillo (A3 tiene razon).
+
+-- 4. Contrapresion --
+  Gas 1.06 m3/s en DN250: v 20.9 m/s, q 212 Pa. La ruta de las lineas de escape NO cambia con A3-246 (|y| 1,00, z 2,00; la cañeria cruza POR ENCIMA, no toca el tubo): sin cambio. Waterlift a |y| 1,06: desvio de 0,06 m (2 codos suaves, K ~0,2): +42 Pa = +0.04 kPa (plena carga 2,3-2,8 -> 2,4-2,9 kPa); ralenti sin cambio (4,9-9,9 kPa: columna del riser, sin margen demostrado; pedido a A2 sigue).
+
+-- 5. Pesos de las cruces: A3 (por encima) vs A4 (bajo, z 1,70) --
+  F_X_S: A3 6.36 m, alternativa A4 5.68 m, diferencia +0.68 m x 1.21 kg/m = +0.82 kg
+  L_X: A3 6.20 m, alternativa A4 5.07 m, diferencia +1.13 m x 1.06 kg/m = +1.20 kg
+  L_TS: A3 1.19 m, alternativa A4 0.66 m, diferencia +0.53 m x 1.06 kg/m = +0.56 kg
+  Total A3 menos A4: +2.6 kg [EST +-30 %]: dentro de la banda; el neto C5 v3 +1 285 kg NO cambia (A3 reproduce +1 284,5; yo +1 284,6).
+  Condiciones de A4 (tramos continuos sin juntas, alarma de T en el mezclador, aislacion con camisa estanca): ya estan en las masas (escape +366 kg, camisa OD 0,30 del modelo); sin masa nueva.
+
+-- 6. BI2 (A3-247): y 0,45-0,90 dentro de PANOL_E5_E partido --
+  Centro de BI2 se corre de y 0,525 (A4) a 0,675 (A3): dTCG = 0.088 cm [EST; rosca 24,88 t]: despreciable. dLCG/dKG 0.
+  Casco a z 1,0: semimanga 1,20-1,40 > 0,90 (A3) -> hueco lateral 0,30-0,50 m hasta el forro; fondo a |y| 0,75 z 0,53 vs piso 1,0: valvula de fondo DN65 en el piso, 0,45 m bajo el piso; calado de proyecto 0,98 m (sin helices; C0): la cresta del piso (z 1,0) queda ~0,02 m sobre la flotacion en reposo: altura de aspiracion estatica ~0-0,6 m (valvula a z ~0,55 -> bomba z 1,0 + eje) << 3 m [EST]; a 21 kn con el asiento (13 cm por popa, E5 a proa levanta) el agua queda mas baja: cebado autoaspirante verificado hasta 3 m (A4-243).
+  Estiba: -0,31 m3 de 3,3 m3 (-9 %), solo C0 de A3 (no hay requisito de volumen minimo de estiba en Ord. 4-17 que yo conozca [NV]): ACEPTO.
+
+-- 7. Aberturas de ventilacion de E3 (A3-248) --
+  entrada: 2 x 0.437 = 0.874 m2 -> v 4.00 m/s (limite 4.0 m/s, REF) OK
+  salida: 2 x 0.330 = 0.660 m2 -> v 5.30 m/s (limite 6.0 m/s, REF) OK
+  Entrada: 0,874 m2 vs 0,87 requeridos: margen 0.5 % (solo si 0,437 m2 es area LIBRE, no bruta). Rejilla/persiana con 70 % libre: 0,874 bruta -> 0.612 libre -> v 5.7 m/s (> 4: orden de magnitud aun admisible, REF; pero rompe el criterio fijado en A4-247 d).
+  Salida: 0,66 m2 vs 0,58: con 70 % libre = 0.46 m2 -> v 7.6 m/s (>6). Aire de combustion (5 510 m3/h) sale por el escape: salida minima 0,33 m2 (A3) -> con 70 % libre 0,46 m2 la cumple.
+  => A3 debe declarar si 0,437/0,33 m2 son NETAS; si son brutas con rejilla, subir a 0,62 m2 netos/bruta c/u de entrada (0,95 x 0,65) o aceptar 5,7 m/s [REF]. No bloquea C5 (A7 verifica con las aberturas de C1).

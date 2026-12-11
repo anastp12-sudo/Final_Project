@@ -1150,14 +1150,11 @@
   }
  },
  "evacuacion": {
-  "metodo": "c06_circulacion.py run_evac [EST] (A* real; cabina 11 personas + 2 durmientes + cocinero + usuario del toilette + maquinista; A3-109)",
-  "limite_s": 180.0,
+  "metodo": "c04_evacuacion.py [EST]",
   "escenarios": {
    "central": {
-    "t_max_s": 125.4,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 69.7,
-    "margen_s": 54.6,
+    "t_max_s": 71.7,
+    "margen_s": 108.3,
     "cumple": true,
     "t_reac": 10.0,
     "t_chaleco": 30.0,
@@ -1172,10 +1169,8 @@
     "bloqueo": null
    },
    "pesimista": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
+    "t_max_s": 124.7,
+    "margen_s": 55.3,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1190,10 +1185,8 @@
     "bloqueo": null
    },
    "pesim_bloqueo_babor": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
+    "t_max_s": 124.7,
+    "margen_s": 55.3,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1208,10 +1201,8 @@
     "bloqueo": "S_LAT_B"
    },
    "pesim_bloqueo_popa": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 122.6,
-    "margen_s": 5.1,
+    "t_max_s": 124.8,
+    "margen_s": 55.2,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1224,28 +1215,9 @@
     "t_bajar": 4.0,
     "t_tapa": 10.0,
     "bloqueo": "S_POP"
-   },
-   "pesim_bloqueo_lat_E": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
-    "cumple": true,
-    "t_reac": 15.0,
-    "t_chaleco": 60.0,
-    "v_cab": 0.7,
-    "v_cub": 0.6,
-    "Fs": 1.0,
-    "t_umbral": 3.0,
-    "t_ventana": 10.0,
-    "t_pos": 10.0,
-    "t_bajar": 4.0,
-    "t_tapa": 10.0,
-    "bloqueo": "S_LAT_E"
    }
   },
-  "supuestos": "durmientes t_reac +60 s; bajada de cucheta 2/4 s y tapa de ESC_EMERG 5/10 s (central/pesimista); escala vertical 0,3 m/s; sin cola de cabina en ESC_EMERG (de a uno)",
-  "detalle_csv": "salida_c04/circulacion_c06_evac.csv"
+  "detalle_csv": "salida_c04/evacuacion_c04.csv"
  },
  "nuevos_items_para_A4": [
   {
@@ -2309,8 +2281,19 @@
   },
   {
    "id": "PANOL_E5_E",
-   "nombre": "Panol de proa (estachas, defensas) - modulo estribor",
+   "nombre": "Panol de proa (estachas, defensas) - modulo estribor, a popa del hueco de BI2 (A3-245: BI2 ocupa x 15,00-15,70)",
    "x0": 14.2,
+   "x1": 15.0,
+   "y0": 0.45,
+   "y1": 1.0,
+   "z0": 1.0,
+   "z1": 1.8,
+   "esp": "E5"
+  },
+  {
+   "id": "PANOL_E5_E2",
+   "nombre": "Panol de proa - modulo estribor, a proa de BI2 (A3-245)",
+   "x0": 15.7,
    "x1": 17.8,
    "y0": 0.45,
    "y1": 1.0,
@@ -2868,9 +2851,9 @@
   },
   "arreglo": {
    "Delta": 32.508,
-   "LCG": 8.193,
-   "LCG_Lw": 0.42,
-   "KG": 1.786
+   "LCG": 8.05,
+   "LCG_Lw": 0.413,
+   "KG": 1.783
   },
   "LCB_hidro": 8.344783794775667
  },
@@ -2931,7 +2914,7 @@
    "z": 2.7
   },
   "margen_de_diseno": {
-   "peso_t": 2.014474807313002,
+   "peso_t": 0.7299674011088,
    "x": 8.78,
    "z": 1.75
   },
@@ -2979,6 +2962,11 @@
    "peso_t": 1.0424751926869986,
    "x": 10.439,
    "z": 2.742
+  },
+  "C5_neto_vs_C0_v14_y_C4 (A3-245 v3: +919 + escape 200 + waterlift 166 = +1285)": {
+   "peso_t": 1.2845074062042021,
+   "x": 5.169,
+   "z": 1.67
   }
  },
  "desglose_fondeo_defensas": {
@@ -3944,6 +3932,48 @@
    "valor": "semimanga interior a z 1,40: 0.516 m en x 18,6 (tramo ancho hasta 18,6); 0.359 m en x 19,06 (nicho de proa |y| <= 0,35, tubo de cadena en x 18,96: A3-222)",
    "requisito": "semimanga >= 0,50 en x <= 18,6 y >= 0,37 en x <= 19,0 (A4-93/96; el nicho sigue al casco con 0,01 m de margen)",
    "cumple": true
+  },
+  {
+   "item": "C5 escape humedo DN250 (1 linea por motor, |y| 1,00, z 2,00, pendiente 0,01 a popa, BH2/BH1 con pasamuros de camisa, waterlift en E1 x 0,40-1,20, riser x 0,15, cuello de ganso z 2,90) [v3, A4-246]",
+   "valor": "holgura al cielo 0.09 m (tramo horizontal); sin contacto con equipos/tanques/tuberias (>= 0,03 m a F_X_S/F_X_R/L_X, que cruzan POR ENCIMA); 0,08 m sobre TAB y 0,50 m sobre BAT; boca 0.89 m sobre la flotacion final de averia mas alta (2,01 m); masa 200 + waterlift 166 = 366 kg [EST +-35 %]",
+   "requisito": "sin interferencias; boca sobre la flotacion de averia (A3-147/A4-113); D16 MH: contrapresion <= limite [NV, tipico 10 kPa; 2,3-2,8 kPa a plena carga con waterlift, 4,9-9,9 kPa a ralenti segun el llenado del riser]",
+   "cumple": true
+  },
+  {
+   "item": "C5 escape: acceso a bocas de hombre de TF y prefiltros (observacion A3-243 CERRADA en v3)",
+   "valor": "el escape a |y| 1,00 (0,85-1,15) queda sobre BAT/TAB y ocupa 0 cm del pasillo BAT-TF (|y| 1,15-1,87, 0,72 m); los puntos de trabajo (3,8; +-1,55) y los prefiltros (|y| 1,93-2,27) quedan libres hasta el cielo. Los cruces F_X_S (x 4,63), L_X (x 3,50) pasan por ENCIMA del escape (z 2,23-2,24: 0,03 m, altura libre 1,32 m sobre el piso); NO a z <= 1,70 (0,79 m: cortaria el pasillo de crujia de E2)",
+   "requisito": "acceso de mantenimiento sin caños a < 1,0 m del piso en los pasillos",
+   "cumple": true
+  },
+  {
+   "item": "C5 BI1 (motobomba diesel de incendio, E1, x 1,30-2,00, y 0,30-0,75, z 1,00-1,65): acceso al servo E y a BI1",
+   "valor": "ver c06 R6e (ancho libre del recorrido desde el pie de ESC_POP); cielo local 0,72 m sobre BI1; waterlift a 0,11 m; 0,10 m al servo en planta",
+   "requisito": "ancho libre >= 0,60 m a servo E y a BI1 [EST]",
+   "cumple": true
+  },
+  {
+   "item": "C5 BI2 (motobomba diesel de incendio, E5, x 15,00-15,70, y 0,45-0,90, z 1,00-1,65) en el hueco del modulo de estribor del panol",
+   "valor": "pasillo central de 0,90 m intacto; modulo de estiba partido (-0,31 m3 de 3,3, 9 %); semimanga a z 1,0 1,20-1,40 m; fondo a z 0,53 < piso 1,0",
+   "requisito": "sin interferencia con PANOL_E5 y pozo de ESC_PP; pasillo central >= 0,90 m (v11)",
+   "cumple": true
+  },
+  {
+   "item": "C5 bucle de descarga de refrigeracion (R_D): apice z 2,00",
+   "valor": "apice 1,02 m sobre la flotacion de diseno; holgura al cielo 0,25 m; tramo bridado desmontable sobre ESC_MOT",
+   "requisito": "apice sobre la flotacion escorada; holgura al cielo >= 0,10 m",
+   "cumple": true
+  },
+  {
+   "item": "C5 valvula de fondo DN100 en linea (x 6,60-6,82, z 0,31-0,53) con husillo vertical al piso",
+   "valor": "hueco bajo piso 0,43 m en |y| 0,50 < cajon + VF vertical (0,53 m); aspiracion 4,9 m por motor (v1 3,74)",
+   "requisito": "HSC 10.3.9: accionamiento desde el piso; hueco del casco",
+   "cumple": true
+  },
+  {
+   "item": "C5 bomba y manifold de aceite en E2 babor (x 3,00-3,35)",
+   "valor": "BL y MAN_L a x 3,00-3,35 (y -1,15...-0,50); ver c06 R6d: boca de hombre TF_B y separador",
+   "requisito": "ancho libre >= 0,60 m a TF_B y al separador (c06)",
+   "cumple": true
   }
  ],
  "propulsion_v14": {
@@ -4006,5 +4036,1527 @@
    "seguridad_x": 16.0,
    "nota": "A3-192/193"
   }
+ },
+ "sistemas_c5": {
+  "descripcion": "A3-245 (C5 v3 CONVENCIONAL, decision de Ana; A4-243...248): componentes y rutas reales (37 tuberias): BI1 (E1) y BI2 (E5) motobombas diesel autonomas, achique electrico 24 V, colector de cubierta con aisladoras, escape humedo DN250 a |y| 1,00 z 2,00 con waterlift en E1; posiciones [EST], fichas D16/ZF/motobombas [NV]",
+  "neto_c5_kg": 1284.5,
+  "acumulado_c4_c5_kg": 2327.0,
+  "centro_c5": {
+   "x": 5.169,
+   "y": 0.102,
+   "z": 1.67
+  },
+  "componentes": {
+   "PF_E": {
+    "caja": [
+     5.17,
+     5.48,
+     1.93,
+     2.27,
+     0.95,
+     1.42
+    ],
+    "desc": "prefiltro/separador duplex 10-30 um (A3-241: junto a la cabeza del tanque, fuera del pasillo BAT-TF de 0,72 m)"
+   },
+   "SEL_E": {
+    "caja": [
+     5.2,
+     5.42,
+     1.97,
+     2.22,
+     1.5,
+     1.8
+    ],
+    "desc": "selectores de 3 vias acoplados (suministro/retorno) sobre el prefiltro"
+   },
+   "SC_E": {
+    "caja": [
+     6.1,
+     6.6,
+     0.15,
+     0.5,
+     0.27,
+     0.58
+    ],
+    "desc": "cajon de mar Al + rejilla 230x230"
+   },
+   "VF_E": {
+    "caja": [
+     6.6,
+     6.82,
+     0.22,
+     0.44,
+     0.31,
+     0.53
+    ],
+    "desc": "valvula de fondo bronce DN100 EN LINEA, eje horizontal en la cara de proa del cajon (A4-236 d), husillo vertical prolongado al piso (HSC 10.3.9)"
+   },
+   "STR_E": {
+    "caja": [
+     6.38,
+     6.62,
+     0.39,
+     0.54,
+     0.72,
+     0.95
+    ],
+    "desc": "colador Y de cesto DN100 compacto 0,24 x 0,15 (sobre el piso, limpieza desde el pasillo; A3-241: corrido +0,10 m en x para dejar 0,67 m de pasillo hacia el reductor)"
+   },
+   "BP_E": {
+    "caja": [
+     9.15,
+     9.55,
+     0.9,
+     1.2,
+     0.76,
+     1.06
+    ],
+    "desc": "BA1/BA2: bomba de achique ELECTRICA 24 V autocebante 16 m3/h (A4-244; sin toma de fuerza; frente del motor, x 9,15-9,55; ~11 kg)"
+   },
+   "WL_E": {
+    "caja": [
+     0.4,
+     1.2,
+     0.85,
+     1.27,
+     1.7,
+     2.12
+    ],
+    "desc": "silenciador waterlift del escape (Ø420 x 800 mm, 111 L, 38 kg + 45 kg de agua) en E1 junto al riser (A4-246); A3-246: eje a |y| 1,06 (A4: 1,00) para no achicar 0,06 m el pasillo a servo B/E (c06 R6e 0,57 -> >= 0,60)"
+   },
+   "PF_B": {
+    "caja": [
+     5.17,
+     5.48,
+     -2.27,
+     -1.93,
+     0.95,
+     1.42
+    ],
+    "desc": "prefiltro/separador duplex 10-30 um (A3-241: junto a la cabeza del tanque, fuera del pasillo BAT-TF de 0,72 m)"
+   },
+   "SEL_B": {
+    "caja": [
+     5.2,
+     5.42,
+     -2.22,
+     -1.97,
+     1.5,
+     1.8
+    ],
+    "desc": "selectores de 3 vias acoplados (suministro/retorno) sobre el prefiltro"
+   },
+   "SC_B": {
+    "caja": [
+     6.1,
+     6.6,
+     -0.5,
+     -0.15,
+     0.27,
+     0.58
+    ],
+    "desc": "cajon de mar Al + rejilla 230x230"
+   },
+   "VF_B": {
+    "caja": [
+     6.6,
+     6.82,
+     -0.44,
+     -0.22,
+     0.31,
+     0.53
+    ],
+    "desc": "valvula de fondo bronce DN100 EN LINEA, eje horizontal en la cara de proa del cajon (A4-236 d), husillo vertical prolongado al piso (HSC 10.3.9)"
+   },
+   "STR_B": {
+    "caja": [
+     6.38,
+     6.62,
+     -0.54,
+     -0.39,
+     0.72,
+     0.95
+    ],
+    "desc": "colador Y de cesto DN100 compacto 0,24 x 0,15 (sobre el piso, limpieza desde el pasillo; A3-241: corrido +0,10 m en x para dejar 0,67 m de pasillo hacia el reductor)"
+   },
+   "BP_B": {
+    "caja": [
+     9.15,
+     9.55,
+     -1.2,
+     -0.9,
+     0.76,
+     1.06
+    ],
+    "desc": "BA1/BA2: bomba de achique ELECTRICA 24 V autocebante 16 m3/h (A4-244; sin toma de fuerza; frente del motor, x 9,15-9,55; ~11 kg)"
+   },
+   "WL_B": {
+    "caja": [
+     0.4,
+     1.2,
+     -1.27,
+     -0.85,
+     1.7,
+     2.12
+    ],
+    "desc": "silenciador waterlift del escape (Ø420 x 800 mm, 111 L, 38 kg + 45 kg de agua) en E1 junto al riser (A4-246); A3-246: eje a |y| 1,06 (A4: 1,00) para no achicar 0,06 m el pasillo a servo B/E (c06 R6e 0,57 -> >= 0,60)"
+   },
+   "BT": {
+    "caja": [
+     4.25,
+     4.62,
+     -1.72,
+     -1.44,
+     0.95,
+     1.3
+    ],
+    "desc": "bomba de trasiego de combustible 24 V 30 L/min"
+   },
+   "BL": {
+    "caja": [
+     3.0,
+     3.35,
+     -1.15,
+     -0.78,
+     0.95,
+     1.3
+    ],
+    "desc": "bomba de trasiego de aceite 24 V 10 L/min reversible"
+   },
+   "MAN_L": {
+    "caja": [
+     3.0,
+     3.35,
+     -0.78,
+     -0.5,
+     0.95,
+     1.3
+    ],
+    "desc": "manifold de aceite (5 valvulas de bola)"
+   },
+   "BI1": {
+    "caja": [
+     1.3,
+     2.0,
+     0.3,
+     0.75,
+     1.0,
+     1.65
+    ],
+    "desc": "BI1 motobomba diesel autonoma 25 m3/h a 380 kPa (motor 7-8 kW, tanque 15 L, bateria 12 V 50 Ah) en E1 (A4-243) 146 kg"
+   },
+   "BI2": {
+    "caja": [
+     15.0,
+     15.7,
+     0.45,
+     0.9,
+     1.0,
+     1.65
+    ],
+    "desc": "BI2 motobomba diesel autonoma identica en el hueco del modulo de estribor del panol de proa E5 (A3-245: y 0,45-0,90 para dejar el pasillo central de 0,90 m) 146 kg"
+   },
+   "BA4": {
+    "caja": [
+     2.05,
+     2.35,
+     -1.6,
+     -1.32,
+     0.95,
+     1.2
+    ],
+    "desc": "bomba de membrana de sentinas 24 V"
+   },
+   "SEP": {
+    "caja": [
+     2.05,
+     2.45,
+     -2.05,
+     -1.65,
+     0.95,
+     1.4
+    ],
+    "desc": "separador 15 ppm"
+   }
+  },
+  "tuberias": {
+   "F_S_E": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 0.72,
+    "pts": [
+     [
+      4.75,
+      2.1,
+      1.95
+     ],
+     [
+      5.32,
+      2.1,
+      1.95
+     ],
+     [
+      5.32,
+      2.1,
+      1.8
+     ]
+    ]
+   },
+   "F_S2_E": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 1.9,
+    "pts": [
+     [
+      5.3,
+      1.96,
+      1.1
+     ],
+     [
+      5.5,
+      1.96,
+      1.1
+     ],
+     [
+      6.2,
+      1.7,
+      1.1
+     ],
+     [
+      6.2,
+      1.7,
+      1.45
+     ],
+     [
+      6.8,
+      1.68,
+      1.45
+     ]
+    ]
+   },
+   "F_R_E": {
+    "serv": "COMB",
+    "fun": "retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 3.6,
+    "pts": [
+     [
+      6.8,
+      1.68,
+      1.58
+     ],
+     [
+      6.3,
+      1.74,
+      1.58
+     ],
+     [
+      5.5,
+      1.74,
+      1.2
+     ],
+     [
+      5.3,
+      1.74,
+      1.2
+     ],
+     [
+      5.3,
+      1.74,
+      2.0
+     ],
+     [
+      4.45,
+      1.74,
+      2.0
+     ],
+     [
+      4.45,
+      2.1,
+      2.0
+     ]
+    ]
+   },
+   "F_S_B": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 0.72,
+    "pts": [
+     [
+      4.75,
+      -2.1,
+      1.95
+     ],
+     [
+      5.32,
+      -2.1,
+      1.95
+     ],
+     [
+      5.32,
+      -2.1,
+      1.8
+     ]
+    ]
+   },
+   "F_S2_B": {
+    "serv": "COMB",
+    "fun": "suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 1.9,
+    "pts": [
+     [
+      5.3,
+      -1.96,
+      1.1
+     ],
+     [
+      5.5,
+      -1.96,
+      1.1
+     ],
+     [
+      6.2,
+      -1.7,
+      1.1
+     ],
+     [
+      6.2,
+      -1.7,
+      1.45
+     ],
+     [
+      6.8,
+      -1.68,
+      1.45
+     ]
+    ]
+   },
+   "F_R_B": {
+    "serv": "COMB",
+    "fun": "retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 3.6,
+    "pts": [
+     [
+      6.8,
+      -1.68,
+      1.58
+     ],
+     [
+      6.3,
+      -1.74,
+      1.58
+     ],
+     [
+      5.5,
+      -1.74,
+      1.2
+     ],
+     [
+      5.3,
+      -1.74,
+      1.2
+     ],
+     [
+      5.3,
+      -1.74,
+      2.0
+     ],
+     [
+      4.45,
+      -1.74,
+      2.0
+     ],
+     [
+      4.45,
+      -2.1,
+      2.0
+     ]
+    ]
+   },
+   "F_X_S": {
+    "serv": "COMB",
+    "fun": "cruce suministro",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 6.38,
+    "pts": [
+     [
+      5.32,
+      2.05,
+      1.8
+     ],
+     [
+      5.32,
+      2.05,
+      2.25
+     ],
+     [
+      4.63,
+      2.05,
+      2.26
+     ],
+     [
+      4.63,
+      -2.05,
+      2.26
+     ],
+     [
+      5.32,
+      -2.05,
+      2.25
+     ],
+     [
+      5.32,
+      -2.05,
+      1.8
+     ]
+    ]
+   },
+   "F_X_R": {
+    "serv": "COMB",
+    "fun": "cruce retorno",
+    "DN": 20,
+    "OD": 0.022,
+    "mat": "inox 316L Ø22x2",
+    "L_m": 4.0,
+    "pts": [
+     [
+      4.38,
+      1.74,
+      2.0
+     ],
+     [
+      4.38,
+      1.74,
+      2.26
+     ],
+     [
+      4.38,
+      -1.74,
+      2.26
+     ],
+     [
+      4.38,
+      -1.74,
+      2.0
+     ]
+    ]
+   },
+   "F_T": {
+    "serv": "COMB",
+    "fun": "trasiego",
+    "DN": 25,
+    "OD": 0.028,
+    "mat": "inox 316L Ø28x1,5",
+    "L_m": 1.1,
+    "pts": [
+     [
+      4.43,
+      -1.66,
+      1.3
+     ],
+     [
+      4.43,
+      -1.66,
+      2.2
+     ],
+     [
+      4.63,
+      -1.66,
+      2.2
+     ]
+    ]
+   },
+   "F_LL_E": {
+    "serv": "COMB",
+    "fun": "llenado",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.04,
+    "pts": [
+     [
+      3.5,
+      1.95,
+      2.935
+     ],
+     [
+      3.5,
+      1.95,
+      1.9
+     ]
+    ]
+   },
+   "F_V_E": {
+    "serv": "COMB",
+    "fun": "venteo/rebose",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.27,
+    "pts": [
+     [
+      4.2,
+      1.95,
+      1.9
+     ],
+     [
+      4.2,
+      1.95,
+      3.0
+     ],
+     [
+      4.35,
+      1.95,
+      3.077
+     ]
+    ]
+   },
+   "R_A_E": {
+    "serv": "REFR",
+    "fun": "aspiracion",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "manguera reforzada DI 102 + tubo Al",
+    "L_m": 4.9,
+    "pts": [
+     [
+      6.6,
+      0.33,
+      0.42
+     ],
+     [
+      6.92,
+      0.33,
+      0.42
+     ],
+     [
+      6.92,
+      0.46,
+      0.84
+     ],
+     [
+      6.38,
+      0.46,
+      0.84
+     ],
+     [
+      6.38,
+      0.62,
+      0.84
+     ],
+     [
+      6.38,
+      0.62,
+      0.45
+     ],
+     [
+      9.0,
+      0.62,
+      0.45
+     ],
+     [
+      9.15,
+      0.62,
+      0.85
+     ]
+    ]
+   },
+   "R_D_E": {
+    "serv": "REFR",
+    "fun": "descarga",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "tubo Al Ø114x4 + tramos de manguera",
+    "L_m": 7.28,
+    "pts": [
+     [
+      7.2,
+      0.52,
+      1.95
+     ],
+     [
+      7.2,
+      0.46,
+      2.0
+     ],
+     [
+      5.5,
+      0.46,
+      1.97
+     ],
+     [
+      2.0,
+      0.46,
+      1.9
+     ],
+     [
+      0.0,
+      0.46,
+      1.75
+     ]
+    ]
+   },
+   "R_S_E": {
+    "serv": "REFR",
+    "fun": "sello de eje",
+    "DN": 12,
+    "OD": 0.016,
+    "mat": "cobre-niquel Ø16x1",
+    "L_m": 1.84,
+    "pts": [
+     [
+      7.2,
+      0.8,
+      1.6
+     ],
+     [
+      5.5,
+      1.1,
+      0.95
+     ]
+    ]
+   },
+   "B_D_E": {
+    "serv": "ACHI",
+    "fun": "descarga de BA a la linea de descarga de refrigeracion DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.83,
+    "pts": [
+     [
+      9.3,
+      1.05,
+      1.55
+     ],
+     [
+      9.3,
+      0.46,
+      1.6
+     ],
+     [
+      6.4,
+      0.46,
+      1.65
+     ],
+     [
+      6.4,
+      0.46,
+      1.99
+     ]
+    ]
+   },
+   "F_LL_B": {
+    "serv": "COMB",
+    "fun": "llenado",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.04,
+    "pts": [
+     [
+      3.5,
+      -1.95,
+      2.935
+     ],
+     [
+      3.5,
+      -1.95,
+      1.9
+     ]
+    ]
+   },
+   "F_V_B": {
+    "serv": "COMB",
+    "fun": "venteo/rebose",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x2,5",
+    "L_m": 1.27,
+    "pts": [
+     [
+      4.2,
+      -1.95,
+      1.9
+     ],
+     [
+      4.2,
+      -1.95,
+      3.0
+     ],
+     [
+      4.35,
+      -1.95,
+      3.077
+     ]
+    ]
+   },
+   "R_A_B": {
+    "serv": "REFR",
+    "fun": "aspiracion",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "manguera reforzada DI 102 + tubo Al",
+    "L_m": 4.9,
+    "pts": [
+     [
+      6.6,
+      -0.33,
+      0.42
+     ],
+     [
+      6.92,
+      -0.33,
+      0.42
+     ],
+     [
+      6.92,
+      -0.46,
+      0.84
+     ],
+     [
+      6.38,
+      -0.46,
+      0.84
+     ],
+     [
+      6.38,
+      -0.62,
+      0.84
+     ],
+     [
+      6.38,
+      -0.62,
+      0.45
+     ],
+     [
+      9.0,
+      -0.62,
+      0.45
+     ],
+     [
+      9.15,
+      -0.62,
+      0.85
+     ]
+    ]
+   },
+   "R_D_B": {
+    "serv": "REFR",
+    "fun": "descarga",
+    "DN": 100,
+    "OD": 0.114,
+    "mat": "tubo Al Ø114x4 + tramos de manguera",
+    "L_m": 7.28,
+    "pts": [
+     [
+      7.2,
+      -0.52,
+      1.95
+     ],
+     [
+      7.2,
+      -0.46,
+      2.0
+     ],
+     [
+      5.5,
+      -0.46,
+      1.97
+     ],
+     [
+      2.0,
+      -0.46,
+      1.9
+     ],
+     [
+      0.0,
+      -0.46,
+      1.75
+     ]
+    ]
+   },
+   "R_S_B": {
+    "serv": "REFR",
+    "fun": "sello de eje",
+    "DN": 12,
+    "OD": 0.016,
+    "mat": "cobre-niquel Ø16x1",
+    "L_m": 1.84,
+    "pts": [
+     [
+      7.2,
+      -0.8,
+      1.6
+     ],
+     [
+      5.5,
+      -1.1,
+      0.95
+     ]
+    ]
+   },
+   "B_D_B": {
+    "serv": "ACHI",
+    "fun": "descarga de BA a la linea de descarga de refrigeracion DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.83,
+    "pts": [
+     [
+      9.3,
+      -1.05,
+      1.55
+     ],
+     [
+      9.3,
+      -0.46,
+      1.6
+     ],
+     [
+      6.4,
+      -0.46,
+      1.65
+     ],
+     [
+      6.4,
+      -0.46,
+      1.99
+     ]
+    ]
+   },
+   "E_ESC_E": {
+    "serv": "ESCAPE",
+    "fun": "escape humedo DN250",
+    "DN": 250,
+    "OD": 0.3,
+    "mat": "acero inox 316L fino o silicona reforzada DI 254 (camisa)",
+    "L_m": 7.56,
+    "pts": [
+     [
+      6.5,
+      1.0,
+      2.0685000000000002
+     ],
+     [
+      0.15,
+      1.0,
+      2.0
+     ],
+     [
+      0.15,
+      1.0,
+      2.9
+     ],
+     [
+      0.02,
+      1.0,
+      2.9
+     ],
+     [
+      0.02,
+      1.0,
+      2.72
+     ]
+    ]
+   },
+   "E_ESC_B": {
+    "serv": "ESCAPE",
+    "fun": "escape humedo DN250",
+    "DN": 250,
+    "OD": 0.3,
+    "mat": "acero inox 316L fino o silicona reforzada DI 254 (camisa)",
+    "L_m": 7.56,
+    "pts": [
+     [
+      6.5,
+      -1.0,
+      2.0685000000000002
+     ],
+     [
+      0.15,
+      -1.0,
+      2.0
+     ],
+     [
+      0.15,
+      -1.0,
+      2.9
+     ],
+     [
+      0.02,
+      -1.0,
+      2.9
+     ],
+     [
+      0.02,
+      -1.0,
+      2.72
+     ]
+    ]
+   },
+   "L_B": {
+    "serv": "LUBR",
+    "fun": "trasiego aceite babor",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 3.48,
+    "pts": [
+     [
+      3.18,
+      -0.64,
+      1.3
+     ],
+     [
+      3.18,
+      -0.64,
+      1.62
+     ],
+     [
+      3.5,
+      -0.97,
+      1.62
+     ],
+     [
+      6.2,
+      -0.97,
+      1.62
+     ]
+    ]
+   },
+   "L_X": {
+    "serv": "LUBR",
+    "fun": "cruce aceite a estribor",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 6.26,
+    "pts": [
+     [
+      3.18,
+      -0.64,
+      1.62
+     ],
+     [
+      3.18,
+      -0.64,
+      2.26
+     ],
+     [
+      3.5,
+      -0.64,
+      2.26
+     ],
+     [
+      3.5,
+      1.3,
+      2.26
+     ],
+     [
+      3.5,
+      1.3,
+      1.62
+     ],
+     [
+      4.0,
+      1.3,
+      1.62
+     ],
+     [
+      6.2,
+      0.97,
+      1.62
+     ]
+    ]
+   },
+   "L_TS": {
+    "serv": "LUBR",
+    "fun": "aceite usado a ACEITE_SUCIO (TAC_S)",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 1.22,
+    "pts": [
+     [
+      3.5,
+      0.74,
+      2.26
+     ],
+     [
+      3.5,
+      0.74,
+      1.1
+     ],
+     [
+      3.56,
+      0.74,
+      1.1
+     ]
+    ]
+   },
+   "L_TL": {
+    "serv": "LUBR",
+    "fun": "aceite limpio desde ACEITE_LIMPIO (TAC_L)",
+    "DN": 15,
+    "OD": 0.02,
+    "mat": "inox 316L Ø20x2",
+    "L_m": 0.54,
+    "pts": [
+     [
+      3.56,
+      -0.97,
+      1.1
+     ],
+     [
+      3.45,
+      -0.97,
+      1.1
+     ],
+     [
+      3.45,
+      -0.64,
+      1.1
+     ],
+     [
+      3.35,
+      -0.64,
+      1.1
+     ]
+    ]
+   },
+   "B_COL": {
+    "serv": "ACHI",
+    "fun": "colector de achique DN50",
+    "DN": 50,
+    "OD": 0.057,
+    "mat": "Al 5083 Ø57x3",
+    "L_m": 9.0,
+    "pts": [
+     [
+      0.6,
+      0.0,
+      0.45
+     ],
+     [
+      2.0,
+      0.0,
+      0.45
+     ],
+     [
+      5.5,
+      0.0,
+      0.45
+     ],
+     [
+      9.6,
+      0.0,
+      0.45
+     ]
+    ]
+   },
+   "B_EM": {
+    "serv": "ACHI",
+    "fun": "aspiracion de emergencia E3 DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 0.29,
+    "pts": [
+     [
+      5.75,
+      0.0,
+      0.16
+     ],
+     [
+      5.75,
+      0.0,
+      0.45
+     ]
+    ]
+   },
+   "I_COL_E": {
+    "serv": "INCE",
+    "fun": "colector de incendio DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 12.75,
+    "pts": [
+     [
+      2.3,
+      2.45,
+      2.6
+     ],
+     [
+      13.4,
+      2.45,
+      2.62
+     ],
+     [
+      15.05,
+      2.45,
+      2.72
+     ]
+    ]
+   },
+   "I_BI1": {
+    "serv": "INCE",
+    "fun": "BI1 (E1) -> cubierta estribor DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 3.13,
+    "pts": [
+     [
+      1.95,
+      0.62,
+      1.65
+     ],
+     [
+      1.95,
+      0.62,
+      2.6
+     ],
+     [
+      1.95,
+      2.45,
+      2.6
+     ],
+     [
+      2.3,
+      2.45,
+      2.6
+     ]
+    ]
+   },
+   "I_BI1B": {
+    "serv": "INCE",
+    "fun": "BI1 (E1) -> H3 babor DN65 sobre cubierta",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 2.72,
+    "pts": [
+     [
+      1.95,
+      0.62,
+      2.6
+     ],
+     [
+      1.95,
+      -1.95,
+      2.6
+     ],
+     [
+      1.8,
+      -1.95,
+      2.6
+     ]
+    ]
+   },
+   "I_BI2": {
+    "serv": "INCE",
+    "fun": "BI2 (E5) -> colector de cubierta DN65",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "Al 5083 Ø76x3",
+    "L_m": 2.9,
+    "pts": [
+     [
+      15.05,
+      0.62,
+      1.65
+     ],
+     [
+      15.05,
+      0.62,
+      2.35
+     ],
+     [
+      15.05,
+      2.0,
+      2.35
+     ],
+     [
+      15.05,
+      2.0,
+      2.72
+     ],
+     [
+      15.05,
+      2.45,
+      2.72
+     ]
+    ]
+   },
+   "E_BI1": {
+    "serv": "ESCAPE",
+    "fun": "escape humedo DN40 de BI1",
+    "DN": 40,
+    "OD": 0.048,
+    "mat": "inox 316L Ø48",
+    "L_m": 2.37,
+    "pts": [
+     [
+      1.3,
+      0.58,
+      1.6
+     ],
+     [
+      1.2,
+      0.58,
+      1.8
+     ],
+     [
+      0.4,
+      0.58,
+      1.8
+     ],
+     [
+      0.4,
+      0.58,
+      2.9
+     ],
+     [
+      0.3,
+      0.58,
+      2.9
+     ],
+     [
+      0.3,
+      0.58,
+      2.75
+     ]
+    ]
+   },
+   "E_BI2": {
+    "serv": "ESCAPE",
+    "fun": "escape humedo DN40 de BI2",
+    "DN": 40,
+    "OD": 0.048,
+    "mat": "inox 316L Ø48",
+    "L_m": 1.75,
+    "pts": [
+     [
+      15.35,
+      0.67,
+      1.6
+     ],
+     [
+      15.35,
+      0.67,
+      2.1
+     ],
+     [
+      15.35,
+      0.67,
+      3.1
+     ],
+     [
+      15.25,
+      0.67,
+      3.1
+     ],
+     [
+      15.25,
+      0.67,
+      2.95
+     ]
+    ]
+   },
+   "A_BI1": {
+    "serv": "INCE",
+    "fun": "aspiracion de BI1 DN65 (valvula de fondo)",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "manguera DI 65 + bronce",
+    "L_m": 0.71,
+    "pts": [
+     [
+      1.6,
+      0.4,
+      0.55
+     ],
+     [
+      1.6,
+      0.4,
+      1.05
+     ],
+     [
+      1.45,
+      0.5,
+      1.15
+     ]
+    ]
+   },
+   "A_BI2": {
+    "serv": "INCE",
+    "fun": "aspiracion de BI2 DN65 (valvula de fondo)",
+    "DN": 65,
+    "OD": 0.076,
+    "mat": "manguera DI 65 + bronce",
+    "L_m": 0.52,
+    "pts": [
+     [
+      15.4,
+      0.5,
+      0.65
+     ],
+     [
+      15.4,
+      0.5,
+      1.05
+     ],
+     [
+      15.35,
+      0.55,
+      1.15
+     ]
+    ]
+   }
+  },
+  "descargas_espejo": [
+   {
+    "id": "D1_E",
+    "x": 0.0,
+    "y": 0.46,
+    "z": 1.75,
+    "DN": 100
+   },
+   {
+    "id": "D1_B",
+    "x": 0.0,
+    "y": -0.46,
+    "z": 1.75,
+    "DN": 100
+   }
+  ],
+  "escape": {
+   "descripcion": "escape humedo DN250 (DI 254, OD 0,30) 1 linea por motor; inyeccion 15-20 m3/h de la descarga de refrigeracion; waterlift en E1 (x 0,40-1,20); cuello de ganso con antirretorno y deflector a popa",
+   "y_abs": 1.0,
+   "z_tendido": 2.0,
+   "pendiente": 0.01,
+   "riser_x": 0.15,
+   "boca_z": 2.9,
+   "boca_x": 0.02,
+   "flotacion_averia_max_z": 2.01,
+   "waterlift": {
+    "x0": 0.4,
+    "x1": 1.2,
+    "y_abs": [
+     0.85,
+     1.27
+    ],
+    "z0": 1.7,
+    "z1": 2.12,
+    "D": 0.42,
+    "L": 0.8,
+    "kg_c_u": 83
+   },
+   "contrapresion_kPa_est": {
+    "plena_carga": [
+     2.3,
+     2.8
+    ],
+    "ralenti_rango": [
+     4.9,
+     9.9
+    ],
+    "limite_D16_NV_tipico": 10.0
+   },
+   "masa_kg": {
+    "tubo": 200,
+    "waterlift": 166,
+    "total": 366
+   },
+   "banda_kg": [
+    240,
+    490
+   ],
+   "estado": "propuesta A3 (A3-245/247); ratificar A4; decide Ana la altura de boca; D16 MH: contrapresion y silenciador NV"
+  },
+  "motobombas_incendio": {
+   "BI1": {
+    "caja": [
+     1.3,
+     2.0,
+     0.3,
+     0.75,
+     1.0,
+     1.65
+    ],
+    "kg": 146,
+    "Q_m3h": 25,
+    "p_kPa": 380
+   },
+   "BI2": {
+    "caja": [
+     15.0,
+     15.7,
+     0.45,
+     0.9,
+     1.0,
+     1.65
+    ],
+    "kg": 146,
+    "Q_m3h": 25,
+    "p_kPa": 380
+   },
+   "nota": "motor diesel 7-8 kW refrigerado por agua, tanque 15 L, bateria 12 V 50 Ah propia, escape humedo DN40 con cuello de ganso z >= 2,9, ventilacion 2 x DN150 con coaming; ninguna en E3 (HSC 7.7.5); aisladoras de cubierta en x 7,6 y 12"
+  },
+  "ventilacion_E3": {
+   "criterio": "3 % del combustible como calor a E3 (A4-247 d)",
+   "caudal_m3h": 12580,
+   "entrada_neta_m2": 0.87,
+   "salida_m2": 0.58,
+   "tomas_E3_TOMA_E_B": {
+    "x0": 7.55,
+    "x1": 8.5,
+    "alto": 0.66,
+    "area_m2_c_u": 0.627,
+    "area_neta_m2_c_u": 0.439,
+    "z_inf": 3.55,
+    "nota": "A3-253: 0,95 x 0,66 bruta con persiana ~70 % libre [EST]; antes 0,437 bruta"
+   },
+   "salidas_E3_SALIDA_E_B": {
+    "x": 7.5,
+    "y0": 0.5,
+    "y1": 1.45,
+    "z0": 3.55,
+    "z1": 3.9,
+    "area_m2_c_u": 0.33,
+    "tipo": "bruta (neta ~0,23; total neto 0,46 < 0,58 conservador, pendiente A4/A7)"
+   },
+   "estado": "propuesta A3 (A3-248/253); A7 verifica en C1"
+  },
+  "apice_bucle_R_D_z": 2.0,
+  "valvula_de_fondo_en_linea": {
+   "x0": 6.6,
+   "x1": 6.82,
+   "z0": 0.31,
+   "z1": 0.53
+  },
+  "cambios_vs_A4": "v3 (A3-245...): sin BA3/BAT3/B_O3/I_RIS/VA-1; BI1 en E1 (x 1,30-2,00, y 0,30-0,75) y BI2 en E5 en y 0,45-0,90 (A3 corre 0,15 m: A4 chocaba con PANOL_E5_E); achique electrico 16 m3/h; colector de cubierta BI1-BI2 con aisladoras x 7,6 y 12; escape a |y| 1,00 z 2,00 con waterlift; L_X/F_X_S cruzan POR ENCIMA del escape (no a z <= 1,70); descargas del espejo 2 x DN100; ventilacion de E3 0,87/0,58 m2"
  }
 }

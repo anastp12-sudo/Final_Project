@@ -1,0 +1,89 @@
+== 1. Motobombas BI1/BI2: presion de descarga necesaria (HSC 7.7.5.4: 2 bocas, 25 m3/h; la presion en lanza 250 kPa es criterio de A4 [NV]) ==
+  boquilla Ø14,4 a 250 kPa, Cd 1.0: 12.95 m3/h por chorro ; 2 chorros 25.9 m3/h (A4 12,7 / 25,4)
+  boquilla Ø14,4 a 250 kPa, Cd 0.97: 12.56 m3/h por chorro ; 2 chorros 25.1 m3/h (A4 12,7 / 25,4)
+  boquilla Ø14,4 a 250 kPa, Cd 0.95: 12.30 m3/h por chorro ; 2 chorros 24.6 m3/h (A4 12,7 / 25,4)
+  manguera lisa (eps 0,05 mm)    DI 66 Lc 17 m K 4/2.0: lanza 250 + manguera  44.8 (v 3.11) + colector  20.3 (v 2.06) + elevacion 1,85 m 18.6 + valvula  8.1 = 341.8 kPa
+  manguera lisa (eps 0,05 mm)    DI 66 Lc 17 m K 6/3.0: lanza 250 + manguera  44.8 (v 3.11) + colector  24.7 (v 2.06) + elevacion 1,85 m 18.6 + valvula 12.1 = 350.2 kPa
+  manguera lisa (eps 0,05 mm)    DI 66 Lc 18 m K 4/2.0: lanza 250 + manguera  44.8 (v 3.11) + colector  21.0 (v 2.06) + elevacion 1,85 m 18.6 + valvula  8.1 = 342.5 kPa
+  manguera lisa (eps 0,05 mm)    DI 66 Lc 18 m K 6/3.0: lanza 250 + manguera  44.8 (v 3.11) + colector  25.4 (v 2.06) + elevacion 1,85 m 18.6 + valvula 12.1 = 350.9 kPa
+  manguera lisa (eps 0,05 mm)    DI 70 Lc 17 m K 4/2.0: lanza 250 + manguera  44.8 (v 3.11) + colector  15.5 (v 1.83) + elevacion 1,85 m 18.6 + valvula  8.1 = 337.0 kPa
+  manguera lisa (eps 0,05 mm)    DI 70 Lc 17 m K 6/3.0: lanza 250 + manguera  44.8 (v 3.11) + colector  19.0 (v 1.83) + elevacion 1,85 m 18.6 + valvula 12.1 = 344.5 kPa
+  manguera lisa (eps 0,05 mm)    DI 70 Lc 18 m K 4/2.0: lanza 250 + manguera  44.8 (v 3.11) + colector  16.0 (v 1.83) + elevacion 1,85 m 18.6 + valvula  8.1 = 337.5 kPa
+  manguera lisa (eps 0,05 mm)    DI 70 Lc 18 m K 6/3.0: lanza 250 + manguera  44.8 (v 3.11) + colector  19.5 (v 1.83) + elevacion 1,85 m 18.6 + valvula 12.1 = 345.0 kPa
+  manguera rugosa (eps 0,5 mm)   DI 66 Lc 17 m K 4/2.0: lanza 250 + manguera  82.4 (v 3.11) + colector  20.3 (v 2.06) + elevacion 1,85 m 18.6 + valvula  8.1 = 379.4 kPa
+  manguera rugosa (eps 0,5 mm)   DI 66 Lc 17 m K 6/3.0: lanza 250 + manguera  82.4 (v 3.11) + colector  24.7 (v 2.06) + elevacion 1,85 m 18.6 + valvula 12.1 = 387.8 kPa
+  manguera rugosa (eps 0,5 mm)   DI 66 Lc 18 m K 4/2.0: lanza 250 + manguera  82.4 (v 3.11) + colector  21.0 (v 2.06) + elevacion 1,85 m 18.6 + valvula  8.1 = 380.1 kPa
+  manguera rugosa (eps 0,5 mm)   DI 66 Lc 18 m K 6/3.0: lanza 250 + manguera  82.4 (v 3.11) + colector  25.4 (v 2.06) + elevacion 1,85 m 18.6 + valvula 12.1 = 388.5 kPa
+  manguera rugosa (eps 0,5 mm)   DI 70 Lc 17 m K 4/2.0: lanza 250 + manguera  82.4 (v 3.11) + colector  15.5 (v 1.83) + elevacion 1,85 m 18.6 + valvula  8.1 = 374.6 kPa
+  manguera rugosa (eps 0,5 mm)   DI 70 Lc 17 m K 6/3.0: lanza 250 + manguera  82.4 (v 3.11) + colector  19.0 (v 1.83) + elevacion 1,85 m 18.6 + valvula 12.1 = 382.1 kPa
+  manguera rugosa (eps 0,5 mm)   DI 70 Lc 18 m K 4/2.0: lanza 250 + manguera  82.4 (v 3.11) + colector  16.0 (v 1.83) + elevacion 1,85 m 18.6 + valvula  8.1 = 375.1 kPa
+  manguera rugosa (eps 0,5 mm)   DI 70 Lc 18 m K 6/3.0: lanza 250 + manguera  82.4 (v 3.11) + colector  19.5 (v 1.83) + elevacion 1,85 m 18.6 + valvula 12.1 = 382.6 kPa
+  RANGO de presion necesaria: 337 - 389 kPa (A4 362-366; A3 355-360) ; 380 kPa especificado: margen -2.2 % sobre el maximo, +12.8 % sobre el minimo
+  sensibilidad a la presion en lanza 200 kPa (Q 22.7 m3/h): total ~ 279 kPa [solo orden: la HSC no fija 250 kPa en lanza]
+  sensibilidad a la presion en lanza 250 kPa (Q 25.4 m3/h): total ~ 342 kPa [solo orden: la HSC no fija 250 kPa en lanza]
+  sensibilidad a la presion en lanza 300 kPa (Q 27.8 m3/h): total ~ 405 kPa [solo orden: la HSC no fija 250 kPa en lanza]
+  potencia hidraulica 25 m3/h x 380 kPa = 2639 W ; eje (eta 0.55) = 4.80 kW ; motor 7-8 kW: reserva 39 % [EST]
+  potencia hidraulica 25 m3/h x 380 kPa = 2639 W ; eje (eta 0.5) = 5.28 kW ; motor 7-8 kW: reserva 26 % [EST]
+  potencia hidraulica 25 m3/h x 380 kPa = 2639 W ; eje (eta 0.45) = 5.86 kW ; motor 7-8 kW: reserva 13 % [EST]
+  tanque 15 L a 1,7 L/h: 8.8 h ; consumo a 270 g/kWh y eje 5,3 kW = 1.70 L/h
+
+== 2. Ventilacion de E3 (criterio 3 % del combustible como calor a E3; dT 20 K [REF]) ==
+  energia del combustible por motor al MCR: 139.4 L/h x 0,85 x 42 700 kJ/kg / 3600 = 1405 kW (A4 1 405)
+  2 %: calor 56 kW -> 8380 m3/h (dT 20 K) ; entrada neta a 4 m/s 0.582 m2 ; salida a 6 m/s 0.388 m2
+  3 %: calor 84 kW -> 12571 m3/h (dT 20 K) ; entrada neta a 4 m/s 0.873 m2 ; salida a 6 m/s 0.582 m2
+  4 %: calor 112 kW -> 16761 m3/h (dT 20 K) ; entrada neta a 4 m/s 1.164 m2 ; salida a 6 m/s 0.776 m2
+  5 %: calor 141 kW -> 20951 m3/h (dT 20 K) ; entrada neta a 4 m/s 1.455 m2 ; salida a 6 m/s 0.970 m2
+  3 % con dT 12 K: 20951 m3/h ; entrada 4 m/s 1.45 m2   [dT admisible local sobre exterior: NV]
+  3 % con dT 15 K: 16761 m3/h ; entrada 4 m/s 1.16 m2   [dT admisible local sobre exterior: NV]
+  3 % con dT 20 K: 12571 m3/h ; entrada 4 m/s 0.87 m2   [dT admisible local sobre exterior: NV]
+  3 % con dT 25 K: 10057 m3/h ; entrada 4 m/s 0.70 m2   [dT admisible local sobre exterior: NV]
+  aire de combustion 2 motores (A4 2 755 m3/h c/u, 6,0 kg/s/MW x P): 5510 m3/h = 44 % del caudal total (sale por el escape: la salida minima fisica es el resto)
+  area libre 100 % : toma 2 x 0.627 = 1.254 bruta -> 1.254 neta -> 2.78 m/s (4,0 de criterio ; req. 0,87) CUMPLE | salida 2 x 0.33 = 0.66 bruta -> 0.660 neta -> 5.29 m/s (6,0 ; req. 0,58) CUMPLE ; minimo fisico (sin aire de combustion) 0.33 m2
+  area libre 70 % : toma 2 x 0.627 = 1.254 bruta -> 0.878 neta -> 3.98 m/s (4,0 de criterio ; req. 0,87) CUMPLE | salida 2 x 0.33 = 0.66 bruta -> 0.462 neta -> 7.56 m/s (6,0 ; req. 0,58) NO ; minimo fisico (sin aire de combustion) 0.33 m2
+  area libre 60 % : toma 2 x 0.627 = 1.254 bruta -> 0.752 neta -> 4.64 m/s (4,0 de criterio ; req. 0,87) NO | salida 2 x 0.33 = 0.66 bruta -> 0.396 neta -> 8.82 m/s (6,0 ; req. 0,58) NO ; minimo fisico (sin aire de combustion) 0.33 m2
+  area libre 50 % : toma 2 x 0.627 = 1.254 bruta -> 0.627 neta -> 5.57 m/s (4,0 de criterio ; req. 0,87) NO | salida 2 x 0.33 = 0.66 bruta -> 0.330 neta -> 10.58 m/s (6,0 ; req. 0,58) NO ; minimo fisico (sin aire de combustion) 0.33 m2
+  con A3 'antes' (0,437 c/u): bruta 0,874 -> neta 70 % = 0.612 m2 -> 5.71 m/s
+  opcion A3 salida z 3,55-3,99: 0,418 bruta c/u -> neta 70 % 0.585 m2 ; v 5.97 m/s (>= 0,58: CUMPLE)
+  salida bruta necesaria para 0,58 neta con 70 %: 0.829 m2 total = 0.414 m2 c/u (A3 0,33 y opcion 0,418)
+
+== 3. Escape humedo aislado DN250 (DI 254 + 20 mm aislacion + camisa: OD 0,30): temperatura de superficie y calentamiento de tuberias a 0,03-0,05 m ==
+  NORMAL gas+agua 90 C, ambiente E2 40 C, eps camisa 0.3: superficie 53.3 C ; perdida 71 W/m ; R_ins 0.52 R_ext 0.19 (h conv 3.4 + rad 2.2) (A4 54-61 C ; 59-72 W/m)
+  NORMAL gas+agua 90 C, ambiente E2 50 C, eps camisa 0.3: superficie 60.9 C ; perdida 57 W/m ; R_ins 0.51 R_ext 0.19 (h conv 3.2 + rad 2.4) (A4 54-61 C ; 59-72 W/m)
+  NORMAL gas+agua 90 C, ambiente E2 40 C, eps camisa 0.9: superficie 48.8 C ; perdida 79 W/m ; R_ins 0.52 R_ext 0.11 (h conv 3.0 + rad 6.5) (A4 54-61 C ; 59-72 W/m)
+  NORMAL gas+agua 90 C, ambiente E2 50 C, eps camisa 0.9: superficie 56.9 C ; perdida 64 W/m ; R_ins 0.52 R_ext 0.11 (h conv 2.8 + rad 7.1) (A4 54-61 C ; 59-72 W/m)
+  FALLA de inyeccion (gas seco 500 C [NV]), ambiente 50 C, eps 0.3: superficie 183 C ; 1287 W/m (A4 186 C) ; limite de superficie tipico 220 C [NV, no esta en fuentes/]
+  FALLA de inyeccion (gas seco 500 C [NV]), ambiente 50 C, eps 0.9: superficie 142 C ; 1395 W/m (A4 186 C) ; limite de superficie tipico 220 C [NV, no esta en fuentes/]
+  FALLA con k de aislacion x 1.5 (sensibilidad): superficie 169 C
+  FALLA con k de aislacion x 2.0 (sensibilidad): superficie 191 C
+  tubo Ø22 INOX quieto a 30 mm de superficie normal (61 C): F 0.29 ; T pared 51.2 C (+1.2 K s/ambiente 50 C ; solo radiacion + conveccion natural, aire ambiente no calentado) (A4: +3,4 / +49,7 K a 30 mm con aire local calentado)
+  tubo Ø22 INOX quieto a 50 mm de superficie normal (61 C): F 0.25 ; T pared 51.1 C (+1.1 K s/ambiente 50 C ; solo radiacion + conveccion natural, aire ambiente no calentado) (A4: +3,4 / +49,7 K a 30 mm con aire local calentado)
+  tubo Ø22 INOX quieto a 30 mm de superficie falla (186 C): F 0.29 ; T pared 70.6 C (+20.6 K s/ambiente 50 C ; solo radiacion + conveccion natural, aire ambiente no calentado) (A4: +3,4 / +49,7 K a 30 mm con aire local calentado)
+  tubo Ø22 INOX quieto a 50 mm de superficie falla (186 C): F 0.25 ; T pared 68.5 C (+18.5 K s/ambiente 50 C ; solo radiacion + conveccion natural, aire ambiente no calentado) (A4: +3,4 / +49,7 K a 30 mm con aire local calentado)
+  flujo de combustible 600 L/h x 2000 J/kgK x 0,85: sube < 0,01 K por metro de cruce (A4) -> verificado orden de magnitud: potencia absorbida <= 2 W/m / (140 g/s x 2000) = 7.1e-03 K/m
+  punto de inflamacion del gasoil > 60 C [HSC 7.5.6 >= 35 C: dato A4 'V-local' reportado] ; autoignicion 225-250 C [NV] ; superficie normal 54-61 C: es un gotero SOBRE el escape (los cruces van por ENCIMA): condicion A4-249 (tramos continuos, camisa estanca) es la que cuenta.
+
+== 4. Contrapresion del escape humedo DN250 con waterlift (plena carga y ralenti) [EST +-40 %; ficha D16 NV] ==
+  gas+aire a 90 C: rho 0.973 kg/m3 ; 0.966 m3/s (A4 1,06 con vapor/spray) ; v 19.1 m/s en DI 254 ; q = 177 Pa
+  gas seco               f 0.0176 (L 7,56 m): fric 92 Pa + accesorios (K accesorios 3,4) 601 + waterlift K 2.1 371 = 1.06 kPa (monofasico)
+  gas seco               f 0.0176 (L 7,56 m): fric 92 Pa + accesorios (K accesorios 3,4) 601 + waterlift K 3.0 530 = 1.22 kPa (monofasico)
+  gas seco               f 0.0176 (L 7,56 m): fric 92 Pa + accesorios (K accesorios 5,0) 884 + waterlift K 2.1 371 = 1.35 kPa (monofasico)
+  gas seco               f 0.0176 (L 7,56 m): fric 92 Pa + accesorios (K accesorios 5,0) 884 + waterlift K 3.0 530 = 1.51 kPa (monofasico)
+  con vapor/spray (A4)   f 0.0174 (L 7,56 m): fric 111 Pa + accesorios (K accesorios 3,4) 724 + waterlift K 2.1 447 = 1.28 kPa (monofasico)
+  con vapor/spray (A4)   f 0.0174 (L 7,56 m): fric 111 Pa + accesorios (K accesorios 3,4) 724 + waterlift K 3.0 639 = 1.47 kPa (monofasico)
+  con vapor/spray (A4)   f 0.0174 (L 7,56 m): fric 111 Pa + accesorios (K accesorios 5,0) 1065 + waterlift K 2.1 447 = 1.62 kPa (monofasico)
+  con vapor/spray (A4)   f 0.0174 (L 7,56 m): fric 111 Pa + accesorios (K accesorios 5,0) 1065 + waterlift K 3.0 639 = 1.81 kPa (monofasico)
+  flujo bifasico (gas + 15-20 m3/h de agua inyectada): factor 1,5-2,5 sobre el monofasico (Lockhart-Martinelli, orden de magnitud) -> plena carga ~1,7-6 kPa ; A4 2,4-2,7 / A3 2,3-2,8 caen dentro del rango [EST]
+  RALENTI: columna de agua del riser desde el eje del waterlift (1.91) hasta la boca (2.9) al 50 % de llenado: 0.49 m = 5.0 kPa (agua de mar 1025) / 4.9 (agua dulce) ; A4 4,8-9,6 ; A3 4,9-9,9
+  RALENTI: columna de agua del riser desde el eje del waterlift (1.91) hasta la boca (2.9) al 100 % de llenado: 0.99 m = 10.0 kPa (agua de mar 1025) / 9.7 (agua dulce) ; A4 4,8-9,6 ; A3 4,9-9,9
+  volumen de reflujo del riser DN250 (z 1.91 -> 2,90): 50 L ; waterlift 111 L con 45 L de agua normal (41 %): volumen libre 66 L ; reflujo + agua normal = 96 L -> cabe (15 L de holgura) [EST: solo el riser; el tubo horizontal drena hacia popa por la pendiente 0,01]
+  waterlift: V = pi/4 x 0,42^2 x 0,80 = 110.8 L ; chapa 38 kg: area 1.6 m2 con e 3 mm / e 2 mm 2.4 m2 (Ø420x800 con tapas = 1.33 m2 -> e 3.6 mm inox/acero; si aluminio 2,7: 10.6 mm)
+
+== 5. Cruces de tuberias por encima del escape (z 2,26) y cielo: holguras (geometria de c5_rutas/c5_modelo como DATO; cielo = zd(x) - 0,15 [convencion A3]) ==
+  L_X x 3,18 (y -0,64..: sobre y 1,00 a x 3,5): escape eje 2.0361 tope 2.1861 ; caño z 2.26 r 10 mm -> al escape   63.9 mm ; al cielo (zd 2.485 -0,15 = 2.335)   65.2 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.350 m
+  L_X x 3,18                                  : escape eje 2.0327 tope 2.1827 ; caño z 2.26 r 10 mm -> al escape   67.3 mm ; al cielo (zd 2.490 -0,15 = 2.340)   69.7 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.350 m
+  L_TS x 3,50 y 0,74                          : escape eje 2.0361 tope 2.1861 ; caño z 2.26 r 10 mm -> al escape   63.9 mm ; al cielo (zd 2.485 -0,15 = 2.335)   65.2 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.350 m
+  F_X_S x 4,63                                : escape eje 2.0483 tope 2.1983 ; caño z 2.26 r 11 mm -> al escape   50.7 mm ; al cielo (zd 2.473 -0,15 = 2.323)   51.8 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.349 m
+  F_X_S x 5,32 (y 2,05: no cruza el escape)   : escape eje 2.0558 tope 2.2058 ; caño z 2.25 r 11 mm -> al escape   33.2 mm ; al cielo (zd 2.468 -0,15 = 2.318)   56.8 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.339 m
+  F_X_R x 4,38                                : escape eje 2.0456 tope 2.1956 ; caño z 2.26 r 11 mm -> al escape   53.4 mm ; al cielo (zd 2.475 -0,15 = 2.325)   54.0 mm ; altura libre bajo el caño sobre piso E2 0,90: 1.349 m
+  L_TS bajada a y 0,74: borde del escape aislado a y 0,85: holgura horizontal 100 mm ; L_X baja a y 1,30 (borde del escape 1,15): 140 mm
+  rango para holgura 0,030-0,050: >= 0,05 m en los 4 cruces (A3-253: 0,051-0,067)

@@ -13,15 +13,12 @@ RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 SRC = os.path.join(RAIZ, 'calculos', 'agente3', 'salida_c5'); OUT = os.path.join(RAIZ, 'entregables', 'C5', 'planos')
 os.makedirs(OUT, exist_ok=True)
 NOTA = {
- 'C5_01_combustible': 'Simbologia ISO 10628-2/14617 simplificada [NV: simbologia de catedra no disponible]. Fichas D16 MH (caudal de alimentacion/retorno, depresion maxima) y valvulas de cierre rapido [NV]. Ord. 1/20, 3/05, 8/99, MARPOL y ABS HSC Parte 4 [NV]. Sin tanque diario (decision A3-232/A4 propuesta; Ana decide).',
- 'C5_02_refrigeracion': 'Calor cedido 375 kW por motor [EST +-25 %]; ficha D16 MH / ZF 2050 A [NV]. Escape humedo DN250: altura de boca y silenciador los decide la alumna; observacion abierta de acceso bajo el escape (A3-243). Rotulos reposicionados por A5 (sin cambio de contenido).',
- 'C5_03_lubricacion': 'Volumenes de carter 50 + 8 L y ZF 20 L [EST; fichas NV]. Descarga de aceite usado a tierra (MARPOL Anexo I [NV]). Simbologia de catedra [NV].',
- 'C5_04_achique_lastre_incendio': 'BA3 25 m3/h con banco dedicado: OPCION A DECIDIR POR LA ALUMNA (alternativas: motobomba diesel; baterias de arranque). Colector de incendio en cubierta: decide la alumna. PTO de BA1/BA2 [NV]. Ord. 1/20, 3/05 (incendio), 8/99 (inundacion), MARPOL, ABS HSC Parte 4 [NV]. Rotulos reposicionados por A5.'}
-# reposicionado de rotulos superpuestos: (prefijo del texto, capa o None) -> nueva posicion (x, y) en unidades de dibujo (mm de lamina)
-MOVER = {
- 'C5_02_refrigeracion': {'espejo: 3 pasacascos': (700, 14300), '(2 DN100 + 1 DN65 BA3)': (700, 14170), 'caja de mar x 6,10': (9300, 20300), 'VF EN LINEA': (9300, 20170)},
- 'C5_04_achique_lastre_incendio': {'colector de incendio DN65 sobre cubierta, y 2,45': (4300, 12900), 'CAN-2: puerta': (16105, 14100), '(umbral 0,484': (16105, 13960), 'CO2 (C4): cofre': (10500, 12650), 'CAN-3: subida': (14100, 15500), 'CAN-1: canaleta': (8370, 12400), '(banda de embarco': (8370, 12270)},
-}
+ 'C5_01_combustible': 'Simbologia ISO 10628-2/14617 simplificada [NV: simbologia de catedra no disponible]. Fichas D16 MH (caudal de alimentacion/retorno, depresion maxima) y valvulas de cierre rapido [NV]. Ord. 1/20, 3/05, 8/99, MARPOL y ABS HSC Parte 4 [NV]. Sin tanque diario (A3-232/A4-224). Cruces L_X/F_X sobre el escape a z 2,26 (A3-253).',
+ 'C5_02_refrigeracion': 'Calor cedido 375 kW por motor [EST +-25 %]; ficha D16 MH / ZF 2050 A [NV]. Escape humedo DN250 a |y| 1,00 z 2,00 con silenciador waterlift en E1 y boca z 2,90; contrapresion a ralenti 4,8-9,6 kPa sin margen demostrado (ficha D16 [NV]). Altura de boca: decide la alumna. Descargas del espejo: 2 x DN100. Alarma TSH/FSL en el codo mezclador.',
+ 'C5_03_lubricacion': 'Volumenes de carter 50 + 8 L y ZF 20 L [EST; fichas NV]. Descarga de aceite usado a tierra (MARPOL Anexo I [NV]). L_X cruza sobre el escape a z 2,26 sin juntas. Simbologia de catedra [NV].',
+ 'C5_04_achique_lastre_incendio': 'Cierre C5 v3.1 (opcion convencional pedida por la alumna): incendio con 2 motobombas diesel autonomas BI1 (E1) y BI2 (E5), 25 m3/h a 380 kPa [EST; fichas NV]; achique con 2 bombas electricas 24 V de 16 m3/h sin toma de fuerza; colector de cubierta con 2 valvulas aisladoras (x 7,6 y 12). Ord. 1/20, 3/05 (incendio), 8/99 (inundacion), MARPOL, ABS HSC Parte 4 [NV].'}
+# reposicionado de rotulos superpuestos: (prefijo del texto) -> nueva posicion (x, y) en unidades de dibujo (mm de lamina); v3.1: A3 ya reviso los rotulos, se mueve solo lo que se detecte superpuesto
+MOVER = {}
 def _mover(ms, base):
     n = 0
     for e in ms.query('TEXT'):

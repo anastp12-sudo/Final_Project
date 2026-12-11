@@ -1,0 +1,22 @@
+== C5 ronda 3 (A4): escape humedo convencional (waterlift) y acceso en E2 ==
+  Gas por motor 0.936 kg/s (c5_r2_03) a 90 C tras el mezclador: 1.06 m3/s.
+  Waterlift por linea: cuerpo 420 x 800 mm = 111 L; chapa inox 3 mm (+20 %) 38 kg; agua retenida 40 % = 45 kg -> 83 kg/linea ; 2 lineas 167 kg [EST +-35 %].
+  Perdida del silenciador ~ K 3 x q (q 212 Pa en DN250) = 0.6 kPa a plena carga [EST +-40 %]. Contrapresion a plena carga: tubo y accesorios 1,8-2,1 kPa (A3-243/A4-240) + silenciador 0.6 = 2.4-2.7 kPa (< 10 kPa tipico [NV]).
+  A ralenti (CORRECCION C5-61): la friccion con 1/10 del caudal es despreciable; manda la columna de agua del riser (0,95 m): 4.8 kPa al 50 % de llenado (supuesto) y cota fisica 9.6 kPa con el riser lleno -> RANGO 4,8 a 9,5 kPa (A3-243 tiene razon; el 6,7 de A4-240 sumaba una friccion inexistente). El limite tipico 10 kPa [NV] no deja margen demostrado a ralenti: se confirma con la guia del D16 (pedido A2); el waterlift ayuda porque vacia la columna al parar y evita el reflujo.
+
+-- 2. Ruta del escape: se baja a |y| 1,00 (sobre BAT/TAB) para liberar el pasillo BAT-TF; silenciador en E1 --
+  [ruta A3 (pasillo)] |y| 1.40 z 1.95 E: equipos {'ME_E': -0.03}; cielo 0.142; casco 1.11; tuberias 0.041 (F_X_S); ocupa 30 cm del pasillo BAT-TF (0,72 m)
+  [ruta A3 (pasillo)] |y| 1.40 z 1.95 B: equipos {'ME_B': -0.03}; cielo 0.142; casco 1.11; tuberias 0.041 (F_X_S); ocupa 30 cm del pasillo BAT-TF (0,72 m)
+  [bajada] |y| 1.00 z 2.05 E: equipos {'ME_E': -0.03}; cielo 0.042; casco 1.53; tuberias -0.128 (L_X); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+  [bajada] |y| 1.00 z 2.05 B: equipos {'ME_B': -0.03}; cielo 0.042; casco 1.53; tuberias -0.059 (F_X_S); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+  [bajada] |y| 1.00 z 2.00 E: equipos {'ME_E': -0.03}; cielo 0.092; casco 1.52; tuberias -0.129 (L_X); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+  [bajada] |y| 1.00 z 2.00 B: equipos {'ME_B': -0.03}; cielo 0.092; casco 1.52; tuberias -0.009 (F_X_S); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+  [bajada con L_X/F_X reencaminadas por debajo (z <= 1,70)] |y| 1.00 z 2.00 E: equipos {'ME_E': -0.03}; cielo 0.092; casco 1.52; tuberias 0.034 (F_X_R); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+  [bajada con L_X/F_X reencaminadas por debajo (z <= 1,70)] |y| 1.00 z 2.00 B: equipos {'ME_B': -0.03}; cielo 0.092; casco 1.52; tuberias 0.034 (F_X_R); ocupa 0 cm del pasillo BAT-TF (0,72 m)
+
+-- 3. Silenciador waterlift en E1 (x 0,40-1,20, |y| 1,00 +-0,21, z 1,70-2,12) --
+  E: cielo local 2.38, holgura al cielo 0.263 m; cajas a < 0,15 m: [('SERVO_E', 0.1)]
+  B: cielo local 2.38, holgura al cielo 0.263 m; cajas a < 0,15 m: [('SERVO_B', 0.1)]
+
+-- 4. Acceso en E2 bajo/junto al escape --
+  Con el tubo a |y| 1,00 z 2,05 (generatriz inferior z 1,90, 0,10 m sobre TAB tope 1,80 y 0,50 m sobre BAT tope 1,40), el pasillo BAT-TF (|y| 1,15-1,87; 0,72 m) queda LIBRE hasta el cielo: los puntos de trabajo (3,8; +-1,55) de las bocas de hombre de TF y los prefiltros (|y| 1,93-2,27) no quedan bajo el tubo. La altura util de E2 vuelve a la de siempre (piso 0,90 a cielo ~2,2-2,4 = 1,3-1,5 m), sin el "a gatas" de 0,90 m. El escape pasa sobre la baranda de baterias y el TAB (a 0,10 m: aislacion y escudo termico en el tramo, practica).
