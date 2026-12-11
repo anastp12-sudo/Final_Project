@@ -107,8 +107,8 @@ piso = 0.90
 for nm, x in (('L_X (x 3,50)', 3.50), ('F_X_S (x 4,63)', 4.63)):
     z_esc_sup = ezz(x)+0.15
     P(f'  {nm}: tope del escape z {z_esc_sup:.3f}; piso de E2 z {piso}; cielo z {M.z_bajo_cubierta(x):.3f}. A4 (z 1,70): altura libre bajo el caño sobre el piso {1.70-0.011-piso:.2f} m (el cruce atraviesa TODO el ancho de E2 incluido el pasillo de crujia |y| < 0,45 por el que pasan R6d: pie de ESC_AUX (5,1; 0) -> TAB (2,75), CO2, TAC_S, ESC_AUX2): NO transitable ni agachado (el cielo de E2 deja 1,43 m sobre el piso) -> la ruta de servicio quedaria cortada.')
-    zc = z_esc_sup + 0.03 + 0.011
-    P(f'     A3 propone cruzar POR ENCIMA del escape: z {zc:.3f} (holgura {zc-0.011-z_esc_sup:.3f} m al escape aislado, {M.z_bajo_cubierta(x)-(zc+0.011):.3f} m al cielo); altura libre bajo el caño {zc-0.011-piso:.2f} m (= v2: 1,28; mismo pasillo que en v2).')
+    zc = 2.26
+    P(f'     A3-253: cruce POR ENCIMA del escape a z {zc:.2f} (tramo continuo sin juntas sobre la camisa estanca): holgura {zc-0.011-z_esc_sup:.3f} m al escape aislado (>= 0,05), {M.z_bajo_cubierta(x)-(zc+0.011):.3f} m al cielo (>= 0,05); altura libre bajo el caño {zc-0.011-piso:.2f} m (pasillo de E2 sin cambio; v2/v3.0: z 2,23-2,24, 0,03 al escape). F_X_S sube a z 2,25 en x 5,32 (cielo 0,052; a 2,26 daba 0,047 < 0,05).')
 P(f'  L_X vertical a |y| 0,97 (v2) estaba DENTRO de la huella del escape (|y| 0,85-1,15): v3 baja a |y| 1,30 (0,15 m del escape) y pasa por debajo del escape a z 1,62 (generatriz sup. 1,63 vs inf. del escape {ezz(4.5)-0.15:.2f}: {ezz(4.5)-0.15-1.63:.2f} m). L_TS (aceite usado) baja a |y| 0,74.')
 # 3c. E1: BI1, servo, ESC_POP, waterlift
 P('\n  -- E1: BI1 y accesos --')
@@ -133,7 +133,7 @@ for pc in (0.02, 0.03):
     P(f'  {pc*100:.0f} %: calor a E3 {2*pc*Ef:.0f} kW (2 motores) -> {Q:.0f} m3/h (dT 20 K, rho 1,2); entrada a 4 m/s {Q/3600/4:.2f} m2; salida a 6 m/s {Q/3600/6:.2f} m2')
 Q3 = 2*0.03*Ef/(1.2*1.005*20.0)*3600
 P(f'  Aire de combustion 2 motores 5 510 m3/h [A4]: sale por el escape, no por la salida de aire: salida minima {(Q3-5510)/3600/6:.2f} m2; se adopta 0,58 m2 (A4, conservador +77 %) [REF].')
-P('  C1 vigente (A3-134): 2 tomas E3_TOMA 0,397 m2 libres c/u = 0,794 m2 < 0,87 -> insuficiente (-9 %); salida de aire: FALTA. A3: tomas ampliadas a x 7,55-8,50 x 0,46 m = 0,437 m2 c/u (0,874 m2); SALIDA: 2 rejillas en la cara de popa de la casilla (x 7,50, |y| 0,50-1,45, z 3,55-3,90 = 0,95 x 0,35 = 0,33 m2 c/u, 0,66 m2 >= 0,58), umbral 1,10 m sobre la cubierta; descarga a popa sobre la cubierta de trabajo. A7 verifica en C1 (K8: abertura clase N, phi de inundacion > 84 gr como las tomas).')
+P('  C1 vigente (A3-134): 2 tomas E3_TOMA 0,397 m2 libres c/u = 0,794 m2 < 0,87 -> insuficiente (-9 %); salida de aire: FALTA. A3: tomas A3-248 x 7,55-8,50 x 0,46 m = 0,437 m2 BRUTOS c/u (0,874 m2 brutos) -> A3-253: BRUTAS con persiana (area libre ~70 % [EST; ficha NV]): subidas a x 7,55-8,50 x 0,66 m (z 3,55-4,21) = 0,627 m2 brutos = 0,439 m2 netos c/u (0,878 >= 0,87); SALIDA: 2 rejillas en la cara de popa de la casilla (x 7,50, |y| 0,50-1,45, z 3,55-3,90 = 0,95 x 0,35 = 0,33 m2 c/u, 0,66 m2 >= 0,58), umbral 1,10 m sobre la cubierta; descarga a popa sobre la cubierta de trabajo. A7 verifica en C1 (K8: abertura clase N, phi de inundacion > 84 gr como las tomas).')
 
 # ---------------------------------------------------------------- 5. PESOS
 P('\n-- 5. NETO DE PESOS CANONICO v3 (A4-248) --')

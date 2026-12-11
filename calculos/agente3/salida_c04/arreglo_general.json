@@ -1150,14 +1150,11 @@
   }
  },
  "evacuacion": {
-  "metodo": "c06_circulacion.py run_evac [EST] (A* real; cabina 11 personas + 2 durmientes + cocinero + usuario del toilette + maquinista; A3-109)",
-  "limite_s": 180.0,
+  "metodo": "c04_evacuacion.py [EST]",
   "escenarios": {
    "central": {
-    "t_max_s": 125.4,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 69.7,
-    "margen_s": 54.6,
+    "t_max_s": 71.7,
+    "margen_s": 108.3,
     "cumple": true,
     "t_reac": 10.0,
     "t_chaleco": 30.0,
@@ -1172,10 +1169,8 @@
     "bloqueo": null
    },
    "pesimista": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
+    "t_max_s": 124.7,
+    "margen_s": 55.3,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1190,10 +1185,8 @@
     "bloqueo": null
    },
    "pesim_bloqueo_babor": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
+    "t_max_s": 124.7,
+    "margen_s": 55.3,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1208,10 +1201,8 @@
     "bloqueo": "S_LAT_B"
    },
    "pesim_bloqueo_popa": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 122.6,
-    "margen_s": 5.1,
+    "t_max_s": 124.8,
+    "margen_s": 55.2,
     "cumple": true,
     "t_reac": 15.0,
     "t_chaleco": 60.0,
@@ -1224,28 +1215,9 @@
     "t_bajar": 4.0,
     "t_tapa": 10.0,
     "bloqueo": "S_POP"
-   },
-   "pesim_bloqueo_lat_E": {
-    "t_max_s": 174.9,
-    "persona_critica": "CU_E",
-    "t_max_solo_cabina_s": 121.9,
-    "margen_s": 5.1,
-    "cumple": true,
-    "t_reac": 15.0,
-    "t_chaleco": 60.0,
-    "v_cab": 0.7,
-    "v_cub": 0.6,
-    "Fs": 1.0,
-    "t_umbral": 3.0,
-    "t_ventana": 10.0,
-    "t_pos": 10.0,
-    "t_bajar": 4.0,
-    "t_tapa": 10.0,
-    "bloqueo": "S_LAT_E"
    }
   },
-  "supuestos": "durmientes t_reac +60 s; bajada de cucheta 2/4 s y tapa de ESC_EMERG 5/10 s (central/pesimista); escala vertical 0,3 m/s; sin cola de cabina en ESC_EMERG (de a uno)",
-  "detalle_csv": "salida_c04/circulacion_c06_evac.csv"
+  "detalle_csv": "salida_c04/evacuacion_c04.csv"
  },
  "nuevos_items_para_A4": [
   {
@@ -4524,7 +4496,7 @@
     "DN": 20,
     "OD": 0.022,
     "mat": "inox 316L Ø22x2",
-    "L_m": 6.36,
+    "L_m": 6.38,
     "pts": [
      [
       5.32,
@@ -4534,22 +4506,22 @@
      [
       5.32,
       2.05,
-      2.24
+      2.25
      ],
      [
       4.63,
       2.05,
-      2.24
+      2.26
      ],
      [
       4.63,
       -2.05,
-      2.24
+      2.26
      ],
      [
       5.32,
       -2.05,
-      2.24
+      2.25
      ],
      [
       5.32,
@@ -4564,7 +4536,7 @@
     "DN": 20,
     "OD": 0.022,
     "mat": "inox 316L Ø22x2",
-    "L_m": 3.96,
+    "L_m": 4.0,
     "pts": [
      [
       4.38,
@@ -4574,12 +4546,12 @@
      [
       4.38,
       1.74,
-      2.24
+      2.26
      ],
      [
       4.38,
       -1.74,
-      2.24
+      2.26
      ],
      [
       4.38,
@@ -5079,7 +5051,7 @@
     "DN": 15,
     "OD": 0.02,
     "mat": "inox 316L Ø20x2",
-    "L_m": 6.2,
+    "L_m": 6.26,
     "pts": [
      [
       3.18,
@@ -5089,17 +5061,17 @@
      [
       3.18,
       -0.64,
-      2.23
+      2.26
      ],
      [
       3.5,
       -0.64,
-      2.23
+      2.26
      ],
      [
       3.5,
       1.3,
-      2.23
+      2.26
      ],
      [
       3.5,
@@ -5124,12 +5096,12 @@
     "DN": 15,
     "OD": 0.02,
     "mat": "inox 316L Ø20x2",
-    "L_m": 1.19,
+    "L_m": 1.22,
     "pts": [
      [
       3.5,
       0.74,
-      2.23
+      2.26
      ],
      [
       3.5,
@@ -5561,9 +5533,11 @@
    "tomas_E3_TOMA_E_B": {
     "x0": 7.55,
     "x1": 8.5,
-    "alto": 0.46,
-    "area_m2_c_u": 0.437,
-    "z_inf": 3.55
+    "alto": 0.66,
+    "area_m2_c_u": 0.627,
+    "area_neta_m2_c_u": 0.439,
+    "z_inf": 3.55,
+    "nota": "A3-253: 0,95 x 0,66 bruta con persiana ~70 % libre [EST]; antes 0,437 bruta"
    },
    "salidas_E3_SALIDA_E_B": {
     "x": 7.5,
@@ -5571,9 +5545,10 @@
     "y1": 1.45,
     "z0": 3.55,
     "z1": 3.9,
-    "area_m2_c_u": 0.33
+    "area_m2_c_u": 0.33,
+    "tipo": "bruta (neta ~0,23; total neto 0,46 < 0,58 conservador, pendiente A4/A7)"
    },
-   "estado": "propuesta A3 (A3-248); A7 verifica en C1"
+   "estado": "propuesta A3 (A3-248/253); A7 verifica en C1"
   },
   "apice_bucle_R_D_z": 2.0,
   "valvula_de_fondo_en_linea": {

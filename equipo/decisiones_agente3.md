@@ -2298,3 +2298,22 @@ Fichas [NV]: motobomba diésel 25 m³/h a 380 kPa, waterlift para 551 kW, bomba 
 
 ## Debate con Agente 4 (C5 ronda 3) — respuesta de A3
 Ratificado A4-243, 244, 245, 247 (a, b, c, d), 248. **Objetado en parte:** A4-246 (cruces a z ≤ 1,70 → A3 propone z 2,23–2,24 por encima del escape; waterlift con eje a |y| 1,06) y A4-243 (BI2 en y 0,45–0,90, no 0,30–0,75, por interferencia con el módulo de estiba). Sin desacuerdo en cifras de peso (+1 285 kg). Plan B de A4 (BI1 a cofre de cubierta, escape a |y| 1,40) **no hace falta**. Pendiente: respuesta de A4 a las dos objeciones (primera ronda).
+
+---
+# C5 ronda 3b (A3, 2026-12-11) — 3 ajustes tras la ratificación de A4 (A4-249…252; valores_canonicos_C5.md v3.1)
+Reproducir: `cd calculos/agente3; python3 -I c5_245_revision.py; python3 c04_arreglo.py; python3 c5_planos.py` (no se corrieron scripts v1; K1–K9 no cambia: las aberturas conservan posición y z_inf 3,55). Sin regresiones (R² n/a).
+
+## A3-253 | Cruces L_X, L_TS, F_X_S, F_X_R a z 2,26 — estado: propuesta (A4 revisa)
+- Todos a **z 2,26** (F_X_S a z 2,25 en x 5,32 y 2,26 en x 4,63; a 2,26 el cielo en x 5,32 daba 0,047 < 0,05). Holguras: al escape aislado 0,063 (L_X x 3,18/3,5: 0,067/0,064), 0,051 (F_X_S, x 4,63), 0,053 (F_X_R); al cielo 0,070/0,065, 0,052, 0,054 m: **todas ≥ 0,05 m** (no hizo falta el caso de 0,030). Antes 0,030 al escape. Altura libre bajo el caño 1,35 m (pasillo de E2 igual). Sin contactos entre tuberías ≥ 0,015 m.
+- Condiciones constructivas: **tramos de cruce continuos, sin juntas ni uniones** sobre el escape (las juntas van fuera de la huella |y| 0,85–1,15); **camisa del escape estanca** en x 3,3–4,8 (goteo/condensación no alcanza al combustible/aceite).
+
+## A3-254 | Ventilación de E3: áreas BRUTAS → toma a 0,627 m² — estado: propuesta (A4 revisa; A7 verifica en C1)
+- **Declaración:** 0,437 (toma) y 0,33 m² (salida) eran áreas **brutas** (ancho × alto), sin descontar persiana. Con persiana, área libre ~70 % [EST; ficha NV].
+- **Tomas:** 0,95 × 0,66 m (z 3,55–4,21; cabina hasta 4,95, entra) = **0,627 m² brutos = 0,439 netos c/u**, 0,878 ≥ 0,87 (antes 0,437 netos 0,306 → 0,61 total, insuficiente). `c5_aberturas_C1_v3.csv` y `c04_arreglo.py` actualizados.
+- **Salidas (NO modificadas, pendiente):** 0,33 brutos c/u → ~0,23 netos c/u, 0,46 m² total: ≥ 0,33 (mínimo físico: aire de combustión sale por el escape) pero **< 0,58** (criterio conservador). Opción: z 3,55–3,99 = 0,418 bruta c/u (0,585 neto). Decide A4/A7.
+
+## A3-255 | Alarma de temperatura/flujo en el codo-mezclador del escape — estado: propuesta (A4 revisa)
+Agregada en C5_02 (TSH/FSL-E/B, símbolo en planta/perfil, fila en la lista y nota 6): temperatura alta (~90–100 °C, a fijar con ficha D16 [NV]) y flujo bajo de la inyección DN50, aviso en timonera, 24 V. Motivo: la falta de agua quema el escape húmedo. Sin impacto de pesos (<1 kg, dentro de la banda). Práctica [NV].
+
+## Debate con Agente 4 (ronda 3b)
+Pendiente la revisión de A4 de A3-253…255. Cifras para recalcular: holguras de A3-253 (modelo `c5_modelo.py`), factor 70 % de persiana (supuesto).

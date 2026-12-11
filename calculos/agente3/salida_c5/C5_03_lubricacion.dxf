@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.5359259257
+2461386.541354167
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.5359259257
+2461386.541354167
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{56AEE737-DDF3-4BB9-B924-0D0A61CE7745}
+{C9B8C023-8354-4740-AFBB-1E7CAA53C4DC}
   9
 $VERSIONGUID
   2
-{E3D35D6F-1749-4431-B83D-3793CB94CD18}
+{AADDD0B1-BBCB-4109-A549-CB29CE30478F}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -6189,7 +6189,7 @@ AcDbText
  40
 150.0
   1
-Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...248; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
+Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
  11
 700.0
  21
@@ -11349,15 +11349,15 @@ AcDbPolyline
  10
 6524.000000000001
  20
-10199.0
+10238.0
  10
 6939.999999999999
  20
-10199.0
+10238.0
  10
 6939.999999999999
  20
-10199.0
+10238.0
  10
 6939.999999999999
  20
@@ -11421,7 +11421,7 @@ AcDbPolyline
  10
 6939.999999999999
  20
-10199.0
+10238.0
  10
 6939.999999999999
  20
@@ -15889,7 +15889,7 @@ AcDbText
  40
 130.0
   1
-L_X: manifold -> motor E (cruce z 2,23, sobre el escape)
+L_X: manifold -> motor E (cruce z 2,26, sobre el escape)
  11
 23550.0
  21
@@ -19213,7 +19213,7 @@ AcDbText
  40
 150.0
   1
-3. Tuberias de aceite (11 m reales; A4 asumio 18 m): inox 316L Ø20x2, cruce a estribor por el techo de E2 (z 2,23, holgura al cielo 0,10 m) sobre el pasillo y POR ENCIMA del escape DN250 (0,03 m; A3-246: a z <= 1,70 cortaria el pasillo
+3. Tuberias de aceite (11 m reales; A4 asumio 18 m): inox 316L Ø20x2, cruce a estribor por el techo de E2 (z 2,26, holgura al cielo 0,065 m) sobre el pasillo y POR ENCIMA del escape DN250 (0,064 m, tramo continuo sin juntas, camisa
  11
 700.0
  21
@@ -19245,7 +19245,7 @@ AcDbText
  40
 150.0
   1
-     de E2), baja a |y| 1,30 fuera de la huella del escape y vuelve bajo el escape a z 1,62 hasta el motor E (separacion >= 0,015 m); ninguna linea de aceite sobre baterias ni tableros (HSC 10.2.3: aceite bajo la cabina: interpretacion
+     estanca; A3-246: a z <= 1,70 cortaria el pasillo de E2), baja a |y| 1,30 fuera de la huella del escape y vuelve bajo el escape a z 1,62 hasta el motor E (separacion >= 0,015 m); ninguna linea de aceite sobre baterias ni tableros
  11
 700.0
  21
@@ -19277,7 +19277,7 @@ AcDbText
  40
 150.0
   1
-     pendiente, [EST]).
+     (HSC 10.2.3: aceite bajo la cabina: interpretacion pendiente, [EST]).
  11
 700.0
  21
@@ -20519,7 +20519,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:51:44.053265+00:00
+1.4.5 @ 2026-12-11T12:59:33.008949+00:00
   0
 VISUALSTYLE
   5
@@ -21231,7 +21231,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:51:44.068883+00:00
+1.4.5 @ 2026-12-11T12:59:33.024762+00:00
   0
 ENDSEC
   0

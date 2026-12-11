@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.5359375
+2461386.541365741
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.5359375
+2461386.541365741
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{F70541F2-7E95-4C9A-ADDD-A8ED37F75E3D}
+{C2C19DF9-CE60-4977-8607-FE99739F818A}
   9
 $VERSIONGUID
   2
-{931AEE76-C3EE-4CBE-B284-A6E82DBE37F1}
+{BAE0AAF3-DB85-4595-B5F0-F44F9D59C839}
   9
 $EXTNAMES
 290
@@ -1323,9 +1323,9 @@ ISM
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1339,9 +1339,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -6189,7 +6189,7 @@ AcDbText
  40
 150.0
   1
-Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...248; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
+Lancha de practicos 21 m (2 x Volvo D16 MH 551 kW + ZF 2050 A; 8 practicos + 3 tripulantes) - C5 Sistemas auxiliares - A3 (v3 convencional: A3-245...253 / A4-243...252; propuesta, ratifica A4; waterlift y motobombas = base de pesos) - 2026-12-11 (v3 convencional)
  11
 700.0
  21
@@ -26045,7 +26045,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:51:45.065026+00:00
+1.4.5 @ 2026-12-11T12:59:34.108316+00:00
   0
 VISUALSTYLE
   5
@@ -26757,7 +26757,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T12:51:45.087181+00:00
+1.4.5 @ 2026-12-11T12:59:34.138966+00:00
   0
 ENDSEC
   0
