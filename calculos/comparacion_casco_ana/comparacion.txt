@@ -1,0 +1,83 @@
+== Hidrostaticas a igual Delta = 34.404 t (rho 1.025, asiento 0, casco desnudo) ==
+  T     Ana 1.030   C0 v14 0.980
+  Lwl   Ana 20.88   C0 v14 19.48
+  bwl   Ana 4.062   C0 v14 5.265
+  V     Ana 33.72   C0 v14 33.54
+  LCB   Ana 8.686   C0 v14 8.342
+  KB    Ana 0.726   C0 v14 0.684
+  BMt   Ana 2.060   C0 v14 3.773
+  KMt   Ana 2.786   C0 v14 4.458
+  Awp   Ana 63.7   C0 v14 74.5
+  LCF   Ana 8.599   C0 v14 7.846
+  CB    Ana 0.386   C0 v14 0.334
+  CP    Ana 0.673   C0 v14 0.702
+  CM    Ana 0.574   C0 v14 0.476
+  CWP   Ana 0.752   C0 v14 0.727
+  MTC   Ana 0.770   C0 v14 0.884
+  Ana: LCB/Lw 0.416; B max (cubierta) 4.54 m; b pantoque max 3.95, medio 0-0,6Lw 3.70 m
+  C0 v14: LCB/Lw 0.428; B max (cubierta) 6.00 m; b pantoque max 5.45, medio 0-0,6Lw 5.04 m
+
+== Curva GZ (KGv comun 1.8 m, asiento fijo 0, casco estanco hasta cubierta, sin casillaje) ==
+  Ana: GM0 0.99 m | GZ30 0.289 | phi GZmax 57.5 deg (GZmax 0.39) | A0-30 0.102 | A30-40 0.052 | A0-40 0.154 | canto cubierta 38.3 deg
+     KG limite: GZ30 1.98, phimax 2.34, A030 2.15, A3040 2.02, A040 2.07, GM015 2.64  -> gobierna 1.98 m (margen +0.18 m)
+  C0 v14: GM0 2.66 m | GZ30 0.774 | phi GZmax 45.0 deg (GZmax 0.93) | A0-30 0.242 | A30-40 0.149 | A0-40 0.391 | canto cubierta 26.1 deg
+     KG limite: GZ30 2.95, phimax 3.17, A030 3.19, A3040 2.99, A040 3.09, GM015 4.31  -> gobierna 2.95 m (margen +1.15 m)
+
+== Escora por 8 practicos x 85 kg agrupados en una banda (a 0,5 m del canto de cubierta en la seccion media) ==
+  Ana: brazo 1.74 m, momento 1.19 t m -> escora 2.0 deg (K9 <= 5 deg)
+  C0 v14: brazo 2.50 m, momento 1.70 t m -> escora 1.1 deg (K9 <= 5 deg)
+
+== Resistencia a 21 kn: Savitsky acotado (potencia.savitsky_acotado de A4), mismos supuestos (eps 9,25 deg, apendices +12 %, aire igual) ==
+  Ana     LCG = LCB (asiento estatico 0)                   LCG 8.69 b 3.70 beta 17.0: R 35.6 kN, PE 384 kW, tau 3.61, lambda 4.87, acotado True (libre 31.1 kN)
+  Ana     LCG a 0,422 Lw desde Ppp (como v14: 8,226/19,5)  LCG 8.80 b 3.70 beta 17.3: R 35.7 kN, PE 385 kW, tau 3.63, lambda 4.86, acotado True (libre 30.7 kN)
+  C0 v14  LCG = LCB (asiento estatico 0)                   LCG 8.34 b 5.04 beta 19.3: R 40.3 kN, PE 435 kW, tau 4.02, lambda 3.08, acotado True (libre 36.0 kN)
+  C0 v14  LCG a 0,422 Lw desde Ppp (como v14: 8,226/19,5)  LCG 8.21 b 5.04 beta 19.2: R 40.3 kN, PE 435 kW, tau 4.02, lambda 3.08, acotado True (libre 36.5 kN)
+
+== Ordenanza 4-17 (4.3.1.3 / 4.3.3.1) a Delta de diseno ==
+  Ana: Lw/V^1/3 6.46 (>4,2) | Lw/bwl 5.14 | Lw/b pantoque max 5.29 (3<..<5) | v/sqrt(Lw) 4.60 (>4)
+  C0 v14: Lw/V^1/3 6.04 (>4,2) | Lw/bwl 3.70 | Lw/b pantoque max 3.57 (3<..<5) | v/sqrt(Lw) 4.76 (>4)
+
+== LOA/B de la muestra de lanchas (c0_muestra, 15-23,5 m, n=41): min 2.56, p10 3.02, mediana 3.38, p90 3.79, max 4.02
+     ZEYA LP (Lanchas del Este /  LOA 21.00 B 8.20 LOA/B 2.56
+     Aresa 1900 Pilot             LOA 19.00 B 6.50 LOA/B 2.92
+     Specialities 1               LOA 16.80 B 5.70 LOA/B 2.95
+     ORC 156                      LOA 16.00 B 5.39 LOA/B 2.97
+     ORC 181 Pilot                LOA 18.55 B 6.14 LOA/B 3.02
+     BWB Pilot 17 WP              LOA 16.99 B 5.60 LOA/B 3.03
+     Naiad Pilot 17.3 m (shaft)   LOA 17.30 B 5.60 LOA/B 3.09
+     16 m Pilot Boat Fwd screen   LOA 16.50 B 5.30 LOA/B 3.11
+     Pilot 1720                   LOA 17.20 B 5.50 LOA/B 3.13
+     16 m Pilot Boat              LOA 16.60 B 5.30 LOA/B 3.13
+     Pilot 1620                   LOA 16.20 B 5.10 LOA/B 3.18
+     Pilot 1630                   LOA 16.30 B 5.10 LOA/B 3.20
+     15 m pilot                   LOA 15.40 B 4.80 LOA/B 3.21
+     Hike Metal Pilot Boat 18 m   LOA 18.00 B 5.60 LOA/B 3.21
+     Docksta AP 17 m (v1)         LOA 16.80 B 5.20 LOA/B 3.23
+     Stan Pilot 1605              LOA 15.70 B 4.80 LOA/B 3.27
+     Docksta AP 16.5 m            LOA 16.70 B 5.10 LOA/B 3.27
+     HD 180C                      LOA 18.00 B 5.40 LOA/B 3.33
+     Med Marine MED-P16           LOA 16.90 B 5.06 LOA/B 3.34
+     Interceptor 55               LOA 16.70 B 5.00 LOA/B 3.34
+     Vigor 56                     LOA 16.90 B 5.00 LOA/B 3.38
+     BWB Pilot 20 WP              LOA 20.30 B 6.00 LOA/B 3.38
+     Aresa 2200                   LOA 22.00 B 6.50 LOA/B 3.38
+     Aresa Pilot Boat 2200        LOA 22.00 B 6.50 LOA/B 3.38
+     Pilot crew 17m               LOA 17.00 B 5.00 LOA/B 3.40
+     Camarc 55 ft Angels Navigato LOA 17.00 B 5.00 LOA/B 3.40
+     BWB Pilot 22 WP              LOA 22.00 B 6.40 LOA/B 3.44
+     HD 230 C                     LOA 23.40 B 6.80 LOA/B 3.44
+     Pilot boat X                 LOA 16.90 B 4.90 LOA/B 3.45
+     Swede Ship 17 m Fast Pilot B LOA 17.00 B 4.90 LOA/B 3.47
+     Genesis 18.5                 LOA 19.20 B 5.40 LOA/B 3.56
+     Berkeley                     LOA 19.20 B 5.40 LOA/B 3.56
+     Docksta AP 20 m              LOA 19.40 B 5.45 LOA/B 3.56
+     Express One                  LOA 17.10 B 4.80 LOA/B 3.56
+     Pilot Cutter                 LOA 16.45 B 4.50 LOA/B 3.66
+     Stan Pilot 2205              LOA 22.70 B 6.10 LOA/B 3.72
+     HD 160 C                     LOA 16.48 B 4.35 LOA/B 3.79
+     Safehaven Interceptor 60 (Pi LOA 19.00 B 5.00 LOA/B 3.80
+     Megalodon 16.5               LOA 18.75 B 4.84 LOA/B 3.87
+     Couach 2200 FPB (patrullera  LOA 22.35 B 5.60 LOA/B 3.99
+     Stan Pilot 1905              LOA 19.30 B 4.80 LOA/B 4.02
+  Ana: LOA/B max = 4.63
+  C0 v14: LOA/B max = 3.50
