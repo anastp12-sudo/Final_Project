@@ -1,0 +1,5 @@
+Base (modelo v14 sin tunel, T 0,98): {'V': np.float64(33.7082), 'Delta': np.float64(34.5509), 'LCB': np.float64(8.3448), 'LCF': np.float64(7.8457), 'Awp': np.float64(74.5445), 'KMt': np.float64(4.441), 'Lwl': 19.5, 'bwl': np.float64(5.2658)}
+F1 beta C2       dV -0.062 %  dDelta -0.0215 t  dLCB -3.3 mm  dLCF -1.1 mm  dAwp -0.016 %  dKMt +1.5 mm  dLwl +0.0 mm  desvio max hc 0.0 mm, zc 5.7 mm, zk 0.0 mm
+F2 roda G2       dV +0.000 %  dDelta +0.0000 t  dLCB -0.0 mm  dLCF +0.0 mm  dAwp -0.000 %  dKMt +0.0 mm  dLwl -0.0 mm  desvio max hc 0.0 mm, zc 53.6 mm, zk 53.6 mm
+F3 pantoque s_f  dV -0.003 %  dDelta -0.0010 t  dLCB -0.1 mm  dLCF -0.2 mm  dAwp -0.010 %  dKMt -1.0 mm  dLwl +0.0 mm  desvio max hc 7.5 mm, zc 2.5 mm, zk 0.0 mm
+F1+F2+F3         dV -0.066 %  dDelta -0.0228 t  dLCB -3.4 mm  dLCF -1.4 mm  dAwp -0.030 %  dKMt +0.1 mm  dLwl -0.0 mm  desvio max hc 9.1 mm, zc 53.6 mm, zk 53.6 mm
